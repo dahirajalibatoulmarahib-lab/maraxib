@@ -32,7 +32,7 @@ p{margin:0}
 .eyebrow{font-size:.7rem;letter-spacing:.2em;color:var(--or);font-weight:500;text-transform:uppercase}
 .muted{color:var(--doux)}
 .note{font-size:.8rem;color:#9FC7C1}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .stack{display:flex;flex-direction:column;gap:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .centre{text-align:center;align-items:center}
@@ -137,7 +137,7 @@ main{padding-bottom:100px;min-height:70vh}
 .compteur{font-size:.78rem;color:var(--doux);font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
 
 /* Sections */
-.section{padding-top:40px}
+.section{padding-top:52px}
 .section-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
 .section-tete h2{font-size:1.35rem}
 .section-tete a{text-decoration:none;font-size:.85rem;font-weight:500;white-space:nowrap}
@@ -441,6 +441,50 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .btn-tv{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 18px;border-radius:18px;text-decoration:none;color:#06393D;background:linear-gradient(90deg,#C9A14A,#F3D58A 55%,#E2B04E);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .btn-tv>span:not(.chev){flex:1 1 auto;min-width:0;display:flex;flex-direction:column} .btn-tv>svg{flex:none} .btn-tv b{white-space:nowrap} .btn-tv b{font-size:1.15rem} .btn-tv small{font-size:.8rem;color:#0B5D5F}
 .texte-p p{margin:0;line-height:1.6}
+
+
+/* Actualité */
+.actu{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid var(--ligne)}
+.actu:active{background:rgba(255,255,255,.09)}
+.actu-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(236,196,98,.14);color:var(--or)}
+.actu-c{display:flex;flex-direction:column;gap:6px;min-width:0}
+.actu-m{font-size:.74rem;color:var(--doux);letter-spacing:.02em} .actu-m b{color:var(--or);font-weight:600}
+.actu-t{font-size:1.02rem;line-height:1.35} .actu-r{font-size:.88rem;line-height:1.55;color:var(--pale)}
+.actu-s{font-size:.8rem;font-weight:600;color:var(--or)}
+
+
+/* Articles en cartes (référence : grande photo, étiquette, titre, extrait, « Lire la suite ») */
+.mission-d{margin:14px 0 0;max-width:46ch;font-size:.98rem;line-height:1.6;color:var(--pale)}
+.ac-sec{padding-top:44px}
+.ac-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ac-h h2{margin:0;font-size:1.3rem} .ac-h a{flex:none;font-size:.86rem;font-weight:600;color:var(--or);text-decoration:none}
+.ac-rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(84%,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+.ac-rail::-webkit-scrollbar{display:none}
+.ac{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#FFFFFF;color:#0A4A4C;text-decoration:none;scroll-snap-align:start;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+.ac-ph{position:relative;margin:0;aspect-ratio:16/10;background:#dfe9e7;overflow:hidden}
+.ac-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ac-tag{position:absolute;left:14px;top:14px;padding:5px 12px;border-radius:999px;background:#065A52;color:#fff;font:600 .74rem/1.2 var(--f-ui);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ac-date{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:6px;color:#fff;font:600 .78rem var(--f-ui);text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.ac-ill{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.85);font:500 .6rem var(--f-ui)}
+.ac-c{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px}
+.ac-t{font-size:1.12rem;line-height:1.3;color:#065A52}
+.ac-ex{font-size:.9rem;line-height:1.6;color:#4C6B6B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ac-btn{align-self:flex-start;margin-top:auto;padding:10px 20px;border-radius:999px;background:#065A52;color:#fff;font:600 .88rem var(--f-ui)}
+.ac-v{scroll-snap-align:start}
+.lire{padding-top:10px}
+.lire-ret{display:inline-flex;align-items:center;gap:6px;margin:8px 0 16px;color:var(--or);font-weight:600;font-size:.9rem;text-decoration:none}
+.lire-ph{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.lire-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lire-ph figcaption{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.45);font-size:.66rem;color:rgba(255,255,255,.85)}
+.lire-tag{position:static;display:inline-block;margin-top:22px}
+.lire-t{margin:14px 0 6px;font-size:1.7rem;line-height:1.25}
+.lire-g{margin:0 0 22px;color:var(--doux);font-size:.84rem}
+.lire-c{font-size:1.02rem;line-height:1.75;color:var(--pale)} .lire-c p{margin:0 0 16px}
+.lire-c .fig-h,.lire-c figure{margin:16px 0}
+.lire-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.lire-nav a{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--ligne);text-decoration:none;color:inherit}
+.lire-nav a.sv{text-align:right} .lire-nav small{color:var(--or);font-size:.74rem} .lire-nav b{font-size:.9rem;line-height:1.3}
+.pied-n{font-size:1.05rem} .pied-m{margin:0;max-width:44ch;font-size:.86rem;line-height:1.55;color:var(--pale)}
 
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
@@ -768,7 +812,7 @@ button.tuile{font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;min-he
 .cadre-k img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.4);background:#222}
 .socle{padding:7px 4px;border-radius:4px;background:linear-gradient(180deg,#fff,#efe5d0);box-shadow:0 2px 0 #e1d4b8,0 6px 12px rgba(120,80,20,.18);text-align:center;font-family:Georgia,serif;font-weight:700;color:#9C701B;font-size:.72rem;line-height:1.2;display:flex;flex-direction:column}
 .socle small{font-family:var(--f-ui);font-weight:500;color:#8A6418;font-size:.6rem}
-.bloc-j{display:flex;flex-direction:column;gap:14px;text-align:left}
+.bloc-j{display:flex;flex-direction:column;gap:20px;text-align:left}
 .bloc-j .ayat-ar{text-align:right;margin:4px 0 0}
 .fr-j{margin:0;font-size:1.08rem;line-height:1.7;color:var(--perle)}
 .barre-l{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--perle);text-decoration:none}
@@ -1366,6 +1410,7 @@ const vid=(img,eb,t,href=YT)=>`<a class="vid" href="${href}"><img src="assets/im
 const tete=(eb,t,lien)=>`<div class="tj tete-m"><span class="tj-badge" aria-hidden="true">${FOND_BADGE}<span class="ic">${ico("etoile",20)}</span></span><h2>${t}</h2>${lien?`<span class="tete-lien">${lien}</span>`:""}</div>`;
 const entete=(cls,eb,t,sous,extra="",retour="")=>`<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or">← ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Écouter","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Kaggu","#medias":"Médias","#podcast":"Podcast","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#wird":"Mon Wird","#wird-mahfouz":"Wird Mahfouz","#xassidas":"Xassidas","#jang":"Apprendre","#coran-audio":"Écouter le Coran"})[retour]||"Retour"}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1>${sous?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;
 const pied=(acc)=>`<footer><div class="wrap stack"><img src="assets/logo_maraxib_blanc.png" alt="MaraXib Digital" style="width:58px">
+ <b class="pied-n">Dahira Jalibatoul Marahib</b><p class="pied-m">${MISSION_D}</p>
  <p class="muted">Commission Digitale du Dahira Jalibatoul Marahib Touba Pikine</p>
  <div class="reseaux"><a href="https://www.instagram.com/maraxib_digital" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
  <a href="https://www.tiktok.com/@maraxibdigital" aria-label="TikTok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>
@@ -1424,7 +1469,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 </div>${pied(true)}`;
 
 PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#wird-mahfouz","chapelet","Wird Mahfouz","Al Khafif, Al Kamil et Al Khaatim, avec compteurs"],["#wird","chapelet","Mon Wird","Chapelet et objectif du jour, matin et soir"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#medias","direct","Direct 24h/24","Xassidas et Coran sur YouTube"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+ <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird-mahfouz","chapelet","Wird Mahfouz","Al Khafif, Al Kamil et Al Khaatim, avec compteurs"],["#wird","chapelet","Mon Wird","Chapelet et objectif du jour, matin et soir"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#medias","direct","Direct 24h/24","Xassidas et Coran sur YouTube"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -2191,16 +2236,14 @@ function dernierResume(){let k=-1;DAHIRAS.forEach((x,i)=>{if(x.video&&Date.parse
  return `<button type="button" class="barre-l barre-img" onclick="voirResume(${k})" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><img src="${x.couv}" alt="" style="object-position:50% 50%"><span><small>Résumé vidéo · ${dateFr(Date.parse(x.date+"T00:00:00Z"))}</small><b>Revoir le dernier Dahira</b></span>${ico("play",18)}</button>`;}
 const barreImg=(href,img,haut,bas,cls="")=>`<a class="barre-l barre-img ${cls}" href="${href}"><img src="${img}" alt="" loading="lazy"><span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
 PAGES.dahira=()=>{const j=ziarJ();return `<div class="mono">
- <section class="tete-k"><div class="wrap"><h1>Notre Dahira</h1><p class="muted" style="margin:-6px 0 0">Dahira Jalibatoul Marahib Touba Pikine</p><div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div></div></section>
+ <section class="tete-k"><div class="wrap"><h1>Notre Dahira</h1><p class="muted" style="margin:-6px 0 0">Dahira Jalibatoul Marahib Touba Pikine</p><p class="mission-d">${MISSION_D}</p><div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div></div></section>
  <div class="wrap">
  ${j>=0?`<div class="section" style="padding-top:16px">${barreImg("#ziar",(ZIAR.affiches[affZJ()]||["assets/ziar/affiche.jpg"])[0],`Grande Ziar 2026 · ${j>0?"J-"+j:"aujourd'hui"}`,"Samedi 26 décembre · Touba Darou Minam","barre-ziar")}</div>`:""}
  <div class="section bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme")}${dernierResume()}</div>
  <div class="section">${blocJangu()}</div>
  <div class="section bloc-j">${titreJour("etoile","Le saviez-vous ?","")}<p class="muted" style="margin:-4px 0 12px">Chaque jour, une page de notre histoire, dans l'ordre.</p>${svDuJour()}</div>
- <div class="section bloc-j">${titreJour("livre","Découvrir","")}<div class="stack" style="gap:10px">
-  ${barreImg("#histoire-daara","assets/logo_dahira.png","Missions, activités, commissions, être membre","L'histoire du Dahira","barre-logo")}
-  ${barreImg("#mouridisme","assets/kaggu/serigne_touba.jpg","Serigne Touba, Cheikh Ibra Fall, les khalifes","L'histoire du mouridisme")}
- </div></div>
+ ${blocActuDahira()}
+ ${GROUPES_A.map(railArts).join("")}
  <div class="section stack" style="gap:10px">
   ${barreL("#adiya","Adiya mensuel · "+ADIYA.montant,"Payer mon adiya")}
   ${barreL("#rejoindre","Baye Fall et Yaye Fall","Rejoindre le Dahira")}
@@ -2282,6 +2325,75 @@ function encreX(r){r.querySelectorAll(".hx").forEach(e=>{const a=e.querySelector
 const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
  <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span><img src="assets/wird/titre_or.png" alt="Al Wirdoul Ma'houz" width="1458" height="735"><b>Wird Mahfouz</b><small>Al Khafif, Al Kamil et Al Khaatim, avec le chapelet intégré</small></span>
  <span class="wm-une-b"><span>Al Khafif</span><span>Al Kamil</span><span>Al Khaatim</span></span></a>`;
+
+/* Actualité : articles repris d'autres sites, présentés à l'identité du Daara (titre et résumé rédigés par nous, lien vers la source) */
+const ACTU_TH=[["mouridisme","Mouridisme","minaret"],["sport","Sport","etoile"],["politique","Politique","dahira"],["societe","Société","mains"],["monde","Monde","globe"]];
+const ACTU=[
+ {d:"2026-12-03",th:"mouridisme",tag:"Ziar",v:1,t:"Ziaara générale du Dahira Safinatoul Amane de Pikine",r:"Un dahira de Pikine effectue sa Ziaara générale auprès du Khalife général des mourides, à Touba. Retransmission vidéo à partir de 21h.",src:"mourides.com",u:"https://www.mourides.com/ziaara-general-dahira-safinatoul-amane-pack-touba"},
+ {d:"2026-12-01",th:"mouridisme",tag:"Magal",v:1,t:"Le Magal du Kazu Rajab 2027 se prépare",r:"Réunion du comité régional de développement pour préparer le Grand Magal du Kazu Rajab 2027, avec l'intervention de Serigne Ahmadou Rafahi Mbacké.",src:"mourides.com",u:"https://www.mourides.com/crd-preparatoire-du-grand-magal-du-kazu-rajab"},
+ {d:"2026-11-28",th:"mouridisme",tag:"Magal",v:1,t:"Magal de Serigne Mor Massamba Dieng : les temps forts",r:"Les meilleurs moments de l'édition 2026 du Magal de Serigne Mor Massamba Dieng, célébré à Mékhé Lambaye.",src:"mourides.com",u:"https://www.mourides.com/temps-forts-magal-serigne-mor-massamba-dieng"},
+ {d:"2026-11-27",th:"mouridisme",tag:"Conférence",v:1,t:"Conférence de Serigne Fallou Bousso Assane à l'Institut Fathul Fattah",r:"À Kër Qacida Yi, une conférence sur le rôle d'Al Azhar dans l'enseignement, son histoire et son avenir.",src:"mourides.com",u:"https://www.mourides.com/les-grande-conference-de-l-institut-fathul-fattah"},
+ {d:"2026-11-26",th:"mouridisme",tag:"Magal",v:1,t:"Cérémonie officielle du Magal de Serigne Mor Massamba Dieng",r:"La cérémonie officielle s'est tenue le 21 novembre à Mékhé Lambaye, sous le parrainage de Cheikh Babacar Ndiaye Thiargane.",src:"mourides.com",u:"https://www.mourides.com/ceremonie-officielle-magal-s-mor-massamba-dieng"},
+ {d:"2026-11-25",th:"mouridisme",tag:"Centenaire",t:"Le centenaire du rappel à Dieu de Serigne Touba célébré dans le monde",r:"MAJALIS prépare pour 2027 une année de célébrations internationales du centenaire, avec des rendez-vous sur les cinq continents.",src:"mourides.com",u:"https://www.mourides.com/celebration-internationale-du-centenaire-du"},
+ {d:"2026-11-24",th:"mouridisme",tag:"Magal",v:1,t:"Plateau spécial : l'œuvre des cheikhs de Lambaye",r:"Émission spéciale, à l'occasion du Magal de Serigne Mor Massamba Dieng, sur la manière dont les cheikhs de Lambaye ont fait connaître le message de Khadimou Rassoul.",src:"mourides.com",u:"https://www.mourides.com/plateau-special-magal-s-mor-massamba-dieng-sur-le"},
+ {d:"2026-11-16",th:"mouridisme",tag:"Khalife",v:1,t:"Une déclaration importante de Serigne Mountakha Mbacké",r:"Retransmission, à partir de 21h, d'une déclaration du Khalife général des mourides.",src:"mourides.com",u:"https://www.mourides.com/urgent-une-importante-declaration-du-khalife"},
+ {d:"2026-11-16",th:"mouridisme",tag:"Histoire",t:"Ce que le nationalisme doit à Cheikh Ahmadou Bamba",r:"Le témoignage de Mamadou Dia, prononcé à Touba le 4 septembre 1957 : l'héritage de Serigne Touba comme fondement du nationalisme africain.",src:"mourides.com",u:"https://www.mourides.com/ce-que-le-nationalisme-doit-a-cheikh-ahmadou"}
+].sort((a,b)=>b.d.localeCompare(a.d));
+let ACTU_F="tout";
+const dateActu=d=>{const x=new Date(d+"T00:00:00Z");return x.getUTCDate()+" "+MOIS_C[x.getUTCMonth()]+" "+x.getUTCFullYear();};
+const icoActu=a=>(ACTU_TH.find(t=>t[0]===a.th)||ACTU_TH[0])[2];
+const PH_ACTU={Ziar:"assets/histoire/touba_mosquee.webp",Magal:"assets/histoire/touba_mosquee2.webp","Conférence":"assets/dahira/photos/lecteur.webp",Centenaire:"assets/histoire/st_portrait.webp",Khalife:"assets/histoire/touba_mosquee.webp",Histoire:"assets/histoire/st_disciples.webp"};
+const carteActu=a=>`<a class="ac ac-v" href="${a.u}" target="_blank" rel="noopener"><figure class="ac-ph"><img src="${a.img||PH_ACTU[a.tag]||"assets/hero_mosquee.jpg"}" alt="" loading="lazy"><span class="ac-tag">${a.tag}</span><span class="ac-date">${ico("agenda",14)} ${dateActu(a.d)}${a.v?" · Vidéo":""}</span><span class="ac-ill">Illustration</span></figure>
+ <span class="ac-c"><b class="ac-t">${a.t}</b><span class="ac-ex">${a.r}</span><span class="ac-btn">Lire sur ${a.src}</span></span></a>`;
+function filtreActu(f){ACTU_F=f;const e=$("#actuL");if(e)e.innerHTML=listeActu();document.querySelectorAll("#actuF .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));}
+const listeActu=()=>ACTU.filter(a=>ACTU_F==="tout"||a.th===ACTU_F).map(carteActu).join("")||`<p class="muted centre">Pas encore d'article dans ce thème.</p>`;
+PAGES.actualite=()=>`${entete("t-mos","Pour tous les membres","Actualité","Les nouvelles du mouridisme et du Sénégal, avec le lien vers chaque source.","","#dahira")}
+ <div class="wrap" style="max-width:720px">
+  <div class="chips" id="actuF"><button class="chip" data-f="tout" aria-pressed="${ACTU_F==="tout"}" onclick="filtreActu('tout')">Tout</button>${ACTU_TH.filter(t=>ACTU.some(a=>a.th===t[0])).map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${ACTU_F===k}" onclick="filtreActu('${k}')">${l}</button>`).join("")}</div>
+  <div class="stack" id="actuL" style="gap:26px;margin-top:18px">${listeActu()}</div>
+  <p class="note" style="margin-top:18px">Les résumés sont rédigés par la Commission Digitale. Chaque article reste la propriété de son site d'origine.</p>
+ </div>${pied()}`;
+const blocActuDahira=()=>`<div class="section ac-sec"><div class="ac-h"><h2>Actualité</h2><a href="#actualite">Tout voir</a></div><div class="ac-rail">${ACTU.slice(0,6).map(carteActu).join("")}</div></div>`;
+
+/* Articles : toutes les histoires (Dahira, mouridisme, Serigne Touba, Mame Cheikh Ibrahima Fall, khalifes) en cartes photo + titre + « Lire la suite » */
+const MISSION_D="Engagés dans la foi, unis dans la khidma : faire vivre et transmettre l'enseignement de Serigne Touba, par les xassidas, l'éducation et le service, de Pikine à Touba.";
+const PH_H="assets/histoire/";
+const GROUPES_A=[
+ {k:"dahira",t:"Notre Dahira",tag:"Notre Dahira",tout:"#histoire-daara",ph:["assets/dahira/photos/talibes.webp","assets/dahira/photos/kurel_cercle.webp","assets/dahira/photos/lecteur.webp","assets/dahira/photos/jeunes.webp"]},
+ {k:"quoi",t:"Le mouridisme",tag:"Mouridisme",tout:"#mouridisme-quoi",ph:[PH_H+"st_disciples.webp",PH_H+"touba_mosquee2.webp",PH_H+"touba_mosquee.webp"]},
+ {k:"serigne-touba",t:"Cheikh Ahmadou Bamba",tag:"Serigne Touba",tout:"#mouridisme-serigne-touba",ph:[PH_H+"st_portrait.webp",PH_H+"st_disciples.webp",PH_H+"touba_mosquee.webp"]},
+ {k:"cheikh-ibra",t:"Mame Cheikh Ibrahima Fall",tag:"Cheikh Ibra Fall",tout:"#mouridisme-cheikh-ibra",ph:[PH_H+"cif_portrait.webp",PH_H+"lamp_fall.webp",PH_H+"cif_debout.webp"]},
+ {k:"khalifes",t:"Les 8 khalifes de Serigne Touba",tag:"Khalife",tout:"#mouridisme-khalifes",ph:[PH_H+"touba_mosquee.webp",PH_H+"touba_mosquee2.webp"]}];
+const TITRES_SANS={"serigne-touba":"Qui est Cheikh Ahmadou Bamba ?","cheikh-ibra":"Qui est Mame Cheikh Ibrahima Fall ?"};
+const txtBrut=h=>{const d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim();};
+const ARTS={};
+function artsDe(k){if(ARTS[k])return ARTS[k];const G=GROUPES_A.find(g=>g.k===k);let L=[];
+ if(k==="dahira"){
+  L=SV_DAHIRA().filter(c=>!c.lien).map((c,i)=>({t:i===0?"Fondé en 1999 à Pikine":c.h,img:c.img,body:(c.b||[]).join("")+(c.extra||"")}));
+  const t=document.createElement("template");t.innerHTML=PAGES["histoire-daara"]();
+  t.content.querySelectorAll(".section.bloc-j").forEach(sec=>{const h=sec.querySelector(".tj h2");if(!h)return;const ti=h.textContent.trim();sec.querySelector(".tj").remove();
+   const im=sec.querySelector("img");const I=im?{src:im.getAttribute("src"),pos:(im.getAttribute("style")||"").match(/object-position:([^;]+)/)?.[1]||"50% 40%"}:null;
+   if(im){const f=im.closest("figure")||im;f.remove();}L.push({t:ti,img:I,body:sec.innerHTML});});
+ }else{
+  let n=0;L=(SAVIEZ[k]||[]).filter(c=>!c.lien).map(c=>{if(c.cit)return {t:k==="quoi"?"Une parole à méditer":"Parole de Serigne Touba",img:null,body:`<blockquote class="cit-m">${esc(c.cit)}${c.a?`<small>${esc(c.a)}</small>`:""}</blockquote>`};
+   let t=c.h||TITRES_SANS[k]||G.t;if(c.h==="Les grandes dates"){n++;t="Les grandes dates ("+n+"/3)";}
+   return {t,tag:c.d||null,img:c.img,body:(c.b||[]).join("")+(c.extra||"")};});}
+ let j=0;L.forEach(a=>{a.ex=txtBrut(a.body).slice(0,170);if(!a.img||!a.img.src){a.img={src:G.ph[j++%G.ph.length],pos:"50% 35%",illus:1};}a.tag=a.tag||G.tag;});
+ return ARTS[k]=L;}
+const carteArt=(k,a,i)=>`<a class="ac" href="#lire-${k}-${i}"><figure class="ac-ph"><img src="${a.img.src}" alt="" loading="lazy" style="object-position:${a.img.pos||"50% 35%"}"><span class="ac-tag">${esc(a.tag)}</span></figure>
+ <span class="ac-c"><b class="ac-t">${esc(a.t)}</b><span class="ac-ex">${esc(a.ex)}…</span><span class="ac-btn">Lire la suite</span></span></a>`;
+const railArts=G=>`<div class="section ac-sec"><div class="ac-h"><h2>${G.t}</h2><a href="${G.tout}">Tout voir</a></div>
+ <div class="ac-rail">${artsDe(G.k).map((a,i)=>carteArt(G.k,a,i)).join("")}</div></div>`;
+function pageArticle(k,i){const G=GROUPES_A.find(g=>g.k===k);if(!G)return PAGES.dahira();const L=artsDe(k),a=L[i];if(!a)return PAGES.dahira();
+ const pr=L[i-1],sv=L[i+1];
+ return `<article class="lire"><div class="wrap" style="max-width:720px">
+  <a class="lire-ret" href="#dahira">${ico("gauche",18)} Notre Dahira</a>
+  <figure class="lire-ph"><img src="${a.img.src}" alt="" style="object-position:${a.img.pos||"50% 35%"}">${a.img.illus?`<figcaption>Photo d'illustration</figcaption>`:""}</figure>
+  <span class="ac-tag lire-tag">${esc(a.tag)}</span>
+  <h1 class="lire-t">${esc(a.t)}</h1><p class="lire-g">${G.t} · ${i+1} / ${L.length}</p>
+  <div class="lire-c">${a.body}</div>
+  <nav class="lire-nav">${pr?`<a href="#lire-${k}-${i-1}"><small>Précédent</small><b>${esc(pr.t)}</b></a>`:"<span></span>"}${sv?`<a class="sv" href="#lire-${k}-${i+1}"><small>Suivant</small><b>${esc(sv.t)}</b></a>`:`<a class="sv" href="${G.tout}"><small>Tout le chapitre</small><b>${G.t}</b></a>`}</nav>
+ </div></article>${pied()}`;}
 /* Wird Mahfouz (Al Wirdoul Ma'houz) : livret « Ma'houz, le wird mouride » ; l'arabe est affiché en pages (calligraphie d'origine, jamais retapée) */
 const WIRD={"sections": [{"t": "Le Cheikh et son wird", "s": "Avant-propos", "h": "<p>Durant son exil, le Cheikh fut sans cesse transféré d’un camp à un autre. C’est à cette période, à la suite d’une vision du Prophète ﷺ, que le Cheikh obtint son wird : un wird* exempt d’innovations, entièrement basé sur le Coran et la tradition prophétique.</p><p>Selon un écrit de Cheikh Ahmadou Bamba, le wird lui a été donné par le Prophète Mouhammad ﷺ «à l’état de veille et non en sommeil, et ce en l’an 1322 de l’Hégire du Prophète dans une localité appelée Sarsâra**, au cours du mois de Ramadan, «mois dans lequel on a fait descendre le Coran comme guide pour les gens et preuve [et moyen] de discernement» (Coran : Sourate 2; verset 185). ALLAH et garant de nos propos.»</p><blockquote class=\"cit-m\">«Cheikh Ahmadou Bamba affirme avoir rencontré le Messager de Dieu ﷺ et « le Seigneur fidèle »*** et que celui-ci lui a retiré tous les « Wirds » qu’il avait pris auprès des initiateurs et lui a donné le « Wird » cadirite... Ceci indique qu’il a effectivement rencontré le Messager de Dieu ﷺ et Gabriel au cours de l’exil et que ce dernier lui a repris des « Wirds » et donné un « Wird » par l’intermédiaire du Messager de Dieu ﷺ.»<small>Extrait de Irwa’u Nadîm</small></blockquote><blockquote class=\"cit-m\">«... Ils considéraient comme cause efficiente de catastrophes, le fait de manquer un «wird» ou de se gaver d’aliments, fussent-ils licites aux yeux de la loi ! »<small>Extrait de Huqqal Buka’u</small></blockquote><blockquote class=\"cit-m\">« ...Il lui offrit tous les wirds : Qadir, Tijân, Shâzali avant de lui remettre son propre wird, un wird qu’Il n’a jamais donné à un autre saint. Il fit de lui le héritier de tous les détenteurs de wird qui ont vécu avant lui et lui offrit un grade propre à lui seul. Lorsqu’il sut qu’il a obtenu cela, il comprit qu’il avait un ami, une monture, un soutien.... »<small>Serigne Sam MBAYE****</small></blockquote><blockquote class=\"cit-m\">«DIEU lui fit dons de tous les wirds des khutbul khawsu qui l’ont précédé puis lui donna par la suite son propre wird qui comporte en plus des bienfaits des 4 autres wirds, des avantages personnels que les autres n’ont pas. Il rapporte qu’à cette période, DIEU lui a fait don des 3 wirds, du coran, des hadith et de tous leurs secrets. De même, il lui fit don de toutes les sciences utiles. Il le cita par la suite parmi ses plus proches. Notre Seigneur ainsi que son Prophète ﷺ, de même que les quatre (4) Khutbul khawsu le félicitèrent et le remercièrent de l’oeuvre qu’il a accomplie»<small>Serigne Sam MBAYE</small></blockquote><p class=\"wm-notes\">* Wird : ‘‘C est un acte d’adoration constant, pratiqué en des moments qui lui sont fixés’’ (Cf . chapitre du Wird,‘’les Itinéraires du paradis‘‘). Le vocable derive du mot WIRD qui signifie stationner sur un point d’eau pour boire ou puiser .<br>** une localité en Mauritanie<br>*** Il s’agit de Seydina Jibril, l’Archange Gabriel<br>**** Ces propos de Serigne Sam MBAYE sont extrait d’une de ses conférences du 12 jun 1997, à Darou Minan keur Serigne Bassirou ; Thème : Coran d’une part et d’autre part de la relation entre le Coran et Serigne Touba</p>"}, {"t": "Al Khafif et Al Kamil", "s": "Les deux formes du wird", "h": "<p>Prologue sur la chaîne, l’histoire et les modalités de ces invocations (wird). Ce maître (Ahmadou Bamba) a reçu du Maître des hommes et des génies (Le Prophète) qui a reçu de son Seigneur (Dieu) un wird praticable à deux manières :</p><p>La première dite Khafif * a été rendue publique en l’an 1321 de l’Hégire. La deuxième dite Kamil** a été reçue en 1322, le soir de l’anniversaire de la naissance du Prophète Koreichite.</p><p>Que la paix soit avec lui et avec lui le salut de celui qui établit les règles de la sagesse.</p><p>On lui a attribué cette invocation (wird) en Mauritanie.</p><p>Celui qui ne l’assimile pas peut bel et bien se contenter du Khafif parce que tous les deux (wird) proviennent de Dieu et y conduisent.</p><p>Heureux celui qui les utilise.</p><p class=\"wm-notes\">* Khafif : léger<br>** Kamil : parfait</p>"}, {"t": "Les bienfaits", "s": "Son utilité", "h": "<p>Heureux celui qui utilise cette invocation auguste; l’Auguste le fera triompher.</p><p>Ses lignes lui donneront la santé et il gagnera dans les deux mondes.</p><p>II sera musulman et bienfaisant; ayez bonne idée de lui et soyez bienfaisants avec lui.</p><p>Dis aux Musulmans que Dieu récompense les bienfaisants.</p><p>Ceux qui sont bienfaisants réussissent.</p>"}, {"t": "Le meilleur horaire", "s": "Quand faire le wird", "h": "<p>Son moment de prédilection se situe entre la prière de l’après-midi (‘Asr) et celle du crépuscule. Son moment de rattrapage s’étend du crépuscule à l’aube.</p><p>L’autre moment de prédilection s’étend de la sixième partie de la nuit au lever du soleil. L’autre moment du rattrapage va du lever du soleil jusqu’à l’après-midi.</p><p>Pratique le wird à l’aube autant que possible en raison de la parole de Dieu contenue dans le verset : « A l’aube, ils se lèvent pour implorer le pardon à Dieu »*. Et en raison du verset : « Récite le Coran à l’aube, c’est là un moment propice »**.</p><p>Il n’y a pas de limite pour rattraper le wird n’ayant pu avoir lieu pendant son moment de prédilection, mais il faut éviter tout ce qui provoque ce manquement.</p><p class=\"wm-notes\">* Les vents verset 18<br>** Voyage nocturne, verset 78</p>"}, {"t": "Les règles", "s": "Comment le faire", "h": "<p>Si tu coupes par une prière, recommence par une autre en revenant au début.</p><p>Des phrases courtes et importantes sont permises à condition, toutefois, de répéter la partie oubliée.</p><p>Si après un moment aussi long soit-il, on se souvient d’un Zikr*** qu’on devait faire, on le fait tout seul mais entièrement.</p><p>Mais, si on veut, on peut y ajouter d’autres actes de dévotion.</p><p>Purifie-toi et tourne-toi vers l’est en observant une position aussi adéquate que possible; prends soin de te débarrasser de tout ce qui peut te gêner dans cette position; détourne-toi de tout ce qui peut t’empêcher d’épouser avec foi la Tradition des bienheureux.</p><p>Invoque ton Cheikh pour demander grâce à celui qui a le pouvoir de grâce. Donne-lui le salut.</p><p class=\"wm-notes\">*** Le Cheikh a fini par recommander le wird dit de Ma’houz.</p>"}, {"t": "Les conditions", "s": "Pour une invocation parfaite", "h": "<p>Ses conditions sont : la psalmodie du Coran selon le pouvoir et l’opportunité.</p><p>Dix quarts pour dix génuflexions nécessaires à suivre la prière de l’Hicha (la dernière des cinq prières quotidiennes).</p><p>C’est là le minimum, celui qui y ajoute sera récompensé.</p><p>Celui qui mémorise le Coran par coeur doit le réciter en dix génuflexions surérogatoires chaque nuit après quoi il fera le Witr (trois génuflexions ou une seule).</p><p>Celui qui ne peut pour une cause quelconque faire la prière, qu’il récite ce qui lui est demandé.</p><p>Mais si tu dépasses l’heure, fais-la quand même car c’est un devoir comme le devoir de prière.</p><p>Sa science est un devoir aussi la maîtrise des règles de ses invocations (wirds) est ton devoir impérieux ; celui qui les ignore se doit de se renseigner auprès de ceux qui savent.</p><p>La prière en public est exigée seulement des hommes qui ne souffrent d’aucun mal.</p><p>Jeûne trois jours par mois. Notre Cheikh n’a pas rompu le lien.</p><p>Il faut le faire matin et soir.</p><p>Fréquente ceux qui obéissent à Dieu et au Prophète autant que tu peux le faire.</p><p>Romps avec les ignorants tant que tu peux; la rupture ici équivaut à un lien avec les hommes de raison.</p><p>Sois pieux et évite les grands péchés.</p><p>Sois ennemi de l’illicite et reste dans le domaine du bien.</p><p>Ne vois pas d’utilité dans ce mirage: l’amour et la célébrité.</p><p>L’utilité est lorsque nous atteignons celui qui est utile.</p><p>On ne peut y arriver en dehors de la voie du Prophète.</p><p>Que la prière de Dieu l’accompagne et que le coeur de celui qui implore soit purifié, Que la prière accompagne sa famille et ses compagnons aussi longtemps qu’un Cheikh fait du bien à un implorant.</p>"}, {"t": "La charte du wird mouride", "s": "Ce que le wird demande", "h": "<ul class=\"liste-m\"><li>Il est strictement interdit au détenteur de ce wird de délaisser la lecture du CORAN, il doit l’apprendre selon sa disposition.</li><li>Celui qui mémorise le CORAN doit nécessairement prier en nafila 12 raka’as (réciter 1 Rubuh sur chaque raka’a) ; ensuite faire le Chafa’a et le Witr. Toutefois s’il ne peut pas le faire il peut néanmoins continuer à faire le wird .</li><li>Quand à celui qui ne mémorise pas tout le CORAN, il peut réciter ce qui lui est disponible.</li><li>La prière à la mosquée est une obligation pour tout homme qui n’a pas d’empêchement*, surtout durant les heures pendant lesquelles on fait le wird.</li><li>Faire le wird après la prière de l’après-midi (takussâne**) et après celle du matin (Subh).</li><li>Apprendre ce dont tout musulman(e) majeur(e) doit savoir sur les règles de la Profession de foi en DIEU, la Purification, la Prière, et les autres piliers.</li><li>Se rapprocher des gens pieux, de ceux qui obéissent et s’abandonnent à DIEU.</li><li>S’abstenir de commettre tous les péchés graves*** pour la Face de DIEU, et se repentir auprès de LUI</li></ul><p class=\"wm-notes\">* Contrainte, cas de force majeure; en wolof : ngante<br>** Al Asr<br>*** Les péchés graves sont au nombre de vingt : la fatuité, l’orgueil, la jalousie, l’ostentation, le meurtre, le vol, la médisance, la calomnie, la jouissance de l’usure, la consommation d’alcool, détourner le bien d’un orphelin, le faux serment, le faux témoignage, la diffamation des femmes chastes, la fornication, la sodomie, repousser ses deux parents, fuir devant la marche de ceux dont les troupes sont des mécréants, dilapider le bien d’un musulman, l’abandon de la prière rituelle (obligatoire)</p>"}], "src": "Textes et pages du livret « Ma’houz, le wird mouride » (© 2013 www.serignesam.com), reproduits sans modification, avec l’autorisation de distribution gratuite du livret.", "khafif": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "akmal": [31, 32, 33, 34, 35, 36, 37, 38], "comptes": {"22": [{"n": 1, "x": 46.8, "y": 65.9}, {"n": 3, "x": 12.2, "y": 74.3}], "25": [{"n": 70, "x": 73.6, "y": 24.3}, {"n": 50, "x": 66.1, "y": 68.0}], "26": [{"n": 100, "x": 10.3, "y": 12.7}], "31": [{"n": 1, "x": 50.3, "y": 72.5}, {"n": 3, "x": 15.1, "y": 79.3}], "34": [{"n": 20, "x": 71.0, "y": 7.9}], "36": [{"n": 200, "x": 9.6, "y": 5.9}, {"n": 7, "x": 82.3, "y": 33.8}, {"n": 70, "x": 19.5, "y": 42.3}], "37": [{"n": 50, "x": 76.9, "y": 15.5}, {"n": 10, "x": 13.4, "y": 31.6}, {"n": 100, "x": 32.5, "y": 72.3}]}};
 let WMC={};try{WMC=JSON.parse(localStorage.getItem("djm-wm")||"{}");}catch(e){}
@@ -2709,7 +2821,7 @@ PAGES.confidentialite=()=>`${entete("t-mos","Infos","Politique de confidentialit
  </div>${pied()}`;
 PAGES["a-propos"]=()=>`${entete("t-mos","Infos","À propos de l'application","","","#parametres")}
  <div class="wrap stack texte-p" style="max-width:720px;gap:14px">
-  <div class="card stack centre" style="gap:10px"><img src="assets/logo_dahira.png" alt="Daara Jalibatoul Marahib" style="width:96px;margin:0 auto"><b style="font-size:1.15rem">Dahira Jalibatoul Marahib Touba Pikine</b><p class="muted" style="margin:0">Le site et l'application du Dahira : Coran, xassidas, Wird Mahfouz, heures de prière, programme des activités et Grande Ziar.</p></div>
+  <div class="card stack centre" style="gap:10px"><img src="assets/logo_dahira.png" alt="Daara Jalibatoul Marahib" style="width:96px;margin:0 auto"><b style="font-size:1.15rem">Dahira Jalibatoul Marahib Touba Pikine</b><p style="margin:0">${MISSION_D}</p><p class="muted" style="margin:0">Le site et l'application du Dahira : Coran, xassidas, Wird Mahfouz, heures de prière, programme des activités et Grande Ziar.</p></div>
   <div class="card stack"><b>Réalisation</b><p>Commission Digitale du Dahira · MaraXib Digital.</p><img src="assets/logo_maraxib_blanc.png" alt="MaraXib Digital" style="width:64px"></div>
   ${ligneP("partage","Partager l'application","Envoyer le lien à un proche",'onclick="partageApp()"')}
  </div>${pied()}`;
@@ -2838,18 +2950,19 @@ function route(){
   else if(/^juz-\d+$/.test(h)){html=pageJuz(+h.split("-")[1]);page="coran";}
   else if(/^jang-(jawhar|sighar|shubban)(-\d+)?$/.test(h)){const q=h.split("-");html=pageBK(q[1],+(q[2]||0));page="kaggu";}
   else if(/^xassida-[a-z0-9-]+$/.test(h)){const m=h.match(/^xassida-([a-z0-9-]+?)(?:-p(\d+))?$/);html=pageXassida(m[1],+(m[2]||1));page="xassidas";}
+  else if(/^lire-[a-z-]+-\d+$/.test(h)){const m=h.match(/^lire-([a-z-]+)-(\d+)$/);html=pageArticle(m[1],+m[2]);page="dahira";}
   else if(/^mouridisme(-[a-z-]+)?$/.test(h)){html=pageMouridisme(h.slice(11));page="dahira";}
   else if(pageK()){html=pageListe(pageK());const L=LISTES[pageK()];page=L&&L.qr?"ecouter":"medias";}
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  const actif={recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",coran:"kaggu",xassidas:"kaggu",podcast:"medias",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
+  const actif={recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",coran:"kaggu",xassidas:"kaggu",podcast:"medias",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico(k==="ecouter"?"casque":k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,0);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
-  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels",wird:"Mon Wird",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
+  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels",wird:"Mon Wird",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page])+" · ")+"Dahira Jalibatoul Marahib";
 }
 $("#btnReglages").innerHTML=ico("reglages",20);
