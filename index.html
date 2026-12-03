@@ -486,6 +486,23 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .lire-nav a.sv{text-align:right} .lire-nav small{color:var(--or);font-size:.74rem} .lire-nav b{font-size:.9rem;line-height:1.3}
 .pied-n{font-size:1.05rem} .pied-m{margin:0;max-width:44ch;font-size:.86rem;line-height:1.55;color:var(--pale)}
 
+.ch-acc{padding-top:36px}.ch-acc .kurus{height:500px}
+.ch-reg{display:block;margin-top:12px;text-align:center;color:var(--or);font-weight:600;font-size:.88rem;text-decoration:none}
+.ec-acc{padding-top:36px}
+.ec-une{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 20px 22px;border-radius:26px;overflow:hidden;border:1px solid rgba(236,196,98,.35);box-shadow:0 18px 40px rgba(0,0,0,.35);background:linear-gradient(160deg,rgba(6,72,70,.88),rgba(3,38,40,.96)),url(assets/kaggu/coran_noir.jpg) center/cover}
+.ec-une h2{margin:0;font-size:1.65rem;line-height:1.2} .ec-une>p{margin:0;color:#CFE5E2;font-size:.92rem;line-height:1.55}
+.ec-rec{display:flex;gap:12px;overflow-x:auto;margin:6px -20px 0;padding:4px 20px 6px;scrollbar-width:none} .ec-rec::-webkit-scrollbar{display:none}
+.ec-r{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;padding:0;border:0;background:none;color:#CFE5E2;font:inherit;cursor:pointer}
+.ec-r .av{width:58px;height:58px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0B5B57;color:#F3D27A;font-weight:700;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.ec-r .av img{width:100%;height:100%;object-fit:cover} .ec-r small{font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.ec-r[aria-pressed="true"] .av{border-color:#F3D27A;transform:scale(1.06)} .ec-r[aria-pressed="true"] small{color:#F3D27A;font-weight:600}
+.ec-nom{margin:0;text-align:center;font-weight:600;color:#F3D27A}
+.ec-jeu{display:flex;flex-direction:column;gap:12px}
+.ec-jeu select{width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;font:600 1rem var(--f-ui)}
+.ec-jeu select option{color:#0A3B3C}
+.ec-play{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;border:0;border-radius:999px;background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39;font:700 1.2rem var(--f-ui);cursor:pointer;box-shadow:0 10px 24px rgba(217,169,62,.35)}
+.ec-vite{display:flex;flex-wrap:wrap;gap:8px}
+.ec-liens{display:flex;justify-content:space-between;gap:12px;margin-top:4px} .ec-liens a{color:var(--or);font-weight:600;font-size:.88rem;text-decoration:none}
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -1454,7 +1471,9 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  <nav class="tuiles" aria-label="Rubriques">${TUILES.map(([h,i,t])=>`<a class="tuile" href="${h}"><span class="ic">${ico(i,26)}</span>${t}</a>`).join("")}</nav>
  ${blocZiarAccueil()}
+ ${blocEcouteAccueil()}
  ${blocWirdAccueil()}
+ <div class="section ch-acc">${titreJour("chapelet","Mon chapelet","#wird")}${kurusHTML()}<a class="ch-reg" href="#wird">Nommer mon wird, objectif, son et perles</a></div>
  ${blocProgAccueil()}
  ${blocReprise()}
  ${banniereDim()}
@@ -1858,6 +1877,16 @@ PAGES.programme=()=>{const J=duJour(),m=new Date().getUTCHours()*60+new Date().g
    <div class="row" style="gap:8px"><button class="btn btn-doux" type="button" onclick="activeRappels()">${ico("reveil",16)} Activer les notifications</button><button class="btn btn-ligne" type="button" onclick="agendaP(this)">${ico("agenda",16)} Ajouter à mon agenda</button></div></div>
  </div>${pied()}`;};
 
+function kurusHTML(){const z=zCur(),T=tourW();setTimeout(()=>majWird(false),0);
+ return `<div class="kurus" id="kurus">
+   <div class="kz-fond"></div><div class="kz-voile"></div><div class="kz-arc"></div>
+   <div class="kz-haut">${listeZ().length>1?`<button class="kz-nav" type="button" aria-label="Wird précédent" onclick="navZ(-1)">‹</button>`:""}<span class="kz-pill">${esc(z.tl)}</span>${listeZ().length>1?`<button class="kz-nav" type="button" aria-label="Wird suivant" onclick="navZ(1)">›</button>`:""}</div>
+   ${z.libre?`<p class="kz-tl" style="font-size:1rem;font-weight:500;color:#CFE5E2">Faites votre wird, l'empreinte compte pour vous</p>`:z.fr?`<p class="kz-tl">${esc(z.fr)}</p>`:""}
+   <div class="kz-cpt" aria-live="polite"><b id="wN">00</b><small id="wTot"></small></div><small class="kz-tour" id="wT">Tour 1 · 0 / ${T}</small>
+   <svg class="kz-fil" viewBox="0 0 1400 200"><path d="${filPath()}" fill="none" stroke="#E2B04E" stroke-width="2" opacity=".85"/></svg>
+   <div class="perles" id="perles"></div>
+   <button class="kz-doigt" type="button" aria-label="Égrener une perle du chapelet" onpointerdown="perle(event)" onkeydown="perle(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></button>
+   <div class="kz-obj"><span class="anneau"><i id="wA"></i></span><small id="wO"></small></div></div>`;}
 PAGES.wird=()=>{const z=zCur(),T=tourW();
  setTimeout(()=>majWird(false),0);
  return `${entete("t-mos","Zikr","Mon Wird","Faites votre wird et comptez avec l'empreinte. Vous pouvez lui donner un nom et fixer un objectif.")}
@@ -1870,15 +1899,7 @@ PAGES.wird=()=>{const z=zCur(),T=tourW();
    <div class="champ"><label for="zFr">Note (facultatif)</label><input id="zFr"></div>
    <div class="champ"><label for="zObj">Objectif (nombre)</label><input id="zObj" inputmode="numeric" placeholder="100"></div>
    <button class="btn btn-or" type="submit">Enregistrer mon wird</button></form>
-  <div class="kurus" id="kurus">
-   <div class="kz-fond"></div><div class="kz-voile"></div><div class="kz-arc"></div>
-   <div class="kz-haut">${listeZ().length>1?`<button class="kz-nav" type="button" aria-label="Wird précédent" onclick="navZ(-1)">‹</button>`:""}<span class="kz-pill">${esc(z.tl)}</span>${listeZ().length>1?`<button class="kz-nav" type="button" aria-label="Wird suivant" onclick="navZ(1)">›</button>`:""}</div>
-   ${z.libre?`<p class="kz-tl" style="font-size:1rem;font-weight:500;color:#CFE5E2">Faites votre wird, l'empreinte compte pour vous</p>`:z.fr?`<p class="kz-tl">${esc(z.fr)}</p>`:""}
-   <div class="kz-cpt" aria-live="polite"><b id="wN">00</b><small id="wTot"></small></div><small class="kz-tour" id="wT">Tour 1 · 0 / ${T}</small>
-   <svg class="kz-fil" viewBox="0 0 1400 200"><path d="${filPath()}" fill="none" stroke="#E2B04E" stroke-width="2" opacity=".85"/></svg>
-   <div class="perles" id="perles"></div>
-   <button class="kz-doigt" type="button" aria-label="Égrener une perle du chapelet" onpointerdown="perle(event)" onkeydown="perle(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></button>
-   <div class="kz-obj"><span class="anneau"><i id="wA"></i></span><small id="wO"></small></div></div>
+  ${kurusHTML()}
   ${z.perso?`<p class="note" style="text-align:center;margin-top:-6px"><button class="lien-or" style="background:none;border:none;font:inherit;cursor:pointer" onclick="supprimeZ()">Retirer ce wird</button></p>`:""}
   <div class="stack" style="gap:8px"><span class="eyebrow">Objectif</span><div class="row" style="gap:6px">${[[33,"33"],[99,"99"],[100,"100"],[1000,"1 000"],[0,"Libre"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.obj===v}" onclick="objW(${v})">${l}</button>`).join("")}</div></div>
   <div class="stack" style="gap:8px"><span class="eyebrow">Son du chapelet</span><div class="row" style="gap:6px">${[["bois","Perles en bois"],["pierre","Perles en pierre"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="sonW('${v}')">${l}</button>`).join("")}<button class="chip" aria-pressed="${W.vib}" onclick="vibW()">${ico("vibre",16)} Vibration</button></div><a class="lien-or" href="#parametres" style="font-size:.85rem">Couleur des perles, volume et autres réglages →</a></div>
@@ -2321,6 +2342,19 @@ function noirX(h){if(!POLICE_X())return SANS_VOY(h);CV_X.font='40px "KFGQPC Wars
 const hemiX=h=>`<span>${esc(h)}</span>`;
 function encreX(r){r.querySelectorAll(".hx").forEach(e=>{const a=e.querySelector(".hx-r"),b=e.querySelector(".hx-n");if(a&&b)b.textContent=noirX(a.textContent);});}
 
+
+/* Accueil : écouter le Coran, en grand (récitateur + sourate + lecture) */
+const SOUR_A=[1,36,18,67,56,55];
+const blocEcouteAccueil=()=>`<div class="section ec-acc"><div class="ec-une">
+ <span class="eyebrow">Écouter le Coran</span><h2>Écoutez le Saint Coran</h2>
+ <p>${RECIT.length} récitateurs, les 114 sourates. La lecture continue quand vous changez de page.</p>
+ <div class="ec-rec" role="group" aria-label="Choisir le récitateur">${RECIT.map((o,i)=>`<button type="button" class="ec-r" aria-pressed="${i===recChoisi}" onclick="recAcc(${i})"><span class="av">${o.ph?`<img src="${o.ph}" alt="" loading="lazy">`:esc(initiales(o.n)||"Q")}</span><small>${esc(({basit:"Abdul Basit",frs_a:"Fares Abbad"})[o.c]||o.n.split(" ").slice(-1)[0])}</small></button>`).join("")}</div>
+ <p class="ec-nom" id="ecNom">${esc(RECIT[recChoisi].n)}</p>
+ <div class="ec-jeu"><select id="ecSour" aria-label="Choisir la sourate">${SOURATES.map(x=>`<option value="${x.n}">${x.n}. ${esc(x.nom)}</option>`).join("")}</select>
+  <button class="ec-play" type="button" onclick="ecouterSourate(+$('#ecSour').value)">${ico("play",26)}<span>Écouter</span></button></div>
+ <div class="ec-vite">${SOUR_A.map(n=>`<button type="button" class="chip" onclick="$('#ecSour').value=${n};ecouterSourate(${n})">${esc(SOURATES[n-1].nom)}</button>`).join("")}</div>
+ <div class="ec-liens"><a href="#coran-audio">Tous les récitateurs</a><a href="#ecouter">Xassidas et zikrs</a></div></div></div>`;
+function recAcc(i){recChoisi=i;try{localStorage.setItem("djm-recit",i)}catch(e){}document.querySelectorAll(".ec-r").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));const N=$("#ecNom");if(N)N.textContent=RECIT[i].n;}
 /* Accueil : Wird Mahfouz mis en avant */
 const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
  <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span><img src="assets/wird/titre_or.png" alt="Al Wirdoul Ma'houz" width="1458" height="735"><b>Wird Mahfouz</b><small>Al Khafif, Al Kamil et Al Khaatim, avec le chapelet intégré</small></span>
