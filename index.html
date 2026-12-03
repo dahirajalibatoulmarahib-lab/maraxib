@@ -61,23 +61,14 @@ p{margin:0}
 .pastille img{width:34px;height:34px}
 .brand b{font-size:.95rem;font-weight:600;display:block;line-height:1.15}
 .brand small{font-size:.64rem;color:var(--or);letter-spacing:.2em}
-/* Navigation : capsule verte vitrée, boutons ronds translucides, rubrique active en pilule blanche */
-.nav-haut{display:none;gap:6px;padding:5px;border-radius:999px;background:linear-gradient(180deg,rgba(18,128,108,.55),rgba(6,57,61,.55));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.nav-haut a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:.86rem;font-weight:500;padding:7px 15px 7px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.07);transition:background .25s,color .25s}
-.nav-haut a .ic-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12)}
-.nav-haut a:hover{background:rgba(255,255,255,.16)}
-.nav-haut a[aria-current="page"]{background:#fff;color:#06393D;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.nav-haut a[aria-current="page"] .ic-n{background:rgba(6,57,61,.08)}
-.nav-bas{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px;border-radius:34px;
- background:radial-gradient(120% 140% at 50% 0,rgba(22,140,116,.92),rgba(6,74,70,.94) 55%,rgba(4,46,46,.96));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
- border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
-.nav-bas a{flex:none;position:relative;height:46px;min-width:46px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:999px;color:#fff;text-decoration:none;font-size:.86rem;font-weight:600;
- background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .3s,color .3s,padding .3s}
-.nav-bas a span{display:none;white-space:nowrap}
-.nav-bas a[aria-current="page"]{flex:1 1 auto;max-width:150px;background:#fff;color:#06393D;border-color:#fff;padding:0 16px 0 14px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
-.nav-bas a[aria-current="page"] span{display:inline}
-.nav-bas a:active{transform:scale(.96)}
-main{padding-bottom:110px;min-height:70vh}
+.nav-haut{display:none;gap:4px}
+.nav-haut a{color:var(--doux);text-decoration:none;font-size:.88rem;font-weight:500;padding:10px 16px;border-radius:999px}
+.nav-haut a[aria-current="page"]{color:var(--or);background:rgba(236,196,98,.1)}
+.nav-bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(6,57,61,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--trait);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.nav-bas a{position:relative;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--doux);text-decoration:none;font-size:.68rem}
+.nav-bas a[aria-current="page"]{color:var(--or);font-weight:600}
+.nav-bas a[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:2px;background:var(--or)}
+main{padding-bottom:100px;min-height:70vh}
 @media (min-width:900px){.nav-haut{display:flex}.nav-bas{display:none}main{padding-bottom:30px}}
 
 /* Bandes plein écran */
@@ -177,7 +168,7 @@ main{padding-bottom:110px;min-height:70vh}
 .ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ecran .attente-direct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;background:linear-gradient(180deg,rgba(4,38,42,.6),rgba(4,38,42,.92)),url(assets/fond_coran.jpg) center/cover}
 /* Podcast */
-.mini{position:fixed;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:center;gap:12px;padding:8px 8px 10px;border-radius:16px;background:rgba(12,92,95,.97);border:1px solid var(--trait);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mini{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:center;gap:12px;padding:8px 8px 10px;border-radius:16px;background:rgba(12,92,95,.97);border:1px solid var(--trait);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mini[hidden]{display:none}
 .mini img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
 .mini a{flex:1;min-width:0;text-decoration:none;color:var(--perle)}
@@ -392,6 +383,13 @@ a.ligne:active{background:var(--verre)}
 .wm-chap .kz-fil{top:14px} .wm-chap .perles{top:14px}
 .wm-chap .perle{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.9) 0 6%,rgba(255,255,255,0) 22%),radial-gradient(circle at 42% 36%,#6FE0CF 0%,#17A391 40%,#0B5D5F 72%,#04302F 100%);box-shadow:inset -5px -7px 10px rgba(0,30,28,.55),inset 3px 3px 6px rgba(200,255,245,.35),0 8px 14px rgba(0,0,0,.45)}
 .wm-aide{margin:0;padding:0 14px max(10px,env(safe-area-inset-bottom));text-align:center;font-size:.72rem;color:rgba(255,255,255,.6)}
+
+/* Ziar : affiches du compte à rebours */
+.aff-z{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.aff-z::-webkit-scrollbar{display:none}
+.aff-z img{display:block;width:100%;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4);cursor:zoom-in}
+.jours-z .a-aff{cursor:pointer;box-shadow:inset 0 -3px 0 var(--or)}
+
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -1098,7 +1096,9 @@ const DAHIRAS = [
    programme:[["17h00","Mise en place"],["17h40","Prestations kourel"],["20h00","Waxtane"],["20h30","Niane"]],
    affiche:"assets/dahira/dahira_dimanche_2026-11-22.jpg",video:"assets/dahira/resume_2026-11-22.mp4",couv:"assets/dahira/resume_2026-11-22.jpg"},
   {date:"2026-11-29", lieu:"Chez Soxna Mame Diarra Niang"},
-  {date:"2026-12-06", lieu:"Chez Dieuwrigne Astou Ndoye"},
+  {date:"2026-12-06", titre:"Réunion générale", lieu:"Chez Dieuwrine Omar Ndiaye", repere:"Pikine, en face centre BA", heure:"17h00",
+   programme:[["17h00","Mise en place"],["17h30","Prestations kourel"],["18h00","Waxtane"],["20h30","Niane"]],
+   affiche:"assets/dahira/reunion_generale_2026-12-06.jpg"},
   {date:"2026-12-13", lieu:"Chez Dieuwrine Abdou Niane"},
   {date:"2026-12-20", titre:"Réunion de préparation de la Ziar", lieu:""},
   {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"}
@@ -1295,7 +1295,7 @@ const cadre=u=>`<iframe src="${u}" title="Lecteur vidéo" allow="autoplay; encry
 function ouvrirDirect(){arreteSons();const u=urlDirect();
   modale("Le direct MaraXib",`<div class="ecran">${(!TEST&&u)?cadre(u):attente("DIRECT 24H/24","Le direct se lira ici, sans quitter le site","Il s'affichera dès la mise en ligne du site et le lancement du direct sur YouTube.")}</div>`,`<a class="btn btn-ligne" href="${YT}/live">Ouvrir sur YouTube</a>`);}
 function voirAffiche(){const r=rdv();if(!r.affiche)return;
-  modale("Dahira Dimanche · "+r.date,`<img src="${r.affiche}" alt="Affiche du Dahira Dimanche du ${r.date}" style="width:100%;max-height:72vh;object-fit:contain;border-radius:12px">`,`<button class="btn btn-or" type="button" onclick="telecharger('${r.affiche}','dahira_dimanche_${r.iso}.jpg',this)">Télécharger l'affiche</button>`);}
+  modale((r.titre||"Dahira Dimanche")+" · "+r.date,`<img src="${r.affiche}" alt="Affiche : ${esc(r.titre||"Dahira Dimanche")} du ${r.date}" style="width:100%;max-height:72vh;object-fit:contain;border-radius:12px">`,`<button class="btn btn-or" type="button" onclick="telecharger('${r.affiche}','dahira_dimanche_${r.iso}.jpg',this)">Télécharger l'affiche</button>`);}
 async function telecharger(url,nom,btn){
   let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads");}catch(e){}
   if(dl){if(btn)btn.disabled=true;try{const r=await fetch(url);const bl=await r.blob();await dl.save({filename:nom,data:bl});toast("Fichier enregistré");}
@@ -1564,7 +1564,17 @@ function supprimeZ(){const z=zCur();if(!z.perso)return;W.perso=W.perso.filter(x=
 const ZIAR={date:Date.UTC(2026,11,26),jourTxt:"Samedi 26 décembre 2026",lieu:"Touba Darou Minam",
  tels:["+221 77 147 79 98","+221 78 824 51 97"],
  fr:"Rends-toi auprès de celui à qui tu voues ton amour, quelle que soit la distance qui te sépare de ses demeures et les obstacles.",
- videos:{} /* vidéos quotidiennes du compte à rebours : { 20:"assets/ziar/j-20.mp4", … } */};
+ videos:{} /* vidéos quotidiennes du compte à rebours : { 20:"assets/ziar/j-20.mp4", … } */,
+ /* affiches du compte à rebours, par jour J- (chaque jour s'affiche à sa date) */
+ affiches:{23:["assets/ziar/j23_1.webp","assets/ziar/j23_2.webp"],22:["assets/ziar/j22_1.webp","assets/ziar/j22_2.webp"]}};
+/* Affiche à montrer : celle du jour, sinon la plus récente déjà passée (jamais une affiche des jours à venir) */
+const affZJ=()=>{const j=ziarJ();const ks=Object.keys(ZIAR.affiches).map(Number).filter(k=>k>=j).sort((a,b)=>a-b);return ks.length?ks[0]:null;};
+function affZHTML(k){const L=(k!=null&&ZIAR.affiches[k])||[];if(!L.length)return `<div id="affZ"></div>`;
+ return `<div class="stack" id="affZ" style="gap:10px"><span class="eyebrow">${k===ziarJ()?"Les affiches du jour":"Les affiches"} · J-${k}</span>
+  <div class="aff-z">${L.map((src,i)=>`<img src="${src}" alt="Affiche de la Grande Ziar, J-${k}, ${i+1} sur ${L.length}" width="1080" height="1350" ${i?'loading="lazy"':""} onclick="voirAffZ('${src}',${k})">`).join("")}</div>
+  ${L.length>1?`<p class="note centre" style="margin:0">Glissez pour voir les ${L.length} affiches · touchez pour agrandir</p>`:""}</div>`;}
+function montreAffZ(k){const e=$("#affZ");if(e){e.outerHTML=affZHTML(k);$("#affZ").scrollIntoView({behavior:"smooth",block:"start"});}}
+function voirAffZ(src,k){modale("Grande Ziar · J-"+k,`<img src="${src}" alt="Affiche de la Grande Ziar, J-${k}" style="width:100%;max-height:72vh;object-fit:contain;border-radius:12px">`,`<button class="btn btn-or" type="button" onclick="telecharger('${src}','grande_ziar_J-${k}_'+'${src}'.split('/').pop(),this)">Télécharger</button>`);}
 const MOIS_C=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const ziarJ=()=>Math.round((ZIAR.date-aujUTC())/864e5);
 const ziarLib=j=>j>0?"J-"+j:j===0?"Jour J":"";
@@ -1574,7 +1584,8 @@ function blocZiarAccueil(){const j=ziarJ();if(j<-1)return "";
   <span class="mid"><small class="eyebrow">Grande Ziar 2026</small><b>${j>0?"Samedi 26 décembre · "+ZIAR.lieu:j===0?"C'est aujourd'hui, à "+ZIAR.lieu:"Qu'Allah accepte notre Ziar"}</b><small class="muted">Auprès du Khalife Général des Mourides</small></span>${chev()}</span></a>`;}
 function joursZiarHTML(){const j0=ziarJ(),deb=Math.max(30,j0),out=[];
  for(let k=deb;k>=0;k--){const t=new Date(ZIAR.date-k*864e5),cls=k===j0?"auj":k>j0?"passe":k===0?"jj":"";
-  out.push(`<span class="${cls}" ${k===j0?'id="zAuj"':""}><b>${k?"J-"+k:"J"}</b>${t.getUTCDate()} ${MOIS_C[t.getUTCMonth()]}${ZIAR.videos[k]?ico("play",12):""}</span>`);}
+  const af=ZIAR.affiches[k]&&k>=j0;
+  out.push(`<span class="${cls}${af?" a-aff":""}" ${k===j0?'id="zAuj"':""} ${af?`role="button" tabindex="0" onclick="montreAffZ(${k})"`:""}><b>${k?"J-"+k:"J"}</b>${t.getUTCDate()} ${MOIS_C[t.getUTCMonth()]}${ZIAR.videos[k]?ico("play",12):""}</span>`);}
  return out.join("");}
 function majZiar(){const e=$("#zReb");if(!e)return;let r=Math.max(0,ZIAR.date-Date.now());const d=Math.floor(r/864e5);r%=864e5;
  const v=[d,Math.floor(r/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];e.querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0"));}
@@ -1598,6 +1609,7 @@ PAGES.ziar=()=>{const j=ziarJ();
    <div class="jm" style="min-width:140px;padding:14px 18px"><b style="font-size:3rem">${j>0?"J-"+j:j===0?"Jour J":"✓"}</b><small>${j>0?ZIAR.jourTxt:"Qu'Allah l'accepte"}</small></div>
    ${j>0?`<div class="rebours" id="zReb" style="width:100%"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
   </div>
+  ${affZHTML(affZJ())}
   <div class="card stack" style="gap:12px">
    <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("agenda",20)}</span><span><b>${ZIAR.jourTxt}</b><br><small class="muted">Grande Ziar, édition 2026</small></span></div>
    <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("lieu",20)}</span><span><b>${ZIAR.lieu}</b><br><small class="muted">Auprès du Khalife Général des Mourides</small></span></div>
@@ -2099,7 +2111,7 @@ const barreImg=(href,img,haut,bas,cls="")=>`<a class="barre-l barre-img ${cls}" 
 PAGES.dahira=()=>{const j=ziarJ();return `<div class="mono">
  <section class="tete-k"><div class="wrap"><h1>Notre Dahira</h1><p class="muted" style="margin:-6px 0 0">Dahira Jalibatoul Marahib Touba Pikine</p><div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div></div></section>
  <div class="wrap">
- ${j>=0?`<div class="section" style="padding-top:16px">${barreImg("#ziar","assets/ziar/affiche.jpg",`Grande Ziar 2026 · ${j>0?"J-"+j:"aujourd'hui"}`,"Samedi 26 décembre · Touba Darou Minam","barre-ziar")}</div>`:""}
+ ${j>=0?`<div class="section" style="padding-top:16px">${barreImg("#ziar",(ZIAR.affiches[affZJ()]||["assets/ziar/affiche.jpg"])[0],`Grande Ziar 2026 · ${j>0?"J-"+j:"aujourd'hui"}`,"Samedi 26 décembre · Touba Darou Minam","barre-ziar")}</div>`:""}
  <div class="section bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme")}${dernierResume()}</div>
  <div class="section">${blocJangu()}</div>
  <div class="section bloc-j">${titreJour("etoile","Le saviez-vous ?","")}<p class="muted" style="margin:-4px 0 12px">Chaque jour, une page de notre histoire, dans l'ordre.</p>${svDuJour()}</div>
@@ -2682,8 +2694,8 @@ function route(){
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
   const actif={recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",coran:"kaggu",xassidas:"kaggu",podcast:"medias",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","wird-khafif":"accueil","wird-kamil":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
-  $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" aria-label="${l}" ${k===actif?'aria-current="page"':""}>${ico(k==="ecouter"?"casque":k,21)}<span>${l}</span></a>`).join("");
-  $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}><span class="ic-n">${ico(k==="ecouter"?"casque":k,16)}</span>${l}</a>`).join("");
+  $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico(k==="ecouter"?"casque":k,22)}<span>${l}</span></a>`).join("");
+  $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,0);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
