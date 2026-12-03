@@ -517,6 +517,20 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .wz{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:18px;border:1px solid var(--ligne);background:rgba(255,255,255,.05);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .wz .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px} .wz b{font-size:1.05rem} .wz small{color:var(--doux)}
 .wz-n{flex:none;min-width:56px;height:56px;padding:0 8px;border-radius:16px;display:grid;place-items:center;background:#0B5B57;color:#F3D27A;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.tuiles.t-ligne{display:flex;grid-template-columns:none;gap:8px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 4px;scroll-snap-type:x proximity;scroll-padding-left:20px;scrollbar-width:none}
+.t-ligne::-webkit-scrollbar{display:none}
+.tuiles.t-ligne .tuile{flex:none;width:72px;min-height:76px;padding:8px 2px;font-size:.7rem;scroll-snap-align:start}
+.ziar-fin{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 14px;border-radius:16px;text-decoration:none;color:var(--perle);border:1px solid rgba(236,196,98,.45);background:linear-gradient(100deg,#0B5157,#05343A)}
+.ziar-fin .jm{flex:none;min-width:58px;height:40px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39}
+.ziar-fin .jm b{font-size:1.15rem;font-weight:800}
+.ziar-fin .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px} .ziar-fin .mid b{font-size:.95rem} .ziar-fin .mid small{color:#CFE5E2;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mods-acc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mod-c{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--perle);background:var(--carte);border:1px solid var(--ligne)}
+.mod-img{position:relative;display:block;aspect-ratio:4/3;background-size:cover;background-position:center}
+.mod-play{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39}
+.mod-ch{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#0E6B64,#04302F)} .mod-ch svg{width:78%;height:auto}
+.mod-t{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px} .mod-t b{font-size:.95rem} .mod-t small{font-size:.74rem;color:var(--doux)}
+.lettre-g{margin:18px 0 8px;color:var(--or);font-weight:700;font-size:.9rem}
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -1439,7 +1453,7 @@ async function telecharger(url,nom,btn){
 }
 const vid=(img,eb,t,href=YT)=>`<a class="vid" href="${href}"><img src="assets/img/${img}.jpg" alt="" loading="lazy"><span class="eyebrow" style="font-size:.64rem">${eb}</span><b>${t}</b></a>`;
 const tete=(eb,t,lien)=>`<div class="tj tete-m"><span class="tj-badge" aria-hidden="true">${FOND_BADGE}<span class="ic">${ico("etoile",20)}</span></span><h2>${t}</h2>${lien?`<span class="tete-lien">${lien}</span>`:""}</div>`;
-const entete=(cls,eb,t,sous,extra="",retour="")=>`<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or">← ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Écouter","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Kaggu","#medias":"Médias","#podcast":"Podcast","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#wird":"Wird","#mes-wirds":"Mes wirds","#wird-mahfouz":"Wird Mahfouz","#xassidas":"Xassidas","#jang":"Apprendre","#coran-audio":"Écouter le Coran"})[retour]||"Retour"}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1>${sous?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;
+const entete=(cls,eb,t,sous,extra="",retour="")=>`<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or">← ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Écouter","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Kaggu","#medias":"Médias","#podcast":"Podcast","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#wird":"Chapelet","#mes-wirds":"Mes zikrs","#wird-mahfouz":"Wird Mahfouz","#xassidas":"Xassidas","#jang":"Apprendre","#coran-audio":"Écouter le Coran"})[retour]||"Retour"}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1>${sous?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;
 const pied=(acc)=>`<footer><div class="wrap stack"><img src="assets/logo_maraxib_blanc.png" alt="MaraXib Digital" style="width:58px">
  <b class="pied-n">Dahira Jalibatoul Marahib</b><p class="pied-m">${MISSION_D}</p>
  <p class="muted">Commission Digitale du Dahira Jalibatoul Marahib Touba Pikine</p>
@@ -1472,7 +1486,11 @@ function blocPriereApp(){
    <div class="puces">${HORAIRES.liste.map(([n,h])=>`<a href="#horaires" class="pc ${n===p.n?"now":""}"><small>${n}</small><b>${hFr(h)}</b></a>`).join("")}</div>
   </div></section>`;
 }
-const TUILES=[["#coran","coran","Coran"],["#ecouter","casque","Écouter"],["#xassidas","xassidas","Xassidas"],["#wird","chapelet","Wird"],["#podcast","casque","Podcast"],["#medias","direct","Direct"],["#dahira","dahira","Dahira"],["#plus","grille","Plus"]];
+const CHAPELET_SVG=(()=>{let c="";const N=33,cx=100,cy=70,rx=62,ry=50;for(let i=0;i<N;i++){const t=Math.PI/2+(i+.5)/N*2*Math.PI,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t);if(Math.abs(Math.cos(t))<.09&&Math.sin(t)>0)continue;c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6" fill="url(#gP)"/>`;}
+ [0,1,2].forEach(k=>c+=`<circle cx="100" cy="${(128+k*12).toFixed(1)}" r="${k===0?7.5:5.6}" fill="url(#gP)"/>`);
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gP" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#B9FFF3"/><stop offset=".45" stop-color="#22B3A1"/><stop offset="1" stop-color="#04302F"/></radialGradient><linearGradient id="gG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F3D27A"/><stop offset="1" stop-color="#A87A1E"/></linearGradient></defs>
+ <path d="M100 162 L86 196 L114 196 Z" fill="url(#gG)"/><circle cx="100" cy="162" r="6" fill="#E9C46A"/>${c}</svg>`;})();
+const TUILES=[["#coran","coran","Coran"],["#ecouter","casque","Écouter"],["#xassidas","xassidas","Xassidas"],["#wird","chapelet","Chapelet"],["#podcast","casque","Podcast"],["#medias","direct","Direct"],["#dahira","dahira","Dahira"],["#plus","grille","Plus"]];
 function banniereDim(){
   const r=rdv();
   return `<div class="banniere"><div class="txt">${r.titre?`<span class="eyebrow">${esc(r.titre)}</span>`:`<img class="sig" src="assets/signature_dimanche.png" alt="Dahira Dimanche">`}
@@ -1483,26 +1501,26 @@ function banniereDim(){
 }
 PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
- <nav class="tuiles" aria-label="Rubriques">${TUILES.map(([h,i,t])=>`<a class="tuile" href="${h}"><span class="ic">${ico(i,26)}</span>${t}</a>`).join("")}</nav>
+ <nav class="tuiles t-ligne" aria-label="Rubriques">${TUILES.map(([h,i,t])=>`<a class="tuile" href="${h}"><span class="ic">${ico(i,24)}</span>${t}</a>`).join("")}</nav>
  ${blocZiarAccueil()}
- ${blocEcouteAccueil()}
- ${blocWirdAccueil()}
- <div class="section ch-acc">${titreJour("chapelet","Mon chapelet","#chapelet")}${kurusHTML()}<a class="ch-reg" href="#mes-wirds">Choisir ou ajouter un wird</a></div>
- ${blocProgAccueil()}
- ${blocReprise()}
- ${banniereDim()}
+ <div class="mods-acc">
+  <a class="mod-c" href="#coran-audio"><span class="mod-img" style="background-image:linear-gradient(180deg,rgba(4,38,42,0) 40%,rgba(4,38,42,.85)),url(assets/kaggu/coran_noir.jpg)"><span class="mod-play">${ico("play",20)}</span></span><span class="mod-t"><b>Écouter le Coran</b><small>${RECIT.length} récitateurs</small></span></a>
+  <a class="mod-c" href="#wird"><span class="mod-img mod-ch">${CHAPELET_SVG}</span><span class="mod-t"><b>Chapelet</b><small>Wird Mahfouz et vos zikrs</small></span></a>
+ </div>
 </div>
-<div class="wrap section" style="padding-top:22px">${blocVerset()}</div>
-<div class="wrap section" style="padding-top:20px">${blocBayit()}</div>
-<div class="wrap section etroit" style="padding-top:10px">${titreJour("direct","Direct 24h/24","#medias")}
+<div class="wrap section" style="padding-top:34px">${blocVerset()}</div>
+<div class="wrap section" style="padding-top:34px">${blocBayit()}</div>
+<div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
+<div class="wrap section etroit" style="padding-top:34px">${titreJour("direct","Direct 24h/24","#medias")}
  ${blocDirect()}</div>
-<div class="wrap section" style="padding-top:10px">${blocNdigel()}</div>
-<div class="wrap section" style="padding-top:10px"><div class="bloc-j">${titreJour("dahira","Rejoindre le Dahira","#rejoindre")}<p class="fr-j">Une communauté vivante, ouverte à tous : formation, khidma, solidarité et fraternité autour de l'héritage de Serigne Touba.</p>
+<div class="wrap section stack" style="padding-top:34px;gap:12px">${blocProgAccueil()}${blocReprise()}</div>
+<div class="wrap section" style="padding-top:34px">${blocNdigel()}</div>
+<div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("dahira","Rejoindre le Dahira","#rejoindre")}<p class="fr-j">Une communauté vivante, ouverte à tous : formation, khidma, solidarité et fraternité autour de l'héritage de Serigne Touba.</p>
  ${barreL("#rejoindre","Baye Fall et Yaye Fall","Je m'inscris au Dahira")}</div></div>
 </div>${pied(true)}`;
 
 PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird-mahfouz","chapelet","Wird Mahfouz","Al Khafif, Al Kamil et Al Khaatim, avec compteurs"],["#wird","chapelet","Mon Wird","Chapelet et objectif du jour, matin et soir"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#medias","direct","Direct 24h/24","Xassidas et Coran sur YouTube"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+ <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#medias","direct","Direct 24h/24","Xassidas et Coran sur YouTube"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -1612,7 +1630,7 @@ function blocReprise(){if(!LU)return "";return `<a class="card acc-prog" href="$
 
 /* Mon Wird : zikr personnalisé et chapelet (texte arabe tiré du Coran, édition Tanzil) */
 const ZAR={"tahlil": "لَآ إِلَـٰهَ إِلَّا ٱللَّهُ", "tasbih": "سُبْحَـٰنَ ٱللَّهِ", "tahmid": "ٱلْحَمْدُ لِلَّهِ"};
-const ZIKRS=[{id:"libre",tl:"Mon wird",libre:true}];
+const ZIKRS=[{id:"libre",tl:"Zikr libre",libre:true}];
 let W={cur:"libre",obj:100,son:"bois",vib:true,vol:70,fin:true,perleM:"bois",perleC:"turquoise",perso:[],n:{},jours:{},ses:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-wird")||"null");if(x)W={...W,...x};}catch(e){}
 const sauveW=()=>{try{localStorage.setItem("djm-wird",JSON.stringify(W));}catch(e){}};
@@ -1697,7 +1715,7 @@ function resetW(b){if(Date.now()-resetArme>3000){resetArme=Date.now();b.classLis
  resetArme=0;b.classList.remove("arme");W.n[W.cur]=0;sauveW();majWird(false);toast("Compteur remis à zéro");}
 function nouveauZ(){const f=$("#wForm");f.classList.toggle("ouvert");if(f.classList.contains("ouvert"))$("#zTl").focus();}
 function creeZ(ev){ev.preventDefault();const tl=$("#zTl").value.trim(),fr=$("#zFr").value.trim(),o=parseInt($("#zObj").value)||0;
- if(!tl){toast("Écrivez le nom de votre wird");return;}
+ if(!tl){toast("Écrivez le nom de votre zikr");return;}
  const z={id:"p"+Date.now(),tl,fr,perso:true};W.perso.push(z);W.cur=z.id;if(o>0)W.obj=o;sauveW();location.hash="#chapelet";}
 function supprimeZ(){const z=zCur();if(!z.perso)return;W.perso=W.perso.filter(x=>x.id!==z.id);delete W.n[z.id];W.cur="libre";sauveW();location.hash="#mes-wirds";}
 
@@ -1739,9 +1757,8 @@ const MOIS_C=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.
 const ziarJ=()=>Math.round((ZIAR.date-aujUTC())/864e5);
 const ziarLib=j=>j>0?"J-"+j:j===0?"Jour J":"";
 function blocZiarAccueil(){const j=ziarJ();if(j<-1)return "";
- return `<a class="ziar-carte" href="#ziar"><img class="barre" src="assets/ziar/barre.webp" alt="Grande Ziar 2026 du Daara Jalibatoul Marahib Touba Pikine, 26 décembre 2026" width="1600" height="320">
-  <span class="bas"><span class="jm"><b>${j>0?"J-"+j:j===0?"J":"✓"}</b><small>${j>0?(j>1?"jours":"jour"):j===0?"Aujourd'hui":"Accomplie"}</small></span>
-  <span class="mid"><small class="eyebrow">Grande Ziar 2026</small><b>${j>0?"Samedi 26 décembre · "+ZIAR.lieu:j===0?"C'est aujourd'hui, à "+ZIAR.lieu:"Qu'Allah accepte notre Ziar"}</b><small class="muted">Auprès du Khalife Général des Mourides</small></span>${chev()}</span></a>`;}
+ return `<a class="ziar-fin" href="#ziar"><span class="jm"><b>${j>0?"J-"+j:j===0?"J":"✓"}</b></span>
+  <span class="mid"><b>Grande Ziar 2026</b><small>${j>0?"Samedi 26 décembre · "+ZIAR.lieu:j===0?"C'est aujourd'hui, à "+ZIAR.lieu:"Qu'Allah accepte notre Ziar"}</small></span>${chev()}</a>`;}
 function joursZiarHTML(){const j0=ziarJ(),deb=Math.max(30,j0),out=[];
  for(let k=deb;k>=0;k--){const t=new Date(ZIAR.date-k*864e5),cls=k===j0?"auj":k>j0?"passe":k===0?"jj":"";
   const af=ZIAR.affiches[k]&&k>=j0;
@@ -1902,24 +1919,24 @@ function kurusHTML(){const z=zCur(),T=tourW();setTimeout(()=>majWird(false),0);
    <button class="kz-doigt" type="button" aria-label="Égrener une perle du chapelet" onpointerdown="perle(event)" onkeydown="perle(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></button>
    <button class="kz-raz" type="button" aria-label="Remettre le compteur à zéro" onclick="resetW(this)">${ico("reset",20)}<small>Zéro</small></button><div class="kz-obj"><span class="anneau"><i id="wA"></i></span><small id="wO"></small></div></div>`;}
 const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}<span>Étape ${n} sur 3 · ${t}</span></div>`;
-PAGES.wird=()=>`${entete("t-mos","Wird","Choisissez votre wird","")}
- <div class="wrap stack" style="gap:18px">${etapeW(1,"Le wird")}
+PAGES.wird=()=>`${entete("t-mos","Chapelet","Choisissez votre zikr","")}
+ <div class="wrap stack" style="gap:18px">${etapeW(1,"Le zikr")}
   <a class="wch wch-m" href="#wird-mahfouz"><img src="assets/wird/titre_or.png" alt="Al Wirdoul Ma'houz" width="1458" height="735"><span class="mid"><b>Wird Mahfouz</b><small>Le wird de Serigne Touba : Al Khafif, Al Kamil et Al Khaatim, avec le chapelet intégré</small></span><span class="wch-go">Choisir ${chev()}</span></a>
-  <a class="wch" href="#mes-wirds"><span class="wch-ic">${ico("chapelet",34)}</span><span class="mid"><b>Mes wirds</b><small>Choisissez un de vos wirds ou ajoutez-en un, puis comptez avec le chapelet</small></span><span class="wch-go">Choisir ${chev()}</span></a>
+  <a class="wch" href="#mes-wirds"><span class="wch-ic">${ico("chapelet",34)}</span><span class="mid"><b>Mes zikrs personnels</b><small>Choisissez un de vos zikrs ou ajoutez-en un, puis comptez avec le chapelet</small></span><span class="wch-go">Choisir ${chev()}</span></a>
  </div>${pied()}`;
 function allerZ(id){W.cur=id;sauveW();location.hash="#chapelet";}
-PAGES["mes-wirds"]=()=>`${entete("t-mos","Wird · Mes wirds","Choisissez votre wird","","","#wird")}
- <div class="wrap stack" style="gap:14px">${etapeW(2,"Mes wirds")}
-  ${listeZ().map(z=>`<button class="wz" type="button" onclick="allerZ('${z.id}')"><span class="wz-n">${pad2(W.n[z.id]||0)}</span><span class="mid"><b>${esc(z.tl)}</b><small>${z.libre?"Comptez librement, sans nom":z.fr?esc(z.fr):"Mon wird"}</small></span>${chev()}</button>`).join("")}
-  <button class="btn btn-or" type="button" onclick="nouveauZ()">+ Ajouter un wird</button>
+PAGES["mes-wirds"]=()=>`${entete("t-mos","Chapelet · Mes zikrs","Choisissez votre zikr","","","#wird")}
+ <div class="wrap stack" style="gap:14px">${etapeW(2,"Mes zikrs")}
+  ${listeZ().map(z=>`<button class="wz" type="button" onclick="allerZ('${z.id}')"><span class="wz-n">${pad2(W.n[z.id]||0)}</span><span class="mid"><b>${esc(z.tl)}</b><small>${z.libre?"Comptez librement, sans nom":z.fr?esc(z.fr):"Mon zikr"}</small></span>${chev()}</button>`).join("")}
+  <button class="btn btn-or" type="button" onclick="nouveauZ()">+ Ajouter un zikr</button>
   <form class="card stack wform" id="wForm" onsubmit="creeZ(event)">
-   <div class="champ"><label for="zTl">Nom de votre wird *</label><input id="zTl" placeholder="Le wird que vous faites"></div>
+   <div class="champ"><label for="zTl">Nom de votre zikr *</label><input id="zTl" placeholder="Le zikr que vous faites"></div>
    <div class="champ"><label for="zFr">Note (facultatif)</label><input id="zFr"></div>
    <div class="champ"><label for="zObj">Objectif (nombre)</label><input id="zObj" inputmode="numeric" placeholder="100"></div>
    <button class="btn btn-or" type="submit">Enregistrer et commencer</button></form>
  </div>${pied()}`;
 PAGES.chapelet=()=>{const z=zCur();
- return `${entete("t-mos","Wird · "+esc(z.tl),"Mon chapelet","","","#mes-wirds")}
+ return `${entete("t-mos","Chapelet · "+esc(z.tl),"Mon chapelet","","","#mes-wirds")}
  <div class="wrap stack wird" style="gap:16px">${etapeW(3,"Le chapelet")}
   ${kurusHTML()}
   ${objHTML()}
@@ -1927,7 +1944,7 @@ PAGES.chapelet=()=>{const z=zCur();
   <div class="stack" style="gap:8px"><span class="eyebrow">Son du chapelet</span><div class="row" style="gap:6px">${[["bois","Perles en bois"],["pierre","Perles en pierre"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="sonW('${v}')">${l}</button>`).join("")}<button class="chip" aria-pressed="${W.vib}" onclick="vibW()">${ico("vibre",16)} Vibration</button></div><a class="lien-or" href="#parametres" style="font-size:.85rem">Couleur des perles, volume et autres réglages →</a></div>
   <div class="card stack"><div class="row" style="justify-content:space-between"><span class="eyebrow">Ma semaine</span><span class="note">perles égrenées par jour</span></div><div class="semaine" id="wSem">${semaineHTML()}</div></div>
   <a class="btn btn-doux" href="#programme">${ico("reveil",16)} Programmer mes heures de zikr</a>
-  ${z.perso?`<button class="btn btn-ligne" type="button" onclick="supprimeZ()">Retirer ce wird</button>`:""}
+  ${z.perso?`<button class="btn btn-ligne" type="button" onclick="supprimeZ()">Retirer ce zikr</button>`:""}
  </div>${pied()}`;};
 
 PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"Horaires de prière",HORAIRES.periode)}
@@ -1979,9 +1996,9 @@ function listeKC(){const q=norm(fKC),t=fKC.trim();
  if(modeKC==="j"){let L=Array.from({length:30},(_,i)=>i+1);
   if(t){const num=/^\d+$/.test(t)?+t:0,S=SOURATES.filter(x=>norm(x.nom).includes(q)).map(x=>x.n);L=L.filter(j=>{if(num)return j===num;const [s1]=JUZ[j-1],[s2]=finJuz(j);return S.some(n=>n>=s1&&n<=s2);});}
   if(!CORAN)chargeCoran().then(()=>document.querySelectorAll("[data-j]").forEach(e=>e.textContent=motsJuz(+e.dataset.j))).catch(()=>{});
-  return L.length?`<div class="biblio2">${rayons(L,livreJ,"",dosParRang())}</div>`:`<p class="muted">Aucun juz ne correspond.</p>`;}
+  return L.length?`<div class="fine fine-2">${L.map(ligneJuz).join("")}</div>`:`<p class="muted">Aucun juz ne correspond.</p>`;}
  const L=SOURATES.filter(x=>!t||String(x.n)===t||norm(x.nom).includes(q));
- return L.length?`<div class="biblio2">${rayons(L,livreS,"",dosParRang())}</div>`:`<p class="muted">Aucune sourate ne correspond.</p>`;}
+ return L.length?`<div class="fine fine-2">${listeS(L)}</div>`:`<p class="muted">Aucune sourate ne correspond.</p>`;}
 const livreS=x=>`<a class="dos-c" href="#sourate-${x.n}" data-couv="assets/kaggu/coran_noir.jpg" aria-label="Sourate ${x.n}, ${esc(x.nom)}" title="${x.n}. ${esc(x.nom)}"><span class="dn">${x.n}</span><span class="dar arq" lang="ar">${x.ar}</span></a>`;
 function filtreKC(v){fKC=v;$("#listeKC").innerHTML=listeKC();}
 PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xam-xam yi"]];
@@ -1992,9 +2009,9 @@ PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xa
   <div id="listeKC">${listeKC()}</div>
   <a class="barre-l" href="#coran-audio" style="margin-top:16px"><span><small>Écouter le Coran</small><b>16 récitateurs, sourate par sourate</b></span>${chev()}</a>`;
  else if(ongletK==="xas")corps=`<div class="row" style="gap:8px;margin-bottom:12px"><a class="btn btn-doux btn-p" href="#recherche">${ico("loupe",16)} Rechercher un beuyit</a><a class="btn btn-ligne btn-p" href="#favoris">${ico("etoile",16)} Mes favoris</a></div><div class="champ-r" style="margin-bottom:14px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Nom ou premiers mots de la xassida" value="${esc(fXas)}" oninput="filtreXas(this.value)"></div><div id="listeX">${listeXas()}</div>`;
- else corps=`<div class="biblio2">${rayons(TEERE,livreT,"")}</div>
+ else corps=`<div class="fine">${TEERE.map(b=>`<a class="ligne" href="${b.h}"><span class="pic">${ico("livre",20)}</span><span class="mid"><b>${esc(b.fr)}</b><small>${esc(b.sous)}</small></span>${chev()}</a>`).join("")}</div>
   <p class="note" style="margin-top:12px">Les livres de Cheikh Ahmadou Bamba, leçon par leçon, et ses recommandations aux femmes.</p>`;
- return `<div class="env-biblio"><section class="tete-k"><div class="wrap"><h1>Kaggu</h1>
+ return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Kaggu</h1>
   <div class="onglets-k" role="tablist">${T.map(([k,l])=>`<button role="tab" aria-selected="${ongletK===k}" onclick="ongletKaggu('${k}')">${l}</button>`).join("")}</div></div></section>
   <div class="wrap" style="padding-top:18px">${corps}</div></div>${pied()}`;};
 PAGES.coran=()=>`${entete("t-coran","Kaggu · Le Coran intégral","Le Coran","114 sourates · 30 juz · 6 236 versets · arabe et français",
@@ -2026,7 +2043,7 @@ function listeJuz(){const q=norm(fJuz),t=fJuz.trim();let L=Array.from({length:30
  if(t){const num=/^\d+$/.test(t)?+t:0,S=SOURATES.filter(x=>norm(x.nom).includes(q)).map(x=>x.n);
   L=L.filter(j=>{if(num)return j===num;const [s1]=JUZ[j-1],[s2]=finJuz(j);return S.some(n=>n>=s1&&n<=s2);});}
  if(!CORAN)chargeCoran().then(()=>document.querySelectorAll("[data-j]").forEach(e=>e.textContent=motsJuz(+e.dataset.j))).catch(()=>{});
- return L.length?`<div class="biblio2">${rayons(L,livreJ,"",dosParRang())}</div>`:`<p class="muted" style="padding:20px 0">Aucun juz ne correspond.</p>`;}
+ return L.length?`<div class="fine fine-2">${L.map(ligneJuz).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucun juz ne correspond.</p>`;}
 function filtreJuz(v){fJuz=v;$("#listeJ").innerHTML=listeJuz();}
 const ligneJuz=j=>{const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);return `<a class="ligne" href="#juz-${j}"><span class="num">${j}</span><span class="mid"><b>Juz ${j}</b><small>${posTxt(s1,a1)} → ${posTxt(s2,a2)}</small></span>${chev()}</a>`;};
 let arSeulC=false;try{arSeulC=localStorage.getItem("djm-coran-ar")==="1";}catch(e){}
@@ -2186,7 +2203,7 @@ const TPL=["tpl0","tpl1","tpl2"];
 const livreX=x=>`<a class="livre-x" href="#xassida-${x.id}"><span class="couv-x ${TPL[KHASSAIDES.indexOf(x)%3]}"><span class="zone"><span class="ar-x" lang="ar" dir="rtl">${esc(x.a||"")}</span><i class="filet"></i><b>${esc(x.t)}</b><small>${x.nb} bayts</small></span></span></a>`;
 function listeXas(){const q=norm(fXas),L=KHASSAIDES.filter(x=>!q||norm(x.t).includes(q)||(x.a&&x.a.includes(fXas.trim()))),groupes={};
  L.forEach(x=>{const l=x.t.normalize("NFD")[0].toUpperCase();(groupes[l]=groupes[l]||[]).push(x);});
- return L.length?`<div class="biblio2">${Object.keys(groupes).sort().map(l=>rayons(groupes[l],livreX,l)).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucune xassida ne correspond.</p>`;}
+ return L.length?Object.keys(groupes).sort().map(l=>`<p class="lettre-g">${l}</p><div class="fine">${groupes[l].map(ligneXas).join("")}</div>`).join(""):`<p class="muted" style="padding:20px 0">Aucune xassida ne correspond.</p>`;}
 function filtreXas(v){fXas=v;$("#listeX").innerHTML=listeXas();}
 PAGES.xassidas=()=>{const J=KHASSAIDES.find(x=>x.id==="jalibatul-maraghibi");
  return `${entete("t-xassidas","Kaggu · Xassidas","Xassidas",`Les écrits de Cheikh Ahmadou Bamba : ${KHASSAIDES.length} xassidas, en arabe et en français.`,"","#kaggu")}
@@ -3021,7 +3038,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
-  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels",wird:"Wird","mes-wirds":"Mes wirds",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
+  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page])+" · ")+"Dahira Jalibatoul Marahib";
 }
 $("#btnReglages").innerHTML=ico("reglages",20);
