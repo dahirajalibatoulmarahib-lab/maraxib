@@ -381,7 +381,7 @@ a.ligne:active{background:var(--verre)}
 .wm-n{display:flex;align-items:baseline;font-variant-numeric:tabular-nums} .wm-n b{font-size:4rem;line-height:1;font-weight:800;text-shadow:0 4px 16px rgba(0,0,0,.6)} .wm-n i{font-style:normal;font-size:1.8rem;font-weight:800;color:var(--or)}
 .wm-chap{position:relative;height:118px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wm-chap .kz-fil{top:14px} .wm-chap .perles{top:14px}
-.wm-chap .perle{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.9) 0 6%,rgba(255,255,255,0) 22%),radial-gradient(circle at 42% 36%,#6FE0CF 0%,#17A391 40%,#0B5D5F 72%,#04302F 100%);box-shadow:inset -5px -7px 10px rgba(0,30,28,.55),inset 3px 3px 6px rgba(200,255,245,.35),0 8px 14px rgba(0,0,0,.45)}
+
 .wm-aide{margin:0;padding:0 14px max(10px,env(safe-area-inset-bottom));text-align:center;font-size:.72rem;color:rgba(255,255,255,.6)}
 
 /* Ziar : affiches du compte à rebours */
@@ -389,6 +389,33 @@ a.ligne:active{background:var(--verre)}
 .aff-z::-webkit-scrollbar{display:none}
 .aff-z img{display:block;width:100%;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4);cursor:zoom-in}
 .jours-z .a-aff{cursor:pointer;box-shadow:inset 0 -3px 0 var(--or)}
+
+
+/* Perles : matière (classe sur <html>) et couleur (variables --p1 à --p4) */
+html.pm-bois .perle:not(.marque){background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.85) 0 6%,rgba(255,255,255,0) 22%),repeating-linear-gradient(172deg,rgba(0,0,0,0) 0 7px,rgba(0,0,0,.16) 7px 9px),radial-gradient(circle at 42% 36%,var(--p1) 0%,var(--p2) 40%,var(--p3) 72%,var(--p4) 100%)}
+html.pm-pierre .perle:not(.marque){background:radial-gradient(circle at 32% 24%,#fff 0 5%,rgba(255,255,255,.55) 9%,rgba(255,255,255,0) 20%),radial-gradient(circle at 70% 75%,rgba(255,255,255,.18),rgba(255,255,255,0) 30%),radial-gradient(circle at 42% 36%,var(--p1) 0%,var(--p2) 38%,var(--p3) 70%,var(--p4) 100%)}
+html.pm-nacre .perle:not(.marque){background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,0) 26%),conic-gradient(from 30deg,rgba(255,200,230,.25),rgba(180,230,255,.25),rgba(255,250,200,.25),rgba(200,255,220,.25),rgba(255,200,230,.25)),radial-gradient(circle at 42% 38%,#fff 0%,var(--p1) 30%,var(--p2) 70%,var(--p3) 100%)}
+html.pm-cristal .perle:not(.marque){background:radial-gradient(circle at 34% 26%,#fff 0 5%,rgba(255,255,255,0) 16%),conic-gradient(from 10deg,rgba(255,255,255,.35),rgba(255,255,255,0) 12%,rgba(0,0,0,.25) 25%,rgba(255,255,255,.3) 37%,rgba(0,0,0,.2) 50%,rgba(255,255,255,.35) 62%,rgba(0,0,0,.25) 75%,rgba(255,255,255,.3) 87%,rgba(255,255,255,.35)),radial-gradient(circle at 45% 40%,var(--p1),var(--p2) 45%,var(--p3) 85%,var(--p4))}
+html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,0,.45),inset 3px 3px 6px rgba(255,255,255,.3),0 8px 14px rgba(0,0,0,.45)}
+.reg-t{display:flex;align-items:center;gap:8px;margin:26px 0 8px;font-size:1.05rem;color:var(--or)}
+.ap-perles{display:flex;justify-content:center;align-items:center;gap:6px;padding:18px 0 14px;border-bottom:1px solid var(--ligne)}
+.ap-perles .perle{position:static;transform:none!important;width:34px;height:34px}
+.pastille{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.18);cursor:pointer;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35)}
+.pastille.on{border-color:var(--or);box-shadow:0 0 0 3px rgba(236,196,98,.35),inset -3px -4px 6px rgba(0,0,0,.35)}
+.vol{width:100%;accent-color:#ECC462;height:28px}
+.reg-chap div.ligne{flex-direction:column;align-items:stretch;gap:10px}
+.reg-chap div.ligne .row{flex-wrap:wrap}
+
+
+/* Accueil : carte Wird Mahfouz */
+.wm-une{position:relative;display:flex;flex-direction:column;gap:14px;margin-top:16px;padding:18px 18px 16px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;
+ background:radial-gradient(120% 90% at 85% 0,rgba(236,196,98,.22),rgba(236,196,98,0) 55%),linear-gradient(160deg,#0f7a6c,#06393D 60%,#04262A);border:1px solid rgba(236,196,98,.45);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.wm-une::after{content:"";position:absolute;right:-30px;bottom:-30px;width:170px;height:170px;background:url(assets/wird/c21.webp) center/cover;opacity:.12;border-radius:50%}
+.wm-une-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.wm-une-t img{width:min(62%,250px);height:auto;margin:4px 0 2px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.wm-une-t b{font-size:1.3rem} .wm-une-t small{color:#CFE5E2;font-size:.86rem}
+.wm-une-b{position:relative;display:flex;gap:10px}
+.wm-une-b span{flex:1;padding:10px;border-radius:999px;text-align:center;font-weight:700;color:#06393D;background:linear-gradient(90deg,#B98A2E,#E8C468 25%,#FBE29A 50%,#E8C468 75%,#B98A2E);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
@@ -446,7 +473,7 @@ body.verrou{overflow:hidden}
 .banniere .sig{height:34px;width:auto;align-self:flex-start}
 .banniere .aff{flex:none;width:92px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:2px solid var(--or);box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(3deg)}
 /* Mon Wird : chapelet (perles en bois sur un fil, bouton empreinte) */
-.kurus{position:relative;height:540px;border-radius:26px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border:1px solid rgba(236,196,98,.35);box-shadow:0 18px 40px rgba(0,0,0,.35);isolation:isolate}
+.kurus{position:relative;height:540px;border-radius:26px;overflow:hidden;cursor:default;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border:1px solid rgba(236,196,98,.35);box-shadow:0 18px 40px rgba(0,0,0,.35);isolation:isolate}
 .kz-fond{position:absolute;inset:0;z-index:-2;background:url(assets/hero_mosquee.jpg) center 30%/cover;filter:saturate(.8)}
 .kz-voile{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 45% at 50% 42%,rgba(6,57,61,.55),rgba(4,38,42,.92) 75%),linear-gradient(180deg,rgba(4,38,42,.75),rgba(4,38,42,.35) 40%,rgba(3,28,31,.95) 100%)}
 .kz-arc{position:absolute;left:8%;right:8%;top:18px;height:62%;z-index:-1;border:1.5px solid rgba(236,196,98,.45);border-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0;pointer-events:none}
@@ -468,7 +495,7 @@ body.verrou{overflow:hidden}
  box-shadow:inset -5px -7px 10px rgba(50,20,5,.55),inset 3px 3px 6px rgba(255,220,170,.35),0 8px 14px rgba(0,0,0,.45)}
 .perle.marque{background:radial-gradient(circle at 34% 26%,#FFF7D6 0 8%,rgba(255,247,214,0) 24%),radial-gradient(circle at 42% 36%,#FFE59A 0%,#E2B04E 45%,#8E6316 100%)}
 .perles.glisse .perle{transition:transform .16s cubic-bezier(.3,.7,.3,1)}
-.kz-doigt{position:absolute;left:50%;bottom:58px;width:92px;height:92px;margin-left:-46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#F3D27A;
+.kz-doigt{position:absolute;left:50%;bottom:58px;width:92px;height:92px;margin-left:-46px;padding:0;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;color:#F3D27A;
  background:radial-gradient(circle at 50% 40%,#0E5F63,#05393D 70%);box-shadow:0 0 0 3px #D9A940,0 0 0 7px rgba(217,169,64,.25),0 10px 24px rgba(0,0,0,.5);transition:transform .1s}
 .kz-doigt svg{width:50px;height:50px}
 .kz-doigt::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #F3D27A;opacity:0}
@@ -1349,6 +1376,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  <nav class="tuiles" aria-label="Rubriques">${TUILES.map(([h,i,t])=>`<a class="tuile" href="${h}"><span class="ic">${ico(i,26)}</span>${t}</a>`).join("")}</nav>
  ${blocZiarAccueil()}
+ ${blocWirdAccueil()}
  ${blocProgAccueil()}
  ${blocReprise()}
  ${banniereDim()}
@@ -1474,7 +1502,7 @@ function blocReprise(){if(!LU)return "";return `<a class="card acc-prog" href="$
 /* Mon Wird : zikr personnalisé et chapelet (texte arabe tiré du Coran, édition Tanzil) */
 const ZAR={"tahlil": "لَآ إِلَـٰهَ إِلَّا ٱللَّهُ", "tasbih": "سُبْحَـٰنَ ٱللَّهِ", "tahmid": "ٱلْحَمْدُ لِلَّهِ"};
 const ZIKRS=[{id:"libre",tl:"Mon wird",libre:true}];
-let W={cur:"libre",obj:100,son:"bois",vib:true,perso:[],n:{},jours:{},ses:{}};
+let W={cur:"libre",obj:100,son:"bois",vib:true,vol:70,fin:true,perleM:"bois",perleC:"turquoise",perso:[],n:{},jours:{},ses:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-wird")||"null");if(x)W={...W,...x};}catch(e){}
 const sauveW=()=>{try{localStorage.setItem("djm-wird",JSON.stringify(W));}catch(e){}};
 const listeZ=()=>[...ZIKRS,...W.perso];
@@ -1483,16 +1511,17 @@ const tourW=()=>W.obj===99||W.obj===33?33:(W.obj>0&&W.obj<=100?W.obj:100);
 const cleJour=t=>new Date(t).toISOString().slice(0,10);
 let AC=null;
 function sonPerle(fin){
-  if(W.son==="muet")return;
+  if(W.son==="muet"||!(W.vol>0))return;
   try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();}
   if(AC.state==="suspended")AC.resume();
-  const c=AC,t=c.currentTime,P=W.son==="pierre"?{f:3300,b:4300,q:7}:{f:1850,b:2500,q:3.2};
-  const choc=(t0,f,g,d)=>{const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*.62,t0+d);k.gain.setValueAtTime(g,t0);k.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(k);k.connect(c.destination);o.start(t0);o.stop(t0+d+.02);};
+  const c=AC,t=c.currentTime,P=W.son==="pierre"?{f:3300,b:4300,q:7}:W.son==="cristal"?{f:5200,b:6400,q:11}:{f:1850,b:2500,q:3.2};
+  const V=c.createGain();V.gain.value=Math.min(1,Math.max(0,(W.vol??70)/100));V.connect(c.destination);
+  const choc=(t0,f,g,d)=>{const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*.62,t0+d);k.gain.setValueAtTime(g,t0);k.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(k);k.connect(V);o.start(t0);o.stop(t0+d+.02);};
   const bruit=(t0,f,q,g,d)=>{const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*d)),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
-   const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;const k=c.createGain();k.gain.value=g;s.connect(bp);bp.connect(k);k.connect(c.destination);s.start(t0);};
+   const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;const k=c.createGain();k.gain.value=g;s.connect(bp);bp.connect(k);k.connect(V);s.start(t0);};
   /* deux perles qui s'entrechoquent : deux petits chocs très rapprochés */
   bruit(t,P.b,P.q,.9,.03);choc(t,P.f,.32,.035);bruit(t+.017,P.b*1.07,P.q,.42,.024);choc(t+.017,P.f*1.09,.14,.03);
-  if(fin){choc(t+.06,392,.22,.7);choc(t+.06,588,.1,.8);}
+  if(fin&&W.fin!==false){choc(t+.06,392,.22,.7);choc(t+.06,588,.1,.8);}
   }catch(e){}
 }
 const NB_P=18,ESP=52,GAP=86,SAG=.00032;
@@ -1560,6 +1589,26 @@ function creeZ(ev){ev.preventDefault();const tl=$("#zTl").value.trim(),fr=$("#zF
  if(!tl){toast("Écrivez le nom de votre wird");return;}
  const z={id:"p"+Date.now(),tl,fr,perso:true};W.perso.push(z);W.cur=z.id;if(o>0)W.obj=o;sauveW();route();}
 function supprimeZ(){const z=zCur();if(!z.perso)return;W.perso=W.perso.filter(x=>x.id!==z.id);delete W.n[z.id];W.cur="libre";sauveW();route();}
+
+/* Chapelet : matière et couleur des perles (Paramètres), appliquées à tous les chapelets du site */
+const PERLE_M=[["bois","Bois"],["pierre","Pierre polie"],["nacre","Nacre"],["cristal","Cristal"]];
+const PERLE_C=[["turquoise","Turquoise",["#8FF0E2","#22B3A1","#0B6E6A","#04302F"]],["emeraude","Émeraude",["#9BE6B4","#1F9E5A","#0D5E36","#052A18"]],["or","Or",["#FFF0B8","#E6B84E","#A87A1E","#5A3E08"]],["nuit","Bleu nuit",["#A9C1F5","#3D5FB8","#1D326E","#0A1433"]],["ivoire","Ivoire",["#FFFFFF","#EFE9DC","#C9BFA8","#7D7462"]],["onyx","Onyx",["#9AA0A8","#3A3E44","#1A1C20","#050607"]],["naturel","Bois naturel",["#F2B577","#D98A45","#A85A24","#5E2C0E"]]];
+function appliquePerles(){const r=document.documentElement,c=(PERLE_C.find(x=>x[0]===W.perleC)||PERLE_C[0])[2];
+ PERLE_M.forEach(([m])=>r.classList.remove("pm-"+m));r.classList.add("pm-"+(PERLE_M.some(([m])=>m===W.perleM)?W.perleM:"bois"));
+ ["--p1","--p2","--p3","--p4"].forEach((v,i)=>r.style.setProperty(v,c[i]));}
+appliquePerles();
+function regPerle(k,v){W[k]=v;sauveW();appliquePerles();if(k==="son"&&v!=="muet")sonPerle(false);const e=$("#regChap");if(e)e.outerHTML=regChapHTML();}
+function volPerle(v,essai){W.vol=+v;sauveW();const o=$("#volVal");if(o)o.textContent=W.vol+" %";if(essai)sonPerle(false);}
+const apercuPerles=()=>`<div class="ap-perles" aria-hidden="true">${Array.from({length:7},(_,i)=>`<span class="perle${i===3?" marque":""}"></span>`).join("")}</div>`;
+function regChapHTML(){return `<div class="reg-chap" id="regChap">
+ ${apercuPerles()}
+ <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Matière des perles</b><small>Pour tous les chapelets du site</small></span><div class="row" style="gap:6px">${PERLE_M.map(([v,l])=>`<button class="chip" aria-pressed="${W.perleM===v}" onclick="regPerle('perleM','${v}')">${l}</button>`).join("")}</div></div>
+ <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Couleur des perles</b><small>${esc((PERLE_C.find(x=>x[0]===W.perleC)||PERLE_C[0])[1])}</small></span><div class="row" style="gap:8px">${PERLE_C.map(([v,l,c])=>`<button class="pastille${W.perleC===v?" on":""}" type="button" title="${l}" aria-label="${l}" aria-pressed="${W.perleC===v}" onclick="regPerle('perleC','${v}')" style="background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 45%,${c[3]})"></button>`).join("")}</div></div>
+ <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Son des perles</b><small>Le bruit à chaque perle égrenée</small></span><div class="row" style="gap:6px">${[["bois","Bois"],["pierre","Pierre"],["cristal","Cristal"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="regPerle('son','${v}')">${l}</button>`).join("")}</div></div>
+ <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Volume du son</b><small>Glissez pour baisser ou monter · <b id="volVal">${W.vol??70} %</b></small></span><input class="vol" type="range" min="0" max="100" step="5" value="${W.vol??70}" aria-label="Volume du son des perles" oninput="volPerle(this.value)" onchange="volPerle(this.value,1)"></div>
+ <label class="ligne" style="cursor:pointer"><span class="mid"><b>Son de fin de tour</b><small>Un son plus long à chaque tour complet et à l'objectif</small></span><input type="checkbox" ${W.fin!==false?"checked":""} onchange="regPerle('fin',this.checked)" style="width:24px;height:24px;accent-color:#ECC462"></label>
+ <label class="ligne" style="cursor:pointer"><span class="mid"><b>Vibration</b><small>Une petite vibration à chaque perle (téléphone)</small></span><input type="checkbox" ${W.vib?"checked":""} onchange="regPerle('vib',this.checked)" style="width:24px;height:24px;accent-color:#ECC462"></label>
+ <button class="btn btn-ligne" type="button" style="margin-top:6px" onclick="sonPerle(false)">${ico("son",16)} Écouter un essai</button></div>`;}
 /* Grande Ziar 2026 : 26 décembre 2026, Touba Darou Minam, compte à rebours J- */
 const ZIAR={date:Date.UTC(2026,11,26),jourTxt:"Samedi 26 décembre 2026",lieu:"Touba Darou Minam",
  tels:["+221 77 147 79 98","+221 78 824 51 97"],
@@ -1743,18 +1792,18 @@ PAGES.wird=()=>{const z=zCur(),T=tourW();
    <div class="champ"><label for="zFr">Note (facultatif)</label><input id="zFr"></div>
    <div class="champ"><label for="zObj">Objectif (nombre)</label><input id="zObj" inputmode="numeric" placeholder="100"></div>
    <button class="btn btn-or" type="submit">Enregistrer mon wird</button></form>
-  <div class="kurus" id="kurus" role="button" tabindex="0" aria-label="Égrener une perle du chapelet" onpointerdown="perle(event)" onkeydown="perle(event)">
+  <div class="kurus" id="kurus">
    <div class="kz-fond"></div><div class="kz-voile"></div><div class="kz-arc"></div>
    <div class="kz-haut">${listeZ().length>1?`<button class="kz-nav" type="button" aria-label="Wird précédent" onclick="navZ(-1)">‹</button>`:""}<span class="kz-pill">${esc(z.tl)}</span>${listeZ().length>1?`<button class="kz-nav" type="button" aria-label="Wird suivant" onclick="navZ(1)">›</button>`:""}</div>
    ${z.libre?`<p class="kz-tl" style="font-size:1rem;font-weight:500;color:#CFE5E2">Faites votre wird, l'empreinte compte pour vous</p>`:z.fr?`<p class="kz-tl">${esc(z.fr)}</p>`:""}
    <div class="kz-cpt" aria-live="polite"><b id="wN">00</b><small id="wTot"></small></div><small class="kz-tour" id="wT">Tour 1 · 0 / ${T}</small>
    <svg class="kz-fil" viewBox="0 0 1400 200"><path d="${filPath()}" fill="none" stroke="#E2B04E" stroke-width="2" opacity=".85"/></svg>
    <div class="perles" id="perles"></div>
-   <span class="kz-doigt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+   <button class="kz-doigt" type="button" aria-label="Égrener une perle du chapelet" onpointerdown="perle(event)" onkeydown="perle(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></button>
    <div class="kz-obj"><span class="anneau"><i id="wA"></i></span><small id="wO"></small></div></div>
   ${z.perso?`<p class="note" style="text-align:center;margin-top:-6px"><button class="lien-or" style="background:none;border:none;font:inherit;cursor:pointer" onclick="supprimeZ()">Retirer ce wird</button></p>`:""}
   <div class="stack" style="gap:8px"><span class="eyebrow">Objectif</span><div class="row" style="gap:6px">${[[33,"33"],[99,"99"],[100,"100"],[1000,"1 000"],[0,"Libre"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.obj===v}" onclick="objW(${v})">${l}</button>`).join("")}</div></div>
-  <div class="stack" style="gap:8px"><span class="eyebrow">Son du chapelet</span><div class="row" style="gap:6px">${[["bois","Perles en bois"],["pierre","Perles en pierre"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="sonW('${v}')">${l}</button>`).join("")}<button class="chip" aria-pressed="${W.vib}" onclick="vibW()">${ico("vibre",16)} Vibration</button></div></div>
+  <div class="stack" style="gap:8px"><span class="eyebrow">Son du chapelet</span><div class="row" style="gap:6px">${[["bois","Perles en bois"],["pierre","Perles en pierre"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="sonW('${v}')">${l}</button>`).join("")}<button class="chip" aria-pressed="${W.vib}" onclick="vibW()">${ico("vibre",16)} Vibration</button></div><a class="lien-or" href="#parametres" style="font-size:.85rem">Couleur des perles, volume et autres réglages →</a></div>
   <div class="card stack"><div class="row" style="justify-content:space-between"><span class="eyebrow">Ma semaine</span><span class="note">perles égrenées par jour</span></div><div class="semaine" id="wSem">${semaineHTML()}</div></div>
   <a class="btn btn-doux" href="#programme">${ico("reveil",16)} Programmer mes heures de zikr</a>
   <button class="btn btn-ligne" type="button" onclick="resetW(this)">${ico("reset",16)} Remettre le compteur à zéro</button>
@@ -2195,6 +2244,11 @@ function noirX(h){if(!POLICE_X())return SANS_VOY(h);CV_X.font='40px "KFGQPC Wars
  return h.split(" ").map(m=>{if(!MOTS_X.has(m)){const n=SANS_VOY(m);MOTS_X.set(m,Math.abs(CV_X.measureText(m).width-CV_X.measureText(n).width)<.3?n:m);}return MOTS_X.get(m);}).join(" ");}
 const hemiX=h=>`<span>${esc(h)}</span>`;
 function encreX(r){r.querySelectorAll(".hx").forEach(e=>{const a=e.querySelector(".hx-r"),b=e.querySelector(".hx-n");if(a&&b)b.textContent=noirX(a.textContent);});}
+
+/* Accueil : Wird Mahfouz mis en avant */
+const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
+ <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span><img src="assets/wird/titre_or.png" alt="Al Wirdoul Ma'houz" width="1458" height="735"><b>Wird Mahfouz</b><small>Al Khafif et Al Kamil, page par page, avec le chapelet intégré</small></span>
+ <span class="wm-une-b"><span>Al Khafif</span><span>Al Kamil</span></span></a>`;
 /* Wird Mahfouz (Al Wirdoul Ma'houz) : livret « Ma'houz, le wird mouride » ; l'arabe est affiché en pages (calligraphie d'origine, jamais retapée) */
 const WIRD={"sections": [{"t": "Le Cheikh et son wird", "s": "Avant-propos", "h": "<p>Durant son exil, le Cheikh fut sans cesse transféré d’un camp à un autre. C’est à cette période, à la suite d’une vision du Prophète ﷺ, que le Cheikh obtint son wird : un wird* exempt d’innovations, entièrement basé sur le Coran et la tradition prophétique.</p><p>Selon un écrit de Cheikh Ahmadou Bamba, le wird lui a été donné par le Prophète Mouhammad ﷺ «à l’état de veille et non en sommeil, et ce en l’an 1322 de l’Hégire du Prophète dans une localité appelée Sarsâra**, au cours du mois de Ramadan, «mois dans lequel on a fait descendre le Coran comme guide pour les gens et preuve [et moyen] de discernement» (Coran : Sourate 2; verset 185). ALLAH et garant de nos propos.»</p><blockquote class=\"cit-m\">«Cheikh Ahmadou Bamba affirme avoir rencontré le Messager de Dieu ﷺ et « le Seigneur fidèle »*** et que celui-ci lui a retiré tous les « Wirds » qu’il avait pris auprès des initiateurs et lui a donné le « Wird » cadirite... Ceci indique qu’il a effectivement rencontré le Messager de Dieu ﷺ et Gabriel au cours de l’exil et que ce dernier lui a repris des « Wirds » et donné un « Wird » par l’intermédiaire du Messager de Dieu ﷺ.»<small>Extrait de Irwa’u Nadîm</small></blockquote><blockquote class=\"cit-m\">«... Ils considéraient comme cause efficiente de catastrophes, le fait de manquer un «wird» ou de se gaver d’aliments, fussent-ils licites aux yeux de la loi ! »<small>Extrait de Huqqal Buka’u</small></blockquote><blockquote class=\"cit-m\">« ...Il lui offrit tous les wirds : Qadir, Tijân, Shâzali avant de lui remettre son propre wird, un wird qu’Il n’a jamais donné à un autre saint. Il fit de lui le héritier de tous les détenteurs de wird qui ont vécu avant lui et lui offrit un grade propre à lui seul. Lorsqu’il sut qu’il a obtenu cela, il comprit qu’il avait un ami, une monture, un soutien.... »<small>Serigne Sam MBAYE****</small></blockquote><blockquote class=\"cit-m\">«DIEU lui fit dons de tous les wirds des khutbul khawsu qui l’ont précédé puis lui donna par la suite son propre wird qui comporte en plus des bienfaits des 4 autres wirds, des avantages personnels que les autres n’ont pas. Il rapporte qu’à cette période, DIEU lui a fait don des 3 wirds, du coran, des hadith et de tous leurs secrets. De même, il lui fit don de toutes les sciences utiles. Il le cita par la suite parmi ses plus proches. Notre Seigneur ainsi que son Prophète ﷺ, de même que les quatre (4) Khutbul khawsu le félicitèrent et le remercièrent de l’oeuvre qu’il a accomplie»<small>Serigne Sam MBAYE</small></blockquote><p class=\"wm-notes\">* Wird : ‘‘C est un acte d’adoration constant, pratiqué en des moments qui lui sont fixés’’ (Cf . chapitre du Wird,‘’les Itinéraires du paradis‘‘). Le vocable derive du mot WIRD qui signifie stationner sur un point d’eau pour boire ou puiser .<br>** une localité en Mauritanie<br>*** Il s’agit de Seydina Jibril, l’Archange Gabriel<br>**** Ces propos de Serigne Sam MBAYE sont extrait d’une de ses conférences du 12 jun 1997, à Darou Minan keur Serigne Bassirou ; Thème : Coran d’une part et d’autre part de la relation entre le Coran et Serigne Touba</p>"}, {"t": "Al Khafif et Al Kamil", "s": "Les deux formes du wird", "h": "<p>Prologue sur la chaîne, l’histoire et les modalités de ces invocations (wird). Ce maître (Ahmadou Bamba) a reçu du Maître des hommes et des génies (Le Prophète) qui a reçu de son Seigneur (Dieu) un wird praticable à deux manières :</p><p>La première dite Khafif * a été rendue publique en l’an 1321 de l’Hégire. La deuxième dite Kamil** a été reçue en 1322, le soir de l’anniversaire de la naissance du Prophète Koreichite.</p><p>Que la paix soit avec lui et avec lui le salut de celui qui établit les règles de la sagesse.</p><p>On lui a attribué cette invocation (wird) en Mauritanie.</p><p>Celui qui ne l’assimile pas peut bel et bien se contenter du Khafif parce que tous les deux (wird) proviennent de Dieu et y conduisent.</p><p>Heureux celui qui les utilise.</p><p class=\"wm-notes\">* Khafif : léger<br>** Kamil : parfait</p>"}, {"t": "Les bienfaits", "s": "Son utilité", "h": "<p>Heureux celui qui utilise cette invocation auguste; l’Auguste le fera triompher.</p><p>Ses lignes lui donneront la santé et il gagnera dans les deux mondes.</p><p>II sera musulman et bienfaisant; ayez bonne idée de lui et soyez bienfaisants avec lui.</p><p>Dis aux Musulmans que Dieu récompense les bienfaisants.</p><p>Ceux qui sont bienfaisants réussissent.</p>"}, {"t": "Le meilleur horaire", "s": "Quand faire le wird", "h": "<p>Son moment de prédilection se situe entre la prière de l’après-midi (‘Asr) et celle du crépuscule. Son moment de rattrapage s’étend du crépuscule à l’aube.</p><p>L’autre moment de prédilection s’étend de la sixième partie de la nuit au lever du soleil. L’autre moment du rattrapage va du lever du soleil jusqu’à l’après-midi.</p><p>Pratique le wird à l’aube autant que possible en raison de la parole de Dieu contenue dans le verset : « A l’aube, ils se lèvent pour implorer le pardon à Dieu »*. Et en raison du verset : « Récite le Coran à l’aube, c’est là un moment propice »**.</p><p>Il n’y a pas de limite pour rattraper le wird n’ayant pu avoir lieu pendant son moment de prédilection, mais il faut éviter tout ce qui provoque ce manquement.</p><p class=\"wm-notes\">* Les vents verset 18<br>** Voyage nocturne, verset 78</p>"}, {"t": "Les règles", "s": "Comment le faire", "h": "<p>Si tu coupes par une prière, recommence par une autre en revenant au début.</p><p>Des phrases courtes et importantes sont permises à condition, toutefois, de répéter la partie oubliée.</p><p>Si après un moment aussi long soit-il, on se souvient d’un Zikr*** qu’on devait faire, on le fait tout seul mais entièrement.</p><p>Mais, si on veut, on peut y ajouter d’autres actes de dévotion.</p><p>Purifie-toi et tourne-toi vers l’est en observant une position aussi adéquate que possible; prends soin de te débarrasser de tout ce qui peut te gêner dans cette position; détourne-toi de tout ce qui peut t’empêcher d’épouser avec foi la Tradition des bienheureux.</p><p>Invoque ton Cheikh pour demander grâce à celui qui a le pouvoir de grâce. Donne-lui le salut.</p><p class=\"wm-notes\">*** Le Cheikh a fini par recommander le wird dit de Ma’houz.</p>"}, {"t": "Les conditions", "s": "Pour une invocation parfaite", "h": "<p>Ses conditions sont : la psalmodie du Coran selon le pouvoir et l’opportunité.</p><p>Dix quarts pour dix génuflexions nécessaires à suivre la prière de l’Hicha (la dernière des cinq prières quotidiennes).</p><p>C’est là le minimum, celui qui y ajoute sera récompensé.</p><p>Celui qui mémorise le Coran par coeur doit le réciter en dix génuflexions surérogatoires chaque nuit après quoi il fera le Witr (trois génuflexions ou une seule).</p><p>Celui qui ne peut pour une cause quelconque faire la prière, qu’il récite ce qui lui est demandé.</p><p>Mais si tu dépasses l’heure, fais-la quand même car c’est un devoir comme le devoir de prière.</p><p>Sa science est un devoir aussi la maîtrise des règles de ses invocations (wirds) est ton devoir impérieux ; celui qui les ignore se doit de se renseigner auprès de ceux qui savent.</p><p>La prière en public est exigée seulement des hommes qui ne souffrent d’aucun mal.</p><p>Jeûne trois jours par mois. Notre Cheikh n’a pas rompu le lien.</p><p>Il faut le faire matin et soir.</p><p>Fréquente ceux qui obéissent à Dieu et au Prophète autant que tu peux le faire.</p><p>Romps avec les ignorants tant que tu peux; la rupture ici équivaut à un lien avec les hommes de raison.</p><p>Sois pieux et évite les grands péchés.</p><p>Sois ennemi de l’illicite et reste dans le domaine du bien.</p><p>Ne vois pas d’utilité dans ce mirage: l’amour et la célébrité.</p><p>L’utilité est lorsque nous atteignons celui qui est utile.</p><p>On ne peut y arriver en dehors de la voie du Prophète.</p><p>Que la prière de Dieu l’accompagne et que le coeur de celui qui implore soit purifié, Que la prière accompagne sa famille et ses compagnons aussi longtemps qu’un Cheikh fait du bien à un implorant.</p>"}, {"t": "La charte du wird mouride", "s": "Ce que le wird demande", "h": "<ul class=\"liste-m\"><li>Il est strictement interdit au détenteur de ce wird de délaisser la lecture du CORAN, il doit l’apprendre selon sa disposition.</li><li>Celui qui mémorise le CORAN doit nécessairement prier en nafila 12 raka’as (réciter 1 Rubuh sur chaque raka’a) ; ensuite faire le Chafa’a et le Witr. Toutefois s’il ne peut pas le faire il peut néanmoins continuer à faire le wird .</li><li>Quand à celui qui ne mémorise pas tout le CORAN, il peut réciter ce qui lui est disponible.</li><li>La prière à la mosquée est une obligation pour tout homme qui n’a pas d’empêchement*, surtout durant les heures pendant lesquelles on fait le wird.</li><li>Faire le wird après la prière de l’après-midi (takussâne**) et après celle du matin (Subh).</li><li>Apprendre ce dont tout musulman(e) majeur(e) doit savoir sur les règles de la Profession de foi en DIEU, la Purification, la Prière, et les autres piliers.</li><li>Se rapprocher des gens pieux, de ceux qui obéissent et s’abandonnent à DIEU.</li><li>S’abstenir de commettre tous les péchés graves*** pour la Face de DIEU, et se repentir auprès de LUI</li></ul><p class=\"wm-notes\">* Contrainte, cas de force majeure; en wolof : ngante<br>** Al Asr<br>*** Les péchés graves sont au nombre de vingt : la fatuité, l’orgueil, la jalousie, l’ostentation, le meurtre, le vol, la médisance, la calomnie, la jouissance de l’usure, la consommation d’alcool, détourner le bien d’un orphelin, le faux serment, le faux témoignage, la diffamation des femmes chastes, la fornication, la sodomie, repousser ses deux parents, fuir devant la marche de ceux dont les troupes sont des mécréants, dilapider le bien d’un musulman, l’abandon de la prière rituelle (obligatoire)</p>"}], "src": "Textes et pages du livret « Ma’houz, le wird mouride » (© 2013 www.serignesam.com), reproduits sans modification, avec l’autorisation de distribution gratuite du livret.", "khafif": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "akmal": [31, 32, 33, 34, 35, 36, 37, 38], "comptes": {"22": [{"n": 1, "x": 46.8, "y": 65.9}, {"n": 3, "x": 12.2, "y": 74.3}], "25": [{"n": 70, "x": 73.6, "y": 24.3}, {"n": 50, "x": 66.1, "y": 68.0}], "26": [{"n": 100, "x": 10.3, "y": 12.7}], "31": [{"n": 1, "x": 50.3, "y": 72.5}, {"n": 3, "x": 15.1, "y": 79.3}], "34": [{"n": 20, "x": 71.0, "y": 7.9}], "36": [{"n": 200, "x": 9.6, "y": 5.9}, {"n": 7, "x": 82.3, "y": 33.8}, {"n": 70, "x": 19.5, "y": 42.3}], "37": [{"n": 50, "x": 76.9, "y": 15.5}, {"n": 10, "x": 13.4, "y": 31.6}, {"n": 100, "x": 32.5, "y": 72.3}]}};
 let WMC={};try{WMC=JSON.parse(localStorage.getItem("djm-wm")||"{}");}catch(e){}
@@ -2561,7 +2615,9 @@ PAGES.parametres=()=>`${entete("t-mos","Confort de lecture","Paramètres","")}
  <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Taille du texte</b><small>Pour lire plus confortablement</small></span><div class="row" style="gap:6px">${[[0.9,"A−"],[1,"A"],[1.12,"A+"],[1.25,"A++"]].map(([v,l])=>`<button class="chip" aria-pressed="${PREFS.scale===v}" onclick="PREFS.scale=${v};appliquePrefs();route()">${l}</button>`).join("")}</div></div>
  <label class="ligne" style="cursor:pointer"><span class="mid"><b>Réduire les animations</b><small>Transitions et défilements</small></span><input type="checkbox" ${PREFS.calme?"checked":""} onchange="PREFS.calme=this.checked;appliquePrefs()" style="width:24px;height:24px;accent-color:#ECC462"></label>
  <label class="ligne" style="cursor:pointer"><span class="mid"><b>Contraste renforcé</b><small>Textes plus clairs, contours plus nets</small></span><input type="checkbox" ${PREFS.contraste?"checked":""} onchange="PREFS.contraste=this.checked;appliquePrefs()" style="width:24px;height:24px;accent-color:#ECC462"></label>
- </div><p class="note" style="margin-top:16px">Site du Dahira Jalibatoul Marahib Touba Pikine, réalisé par la Commission Digitale · MaraXib Digital.</p></div>${pied()}`;
+ </div>
+ <h2 class="reg-t">${ico("chapelet",18)} Chapelet et sons</h2>
+ <div class="fine">${regChapHTML()}</div><p class="note" style="margin-top:16px">Site du Dahira Jalibatoul Marahib Touba Pikine, réalisé par la Commission Digitale · MaraXib Digital.</p></div>${pied()}`;
 
 /* Écoute : podcasts (son uniquement, visuels en couverture) */
 
