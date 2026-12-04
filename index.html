@@ -1841,6 +1841,10 @@ function cadreOrn(c,W,H,m){c.save();const g=orG(c,0,0,W,H);c.strokeStyle=g;
  [[m,m],[W-m,m],[m,H-m],[W-m,H-m]].forEach(([x,y])=>{c.save();c.translate(x,y);c.fillStyle="#05302E";etoile8(c,0,0,26);c.fill();c.strokeStyle=g;c.lineWidth=2.4;c.stroke();etoile8(c,0,0,14);c.stroke();c.beginPath();c.arc(0,0,4,0,7);c.fillStyle=g;c.fill();c.restore();});
  c.restore();}
 function grain(c,W,H,f){try{const d=c.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const n=(Math.random()-.5)*f;p[i]+=n;p[i+1]+=n;p[i+2]+=n;}c.putImageData(d,0,0);}catch(e){}}
+/* QR code d'installation (lien du site), ajouté sur les visuels partagés */
+const QR_APP="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhAQAAAAB/n//CAAAA0UlEQVR42gHGADn/AQHUyCNAAnxE/J8AAsgpN/IAAgAswQAAAgBM8YAAAjgVtQ4AAQFUAOvAAf8m2IIBA/63Igf0AjlkBFkABPrqjQwAAjffyK0AAqnjCv4AAKuBQswAA+/xtTN0BA5F9aFHAFUfrCcAAH7+AtkAASknEsfXAb6mKeMQAHzMdCIAA8gGmw5uAlrVZxEAAEcl3G0AADXu5gMAAP8cR3UAAQGFzAMrBHwn8PsAAsgjV5IAAEW9ICIAAgAUAgAABDgVTTLfAAFZvC6Ayfc/viyeR2kAAAAASUVORK5CYII=";
+async function dessineQR(c,x,y,s,leg,coul){try{const q=await chargeImg(QR_APP);c.save();c.fillStyle="#fff";c.beginPath();if(c.roundRect)c.roundRect(x,y,s,s,s*.13);else c.rect(x,y,s,s);c.fill();c.imageSmoothingEnabled=false;const m=Math.round(s*.09);c.drawImage(q,x+m,y+m,s-2*m,s-2*m);
+ if(leg){c.fillStyle=coul||"#F3D27A";c.font="600 16px Poppins,system-ui,sans-serif";c.textAlign="center";c.textBaseline="top";c.fillText(leg,x+s/2,y+s+9);}c.restore();}catch(e){}}
 const IMGC={};function chargeImg(src){if(!IMGC[src])IMGC[src]=new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=src;});return IMGC[src];}
 async function fondSimple(c,W,H,o={}){
  let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0E6A5B");g.addColorStop(.55,"#07443F");g.addColorStop(1,"#04302F");c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -1885,6 +1889,7 @@ async function imagePartage(o){
  /* signature */
  try{const im=new Image();im.src="assets/logo_dahira.png";await im.decode();c.save();c.beginPath();c.arc(W/2-250,1196,38,0,7);c.fillStyle="#fff";c.fill();c.clip();c.drawImage(im,W/2-288,1158,76,76);c.restore();c.strokeStyle="#E9C46A";c.lineWidth=3;c.beginPath();c.arc(W/2-250,1196,38,0,7);c.stroke();}catch(e){}
  c.textAlign="left";c.fillStyle="#fff";c.font="700 27px "+UI;c.fillText("DAARA JALIBATOUL MARAHIB",W/2-196,1183);c.fillStyle="#E9C46A";c.font="700 18px "+UI;try{c.letterSpacing="8px";}catch(e){}c.fillText("TOUBA PIKINE",W/2-196,1215);try{c.letterSpacing="0px";}catch(e){}
+ await dessineQR(c,W-196,1132,112,"Installer l'appli");
  return cv;}
 async function montreImg(o,nom){toast("Préparation de l'image…");const cv=await imagePartage(o);IMGP={nom,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  modale("Partager en image",`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Aperçu de l'image à partager">`,`<button class="btn btn-or" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button><button class="btn btn-ligne" type="button" onclick="enregImg(this)">Enregistrer</button>`);}
@@ -1947,6 +1952,7 @@ async function imageWax(i){const w=waxDe(i);if(!w)return null;
  /* signature */
  c.textAlign="right";c.textBaseline="middle";c.fillStyle="#FFFFFF";c.font="700 36px "+UI;c.fillText("Mame Cheikh Ibrahima Fall",W-110,Y+CH+80);
  c.fillStyle="rgba(255,255,255,.65)";c.font="400 21px "+UI;c.textAlign="center";c.fillText("Dahira Jalibatoul Marahib · Touba Pikine · MaraXib Digital",W/2,H-48);
+ await dessineQR(c,W-206,1212,96,"Installer l'appli");
  return cv;}
 async function partageWax(i){try{toast("Préparation du visuel…");const cv=await imageWax(i);if(!cv)return;IMGP={nom:`wax_mame_cheikh_${i+1}.png`,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  modale("Wax Mame Cheikh",`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Visuel de la parole de Mame Cheikh Ibrahima Fall">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);}catch(e){toast("Visuel impossible à préparer");}}
