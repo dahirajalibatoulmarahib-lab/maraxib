@@ -768,6 +768,35 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .cx-rej{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(243,210,122,.35);background:rgba(243,210,122,.06);color:inherit;text-decoration:none}
 .cx-rej .pic{width:36px;height:36px;border-radius:50%} .cx-rej>span:nth-child(2){flex:1} .cx-rej b{display:block;font-size:.9rem} .cx-rej small{color:#F3D27A;font-size:.78rem}
 .cx-tard{align-self:center;border:0;background:none;color:var(--doux);font:500 .82rem var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:6px 12px;cursor:pointer}
+.cx-plein{position:fixed;inset:0;z-index:300;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:cxEntre .35s ease-out}
+@keyframes cxEntre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.cx-v{background:#fff;color:#123B36;min-height:100%;display:flex;flex-direction:column;font-family:var(--f-ui)}
+.cx-carte .cx-v{border-radius:28px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.cx-hero{position:relative;height:clamp(210px,34vh,300px);flex:none}
+.cx-hero>img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.cx-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,48,47,.25),rgba(4,48,47,0) 45%,rgba(4,48,47,.25));z-index:1}
+.cx-vague{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:64px;z-index:1}
+.cx-logo{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);z-index:2;width:94px;height:94px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 10px 26px rgba(4,48,47,.28),0 0 0 3px #E2B04E}
+.cx-logo img{width:100%;height:100%;object-fit:contain}
+.cx-retour{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:2;width:44px;height:44px;border-radius:14px;border:0;background:rgba(4,38,42,.55);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cx-corps{padding:36px 24px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-width:440px;width:100%;margin:0 auto}
+.cx-corps h1{margin:0;text-align:center;font:700 1.8rem var(--f-ui);color:#0B5A50;letter-spacing:-.01em}
+.cx-sous{margin:-6px 0 4px;text-align:center;color:#5B7470;font-size:.9rem;line-height:1.5}
+.cx-f{display:flex;flex-direction:column;gap:12px}
+.cx-champ{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 6px 0 16px;border-radius:16px;background:#EEF5F3;border:1.5px solid transparent;transition:border-color .2s,background .2s}
+.cx-champ:focus-within{border-color:#0E7A6A;background:#fff}
+.cx-champ .cx-ic{color:#0E7A6A;display:flex;flex:none}
+.cx-champ .cx-pre{color:#0B5A50;font-weight:600;font-size:.92rem;padding-right:10px;border-right:1px solid #CFE0DC}
+.cx-champ input{flex:1;min-width:0;border:0;background:none;outline:none;color:#123B36;font:500 1rem var(--f-ui);height:52px;padding:0}
+.cx-champ input::placeholder{color:#8AA19D;font-weight:400}
+.cx-champ .cx-oeil{position:static;transform:none;color:#6E8783}
+.cx-aide2{margin:-4px 4px 0;font-size:.76rem;color:#6E8783;line-height:1.45}
+.cx-v .cx-msg{color:#C0392B}
+.cx-bt{min-height:56px;margin-top:4px;border:0;border-radius:999px;background:linear-gradient(135deg,#119080,#0A5C52);color:#fff;font:600 1.02rem var(--f-ui);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 24px rgba(10,92,82,.28);cursor:pointer}
+.cx-bt:disabled{opacity:.7}
+.cx-lien{margin:6px 0 0;text-align:center;font-size:.9rem;color:#5B7470}
+.cx-lien a{color:#A8770F;font-weight:600;text-decoration:none;border-bottom:2px solid #E2B04E;padding-bottom:1px}
+.cx-v .cx-tard{color:#6E8783}
 .mc-ini{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#F3D27A;color:#04302F;font:700 1.1rem var(--f-ui);flex:none;letter-spacing:.02em}
 .mc-carte{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(150deg,#0E6A5B,#07443F 60%,#04302F);border:1px solid rgba(243,210,122,.45)}
 .mc-carte b{display:block;font-size:1.06rem} .mc-carte small{display:block;margin-top:3px;color:#F3D27A;font-size:.8rem;letter-spacing:.03em}
@@ -3691,19 +3720,20 @@ function majCompte(){const b=$("#btnCompte");if(b){b.classList.toggle("on",!!COM
 const prenomC=()=>COMPTE?String(COMPTE.n||"").trim().split(/\s+/)[0]:"";
 const initialesC=()=>{const m=String(COMPTE&&COMPTE.n||"").trim().split(/\s+/);return (((m[0]||"")[0]||"")+(m.length>1?(m[m.length-1][0]||""):"")).toUpperCase()||"M";};
 const telAff=d=>{d=String(d||"");if(d.length===12&&d.startsWith("221")){const x=d.slice(3);return `+221 ${x.slice(0,2)} ${x.slice(2,5)} ${x.slice(5,7)} ${x.slice(7)}`;}return d?"+"+d:"";};
-const champCode=(id,lab,ac,aide,nom,ph="")=>`<div class="champ"><label for="${id}">${lab}</label><div class="cx-mdp"><input id="${id}" name="${nom}" type="password" autocomplete="${ac}" autocapitalize="off" spellcheck="false"${ph?` placeholder="${ph}"`:""}><button type="button" class="cx-oeil" onclick="voirCode(this)" aria-label="Afficher le code">${ico("oeil",18)}</button></div>${aide?`<small class="cx-aide">${aide}</small>`:""}</div>`;
+const champCx=(nom,ic,ph,type,ac,pre="")=>`<label class="cx-champ"><span class="cx-ic">${ico(ic,19)}</span>${pre}<input name="${nom}" type="${type}" autocomplete="${ac}" placeholder="${ph}" aria-label="${ph}" ${type==="tel"?'inputmode="tel"':'autocapitalize="off" spellcheck="false"'}>${type==="password"?`<button type="button" class="cx-oeil" onclick="voirCode(this)" aria-label="Afficher le code">${ico("oeil",18)}</button>`:""}</label>`;
 function voirCode(b){const i=b.previousElementSibling;i.type=i.type==="password"?"text":"password";b.setAttribute("aria-label",i.type==="password"?"Afficher le code":"Masquer le code");}
-const formConnexion=p=>`<form class="stack cx-f" onsubmit="connexionMembre(event)" novalidate>
- <div class="champ"><label for="${p}Tel">Numéro de téléphone</label><div class="cx-tel"><span>+221</span><input id="${p}Tel" name="tel" type="tel" inputmode="tel" autocomplete="username" placeholder="77 000 00 00"></div></div>
- ${champCode(p+"Code","Numéro de carte ou code personnel","current-password","Première connexion : le numéro écrit sur votre carte de membre.","code","JMTP-2026-0000")}
- <p class="cx-msg" role="status"></p><button class="btn btn-or" type="submit">${ico("compte",18)} Se connecter</button></form>`;
-const lienRejoindre=clic=>`<a class="cx-rej" href="#rejoindre"${clic?` onclick="${clic}"`:""}><span class="pic">${ico("coeur",18)}</span><span><b>Pas encore de carte de membre&nbsp;?</b><small>Rejoindre le Dahira</small></span>${chev()}</a>`;
-function feuilleCx(html,tard){const m=document.createElement("div");m.className="modale ins-app cx-app";m.id="cxApp";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Compte membre");m.innerHTML=`<div class="ins-boite cx-boite">${html}</div>`;document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeConnexion(tard);});return m;}
+const formConnexion=()=>`<form class="cx-f" onsubmit="connexionMembre(event)" novalidate>
+ ${champCx("tel","tel","Numéro de téléphone","tel","username",'<span class="cx-pre">+221</span>')}
+ ${champCx("code","cadenas","N° de carte ou code","password","current-password")}
+ <p class="cx-aide2">Première connexion : le numéro écrit sur votre carte de membre (JMTP-2026-…).</p>
+ <p class="cx-msg" role="status"></p><button class="cx-bt" type="submit">Se connecter</button></form>`;
+const lienRejoindre=clic=>`<p class="cx-lien">Pas encore membre ? <a href="#rejoindre"${clic?` onclick="${clic}"`:""}>Rejoindre le Dahira</a></p>`;
+const heroCx=retour=>`<div class="cx-hero"><img src="assets/histoire/touba_mosquee2.webp" alt="">${retour?`<button class="cx-retour" type="button" onclick="${retour}" aria-label="Fermer">${ico("gauche",22)}</button>`:""}<svg class="cx-vague" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 80 66, 170 4, 255 28 C 320 46, 362 40, 400 20 L400 70 L0 70Z" fill="#fff"/></svg><span class="cx-logo"><img src="assets/logo_dahira.png" alt="Dahira Jalibatoul Marahib"></span></div>`;
+const corpsConnexion=tard=>`<div class="cx-corps"><h1>Bienvenue</h1><p class="cx-sous">Connectez-vous avec votre numéro de téléphone et votre carte de membre.</p>
+ ${formConnexion()}${lienRejoindre(tard?"fermeConnexion(true)":"")}${tard?`<button class="cx-tard" type="button" onclick="fermeConnexion(true)">Plus tard</button>`:""}</div>`;
+function feuilleCx(html){const m=document.createElement("div");m.className="cx-plein";m.id="cxApp";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Compte membre");m.innerHTML=`<div class="cx-v">${html}</div>`;document.body.appendChild(m);document.body.classList.add("verrou");return m;}
 function fermeConnexion(plusTard,suite){const m=$("#cxApp");if(m)m.remove();TOK_CX=suite?TOK_CX:"";if(!$(".modale"))document.body.classList.remove("verrou");if(plusTard)try{sessionStorage.setItem("djm-cx-vu","1");}catch(e){}if(!suite&&NOUV_ATT){NOUV_ATT=false;setTimeout(nouveautes,400);}}
-function ecranConnexion(){if($("#cxApp")||COMPTE)return;feuilleCx(`<div class="ins-tete"><img src="assets/logo_dahira.png" alt=""><div><b>Bienvenue</b><small>Dahira Jalibatoul Marahib</small></div></div>
- <p class="ins-txt">Connectez-vous avec votre numéro de téléphone et le numéro de votre carte de membre.</p>
- ${formConnexion("cx")}${lienRejoindre("fermeConnexion(true)")}
- <button class="cx-tard" type="button" onclick="fermeConnexion(true)">Plus tard</button>`,true);}
+function ecranConnexion(){if($("#cxApp")||COMPTE)return;feuilleCx(heroCx("fermeConnexion(true)")+corpsConnexion(true));}
 function entreeApp(){if(!COMPTE&&estAppli()){let vu=false;try{vu=sessionStorage.getItem("djm-cx-vu")==="1";}catch(e){}if(!vu)return ecranConnexion();}if(!estNatif())proposeInstall();}
 const rafraichirCompte=()=>{if(/^#(compte|parametres)$/.test(location.hash))ici();};
 async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".cx-msg"),bt=f.querySelector("[type=submit]");
@@ -3723,11 +3753,11 @@ async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.q
  msg.textContent=MAUVAIS.test(err)?"Numéro ou code incorrect. Pour la première connexion, utilisez le numéro écrit sur votre carte de membre. Si le problème continue, contactez le bureau.":msgFb(err);}
 /* Code personnel : proposé après la première connexion, modifiable ensuite dans « Mon compte » */
 function ecranCode(changer){if($("#cxApp"))return;
- feuilleCx(`<div class="ins-tete"><span class="mc-ini">${esc(initialesC())}</span><div><b>${changer?"Changer mon code":`Bienvenue, ${esc(prenomC())}`}</b><small>${changer?esc(COMPTE.n||""):"Vous êtes connecté"}</small></div></div>
- <p class="ins-txt">${changer?"Choisissez un nouveau code, d'au moins 6 caractères. Il remplacera l'ancien pour vous connecter.":"Vous pouvez remplacer le numéro de carte par un code personnel, plus facile à retenir. Il vous servira à vous connecter."}</p>
- <form class="stack cx-f" onsubmit="enregCode(event)" novalidate>${changer?champCode("cxAct",COMPTE.perso?"Code actuel":"Numéro de carte","current-password","","actuel"):""}${champCode("cxN1","Nouveau code","new-password","Au moins 6 caractères.","n1")}${champCode("cxN2","Confirmer le nouveau code","new-password","","n2")}
- <p class="cx-msg" role="status"></p><button class="btn btn-or" type="submit">${ico("cadenas",18)} Enregistrer mon code</button></form>
- <button class="cx-tard" type="button" onclick="fermeConnexion()">${changer?"Annuler":"Plus tard"}</button>`);}
+ feuilleCx(`${heroCx("fermeConnexion()")}<div class="cx-corps"><h1>${changer?"Changer mon code":`Bienvenue, ${esc(prenomC())}`}</h1>
+ <p class="cx-sous">${changer?"Choisissez un nouveau code d'au moins 6 caractères. Il remplacera l'ancien pour vous connecter.":"Vous êtes connecté. Remplacez le numéro de carte par un code personnel, plus facile à retenir."}</p>
+ <form class="cx-f" onsubmit="enregCode(event)" novalidate>${changer?champCx("actuel","cadenas",COMPTE.perso?"Code actuel":"Numéro de carte","password","current-password"):""}${champCx("n1","cadenas","Nouveau code","password","new-password")}${champCx("n2","cadenas","Confirmer le nouveau code","password","new-password")}<p class="cx-aide2">Au moins 6 caractères.</p>
+ <p class="cx-msg" role="status"></p><button class="cx-bt" type="submit">Enregistrer mon code</button></form>
+ <button class="cx-tard" type="button" onclick="fermeConnexion()">${changer?"Annuler":"Plus tard"}</button></div>`);}
 async function enregCode(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".cx-msg"),bt=f.querySelector("[type=submit]");const n1=f.n1.value,n2=f.n2.value;msg.textContent="";
  if(f.actuel&&!f.actuel.value.trim()){msg.textContent="Entrez votre code actuel.";return;}
  if(n1.length<6){msg.textContent="Le code doit contenir au moins 6 caractères.";return;}
@@ -3748,8 +3778,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
   <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
- :`${entete("t-dim","Espace membre","Se connecter","Avec votre numéro de téléphone et votre carte de membre.")}
- <div class="wrap stack" style="max-width:520px;gap:14px"><div class="card">${formConnexion("pc")}</div>${lienRejoindre()}</div>${pied()}`;
+ :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
 window.addEventListener("hashchange",route);
 chargePrefs();route();
