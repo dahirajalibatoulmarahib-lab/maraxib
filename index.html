@@ -1743,7 +1743,7 @@ ${blocNafilaJour()}
 </div>${pied(true)}`;
 
 PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+ <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne aux heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -2194,7 +2194,7 @@ function verifRappels(){const d=new Date(),hh=String(d.getUTCHours()).padStart(2
  duJour().forEach(it=>{const v=it.id+"|"+k;if(it.h===hh&&!PR.vus[v]&&!it.fait){PR.vus[v]=1;sauveP();const t=titreP(it);toast("C'est l'heure : "+t);sonRappel();
   montreNotif("Dahira Jalibatoul Marahib","C'est l'heure : "+t+(it.note?" · "+it.note:""));}});}
 setInterval(verifRappels,20000);
-async function activeRappels(){try{if(!("Notification" in window)){toast("Rappels indisponibles sur ce navigateur");return;}const r=await Notification.requestPermission();toast(r==="granted"?"Rappels activés":"Rappels refusés par le navigateur");}catch(e){toast("Rappels indisponibles ici");}}
+async function activeRappels(){if(estNatif()){await planifieNatif(true);return;}try{if(!("Notification" in window)){toast("Rappels indisponibles sur ce navigateur");return;}const r=await Notification.requestPermission();toast(r==="granted"?"Rappels activés":"Rappels refusés par le navigateur");}catch(e){toast("Rappels indisponibles ici");}}
 function icsP(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Mon programme//FR","CALSCALE:GREGORIAN","X-WR-CALNAME:Mon programme · Dahira Jalibatoul Marahib"];
  const BY=["SU","MO","TU","WE","TH","FR","SA"],st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
  PR.items.filter(it=>it.actif).forEach(it=>{const [H,M]=it.h.split(":").map(Number);let t=new Date(aujUTC()+(H*60+M)*6e4);for(let i=0;i<7&&!it.jours.includes(t.getUTCDay());i++)t=new Date(t.getTime()+864e5);
@@ -3319,11 +3319,11 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  if(NT.bayit.on&&NT.bayit.h===hh&&fois("bayit")){let c="";try{const b=await texteBayit();if(b)c=b.fr+" (extrait de "+b.x+")";}catch(e){}notifier("Beuyit du jour",c);}
  if(NT.hadith.on&&NT.hadith.h===hh&&fois("hadith")){let c="";try{c=(await hadithPour()).t;}catch(e){}notifier("Hadith du jour",c);}
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
- if(NT.prieres.on)HORAIRES.liste.forEach(([p,h])=>{if(h===hh&&NT.prieres.quelles.includes(p)&&fois("p-"+p)){notifier("C'est l'heure de "+p,"Heure de prière : "+hFr(h)+" · "+HORAIRES.lieu);jouerSonPriere();}});}
+ if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(h===hh&&NT.prieres.quelles.includes(p)&&fois("p-"+p)){notifier("C'est l'heure de "+p,"Heure de prière : "+hFr(h)+" · "+HORAIRES.lieu);jouerSonPriere();}});}
 setInterval(verifNotifs,20000);
-function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();}
+function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();if(k==="prieres")planifieNatif(true);}
 function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");}}
-function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();}
+function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();}
 async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",esc2=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
  const ev=(uid,t,dur,titre,desc)=>{const dt=new Date(t).toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";L.push("BEGIN:VEVENT","UID:"+uid+"@dahirajalibatoulmarahib","DTSTAMP:"+st,"DTSTART:"+dt,"DURATION:PT"+dur+"M","SUMMARY:"+esc2(titre),"DESCRIPTION:"+esc2(desc),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(titre),"TRIGGER:-PT0M","END:VALARM","END:VEVENT");};
@@ -3660,7 +3660,7 @@ chargePrefs();route();
 let PROMPT_APP=null,NOUV_ATT=false;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();PROMPT_APP=e;const b=$("#btnInstall");if(b)b.hidden=false;});
 addEventListener("appinstalled",()=>{try{localStorage.setItem("djm-installee","1");}catch(e){}toast("L'application est installée sur votre téléphone");});
-function appInstallee(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||localStorage.getItem("djm-installee")==="1";}catch(e){return false;}}
+function appInstallee(){try{if(estNatif())return true;return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||localStorage.getItem("djm-installee")==="1";}catch(e){return false;}}
 const estIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const dansAppli=()=>/FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|; wv\)/i.test(navigator.userAgent);
 async function installerApp(b){if(!PROMPT_APP)return;PROMPT_APP.prompt();try{const r=await PROMPT_APP.userChoice;if(r.outcome==="accepted"){try{localStorage.setItem("djm-installee","1");}catch(e){}fermeInstall();}}catch(e){}PROMPT_APP=null;}
@@ -3673,6 +3673,7 @@ function proposeInstall(force){if(!force){if(appInstallee())return;try{if(sessio
  m.innerHTML=`<div class="ins-boite"><div class="ins-tete"><img src="assets/logo_dahira.png" alt=""><div><b>Installez l'application</b><small>Dahira Jalibatoul Marahib</small></div></div>
   <p class="ins-txt">Gardez le Dahira sur votre téléphone, comme une vraie application : une icône sur l'écran d'accueil, l'ouverture en plein écran, plus rapide, même avec une petite connexion. C'est gratuit et ça ne prend que quelques secondes.</p>
   ${inApp?`<p class="ins-note">Vous avez ouvert le lien depuis WhatsApp ou un réseau social : touchez d'abord <b>⋮</b> ou <b>…</b>, puis <b>« Ouvrir dans ${ios?"Safari":"Chrome"} »</b>.</p>`:""}
+  ${ios?"":`<a class="btn btn-or ins-go" href="https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk" onclick="toast('Téléchargement en cours…')">${ico("dl",18)} Télécharger l'application Android</a><p class="ins-note">Après le téléchargement, ouvrez le fichier <b>maraxib.apk</b> et touchez <b>« Installer »</b>. Si le téléphone le demande, autorisez l'installation depuis cette source. Avec l'application Android, l'appel à la prière sonne même quand elle est fermée.</p><span class="eyebrow" style="text-align:center;display:block">Ou bien, sans téléchargement</span>`}
   <button class="btn btn-or ins-go" id="btnInstall" type="button" onclick="installerApp(this)" ${PROMPT_APP?"":"hidden"}>${ico("dl",18)} Installer maintenant</button>
   <div class="ins-etapes"><span class="eyebrow">${ios?"Sur iPhone":"Sur Android"}</span><ol>${etapes.map(([t,i])=>`<li><span>${t}</span>${i?`<i>${i}</i>`:""}</li>`).join("")}</ol></div>
   <div class="ins-pied"><button class="btn btn-ligne" type="button" onclick="fermeInstall()">Plus tard</button><button class="btn btn-doux" type="button" onclick="fermeInstall(true)">Déjà installée</button></div></div>`;
@@ -3683,6 +3684,22 @@ const VERSION_APP="2026.11.27",NOUV=[["chapelet","Le nouveau chapelet","Des perl
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
 (function(){try{const v=localStorage.getItem("djm-version"),deja=Object.keys(localStorage).some(k=>k.startsWith("djm-")&&k!=="djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v!==VERSION_APP&&deja)setTimeout(()=>{const inst=!appInstallee()&&sessionStorage.getItem("djm-install-vu")!=="1";if($("#installApp")||inst)NOUV_ATT=true;else nouveautes();},1600);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
+
+/* ===== Application Android (Capacitor) : l'appel à la prière programmé sur le téléphone, même application fermée ===== */
+function estNatif(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
+async function planifieNatif(demande){if(!estNatif())return;const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!L)return;
+ try{let p=await L.checkPermissions();
+  if(p.display!=="granted"){if(!demande)return;p=await L.requestPermissions();if(p.display!=="granted"){toast("Notifications refusées : autorisez-les dans les réglages du téléphone");return;}}
+  try{await L.createChannel({id:"adhan",name:"Appel à la prière",description:"Heures de prière du Dahira",importance:5,visibility:1,sound:"adhan.mp3",vibration:true,lights:true,lightColor:"#0C8080"});}catch(e){}
+  const att=await L.getPending();if(att&&att.notifications&&att.notifications.length)await L.cancel({notifications:att.notifications.map(n=>({id:n.id}))});
+  if(!NT.prieres.on){if(demande)toast("Appel à la prière désactivé");return;}
+  const now=Date.now(),a0=aujUTC(),liste=[];
+  for(let j=0;j<21;j++){const t=a0+j*864e5;HORAIRES.liste.forEach(([pr,h],k)=>{if(!NT.prieres.quelles.includes(pr))return;const [H,M]=h.split(":").map(Number),at=t+(H*60+M)*6e4;if(at<=now+3e4)return;
+   liste.push({id:j*10+k+1,title:"C'est l'heure de "+pr,body:"Heure de prière : "+hFr(h)+" · "+HORAIRES.lieu,channelId:"adhan",sound:"adhan.mp3",smallIcon:"ic_stat_notif",iconColor:"#0C8080",schedule:{at:new Date(at),allowWhileIdle:true}});});}
+  if(liste.length)await L.schedule({notifications:liste});
+  if(demande)toast("L'appel à la prière sonnera aux heures choisies");
+ }catch(e){if(demande)toast("Les rappels n'ont pas pu être programmés");}}
+if(estNatif()){setTimeout(()=>planifieNatif(false),2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)planifieNatif(false);});}
 </script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+{
+  "appId": "sn.jalibatoulmarahib.app",
+  "appName": "Jalibatoul Marahib",
+  "webDir": "www",
+  "server": {
+    "url": "https://dahirajalibatoulmarahib-lab.github.io/maraxib/",
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#04262A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notif",
+      "iconColor": "#0C8080",
+      "sound": "adhan.mp3"
+    }
+  }
+}
