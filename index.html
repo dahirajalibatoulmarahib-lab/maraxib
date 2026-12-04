@@ -709,11 +709,26 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .wx-ah{margin:0 0 6px;font-family:"Literata",Georgia,serif;font-weight:700;font-size:1.3rem;color:#0B5E52}
 .wx-t{margin:0;font-family:"Literata",Georgia,serif;font-size:1.06rem;line-height:1.7;color:#1D2B29;white-space:pre-line;position:relative;z-index:2}
 .wx figcaption{margin-top:16px;text-align:right;color:#fff;font-weight:700;font-size:.92rem}
+.wx{background:url("assets/fonds/lanternes_or.webp") right -6px top -18px/104px auto no-repeat,url("assets/fonds/mandala_or.webp") left -36px center/auto 82% no-repeat,linear-gradient(150deg,#0E6A5B,#07443F 55%,#04302F);padding-top:96px}
+.wx-carte::after{border-color:rgba(217,169,64,.8)}
+.wx-q1,.wx-q2{-webkit-text-stroke:0;background:linear-gradient(160deg,#FBE7A6,#D9A940 45%,#B8862D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wx-liste{margin:0;padding:0;list-style:none;counter-reset:wx;display:flex;flex-direction:column;gap:10px}
 .wx-liste li{counter-increment:wx;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--ligne)}
 .wx-liste li::before{content:counter(wx);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,210,122,.5);color:#F3D27A;font-size:.74rem;font-weight:600}
 .wx-liste p{flex:1;margin:0;font-size:.95rem;line-height:1.6;white-space:pre-line}
 .wx-liste .ic-b{flex:none}
+/* Listes des sourates et des juz : nom en français d'un côté, calligraphie arabe de l'autre */
+.seg-k{display:flex;gap:4px;padding:4px;margin:4px 0 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--ligne)}
+.seg-k button{flex:1;padding:9px 0;border:0;border-radius:999px;background:none;color:var(--doux);font:600 .92rem "Poppins",sans-serif;cursor:pointer}
+.seg-k button[aria-pressed="true"]{background:#fff;color:#0B6E5E;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sr-liste .sre{gap:12px;padding:14px 18px;min-height:76px}
+.sr-liste .sre .sr-n{width:auto;min-width:24px;height:auto;background:none;font-size:1.08rem;font-weight:700;color:#0B6E5E;align-self:flex-start;margin-top:2px}
+.sr-liste .sr-m b{font-size:1.02rem;font-weight:700;color:#0B6E5E;white-space:normal}
+.sr-liste .sr-m small{display:block;color:#7A8C88}
+.sr-rev{display:inline-block;vertical-align:-2px;margin-left:3px;width:15px;height:15px;flex:none;fill:none;stroke:#8DA29D;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.sr-arq{flex:none;max-width:46%;font-family:"Aref Ruqaa",var(--f-ar);font-weight:700;font-size:1.75rem;line-height:1.35;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sr-arj{font-family:"KFGQPC Warsh","Amiri Quran",var(--f-ar);font-weight:400;font-size:1.3rem}
+@media (max-width:379px){.sr-arq{font-size:1.45rem}.sr-arj{font-size:1.1rem}}
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -1756,18 +1771,53 @@ function dicte(){const C=window.SpeechRecognition||window.webkitSpeechRecognitio
   r.onresult=ev=>{motR(ev.results[0][0].transcript);};r.onerror=()=>toast("Le micro n'est pas disponible ici");r.onend=()=>{if(m)m.classList.remove("ecoute");};
   r.start();if(m)m.classList.add("ecoute");toast("Parlez maintenant…");}catch(e){toast("Le micro n'est pas disponible ici");}}
 
+/* ===== Fonds islamiques dessinés pour le Dahira (étoiles à 8 branches entrelacées, rosace, cadre ornemental, grain) ===== */
+function orG(c,x0,y0,x1,y1){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,"#FBE7A6");g.addColorStop(.35,"#D9A940");g.addColorStop(.6,"#F6D985");g.addColorStop(1,"#B8862D");return g;}
+function etoile8(c,cx,cy,R){const r=R*.7654;c.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8,q=k%2?r:R;c[k?"lineTo":"moveTo"](cx+q*Math.cos(a),cy+q*Math.sin(a));}c.closePath();}
+function treillis(c,W,H,S,al,fin){/* étoile et croix : les pointes des étoiles se touchent, les croix naissent entre elles */
+ c.save();c.lineJoin="round";
+ for(let y=0;y<=H+S;y+=S)for(let x=0;x<=W+S;x+=S){etoile8(c,x,y,S/2);c.strokeStyle=`rgba(236,196,98,${al})`;c.lineWidth=fin?3:7;c.stroke();if(!fin){c.strokeStyle="rgba(3,38,36,.55)";c.lineWidth=2;c.stroke();}
+  c.beginPath();c.arc(x,y,S*.16,0,7);c.strokeStyle=`rgba(236,196,98,${al*.9})`;c.lineWidth=1.5;c.stroke();
+  c.beginPath();c.arc(x+S/2,y+S/2,S*.06,0,7);c.fillStyle=`rgba(236,196,98,${al*.9})`;c.fill();}
+ c.restore();}
+function rosace(c,cx,cy,R,al){c.save();c.translate(cx,cy);c.globalAlpha=al;c.strokeStyle=orG(c,-R,-R,R,R);c.fillStyle=orG(c,-R,-R,R,R);c.lineWidth=2.2;
+ [1,.93,.62,.36].forEach(f=>{c.beginPath();c.arc(0,0,R*f,0,7);c.stroke();});
+ for(let k=0;k<16;k++){c.save();c.rotate(k*Math.PI/8);c.beginPath();c.moveTo(0,-R*.62);c.bezierCurveTo(R*.13,-R*.72,R*.1,-R*.86,0,-R*.93);c.bezierCurveTo(-R*.1,-R*.86,-R*.13,-R*.72,0,-R*.62);c.stroke();
+  c.beginPath();c.moveTo(0,-R*.66);c.lineTo(0,-R*.86);c.stroke();c.beginPath();c.arc(0,-R*.97,R*.018,0,7);c.fill();c.restore();}
+ for(let k=0;k<8;k++){c.save();c.rotate(k*Math.PI/4+Math.PI/8);c.beginPath();c.moveTo(0,-R*.36);c.quadraticCurveTo(R*.16,-R*.5,0,-R*.6);c.quadraticCurveTo(-R*.16,-R*.5,0,-R*.36);c.stroke();c.restore();}
+ etoile8(c,0,0,R*.3);c.stroke();etoile8(c,0,0,R*.18);c.stroke();c.beginPath();c.arc(0,0,R*.05,0,7);c.fill();
+ c.restore();}
+function cadreOrn(c,W,H,m){c.save();const g=orG(c,0,0,W,H);c.strokeStyle=g;
+ c.lineWidth=3;c.strokeRect(m,m,W-2*m,H-2*m);c.lineWidth=1.2;c.strokeRect(m+10,m+10,W-2*m-20,H-2*m-20);
+ /* chaînette de losanges entre les deux traits */
+ c.fillStyle=g;for(let x=m+40;x<W-m-30;x+=34){[m+5,H-m-5].forEach(y=>{c.beginPath();c.moveTo(x,y-3.5);c.lineTo(x+3.5,y);c.lineTo(x,y+3.5);c.lineTo(x-3.5,y);c.fill();});}
+ for(let y=m+40;y<H-m-30;y+=34){[m+5,W-m-5].forEach(x=>{c.beginPath();c.moveTo(x,y-3.5);c.lineTo(x+3.5,y);c.lineTo(x,y+3.5);c.lineTo(x-3.5,y);c.fill();});}
+ /* rosaces d'angle */
+ [[m,m],[W-m,m],[m,H-m],[W-m,H-m]].forEach(([x,y])=>{c.save();c.translate(x,y);c.fillStyle="#05302E";etoile8(c,0,0,26);c.fill();c.strokeStyle=g;c.lineWidth=2.4;c.stroke();etoile8(c,0,0,14);c.stroke();c.beginPath();c.arc(0,0,4,0,7);c.fillStyle=g;c.fill();c.restore();});
+ c.restore();}
+function grain(c,W,H,f){try{const d=c.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const n=(Math.random()-.5)*f;p[i]+=n;p[i+1]+=n;p[i+2]+=n;}c.putImageData(d,0,0);}catch(e){}}
+const IMGC={};function chargeImg(src){if(!IMGC[src])IMGC[src]=new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=src;});return IMGC[src];}
+async function fondSimple(c,W,H,o={}){
+ let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0E6A5B");g.addColorStop(.55,"#07443F");g.addColorStop(1,"#04302F");c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(W*.55,H*.45,40,W*.55,H*.45,W*.8);g.addColorStop(0,"rgba(120,214,190,.22)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+ try{const m=await chargeImg("assets/fonds/mandala_or.webp"),h=H*(o.mh||.62),w=h*m.width/m.height;c.save();c.globalAlpha=o.ma||.9;c.drawImage(m,-w*.18,(H-h)/2+(o.my||0),w,h);c.restore();}catch(e){}
+ if(o.lanternes!==false)try{const l=await chargeImg("assets/fonds/lanternes_or.webp"),w=o.lw||300,h=w*l.height/l.width;c.drawImage(l,W-w-20,-h*.18,w,h);}catch(e){}}
+function fondIslam(c,W,H,o={}){
+ let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0E6A5B");g.addColorStop(.5,"#07443F");g.addColorStop(1,"#032A2B");c.fillStyle=g;c.fillRect(0,0,W,H);
+ treillis(c,W,H,o.S||150,.16);
+ const gy=o.lumY||H*.45;g=c.createRadialGradient(W/2,gy,40,W/2,gy,W*.75);g.addColorStop(0,"rgba(120,214,190,.30)");g.addColorStop(.45,"rgba(20,110,95,.10)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(W/2,H/2,W*.35,W/2,H/2,W*.95);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,10,12,.62)");c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(o.rosace)rosace(c,o.rosace[0],o.rosace[1],o.rosace[2],.55);
+ cadreOrn(c,W,H,o.m||30);}
 /* ===== Partager en image (beuyit ou verset), aux couleurs du Daara ===== */
 let IMGP=null;
 function lignesT(c,t,max){const w=t.split(/\s+/).filter(Boolean),L=[];let l="";for(const m of w){const e=l?l+" "+m:m;if(c.measureText(e).width>max&&l){L.push(l);l=m;}else l=e;}if(l)L.push(l);return L;}
 async function imagePartage(o){
  try{await Promise.all(['60px "KFGQPC Warsh"','60px "Amiri Quran"','700 30px Poppins','30px Poppins'].map(f=>document.fonts.load(f)));}catch(e){}
  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),UI="Poppins,system-ui,sans-serif";
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0D6568");g.addColorStop(.5,"#073F43");g.addColorStop(1,"#042A2D");c.fillStyle=g;c.fillRect(0,0,W,H);
- c.strokeStyle="rgba(243,210,122,.07)";c.lineWidth=1.4;for(let y=60;y<H;y+=120)for(let x=60;x<W;x+=120){c.save();c.translate(x,y);c.strokeRect(-22,-22,44,44);c.rotate(Math.PI/4);c.strokeRect(-22,-22,44,44);c.restore();}
+ let g;await fondSimple(c,W,H,{lw:250,ma:.55});
  const rr=(X,Y,w,h,r)=>{c.beginPath();c.moveTo(X+r,Y);c.arcTo(X+w,Y,X+w,Y+h,r);c.arcTo(X+w,Y+h,X,Y+h,r);c.arcTo(X,Y+h,X,Y,r);c.arcTo(X,Y,X+w,Y,r);c.closePath();};
- c.strokeStyle="rgba(243,210,122,.6)";c.lineWidth=2;rr(32,32,W-64,H-64,32);c.stroke();
- c.lineWidth=5;c.strokeStyle="#E9C46A";c.beginPath();c.moveTo(32,90);c.lineTo(32,64);c.arcTo(32,32,64,32,32);c.lineTo(90,32);c.stroke();c.beginPath();c.moveTo(W-32,H-90);c.lineTo(W-32,H-64);c.arcTo(W-32,H-32,W-64,H-32,32);c.lineTo(W-90,H-32);c.stroke();
- const PX=80,PY=210,PW=W-160,PH=880;c.fillStyle="rgba(4,38,42,.55)";rr(PX,PY,PW,PH,30);c.fill();c.strokeStyle="rgba(243,210,122,.6)";c.lineWidth=2;c.stroke();
+ const PX=80,PY=210,PW=W-160,PH=880;c.save();c.shadowColor="rgba(0,0,0,.4)";c.shadowBlur=30;c.fillStyle="rgba(3,34,34,.82)";rr(PX,PY,PW,PH,30);c.fill();c.restore();c.strokeStyle="rgba(236,196,98,.7)";c.lineWidth=2;rr(PX,PY,PW,PH,30);c.stroke();
  /* titre */
  c.font="700 30px "+UI;try{c.letterSpacing="7px";}catch(e){}const tw=c.measureText(o.titre).width+70;g=c.createLinearGradient(0,95,0,155);g.addColorStop(0,"#FBE29A");g.addColorStop(1,"#D9A940");c.fillStyle=g;rr((W-tw)/2,96,tw,60,30);c.fill();
  c.fillStyle="#073E42";c.textAlign="center";c.textBaseline="middle";c.fillText(o.titre,W/2+3,127);try{c.letterSpacing="0px";}catch(e){}
@@ -1827,36 +1877,31 @@ PAGES["wax-cif"]=()=>{const w=waxDuJour();
 async function imageWax(i){const w=waxDe(i);if(!w)return null;
  try{await Promise.all(['700 64px Literata','400 44px Literata','700 30px Poppins','30px Poppins'].map(f=>document.fonts.load(f)));}catch(e){}
  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),UI="Poppins,system-ui,sans-serif",LT="Literata,Georgia,serif";
- let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#13806C");g.addColorStop(.55,"#0A5550");g.addColorStop(1,"#05333A");c.fillStyle=g;c.fillRect(0,0,W,H);
- c.strokeStyle="rgba(243,210,122,.06)";c.lineWidth=1.4;for(let y=60;y<H;y+=120)for(let x=60;x<W;x+=120){c.save();c.translate(x,y);c.strokeRect(-22,-22,44,44);c.rotate(Math.PI/4);c.strokeRect(-22,-22,44,44);c.restore();}
- const rr=(X,Y,w2,h,r)=>{c.beginPath();c.moveTo(X+r,Y);c.arcTo(X+w2,Y,X+w2,Y+h,r);c.arcTo(X+w2,Y+h,X,Y+h,r);c.arcTo(X,Y+h,X,Y,r);c.arcTo(X,Y,X+w2,Y,r);c.closePath();};
+ const X=110,Y=380,CW=W-220,CH=720;
+ await fondSimple(c,W,H,{lw:270});
+ const rr=(X0,Y0,w2,h,r)=>{c.beginPath();c.moveTo(X0+r,Y0);c.arcTo(X0+w2,Y0,X0+w2,Y0+h,r);c.arcTo(X0+w2,Y0+h,X0,Y0+h,r);c.arcTo(X0,Y0+h,X0,Y0,r);c.arcTo(X0,Y0,X0+w2,Y0,r);c.closePath();};
  /* en-tête */
- try{const im=new Image();im.src="assets/logo_dahira.png";await im.decode();c.save();c.beginPath();c.arc(124,120,46,0,7);c.fillStyle="#fff";c.fill();c.clip();c.drawImage(im,78,74,92,92);c.restore();c.strokeStyle="#E9C46A";c.lineWidth=3;c.beginPath();c.arc(124,120,46,0,7);c.stroke();}catch(e){}
- c.textAlign="left";c.textBaseline="middle";c.fillStyle="#fff";c.font="700 27px "+UI;c.fillText("DAARA JALIBATOUL MARAHIB",190,108);c.fillStyle="#E9C46A";c.font="700 18px "+UI;try{c.letterSpacing="8px";}catch(e){}c.fillText("TOUBA PIKINE",190,140);try{c.letterSpacing="0px";}catch(e){}
- c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=2;c.beginPath();c.moveTo(712,86);c.lineTo(712,154);c.stroke();
- c.fillStyle="#F3D27A";c.font="600 24px "+UI;c.fillText("Wax Mame Cheikh",736,106);c.fillStyle="rgba(255,255,255,.85)";c.font="400 22px "+UI;c.fillText("Ibrahima Fall",736,138);
- /* oiseaux */
- c.strokeStyle="rgba(3,35,35,.55)";c.lineWidth=3;c.lineCap="round";[[560,250,1],[610,222,.8],[668,262,1.1],[720,236,.7],[780,272,.9],[470,284,.7],[840,244,.6]].forEach(([x,y,s])=>{c.beginPath();c.moveTo(x-16*s,y-6*s);c.quadraticCurveTo(x-6*s,y-10*s,x,y);c.quadraticCurveTo(x+6*s,y-10*s,x+16*s,y-6*s);c.stroke();});
- /* carte */
- const X=90,Y=340,CW=W-180,CH=820;c.save();c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle="#FFFFFF";rr(X,Y,CW,CH,34);c.fill();c.restore();
- c.strokeStyle="#0B5E52";c.lineWidth=3;rr(X+16,Y+16,CW-32,CH-32,24);c.stroke();
- /* guillemets */
- c.font="700 330px Georgia,serif";c.textBaseline="alphabetic";c.lineJoin="round";
- const gu=(ch,x,y,al)=>{c.textAlign=al;c.lineWidth=16;c.strokeStyle="#FFFFFF";c.strokeText(ch,x,y);c.lineWidth=5;c.strokeStyle="#0B5E52";c.strokeText(ch,x,y);c.fillStyle="#D9A940";c.fillText(ch,x,y);};
- gu("“",W-96,Y+200,"right");gu("”",96,Y+CH+215,"left");
- /* octogone avec le portrait */
+ try{const im=await chargeImg("assets/logo_dahira.png");c.save();c.beginPath();c.arc(130,124,44,0,7);c.fillStyle="#fff";c.fill();c.clip();c.drawImage(im,86,80,88,88);c.restore();c.strokeStyle="#E9C46A";c.lineWidth=3;c.beginPath();c.arc(130,124,44,0,7);c.stroke();}catch(e){}
+ c.textAlign="left";c.textBaseline="middle";c.fillStyle="#fff";c.font="700 26px "+UI;c.fillText("DAARA JALIBATOUL MARAHIB",192,112);c.fillStyle="#E9C46A";c.font="600 17px "+UI;try{c.letterSpacing="8px";}catch(e){}c.fillText("TOUBA PIKINE",192,144);try{c.letterSpacing="0px";}catch(e){}
+ /* carte blanche */
+ c.save();c.shadowColor="rgba(0,0,0,.4)";c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle="#FFFFFF";rr(X,Y,CW,CH,28);c.fill();c.restore();
+ c.strokeStyle="rgba(217,169,64,.8)";c.lineWidth=2;rr(X+14,Y+14,CW-28,CH-28,20);c.stroke();
+ /* guillemets dorés */
+ c.font="700 300px Georgia,serif";c.textBaseline="alphabetic";const gu=(ch,x,y,al)=>{c.textAlign=al;c.fillStyle=orG(c,x-170,y-210,x,y);c.fillText(ch,x,y);};
+ gu("“",W-120,Y+190,"right");gu("”",120,Y+CH+205,"left");
+ /* portrait dans un octogone */
  const oct=(cx,cy,r)=>{c.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;c[k?"lineTo":"moveTo"](cx+r*Math.cos(a),cy+r*Math.sin(a));}c.closePath();};
- const OX=232,OY=Y+6;oct(OX,OY,104);c.fillStyle="#FFFFFF";c.fill();c.strokeStyle="#D9A940";c.lineWidth=4;c.stroke();
- try{const p=new Image();p.src="assets/histoire/cif_portrait.webp";await p.decode();c.save();oct(OX,OY,90);c.clip();c.drawImage(p,210,20,680,680,OX-90,OY-90,180,180);c.restore();oct(OX,OY,90);c.strokeStyle="#0B5E52";c.lineWidth=3;c.stroke();}catch(e){}
- /* texte, réduit si besoin */
- const TX=X+70,TW=CW-140,T0=Y+140,TH=CH-210;let k=1.45,L,fs,lh;
- for(;k>.42;k-=.04){fs=Math.round(46*k);lh=Math.round(fs*1.5);c.font=`400 ${fs}px ${LT}`;L=[];w.t.split("\n").forEach((par,pi)=>{if(pi)L.push("");L.push(...lignesT(c,par,TW));});if(Math.min(78,Math.round(66*k))*1.4+L.length*lh<=TH)break;}
- const fa=Math.min(78,Math.round(66*Math.max(k,.7)));let y=T0+Math.max(0,(TH-(fa*1.4+L.length*lh))/2);
- c.textAlign="left";c.textBaseline="top";c.fillStyle="#0B5E52";c.font=`700 ${fa}px ${LT}`;c.fillText("Ah doom,",TX,y);y+=fa*1.4;
+ const OX=X+130,OY=Y;oct(OX,OY,96);c.fillStyle="#D9A940";c.fill();
+ try{const p=await chargeImg("assets/histoire/cif_portrait.webp");c.save();oct(OX,OY,88);c.clip();c.drawImage(p,210,20,680,680,OX-88,OY-88,176,176);c.restore();}catch(e){}
+ /* texte */
+ const TX=X+70,TW=CW-140,T0=Y+130,TH=CH-200;let k=1.45,L,fs,lh;
+ for(;k>.42;k-=.04){fs=Math.round(46*k);lh=Math.round(fs*1.5);c.font=`400 ${fs}px ${LT}`;L=[];w.t.split("\n").forEach((par,pi)=>{if(pi)L.push("");L.push(...lignesT(c,par,TW));});if(Math.min(76,Math.round(64*k))*1.45+L.length*lh<=TH)break;}
+ const fa=Math.min(76,Math.round(64*Math.max(k,.7)));let y=T0+Math.max(0,(TH-(fa*1.45+L.length*lh))/2);
+ c.textAlign="left";c.textBaseline="top";c.fillStyle="#0B5E52";c.font=`700 ${fa}px ${LT}`;c.fillText("Ah doom,",TX,y);y+=fa*1.45;
  c.fillStyle="#1D2B29";c.font=`400 ${fs}px ${LT}`;L.forEach(l=>{if(l)c.fillText(l,TX,y);y+=l?lh:lh*.5;});
  /* signature */
- c.textAlign="right";c.textBaseline="middle";c.fillStyle="#FFFFFF";c.font="700 36px "+UI;c.fillText("Mame Cheikh Ibrahima Fall",W-100,Y+CH+70);
- c.fillStyle="rgba(255,255,255,.7)";c.font="400 22px "+UI;c.textAlign="center";c.fillText("Dahira Jalibatoul Marahib · Touba Pikine · MaraXib Digital",W/2,H-50);
+ c.textAlign="right";c.textBaseline="middle";c.fillStyle="#FFFFFF";c.font="700 36px "+UI;c.fillText("Mame Cheikh Ibrahima Fall",W-110,Y+CH+80);
+ c.fillStyle="rgba(255,255,255,.65)";c.font="400 21px "+UI;c.textAlign="center";c.fillText("Dahira Jalibatoul Marahib · Touba Pikine · MaraXib Digital",W/2,H-48);
  return cv;}
 async function partageWax(i){try{toast("Préparation du visuel…");const cv=await imageWax(i);if(!cv)return;IMGP={nom:`wax_mame_cheikh_${i+1}.png`,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  modale("Wax Mame Cheikh",`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Visuel de la parole de Mame Cheikh Ibrahima Fall">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);}catch(e){toast("Visuel impossible à préparer");}}
@@ -2238,7 +2283,7 @@ const livreT=(b,i)=>{const ar=b.ar&&b.ar[0]==="@"?(KHASSAIDES.find(x=>x.id===b.a
   <span class="arche"><img src="${b.ph}" alt="" loading="lazy" style="object-position:${b.pos};${b.f?`filter:${b.f}`:""}"></span><b>${esc(b.fr)}</b><small>${esc(b.sous)}</small></span></span></a>`;};
 
 /* Kaggu : trois onglets (Coran, Xassidas, Téere Xam-xam yi), listes en cartouches comme sur l'application Kaggu */
-let ongletK="coran",modeKC="j",fKC="";
+let ongletK="coran",modeKC="s",fKC="";
 function ongletKaggu(o){ongletK=o;fKC="";route();window.scrollTo(0,0);}
 const cartouche=(href,haut,bas)=>`<a class="cartouche-k" href="${href}"><svg class="ck-g" aria-hidden="true"><use href="#ckEnd"/></svg><span class="ck-in"><b>${haut}</b>${bas?`<span class="ck-ar" lang="ar" dir="rtl">${bas}</span>`:""}</span><svg class="ck-d" aria-hidden="true"><use href="#ckEnd"/></svg></a>`;
 const chArab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
@@ -2253,8 +2298,7 @@ const livreS=x=>`<a class="dos-c" href="#sourate-${x.n}" data-couv="assets/kaggu
 function filtreKC(v){fKC=v;$("#listeKC").innerHTML=listeKC();}
 PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xam-xam yi"]];
  let corps="";
- if(ongletK==="coran")corps=`<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 12px"><h2 style="margin:0;font-size:1.25rem">${modeKC==="j"?"Liste des juz":"Liste des sourates"}</h2>
-   <select class="sel-k" aria-label="Afficher par" onchange="modeKC=this.value;fKC='';route()"><option value="j"${modeKC==="j"?" selected":""}>Juz</option><option value="s"${modeKC==="s"?" selected":""}>Sourates</option></select></div>
+ if(ongletK==="coran")corps=`<div class="seg-k" role="group" aria-label="Afficher par"><button type="button" aria-pressed="${modeKC==="s"}" onclick="modeKC='s';fKC='';ici()">Sourates</button><button type="button" aria-pressed="${modeKC==="j"}" onclick="modeKC='j';fKC='';ici()">Juz</button></div>
   <div class="champ-r" style="margin-bottom:14px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher" placeholder="${modeKC==="j"?"Numéro du juz ou nom de sourate":"Nom ou numéro de la sourate"}" value="${esc(fKC)}" oninput="filtreKC(this.value)"></div>
   <div id="listeKC">${listeKC()}</div>
   <a class="barre-l" href="#coran-audio" style="margin-top:16px"><span><small>Écouter le Coran</small><b>10 récitateurs, sourate par sourate</b></span>${chev()}</a>`;
@@ -2272,7 +2316,8 @@ PAGES.coran=()=>`${entete("t-coran","Kaggu · Le Coran intégral","Le Coran","11
  <a class="vedette" href="#sourate-1"><span class="rond">${ico("play",22)}</span><span style="flex:1;min-width:0"><span class="eyebrow" style="font-size:.64rem">Disponible avec l'audio</span><b style="display:block">Al-Fâtiha · L'Ouverture</b><small class="muted">7 versets · Al-Hussary</small></span><span class="ar" lang="ar" style="font-size:1.5rem;color:var(--or)">الفاتحة</span></a>
  <div class="chips" role="group" aria-label="Filtrer les sourates"><button class="chip" aria-pressed="true" data-f="tout" onclick="revS(this)">Toutes · 114</button><button class="chip" aria-pressed="false" data-f="Mecquoise" onclick="revS(this)">Mecquoises · 86</button><button class="chip" aria-pressed="false" data-f="Médinoise" onclick="revS(this)">Médinoises · 28</button></div>
  <div class="sr-liste" id="listeS">${listeS(SOURATES)}</div></div>${pied()}`}`;
-function listeS(L){return L.length?L.map(s=>`<a class="sre" href="#sourate-${s.n}"><span class="sr-n">${s.n}</span><span class="sr-m"><b>${esc(s.nom)}</b><small>${esc(s.fr)} · ${s.v} versets</small></span><span class="cadre cadre-s" lang="ar" dir="rtl"><span class="cd-t">${s.ar}</span></span></a>`).join(""):`<p class="muted" style="padding:18px">Aucune sourate ne correspond.</p>`;}
+const icoRev=r=>r==="Médinoise"?`<svg class="sr-rev" viewBox="0 0 16 16" aria-label="Médinoise" role="img"><path d="M2.5 13.5h11M4 13.5V9.5a4 4 0 0 1 8 0v4M8 2.5v3M6.5 13.5v-2.5a1.5 1.5 0 0 1 3 0v2.5"/></svg>`:`<svg class="sr-rev" viewBox="0 0 16 16" aria-label="Mecquoise" role="img"><path d="M3 5.2 8 3l5 2.2v6.6L8 14l-5-2.2z"/><path d="M3 7.4 8 9.6l5-2.2M8 9.6V14"/></svg>`;
+function listeS(L){return L.length?L.map(s=>`<a class="sre" href="#sourate-${s.n}"><span class="sr-n">${s.n}</span><span class="sr-m"><b>${esc(s.nom)}</b><small>${esc(s.fr)} · ${s.v} versets ${icoRev(s.rev)}</small></span><span class="sr-arq" lang="ar" dir="rtl">${s.ar}</span></a>`).join(""):`<p class="muted" style="padding:18px">Aucune sourate ne correspond.</p>`;}
 let fRev="tout",fTxt="";
 const norm=t=>t.normalize("NFD").replace(/[̀-ͯ'’\-\s]/g,"").toLowerCase();
 function appliqueS(){const q=norm(fTxt);$("#listeS").innerHTML=listeS(SOURATES.filter(s=>(fRev==="tout"||s.rev===fRev)&&(!q||norm(s.nom).includes(q)||String(s.n)===q||s.ar.includes(fTxt.trim()))));}
@@ -2295,7 +2340,7 @@ function listeJuz(){const q=norm(fJuz),t=fJuz.trim();let L=Array.from({length:30
  if(!CORAN)chargeCoran().then(()=>document.querySelectorAll("[data-j]").forEach(e=>e.textContent=motsJuz(+e.dataset.j))).catch(()=>{});
  return L.length?`<div class="sr-liste">${L.map(ligneJuz).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucun juz ne correspond.</p>`;}
 function filtreJuz(v){fJuz=v;$("#listeJ").innerHTML=listeJuz();}
-const ligneJuz=j=>{const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);return `<a class="sre" href="#juz-${j}"><span class="sr-n">${j}</span><span class="sr-m"><b>Juz ${j}</b><small>${posTxt(s1,a1)} → ${posTxt(s2,a2)}</small></span>${chev()}</a>`;};
+const ligneJuz=j=>{const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);return `<a class="sre" href="#juz-${j}"><span class="sr-n">${j}</span><span class="sr-m"><b>Juz ${j}</b><small>${posTxt(s1,a1)} → ${posTxt(s2,a2)}</small></span><span class="sr-arq sr-arj" lang="ar" dir="rtl" data-j="${j}">${motsJuz(j)}</span></a>`;};
 let arSeulC=false;try{arSeulC=localStorage.getItem("djm-coran-ar")==="1";}catch(e){}
 function modeArC(v){arSeulC=v;["#versets","#juzV"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("papier",v);});try{localStorage.setItem("djm-coran-ar",v?"1":"0");}catch(e){}document.querySelectorAll("[data-arc]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.arc==="1")===v)));document.querySelectorAll(".trad-c").forEach(e=>e.hidden=v);}
 const chipsArC=()=>`<div class="chips" role="group" aria-label="Affichage" style="margin:14px 0 4px"><button class="chip" data-arc="0" aria-pressed="${!arSeulC}" onclick="modeArC(false)">Avec traduction</button><button class="chip" data-arc="1" aria-pressed="${arSeulC}" onclick="modeArC(true)">Arabe seul</button></div>`;
