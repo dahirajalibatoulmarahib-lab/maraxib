@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dahira Jalibatoul Marahib</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#04262A">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jalibatoul Marahib">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -3607,5 +3612,6 @@ function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" 
 (function(){try{const v=localStorage.getItem("djm-version"),deja=Object.keys(localStorage).some(k=>k.startsWith("djm-")&&k!=="djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v!==VERSION_APP&&deja)setTimeout(nouveautes,1600);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
