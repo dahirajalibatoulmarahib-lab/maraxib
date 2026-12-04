@@ -3171,7 +3171,7 @@ PAGES.rejoindre=()=>`${entete("t-dim","Adhésion","Rejoindre le Dahira","Remplis
   <fieldset class="champ" style="border:none;padding:0;margin:0"><legend style="margin-bottom:6px">Sexe *</legend><div class="choix"><label><input type="radio" name="genre" value="M"> M</label><label><input type="radio" name="genre" value="F"> F</label></div></fieldset>
   <div class="champ"><label for="pourquoi">Pourquoi souhaitez-vous adhérer au Dahira ?</label><textarea id="pourquoi" name="pourquoi"></textarea></div>
   <div class="champ"><label for="niveau">Niveau en arabe / Khassaïdes</label><select id="niveau" name="niveau"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select></div>
-  <div class="champ"><label for="commission">Commission souhaitée</label><select id="commission" name="commission">${["Commission Cheikh Ibrahima Fall (Khidma)",...COMMISSIONS.map(c=>"Commission "+c),"Kourel"].map(c=>`<option>${c}</option>`).join("")}</select></div>
+  <div class="champ"><label for="commission">Commission souhaitée</label><select id="commission" name="commission">${[...COMMISSIONS.map(c=>"Commission "+c),"Kourel"].map(c=>`<option>${c}</option>`).join("")}</select></div>
   <p class="note" id="errAdh" role="alert" style="color:#F6B4A0"></p>
   <button class="btn btn-or" type="submit">Préparer ma demande</button>
  </form><div id="resAdh"></div></div>${pied()}`;
