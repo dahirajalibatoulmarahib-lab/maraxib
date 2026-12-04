@@ -6,7 +6,7 @@
 <title>Dahira Jalibatoul Marahib</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Identité MaraXib : nuit turquoise, sarcelle, or réservé à l'essentiel. Rythme : bandes plein écran avec photo, listes fines, cartes seulement pour les blocs vivants. */
@@ -642,6 +642,62 @@ footer.pied-s p{margin-top:6px;font-size:.64rem;opacity:.75}
 .ic-j{display:flex;gap:6px;flex:none}
 .ic-b,.ic-j .fav{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,210,122,.4);background:transparent;color:#F3D27A;cursor:pointer}
 .ic-j .fav.on{background:rgba(243,210,122,.18)}
+/* Livre : une seule lecture, page blanche facile à lire */
+.bk-hero{padding:14px 0 22px;background:linear-gradient(180deg,var(--lc),rgba(6,57,61,0))}
+.bk-tete{display:flex;gap:16px;align-items:center;margin-top:14px}
+.bk-couv{flex:none;width:92px;aspect-ratio:3/4;border-radius:5px 12px 12px 5px;overflow:hidden;border-left:6px solid rgba(0,0,0,.28);box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 0 0 1px rgba(243,210,122,.5)}
+.bk-couv img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-titres{display:flex;flex-direction:column;gap:4px;min-width:0} .bk-titres h1{margin:0;font-size:1.5rem;line-height:1.2}
+.bk-ar{font-family:"Aref Ruqaa",var(--f-ar);font-size:1.35rem;color:#F3D27A;line-height:1.4} .bk-titres small{color:var(--pale);font-size:.85rem}
+.bk-desc{margin:14px 0 0;font-size:.92rem;line-height:1.6;color:var(--doux)}
+.bk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bk-prog{display:flex;align-items:center;gap:10px;margin-top:14px} .bk-prog .prog-jn{flex:1} .bk-prog small{flex:none;font-size:.76rem;color:var(--pale)}
+.bk-audio summary,.bk-arc{display:flex;align-items:center;gap:12px}
+.bk-audio summary{cursor:pointer;list-style:none} .bk-audio summary::-webkit-details-marker{display:none}
+.bk-audio summary>span:last-child{display:flex;flex-direction:column;gap:2px} .bk-audio small,.bk-arc small{color:var(--pale);font-size:.78rem}
+.bk-ai{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,210,122,.5);color:#F3D27A}
+.bk-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.bk-part{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 10px;border-radius:12px;border:1px solid var(--ligne);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:.88rem;cursor:pointer;text-align:left}
+.bk-part svg{color:#F3D27A;flex:none} .bk-part small{margin-left:auto;color:var(--pale);font-size:.74rem}
+.bk-arc{justify-content:space-between} .bk-arc>span:first-child{display:flex;flex-direction:column;gap:2px}
+.bk-som-in{display:flex;flex-direction:column;margin-top:10px;max-height:60vh;overflow:auto}
+.bk-som-ch{padding:12px 0 4px;display:flex;flex-direction:column} .bk-som-ch small{color:#F3D27A;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase} .bk-som-ch b{font-size:.98rem}
+.bk-som-l{display:flex;gap:10px;align-items:baseline;padding:8px 2px;border:0;border-bottom:1px solid var(--ligne);background:none;color:inherit;font:inherit;font-size:.9rem;text-align:left;cursor:pointer}
+.bk-som-l span{flex:none;min-width:22px;color:#F3D27A;font-weight:600;font-size:.8rem}
+.bk-papier{background:#FFFFFF;color:#1D2B29;border-radius:22px;padding:8px 20px 24px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+@media (min-width:700px){.bk-papier{padding:16px 46px 34px}}
+.bk-leg,.bk-avant{margin-top:14px;padding:10px 14px;border-radius:12px;background:#F3F8F7;font-size:.9rem}
+.bk-leg summary,.bk-avant summary{cursor:pointer;font-weight:600;color:#0B5E52}
+.bk-papier .legende b{padding:1px 7px;border-radius:6px}
+.bk-chap{text-align:center;padding:30px 0 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bk-chap+.bk-lec{border-top:0}
+.bk-orn{display:block;width:150px;height:16px;background:#B8892D;-webkit-mask:var(--orn-sep) center/contain no-repeat;mask:var(--orn-sep) center/contain no-repeat}
+.bk-eb{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#9A7420;font-weight:600}
+.bk-chap h2{margin:0;font-family:"Literata",Georgia,serif;font-weight:600;font-size:1.65rem;line-height:1.2;color:#0B5E52}
+.bk-chap p{margin:2px 0 0;max-width:440px;font-size:.9rem;line-height:1.55;color:#55706B} .bk-chap small{color:#8AA19C;font-size:.74rem}
+.bk-lec{padding:22px 0 6px;border-top:1px solid #E6EEEC;scroll-margin-top:76px}
+.bk-lt{display:flex;gap:12px;align-items:flex-start}
+.bk-n{flex:none;width:30px;height:30px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:#0B5E52;color:#fff;font-weight:600;font-size:.82rem}
+.bk-lt h3{margin:3px 0 0;font-size:1.14rem;line-height:1.35;color:#0B5E52}
+.bk-bref{margin:14px 0 16px;padding:12px 14px;border-radius:14px;background:#EEF7F4;border-left:4px solid #D4A23C;font-size:.93rem;line-height:1.6;color:#20403B}
+.bk-bref b{display:block;margin-bottom:3px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#9A7420}
+.bk-papier .bk-txt{font-family:"Literata",Georgia,serif;font-size:1.07rem;line-height:1.85;color:#1D2B29}
+.bk-papier .bk-txt p{margin:0 0 14px}
+.bk-papier .bk-txt .maj{color:#0B5E52;font-weight:600}
+.bk-papier .k-ob{color:#8A5A00;background:#FBF0D3}.bk-papier .k-tr{color:#155F8C;background:#E2F0F9}.bk-papier .k-me{color:#1C7A48;background:#E1F4E8}.bk-papier .k-bl{color:#A8520F;background:#FCEBDC}.bk-papier .k-in,.bk-papier .k-nu{color:#B33224;background:#FBE4E0}
+.bk-papier .bk-txt [class^="k-"]{padding:0 4px;border-radius:5px;font-family:"Poppins",sans-serif;font-size:.9em}
+.bk-papier .bk-txt .lst-jn{background:#F5FAF8;border:1px solid #E1EBE8;border-left:4px solid var(--mc,#D4A23C);font-family:"Poppins",sans-serif;font-size:.95rem;line-height:1.6}
+.bk-papier .bk-txt .rg-jn{background:#FBF4E2;border-color:#EBD8A6;font-family:"Poppins",sans-serif;font-size:.95rem;line-height:1.6;color:#3D3412}
+.bk-papier .bk-txt .rg-jn::before{background:#D4A23C;color:#fff}
+.bk-papier .bk-txt .manque,.bk-papier .bk-txt .note-jn{color:#6E827E}
+.bk-pied{display:flex;justify-content:flex-end;margin:2px 0 6px}
+.bk-lu{font:600 .78rem "Poppins",sans-serif;border:1px solid #CFE0DC;background:#fff;color:#0B5E52;border-radius:999px;padding:6px 12px;cursor:pointer}
+.bk-lu.on{background:#0B5E52;color:#fff;border-color:#0B5E52}
+.bk-flot{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:28;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(243,210,122,.6);background:rgba(6,57,61,.94);color:#F3D27A;font:600 .82rem "Poppins",sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.35);cursor:pointer}
+body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media (min-width:900px){.bk-flot{bottom:24px}}
+.bk-som-m{max-height:65vh;margin-top:0;padding:4px 14px 10px;border-radius:16px;background:#06393D;border:1px solid var(--ligne)} .modale .boite:has(.bk-som-m){max-width:560px}
+.bk-fin{margin-top:18px;padding-top:18px;border-top:1px solid #E6EEEC}
+.bk-src{margin:22px 0 0;font-size:.76rem;color:#7C918C;text-align:center;line-height:1.5}
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -2125,7 +2181,7 @@ PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xa
   <div id="listeKC">${listeKC()}</div>
   <a class="barre-l" href="#coran-audio" style="margin-top:16px"><span><small>Écouter le Coran</small><b>10 récitateurs, sourate par sourate</b></span>${chev()}</a>`;
  else if(ongletK==="xas")corps=`<div class="row" style="gap:8px;margin-bottom:12px"><a class="btn btn-doux btn-p" href="#recherche">${ico("loupe",16)} Rechercher un beuyit</a><a class="btn btn-ligne btn-p" href="#favoris">${ico("etoile",16)} Mes favoris</a></div><div class="champ-r" style="margin-bottom:14px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Nom ou premiers mots de la xassida" value="${esc(fXas)}" oninput="filtreXas(this.value)"></div><div id="listeX">${listeXas()}</div>`;
- else corps=`<div class="fine">${TEERE.map(b=>`<a class="ligne" href="${b.h}"><span class="pic">${ico("livre",20)}</span><span class="mid"><b>${esc(b.fr)}</b><small>${esc(b.sous)}</small></span>${chev()}</a>`).join("")}</div>
+ else corps=`<div class="fine">${TEERE.map(b=>`<a class="ligne" href="${b.h}"><span class="pic">${ico("livre",20)}</span><span class="mid"><b>${esc(b.fr)}</b><small>${esc(b.sous)}${b.h==="#jang-sighar"?" · à lire et à écouter":""}</small></span>${chev()}</a>`).join("")}</div>
   <p class="note" style="margin-top:12px">Les livres de Cheikh Ahmadou Bamba, leçon par leçon, et ses recommandations aux femmes.</p>`;
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Kaggu</h1>
   <div class="onglets-k" role="tablist">${T.map(([k,l])=>`<button role="tab" aria-selected="${ongletK===k}" onclick="ongletKaggu('${k}')">${l}</button>`).join("")}</div></div></section>
@@ -3001,34 +3057,59 @@ const ILLU={
  sahw:'<path d="M24 92h72"/><path d="M38 92c0-14 10-24 22-24s22 10 22 24"/><path d="M60 26a22 22 0 1 1-20 12"/><path d="M36 30l4 9 9-4"/>',
  etoile:'<path d="M60 16l10 24 24-10-10 24 24 10-24 10 10 24-24-10-10 24-10-24-24 10 10-24-24-10 24-10-10-24 24 10z"/><circle cx="60" cy="60" r="14"/>'};
 const illu=(k,t=96)=>`<svg class="illu" width="${t}" height="${t}" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILLU[k]||ILLU.etoile}</svg>`;
+/* Livre en une seule lecture : couverture, écoute (si audio), sommaire, puis tout le texte, chapitre après chapitre */
+const BK_AUDIO={sighar:"tazawoudou"};
+const BK_INTRO={
+ sighar:["Le Cheikh présente son livre et donne ses premiers conseils aux jeunes.","Ce que le croyant doit croire : Dieu, Ses anges, Ses livres, Ses envoyés, le Jour dernier et le décret divin.","Les pratiques : le dhikr, la purification, la prière, le jeûne, la zakât et le pèlerinage.","Adorer Dieu comme si on Le voyait, et les qualités du bon croyant."],
+ shubban:["Le Cheikh présente son livre et explique aux jeunes par où commencer.","Les six articles de la foi expliqués simplement.","La purification, la prière, le jeûne, la zakât et le pèlerinage, avec leurs règles.","La voie spirituelle : le guide, le combat contre l'âme et la garde des sept membres."],
+ jawhar:["Les devoirs du croyant : la foi, le repentir, la garde de la langue et des membres.","Comment se purifier : l'eau, l'ablution, le grand bain et le tayammum.","Les heures, les conditions, les obligations et les sunna de la prière.","Que faire quand on oublie ou se trompe dans la prière : la prosternation de l'oubli.","Le mot de la fin."]};
+let POSL={};try{POSL=JSON.parse(localStorage.getItem("djm-livre-pos")||"{}");}catch(e){}
+let obsBK=null,dernierPosBK=0;
+function allerLec(k){const mo=$(".modale");if(mo){mo.remove();document.body.classList.remove("verrou");}const e=document.getElementById("lec-"+k);if(!e)return;const d=$("details.bk-som");if(d)d.open=false;window.scrollTo({top:e.getBoundingClientRect().top+scrollY-72,behavior:"smooth"});}
+function suitBK(id){if(obsBK)obsBK.disconnect();if(!("IntersectionObserver" in window))return;
+ obsBK=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const k=+x.target.dataset.k;if(POSL[id]===k)return;POSL[id]=k;
+  const now=Date.now();if(now-dernierPosBK>1500){dernierPosBK=now;try{localStorage.setItem("djm-livre-pos",JSON.stringify(POSL));}catch(e){}}
+  const r=$("#bkRep");if(r)r.textContent="Reprendre à la leçon "+k;}),{rootMargin:"-35% 0px -60% 0px"});
+ document.querySelectorAll(".bk-lec").forEach(e=>obsBK.observe(e));}
+function luBK(id,k,b){const c=cleBK(id,k);JNF[c]=!JNF[c];if(!JNF[c])delete JNF[c];sauveJNF();
+ if(b){b.classList.toggle("on",!!JNF[c]);b.innerHTML=JNF[c]?"✓ Leçon lue":"Marquer comme lue";}
+ const L=lecBK(id),n=L.filter((_,i)=>faitBK(id,i+1)).length,p=$("#bkProg");if(p)p.style.width=Math.round(n/L.length*100)+"%";const t=$("#bkProgT");if(t)t.textContent=`${n} / ${L.length} leçons lues`;}
+const somBK=id=>{let i=0;return BK[id].modules.map(m=>`<div class="bk-som-ch"><small>${esc(m.st||"")}</small><b>${esc(m.t)}</b></div>${m.l.map(l=>{i++;return `<button type="button" class="bk-som-l" onclick="allerLec(${i})"><span>${i}</span>${esc(l.t)}</button>`;}).join("")}`).join("");};
+function ouvrirSomBK(id){modale("Sommaire",`<div class="bk-som-in bk-som-m">${somBK(id)}</div>`);}
 function pageBK(id,k){if(!BK[id]){chargeBK(id).then(route).catch(()=>toast("Chargement impossible"));return chargement("#jang");}
- const B=BK[id],L=lecBK(id);
- if(!k){const n=L.filter((_,i)=>faitBK(id,i+1)).length,suiv=L.findIndex((_,i)=>!faitBK(id,i+1))+1;let i=0;
-  return `${entete("t-coran","Apprendre · "+esc(B.auteur),esc(B.titre),esc(B.desc),"","#jang")}
-  <div class="wrap stack" style="gap:18px">
-   <div class="card stack" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Ma progression</span><span class="note">${n} / ${L.length} leçons</span></div>
-    <div class="prog-jn"><i style="width:${Math.round(n/L.length*100)}%"></i></div>
-    ${suiv?`<a class="btn btn-or" href="#jang-${id}-${suiv}">${n?"Continuer":"Commencer"} : leçon ${suiv}</a>`:`<p style="margin:0;color:var(--or)">Toutes les leçons sont apprises. Qu'Allah l'accepte.</p>`}</div>
-   ${BK_AR[id]?`<div class="card stack ar-livre" style="gap:10px"><span class="eyebrow">Version arabe</span><b style="font-size:1.05rem">Le texte original de Serigne Touba</b><p class="note" style="margin:0">${BK_AR[id].n} pages, à lire en faisant défiler.</p>
-    <div class="row" style="gap:8px"><button class="btn btn-or" type="button" onclick="ouvrirLivreAr('${id}')">${ico("livre",18)} Lire en arabe</button><button class="btn btn-ligne" type="button" onclick="telecharger('${BK_AR[id].pdf}','${BK_AR[id].nom}',this)">Télécharger le PDF</button></div>
-    <p class="note" style="margin:0">${BK_AR[id].src}</p></div>`:""}
-   ${B.avant&&B.avant.length?`<details class="det card"><summary>Avant-propos</summary><div class="texte-jn">${B.avant.join("")}</div></details>`:""}
-   ${B.modules.map((m,mi)=>{const i0=i,nm=m.l.filter((_,j)=>faitBK(id,i0+j+1)).length;
-    return `<section class="mod-jn" style="--mc:${m.col}"><div class="mod-tete"><div class="stack" style="gap:4px;min-width:0"><span class="eyebrow">${m.st?esc(m.st):"Partie "+(mi+1)}</span><h2>${esc(m.t)}</h2>
-     <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><div class="prog-jn" style="flex:1"><i style="width:${Math.round(nm/m.l.length*100)}%"></i></div><small class="note">${nm}/${m.l.length}</small></div></div>${illu(m.ill,76)}</div>
-    <div class="lecs">${m.l.map(l=>{i++;const f=faitBK(id,i);return `<a class="lec" href="#jang-${id}-${i}"><span class="num ${f?"ok":""}">${f?"✓":i}</span><span class="mid"><b>${esc(l.t)}</b>${l.s?`<small>${esc(l.s)}</small>`:""}</span>${chev()}</a>`;}).join("")}</div></section>`;}).join("")}
-   <p class="note centre">${esc(B.src||"")}</p></div>${pied()}`;}
- const l=L[k-1];if(!l)return pageBK(id,0);const f=faitBK(id,k),der=k===L.length;
- return `<section class="plein lec-hero" style="--mc:${l.col}"><div class="wrap"><a class="lien-or" href="#jang-${id}">← ${esc(B.titre)}</a>
-   <div class="row" style="gap:16px;align-items:center;flex-wrap:nowrap;margin-top:10px"><div class="stack" style="gap:6px;min-width:0;flex:1">
-    <span class="eyebrow">${esc(B.modules[l.m].st||B.modules[l.m].t)}</span><h1>${esc(l.t)}</h1><span class="muted">Leçon ${k} sur ${L.length}</span></div>${illu(l.ill,88)}</div>
-   <div class="prog-jn" style="margin-top:14px"><i style="width:${Math.round(k/L.length*100)}%"></i></div></div></section>
- <div class="wrap etroit stack" style="gap:14px;margin-top:18px">
-  <details class="det"><summary>Les couleurs du texte</summary>${LEGENDE}</details>
-  <article class="texte-jn" style="--mc:${l.col}">${l.b.join("")}${der&&B.fin?B.fin:""}</article>
-  <button class="btn ${f?"btn-doux":"btn-or"}" type="button" onclick="basculeBK('${id}',${k})">${f?"✓ Leçon apprise":"J'ai appris cette leçon"}</button>
-  <div class="row" style="justify-content:space-between">${k>1?`<a class="btn btn-ligne" href="#jang-${id}-${k-1}">← Leçon ${k-1}</a>`:"<span></span>"}${!der?`<a class="btn btn-or" href="#jang-${id}-${k+1}">Leçon ${k+1} →</a>`:`<a class="btn btn-ligne" href="#jang-${id}">Sommaire</a>`}</div>
- </div>${pied()}`;}
+ const B=BK[id],L=lecBK(id),T=livreLec(id)||{c:"#123A2A",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%"},n=L.filter((_,i)=>faitBK(id,i+1)).length,au=BK_AUDIO[id]&&LISTES[BK_AUDIO[id]];
+ const pos=POSL[id]||0,intro=BK_INTRO[id]||[],aCouleurs=JSON.stringify(B.modules).includes('class=\\"k-');
+ setTimeout(()=>{suitBK(id);if(k&&!GARDE)allerLec(k);},60);
+ const som=somBK(id);let i=0;
+ const corps=B.modules.map((m,mi)=>`<header class="bk-chap" style="--mc:${m.col}"><span class="bk-orn" aria-hidden="true"></span>${m.st?`<span class="bk-eb">${esc(m.st)}</span>`:""}<h2>${esc(m.t)}</h2>${intro[mi]?`<p>${esc(intro[mi])}</p>`:""}<small>${m.l.length} leçon${m.l.length>1?"s":""}</small></header>
+  ${m.l.map(l=>{i++;const f=faitBK(id,i);return `<article class="bk-lec" id="lec-${i}" data-k="${i}" style="--mc:${m.col}">
+   <div class="bk-lt"><span class="bk-n">${i}</span><h3>${esc(l.t)}</h3></div>
+   ${l.s?`<div class="bk-bref"><b>En bref</b>${esc(l.s)}</div>`:""}
+   <div class="texte-jn bk-txt">${l.b.join("")}</div>
+   <div class="bk-pied"><button type="button" class="bk-lu${f?" on":""}" onclick="luBK('${id}',${i},this)">${f?"✓ Leçon lue":"Marquer comme lue"}</button></div></article>`;}).join("")}`).join("");
+ return `<section class="plein bk-hero" style="--lc:${T.c}"><div class="wrap etroit">
+  <a class="lien-or" href="#kaggu" onclick="ongletK='xam'">← Téere Xam-xam yi</a>
+  <div class="bk-tete"><span class="bk-couv"><img src="${T.ph}" alt="" style="object-position:${T.pos};${T.f?"filter:"+T.f:""}"></span>
+   <span class="bk-titres"><span class="eyebrow">${esc(B.auteur)}</span><h1>${esc(B.titre)}</h1>${T.ar?`<span class="bk-ar" lang="ar" dir="rtl">${T.ar}</span>`:""}<small>${esc(B.sous||T.sous||"")}</small></span></div>
+  <p class="bk-desc">${esc(B.desc)}</p>
+  <div class="bk-actions"><button class="btn btn-or" type="button" onclick="allerLec(${pos||1})">${ico("livre",18)} <span id="bkRep">${pos>1?"Reprendre à la leçon "+pos:"Lire le livre"}</span></button>
+   ${au?`<button class="btn btn-ligne" type="button" onclick="basculePod('${BK_AUDIO[id]}')">${ico("casque",18)} Écouter en wolof</button>`:""}</div>
+  <div class="bk-prog"><div class="prog-jn"><i id="bkProg" style="width:${Math.round(n/L.length*100)}%"></i></div><small id="bkProgT">${n} / ${L.length} leçons lues</small></div>
+ </div></section>
+ <div class="wrap etroit stack" style="gap:14px;margin-top:16px">
+  ${au?`<details class="det card bk-audio"><summary><span class="bk-ai">${ico("casque",20)}</span><span><b>Version audio en wolof</b><small>${esc(au.voix)} · ${au.pistes.length} parties · ${dureeTxt(dureeTot(BK_AUDIO[id]))}</small></span></summary>
+   <div class="bk-parts">${au.pistes.map((p,j)=>`<button type="button" class="bk-part" onclick="basculePod('${BK_AUDIO[id]}',${j})">${ico("play",16)}<span>Partie ${j+1}</span><small>${Math.round(p.d/60)} min</small></button>`).join("")}</div>
+   <p class="note" style="margin:10px 0 0">Le son continue pendant que vous lisez : le petit lecteur reste en bas de l'écran.</p></details>`:""}
+  ${BK_AR[id]?`<div class="card bk-arc"><span><b>Texte arabe original</b><small>${BK_AR[id].n} pages de Serigne Touba</small></span><span class="row" style="gap:8px"><button class="btn btn-doux btn-p" type="button" onclick="ouvrirLivreAr('${id}')">Lire</button><button class="btn btn-ligne btn-p" type="button" onclick="telecharger('${BK_AR[id].pdf}','${BK_AR[id].nom}',this)">PDF</button></span></div>`:""}
+  <details class="det card bk-som"><summary>Sommaire · ${L.length} leçons</summary><div class="bk-som-in">${som}</div></details>
+  <div class="bk-papier">
+   ${aCouleurs?`<details class="bk-leg"><summary>Les couleurs du texte</summary>${LEGENDE}</details>`:""}
+   ${B.avant&&B.avant.length?`<details class="bk-avant"><summary>Avant-propos</summary><div class="texte-jn bk-txt">${B.avant.join("")}</div></details>`:""}
+   ${corps}
+   ${B.fin?`<div class="texte-jn bk-txt bk-fin">${B.fin}</div>`:""}
+   <p class="bk-src">${esc(B.src||"")}${BK_AR[id]?" "+esc(BK_AR[id].src):""}</p>
+  </div>
+ </div><button class="bk-flot" type="button" onclick="ouvrirSomBK('${id}')">${ico("grille",16)} Sommaire</button>${pied()}`;}
 function basculeBK(id,k){const c=cleBK(id,k);JNF[c]=!JNF[c];if(!JNF[c])delete JNF[c];sauveJNF();ici();if(JNF[c])toast("Leçon "+k+" apprise");}
 
 /* Hadith du jour : Encyclopédie des paroles prophétiques traduites (HadeethEnc.com), textes repris sans modification.
