@@ -2192,7 +2192,7 @@ function sonRappel(){try{if(!AC){const C=window.AudioContext||window.webkitAudio
  [[523.25,0],[659.25,.18],[783.99,.36]].forEach(([f,d])=>{const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.value=f;k.gain.setValueAtTime(.0001,t+d);k.gain.exponentialRampToValueAtTime(.2,t+d+.02);k.gain.exponentialRampToValueAtTime(.0001,t+d+.9);o.connect(k);k.connect(c.destination);o.start(t+d);o.stop(t+d+1);});}catch(e){}}
 function verifRappels(){const d=new Date(),hh=String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0"),k=cleJour(Date.now());
  duJour().forEach(it=>{const v=it.id+"|"+k;if(it.h===hh&&!PR.vus[v]&&!it.fait){PR.vus[v]=1;sauveP();const t=titreP(it);toast("C'est l'heure : "+t);sonRappel();
-  try{if("Notification" in window&&Notification.permission==="granted")new Notification("Dahira Jalibatoul Marahib",{body:"C'est l'heure : "+t+(it.note?" · "+it.note:""),icon:"assets/logo_dahira.png"});}catch(e){}}});}
+  montreNotif("Dahira Jalibatoul Marahib","C'est l'heure : "+t+(it.note?" · "+it.note:""));}});}
 setInterval(verifRappels,20000);
 async function activeRappels(){try{if(!("Notification" in window)){toast("Rappels indisponibles sur ce navigateur");return;}const r=await Notification.requestPermission();toast(r==="granted"?"Rappels activés":"Rappels refusés par le navigateur");}catch(e){toast("Rappels indisponibles ici");}}
 function icsP(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Mon programme//FR","CALSCALE:GREGORIAN","X-WR-CALNAME:Mon programme · Dahira Jalibatoul Marahib"];
@@ -2422,8 +2422,12 @@ function lireVerset(n,i){
   if(TEST){toast("Récitation disponible à la mise en ligne du site");return;}
   arreteSons("R");rq={n,i};R.src=RECITATION+(i===0?"001001":pad3(n)+pad3(i))+".mp3";const p=R.play();if(p)p.catch(()=>toast("Touchez à nouveau pour écouter"));majRecit(true);
 }
+const lisPosC=()=>{try{return JSON.parse(localStorage.getItem("djm-pos-coran")||"{}");}catch(e){return {};}};let dC=0;
+function gardeC(f){if(!rq.n||rq.i<0)return;const n=Date.now();if(!f&&n-dC<3000)return;dC=n;const o=lisPosC();o[rq.n]={i:rq.i,t:Math.floor(R.currentTime||0)};try{localStorage.setItem("djm-pos-coran",JSON.stringify(o));}catch(e){}}
 function lireSourate(n){if(TEST){toast("Récitation disponible à la mise en ligne du site");return;}
-  if(rq.n===n&&!R.paused){R.pause();return;}if(rq.n===n&&rq.i>=0&&R.src){arreteSons("R");R.play();return;}lireVerset(n,(n!==9)?0:1);}
+  if(rq.n===n&&!R.paused){R.pause();return;}if(rq.n===n&&rq.i>=0&&R.src){arreteSons("R");R.play();return;}
+  const sv=lisPosC()[n];if(sv&&sv.i>0){const t=sv.t||0;R.addEventListener("loadedmetadata",()=>{if(t>1)try{R.currentTime=t;}catch(e){}},{once:true});lireVerset(n,sv.i);toast("Reprise au verset "+sv.i);return;}
+  lireVerset(n,(n!==9)?0:1);}
 function majRecit(defile){
   const h="#sourate-"+rq.n;if(location.hash!==h)return;
   document.querySelectorAll("#versets .verset").forEach(v=>v.classList.toggle("actif",v.id==="a"+rq.i));
@@ -2431,7 +2435,8 @@ function majRecit(defile){
   const b=$("#ppR");if(b){const j=!R.paused;b.innerHTML=ico(j?"pause":"play",22);b.setAttribute("aria-label",j?"Pause":"Écouter la sourate");}
   const e=$("#etatR");if(e&&rq.i>=0)e.textContent=rq.i===0?"Basmala":`Verset ${rq.i} sur ${SOURATES[rq.n-1].v}`;
 }
-R.addEventListener("ended",()=>{const N=SOURATES[rq.n-1].v;if(rq.i<N)lireVerset(rq.n,rq.i+1);else{rq.i=-1;majRecit();}});
+R.addEventListener("ended",()=>{const N=SOURATES[rq.n-1].v;if(rq.i<N){lireVerset(rq.n,rq.i+1);gardeC(true);}else{const o=lisPosC();delete o[rq.n];try{localStorage.setItem("djm-pos-coran",JSON.stringify(o));}catch(e){}rq.i=-1;majRecit();}});
+R.addEventListener("timeupdate",()=>gardeC());R.addEventListener("pause",()=>gardeC(true));addEventListener("pagehide",()=>gardeC(true));document.addEventListener("visibilitychange",()=>{if(document.hidden)gardeC(true);});
 ["play","pause"].forEach(ev=>R.addEventListener(ev,()=>majRecit()));
 async function chargeCoran(){
   if(!CORAN){const r=await fetch("assets/coran/ar.json");if(!r.ok)throw new Error("coran");CORAN=await r.json();}
@@ -2623,7 +2628,11 @@ function initRep(){const A=$("#rpA");if(!A)return;const S=$("#rpS");
   $("#rpF").style.width=(d?t/d*100:0)+"%";const Z=$("#rpZ");
   if(RP.a!==null&&d){const b=RP.b!==null?RP.b:t;Z.style.left=(Math.min(RP.a,b)/d*100)+"%";Z.style.width=(Math.abs(b-RP.a)/d*100)+"%";Z.style.display="block";}else Z.style.display="none";};
  const boucle=()=>{if(!$("#rpA"))return;if(RP.a!==null&&RP.b!==null&&!A.paused&&A.currentTime>=RP.b){A.currentTime=RP.a;RP.n++;txtRep();}maj();requestAnimationFrame(boucle);};
- A.addEventListener("loadedmetadata",maj);A.addEventListener("timeupdate",maj);
+ const cleS=A.getAttribute("src"),lit=()=>{try{return JSON.parse(localStorage.getItem("djm-pos-son")||"{}");}catch(e){return {};}};let dS=0;
+ const garde=(f)=>{const n=Date.now();if(!f&&n-dS<3000)return;dS=n;const o=lit(),d=A.duration||0,t=A.currentTime||0;if(d&&t>d-3)delete o[cleS];else if(t>2)o[cleS]=Math.floor(t);try{localStorage.setItem("djm-pos-son",JSON.stringify(o));}catch(e){}};
+ A.addEventListener("loadedmetadata",()=>{const t=lit()[cleS]||0;if(t>2&&(!A.duration||t<A.duration-3)){try{A.currentTime=t;}catch(e){}toast("Reprise à "+tps(t));}maj();},{once:true});
+ A.addEventListener("loadedmetadata",maj);A.addEventListener("timeupdate",()=>{maj();garde();});A.addEventListener("pause",()=>garde(true));A.addEventListener("seeked",()=>garde(true));
+ const quitte=()=>garde(true);addEventListener("pagehide",quitte);document.addEventListener("visibilitychange",()=>{if(document.hidden)garde(true);});addEventListener("hashchange",quitte,{once:true});
  A.addEventListener("play",()=>{$("#rpP").innerHTML=ico("pause",28);requestAnimationFrame(boucle);});
  A.addEventListener("pause",()=>$("#rpP").innerHTML=ico("play",28));
  A.addEventListener("ended",()=>{if(RP.a!==null&&RP.b!==null){A.currentTime=RP.a;A.play();}});
@@ -3298,9 +3307,11 @@ let NT={bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
 const sauveNT=()=>{try{localStorage.setItem("djm-notif",JSON.stringify(NT));}catch(e){}};
-let SON_PRIERE=""; /* son des heures de prière : à recevoir (ex. "assets/audio/priere.mp3") */
-function jouerSonPriere(){if(SON_PRIERE){try{const a=new Audio(SON_PRIERE);a.play().catch(()=>sonRappel());return;}catch(e){}}sonRappel();}
-function notifier(titre,corps){toast(titre);try{if("Notification" in window&&Notification.permission==="granted")new Notification(titre,{body:corps,icon:"assets/logo_dahira.png"});}catch(e){}}
+let SON_PRIERE="assets/audio/adhan.mp3"; /* son des heures de prière : à recevoir (ex. "assets/audio/priere.mp3") */
+let ADHAN=null;function jouerSonPriere(){if(SON_PRIERE){try{if(ADHAN)ADHAN.pause();arreteSons();ADHAN=new Audio(SON_PRIERE);ADHAN.play().catch(()=>sonRappel());return;}catch(e){}}sonRappel();}
+function notifier(titre,corps){toast(titre);montreNotif(titre,corps);}
+async function montreNotif(titre,corps){try{if(!("Notification" in window)||Notification.permission!=="granted")return;const o={body:corps,icon:"assets/icons/icon-192.png",badge:"assets/icons/icon-192.png",vibrate:[300,150,300,150,600],tag:titre,renotify:true,requireInteraction:true};
+ if("serviceWorker" in navigator){const r=await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(titre,o);return;}}new Notification(titre,o);}catch(e){try{new Notification(titre,{body:corps});}catch(_){}}}
 const versetJour=(t)=>{const j=Math.floor(((t||Date.now())-Date.UTC(new Date(t||Date.now()).getUTCFullYear(),0,1))/864e5)+1;const [n,a,ar,fr]=JOUR[(j-1)%JOUR.length];return {n,a,fr,nom:SOURATES[n-1].nom};};
 async function texteBayit(t){const r=bayitPour(t);if(!r)return null;const d=XCACHE[r.n]||(XCACHE[r.n]=await (await fetch("assets/xassidas/"+r.n+".json")).json());const b=d.b[r.b];return b?{fr:b.fr,x:r.x.t}:null;}
 async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0"),k=cleJour(Date.now());
@@ -3544,7 +3555,7 @@ function posLues(k){try{const o=JSON.parse(localStorage.getItem("djm-ecoute")||"
 function savePos(){if(!cur.k)return;const o=posLues(),t=P.readyState?Math.floor(P.currentTime||0):(o[cur.k]&&o[cur.k][cur.i])||0;o[cur.k]=o[cur.k]||{};o[cur.k][cur.i]=t;o[cur.k].der=cur.i;try{localStorage.setItem("djm-ecoute",JSON.stringify(o));localStorage.setItem("djm-encours",JSON.stringify({k:cur.k,i:cur.i}));}catch(e){}}
 function charger(k,i){
   if(cur.k===k&&cur.i===i)return;cur={k,i};try{localStorage.setItem("djm-encours",JSON.stringify({k,i}));}catch(e){}const L=LISTES[k],p=L.pistes[i];P.src=p.src;P.playbackRate=vitesse;
-  const t=posLues(k)[i]||0;if(t>5&&t<p.d-15)P.addEventListener("loadedmetadata",()=>{try{P.currentTime=t;}catch(e){}},{once:true});
+  const t=posLues(k)[i]||0;if(t>5&&(!p.d||t<p.d-15))P.addEventListener("loadedmetadata",()=>{try{P.currentTime=t;}catch(e){}},{once:true});
   try{if("mediaSession" in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:`${p.t} · ${L.titre}`,artist:L.voix,album:"MaraXib Digital",artwork:[{src:p.img,type:"image/jpeg"}]});}catch(e){}
 }
 function jouerPod(){arreteSons("P");P.playbackRate=vitesse;const p=P.play();if(p)p.catch(()=>{if(!(TEST&&/^https?:/.test(P.src)))toast("Touchez à nouveau pour écouter");});}
