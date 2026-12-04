@@ -698,6 +698,22 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .bk-som-m{max-height:65vh;margin-top:0;padding:4px 14px 10px;border-radius:16px;background:#06393D;border:1px solid var(--ligne)} .modale .boite:has(.bk-som-m){max-width:560px}
 .bk-fin{margin-top:18px;padding-top:18px;border-top:1px solid #E6EEEC}
 .bk-src{margin:22px 0 0;font-size:.76rem;color:#7C918C;text-align:center;line-height:1.5}
+/* Wax Mame Cheikh : carte blanche, guillemets dorés, portrait en octogone */
+.wx{margin:0;padding:40px 16px 14px;border-radius:22px;background:linear-gradient(150deg,#13806C,#0A5550 55%,#05333A);position:relative}
+.wx-carte{position:relative;background:#fff;border-radius:18px;padding:52px 22px 34px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.wx-carte::after{content:"";position:absolute;inset:8px;border:1.5px solid #0B5E52;border-radius:12px;pointer-events:none}
+.wx-oct{position:absolute;top:-30px;left:16px;width:70px;height:70px;padding:4px;background:#D9A940;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);z-index:1}
+.wx-oct img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.wx-q1,.wx-q2{position:absolute;font:700 104px/1 Georgia,serif;color:#D9A940;-webkit-text-stroke:1.5px #0B5E52;z-index:1}
+.wx-q1{top:-30px;right:14px} .wx-q2{bottom:-62px;left:12px}
+.wx-ah{margin:0 0 6px;font-family:"Literata",Georgia,serif;font-weight:700;font-size:1.3rem;color:#0B5E52}
+.wx-t{margin:0;font-family:"Literata",Georgia,serif;font-size:1.06rem;line-height:1.7;color:#1D2B29;white-space:pre-line;position:relative;z-index:2}
+.wx figcaption{margin-top:16px;text-align:right;color:#fff;font-weight:700;font-size:.92rem}
+.wx-liste{margin:0;padding:0;list-style:none;counter-reset:wx;display:flex;flex-direction:column;gap:10px}
+.wx-liste li{counter-increment:wx;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--ligne)}
+.wx-liste li::before{content:counter(wx);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,210,122,.5);color:#F3D27A;font-size:.74rem;font-weight:600}
+.wx-liste p{flex:1;margin:0;font-size:.95rem;line-height:1.6;white-space:pre-line}
+.wx-liste .ic-b{flex:none}
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -1456,6 +1472,7 @@ const ICONS = {
   vibre:'<rect x="8" y="3.5" width="8" height="17" rx="2"/><path d="M4.5 8.5v7M19.5 8.5v7"/>',
   reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
   reveil:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M4.5 5.5l3-2.5M19.5 5.5l-3-2.5"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   partage:'<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
   lieu:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   tel:'<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
@@ -1675,6 +1692,7 @@ ${blocNafilaAccueil()}
 ${blocNafilaJour()}
 <div class="wrap section" style="padding-top:34px">${blocVerset()}</div>
 <div class="wrap section" style="padding-top:34px">${blocBayit()}</div>
+<div class="wrap section" style="padding-top:34px">${blocWax()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
 <div class="wrap">${GROUPES_A.filter(G=>G.k==="serigne-touba"||G.k==="khalifes").map(railArts).join("")}</div>
 <div class="wrap section stack" style="padding-top:34px;gap:12px">${blocProgAccueil()}${blocReprise()}</div>
@@ -1782,6 +1800,66 @@ async function partageB(n,b){try{const d=await bayt(n),B=d.b[b],m=xDePart(n),j=b
  await montreImg({titre:duJ?"BEUYIT DU JOUR":"BEUYIT",ar:B.a,tr:B.tr.join(" · "),fr:B.fr,src:m.x.t+" · Cheikh Ahmadou Bamba"},`beuyit_${m.x.id}_${b+1}.png`);}catch(e){toast("Image impossible à préparer");}}
 async function partageV(s,v){try{await chargeCoranTxt();const j=JOUR[(jourAn()-1)%JOUR.length],duJ=j[0]===s&&j[1]===v,S=SOURATES[s-1];
  await montreImg({titre:duJ?"VERSET DU JOUR":"VERSET DU CORAN",q:true,ar:(duJ?j[2]:CORAN.s[s-1][v-1])+" ۝"+chiffresAr(v),fr:duJ?j[3]:(TRAD?TRAD.s[s-1][v-1]:""),src:`Sourate ${S.nom} · verset ${v}`},`verset_${s}_${v}.png`);}catch(e){toast("Image impossible à préparer");}}
+
+/* Paroles de Mame Cheikh Ibrahima Fall : en wolof, recopiées telles quelles (seuls les émojis ont été retirés) */
+const WAX_CIF=["Aduna yeungou ak dal la bakho wayé loumou yeungou yeungou na nguène ko Khar thia dal gua.", "Cheikh ibra neee:diaamoudjilêênne yalla té bayyi thiaakhaane ndakh thiaakhaane mane naa mayé louné bamou dess YALLA", "Bou yawmal khiyamé ko ni yawa mounila doumane waye bouguiénnéma Fall yawa manilén domm mana", "Néna alxurann bamou dadjj ayya bousi nekkk S bamba khamna la takhhhh mou diokkkkk Té mane Ibra fall dieufff na la takhhhh mou dioukhhhhh.....\nNéna Cheikh Bamba fayé nako Alxurannnnnee......", "néna diakhasokk jiguén dio takoull limiy wangni bariwoull( guatt weursagu )gawa déé ) déé dém safar) néé lolou rek lay wangni) wall hiyaazu billah", "Mame chiekh Ibrahim nena.. a dom boy kholl nit di guiss ci môme ak bon. Khamal ne bakha go .", "Aah doom Bismillahi diaam kouy Root feessala guooo nguay tangk di tour fooy dieulem ndokh", "Sama mame chiekh ibrahima fall nèna ahh dome bouniou dèmè ba mouniouk diamono wakh dji dina bari lol wayè nanguen dieuf tè bayi ay wakh ndakh yalla dou fay wax bayi dieuf", "Mam cheikh Ibrahima fall néwona a dome bou niou démé ba thia kanam mak Serigne bamba dina niou am lou niou nakhari si yoonwi té mbatma yé nioukoy ték niou Niko louy mbatma mou ni Domi kilifa gu diangoul tarbiyawoul bayam Fatou mboolo topouko té mom khamoul foum dieum bay yobo", "Né wonna a dome guis na ba mél you sori té topou deureum reka takh", "Ah Doom Kouy def lo amm say mbok dunu si moss say kilifa dunu si moss boy faatu dalay bétt", "Ah Doom ligueyup Serigne Touba kouthie yabal sa Doom dou digué don saa baay", "Né wonna bou niou dé mé ba si kanam nit nie da niouy bayi lima len digeul dem di dieubalou si khalis Ak djigeune ??? Ken dou mam cheikh Ibrahima fall sama waji", "Ah Doom djirime nékkoul si gniak ay wadiour wayé mingui si niak xam-xam ak ay téguine", "MAM CHEIKH NENA, AH DOOM. Xam li yalla wax, xam li yalla be'gga ko geune, te yalla liggeeyal segn'' bamba la beugg.", "A doom bou yalla sokhla diam gni gnak", "NDIGUEUL THIABILA BOU EUPEE D'OÙ OUBI BOU YEESEE D'OÙ OUBI", "Ah doom diang dé bakhna day takh lo guiss kham ko wayé Ku liguéyal SERIGNE TOUBA lo beug amko", "Ah Doome lou liguéye di mayé rousse nako niane yalla", "Doom kouy kholl nit di guis si mom ak bon. Nala leir ni bakhago", "wakh diouromi faratala 1 kham lingaye wakh 2 kham gningaye wakhal 3 kham fingay wakhe' 4 mana wakh 5 gnu wakhlola", "Ahh domm makk Serigne bamba lenlanou dougnou niarre", "Ah dome kou nek si lila ware digha mouthie si lila weurr", "A dome kougniy toudou di toudou serigne bamba ni aduna eupé biiroup djiguéne lala eupé", "Ha dom teguena def ni mane nago liguey té newi beug beug", "Liguéyeul lén serigne bi lo beugg amko lo dougou guéneu si lo ame mou djikk leu", "Liguéy mo gueune djangue, djoxé gueune djouli, manou gueune koor", "Woyof ni xopp tekk si mandou, di deff si nite gni té bagna xare si gnom", "Yonnou serigne bamba wi bougensi diapé dina dem bougénsi diapoul dina dem tégene sédiape mouye demm moumelni yénakaye dokhale guene déssé sakbi", "Mame Cheikh Ibrahima Fall néna yowmal hiyam baye fall yi dinagne djap si karawam yi bamou fés mou withakh lén gnou dougou ardjana mou dora djakar lok sérigne Touba néko naka lay déf ak mourite yi", "Wétt goré wétalikou goré deunou goor sikar", "Ame fit dou meuna khoulo ak hékh waya mingui ci liguéye sa alal bamou léwla nga diokhéko té yalla takh", "Mame Cheikh nèna dabé ndap : kou beugua dap goor yalla yi dèl diokhé gnam", "Dana wakh nane :\nAh dom may souf louway fop tek si sama kaw wayé lou yagg si mane ma déf la ngay souf", "Ah Domme alkhouran wakhi yalla la wayé khasida wakhe ak yalla la", "Ah domme yèwolène thia wagni nèlaw yi dangène teudd ba doyal mame ada ma bame teudd balègu yagk na lolllll", "Ah dome bugnu déme ba euleuk ba koné yawa munéla du mane mane cheikh ibra kunéma mana manila mana nii dome mane cheikh ibra suff duma lekk luma mell fii nonu lay mell fé diarama sama Mame", "Am xel nekul ci Bari wax waye ligueyal sa bamel", "Ah dome diamano gou serigne bamba newoul Ibra fall newoufa ndaw jamano gou bari goumba ak gana", "Aaa dome manne beugouma aldiana ragalouma sawara serigne bamba la beugue foumou nek ma fékeukofa", "Cheikh Ibra nénna wa allakhira nignouma khamé boumako wa souff khaméwonn nonou lougnou liguey diokhma", "Mame cheikh mo wakhon a dome fril ma ba sin mim wadji né teck Mame ch néko. Ba: bayi loubon , Sin :sakhsi ndigual , Mim: mouthie adina ak alakhira", "Kou âme nama guërëme kou niakke nama kharame\nLi lepp mana", "Ah doom da guén di diamou yalla nioune niouy outt yalla", "A dom yaaram mbay,ku doxul ba giis bukki buy waccu mbaa nga giis xelum tân muy teey lottu nga ci xam ma man Yibrë Faal", "ah dome yoonu SERIGNE BAMBA wii dioub na hothieu, tall-li na niay-yeu seuss na reukk!! kone ku sobou té eggo yaa dohoul, ku réeur yaa diaddeu", "Chekh ibreu fall neena liguéyou Serigne Touba kousi yonii sap talibe bou diké done sap Serigne", "Ah dom tourou Serigne bamba si nopp mon dakh léme si guémign", "Wa saint -Louis dano nieuw niko cheikh sa diné dji khébou na diné diou amoul diouli cheikh khébou n'a Mouni yénama khép wayé l'islam khébouma louma am diox diine luma diour diox diine", "Déguna si Béne mak mouné mame cheikhe néna. Ndaw dafa wara yor djikoy tane,tane yakamtiwoul dara", "Ah dom magg serigne bamba fan andé d'où fiih", "Mame cheikh Ibra fall néna gninwouma kou tambali wayé kouyéguali là gnin yalla nagnou", "A dom ma kham léwon nakala ba niep kham nakala té souma dokhone ba dadiél daw kat mouni si bok dinako khamal nakala kou am nama guerem kou niank nama khalab lép mana", "AH DOOM DÈRÈTT DIOU TIILIMM NDOKH MEUNOUKO RAXASS NIAKALL SHEIXX BAMBA MOKOYY RAXASS", "À dom , mboke bou amone solo kone ndox dou togue jëne , gatax dou xambe dougoup , déguo rek mo am solo.", "Mame Cheikh ibrahima Fall néna keurouk adina manés na lali pékhé aki tappalé bamou diak wayé keurouk allahira kénn mounta lali pékhé aki tappalé bamou diak", "Lou way am bakok mom lo am bokoukok diam Yi", "Ahhh Domm Dieumi jamono Boléne defoul nii mane diguéne Sonou (Make gnii Niko Lo deff Fall mouniléne) Dama Naguo Liguéye Loll Té néwii Beug Beug", "Ah doom xolënma déé man souff douma lékk noma méll fii lay méll fééé kounima yawa manilla man la", "Ah dom waitt goré.waitalikou gore. Sentou fou sori . namfa lou bari...del fass lodul fécci tay diayanté lo meunn", "Ah doom\nNiom daniouy topou Yàlla yén naguéni wout Yàlla kouy topou Yàlla nagay Djouli, woor, naat asaka, dém maaka wayé kouy wout yalla sa baakan sa ndiabot ak sa aalal lagn la lathie\nKou topou Yàlla, yalla Yeureum leu wayé Kou wout yalla, yalla gëreum leu\nTé kou yalla Yeureum Gua dougou aldjana wayé Kou yalla gëreum dangay dougalaté aldjana"];
+const SRC_WAX="Document « Wakhi Mame Cheikh Ibrahima Fall » (15 pages), partagé sur Scribd. Paroles recopiées telles quelles, en wolof ; seuls les émojis ont été retirés.";
+const RE_DOOM=/^\W*(?:[aàâ]+h*|ha)\s*d+o+m+e?\b[\s,.:;!]*/i;
+const majI=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const AHDOOM=WAX_CIF.map((t,i)=>({i,t})).filter(x=>RE_DOOM.test(x.t)).map(x=>({i:x.i,t:majI(x.t.replace(RE_DOOM,"").trim())}));
+const waxDuJour=()=>AHDOOM[Math.floor(aujUTC()/864e5)%AHDOOM.length];
+const waxDe=i=>AHDOOM.find(x=>x.i===i);
+const carteWax=w=>`<figure class="wx"><div class="wx-carte"><span class="wx-oct"><img src="assets/histoire/cif_portrait.webp" alt="Mame Cheikh Ibrahima Fall"></span>
+ <span class="wx-q1" aria-hidden="true">“</span><p class="wx-ah">Ah doom,</p><p class="wx-t">${esc(w.t)}</p><span class="wx-q2" aria-hidden="true">”</span></div>
+ <figcaption>Mame Cheikh Ibrahima Fall</figcaption></figure>`;
+function blocWax(){const w=waxDuJour();if(!w)return "";
+ return `<div class="bloc-j" id="wax">${titreJour("bulle","Wax Mame Cheikh","#wax-cif")}${carteWax(w)}
+  <div class="pied-j"><a class="src-j" href="#wax-cif">Toutes ses paroles →</a><span class="ic-j"><button class="ic-b" type="button" onclick="partageWax(${w.i})" aria-label="Télécharger le visuel">${ico("dl",16)}</button></span></div></div>`;}
+PAGES["wax-cif"]=()=>{const w=waxDuJour();
+ return `${entete("t-dim","Mame Cheikh Ibrahima Fall","Ses paroles","Les paroles de Mame Cheikh Ibrahima Fall, en wolof, telles qu'elles sont rapportées. Chaque jour, une parole est proposée sur l'accueil.","","#accueil")}
+ <div class="wrap etroit stack" style="gap:18px">
+  <span class="eyebrow">Wax bu tey · la parole du jour</span>${carteWax(w)}
+  <button class="btn btn-or" type="button" onclick="partageWax(${w.i})" style="align-self:flex-start">${ico("dl",16)} Télécharger le visuel</button>
+  <h2 style="margin:10px 0 0">Toutes les paroles</h2>
+  <ol class="wx-liste">${WAX_CIF.map((t,i)=>`<li><p>${esc(t)}</p>${waxDe(i)?`<button class="ic-b" type="button" onclick="partageWax(${i})" aria-label="Télécharger le visuel">${ico("dl",16)}</button>`:""}</li>`).join("")}</ol>
+  <p class="note">Source : ${esc(SRC_WAX)}</p></div>${pied()}`;};
+/* Visuel téléchargeable : carte blanche sur fond vert, guillemets dorés, portrait dans un octogone */
+async function imageWax(i){const w=waxDe(i);if(!w)return null;
+ try{await Promise.all(['700 64px Literata','400 44px Literata','700 30px Poppins','30px Poppins'].map(f=>document.fonts.load(f)));}catch(e){}
+ const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),UI="Poppins,system-ui,sans-serif",LT="Literata,Georgia,serif";
+ let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#13806C");g.addColorStop(.55,"#0A5550");g.addColorStop(1,"#05333A");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle="rgba(243,210,122,.06)";c.lineWidth=1.4;for(let y=60;y<H;y+=120)for(let x=60;x<W;x+=120){c.save();c.translate(x,y);c.strokeRect(-22,-22,44,44);c.rotate(Math.PI/4);c.strokeRect(-22,-22,44,44);c.restore();}
+ const rr=(X,Y,w2,h,r)=>{c.beginPath();c.moveTo(X+r,Y);c.arcTo(X+w2,Y,X+w2,Y+h,r);c.arcTo(X+w2,Y+h,X,Y+h,r);c.arcTo(X,Y+h,X,Y,r);c.arcTo(X,Y,X+w2,Y,r);c.closePath();};
+ /* en-tête */
+ try{const im=new Image();im.src="assets/logo_dahira.png";await im.decode();c.save();c.beginPath();c.arc(124,120,46,0,7);c.fillStyle="#fff";c.fill();c.clip();c.drawImage(im,78,74,92,92);c.restore();c.strokeStyle="#E9C46A";c.lineWidth=3;c.beginPath();c.arc(124,120,46,0,7);c.stroke();}catch(e){}
+ c.textAlign="left";c.textBaseline="middle";c.fillStyle="#fff";c.font="700 27px "+UI;c.fillText("DAARA JALIBATOUL MARAHIB",190,108);c.fillStyle="#E9C46A";c.font="700 18px "+UI;try{c.letterSpacing="8px";}catch(e){}c.fillText("TOUBA PIKINE",190,140);try{c.letterSpacing="0px";}catch(e){}
+ c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=2;c.beginPath();c.moveTo(712,86);c.lineTo(712,154);c.stroke();
+ c.fillStyle="#F3D27A";c.font="600 24px "+UI;c.fillText("Wax Mame Cheikh",736,106);c.fillStyle="rgba(255,255,255,.85)";c.font="400 22px "+UI;c.fillText("Ibrahima Fall",736,138);
+ /* oiseaux */
+ c.strokeStyle="rgba(3,35,35,.55)";c.lineWidth=3;c.lineCap="round";[[560,250,1],[610,222,.8],[668,262,1.1],[720,236,.7],[780,272,.9],[470,284,.7],[840,244,.6]].forEach(([x,y,s])=>{c.beginPath();c.moveTo(x-16*s,y-6*s);c.quadraticCurveTo(x-6*s,y-10*s,x,y);c.quadraticCurveTo(x+6*s,y-10*s,x+16*s,y-6*s);c.stroke();});
+ /* carte */
+ const X=90,Y=340,CW=W-180,CH=820;c.save();c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle="#FFFFFF";rr(X,Y,CW,CH,34);c.fill();c.restore();
+ c.strokeStyle="#0B5E52";c.lineWidth=3;rr(X+16,Y+16,CW-32,CH-32,24);c.stroke();
+ /* guillemets */
+ c.font="700 330px Georgia,serif";c.textBaseline="alphabetic";c.lineJoin="round";
+ const gu=(ch,x,y,al)=>{c.textAlign=al;c.lineWidth=16;c.strokeStyle="#FFFFFF";c.strokeText(ch,x,y);c.lineWidth=5;c.strokeStyle="#0B5E52";c.strokeText(ch,x,y);c.fillStyle="#D9A940";c.fillText(ch,x,y);};
+ gu("“",W-96,Y+200,"right");gu("”",96,Y+CH+215,"left");
+ /* octogone avec le portrait */
+ const oct=(cx,cy,r)=>{c.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;c[k?"lineTo":"moveTo"](cx+r*Math.cos(a),cy+r*Math.sin(a));}c.closePath();};
+ const OX=232,OY=Y+6;oct(OX,OY,104);c.fillStyle="#FFFFFF";c.fill();c.strokeStyle="#D9A940";c.lineWidth=4;c.stroke();
+ try{const p=new Image();p.src="assets/histoire/cif_portrait.webp";await p.decode();c.save();oct(OX,OY,90);c.clip();c.drawImage(p,210,20,680,680,OX-90,OY-90,180,180);c.restore();oct(OX,OY,90);c.strokeStyle="#0B5E52";c.lineWidth=3;c.stroke();}catch(e){}
+ /* texte, réduit si besoin */
+ const TX=X+70,TW=CW-140,T0=Y+140,TH=CH-210;let k=1.45,L,fs,lh;
+ for(;k>.42;k-=.04){fs=Math.round(46*k);lh=Math.round(fs*1.5);c.font=`400 ${fs}px ${LT}`;L=[];w.t.split("\n").forEach((par,pi)=>{if(pi)L.push("");L.push(...lignesT(c,par,TW));});if(Math.min(78,Math.round(66*k))*1.4+L.length*lh<=TH)break;}
+ const fa=Math.min(78,Math.round(66*Math.max(k,.7)));let y=T0+Math.max(0,(TH-(fa*1.4+L.length*lh))/2);
+ c.textAlign="left";c.textBaseline="top";c.fillStyle="#0B5E52";c.font=`700 ${fa}px ${LT}`;c.fillText("Ah doom,",TX,y);y+=fa*1.4;
+ c.fillStyle="#1D2B29";c.font=`400 ${fs}px ${LT}`;L.forEach(l=>{if(l)c.fillText(l,TX,y);y+=l?lh:lh*.5;});
+ /* signature */
+ c.textAlign="right";c.textBaseline="middle";c.fillStyle="#FFFFFF";c.font="700 36px "+UI;c.fillText("Mame Cheikh Ibrahima Fall",W-100,Y+CH+70);
+ c.fillStyle="rgba(255,255,255,.7)";c.font="400 22px "+UI;c.textAlign="center";c.fillText("Dahira Jalibatoul Marahib · Touba Pikine · MaraXib Digital",W/2,H-50);
+ return cv;}
+async function partageWax(i){try{toast("Préparation du visuel…");const cv=await imageWax(i);if(!cv)return;IMGP={nom:`wax_mame_cheikh_${i+1}.png`,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
+ modale("Wax Mame Cheikh",`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Visuel de la parole de Mame Cheikh Ibrahima Fall">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);}catch(e){toast("Visuel impossible à préparer");}}
 
 /* ===== Reprendre ma lecture (xassidas et sourates) ===== */
 let LU=null;try{LU=JSON.parse(localStorage.getItem("djm-lu")||"null");}catch(e){}
