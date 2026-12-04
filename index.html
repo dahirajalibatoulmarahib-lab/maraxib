@@ -755,6 +755,22 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .ins-etapes li::before{content:counter(ie);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F3D27A;color:#06393D;font-weight:700;font-size:.8rem}
 .ins-etapes li span{flex:1} .ins-etapes li i{flex:none;color:#F3D27A;font-style:normal}
 .ins-pied{display:flex;gap:8px} .ins-pied .btn{flex:1;justify-content:center}
+/* Compte membre */
+.top-ico{display:flex;gap:8px;align-items:center} #btnCompte{position:relative} #btnCompte.on{color:#F3D27A;border-color:rgba(243,210,122,.55)} #btnCompte.on::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#F3D27A;box-shadow:0 0 0 2px #04262A}
+.cx-f{gap:12px} .cx-f .btn{justify-content:center}
+.cx-tel{display:flex;align-items:stretch;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:var(--verre);overflow:hidden}
+.cx-tel span{display:flex;align-items:center;padding:0 12px;color:#F3D27A;font:600 .9rem var(--f-ui);border-right:1px solid rgba(255,255,255,.14)}
+.champ .cx-tel input{border:0;border-radius:0;background:none;flex:1;min-width:0}
+.cx-mdp{position:relative;display:flex} .champ .cx-mdp input{flex:1;min-width:0;padding-right:50px;letter-spacing:.03em}
+.cx-oeil{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--doux);display:grid;place-items:center;cursor:pointer}
+.cx-aide{font-size:.76rem;color:var(--doux);line-height:1.45}
+.cx-msg{margin:0;font-size:.82rem;color:#F6B4A0;line-height:1.45} .cx-msg:empty{display:none}
+.cx-rej{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(243,210,122,.35);background:rgba(243,210,122,.06);color:inherit;text-decoration:none}
+.cx-rej .pic{width:36px;height:36px;border-radius:50%} .cx-rej>span:nth-child(2){flex:1} .cx-rej b{display:block;font-size:.9rem} .cx-rej small{color:#F3D27A;font-size:.78rem}
+.cx-tard{align-self:center;border:0;background:none;color:var(--doux);font:500 .82rem var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:6px 12px;cursor:pointer}
+.mc-ini{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#F3D27A;color:#04302F;font:700 1.1rem var(--f-ui);flex:none;letter-spacing:.02em}
+.mc-carte{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(150deg,#0E6A5B,#07443F 60%,#04302F);border:1px solid rgba(243,210,122,.45)}
+.mc-carte b{display:block;font-size:1.06rem} .mc-carte small{display:block;margin-top:3px;color:#F3D27A;font-size:.8rem;letter-spacing:.03em}
 /* Formulaires */
 .champ{display:flex;flex-direction:column;gap:6px}
 .champ label,.champ legend{font-size:.85rem;font-weight:500}
@@ -1429,7 +1445,7 @@ button.tuile{font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;min-he
       <span><b>Jalibatoul Marahib</b><small>TOUBA PIKINE</small></span>
     </a>
     <nav class="nav-haut" aria-label="Navigation principale" id="navHaut"></nav>
-    <a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a>
+    <span class="top-ico"><a class="ico" href="#compte" aria-label="Se connecter" id="btnCompte"></a><a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a></span>
   </div>
 </header>
 <main id="app"></main>
@@ -1521,7 +1537,10 @@ const ICONS = {
   monnaie:'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.2 0-2.3-.5-2.9-1.3M12 6.5v11"/>',
   cadenas:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
   cloche:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
-  agenda:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
+  agenda:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  compte:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  oeil:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  sortie:'<path d="M14 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/>'
 };
 const ico=(k,s=22)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
 const ETOILE='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.2 4.3 5.3-.8-.8 5.3L23 12l-4.3 3.2.8 5.3-5.3-.8L12 23l-3.2-4.3-5.3.8.8-5.3L1 12l4.3-3.2-.8-5.3 5.3.8z" fill="currentColor"/></svg>';
@@ -1743,7 +1762,7 @@ ${blocNafilaJour()}
 </div>${pied(true)}`;
 
 PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne aux heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+ <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne aux heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#compte","compte","Mon compte","Connexion avec votre carte de membre"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -2575,7 +2594,11 @@ PAGES.medias=()=>`${entete("t-mos","MaraXib Digital","Médias","Que souhaitez-vo
   ${porte("#ecouter","assets/medias/kourels.jpg","casque","Écouter","Le Coran, les kurels du Daara, les rajas")}
  </div></div>${pied()}`;
 PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
- <div class="wrap stack" style="gap:12px">${["tazawoudou"].map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · audio</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))} · ${esc(L.voix)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}</div>${pied()}`;
+ <div class="wrap stack" style="gap:12px">${["tazawoudou"].map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · audio</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))} · ${esc(L.voix)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}
+ <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
+ <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div></div>${pied()}`;
+/* Waxtaan Daara : les intervenants (audios à recevoir) */
+const WAXTAAN=["Djawrin Ibrahima Diagne","Khadim Thiam","Seydina Alioune Gueye"];
 
 /* Écouter : le Coran (récitateurs), les xassidas (Kurel 1 et 2 du Daara, Rajas) et les podcasts */
 const bientot=(t,d)=>`<div class="card stack centre" style="padding:30px 20px">${orn()}<b style="font-size:1.1rem">${t}</b><p class="muted" style="max-width:40ch;margin:0">${d}</p></div>`;
@@ -3462,6 +3485,7 @@ async function partageApp(){const t="L'application du Dahira Jalibatoul Marahib 
 PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
  <div class="wrap reglages" style="max-width:720px">
  <h2 class="reg-t">Général</h2><div class="fine">
+  ${ligneP("compte",COMPTE?"Mon compte":"Se connecter",COMPTE?esc(COMPTE.n||"Membre du Dahira"):"Avec votre carte de membre",'href="#compte"')}
   ${ligneP("cloche","Notifications","Beuyit et verset du jour, heures de prière",'href="#notifications"')}
   ${ligneP("globe","Langue","",'onclick="langueP()"',"Français")}
   ${ligneP("stock","Stockage","Données gardées sur ce téléphone",'onclick="stockageP()"',koFr(tailleDonnees()))}
@@ -3636,24 +3660,99 @@ function route(){const yG=GARDE?window.scrollY:0;
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  const actif={"xurratul-ayni":"kaggu",nafila:"kaggu",recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",coran:"kaggu",xassidas:"kaggu",podcast:"ecouter",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
+  const actif={"xurratul-ayni":"kaggu",nafila:"kaggu",recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",coran:"kaggu",xassidas:"kaggu",podcast:"ecouter",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico(k==="ecouter"?"casque":k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
-  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
+  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page])+" · ")+"Dahira Jalibatoul Marahib";
 }
-$("#btnReglages").innerHTML=ico("reglages",20);
+/* Compte membre : connexion avec le numéro de téléphone et le n° de carte (Firebase Authentication).
+   Les comptes sont créés par le bureau à partir du registre ; le membre peut ensuite choisir son code personnel. */
+const FB_CLE="AIzaSyA16VaNYd_Tr_VUZ7LSYnEe3LYeoxGILik",FB_DOM="jalibatoul-marahib.firebaseapp.com";
+var COMPTE=null,TOK_CX="";try{COMPTE=JSON.parse(localStorage.getItem("djm-compte")||"null");}catch(e){}
+function estAppli(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||estNatif();}catch(e){return false;}}
+function telNorm(v){let d=String(v||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===9)d="221"+d;return d;}
+function carteNorm(v){const t=String(v||"").replace(/\s/g,"");if(!/jmtp/i.test(t)&&!/^\d{1,4}$/.test(t))return "";const m=t.match(/^(?:jmtp)?[-_.]*(?:2026)?[-_.]*0*(\d{1,4})$/i);return m?"JMTP-2026-"+m[1].padStart(4,"0"):"";}
+async function fbAppel(url,corps,form){const r=await fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?new URLSearchParams(corps):JSON.stringify(corps)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||"ERREUR");return j;}
+const fbAuth=(act,c)=>fbAppel("https://identitytoolkit.googleapis.com/v1/accounts:"+act+"?key="+FB_CLE,c);
+const MAUVAIS=/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/;
+function msgFb(m){m=String(m||"");if(/TOO_MANY/.test(m))return "Trop d'essais. Patientez quelques minutes, puis réessayez.";if(/USER_DISABLED/.test(m))return "Ce compte est suspendu. Contactez le bureau du Dahira.";if(/WEAK_PASSWORD/.test(m))return "Le code doit contenir au moins 6 caractères.";if(/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|INVALID_ID_TOKEN/.test(m))return "Pour votre sécurité, déconnectez-vous puis reconnectez-vous.";if(MAUVAIS.test(m))return "Numéro ou code incorrect.";return "Pas de connexion internet. Vérifiez votre réseau et réessayez.";}
+function garderCompte(c){COMPTE=c;try{c?localStorage.setItem("djm-compte",JSON.stringify(c)):localStorage.removeItem("djm-compte");}catch(e){}majCompte();}
+function majCompte(){const b=$("#btnCompte");if(b){b.classList.toggle("on",!!COMPTE);b.setAttribute("aria-label",COMPTE?"Mon compte":"Se connecter");}}
+const prenomC=()=>COMPTE?String(COMPTE.n||"").trim().split(/\s+/)[0]:"";
+const initialesC=()=>{const m=String(COMPTE&&COMPTE.n||"").trim().split(/\s+/);return (((m[0]||"")[0]||"")+(m.length>1?(m[m.length-1][0]||""):"")).toUpperCase()||"M";};
+const telAff=d=>{d=String(d||"");if(d.length===12&&d.startsWith("221")){const x=d.slice(3);return `+221 ${x.slice(0,2)} ${x.slice(2,5)} ${x.slice(5,7)} ${x.slice(7)}`;}return d?"+"+d:"";};
+const champCode=(id,lab,ac,aide,nom,ph="")=>`<div class="champ"><label for="${id}">${lab}</label><div class="cx-mdp"><input id="${id}" name="${nom}" type="password" autocomplete="${ac}" autocapitalize="off" spellcheck="false"${ph?` placeholder="${ph}"`:""}><button type="button" class="cx-oeil" onclick="voirCode(this)" aria-label="Afficher le code">${ico("oeil",18)}</button></div>${aide?`<small class="cx-aide">${aide}</small>`:""}</div>`;
+function voirCode(b){const i=b.previousElementSibling;i.type=i.type==="password"?"text":"password";b.setAttribute("aria-label",i.type==="password"?"Afficher le code":"Masquer le code");}
+const formConnexion=p=>`<form class="stack cx-f" onsubmit="connexionMembre(event)" novalidate>
+ <div class="champ"><label for="${p}Tel">Numéro de téléphone</label><div class="cx-tel"><span>+221</span><input id="${p}Tel" name="tel" type="tel" inputmode="tel" autocomplete="username" placeholder="77 000 00 00"></div></div>
+ ${champCode(p+"Code","Numéro de carte ou code personnel","current-password","Première connexion : le numéro écrit sur votre carte de membre.","code","JMTP-2026-0000")}
+ <p class="cx-msg" role="status"></p><button class="btn btn-or" type="submit">${ico("compte",18)} Se connecter</button></form>`;
+const lienRejoindre=clic=>`<a class="cx-rej" href="#rejoindre"${clic?` onclick="${clic}"`:""}><span class="pic">${ico("coeur",18)}</span><span><b>Pas encore de carte de membre&nbsp;?</b><small>Rejoindre le Dahira</small></span>${chev()}</a>`;
+function feuilleCx(html,tard){const m=document.createElement("div");m.className="modale ins-app cx-app";m.id="cxApp";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Compte membre");m.innerHTML=`<div class="ins-boite cx-boite">${html}</div>`;document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeConnexion(tard);});return m;}
+function fermeConnexion(plusTard,suite){const m=$("#cxApp");if(m)m.remove();TOK_CX=suite?TOK_CX:"";if(!$(".modale"))document.body.classList.remove("verrou");if(plusTard)try{sessionStorage.setItem("djm-cx-vu","1");}catch(e){}if(!suite&&NOUV_ATT){NOUV_ATT=false;setTimeout(nouveautes,400);}}
+function ecranConnexion(){if($("#cxApp")||COMPTE)return;feuilleCx(`<div class="ins-tete"><img src="assets/logo_dahira.png" alt=""><div><b>Bienvenue</b><small>Dahira Jalibatoul Marahib</small></div></div>
+ <p class="ins-txt">Connectez-vous avec votre numéro de téléphone et le numéro de votre carte de membre.</p>
+ ${formConnexion("cx")}${lienRejoindre("fermeConnexion(true)")}
+ <button class="cx-tard" type="button" onclick="fermeConnexion(true)">Plus tard</button>`,true);}
+function entreeApp(){if(!COMPTE&&estAppli()){let vu=false;try{vu=sessionStorage.getItem("djm-cx-vu")==="1";}catch(e){}if(!vu)return ecranConnexion();}if(!estNatif())proposeInstall();}
+const rafraichirCompte=()=>{if(/^#(compte|parametres)$/.test(location.hash))ici();};
+async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".cx-msg"),bt=f.querySelector("[type=submit]");
+ const tel=telNorm(f.tel.value),code=f.code.value.trim();msg.textContent="";
+ if(tel.length<11){msg.textContent="Entrez votre numéro de téléphone complet.";f.tel.focus();return;}
+ if(!code){msg.textContent="Entrez le numéro de votre carte de membre.";f.code.focus();return;}
+ const carte=carteNorm(code),mdp=carte||code;let connus={};try{connus=JSON.parse(localStorage.getItem("djm-idents")||"{}");}catch(e){}
+ const ids=[`m${tel}@${FB_DOM}`];if(carte)ids.push(`m${tel}.${carte.slice(-4)}@${FB_DOM}`);if(connus[tel]&&!ids.includes(connus[tel].e))ids.push(connus[tel].e);
+ const t0=bt.innerHTML;bt.disabled=true;bt.textContent="Connexion…";let err="";
+ for(const e of ids){try{const j=await fbAuth("signInWithPassword",{email:e,password:mdp,returnSecureToken:true});
+   const c=carte||(connus[tel]&&connus[tel].e===e&&connus[tel].c)||"";connus[tel]={e,c};try{localStorage.setItem("djm-idents",JSON.stringify(connus));}catch(x){}
+   garderCompte({e,n:j.displayName||"",tel,c,rt:j.refreshToken,perso:!carte});
+   if(carte){TOK_CX=j.idToken;fermeConnexion(false,true);ecranCode();}else{fermeConnexion();toast(`Bienvenue ${prenomC()} !`);}
+   rafraichirCompte();return;
+  }catch(x){err=x.message;if(!MAUVAIS.test(err))break;}}
+ bt.disabled=false;bt.innerHTML=t0;
+ msg.textContent=MAUVAIS.test(err)?"Numéro ou code incorrect. Pour la première connexion, utilisez le numéro écrit sur votre carte de membre. Si le problème continue, contactez le bureau.":msgFb(err);}
+/* Code personnel : proposé après la première connexion, modifiable ensuite dans « Mon compte » */
+function ecranCode(changer){if($("#cxApp"))return;
+ feuilleCx(`<div class="ins-tete"><span class="mc-ini">${esc(initialesC())}</span><div><b>${changer?"Changer mon code":`Bienvenue, ${esc(prenomC())}`}</b><small>${changer?esc(COMPTE.n||""):"Vous êtes connecté"}</small></div></div>
+ <p class="ins-txt">${changer?"Choisissez un nouveau code, d'au moins 6 caractères. Il remplacera l'ancien pour vous connecter.":"Vous pouvez remplacer le numéro de carte par un code personnel, plus facile à retenir. Il vous servira à vous connecter."}</p>
+ <form class="stack cx-f" onsubmit="enregCode(event)" novalidate>${changer?champCode("cxAct",COMPTE.perso?"Code actuel":"Numéro de carte","current-password","","actuel"):""}${champCode("cxN1","Nouveau code","new-password","Au moins 6 caractères.","n1")}${champCode("cxN2","Confirmer le nouveau code","new-password","","n2")}
+ <p class="cx-msg" role="status"></p><button class="btn btn-or" type="submit">${ico("cadenas",18)} Enregistrer mon code</button></form>
+ <button class="cx-tard" type="button" onclick="fermeConnexion()">${changer?"Annuler":"Plus tard"}</button>`);}
+async function enregCode(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".cx-msg"),bt=f.querySelector("[type=submit]");const n1=f.n1.value,n2=f.n2.value;msg.textContent="";
+ if(f.actuel&&!f.actuel.value.trim()){msg.textContent="Entrez votre code actuel.";return;}
+ if(n1.length<6){msg.textContent="Le code doit contenir au moins 6 caractères.";return;}
+ if(n1!==n2){msg.textContent="Les deux codes ne sont pas identiques.";return;}
+ if(carteNorm(n1)){msg.textContent="Choisissez un code différent du numéro de carte.";return;}
+ const t0=bt.innerHTML;bt.disabled=true;bt.textContent="Enregistrement…";
+ try{let tok=TOK_CX;if(f.actuel){const a=f.actuel.value.trim();try{tok=(await fbAuth("signInWithPassword",{email:COMPTE.e,password:carteNorm(a)||a,returnSecureToken:true})).idToken;}catch(x){throw new Error(MAUVAIS.test(x.message)?"ACTUEL":x.message);}}
+  if(!tok)throw new Error("TOKEN_EXPIRED");
+  const j=await fbAuth("update",{idToken:tok,password:n1,returnSecureToken:true});
+  garderCompte(Object.assign({},COMPTE,{rt:j.refreshToken||COMPTE.rt,perso:true}));fermeConnexion();toast("Votre code personnel est enregistré");rafraichirCompte();
+ }catch(x){bt.disabled=false;bt.innerHTML=t0;msg.textContent=x.message==="ACTUEL"?"Le code actuel est incorrect.":msgFb(x.message);}}
+function deconnexion(){garderCompte(null);toast("Vous êtes déconnecté");rafraichirCompte();}
+/* Au démarrage : le compte est vérifié en silence (suspendu ou code changé ailleurs : déconnexion) */
+async function verifCompte(){if(!COMPTE||!COMPTE.rt)return;try{const j=await fbAppel("https://securetoken.googleapis.com/v1/token?key="+FB_CLE,{grant_type:"refresh_token",refresh_token:COMPTE.rt},true);if(j.refresh_token&&j.refresh_token!==COMPTE.rt)garderCompte(Object.assign({},COMPTE,{rt:j.refresh_token}));}catch(e){if(/USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED/.test(e.message)){garderCompte(null);rafraichirCompte();}}}
+PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
+ <div class="wrap stack" style="max-width:560px;gap:16px">
+  <div class="mc-carte"><span class="mc-ini">${esc(initialesC())}</span><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
+  ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
+  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
+ </div>${pied()}`
+ :`${entete("t-dim","Espace membre","Se connecter","Avec votre numéro de téléphone et votre carte de membre.")}
+ <div class="wrap stack" style="max-width:520px;gap:14px"><div class="card">${formConnexion("pc")}</div>${lienRejoindre()}</div>${pied()}`;
+$("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
 window.addEventListener("hashchange",route);
 chargePrefs();route();
 (function generique(){
   /* Entrée rapide : le logo du Dahira pivote en 3D, puis la page s'affiche (1,3 s ; un toucher passe directement). Une fois par visite. */
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
-  if(deja||!I){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>proposeInstall(),700);return;}
-  let fait=false;const fin=()=>{if(fait)return;fait=true;I.classList.add("fin");document.body.classList.remove("verrou");try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();proposeInstall();},400);};
+  if(deja||!I){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
+  let fait=false;const fin=()=>{if(fait)return;fait=true;I.classList.add("fin");document.body.classList.remove("verrou");try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();entreeApp();},400);};
   I.addEventListener("click",fin);setTimeout(fin,1300);
 })();
 /* Installer le site comme une application : proposé dès l'entrée sur le site, tant qu'elle n'est pas installée */
@@ -3682,7 +3781,7 @@ try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|clau
 /* Nouveautés : présentées une fois après chaque mise à jour */
 const VERSION_APP="2026.11.27",NOUV=[["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#ecouter"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
-(function(){try{const v=localStorage.getItem("djm-version"),deja=Object.keys(localStorage).some(k=>k.startsWith("djm-")&&k!=="djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v!==VERSION_APP&&deja)setTimeout(()=>{const inst=!appInstallee()&&sessionStorage.getItem("djm-install-vu")!=="1";if($("#installApp")||inst)NOUV_ATT=true;else nouveautes();},1600);}catch(e){}})();
+(function(){try{const v=localStorage.getItem("djm-version"),deja=Object.keys(localStorage).some(k=>k.startsWith("djm-")&&k!=="djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v!==VERSION_APP&&deja)setTimeout(()=>{const inst=!appInstallee()&&sessionStorage.getItem("djm-install-vu")!=="1",cx=!COMPTE&&estAppli()&&sessionStorage.getItem("djm-cx-vu")!=="1";if($("#installApp")||$("#cxApp")||inst||cx)NOUV_ATT=true;else nouveautes();},1600);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
 
 /* ===== Application Android (Capacitor) : l'appel à la prière programmé sur le téléphone, même application fermée ===== */
