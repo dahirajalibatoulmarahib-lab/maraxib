@@ -1,0 +1,11 @@
+// Service worker MaraXib : hors ligne + mises à jour automatiques
+const CACHE='maraxib-v1';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json','./assets/icons/icon-192.png'])));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
+self.addEventListener('fetch',e=>{
+  const r=e.request; if(r.method!=='GET'||!r.url.startsWith(self.location.origin))return;
+  // Page : toujours la version en ligne d'abord (mises à jour immédiates), sinon copie hors ligne
+  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return res;}).catch(()=>caches.match('./index.html')));return;}
+  // Fichiers (images, textes) : copie locale d'abord, puis en ligne
+  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&!/\.(mp4|mp3)$/i.test(r.url)){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})));
+});
