@@ -1522,21 +1522,134 @@ button.tuile{font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;min-he
 @media (min-width:900px){.ann-z{max-width:820px;margin-left:auto;margin-right:auto}}
 .dj{padding-top:30px}
 .dj .ac-h{align-items:center;margin-bottom:14px}
-.dj-d{font-size:.8rem;font-weight:500;color:var(--or)}
+.dj-d{font-size:.8rem;font-weight:500;color:#F6DC8E}
 .dj-liste{display:flex;flex-direction:column;gap:10px}
-.dj-l{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(243,210,122,.22);color:inherit;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,border-color .2s}
+.dj-l{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:22px;color:inherit;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,border-color .2s}
 .dj-l:hover{border-color:rgba(243,210,122,.55)}
 .dj-l:active{transform:scale(.985)}
 .dj-v{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#0B5558;box-shadow:0 0 0 1.5px rgba(243,210,122,.75),0 0 0 4px rgba(243,210,122,.12)}
 .dj-v img{display:block;width:100%;height:100%;object-fit:cover}
-.dj-sep{flex:none;width:1px;height:34px;background:rgba(243,210,122,.35)}
+.dj-sep{flex:none;width:1px;height:34px;background:rgba(15,48,44,.18)}
 .dj-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .dj-t b{font-size:.98rem;font-weight:600;line-height:1.3}
-.dj-t small{font-size:.78rem;color:rgba(214,236,232,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dj-t small{font-size:.78rem;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dj-o{flex:none;display:flex;color:var(--or)}
 .vis-j{position:relative;width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#0E7C72,#04302E);box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
 .vis-j img{display:block;width:100%;height:100%}
 .vis-ch{color:rgba(255,255,255,.7);font-size:.85rem}
+
+/* ===== Design « verre » 2026, d'après le modèle envoyé (appli en verre dépoli), adapté au Daara :
+   fond vert sauge profond, cartes en verre clair et encre vert foncé, or pour les accents ===== */
+:root{--encre:#0F302C;--encre2:#2B4945;--or-f:#7E5809;--vc:rgba(255,255,255,.52);--vcb:rgba(255,255,255,.55);--vf:blur(18px) saturate(160%);--vo:0 10px 28px rgba(12,40,37,.20)}
+body{background:#2C5955;background-image:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(85% 45% at 100% 0%,rgba(214,232,226,.55),transparent 70%),radial-gradient(70% 40% at 0% 38%,rgba(120,170,160,.35),transparent 70%),radial-gradient(100% 55% at 50% 105%,rgba(14,56,52,.85),transparent 70%),linear-gradient(170deg,#8BADA6 0%,#64918B 34%,#4B7973 68%,#365F5B 100%)}
+.eyebrow{color:#F6DC8E}
+.note{color:#D8E8E4}
+.top{background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.18)}
+.ico{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* cartes en verre clair : l'encre devient vert foncé à l'intérieur */
+.card:not(.clair),.fine,.mod-c,.eph,.acc-prog,.dj-l,.st-c,.st-mini,.st-al,.lr-glass,.tuile,.chiffres,.carte-ecoute,.recit,.choix-r{background:var(--vc);border:1px solid var(--vcb);box-shadow:var(--vo),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf);color:var(--encre);--perle:var(--encre);--doux:var(--encre2);--or:var(--or-f);--trait:rgba(15,48,44,.14);--ligne:rgba(15,48,44,.14);--verre:rgba(255,255,255,.45)}
+.card:not(.clair),.fine{border-radius:26px}
+.mod-c{border-radius:24px}
+:is(.card:not(.clair),.fine,.eph,.dj-l,.st-c,.st-mini,.st-al,.lr-glass,.tuile,.chiffres,.recit) .note{color:var(--encre2)}
+:is(.card:not(.clair),.fine,.eph,.dj-l,.st-c,.st-mini,.st-al,.lr-glass,.tuile,.chiffres,.recit,.acc-prog) :is(.eyebrow,.ic-b,.ic-j .fav){color:var(--or-f)}
+:is(.card:not(.clair),.fine,.eph,.lr-glass,.tuile,.recit) :is(.ayat-ar,.bayit-ligne,.fr-j,.bayt-ar){color:var(--encre)}
+:is(.card:not(.clair),.fine,.eph,.lr-glass,.tuile,.recit) .ic-b{border-color:rgba(15,48,44,.25)}
+.eph.auj{background:linear-gradient(120deg,rgba(255,240,200,.55),rgba(255,255,255,.30));border-color:rgba(236,196,98,.9)}
+.btn-or{background:linear-gradient(180deg,#F6DC8E,#E0B04A);color:#0F302C}
+.btn-ligne{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:is(.card:not(.clair),.fine,.mod-c,.eph,.dj-l,.st-c,.st-mini,.st-al,.lr-glass,.tuile,.recit) .btn-ligne{background:rgba(255,255,255,.40);border-color:rgba(15,48,44,.30);color:var(--encre)}
+.chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.40);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chip[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--encre)}
+.pc{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.55);color:var(--encre);border-radius:14px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pc.now{background:#fff}
+.sr-liste{background:rgba(255,255,255,.50);border:1px solid rgba(255,255,255,.65);box-shadow:var(--vo);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf)}
+.sre{border-bottom-color:rgba(15,48,44,.10)}
+.seg-k,.onglets-k{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.seg-k button,.onglets-k button{flex:1;min-height:40px;border-radius:999px;color:#fff;font-size:.88rem;text-shadow:none}
+.seg-k button[aria-pressed="true"],.onglets-k button[aria-selected="true"]{background:#fff;color:var(--encre);box-shadow:0 4px 14px rgba(12,40,37,.25)}
+.tete-k h1,.env-biblio .onglets-k button{text-shadow:none}
+.acc-p .salut{margin:4px 0 14px;font-size:1.3rem;line-height:1.3;font-weight:400;color:#fff}
+.acc-p .salut b{font-weight:700}
+.salut span{color:#F6DC8E}
+.mono .banniere{background:rgba(9,40,37,.55);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf);box-shadow:var(--vo)}
+.nav-haut{padding:4px;border-radius:999px;background:rgba(9,40,37,.55);border:1px solid rgba(255,255,255,.14)}
+.nav-haut a{color:#fff}
+.nav-haut a[aria-current="page"]{color:var(--encre);background:#fff;font-weight:700}
+/* champs de recherche : pilule en verre clair, comme le modèle */
+.recherche{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);color:var(--encre);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.recherche::placeholder{color:var(--encre2)}
+.champ-r svg{color:var(--encre)}
+.rch{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.rch input{color:var(--encre)}
+.rch input::placeholder{color:var(--encre2)}
+.lecteur{background:rgba(15,48,44,.72);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom-color:rgba(255,255,255,.12)}
+:is(.card:not(.clair),.fine,.eph,.lr-glass,.tuile,.recit,.acc-prog) :is(.rebours small,.jours-z span,.lec .mid small,.nd-n small,.wch small,.ziar-fin .mid small,.bayt-tr,.bayt-x .bn){color:var(--encre2)}
+.st-rail{scroll-padding-left:18px}
+/* barre de navigation : pilule foncée, ronds blancs, rubrique active en pilule blanche avec son nom */
+@media (max-width:899px){
+ .nav-bas{left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(9,40,37,.84);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 36px rgba(6,24,22,.45);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+ .nav-bas a{flex:none;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--encre);gap:0;transition:width .3s ease,background .2s}
+ .nav-bas a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .nav-bas a[aria-current="page"]{flex:1;width:auto;flex-direction:row;gap:8px;padding:0 16px;background:#fff;color:var(--encre);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+ .nav-bas a[aria-current="page"] span{position:static;width:auto;height:auto;clip:auto;font-size:.88rem}
+ .nav-bas a[aria-current="page"]::before{display:none}
+}
+/* statistiques */
+.st-z{padding-top:30px}
+.st-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 10px;scrollbar-width:none}
+.st-rail::-webkit-scrollbar{display:none}
+.st-c{flex:0 0 44%;min-width:152px;max-width:210px;scroll-snap-align:start;display:flex;flex-direction:column;gap:1px;padding:14px 14px 12px;border-radius:24px;text-decoration:none;color:inherit}
+.st-t{font-size:.76rem;font-weight:500;color:var(--doux)}
+.st-v{font-size:1.55rem;font-weight:700;line-height:1.15;margin-top:6px}
+.st-v small{font-size:.82rem;font-weight:500;opacity:.8}
+.st-c>small{font-size:.72rem;line-height:1.35;color:var(--doux)}
+.st-pied{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:12px}
+.st-badge{padding:3px 10px;border-radius:999px;background:#163B37;border:1px solid transparent;color:#F5F8F6;font-size:.66rem;font-weight:600;white-space:nowrap}
+.st-badge.or{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
+.st-badge.vide{background:transparent;color:var(--doux)}
+.st-ring{flex:none;width:50px;height:50px;border-radius:50%;background:conic-gradient(#E0A93A calc(var(--p)*1%),rgba(15,48,44,.12) 0);display:grid;place-items:center}
+.st-ring i{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#B8862D}
+.st-al{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;margin-bottom:12px;border-color:rgba(243,210,122,.45)!important}
+.st-al-i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#B8862D}
+.st-al-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.st-al-t b{font-size:.92rem}
+.st-al-t small{font-size:.76rem;color:var(--doux);line-height:1.35}
+.st-al-b{display:flex;gap:6px;flex:none}
+.st-al-b button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,48,44,.18);background:rgba(255,255,255,.55);color:var(--encre);display:grid;place-items:center;cursor:pointer;font-size:.9rem}
+.st-al-b .st-ok{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
+.st-plus{display:block;margin:-4px 0 12px 4px;font-size:.8rem;color:#F6DC8E;text-decoration:none}
+.st-graph{padding:18px}
+.st-gt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.st-gt>div:first-child{display:flex;flex-direction:column}
+.st-gv{font-size:1.9rem;font-weight:700;line-height:1.1}
+.st-gv small{font-size:.9rem;font-weight:500;opacity:.85}
+.st-gt>div>small{font-size:.8rem;color:var(--doux)}
+.st-per{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);flex:none}
+.st-per button{border:0;background:none;color:var(--doux);font:600 .74rem var(--f-ui);padding:6px 10px;border-radius:999px;cursor:pointer}
+.st-per button[aria-pressed="true"]{background:#163B37;color:#fff}
+.st-bars{display:flex;align-items:stretch;gap:8px;height:200px;padding:12px 10px 10px;border-radius:22px;background:rgba(255,255,255,.30);border:1px solid rgba(255,255,255,.6)}
+.st-bars.fin{gap:3px;padding:10px 8px}
+.st-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+.st-bar i{display:block;width:100%;max-width:38px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(12,40,37,.10);transition:height .5s ease}
+.st-bar.zero i{background:rgba(255,255,255,.25);border:1px dashed rgba(15,48,44,.25);box-shadow:none}
+.st-bar.auj i{background:#163B37;border-color:#163B37;box-shadow:0 8px 20px rgba(12,40,37,.35)}
+.st-bar small{font-size:.66rem;color:var(--doux);height:1em;line-height:1}
+.st-bar.auj small{color:var(--encre);font-weight:700}
+.st-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.st-cal span{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.65);display:grid;place-items:center}
+.st-cal span small{font-size:.68rem;color:var(--doux)}
+.st-cal span.on{background:linear-gradient(180deg,rgba(246,220,142,.9),rgba(212,162,60,.9));border-color:transparent}
+.st-cal span.on small{color:#063B38;font-weight:700}
+.st-cal span.auj{outline:2px solid #163B37;outline-offset:1px}
+.st-cal.mois{gap:6px}
+.st-cal.mois span{border-radius:12px}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st-mini{display:flex;flex-direction:column;gap:2px;padding:16px}
+.st-mini b{font-size:1.45rem;line-height:1.2;margin-top:4px}
+.st-mini b small{font-size:.8rem;font-weight:500}
+.st-mini>small:last-child{font-size:.74rem;color:var(--doux);line-height:1.35}
+.st-mi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#B8862D;margin-bottom:8px}
 </style>
 </head>
 <body class="verrou">
@@ -1699,6 +1812,7 @@ function prochaine(){
   for(const [n,h] of HORAIRES.liste){const x=minutes(h);if(x>m) return {n,h,reste:x-m};}
   const [n,h]=HORAIRES.liste[0];return {n,h,reste:minutes(h)+1440-m};
 }
+const prenomA=()=>{try{return COMPTE&&COMPTE.n?String(COMPTE.n).trim().split(/\s+/)[0]:"";}catch(e){return "";}};
 const salutJ=()=>{const h=new Date().getUTCHours();return h<12?"belle matinée":h<17?"bel après-midi":"bonne soirée";};
 const hmsP=t=>{t=Math.max(0,Math.floor(t));return String(Math.floor(t/3600)).padStart(2,"0")+":"+String(Math.floor(t%3600/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");};
 setInterval(()=>{const e=$("#resteS");if(e)e.textContent=hmsP(prochaine().reste*60);},1000);
@@ -1823,7 +1937,7 @@ function blocPriereApp(){
   const dg=new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(d).toUpperCase();
   const astre=nuit?`<svg viewBox="0 0 24 24" fill="#F7DE94"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#F5C542"/><g stroke="#F5C542" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>`;
   return `<section class="acc-p" id="carteP2" aria-live="polite"><div class="wrap">
-   <p class="salut">As-salâmou 'alaykoum · <span>${salutJ()}</span></p>
+   <p class="salut">As-salâmou 'alaykoum${prenomA()?`, <b>${esc(prenomA())}</b>`:""} !<br>${salutJ().startsWith("bel ")?"Passez un":"Passez une"} <span>${salutJ()}</span></p>
    <div class="pp-carte" style="background-image:linear-gradient(100deg,rgba(4,38,42,.93) 0%,rgba(6,57,61,.78) 48%,rgba(6,57,61,.38) 100%),url(${img});background-position:center,${pos}">
     <div class="pp-g"><span class="pp-eb"><img class="pp-ic" src="assets/icones/homme_priere.webp" alt="">Prochaine prière</span><a class="pp-nom" href="#horaires">${p.n}</a>
      <div class="pp-barre" aria-hidden="true"><i style="width:${(f*100).toFixed(1)}%"></i><span style="left:${(f*100).toFixed(1)}%">${astre}</span></div>
@@ -1860,7 +1974,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
  <nav class="mods-acc" aria-label="Rubriques">${MODS_ACC()}</nav>
  ${blocAnnonces()}
 </div>
-<div class="wrap">${blocDuJour()}</div>
+<div class="wrap">${blocDuJour()}${blocStats()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
 <div class="wrap">${GROUPES_A.filter(G=>G.k==="serigne-touba"||G.k==="khalifes").map(railArts).join("")}</div>
 <div class="wrap section stack" style="padding-top:34px;gap:12px">${blocProgAccueil()}${blocReprise()}</div>
@@ -1869,7 +1983,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 </div>${pied(true)}`;
 
 PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne aux heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#compte","compte","Mon compte","Connexion avec votre carte de membre"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+ <div class="wrap"><div class="fine">${[["#ziar","agenda","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","coeur","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#actualite","bulle","Actualité","Les nouvelles du mouridisme, avec leurs sources"],["#wird","chapelet","Chapelet","Wird Mahfouz et vos zikrs personnels"],["#nouveautes","etoile","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#statistiques","agenda","Mes statistiques","Chapelet, programme et régularité, jour après jour"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne aux heures de prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","casque","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","mains","Kurels du Daara","Kurel 1 et Kurel 2"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#compte","compte","Mon compte","Connexion avec votre carte de membre"],["#rejoindre","coeur","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -2006,6 +2120,71 @@ async function enregImg(b){if(!IMGP)return;const u=URL.createObjectURL(IMGP.blob
 async function partageB(n,b){try{toast("Préparation du visuel…");const m=xDePart(n);montreCv(await imageBeuyitN(n,b),`beuyit_${m.x.id}_${b+1}.png`,"Partager en image");}catch(e){toast("Image impossible à préparer");}}
 async function partageV(s,v){try{toast("Préparation du visuel…");montreCv(await imageVersetN(s,v),`verset_${s}_${v}.png`,"Partager en image");}catch(e){toast("Image impossible à préparer");}}
 
+/* ===== Statistiques personnelles : chapelet, programme, régularité, lecture (tout reste sur le téléphone) ===== */
+const STJ=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+const lireE=()=>{try{return JSON.parse(localStorage.getItem("djm-lire")||"{}");}catch(e){return {};}};
+const nbLecons=()=>{try{return Object.keys(LIRE_LECONS).length;}catch(e){return 0;}};
+const creeP=it=>+String(it.id).replace(/\D/g,"")||0;
+const cleLire=v=>{if(!v||!v.d)return "";const [a,m,j]=String(v.d).split("-").map(Number);return a+"-"+String(m).padStart(2,"0")+"-"+String(j).padStart(2,"0");};
+function progJour(t){const d=new Date(t).getUTCDay(),k=cleJour(t),fin=t+864e5,L=PR.items.filter(it=>it.actif&&it.jours.includes(d)&&creeP(it)<fin);return {prevus:L.length,faits:L.filter(it=>PR.faits[it.id+"|"+k]).length};}
+function actiJour(t){const k=cleJour(t),p=progJour(t),S=W.ses[k]||{},E=lireE(),lec=Object.values(E).filter(v=>v&&v.ok&&cleLire(v)===k).length,perles=W.jours[k]||0;
+ return {t,k,perles,ses:(S.m?1:0)+(S.s?1:0),prevus:p.prevus,faits:p.faits,lec,actif:perles>0||p.faits>0||lec>0};}
+function serieST(){const a=aujUTC();let n=0;for(let i=0;i<400;i++){if(actiJour(a-i*864e5).actif)n++;else if(i>0)break;}return n;}
+function meilleureSerie(){const a=aujUTC();let m=0,c=0;for(let i=120;i>=0;i--){if(actiJour(a-i*864e5).actif){c++;m=Math.max(m,c);}else c=0;}return m;}
+/* rendez-vous manqués : l'heure est passée (fin du créneau) et ce n'est pas coché, sur les 7 derniers jours */
+function manques(){const now=Date.now(),a=aujUTC(),R=[];PR.ign=PR.ign||{};
+ for(let i=0;i<7;i++){const t=a-i*864e5,k=cleJour(t),d=new Date(t).getUTCDay();
+  PR.items.filter(it=>it.actif&&it.jours.includes(d)).forEach(it=>{const deb=t+minutes(it.h)*6e4,fin=deb+(it.d||30)*6e4,c=it.id+"|"+k;
+   if(creeP(it)<deb&&fin<now&&!PR.faits[c]&&!PR.ign[c])R.push({it,t,c,deb,i});});}
+ return R.sort((x,y)=>y.deb-x.deb);}
+const quandM=m=>(m.i===0?"aujourd'hui":m.i===1?"hier":JOURS_L[new Date(m.t).getUTCDay()])+" à "+hFr(m.it.h);
+function rattrapeP(c){PR.faits[c]=1;sauveP();toast("Noté comme fait, qu'Allah l'accepte");ici();}
+function ignoreP(c){PR.ign=PR.ign||{};PR.ign[c]=1;sauveP();ici();}
+const alerteM=m=>`<div class="st-al" role="status"><span class="st-al-i" aria-hidden="true">${ico("reveil",20)}</span><span class="st-al-t"><b>Pas encore fait</b><small>${esc(titreP(m.it))} · prévu ${quandM(m)}</small></span>
+ <span class="st-al-b"><button type="button" class="st-ok" onclick="rattrapeP('${m.c}')" aria-label="C'est fait">${ico("check",18)}</button><button type="button" class="st-x" onclick="ignoreP('${m.c}')" aria-label="Ignorer">✕</button></span></div>`;
+const anneau=(p,ic)=>`<span class="st-ring" style="--p:${Math.max(0,Math.min(100,Math.round(p)))}"><i>${ico(ic,18)}</i></span>`;
+const badgeST=p=>p>=100?`<span class="st-badge or">Accompli</span>`:p>=50?`<span class="st-badge">Bien</span>`:p>0?`<span class="st-badge">En cours</span>`:`<span class="st-badge vide">À faire</span>`;
+function blocStats(){const a=aujUTC(),J=actiJour(a),M=manques(),sr=serieST(),act7=Array.from({length:7},(_,i)=>actiJour(a-i*864e5)).filter(x=>x.actif).length,E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).length,tl=nbLecons();
+ const pCh=W.obj>0?J.ses*50:Math.min(100,J.perles/100*100),pPr=J.prevus?J.faits/J.prevus*100:0;
+ return `<section class="st-z" aria-labelledby="stT"><div class="ac-h"><h2 id="stT">Mes statistiques</h2><a href="#statistiques">Tout voir</a></div>
+ ${M.length?alerteM(M[0])+(M.length>1?`<a class="st-plus" href="#statistiques">et ${M.length-1} autre${M.length>2?"s":""} rendez-vous à rattraper →</a>`:""):""}
+ <div class="st-rail">
+  <a class="st-c" href="#statistiques" onclick="ongST='chapelet'"><span class="st-t">Chapelet</span><b class="st-v">${J.perles.toLocaleString("fr-FR")}</b><small>perles aujourd'hui${W.obj>0?" · "+J.ses+"/2 sessions":""}</small><span class="st-pied">${badgeST(pCh)}${anneau(pCh,"chapelet")}</span></a>
+  <a class="st-c" href="${J.prevus?"#statistiques":"#programme"}" onclick="ongST='programme'"><span class="st-t">Mon programme</span><b class="st-v">${J.prevus?J.faits+"<small> / "+J.prevus+"</small>":"—"}</b><small>${J.prevus?"rendez-vous tenus":"rien de prévu aujourd'hui"}</small><span class="st-pied">${J.prevus?badgeST(pPr):`<span class="st-badge vide">Programmer</span>`}${anneau(pPr,"reveil")}</span></a>
+  <a class="st-c" href="#statistiques" onclick="ongST='regularite'"><span class="st-t">Régularité</span><b class="st-v">${sr}<small> jour${sr>1?"s":""}</small></b><small>de suite · ${act7}/7 cette semaine</small><span class="st-pied">${badgeST(act7/7*100)}${anneau(act7/7*100,"agenda")}</span></a>
+  <a class="st-c" href="#lire"><span class="st-t">Lecture Warsh</span><b class="st-v">${nl}${tl?`<small> / ${tl}</small>`:""}</b><small>leçon${nl>1?"s":""} réussie${nl>1?"s":""}</small><span class="st-pied">${badgeST(tl?nl/tl*100:0)}${anneau(tl?nl/tl*100:0,"livre")}</span></a>
+ </div></section>`;}
+let ongST="chapelet",perST=7;
+function ongletST(o){ongST=o;ici();}
+function periodeST(n){perST=n;ici();}
+function barresST(D,val,lib){const mx=Math.max(1,...D.map(val)),n=D.length;
+ return `<div class="st-bars${n>7?" fin":""}">${D.map((x,i)=>{const v=val(x),h=v>0?Math.max(10,v/mx*100):4,auj=i===n-1;return `<div class="st-bar${auj?" auj":""}${v>0?"":" zero"}" title="${esc(lib(x))}"><i style="height:${h.toFixed(1)}%"></i><small>${n>7?(i%5===4||auj?new Date(x.t).getUTCDate():""):STJ[new Date(x.t).getUTCDay()]}</small></div>`;}).join("")}</div>`;}
+PAGES.statistiques=()=>{const a=aujUTC(),D=Array.from({length:perST},(_,i)=>actiJour(a-(perST-1-i)*864e5)),M=manques(),E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).length,jl=new Set(Object.values(E).filter(v=>v&&v.ok).map(cleLire)).size;
+ const T=[["chapelet","Chapelet"],["programme","Programme"],["regularite","Régularité"]];let g="",cartes="";
+ if(ongST==="chapelet"){const tot=D.reduce((s,x)=>s+x.perles,0),ses=D.reduce((s,x)=>s+x.ses,0),best=D.reduce((b,x)=>x.perles>b.perles?x:b,D[0]);
+  g=`<div class="st-gt"><div><b class="st-gv">${tot.toLocaleString("fr-FR")}</b><small>perles · ${perST} derniers jours</small></div>${perBtn()}</div>${barresST(D,x=>x.perles,x=>x.perles+" perles")}`;
+  cartes=carteST("chapelet","Sessions matin et soir",`${ses}<small> / ${perST*2}</small>`,W.obj>0?"objectif : "+W.obj+" par session":"choisissez un objectif dans le chapelet")+carteST("etoile","Meilleur jour",best&&best.perles?best.perles.toLocaleString("fr-FR"):"—",best&&best.perles?JOURS_L[new Date(best.t).getUTCDay()]+" "+new Date(best.t).getUTCDate()+" "+MOIS_L[new Date(best.t).getUTCMonth()]:"aucune perle comptée");}
+ else if(ongST==="programme"){const pv=D.reduce((s,x)=>s+x.prevus,0),ft=D.reduce((s,x)=>s+x.faits,0),tx=pv?Math.round(ft/pv*100):0;
+  g=`<div class="st-gt"><div><b class="st-gv">${pv?tx+" %":"—"}</b><small>${pv?"rendez-vous tenus · "+ft+" sur "+pv:"aucun rendez-vous programmé"}</small></div>${perBtn()}</div>${barresST(D,x=>x.prevus?x.faits/x.prevus*100:0,x=>x.prevus?x.faits+" / "+x.prevus:"rien de prévu")}`;
+  cartes=carteST("reveil","Rendez-vous programmés",String(PR.items.filter(x=>x.actif).length),"actifs dans Mon programme")+carteST("check","À rattraper",String(M.length),M.length?"sur les 7 derniers jours":"rien à rattraper, qu'Allah accepte");}
+ else{const act=D.filter(x=>x.actif).length;
+  g=`<div class="st-gt"><div><b class="st-gv">${serieST()}<small> jour${serieST()>1?"s":""} de suite</small></b><small>${act} jour${act>1?"s":""} actif${act>1?"s":""} sur ${perST}</small></div>${perBtn()}</div>
+   <div class="st-cal${perST>7?" mois":""}">${D.map((x,i)=>`<span class="${x.actif?"on":""}${i===D.length-1?" auj":""}" title="${esc(STJ[new Date(x.t).getUTCDay()]+" "+new Date(x.t).getUTCDate())}"><small>${perST>7?new Date(x.t).getUTCDate():STJ[new Date(x.t).getUTCDay()]}</small></span>`).join("")}</div>`;
+  cartes=carteST("etoile","Meilleure série",`${meilleureSerie()}<small> jours</small>`,"sur les 4 derniers mois")+carteST("livre","Lecture Warsh",`${nl}<small> leçon${nl>1?"s":""}</small>`,jl+" jour"+(jl>1?"s":"")+" d'étude");}
+ return `${entete("t-mos","Mon suivi","Statistiques","Vos efforts au fil des jours. Ces chiffres restent sur votre téléphone.")}
+ <div class="wrap etroit stack" style="gap:16px">
+  <div class="seg-k st-seg" role="group" aria-label="Choisir les statistiques">${T.map(([k,l])=>`<button type="button" aria-pressed="${ongST===k}" onclick="ongletST('${k}')">${l}</button>`).join("")}</div>
+  <div class="card st-graph">${g}</div>
+  <div class="st-grid">${cartes}</div>
+  ${M.length?`<div class="ac-h" style="margin:8px 0 0"><h2>À rattraper</h2><a href="#programme">Mon programme</a></div><div class="stack" style="gap:10px">${M.slice(0,8).map(alerteM).join("")}</div>`:""}
+  ${PR.items.length?"":barreL("#programme","Mon programme","Programmer mon wird, mon Coran, mes xassidas")}
+  <p class="note">Le chapelet compte chaque perle touchée ; le programme compte les rendez-vous cochés « fait » ; un jour est actif dès qu'il y a l'un des deux, ou une leçon de lecture réussie.</p>
+ </div>${pied()}`;};
+const perBtn=()=>`<div class="st-per" role="group" aria-label="Période"><button type="button" aria-pressed="${perST===7}" onclick="periodeST(7)">7 j</button><button type="button" aria-pressed="${perST===30}" onclick="periodeST(30)">30 j</button></div>`;
+const carteST=(ic,t,v,st)=>`<div class="card st-mini"><span class="st-mi">${ico(ic,18)}</span><small class="st-t">${t}</small><b>${v}</b><small>${st}</small></div>`;
+/* au lancement : un rappel discret si un rendez-vous d'aujourd'hui est passé sans être fait */
+setTimeout(()=>{try{const M=manques().filter(m=>m.i===0);PR.sig=PR.sig||{};const m=M.find(x=>!PR.sig[x.c]);if(m){PR.sig[m.c]=1;sauveP();toast("Pas encore fait : "+titreP(m.it)+" (prévu à "+hFr(m.it.h)+")");}}catch(e){}},4000);
+
 /* ===== Accueil : « Aujourd'hui » en lignes compactes ; un toucher ouvre la page complète ===== */
 const ligneJ=(h,img,t,st,pos)=>`<a class="dj-l" href="${h}"><span class="dj-v"><img src="${img}" alt="" loading="lazy"${pos?` style="object-position:${pos}"`:""}></span><span class="dj-sep" aria-hidden="true"></span><span class="dj-t"><b>${t}</b><small>${st}</small></span><span class="dj-o" aria-hidden="true">${ico("ouvre",19)}</span></a>`;
 function blocDuJour(){const j=jourJ(),x=XA.semaine[j],[n,a]=JOUR[(jourAn()-1)%JOUR.length],S=SOURATES[n-1],r=bayitDuJour(),w=waxDuJour(),k=ndigelIdx(),nr=nuitNafila(),d=new Date(aujUTC());
@@ -2091,7 +2270,7 @@ async function imageBeuyitN(n,b){const d=await bayt(n),B=d.b[b],m=xDePart(n),j=b
  return visuelN({titre:"Beuyit",eb:duJ?ebJour():"Cheikh Ahmadou Bamba",grand:m.x.t,pastille:"BEUYIT "+(b+1),type:"bayit",lbl:"Le texte arabe",ar:B.a,tr:B.tr.join(" · "),
   bas:{lbl:"Sa traduction",txt:B.fr},src:[["Source",m.x.t+(m.x.p.length>1?" · partie "+m.pi:"")],["Auteur","Cheikh Ahmadou Bamba"]]});}
 async function imageParoleN(i){const w=waxDe(i);if(!w)return null;const duJ=waxDuJour().i===i;
- const o={titre:"Parole",eb:duJ?ebJour():"Mame Cheikh Ibrahima Fall",grand:"Ah doom,",type:"wo",lbl:"En wolof, telle qu'elle est rapportée",txt:w.t,portrait:"assets/histoire/cif_portrait.webp",nom:"Mame Cheikh Ibrahima Fall",qual:"Disciple de Serigne Touba",
+ const d=new Date(aujUTC()),o={titre:"Mame Cheikh",eb:"Ibrahima Fall"+(duJ?" · "+(d.getUTCDate()===1?"1er":d.getUTCDate())+" "+MOIS_L[d.getUTCMonth()]+" "+d.getUTCFullYear():""),grand:"Ah doom,",type:"wo",lbl:"En wolof, telle qu'elle est rapportée",txt:w.t,portrait:"assets/histoire/cif_portrait.webp",nom:"Mame Cheikh Ibrahima Fall",qual:"Disciple de Serigne Touba",
   src:[["Source","Wakhi Mame Cheikh Ibrahima Fall"],["Auteur","Mame Cheikh Ibrahima Fall"]]};
  return visuelN(o);}
 function montreCv(cv,nom,titre){IMGP={nom,blob:null};cv.toBlob(b=>{IMGP.blob=b;},"image/png");
