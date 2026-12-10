@@ -4092,7 +4092,7 @@ async function planifieNatif(demande){if(!estNatif())return;const L=window.Capac
 if(estNatif()){setTimeout(()=>planifieNatif(false),2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)planifieNatif(false);});}
 
 /* ===== Apprendre à lire le Coran (lecture Warsh) : niveaux, leçons en cartes, tests de passage ===== */
-(function(){const css=`
+(function(){document.head.insertAdjacentHTML("beforeend",'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap">');const css=`
 .lr-bg{background:radial-gradient(120% 80% at 80% 0%,rgba(236,196,98,.10),transparent 60%),radial-gradient(90% 70% at 0% 30%,rgba(4,100,104,.35),transparent 70%)}
 .lr-glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .lr-niv{display:flex;align-items:center;gap:14px;padding:16px;color:inherit;text-decoration:none}
@@ -4103,8 +4103,8 @@ if(estNatif()){setTimeout(()=>planifieNatif(false),2500);document.addEventListen
 .lr-stat{padding:14px 10px;text-align:center}.lr-stat b{display:block;font-size:1.5rem;color:var(--or)}.lr-stat small{opacity:.75}
 .lr-carte{padding:26px 20px;display:flex;flex-direction:column;gap:14px;min-height:62vh;justify-content:center}
 .lr-eb{font-size:.78rem;letter-spacing:.04em;color:var(--or);font-weight:600}
-.lr-grand{font-family:"KFGQPC Warsh","Amiri",serif;font-size:clamp(110px,34vw,170px);line-height:1.1;text-align:center;direction:rtl}
-.lr-ar{font-family:"KFGQPC Warsh","Amiri",serif;direction:rtl;font-size:2rem}
+.lr-grand{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(110px,34vw,170px);line-height:1.1;text-align:center;direction:rtl}
+.lr-ar{font-family:"Noto Naskh Arabic","Amiri",serif;direction:rtl;font-size:2rem}
 .lr-pts{color:var(--or)}
 .lr-ligne{display:flex;gap:10px;align-items:flex-start}.lr-ligne .ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 .lr-piege{padding:12px 14px;border-radius:16px;background:rgba(246,180,160,.12);border:1px solid rgba(246,180,160,.3)}
@@ -4118,9 +4118,10 @@ if(estNatif()){setTimeout(()=>planifieNatif(false),2500);document.addEventListen
 .lr-rep button{min-height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:1.05rem;text-align:start;padding:10px 14px;cursor:pointer}
 .lr-rep button.ok{background:rgba(90,200,140,.22);border-color:rgba(90,200,140,.6)}.lr-rep button.ko{background:rgba(246,120,100,.2);border-color:rgba(246,120,100,.55)}
 .lr-rep .lr-ar{font-size:2.2rem}
+.lr-certif{padding:28px 20px;text-align:center;border:1.5px solid rgba(236,196,98,.6);background:linear-gradient(160deg,rgba(236,196,98,.16),rgba(255,255,255,.05))}.lr-certif h2{color:var(--or);margin:.2em 0}
 `;document.head.insertAdjacentHTML("beforeend",`<style>${css}</style>`);})();
 
-const LIRE_NIV=[
+var LIRE_NIV=[
  {n:0,t:"Bienvenue",s:"Pourquoi apprendre, l'imam Nâfi' et Warsh, le respect du Coran"},
  {n:1,t:"Les lettres",s:"Les 28 lettres, quatre par leçon : forme, nom et prononciation"},
  {n:2,t:"Les voyelles",s:"Fatha, kasra, damma, soukoun, tanwîn et chadda"},
@@ -4132,7 +4133,7 @@ const LIRE_NIV=[
  {n:8,t:"Les règles de Warsh",s:"Ce qui distingue la lecture Warsh"},
  {n:9,t:"Tajwîd avancé",s:"Noûn sâkin, qalqala, arrêts et reprises"}];
 /* Leçons disponibles (niveau 1) ; les suivantes arrivent progressivement */
-const LIRE_LECONS={"1-1":{niv:1,t:"Leçon 1 · ا ب ت ث",cartes:[
+var LIRE_LECONS={"1-1":{niv:1,t:"Leçon 1 · ا ب ت ث",cartes:[
  {eb:"Avant de commencer",g:"←",h:"L'arabe se lit de droite à gauche",p:["On commence à droite de la ligne et on avance vers la gauche.","Les livres s'ouvrent donc « à l'envers » pour un francophone : la première page est à droite."],ret:"Toujours lire de droite → vers la gauche."},
  {eb:"Lettre 1",g:"ا",h:"Alif",pr:"Ne se prononce pas seul",p:["L'alif est un trait droit.","Il sert de support à une voyelle (comme un « a » au début d'un mot) ou il allonge le son : « bâ », « tâ »."],piege:"Seul, l'alif ne fait pas de bruit : c'est la voyelle posée sur lui qui donne le son."},
  {eb:"Lettre 2",g:"ب",h:"Bâ'",pr:"« b » comme dans « bébé »",p:["Une petite barque avec un point en dessous.","Fermez bien les deux lèvres, puis ouvrez-les : « b »."],piege:"Pas de « p » en arabe : on dit toujours « b »."},
@@ -4152,12 +4153,12 @@ PAGES.lire=()=>{const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok
  const ouvert=n=>n<=1,lecs=n=>Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n);
  return `<div class="lr-bg">${entete("t-coran","Apprendre · lecture Warsh","Lire le Coran","Du tout début jusqu'aux makhârij : des leçons courtes et illustrées, un petit test après chaque leçon, un examen pour passer au niveau suivant.","","#jang")}
  <div class="wrap stack" style="gap:14px">
-  <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>leçons réussies</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>jours d'étude</small></div><div class="lr-glass lr-stat"><b>${faites.length?4*faites.length:0}</b><small>lettres apprises</small></div></div>
+  <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>leçons réussies</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>jours d'étude</small></div><div class="lr-glass lr-stat"><b>${faites.reduce((a,k)=>a+((LIRE_LECONS[k]||{}).n||0),0)}</b><small>lettres apprises</small></div></div>
   ${LIRE_NIV.map(v=>{const L=lecs(v.n),f=L.filter(k=>E[k]&&E[k].ok).length,o=ouvert(v.n)&&L.length,h=o?`#lire-${L.find(k=>!(E[k]&&E[k].ok))||L[0]}`:"";
    return `<${o?"a":"div"} class="lr-glass lr-niv${o?"":" ferme"}"${o?` href="${h}"`:""}><span class="lr-num">${v.n}</span><span style="flex:1;min-width:0"><b>${v.t}</b><small>${v.s}</small>${o?`<span class="lr-bar"><i style="width:${Math.round(f/Math.max(L.length,1)*100)}%"></i></span><small>${f} / ${L.length} leçon${L.length>1?"s":""} réussie${f>1?"s":""} · d'autres leçons arrivent bientôt</small>`:`<small>🔒 Bientôt disponible</small>`}</span>${o?chev():""}</${o?"a":"div"}>`;}).join("")}
   <p class="note" style="opacity:.7">Le son de chaque lettre, enregistré par un oustaz du Daara, sera ajouté prochainement. Chaque niveau est relu par un oustaz avant d'être publié.</p>
  </div></div>${pied()}`;};
-let LR_I=0,LR_Q=0,LR_SC=0,LR_ID="";
+var LR_I=0,LR_Q=0,LR_SC=0,LR_ID="";
 function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb">${c.eb}</span>
  ${c.g?`<div class="lr-grand" lang="ar">${c.g}</div>`:""}
  ${c.trio?`<div class="lr-trio">${c.trio.map(([a,b,d])=>`<div class="lr-glass"><span class="lr-ar" lang="ar">${a}</span><b class="lr-pts">${b}</b><br><small>${d}</small></div>`).join("")}</div>`:""}
@@ -4168,19 +4169,107 @@ function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb"
 function lireAller(d){const L=LIRE_LECONS[LR_ID];LR_I=Math.max(0,Math.min(L.cartes.length-1,LR_I+d));const z=$("#lrZone");if(z){z.innerHTML=lireCorps();window.scrollTo({top:0,behavior:"smooth"});}}
 function lireCorps(){const L=LIRE_LECONS[LR_ID],n=L.cartes.length,der=LR_I===n-1;
  return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?`<a class="btn btn-or" href="#lire-${LR_ID}-test">Passer le test</a>`:`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
-function pageLecon(id){const L=LIRE_LECONS[id];if(!L)return PAGES.lire();if(LR_ID!==id){LR_ID=id;LR_I=0;}
+function pageLecon(id){if(!window.LIRE_LECONS)return "";const L=LIRE_LECONS[id];if(!L)return PAGES.lire();if(LR_ID!==id){LR_ID=id;LR_I=0;}
  return `<div class="lr-bg">${entete("t-coran","Niveau "+L.niv+" · Les lettres",L.t,"","","#lire")}<div class="wrap etroit stack" id="lrZone">${lireCorps()}</div></div>${pied()}`;}
-function pageTest(id){const L=LIRE_LECONS[id];if(!L)return PAGES.lire();LR_ID=id;LR_Q=0;LR_SC=0;
- return `<div class="lr-bg">${entete("t-coran","Test de passage",L.t,"Il faut 4 bonnes réponses sur 5 pour réussir.","","#lire-"+id)}<div class="wrap etroit stack" id="lrTest">${questionLire()}</div></div>${pied()}`;}
+function pageTest(id){if(!window.LIRE_LECONS)return "";const L=LIRE_LECONS[id];if(!L)return PAGES.lire();LR_ID=id;LR_Q=0;LR_SC=0;
+ return `<div class="lr-bg">${entete("t-coran","Test de passage",L.t,`Il faut ${Math.ceil(L.test.length*.8)} bonnes réponses sur ${L.test.length} pour réussir.`,"","#lire-"+id)}<div class="wrap etroit stack" id="lrTest">${questionLire()}</div></div>${pied()}`;}
 function questionLire(){const T=LIRE_LECONS[LR_ID].test;
- if(LR_Q>=T.length){const ok=LR_SC>=4,E=lireEtat();if(ok){const d=new Date();E[LR_ID]={ok:1,sc:LR_SC,d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};lireSauve(E);}
-  return `<div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:90px">${ok?"🎉":"💪"}</div><h2 style="margin:0">${ok?"Leçon réussie !":"Encore un petit effort"}</h2><p>${LR_SC} bonne${LR_SC>1?"s":""} réponse${LR_SC>1?"s":""} sur ${T.length}.</p>
-   ${ok?`<a class="btn btn-or" href="#lire">Retour au programme</a>`:`<a class="btn btn-or" href="#lire-${LR_ID}">Revoir la leçon</a><button class="btn btn-doux" type="button" onclick="LR_Q=0;LR_SC=0;$('#lrTest').innerHTML=questionLire()">Refaire le test</button>`}</div>`;}
+ if(LR_Q>=T.length){const ok=LR_SC>=Math.ceil(T.length*.8),E=lireEtat(),X=LIRE_LECONS[LR_ID];if(ok){const d=new Date();E[LR_ID]={ok:1,sc:LR_SC,d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};lireSauve(E);}
+  return `<div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:90px">${ok?"🎉":"💪"}</div><h2 style="margin:0">${ok?(X.exam?"Niveau "+X.niv+" réussi !":"Leçon réussie !"):"Encore un petit effort"}</h2><p>${LR_SC} bonne${LR_SC>1?"s":""} réponse${LR_SC>1?"s":""} sur ${T.length}.</p>
+   ${ok&&X.exam?`<div class="lr-glass lr-certif"><span class="lr-eb">Dahira Jalibatoul Marahib · Touba Pikine</span><h2>Certificat · Niveau ${X.niv}</h2><p style="margin:0">${(LIRE_NIV[X.niv]||{}).t||""} — réussi le ${dateFr(Date.now())}</p><p class="lr-ar" lang="ar" style="margin:.3em 0 0">بَارَكَ ٱللَّهُ فِيكَ</p></div>`:""}${ok?`<a class="btn btn-or" href="#lire">Retour au programme</a>`:`<a class="btn btn-or" href="#lire-${LR_ID}">Revoir la leçon</a><button class="btn btn-doux" type="button" onclick="LR_Q=0;LR_SC=0;$('#lrTest').innerHTML=questionLire()">Refaire le test</button>`}</div>`;}
  const q=T[LR_Q];return `<div class="lr-glass lr-q"><span class="lr-eb">Question ${LR_Q+1} / ${T.length}</span><h2 style="margin:.4em 0 0">${q.q}</h2>
  <div class="lr-rep">${q.r.map((r,k)=>`<button type="button" onclick="repLire(this,${k})"><span class="${q.ar?"lr-ar":""}"${q.ar?' lang="ar"':""}>${r}</span></button>`).join("")}</div></div>`;}
 function repLire(b,k){const q=LIRE_LECONS[LR_ID].test[LR_Q],bs=b.parentNode.querySelectorAll("button");bs.forEach(x=>x.disabled=true);
  if(k===q.b){b.classList.add("ok");LR_SC++;}else{b.classList.add("ko");bs[q.b].classList.add("ok");}
  setTimeout(()=>{LR_Q++;const z=$("#lrTest");if(z)z.innerHTML=questionLire();},900);}
+Object.assign(LIRE_LECONS,{
+"1-2":{niv:1,t:"Leçon 2 · ج ح خ",n:3,cartes:[
+ {eb:"Lettre 5",g:"ج",h:"Jîm",pr:"« dj » comme dans « Djibril »",p:["Une forme en crochet avec un point à l'intérieur, en bas.","Le milieu de la langue se colle au palais, puis se détache : « dj »."],piege:"Ne dites pas un « j » mou comme dans « joue » : il faut le petit « d » au début."},
+ {eb:"Lettre 6",g:"ح",h:"Hâ'",pr:"« h » soufflé, du milieu de la gorge",p:["Même crochet, mais sans aucun point.","Soufflez fort depuis le milieu de la gorge, comme pour embuer un miroir."],piege:"Plus fort qu'un simple « h » français : on doit entendre le souffle frotter dans la gorge."},
+ {eb:"Lettre 7",g:"خ",h:"Khâ'",pr:"« kh », comme un « r » raclé",p:["Même crochet, avec un point au-dessus.","Le son vient du haut de la gorge, comme quand on se racle la gorge doucement."],piege:"Ne dites pas « k » : le son ne s'arrête pas, il frotte."},
+ {eb:"Comparer",trio:[["ج","1 point","dedans, en bas"],["ح","0 point","rien"],["خ","1 point","au-dessus"]],h:"Le crochet et ses points",p:["Les trois lettres ont la même forme.","Le point décide : dedans en bas, rien, ou au-dessus."],ret:"ج = « dj » · ح = souffle de gorge · خ = « kh » raclé."}],
+ test:[
+ {q:"Quelle lettre n'a aucun point ?",ar:1,r:["خ","ح","ج"],b:1},
+ {q:"Comment se prononce ج ?",r:["« dj » comme Djibril","« h » soufflé","« kh » raclé"],b:0},
+ {q:"Où est le point de la lettre خ ?",r:["En dessous","Au-dessus","Il n'y en a pas"],b:1},
+ {q:"Quelle lettre se prononce comme un souffle fort du milieu de la gorge ?",ar:1,r:["ج","خ","ح"],b:2},
+ {q:"Quelle lettre ressemble à un « r » raclé ?",ar:1,r:["خ","ح","ب"],b:0}]},
+"1-3":{niv:1,t:"Leçon 3 · د ذ ر ز",n:4,cartes:[
+ {eb:"Lettre 8",g:"د",h:"Dâl",pr:"« d » comme dans « dattes »",p:["Une petite forme anguleuse.","Le bout de la langue touche le haut, derrière les dents de devant."]},
+ {eb:"Lettre 9",g:"ذ",h:"Dhâl",pr:"« dh », comme le « th » anglais de « this »",p:["Même forme que د, avec un point au-dessus.","Le bout de la langue sort un peu entre les dents, et la voix vibre."],piege:"Ne dites pas « z » : la langue doit toucher le bord des dents."},
+ {eb:"Lettre 10",g:"ر",h:"Râ'",pr:"« r » roulé, comme en wolof",p:["Une petite courbe qui descend.","Le bout de la langue tape légèrement le palais."],piege:"Pas de « r » de gorge à la française : on roule avec le bout de la langue."},
+ {eb:"Lettre 11",g:"ز",h:"Zây",pr:"« z » comme dans « zéro »",p:["Même forme que ر, avec un point au-dessus."]},
+ {eb:"Bon à savoir",trio:[["د","ذ","+1 point"],["ر","ز","+1 point"],["ا","د ذ ر ز","ne s'attachent pas"]],h:"Les lettres qui ne s'attachent pas",p:["ا د ذ ر ز (et و) ne s'attachent jamais à la lettre qui vient après elles.","C'est pour cela que l'on voit parfois des « trous » au milieu d'un mot."],ret:"د → ذ : on ajoute un point · ر → ز : on ajoute un point."}],
+ test:[
+ {q:"Quelle lettre se prononce comme le « th » anglais de « this » ?",ar:1,r:["د","ذ","ز"],b:1},
+ {q:"Comment prononce-t-on ر ?",r:["« r » de gorge","« r » roulé avec le bout de la langue","« l »"],b:1},
+ {q:"Quelle est la différence entre ر et ز ?",r:["Un point au-dessus","Deux points dessous","Aucune"],b:0},
+ {q:"Ces lettres s'attachent-elles à la lettre suivante ?",r:["Oui, toujours","Non, jamais","Seulement à la fin"],b:1},
+ {q:"Quelle lettre se prononce « d » ?",ar:1,r:["ز","ر","د"],b:2}]},
+"1-4":{niv:1,t:"Leçon 4 · س ش ص ض",n:4,cartes:[
+ {eb:"Lettre 12",g:"س",h:"Sîn",pr:"« s » léger comme dans « salam »",p:["Trois petites dents, puis une courbe.","Le bout de la langue près des dents du bas, le son siffle doucement."]},
+ {eb:"Lettre 13",g:"ش",h:"Shîn",pr:"« ch » comme dans « chat »",p:["Même forme que س, avec trois points au-dessus.","Le milieu de la langue s'approche du palais, le souffle s'étale."]},
+ {eb:"Lettre 14",g:"ص",h:"Sâd",pr:"« s » lourd et grave",p:["Une boucle allongée, sans point.","Même place que س, mais l'arrière de la langue monte : le son devient plein et grave."],piege:"Si vous dites un « s » léger, on entend س : alourdissez le son."},
+ {eb:"Lettre 15",g:"ض",h:"Dâd",pr:"« d » lourd, avec les côtés de la langue",p:["Même forme que ص, avec un point au-dessus.","Le côté de la langue s'appuie contre les molaires du haut, et le son est lourd."],piege:"C'est la lettre la plus difficile : l'arabe est appelé « la langue du dâd ». Écoutez bien l'oustaz."},
+ {eb:"Comparer",trio:[["س","ش","léger · ch"],["ص","ض","lourds"],["ص","س","lourd ≠ léger"]],h:"Léger ou lourd ?",p:["س est léger, ص est lourd : même « s », bouche différente.","Les lettres lourdes donnent un son plus grave, comme si la bouche était pleine."],ret:"س « s » léger · ش « ch » · ص « s » lourd · ض « d » lourd."}],
+ test:[
+ {q:"Quelle lettre se prononce « ch » ?",ar:1,r:["س","ش","ص"],b:1},
+ {q:"Quelle est la différence entre س et ص ?",r:["ص est plus lourd","س a un point","Aucune différence"],b:0},
+ {q:"Combien de points a ش ?",r:["1","2","3"],b:2},
+ {q:"Quelle lettre s'appuie sur les côtés de la langue ?",ar:1,r:["ض","ص","س"],b:0},
+ {q:"Comment appelle-t-on parfois l'arabe ?",r:["La langue du sîn","La langue du dâd","La langue du bâ'"],b:1}]},
+"1-5":{niv:1,t:"Leçon 5 · ط ظ ع غ",n:4,cartes:[
+ {eb:"Lettre 16",g:"ط",h:"Tâ' lourd",pr:"« t » lourd et grave",p:["Une boucle avec une barre droite.","Même place que ت, mais avec un son plein et grave."],piege:"ت est léger, ط est lourd : ne les confondez pas."},
+ {eb:"Lettre 17",g:"ظ",h:"Dhâ' lourd",pr:"« dh » lourd",p:["Même forme que ط, avec un point au-dessus.","Le bout de la langue entre les dents, comme ذ, mais avec un son lourd."]},
+ {eb:"Lettre 18",g:"ع",h:"'Ayn",pr:"Son serré du milieu de la gorge",p:["Une forme ouverte en haut, comme un petit « c ».","Serrez le milieu de la gorge et laissez passer la voix, sans toucher avec la langue."],piege:"Ce n'est pas un « a » simple : on doit sentir la gorge se serrer."},
+ {eb:"Lettre 19",g:"غ",h:"Ghayn",pr:"« gh », comme le « r » parisien",p:["Même forme que ع, avec un point au-dessus.","Le son vient du haut de la gorge, en vibrant doucement."]},
+ {eb:"Comparer",trio:[["ط","ظ","lourds"],["ع","غ","gorge"],["ت","ط","léger ≠ lourd"]],h:"Deux paires à retenir",p:["ط et ظ : lourdes, la seconde avec un point.","ع et غ : de la gorge, la seconde avec un point."],ret:"Un point en plus change toute la lettre : regardez toujours les points."}],
+ test:[
+ {q:"Quelle lettre est le « t » lourd ?",ar:1,r:["ت","ط","ث"],b:1},
+ {q:"D'où vient le son de ع ?",r:["Des lèvres","Du milieu de la gorge","Du nez"],b:1},
+ {q:"Quelle lettre ressemble au « r » parisien ?",ar:1,r:["غ","ع","ر"],b:0},
+ {q:"Quelle est la différence entre ط et ظ ?",r:["Un point au-dessus","Deux points dessous","La couleur"],b:0},
+ {q:"Pour ظ, où se place le bout de la langue ?",r:["Au fond de la bouche","Entre les dents","Sur les lèvres"],b:1}]},
+"1-6":{niv:1,t:"Leçon 6 · ڢ ڧ ك ل",n:4,cartes:[
+ {eb:"Écriture Warsh",trio:[["ڢ","fâ'","point dessous"],["ڧ","qâf","1 point dessus"],["ف ق","Hafs","autre écriture"]],h:"Attention : en Warsh, ces lettres changent",p:["Dans le Mushaf Warsh, le fâ' a son point EN DESSOUS.","Le qâf n'a qu'UN seul point au-dessus.","Dans les Corans en Hafs, on les écrit ف et ق : ce sont les mêmes lettres."],ret:"Dans votre Mushaf Warsh : ڢ = f · ڧ = q."},
+ {eb:"Lettre 20",g:"ڢ",h:"Fâ'",pr:"« f » comme dans « foi »",p:["Une petite boucle avec un point en dessous (en Warsh).","Les dents du haut touchent doucement la lèvre du bas."]},
+ {eb:"Lettre 21",g:"ڧ",h:"Qâf",pr:"« q » profond, du fond de la bouche",p:["Une boucle plus ronde, avec un point au-dessus (en Warsh).","Le fond de la langue touche le haut du fond de la bouche."],piege:"Ne dites pas « k » : ق sort plus loin, au fond de la bouche."},
+ {eb:"Lettre 22",g:"ك",h:"Kâf",pr:"« k » comme dans « kilo »",p:["Une grande forme avec un petit signe à l'intérieur.","La langue touche le palais un peu plus en avant que pour ق."]},
+ {eb:"Lettre 23",g:"ل",h:"Lâm",pr:"« l » comme dans « lune »",p:["Une grande barre qui descend en crochet.","Le bout de la langue touche le haut, derrière les dents."]}],
+ test:[
+ {q:"Dans le Mushaf Warsh, où est le point du fâ' ?",r:["Au-dessus","En dessous","Il n'en a pas"],b:1},
+ {q:"Combien de points a le qâf en Warsh ?",r:["1 point","2 points","Aucun"],b:0},
+ {q:"Quelle lettre sort le plus au fond de la bouche ?",r:["ك (kâf)","ڧ (qâf)","ل (lâm)"],b:1},
+ {q:"Comment se prononce ل ?",r:["« l »","« k »","« f »"],b:0},
+ {q:"Pour ڢ, que touchent les dents du haut ?",r:["La langue","La lèvre du bas","Le palais"],b:1}]},
+"1-7":{niv:1,t:"Leçon 7 · م ن ه و ي",n:5,cartes:[
+ {eb:"Lettre 24",g:"م",h:"Mîm",pr:"« m » comme dans « maman »",p:["Une petite boucle avec une queue.","Les deux lèvres se ferment."]},
+ {eb:"Lettre 25",g:"ن",h:"Noûn",pr:"« n » comme dans « nuit »",p:["Une coupe avec un point au-dessus.","Le bout de la langue touche le haut, et le son passe aussi par le nez."]},
+ {eb:"Lettre 26",g:"ه",h:"Hâ' léger",pr:"« h » doux, comme un soupir",p:["Une petite forme ronde.","Le son vient du fond de la gorge, très légèrement."],piege:"Ne confondez pas ه (soupir léger) et ح (souffle fort)."},
+ {eb:"Lettre 27",g:"و",h:"Wâw",pr:"« w » comme dans « wolof », ou « ou » long",p:["Une petite tête ronde avec une queue.","Les lèvres s'arrondissent."]},
+ {eb:"Lettre 28",g:"ي",h:"Yâ'",pr:"« y » comme dans « yoyo », ou « î » long",p:["Une forme qui ondule, avec deux points en dessous.","Le milieu de la langue monte vers le palais."]},
+ {eb:"Bravo !",g:"ا ب ت … و ي",h:"Vous connaissez les 28 lettres",p:["Vous avez vu toutes les lettres de l'alphabet.","Passez le test, puis l'examen du niveau 1 pour obtenir votre certificat."],ret:"Revoir les leçons souvent : c'est la clé pour bien lire."}],
+ test:[
+ {q:"Quelle lettre se prononce avec les lèvres fermées ?",ar:1,r:["م","ن","و"],b:0},
+ {q:"Quelle est la différence entre ه et ح ?",r:["ه est un soupir léger, ح un souffle fort","Aucune","ه a un point"],b:0},
+ {q:"Combien de points a ي ?",r:["1 au-dessus","2 en dessous","Aucun"],b:1},
+ {q:"Quelle lettre peut faire le son « ou » long ?",ar:1,r:["و","ي","ن"],b:0},
+ {q:"Combien de lettres compte l'alphabet arabe ?",r:["26","28","30"],b:1}]},
+"1-8":{niv:1,t:"Examen du niveau 1",n:0,exam:1,cartes:[
+ {eb:"Examen de passage",g:"✦",h:"Prêt pour l'examen ?",p:["10 questions sur toutes les lettres.","Il faut 8 bonnes réponses sur 10 pour réussir le niveau 1 et recevoir votre certificat."],ret:"Prenez votre temps, et regardez bien les points."}],
+ test:[
+ {q:"Quelle lettre a 3 points au-dessus ?",ar:1,r:["ت","ث","ب"],b:1},
+ {q:"Quelle lettre se prononce « dj » ?",ar:1,r:["ح","ج","خ"],b:1},
+ {q:"Quelle lettre ne s'attache pas à la lettre suivante ?",ar:1,r:["ب","د","س"],b:1},
+ {q:"Quelle lettre se prononce « ch » ?",ar:1,r:["ش","س","ص"],b:0},
+ {q:"Quelle lettre est le « s » lourd ?",ar:1,r:["س","ث","ص"],b:2},
+ {q:"D'où vient le son de ع ?",r:["Des lèvres","Du milieu de la gorge","Du bout de la langue"],b:1},
+ {q:"En Warsh, comment s'écrit le fâ' ?",ar:1,r:["ڢ","ف","ڧ"],b:0},
+ {q:"Quelle lettre sort le plus au fond de la bouche ?",ar:1,r:["ك","ڧ","ل"],b:1},
+ {q:"Quelle lettre est un soupir léger ?",ar:1,r:["ه","ح","خ"],b:0},
+ {q:"Dans quel sens lit-on l'arabe ?",r:["De droite à gauche","De gauche à droite","De bas en haut"],b:0}]}});
+LIRE_LECONS["1-1"].n=4;
+if(/^#lire/.test(location.hash))setTimeout(route,0);
 </script>
 </body>
 </html>
