@@ -1689,6 +1689,45 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .st-mini b small{font-size:.8rem;font-weight:500}
 .st-mini>small:last-child{font-size:.74rem;color:var(--b2);line-height:1.35}
 .st-mi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.10);color:#ECC462;margin-bottom:8px}
+
+/* carte de prière (modèle) */
+.pq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;padding:16px 12px 36px;margin:0 auto 4px;max-width:560px;color:#fff}
+.pq-cadre{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pq-cadre path{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.38);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.pq-g,.pq-d{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pq-eb{font-size:.92rem;color:rgba(255,255,255,.88)}
+.pq-l{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pq-nom{min-width:116px;text-align:center;padding:3px 18px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;font-weight:500;text-decoration:none}
+.pq-q{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+.pq-arc{width:100%;max-width:196px;height:auto;margin:6px 0 -4px;overflow:visible}
+.pq-hz{stroke:rgba(255,255,255,.16);stroke-width:1}
+.pq-rl{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.5;stroke-dasharray:3 4;stroke-linecap:round}
+.pq-fl{fill:none;stroke:#ECC462;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pq-pt{fill:#203F3D;stroke:rgba(255,255,255,.75);stroke-width:1.4}
+.pq-pt.f{fill:#ECC462;stroke:#fff}
+.pq-h{font-size:3.1rem;line-height:1.02;font-weight:700;letter-spacing:-1px;color:#FBF3DF;font-variant-numeric:tabular-nums}
+.pq-reste{display:flex;align-items:center;gap:5px;font-size:.95rem;color:rgba(255,255,255,.9);margin-top:2px}
+.pq-reste b{font-weight:500;font-variant-numeric:tabular-nums}
+.pq-dome{width:110px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.pq-hj{font-size:.72rem;letter-spacing:.03em;color:rgba(255,255,255,.9);margin-top:6px;text-align:center}
+.pq-dt{font-size:.72rem;font-weight:700;margin-top:3px;text-align:center}
+.pq-lieu{display:flex;align-items:center;gap:5px;max-width:148px;margin-top:10px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:.8rem}
+.pq-lieu span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-bt{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85)}
+.pq-bt i{width:12px;height:12px;border-radius:50%;background:#fff}
+/* rubriques en ronds */
+.rub{padding-top:22px}
+.rub-t{font-size:1.15rem;font-weight:600;margin:0 0 12px}
+.rub-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.rub-c{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:#fff}
+.rub-c span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#F7EBCB;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s}
+.rub-c:active span{transform:scale(.94)}
+.rub-c:last-child span{background:rgba(255,255,255,.18)}
+.rub-c small{font-size:.72rem;line-height:1.2;text-align:center;color:rgba(255,255,255,.9)}
+/* annonces fines */
+.anv{aspect-ratio:1200/330;border-radius:18px}
+.anv-c{right:8px;bottom:8px;padding:2px 9px;font-size:.68rem}
+.anv-c.h{top:8px}
 </style>
 </head>
 <body class="verrou">
@@ -1811,7 +1850,10 @@ const chev=()=>`<span class="chev">${ico("droite",18)}</span>`;
 const NAV=[['accueil','Accueil'],['kaggu','Kaggu'],['ecouter','Écouter'],['medias','Médias'],['dahira','Dahira']];
 
 /* Horaires publiés par le Dahira (semaine en cours) */
-const HORAIRES={periode:"Du 4 au 10 décembre 2026",deb:"2026-12-04",fin:"2026-12-10",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_04-10dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_04-10dec2026_couverture.jpg",liste:[["Fadiar","06:07"],["Souba","06:22"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:46"],["Guéé","19:46"]]};
+/* heures de prière : une entrée par semaine ; la semaine en cours est choisie d'après la date */
+const HORAIRES_S=[{periode:"Du 4 au 10 décembre 2026",deb:"2026-12-04",fin:"2026-12-10",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_04-10dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_04-10dec2026_couverture.jpg",liste:[["Fadiar","06:07"],["Souba","06:22"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:46"],["Guéé","19:46"]]},
+ {periode:"Du 11 au 17 décembre 2026",deb:"2026-12-11",fin:"2026-12-17",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_11-17dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_11-17dec2026_couverture.jpg",liste:[["Fadiar","06:11"],["Souba","06:26"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:49"],["Guéé","19:49"]]}];
+const HORAIRES=(()=>{const j=new Date().toISOString().slice(0,10);return HORAIRES_S.filter(h=>h.deb<=j).at(-1)||HORAIRES_S[0];})();
 
 /* Al-Fâtiha : texte du Mushaf (Complexe Roi Fahd), récitation d'Al-Hussary */
 const FATIHA=[
@@ -1970,23 +2012,39 @@ const PAGES={};
 /* Accueil : carte « Prochaine prière » sur une photo de Touba (une photo différente chaque jour) */
 const FONDS_P=[["assets/histoire/touba_mosquee2.webp","50% 30%"],["assets/histoire/touba_mosquee.webp","50% 22%"],["assets/histoire/lamp_fall.webp","50% 18%"]];
 function precedenteP(m){let pv=null;for(const [,h] of HORAIRES.liste){if(minutes(h)<=m)pv=minutes(h);}return pv===null?minutes(HORAIRES.liste.at(-1)[1])-1440:pv;}
+/* Carte de la prochaine prière (d'après le modèle envoyé) : cadre en verre à encoche, arc du soleil avec les heures de prière, grande heure, dôme doré */
+const DOME_SVG=(()=>{const N=8,B=82,T=26,X=Array.from({length:N+1},(_,i)=>16+i*88/N);let r="";
+ for(let i=0;i<N;i++){const a=X[i],c=X[i+1],qa=60+(a-60)*.62,qc=60+(c-60)*.62;r+=`<path d="M60 ${T}Q${qa.toFixed(1)} ${T+10} ${a.toFixed(1)} ${B}L${c.toFixed(1)} ${B}Q${qc.toFixed(1)} ${T+10} 60 ${T}Z" fill="${i%2?"#F8E8B8":"#E3AE45"}"/>`;}
+ return `<svg class="pq-dome" viewBox="0 0 120 100" aria-hidden="true"><defs><clipPath id="dmC"><path d="M16 ${B}C16 48 36 ${T} 60 ${T}C84 ${T} 104 48 104 ${B}Z"/></clipPath><radialGradient id="dmL" cx=".32" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>
+ <ellipse cx="60" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.22)"/><g clip-path="url(#dmC)">${r}<rect width="120" height="100" fill="url(#dmL)"/></g>
+ <ellipse cx="60" cy="${B+1}" rx="48" ry="4.2" fill="#E9BB52"/><ellipse cx="60" cy="${B}" rx="46" ry="2.4" fill="#F8E8B8" opacity=".8"/>
+ <line x1="60" y1="${T}" x2="60" y2="9" stroke="#E3AE45" stroke-width="2.4"/><circle cx="60" cy="18" r="3.4" fill="#F8E8B8"/><circle cx="60" cy="11.5" r="2.2" fill="#E3AE45"/>
+ <path d="M58.6 1.5a3.6 3.6 0 1 0 3.6 5.4 2.9 2.9 0 1 1-3.6-5.4z" fill="#F8E8B8"/></svg>`;})();
+function arcP(m){const L=HORAIRES.liste.map(([n,h])=>[n,minutes(h)]),t0=L[0][1],t1=L.at(-1)[1],X=v=>8+184*Math.max(0,Math.min(1,(v-t0)/(t1-t0))),Y=x=>44-34*Math.sin(Math.PI*(x-8)/184);
+ const P=[];for(let x=8;x<=192.1;x+=4)P.push([x,Y(x)]);const xm=X(m),jour=m>=t0&&m<=t1,f=P.filter(q=>q[0]<=xm),pts=A=>A.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
+ const soleil=`<g transform="translate(${xm.toFixed(1)} ${Y(xm).toFixed(1)})"><circle r="5.2" fill="#F5C542"/><g stroke="#F5C542" stroke-width="1.6" stroke-linecap="round"><path d="M0-9v2.4M0 6.6V9M-9 0h2.4M6.6 0H9M-6.4-6.4l1.7 1.7M4.7 4.7l1.7 1.7M-6.4 6.4l1.7-1.7M4.7-4.7l1.7-1.7"/></g></g>`;
+ const lune=`<g transform="translate(${m<t0?8:192} 40)"><path d="M3.5-6A6.5 6.5 0 1 0 6 3.5 5.2 5.2 0 0 1 3.5-6z" fill="#F7DE94"/></g>`;
+ return `<svg class="pq-arc" viewBox="0 0 200 54" aria-hidden="true"><line x1="0" y1="46" x2="200" y2="46" class="pq-hz"/><polyline points="${pts(P)}" class="pq-rl"/>${f.length>1?`<polyline points="${pts(f)}" class="pq-fl"/>`:""}
+ ${L.map(([,v])=>{const x=X(v);return `<circle cx="${x.toFixed(1)}" cy="${Y(x).toFixed(1)}" r="3.3" class="pq-pt${v<=m?" f":""}"/>`;}).join("")}${jour?soleil:lune}</svg>`;}
 function blocPriereApp(){
-  const p=prochaine(),d=new Date(),m=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60,pv=precedenteP(m),f=Math.max(0,Math.min(1,(m-pv)/(m+p.reste-pv)));
-  const [img,pos]=FONDS_P[Math.floor(aujUTC()/864e5)%FONDS_P.length],nuit=m>=minutes(HORAIRES.liste.at(-2)[1])||m<minutes(HORAIRES.liste[0][1]);
+  const p=prochaine(),d=new Date(),m=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;
   const dg=new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(d).toUpperCase();
-  const astre=nuit?`<svg viewBox="0 0 24 24" fill="#F7DE94"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#F5C542"/><g stroke="#F5C542" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>`;
   return `<section class="acc-p" id="carteP2" aria-live="polite"><div class="wrap">
    <p class="salut">As-salâmou 'alaykoum${prenomA()?`, <b>${esc(prenomA())}</b>`:""} !<br>${salutJ().startsWith("bel ")?"Passez un":"Passez une"} <span>${salutJ()}</span></p>
-   <div class="pp-carte" style="background-image:linear-gradient(100deg,rgba(4,38,42,.93) 0%,rgba(6,57,61,.78) 48%,rgba(6,57,61,.38) 100%),url(${img});background-position:center,${pos}">
-    <div class="pp-g"><span class="pp-eb"><img class="pp-ic" src="assets/icones/homme_priere.webp" alt="">Prochaine prière</span><a class="pp-nom" href="#horaires">${p.n}</a>
-     <div class="pp-barre" aria-hidden="true"><i style="width:${(f*100).toFixed(1)}%"></i><span style="left:${(f*100).toFixed(1)}%">${astre}</span></div>
-     <b class="pp-h">${p.h}</b><span class="pp-reste">${ico("horloge",17)} dans <b id="resteS">${hmsP(p.reste*60)}</b></span></div>
-    <div class="pp-d"><span class="pp-logo"><img src="assets/logo_dahira.png" alt="Daara Jalibatoul Marahib"></span>
-     <div class="pp-dates"><b>${esc(hijri().replace(" de l'Hégire"," H").toUpperCase())}</b><b>${dg}</b><a class="pp-lieu" href="#horaires">${ico("pin",15)}${esc(HORAIRES.lieu)}</a></div></div>
+   <div class="pq">
+    <svg class="pq-cadre" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M7 0H93A7 11 0 0 1 100 11V89A7 11 0 0 1 93 100H62C57 100 56.5 85 50 85C43.5 85 43 100 38 100H7A7 11 0 0 1 0 89V11A7 11 0 0 1 7 0Z"/></svg>
+    <div class="pq-g"><span class="pq-eb">Prochaine prière</span>
+     <div class="pq-l"><a class="pq-nom" href="#horaires">${p.n}</a><a class="pq-q" href="#horaires" aria-label="Qibla et heures de la semaine">${ico("boussole",21)}</a></div>
+     ${arcP(m)}
+     <b class="pq-h">${p.h}</b><span class="pq-reste">${ico("horloge",15)} dans <b id="resteS">${hmsP(p.reste*60)}</b></span></div>
+    <div class="pq-d">${DOME_SVG}<span class="pq-hj">${esc(hijri().replace(" de l'Hégire","H").toUpperCase())}</span><b class="pq-dt">${dg}</b><a class="pq-lieu" href="#horaires">${ico("pin",14)}<span>${esc(HORAIRES.lieu)}</span></a></div>
+    <a class="pq-bt" href="#horaires" aria-label="Toutes les heures de prière"><i></i></a>
    </div>
-   <div class="puces">${HORAIRES.liste.map(([n,h])=>`<a href="#horaires" class="pc ${n===p.n?"now":""}"><small>${n}</small><b>${hFr(h)}</b></a>`).join("")}</div>
   </div></section>`;
 }
+/* Rubriques : ronds fins avec leur nom */
+const RUB_ACC=[["#wird-mahfouz","chapelet","Wird Mahfouz"],["#coran-audio","casque","Écouter le Coran"],["#coran","coran","Lire le Coran"],["#xassidas","xassidas","Xassidas"],["#plus","grille","Plus"]];
+const blocRubriques=()=>`<section class="rub" aria-labelledby="rbT"><h2 id="rbT" class="rub-t">Rubriques</h2><nav class="rub-l">${RUB_ACC.map(([h,i,t])=>`<a class="rub-c" href="${h}"><span>${ico(i,26)}</span><small>${t}</small></a>`).join("")}</nav></section>`;
 const CHAPELET_SVG=(()=>{let c="";const N=33,cx=100,cy=70,rx=62,ry=50;for(let i=0;i<N;i++){const t=Math.PI/2+(i+.5)/N*2*Math.PI,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t);if(Math.abs(Math.cos(t))<.09&&Math.sin(t)>0)continue;c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6" fill="url(#gP)"/>`;}
  [0,1,2].forEach(k=>c+=`<circle cx="100" cy="${(128+k*12).toFixed(1)}" r="${k===0?7.5:5.6}" fill="url(#gP)"/>`);
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gP" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#B9FFF3"/><stop offset=".45" stop-color="#22B3A1"/><stop offset="1" stop-color="#04302F"/></radialGradient><linearGradient id="gG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F3D27A"/><stop offset="1" stop-color="#A87A1E"/></linearGradient></defs>
@@ -2010,8 +2068,8 @@ function banniereDim(){
 }
 PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
- <nav class="mods-acc" aria-label="Rubriques">${MODS_ACC()}</nav>
  ${blocAnnonces()}
+ ${blocRubriques()}
 </div>
 <div class="wrap">${blocDuJour()}${blocStats()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
@@ -2783,10 +2841,11 @@ let ongletK="coran",modeKC="s",fKC="",lecKC="";
 function ongletKaggu(o){ongletK=o;fKC="";if(o==="coran")lecKC="";route();window.scrollTo(0,0);}
 /* Lire le Coran : on choisit d'abord sa lecture (mushaf numérisé ou texte de l'application ; d'autres PDF pourront s'ajouter ici) */
 const LECT_CORAN=[{id:"mushaf",t:"Coran Kamil Darou Minam",s:"Le mushaf écrit, page par page",b:"Mushaf",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf"},
+ {id:"mushafw",t:"Mushaf de Médine · Warsh",s:"Le mushaf officiel du Complexe Roi Fahd, page par page",b:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw"},
  {id:"texte",t:"Le Coran en texte",s:"Arabe, transcription et traduction, avec l'audio",b:"Texte",c:"assets/kaggu/coran_noir.jpg"}];
 function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
-function choixCoran(){const p=posMushaf(),lu=LU&&LU.typ==="v"?LU:null;
- const rep=x=>x.id==="mushaf"&&p?`Reprendre · juz ${p.j}`:x.id==="texte"&&lu?`Reprendre · ${esc(lu.t.replace(/^Sourate /,""))}`:"";
+function choixCoran(){const p=posMushaf(MU_EDS.mushaf),pw=posMushaf(MU_EDS.mushafw),lu=LU&&LU.typ==="v"?LU:null;
+ const rep=x=>x.id==="mushaf"&&p?`Reprendre · juz ${p.j}`:x.id==="mushafw"&&pw?`Reprendre · juz ${pw.j}`:x.id==="texte"&&lu?`Reprendre · ${esc(lu.t.replace(/^Sourate /,""))}`:"";
  return `<div class="lc-tete"><span class="eyebrow">Lire le Coran</span><b>Choisissez votre lecture</b></div>
  <div class="lc-grille">${LECT_CORAN.map(x=>{const r=rep(x),inner=`<span class="lc-couv"><img src="${x.c}" alt="" loading="lazy"><i class="lc-badge">${x.b}</i></span><b>${x.t}</b><small>${x.s}</small>${r?`<span class="lc-rep">${r}</span>`:""}`;
   return x.h?`<a class="lc-carte" href="${x.h}">${inner}</a>`:`<button type="button" class="lc-carte" onclick="choixLecture('${x.id}')">${inner}</button>`;}).join("")}</div>
@@ -3430,7 +3489,7 @@ function annonces(){const L=[],t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5);
  const tq=LQ(),jq=jd(tq);if(jq>=0)L.push({c:"assets/annonces/laylatoul_qadr.webp",alt:"Laylatoul Qadr 1448, la nuit du destin, à Pikine",chip:jq===0?"Ce soir":jq<=60?"J-"+jq:MOIS_L[new Date(tq).getUTCMonth()]+" "+new Date(tq).getUTCFullYear()+(RAMADAN.confirme?"":" (à confirmer)"),h:"#laylatoul-qadr"});
  const x=ephem()[0];L.push({c:`assets/annonces/hist_${EPH.indexOf(x.e)}.webp`,alt:(x.e[1]===1?"1er":x.e[1])+" "+MOIS_L[x.e[0]-1]+" "+x.e[2]+" : "+x.e[3],chip:x.j===0?"Aujourd'hui":x.j===1?"Demain":"Dans "+x.j+" jours",h:x.e[5]});
  return L;}
-const blocAnnonces=()=>{const L=annonces();return `<div class="ann-z"><div class="ann" id="ann" aria-roledescription="carrousel" aria-label="Annonces">${L.map((a,i)=>`<a class="anv" href="${a.h}"><img src="${a.c}" alt="${esc(a.alt)}" width="1200" height="560" loading="${i?"lazy":"eager"}" decoding="async">${a.chip?`<span class="anv-c${a.cp==="h"?" h":""}">${esc(a.chip)}</span>`:""}</a>`).join("")}</div>
+const blocAnnonces=()=>{const L=annonces();return `<div class="ann-z"><div class="ann" id="ann" aria-roledescription="carrousel" aria-label="Annonces">${L.map((a,i)=>`<a class="anv" href="${a.h}"><img src="${a.c}" alt="${esc(a.alt)}" width="1200" height="330" loading="${i?"lazy":"eager"}" decoding="async">${a.chip?`<span class="anv-c${a.cp==="h"?" h":""}">${esc(a.chip)}</span>`:""}</a>`).join("")}</div>
  <div class="ann-pts" aria-hidden="true">${L.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;};
 let annPause=0;
 setInterval(()=>{const a=$("#ann");if(!a||Date.now()<annPause||document.hidden)return;const w=a.clientWidth,n=a.children.length,i=Math.round(a.scrollLeft/w);a.scrollTo({left:((i+1)%n)*w,behavior:"smooth"});},5500);
@@ -4127,13 +4186,18 @@ let GARDE=false;
 function ici(){GARDE=true;route();}
 /* Coran Kamil Darou Minam : le mushaf page par page (pages numérisées, un fichier par juz, gardé hors connexion après la 1re lecture) */
 const MUSHAF_N={"1":33,"2":31,"3":31,"4":30,"5":32,"6":31,"7":32,"8":31,"9":31,"10":31,"11":33,"12":33,"13":33,"14":32,"15":33,"16":33,"17":31,"18":32,"19":33,"20":32,"21":33,"23":33,"24":31,"25":33,"26":33,"27":33,"28":33,"29":33,"30":37};
-const MUSHAF_SRC=()=>(/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+"assets/mushaf/";
-const posMushaf=()=>{try{return JSON.parse(localStorage.getItem("djm-mushaf")||"null");}catch(e){return null;}};
-let MUSH={j:0,urls:[]};
+const MUSHAF_W={"1":19,"2":18,"3":18,"4":18,"5":18,"6":19,"7":19,"8":18,"9":19,"10":17,"11":19,"12":20,"13":18,"14":19,"15":20,"16":21,"17":19,"18":21,"19":20,"20":20,"21":19,"22":20,"23":20,"24":19,"25":20,"26":21,"27":21,"28":21,"29":22,"30":25};
+/* Deux mushafs numérisés : Kamil Darou Minam (#mushaf) et Mushaf de Médine en lecture Warsh (#mushafw) */
+const MU_EDS={mushaf:{h:"mushaf",N:MUSHAF_N,dir:"assets/mushaf/",cle:"djm-mushaf",nom:"Coran Kamil Darou Minam",w:873,ht:1223,src:"Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com"},
+ mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"}};
+let ED=MU_EDS.mushaf;
+const MUSHAF_SRC=()=>(/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
+const posMushaf=(e=ED)=>{try{return JSON.parse(localStorage.getItem(e.cle)||"null");}catch(x){return null;}};
+let MUSH={j:0,e:"",urls:[]};
 async function chargeMushaf(j,prog){const fic=`j${String(j).padStart(2,"0")}.bin?v=1`,url=MUSHAF_SRC()+fic;let r=null,c=null;
  try{if("caches" in window){c=await caches.open("djm-mushaf");r=await c.match(url);}}catch(e){c=null;}
- if(!r){let f=null;try{f=await fetch("assets/mushaf/"+fic);if(!f.ok||!/octet|binary|application/.test(f.headers.get("content-type")||"application"))f=null;}catch(e){f=null;}
-  if(!f&&url!=="assets/mushaf/"+fic)f=await fetch(url);if(!f||!f.ok)throw new Error("HTTP "+(f?f.status:0));
+ if(!r){let f=null;try{f=await fetch(ED.dir+fic);if(!f.ok||!/octet|binary|application/.test(f.headers.get("content-type")||"application"))f=null;}catch(e){f=null;}
+  if(!f&&url!==ED.dir+fic)f=await fetch(url);if(!f||!f.ok)throw new Error("HTTP "+(f?f.status:0));
   const tot=+f.headers.get("content-length")||0;
   if(f.body&&tot&&prog){const rd=f.body.getReader(),morceaux=[];let lu=0;for(;;){const {done,value}=await rd.read();if(done)break;morceaux.push(value);lu+=value.length;prog(lu/tot);}r=new Response(new Blob(morceaux));}
   else r=f;
@@ -4141,23 +4205,24 @@ async function chargeMushaf(j,prog){const fic=`j${String(j).padStart(2,"0")}.bin
  const buf=await r.arrayBuffer(),v=new DataView(buf),urls=[];let o=0;
  while(o+12<=buf.byteLength){const n=v.getUint32(o+4,true)+8;urls.push(URL.createObjectURL(new Blob([buf.slice(o,o+n)],{type:"image/webp"})));o+=n;}
  return urls;}
-const tuileMushaf=j=>{const n=MUSHAF_N[j];const mots=motsJuz(j);return n?`<a class="mu-t" href="#mushaf-${j}"><b>${j}</b>${mots?`<span class="mu-ar" lang="ar" dir="rtl">${mots}</span>`:""}<small>${n} pages</small></a>`:`<span class="mu-t mu-off"><b>${j}</b><small>Bientôt</small></span>`;};
-function carteMushaf(){const p=posMushaf();return `<a class="mu-carte" href="#${p?"mushaf-"+p.j:"mushaf"}"><span class="pic">${ico("livre",22)}</span><span class="mid"><b>Coran Kamil Darou Minam</b><small>${p?`Reprendre · juz ${p.j}, page ${p.p}`:"Le mushaf, page par page"}</small></span>${chev()}</a>`;}
-PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim","Kaggu · Coran","Coran Kamil Darou Minam","Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
- <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#mushaf-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>Juz ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
+const tuileMushaf=j=>{const n=ED.N[j];const mots=motsJuz(j);return n?`<a class="mu-t" href="#${ED.h}-${j}"><b>${j}</b>${mots?`<span class="mu-ar" lang="ar" dir="rtl">${mots}</span>`:""}<small>${n} pages</small></a>`:`<span class="mu-t mu-off"><b>${j}</b><small>Bientôt</small></span>`;};
+function carteMushaf(){const p=posMushaf(MU_EDS.mushaf);return `<a class="mu-carte" href="#${p?"mushaf-"+p.j:"mushaf"}"><span class="pic">${ico("livre",22)}</span><span class="mid"><b>Coran Kamil Darou Minam</b><small>${p?`Reprendre · juz ${p.j}, page ${p.p}`:"Le mushaf, page par page"}</small></span>${chev()}</a>`;}
+PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim","Kaggu · Coran",ED.nom,"Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
+ <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#${ED.h}-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>Juz ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
  <div class="mu-grille">${Array.from({length:30},(_,i)=>tuileMushaf(i+1)).join("")}</div>
- <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com</p></div>${pied()}`;};
-function pageMushaf(j){if(!MUSHAF_N[j])return PAGES.mushaf();const n=MUSHAF_N[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>MUSHAF_N[k]),suiv=[...Array(30-j)].map((_,i)=>j+1+i).find(k=>MUSHAF_N[k]);
- return `<div class="mu-barre"><a class="ico" href="#mushaf" aria-label="Liste des juz">${ico("gauche",20)}</a><span class="mu-titre"><b>Juz ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#mushaf-${prev}" aria-label="Juz précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#mushaf-${suiv}" aria-label="Juz suivant">${ico("droite",18)}</a>`:""}</span></div>
- <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du juz ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ 3 Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
- ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#mushaf-${suiv}">Juz suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
+ <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : ${ED.src}</p></div>${pied()}`;};
+PAGES.mushafw=PAGES.mushaf;
+function pageMushaf(j){const NN=ED.N;if(!NN[j])return PAGES.mushaf();const n=NN[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>NN[k]),suiv=[...Array(30-j)].map((_,i)=>j+1+i).find(k=>NN[k]);
+ return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des juz">${ico("gauche",20)}</a><span class="mu-titre"><b>Juz ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="Juz précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="Juz suivant">${ico("droite",18)}</a>`:""}</span></div>
+ <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du juz ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ 2 à 3 Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
+ ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#${ED.h}-${suiv}">Juz suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
 async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=document.querySelector("header.top,.top");if(t)document.documentElement.style.setProperty("--h-top",t.offsetHeight+"px");}
- try{if(MUSH.j!==j){MUSH.urls.forEach(u=>URL.revokeObjectURL(u));MUSH={j:0,urls:[]};const urls=await chargeMushaf(j,x=>{const b=$("#muProg");if(b)b.style.width=Math.round(x*100)+"%";});MUSH={j,urls};}
+ const E=ED;try{if(MUSH.j!==j||MUSH.e!==E.h){MUSH.urls.forEach(u=>URL.revokeObjectURL(u));MUSH={j:0,e:"",urls:[]};const urls=await chargeMushaf(j,x=>{const b=$("#muProg");if(b)b.style.width=Math.round(x*100)+"%";});MUSH={j,e:E.h,urls};}
  }catch(e){if($("#muPages")===box)box.innerHTML=`<div class="mu-charge"><b>Impossible de charger le juz ${j}</b><small>Vérifiez votre connexion internet, puis réessayez.</small><button class="btn btn-or" type="button" onclick="ouvreMushaf(${j})">Réessayer</button></div>`;return;}
- if($("#muPages")!==box||location.hash!=="#mushaf-"+j)return;
- box.innerHTML=MUSH.urls.map((u,i)=>`<img class="mu-page" src="${u}" data-p="${i+1}" width="873" height="1223" alt="Juz ${j}, page ${i+1}" ${i>2?'loading="lazy"':""} decoding="async">`).join("");
- const pos=posMushaf();if(pos&&pos.j===j&&pos.p>1){const im=box.querySelector(`[data-p="${pos.p}"]`);if(im)setTimeout(()=>im.scrollIntoView({block:"start"}),60);}
- const sauve=p=>{const s=$("#muP");if(s)s.textContent=p;try{localStorage.setItem("djm-mushaf",JSON.stringify({j,p}));}catch(e){}};
+ if($("#muPages")!==box||location.hash!=="#"+E.h+"-"+j)return;
+ box.innerHTML=MUSH.urls.map((u,i)=>`<img class="mu-page" src="${u}" data-p="${i+1}" width="${E.w}" height="${E.ht}" alt="Juz ${j}, page ${i+1}" ${i>2?'loading="lazy"':""} decoding="async">`).join("");
+ const pos=posMushaf(E);if(pos&&pos.j===j&&pos.p>1){const im=box.querySelector(`[data-p="${pos.p}"]`);if(im)setTimeout(()=>im.scrollIntoView({block:"start"}),60);}
+ const sauve=p=>{const s=$("#muP");if(s)s.textContent=p;try{localStorage.setItem(E.cle,JSON.stringify({j,p}));}catch(e){}};
  if(!pos||pos.j!==j)sauve(1);else{const s=$("#muP");if(s)s.textContent=pos.p;}
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)sauve(+e.target.dataset.p);});},{rootMargin:"-45% 0px -45% 0px"});
  box.querySelectorAll(".mu-page").forEach(im=>io.observe(im));}
@@ -4165,11 +4230,12 @@ function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
+  if(/^mushafw?(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
   if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="kaggu";}
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="kaggu";}
   else if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
   else if(/^juz-\d+$/.test(h)){html=pageJuz(+h.split("-")[1]);page="coran";}
-  else if(/^mushaf-\d+$/.test(h)){html=pageMushaf(+h.split("-")[1]);page="kaggu";}
+  else if(/^mushafw?-\d+$/.test(h)){ED=MU_EDS[h.split("-")[0]];html=pageMushaf(+h.split("-")[1]);page="kaggu";}
   else if(/^jang-(jawhar|sighar|shubban)(-\d+)?$/.test(h)){const q=h.split("-");html=pageBK(q[1],+(q[2]||0));page="kaggu";}
   else if(/^xassida-[a-z0-9-]+$/.test(h)){const m=h.match(/^xassida-([a-z0-9-]+?)(?:-p(\d+))?$/);html=pageXassida(m[1],+(m[2]||1));page="xassidas";}
   else if(/^rep-(kurel-1|kurel-2|x)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x)-(\d+)$/);html=pageRep(m[1],+m[2]);page="ecouter";}
@@ -4182,14 +4248,14 @@ function route(){const yG=GARDE?window.scrollY:0;
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  const actif={"xurratul-ayni":"kaggu",nafila:"kaggu",recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"kaggu",coran:"kaggu",xassidas:"kaggu",podcast:"ecouter",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
+  const actif={"xurratul-ayni":"kaggu",nafila:"kaggu",recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"kaggu",mushafw:"kaggu",coran:"kaggu",xassidas:"kaggu",podcast:"ecouter",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico(k==="ecouter"?"casque":k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
-  if(/^mushaf-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
+  if(/^mushafw?-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
-  const titres={mushaf:"Coran Kamil Darou Minam",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
+  const titres={mushaf:"Coran Kamil Darou Minam",mushafw:"Mushaf de Médine · Warsh",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page])+" · ")+"Dahira Jalibatoul Marahib";
 }
 /* Compte membre : connexion avec le numéro de téléphone et le n° de carte (Firebase Authentication).
