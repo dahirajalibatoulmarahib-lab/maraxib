@@ -2093,26 +2093,27 @@ function montreCv(cv,nom,titre){IMGP={nom,blob:null};cv.toBlob(b=>{IMGP.blob=b;}
 let VISJ=null;
 async function visJ(gen,nom,alt){try{const cv=await gen();const e=$("#visJ");if(!e||!cv)return;VISJ={nom,cv};IMGP={nom,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  e.innerHTML=`<img src="${cv.toDataURL("image/jpeg",.92)}" alt="${esc(alt)}">`;e.classList.add("pret");}catch(err){const e=$("#visJ");if(e)e.innerHTML=`<span class="vis-ch">Le visuel n'a pas pu être préparé.</span>`;}}
-const cadreVis=()=>`<div class="vis-j" id="visJ"><span class="vis-ch">Préparation du visuel…</span></div>
- <div class="row" style="justify-content:center;gap:10px;flex-wrap:nowrap"><button class="btn btn-or" style="min-height:46px;padding:0 18px" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" style="min-height:46px;padding:0 18px" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button></div>`;
+function montreVisJ(){const e=$("#visJ");if(e)e.style.display="";}
+const cadreVis=()=>`<div class="row" style="justify-content:center;gap:10px;flex-wrap:nowrap"><button class="btn btn-or" style="min-height:46px;padding:0 18px" type="button" onclick="montreVisJ();enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" style="min-height:46px;padding:0 18px" type="button" onclick="montreVisJ();envoieImg(this)">${ico("partage",16)} Partager</button></div>
+ <div class="vis-j" id="visJ" style="display:none"><span class="vis-ch">Préparation du visuel…</span></div>`;
 PAGES["verset-du-jour"]=()=>{const [n,a,ar,fr]=JOUR[(jourAn()-1)%JOUR.length],S=SOURATES[n-1],f=n===1?FATIHA[a-1]:null;
  setTimeout(()=>visJ(()=>imageVersetN(n,a),`verset_du_jour_${n}_${a}.png`,`Verset du jour : sourate ${S.nom}, verset ${a}`),0);
  return `${entete("t-coran","Aujourd'hui","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`,"","#accueil")}
- <div class="wrap etroit stack" style="gap:16px">${cadreVis()}
+ <div class="wrap etroit stack" style="gap:16px">
   <div class="card stack" style="gap:12px"><p class="ar arq ayat-ar" lang="ar" dir="rtl" style="margin:0">${esc(ar)} ۝${chiffresAr(a)}</p><p class="fr-j" style="margin:0">${esc(fr)}</p>
-   <div class="pied-j"><a class="src-j" href="#sourate-${n}" onclick="cibleVerset=${a}">Lire la sourate ${esc(S.nom)} →</a><span class="ic-j">${f?`<button class="ic-b" type="button" data-etat data-lbl="" onclick="jouer(${f.t[0]},${f.t[1]},this)" aria-label="Écouter Al-Hussary">${ico("play",16)}</button>`:""}${etoile("v",n,a)}</span></div></div>
+   <div class="pied-j"><a class="src-j" href="#sourate-${n}" onclick="cibleVerset=${a}">Lire la sourate ${esc(S.nom)} →</a><span class="ic-j">${f?`<button class="ic-b" type="button" data-etat data-lbl="" onclick="jouer(${f.t[0]},${f.t[1]},this)" aria-label="Écouter Al-Hussary">${ico("play",16)}</button>`:""}${etoile("v",n,a)}</span></div></div>${cadreVis()}
   <p class="note">Texte arabe : Tanzil (Uthmani). Traduction : Muhammad Hamidullah.</p></div>${pied()}`;};
 PAGES["beuyit-du-jour"]=()=>{const r=bayitDuJour();if(!r)return PAGES.xassidas();
  setTimeout(()=>{visJ(()=>imageBeuyitN(r.n,r.b),`beuyit_du_jour_${r.x.id}_${r.b+1}.png`,`Beuyit du jour : ${r.x.t}, beuyit ${r.b+1}`);chargeBayit(r);},0);
  return `${entete("t-coran","Aujourd'hui","Beuyit du jour",`${esc(r.x.t)} · beuyit ${r.b+1}`,"","#accueil")}
- <div class="wrap etroit stack" style="gap:16px">${cadreVis()}
+ <div class="wrap etroit stack" style="gap:16px">
   <div class="card stack" style="gap:12px"><div class="stack" style="gap:12px;width:100%" id="bayitCarte"><p class="muted" style="margin:0">…</p></div>
-   <div class="pied-j"><a class="src-j" href="#xassida-${r.x.id}${r.x.p.length>1?"-p"+r.pi:""}">Lire ${esc(r.x.t)} →</a><span class="ic-j">${etoile("b",r.n,r.b)}<a class="ic-b" href="#recherche" aria-label="Rechercher">${ico("loupe",16)}</a></span></div></div></div>${pied()}`;};
+   <div class="pied-j"><a class="src-j" href="#xassida-${r.x.id}${r.x.p.length>1?"-p"+r.pi:""}">Lire ${esc(r.x.t)} →</a><span class="ic-j">${etoile("b",r.n,r.b)}<a class="ic-b" href="#recherche" aria-label="Rechercher">${ico("loupe",16)}</a></span></div></div>${cadreVis()}</div>${pied()}`;};
 PAGES["parole-du-jour"]=()=>{const w=waxDuJour();if(!w)return PAGES["wax-cif"]();
  setTimeout(()=>visJ(()=>imageParoleN(w.i),`parole_du_jour_mame_cheikh_${w.i+1}.png`,"Parole du jour de Mame Cheikh Ibrahima Fall"),0);
  return `${entete("t-dim","Aujourd'hui","Parole du jour","Mame Cheikh Ibrahima Fall","","#accueil")}
- <div class="wrap etroit stack" style="gap:16px">${cadreVis()}
-  <div class="card stack" style="gap:10px"><b style="color:var(--or)">Ah doom,</b><p style="margin:0;line-height:1.6">${esc(w.t)}</p></div>
+ <div class="wrap etroit stack" style="gap:16px">
+  <div class="card stack" style="gap:10px"><b style="color:var(--or)">Ah doom,</b><p style="margin:0;line-height:1.6">${esc(w.t)}</p></div>${cadreVis()}
   ${barreL("#wax-cif","Mame Cheikh Ibrahima Fall","Toutes ses paroles")}
   <p class="note">Source : ${esc(SRC_WAX)}</p></div>${pied()}`;};
 
@@ -3132,9 +3133,9 @@ PAGES.nafila=()=>{const n=nuitNafila();return `${entete("t-coran","Téere Xam-xa
 function pageNafila(i){const x=NAFILA.nuits[i-1];if(!x)return PAGES.nafila();const img=`assets/nafila/nuit_${String(i).padStart(2,"0")}.jpg`;
  return `${entete("t-coran","Nafila du Ramadan",ordN(i)+" nuit · "+x.rk+" rakas","","","#nafila")}
  <div class="wrap etroit stack" style="gap:16px">
-  <img src="${img}" alt="Nafila de la ${ordN(i)} nuit du Ramadan" style="width:100%;height:auto;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.35)">
-  <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger('${img}','Nafila_${ordN(i)}_nuit.jpg',this)">Télécharger le visuel</button></div>
   <div class="naf-c"><div class="naf-t"><b>Serigne Souhaïbou nena</b></div><p class="naf-bf" style="margin-top:0;font-weight:500;color:#0A3B3C">« ${esc(x.wo)} »</p><p class="naf-bf" style="font-size:.8rem;font-style:italic;color:#5A7672">En français : ${esc(x.bf)}</p></div>
+  <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="$('#nafVis').style.display='';telecharger('${img}','Nafila_${ordN(i)}_nuit.jpg',this)">Télécharger le visuel</button></div>
+  <img id="nafVis" src="${img}" alt="Nafila de la ${ordN(i)} nuit du Ramadan" style="display:none;width:100%;height:auto;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.35)">
   <nav class="lire-nav">${i>1?`<a href="#nafila-${i-1}"><small>Précédente</small><b>${ordN(i-1)} nuit</b></a>`:"<span></span>"}${i<30?`<a class="sv" href="#nafila-${i+1}"><small>Suivante</small><b>${ordN(i+1)} nuit</b></a>`:`<a class="sv" href="#nafila"><small>Toutes</small><b>Les 30 nuits</b></a>`}</nav>
  </div>${pied()}`;}
 function blocNafilaAccueil(){const n=nuitNafila();if(!n)return "";
