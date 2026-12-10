@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{
   // Page : toujours la version en ligne d'abord (mises à jour immédiates), sinon copie hors ligne
   if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return res;}).catch(()=>caches.match('./index.html')));return;}
   // Fichiers (images, textes) : copie locale d'abord, puis en ligne
-  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&!/\.(mp4|mp3)$/i.test(r.url)){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})));
+  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&!/\.(mp4|mp3|bin)$/i.test(r.url)){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})));
 });
 // Toucher une notification : ouvrir l'application
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus();}return self.clients.openWindow('./');}));});

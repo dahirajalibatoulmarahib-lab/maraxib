@@ -768,6 +768,24 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .cx-rej{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(243,210,122,.35);background:rgba(243,210,122,.06);color:inherit;text-decoration:none}
 .cx-rej .pic{width:36px;height:36px;border-radius:50%} .cx-rej>span:nth-child(2){flex:1} .cx-rej b{display:block;font-size:.9rem} .cx-rej small{color:#F3D27A;font-size:.78rem}
 .cx-tard{align-self:center;border:0;background:none;color:var(--doux);font:500 .82rem var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:6px 12px;cursor:pointer}
+.sre .sr-m b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .sr-pre{font-weight:500;opacity:.75}
+.sre .sr-arq{font-size:1.2rem;white-space:nowrap;flex:none}
+.mu-carte{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 12px;border-radius:18px;border:1px solid rgba(243,210,122,.5);background:linear-gradient(135deg,rgba(243,210,122,.14),rgba(243,210,122,.04));color:inherit;text-decoration:none}
+.mu-carte .pic{color:#F3D27A} .mu-carte .mid{flex:1;min-width:0} .mu-carte b{display:block} .mu-carte small{color:#F3D27A;font-size:.8rem}
+.mu-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mu-t{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;border-radius:16px;border:1px solid var(--ligne);background:var(--verre);color:inherit;text-decoration:none;text-align:center;min-width:0}
+.mu-t b{font:700 1.5rem var(--f-ui);color:#F3D27A;line-height:1} .mu-t small{font-size:.72rem;color:var(--doux)}
+.mu-ar{font-family:"Amiri","Aref Ruqaa",serif;font-size:1rem;line-height:1.5;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-off{opacity:.45}
+.mu-barre{position:sticky;top:var(--h-top,64px);z-index:15;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(4,38,42,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+.mu-titre{flex:1;text-align:center} .mu-titre b{display:block;font-size:1rem} .mu-titre small{color:#F3D27A;font-size:.78rem}
+.mu-nav{display:flex;gap:6px;min-width:44px;justify-content:flex-end}
+.mu-pages{max-width:720px;margin:0 auto;padding:8px 0;display:flex;flex-direction:column;gap:6px;background:#04262A}
+.mu-page{display:block;width:100%;height:auto;background:#F7F1DE}
+.mu-charge{display:flex;flex-direction:column;align-items:center;gap:12px;padding:70px 24px;text-align:center}
+.mu-charge small{color:var(--doux);font-size:.8rem;max-width:280px}
+.mu-num{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;border:2px solid #F3D27A;color:#F3D27A;font:700 2rem var(--f-ui)}
+.mu-prog{width:220px;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden} .mu-prog i{display:block;height:100%;width:0;background:#F3D27A;transition:width .2s}
 .cx-plein{position:fixed;inset:0;z-index:300;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:cxEntre .35s ease-out}
 @keyframes cxEntre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .cx-v{background:#fff;color:#123B36;min-height:100%;display:flex;flex-direction:column;font-family:var(--f-ui)}
@@ -1598,6 +1616,8 @@ const S_AR="الفاتحة|البقرة|آل عمران|النساء|المائ�
 const S_V=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 const MEDINE=new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
 const S_FR="L'Ouverture|La Vache|La Famille d'Imrân|Les Femmes|La Table servie|Les Bestiaux|Les Murailles|Le Butin|Le Repentir|Jonas|Hûd|Joseph|Le Tonnerre|Abraham|Al-Hijr|Les Abeilles|Le Voyage nocturne|La Caverne|Marie|Tâ-Hâ|Les Prophètes|Le Pèlerinage|Les Croyants|La Lumière|Le Discernement|Les Poètes|Les Fourmis|Le Récit|L'Araignée|Les Romains|Luqmân|La Prosternation|Les Coalisés|Saba|Le Créateur|Yâ-Sîn|Les Rangés|Sâd|Les Groupes|Le Pardonneur|Les Versets détaillés|La Consultation|L'Ornement|La Fumée|L'Agenouillée|Al-Ahqâf|Muhammad|La Victoire éclatante|Les Appartements|Qâf|Qui éparpillent|Le Mont|L'Étoile|La Lune|Le Tout Miséricordieux|L'Événement|Le Fer|La Discussion|L'Exode|L'Éprouvée|Le Rang|Le Vendredi|Les Hypocrites|La Grande Perte|Le Divorce|L'Interdiction|La Royauté|La Plume|Celle qui montre la vérité|Les Voies d'ascension|Noé|Les Djinns|L'Enveloppé|Le Revêtu d'un manteau|La Résurrection|L'Homme|Les Envoyés|La Nouvelle|Les Anges qui arrachent les âmes|Il s'est renfrogné|L'Obscurcissement|La Rupture|Les Fraudeurs|La Déchirure|Les Constellations|L'Astre nocturne|Le Très-Haut|L'Enveloppante|L'Aube|La Cité|Le Soleil|La Nuit|Le Jour montant|La Dilatation|Le Figuier|L'Adhérence|La Destinée|La Preuve|La Secousse|Les Coursiers|Le Fracas|La Course aux richesses|Le Temps|Les Calomniateurs|L'Éléphant|Quraych|L'Ustensile|L'Abondance|Les Infidèles|Le Secours|Les Fibres|Le Monothéisme pur|L'Aube naissante|Les Hommes".split("|");
+/* « Sourate » en arabe : mot tiré du verset 24:1 (sans voyelles), jamais retapé */
+const SOURAT_AR="سورة";
 const SOURATES=S_NOMS.map((n,i)=>({n:i+1,nom:n,ar:S_AR[i],fr:S_FR[i],v:S_V[i],rev:MEDINE.has(i+1)?"Médinoise":"Mecquoise"}));
 
 /* Utilitaires */
@@ -1606,7 +1626,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const chiffresAr=n=>String(n).replace(/[0-9]/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);
 /* Fin de verset : symbole Unicode (avec traduction) ou rosace du Mushaf (arabe seul) */
 const finV=i=>`<span class="fin-u">\u06DD${chiffresAr(i)}</span><span class="fv"><i>${chiffresAr(i)}</i></span>`;
-const teteM=(n,lien)=>`<${lien?`a href="#sourate-${n}"`:"div"} class="tete-m"><span class="cadre cadre-p" lang="ar" dir="rtl"><span class="cd-t">${SOURATES[n-1].ar}</span></span></${lien?"a":"div"}>`;
+const teteM=(n,lien)=>`<${lien?`a href="#sourate-${n}"`:"div"} class="tete-m"><span class="cadre cadre-p" lang="ar" dir="rtl"><span class="cd-t">${SOURAT_AR} ${SOURATES[n-1].ar}</span></span></${lien?"a":"div"}>`;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const jourAn=()=>{const d=new Date();return Math.floor((d-new Date(Date.UTC(d.getUTCFullYear(),0,0)))/864e5);};
 const minutes=h=>{const [a,b]=h.split(":").map(Number);return a*60+b;};
@@ -1724,7 +1744,7 @@ async function telecharger(url,nom,btn){
 }
 const vid=(img,eb,t,href=YT)=>`<a class="vid" href="${href}"><img src="assets/img/${img}.jpg" alt="" loading="lazy"><span class="eyebrow" style="font-size:.64rem">${eb}</span><b>${t}</b></a>`;
 const tete=(eb,t,lien)=>`<div class="tj tete-m"><span class="tj-badge" aria-hidden="true">${FOND_BADGE}<span class="ic">${ico("etoile",20)}</span></span><h2>${t}</h2>${lien?`<span class="tete-lien">${lien}</span>`:""}</div>`;
-const entete=(cls,eb,t,sous,extra="",retour="")=>`<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or">← ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Écouter","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Kaggu","#medias":"Médias","#podcast":"Podcast","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#wird":"Chapelet","#mes-wirds":"Mes zikrs","#wird-mahfouz":"Wird Mahfouz","#nafila":"Nafila du Ramadan","#xurratul-ayni":"Xurratul Ayni","#xassidas":"Xassidas","#jang":"Apprendre","#coran-audio":"Écouter le Coran"})[retour]||"Retour"}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1><span class="orn-sep" aria-hidden="true"></span>${sous?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;
+const entete=(cls,eb,t,sous,extra="",retour="")=>`<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or">← ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Écouter","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Kaggu","#medias":"Médias","#podcast":"Podcast","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#wird":"Chapelet","#mes-wirds":"Mes zikrs","#wird-mahfouz":"Wird Mahfouz","#nafila":"Nafila du Ramadan","#xurratul-ayni":"Xurratul Ayni","#xassidas":"Xassidas","#jang":"Apprendre","#lire":"Lire le Coran","#coran-audio":"Écouter le Coran"})[retour]||"Retour"}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1><span class="orn-sep" aria-hidden="true"></span>${sous?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;
 const pied=(acc)=>`<footer class="pied-s"><div class="wrap"><div class="ps-l"><img src="assets/logo_maraxib_blanc.png" alt="MaraXib Digital"><b>Dahira Jalibatoul Marahib</b><div class="reseaux"><a href="https://www.instagram.com/maraxib_digital" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>  <a href="https://www.tiktok.com/@maraxibdigital" aria-label="TikTok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>  <a href="https://www.facebook.com/share/1H6VvUvEx9/" aria-label="Facebook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.2h2V21h3.4v-8.8h2.6l.5-3.2h-3.1V7a1 1 0 0 1 1-1H15z"/></svg></a>  <a href="${YT}" aria-label="YouTube"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div></div>
  ${appInstallee()?"":`<button class="ps-inst" type="button" onclick="proposeInstall(true)">${ico("dl",14)} Installer l'application</button>`}<p>Commission Digitale · Touba Pikine · © 2026${acc?` <a href="#bureau" aria-label="Espace bureau" style="opacity:.3;color:inherit;line-height:0">${ico("cadenas",10)}</a>`:""}</p></div></footer>`;
 const RUBRIQUES=[["#kaggu","kaggu","Kaggu","Le Coran et les xassidas"],["#medias","micro","Médias","Podcast et écoute"],["#dahira","minaret","Notre Dahira","Dahira du dimanche, Ziar, histoire"]];
@@ -2378,7 +2398,7 @@ const livreS=x=>`<a class="dos-c" href="#sourate-${x.n}" data-couv="assets/kaggu
 function filtreKC(v){fKC=v;$("#listeKC").innerHTML=listeKC();}
 PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xam-xam yi"]];
  let corps="";
- if(ongletK==="coran")corps=`<div class="seg-k" role="group" aria-label="Afficher par"><button type="button" aria-pressed="${modeKC==="s"}" onclick="modeKC='s';fKC='';ici()">Sourates</button><button type="button" aria-pressed="${modeKC==="j"}" onclick="modeKC='j';fKC='';ici()">Juz</button></div>
+ if(ongletK==="coran")corps=`${carteMushaf()}<div class="seg-k" role="group" aria-label="Afficher par"><button type="button" aria-pressed="${modeKC==="s"}" onclick="modeKC='s';fKC='';ici()">Sourates</button><button type="button" aria-pressed="${modeKC==="j"}" onclick="modeKC='j';fKC='';ici()">Juz</button></div>
   <div class="champ-r" style="margin-bottom:14px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher" placeholder="${modeKC==="j"?"Numéro du juz ou nom de sourate":"Nom ou numéro de la sourate"}" value="${esc(fKC)}" oninput="filtreKC(this.value)"></div>
   <div id="listeKC">${listeKC()}</div>
   <a class="barre-l" href="#coran-audio" style="margin-top:16px"><span><small>Écouter le Coran</small><b>10 récitateurs, sourate par sourate</b></span>${chev()}</a>`;
@@ -2397,7 +2417,7 @@ PAGES.coran=()=>`${entete("t-coran","Kaggu · Le Coran intégral","Le Coran","11
  <div class="chips" role="group" aria-label="Filtrer les sourates"><button class="chip" aria-pressed="true" data-f="tout" onclick="revS(this)">Toutes · 114</button><button class="chip" aria-pressed="false" data-f="Mecquoise" onclick="revS(this)">Mecquoises · 86</button><button class="chip" aria-pressed="false" data-f="Médinoise" onclick="revS(this)">Médinoises · 28</button></div>
  <div class="sr-liste" id="listeS">${listeS(SOURATES)}</div></div>${pied()}`}`;
 const icoRev=r=>r==="Médinoise"?`<svg class="sr-rev" viewBox="0 0 16 16" aria-label="Médinoise" role="img"><path d="M2.5 13.5h11M4 13.5V9.5a4 4 0 0 1 8 0v4M8 2.5v3M6.5 13.5v-2.5a1.5 1.5 0 0 1 3 0v2.5"/></svg>`:`<svg class="sr-rev" viewBox="0 0 16 16" aria-label="Mecquoise" role="img"><path d="M3 5.2 8 3l5 2.2v6.6L8 14l-5-2.2z"/><path d="M3 7.4 8 9.6l5-2.2M8 9.6V14"/></svg>`;
-function listeS(L){return L.length?L.map(s=>`<a class="sre" href="#sourate-${s.n}"><span class="sr-n">${s.n}</span><span class="sr-m"><b>${esc(s.nom)}</b><small>${esc(s.fr)} · ${s.v} versets ${icoRev(s.rev)}</small></span><span class="sr-arq" lang="ar" dir="rtl">${s.ar}</span></a>`).join(""):`<p class="muted" style="padding:18px">Aucune sourate ne correspond.</p>`;}
+function listeS(L){return L.length?L.map(s=>`<a class="sre" href="#sourate-${s.n}"><span class="sr-n">${s.n}</span><span class="sr-m"><b><span class="sr-pre">Sourate</span> ${esc(s.nom)}</b><small>${esc(s.fr)} · ${s.v} versets ${icoRev(s.rev)}</small></span><span class="sr-arq" lang="ar" dir="rtl">${SOURAT_AR} ${s.ar}</span></a>`).join(""):`<p class="muted" style="padding:18px">Aucune sourate ne correspond.</p>`;}
 let fRev="tout",fTxt="";
 const norm=t=>t.normalize("NFD").replace(/[̀-ͯ'’\-\s]/g,"").toLowerCase();
 function appliqueS(){const q=norm(fTxt);$("#listeS").innerHTML=listeS(SOURATES.filter(s=>(fRev==="tout"||s.rev===fRev)&&(!q||norm(s.nom).includes(q)||String(s.n)===q||s.ar.includes(fTxt.trim()))));}
@@ -2440,7 +2460,7 @@ async function afficheJuz(j){
   if(location.hash!=="#juz-"+j)return;const el=$("#juzV");if(!el)return;
   const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);let h="";
   for(let n=s1;n<=s2;n++){const S=SOURATES[n-1],V=CORAN.s[n-1],F=TRAD&&TRAD.s?TRAD.s[n-1]:null,d=n===s1?a1:1,f=n===s2?a2:S.v;
-   h+=(d===1?teteM(n,1):"")+`<div class="sourate-j"><a href="#sourate-${n}"><b>${esc(S.nom)}</b><small>Sourate ${n}${d>1?` · à partir du verset ${d}`:` · ${S.v} versets`}</small></a><span class="cadre cadre-j" lang="ar" dir="rtl"><span class="cd-t">${S.ar}</span></span></div>`;
+   h+=(d===1?teteM(n,1):"")+`<div class="sourate-j"><a href="#sourate-${n}"><b>Sourate ${esc(S.nom)}</b><small>N° ${n}${d>1?` · à partir du verset ${d}`:` · ${S.v} versets`}</small></a><span class="cadre cadre-j" lang="ar" dir="rtl"><span class="cd-t">${SOURAT_AR} ${S.ar}</span></span></div>`;
    if(d===1&&n!==1&&n!==9)h+=`<p class="ar arq basmala" lang="ar">${esc(CORAN.basmala)}</p>`;
    for(let i=d;i<=f;i++)h+=`<div class="verset" role="button" tabindex="0" aria-label="Écouter le verset ${i}" onclick="lireVerset(${n},${i})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i})"><p class="ar arq" lang="ar">${esc(V[i-1])} ${finV(i)}</p>${F&&F[i-1]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i}.</b> ${esc(F[i-1])}</p>`:""}</div>`;}
   el.innerHTML=h;el.classList.toggle("papier",arSeulC);
@@ -2449,7 +2469,7 @@ async function afficheJuz(j){
 function pageSourate(n){
   const s=SOURATES[n-1];if(!s)return PAGES.coran();
   const tetes=`<section class="plein tete-page t-coran"><div class="wrap stack"><a href="#coran" style="text-decoration:none;font-size:.85rem">← Toutes les sourates</a>
-   <div class="tete-sour"><span class="cadre cadre-t" lang="ar" dir="rtl"><span class="cd-t">${s.ar}</span></span><h1>${esc(s.nom)}</h1>
+   <div class="tete-sour"><span class="cadre cadre-t" lang="ar" dir="rtl"><span class="cd-t">${SOURAT_AR} ${s.ar}</span></span><h1>Sourate ${esc(s.nom)}</h1>
    <span class="eyebrow">Sourate ${s.n} · ${s.rev} · ${s.v} versets</span></div></div></section>`;
   const nav=`<div class="row" style="justify-content:space-between;margin-top:20px">${n>1?`<a class="btn btn-ligne" href="#sourate-${n-1}">← ${esc(SOURATES[n-2].nom)}</a>`:"<span></span>"}${n<114?`<a class="btn btn-ligne" href="#sourate-${n+1}">${esc(SOURATES[n].nom)} →</a>`:""}</div>`;
   if(n!==1){setTimeout(()=>afficheSourate(n),0);return `${tetes}
@@ -3276,7 +3296,7 @@ const chargement=(retour)=>`${entete("t-coran","Kaggu","Apprendre","Chargement�
 const LEGENDE=`<div class="legende"><b class="k-ob">obligatoire</b><b class="k-tr">traditionnel</b><b class="k-me">méritoire · permis</b><b class="k-bl">blâmable</b><b class="k-in">interdit</b><b class="k-nu">nul</b></div>`;
 PAGES.jang=()=>{const manq=LIVRES.filter(([id])=>!BK[id]);if(manq.length){Promise.all(manq.map(([id])=>chargeBK(id))).then(route).catch(()=>toast("Chargement impossible"));return chargement();}
  return `${entete("t-coran","Kaggu","Apprendre","Apprendre les obligations du croyant, pas à pas, avec les écrits de Cheikh Ahmadou Bamba.","","#kaggu")}
- <div class="wrap stack" style="gap:14px">${LIVRES.map(([id,t,st])=>{const L=lecBK(id),n=L.filter((_,k)=>faitBK(id,k+1)).length;
+ <div class="wrap stack" style="gap:14px"><a class="livre-jn" href="#lire" style="border-color:rgba(236,196,98,.45)">${illu("etoile",64)}<span class="stack" style="gap:6px;flex:1;min-width:0"><span class="eyebrow">Nouveau · lecture Warsh</span><b style="font-size:1.15rem">Apprendre à lire le Coran</b><small class="muted">Des premières lettres jusqu'aux makhârij · tests de passage</small></span></a>${LIVRES.map(([id,t,st])=>{const L=lecBK(id),n=L.filter((_,k)=>faitBK(id,k+1)).length;
   return `<a class="livre-jn" href="#jang-${id}">${illu(BK[id].modules[1]?BK[id].modules[1].ill:"etoile",64)}<span class="stack" style="gap:6px;flex:1;min-width:0"><span class="eyebrow">${esc(BK[id].auteur)}</span><b style="font-size:1.15rem">${esc(t)}</b><small class="muted">${esc(st)} · ${L.length} leçons</small>
    <span class="prog-jn"><i style="width:${Math.round(n/L.length*100)}%"></i></span><small>${n} / ${L.length} leçons apprises</small></span></a>`;}).join("")}</div>${pied()}`;};
 /* Illustrations des modules (traits) */
@@ -3677,12 +3697,51 @@ function pageListe(k){
 /* Navigation */
 let GARDE=false;
 function ici(){GARDE=true;route();}
+/* Coran Daaray Kamil : le mushaf page par page (pages numérisées, un fichier par juz, gardé hors connexion après la 1re lecture) */
+const MUSHAF_N={"1":33,"2":31,"3":31,"4":30,"5":32,"6":31,"7":32,"8":31,"9":31,"10":31,"11":33,"12":33,"13":33,"14":32,"15":33,"16":33,"17":31,"18":32,"19":33,"20":32,"21":33,"23":33,"24":31,"25":33,"26":33,"27":33,"28":33,"29":33,"30":37};
+const MUSHAF_SRC=()=>(/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+"assets/mushaf/";
+const posMushaf=()=>{try{return JSON.parse(localStorage.getItem("djm-mushaf")||"null");}catch(e){return null;}};
+let MUSH={j:0,urls:[]};
+async function chargeMushaf(j,prog){const fic=`j${String(j).padStart(2,"0")}.bin?v=1`,url=MUSHAF_SRC()+fic;let r=null,c=null;
+ try{if("caches" in window){c=await caches.open("djm-mushaf");r=await c.match(url);}}catch(e){c=null;}
+ if(!r){let f=null;try{f=await fetch("assets/mushaf/"+fic);if(!f.ok||!/octet|binary|application/.test(f.headers.get("content-type")||"application"))f=null;}catch(e){f=null;}
+  if(!f&&url!=="assets/mushaf/"+fic)f=await fetch(url);if(!f||!f.ok)throw new Error("HTTP "+(f?f.status:0));
+  const tot=+f.headers.get("content-length")||0;
+  if(f.body&&tot&&prog){const rd=f.body.getReader(),morceaux=[];let lu=0;for(;;){const {done,value}=await rd.read();if(done)break;morceaux.push(value);lu+=value.length;prog(lu/tot);}r=new Response(new Blob(morceaux));}
+  else r=f;
+  if(c)try{await c.put(url,r.clone());}catch(e){}}
+ const buf=await r.arrayBuffer(),v=new DataView(buf),urls=[];let o=0;
+ while(o+12<=buf.byteLength){const n=v.getUint32(o+4,true)+8;urls.push(URL.createObjectURL(new Blob([buf.slice(o,o+n)],{type:"image/webp"})));o+=n;}
+ return urls;}
+const tuileMushaf=j=>{const n=MUSHAF_N[j];const mots=motsJuz(j);return n?`<a class="mu-t" href="#mushaf-${j}"><b>${j}</b>${mots?`<span class="mu-ar" lang="ar" dir="rtl">${mots}</span>`:""}<small>${n} pages</small></a>`:`<span class="mu-t mu-off"><b>${j}</b><small>Bientôt</small></span>`;};
+function carteMushaf(){const p=posMushaf();return `<a class="mu-carte" href="#${p?"mushaf-"+p.j:"mushaf"}"><span class="pic">${ico("livre",22)}</span><span class="mid"><b>Coran Daaray Kamil</b><small>${p?`Reprendre · juz ${p.j}, page ${p.p}`:"Le mushaf, page par page"}</small></span>${chev()}</a>`;}
+PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim","Kaggu · Coran","Coran Daaray Kamil","Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
+ <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#mushaf-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>Juz ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
+ <div class="mu-grille">${Array.from({length:30},(_,i)=>tuileMushaf(i+1)).join("")}</div>
+ <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com</p></div>${pied()}`;};
+function pageMushaf(j){if(!MUSHAF_N[j])return PAGES.mushaf();const n=MUSHAF_N[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>MUSHAF_N[k]),suiv=[...Array(30-j)].map((_,i)=>j+1+i).find(k=>MUSHAF_N[k]);
+ return `<div class="mu-barre"><a class="ico" href="#mushaf" aria-label="Liste des juz">${ico("gauche",20)}</a><span class="mu-titre"><b>Juz ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#mushaf-${prev}" aria-label="Juz précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#mushaf-${suiv}" aria-label="Juz suivant">${ico("droite",18)}</a>`:""}</span></div>
+ <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du juz ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ 3 Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
+ ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#mushaf-${suiv}">Juz suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
+async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=document.querySelector("header.top,.top");if(t)document.documentElement.style.setProperty("--h-top",t.offsetHeight+"px");}
+ try{if(MUSH.j!==j){MUSH.urls.forEach(u=>URL.revokeObjectURL(u));MUSH={j:0,urls:[]};const urls=await chargeMushaf(j,x=>{const b=$("#muProg");if(b)b.style.width=Math.round(x*100)+"%";});MUSH={j,urls};}
+ }catch(e){if($("#muPages")===box)box.innerHTML=`<div class="mu-charge"><b>Impossible de charger le juz ${j}</b><small>Vérifiez votre connexion internet, puis réessayez.</small><button class="btn btn-or" type="button" onclick="ouvreMushaf(${j})">Réessayer</button></div>`;return;}
+ if($("#muPages")!==box||location.hash!=="#mushaf-"+j)return;
+ box.innerHTML=MUSH.urls.map((u,i)=>`<img class="mu-page" src="${u}" data-p="${i+1}" width="873" height="1223" alt="Juz ${j}, page ${i+1}" ${i>2?'loading="lazy"':""} decoding="async">`).join("");
+ const pos=posMushaf();if(pos&&pos.j===j&&pos.p>1){const im=box.querySelector(`[data-p="${pos.p}"]`);if(im)setTimeout(()=>im.scrollIntoView({block:"start"}),60);}
+ const sauve=p=>{const s=$("#muP");if(s)s.textContent=p;try{localStorage.setItem("djm-mushaf",JSON.stringify({j,p}));}catch(e){}};
+ if(!pos||pos.j!==j)sauve(1);else{const s=$("#muP");if(s)s.textContent=pos.p;}
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)sauve(+e.target.dataset.p);});},{rootMargin:"-45% 0px -45% 0px"});
+ box.querySelectorAll(".mu-page").forEach(im=>io.observe(im));}
 function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
-  if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
+  if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="kaggu";}
+  else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="kaggu";}
+  else if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
   else if(/^juz-\d+$/.test(h)){html=pageJuz(+h.split("-")[1]);page="coran";}
+  else if(/^mushaf-\d+$/.test(h)){html=pageMushaf(+h.split("-")[1]);page="kaggu";}
   else if(/^jang-(jawhar|sighar|shubban)(-\d+)?$/.test(h)){const q=h.split("-");html=pageBK(q[1],+(q[2]||0));page="kaggu";}
   else if(/^xassida-[a-z0-9-]+$/.test(h)){const m=h.match(/^xassida-([a-z0-9-]+?)(?:-p(\d+))?$/);html=pageXassida(m[1],+(m[2]||1));page="xassidas";}
   else if(/^rep-(kurel-1|kurel-2|x)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x)-(\d+)$/);html=pageRep(m[1],+m[2]);page="ecouter";}
@@ -3695,13 +3754,14 @@ function route(){const yG=GARDE?window.scrollY:0;
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  const actif={"xurratul-ayni":"kaggu",nafila:"kaggu",recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",coran:"kaggu",xassidas:"kaggu",podcast:"ecouter",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
+  const actif={"xurratul-ayni":"kaggu",nafila:"kaggu",recherche:"kaggu",favoris:"kaggu",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"kaggu",coran:"kaggu",xassidas:"kaggu",podcast:"ecouter",kourels:"ecouter","kurel-1":"ecouter","kurel-2":"ecouter","ecouter-xassidas":"ecouter","ecouter-kurel":"ecouter","ecouter-rajas":"ecouter","ecouter-zikr":"ecouter",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","actualite":"dahira","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"kaggu",sifaat:"kaggu","histoire-daara":"dahira","coran-audio":"ecouter",lettre:"kaggu"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico(k==="ecouter"?"casque":k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
+  if(/^mushaf-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
-  const titres={nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
+  const titres={mushaf:"Coran Daaray Kamil",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page])+" · ")+"Dahira Jalibatoul Marahib";
 }
 /* Compte membre : connexion avec le numéro de téléphone et le n° de carte (Firebase Authentication).
@@ -3816,7 +3876,7 @@ try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|clau
 /* Nouveautés : présentées une fois après chaque mise à jour */
 const VERSION_APP="2026.11.27",NOUV=[["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#ecouter"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
-(function(){try{const v=localStorage.getItem("djm-version"),deja=Object.keys(localStorage).some(k=>k.startsWith("djm-")&&k!=="djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v!==VERSION_APP&&deja)setTimeout(()=>{const inst=!appInstallee()&&sessionStorage.getItem("djm-install-vu")!=="1",cx=!COMPTE&&estAppli()&&sessionStorage.getItem("djm-cx-vu")!=="1";if($("#installApp")||$("#cxApp")||inst||cx)NOUV_ATT=true;else nouveautes();},1600);}catch(e){}})();
+(function(){try{localStorage.setItem("djm-version",VERSION_APP);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
 
 /* ===== Application Android (Capacitor) : l'appel à la prière programmé sur le téléphone, même application fermée ===== */
@@ -3834,6 +3894,97 @@ async function planifieNatif(demande){if(!estNatif())return;const L=window.Capac
   if(demande)toast("L'appel à la prière sonnera aux heures choisies");
  }catch(e){if(demande)toast("Les rappels n'ont pas pu être programmés");}}
 if(estNatif()){setTimeout(()=>planifieNatif(false),2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)planifieNatif(false);});}
+
+/* ===== Apprendre à lire le Coran (lecture Warsh) : niveaux, leçons en cartes, tests de passage ===== */
+(function(){const css=`
+.lr-bg{background:radial-gradient(120% 80% at 80% 0%,rgba(236,196,98,.10),transparent 60%),radial-gradient(90% 70% at 0% 30%,rgba(4,100,104,.35),transparent 70%)}
+.lr-glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lr-niv{display:flex;align-items:center;gap:14px;padding:16px;color:inherit;text-decoration:none}
+.lr-num{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:700;background:rgba(236,196,98,.14);color:var(--or);border:1px solid rgba(236,196,98,.35)}
+.lr-niv.ferme{opacity:.55}.lr-niv small{display:block;opacity:.75}
+.lr-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}.lr-bar i{display:block;height:100%;background:var(--or);border-radius:9px}
+.lr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lr-stat{padding:14px 10px;text-align:center}.lr-stat b{display:block;font-size:1.5rem;color:var(--or)}.lr-stat small{opacity:.75}
+.lr-carte{padding:26px 20px;display:flex;flex-direction:column;gap:14px;min-height:62vh;justify-content:center}
+.lr-eb{font-size:.78rem;letter-spacing:.04em;color:var(--or);font-weight:600}
+.lr-grand{font-family:"KFGQPC Warsh","Amiri",serif;font-size:clamp(110px,34vw,170px);line-height:1.1;text-align:center;direction:rtl}
+.lr-ar{font-family:"KFGQPC Warsh","Amiri",serif;direction:rtl;font-size:2rem}
+.lr-pts{color:var(--or)}
+.lr-ligne{display:flex;gap:10px;align-items:flex-start}.lr-ligne .ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.lr-piege{padding:12px 14px;border-radius:16px;background:rgba(246,180,160,.12);border:1px solid rgba(246,180,160,.3)}
+.lr-retenir{padding:12px 14px;border-radius:16px;background:rgba(236,196,98,.12);border:1px solid rgba(236,196,98,.35)}
+.lr-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.lr-trio>div{padding:12px 6px}
+.lr-trio .lr-ar{font-size:3.2rem;display:block}
+.lr-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0}
+.lr-dots{display:flex;gap:6px}.lr-dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.25)}.lr-dots i.on{width:20px;background:var(--or)}
+.lr-son{align-self:center;opacity:.65;font-size:.85rem;padding:8px 14px;border-radius:99px;border:1px dashed rgba(255,255,255,.3)}
+.lr-q{padding:20px}.lr-rep{display:grid;gap:10px;margin-top:12px}
+.lr-rep button{min-height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:1.05rem;text-align:start;padding:10px 14px;cursor:pointer}
+.lr-rep button.ok{background:rgba(90,200,140,.22);border-color:rgba(90,200,140,.6)}.lr-rep button.ko{background:rgba(246,120,100,.2);border-color:rgba(246,120,100,.55)}
+.lr-rep .lr-ar{font-size:2.2rem}
+`;document.head.insertAdjacentHTML("beforeend",`<style>${css}</style>`);})();
+
+const LIRE_NIV=[
+ {n:0,t:"Bienvenue",s:"Pourquoi apprendre, l'imam Nâfi' et Warsh, le respect du Coran"},
+ {n:1,t:"Les lettres",s:"Les 28 lettres, quatre par leçon : forme, nom et prononciation"},
+ {n:2,t:"Les voyelles",s:"Fatha, kasra, damma, soukoun, tanwîn et chadda"},
+ {n:3,t:"Les lettres attachées",s:"Début, milieu et fin de mot"},
+ {n:4,t:"Les prolongations",s:"Alif, wâw et yâ' qui allongent le son"},
+ {n:5,t:"Lire des mots",s:"Lettres solaires et lunaires, hamza, liaison"},
+ {n:6,t:"Lire le Coran",s:"La Fâtiha, puis les petites sourates"},
+ {n:7,t:"Les makhârij",s:"D'où sort chaque lettre : gorge, langue, lèvres, nez"},
+ {n:8,t:"Les règles de Warsh",s:"Ce qui distingue la lecture Warsh"},
+ {n:9,t:"Tajwîd avancé",s:"Noûn sâkin, qalqala, arrêts et reprises"}];
+/* Leçons disponibles (niveau 1) ; les suivantes arrivent progressivement */
+const LIRE_LECONS={"1-1":{niv:1,t:"Leçon 1 · ا ب ت ث",cartes:[
+ {eb:"Avant de commencer",g:"←",h:"L'arabe se lit de droite à gauche",p:["On commence à droite de la ligne et on avance vers la gauche.","Les livres s'ouvrent donc « à l'envers » pour un francophone : la première page est à droite."],ret:"Toujours lire de droite → vers la gauche."},
+ {eb:"Lettre 1",g:"ا",h:"Alif",pr:"Ne se prononce pas seul",p:["L'alif est un trait droit.","Il sert de support à une voyelle (comme un « a » au début d'un mot) ou il allonge le son : « bâ », « tâ »."],piege:"Seul, l'alif ne fait pas de bruit : c'est la voyelle posée sur lui qui donne le son."},
+ {eb:"Lettre 2",g:"ب",h:"Bâ'",pr:"« b » comme dans « bébé »",p:["Une petite barque avec un point en dessous.","Fermez bien les deux lèvres, puis ouvrez-les : « b »."],piege:"Pas de « p » en arabe : on dit toujours « b »."},
+ {eb:"Lettre 3",g:"ت",h:"Tâ'",pr:"« t » léger, comme dans « tapis »",p:["Même barque, mais deux points au-dessus.","Le bout de la langue touche le haut, juste derrière les dents de devant."],piege:"Restez léger : ne gonflez pas le son, sinon on entend une autre lettre (ط)."},
+ {eb:"Lettre 4",g:"ث",h:"Thâ'",pr:"« th » comme le « th » anglais de « think »",p:["Même barque, avec trois points au-dessus.","Sortez un tout petit peu le bout de la langue entre les dents, et soufflez doucement."],piege:"Ne dites pas « s » : la langue doit toucher le bord des dents de devant."},
+ {eb:"Comparer",trio:[["ب","1 point","en dessous"],["ت","2 points","au-dessus"],["ث","3 points","au-dessus"]],h:"Même forme, des points différents",p:["Ces trois lettres ont exactement la même forme.","Seuls les points changent : regardez-les toujours en premier."],ret:"ب = 1 point dessous · ت = 2 points dessus · ث = 3 points dessus."},
+ {eb:"À retenir",g:"ا ب ت ث",h:"Bravo, vous connaissez 4 lettres !",p:["Alif : support ou prolongation.","Bâ' : « b » · Tâ' : « t » · Thâ' : « th »."],ret:"Passez maintenant le petit test : il faut 4 bonnes réponses sur 5."}],
+ test:[
+ {q:"Dans quel sens lit-on l'arabe ?",r:["De gauche à droite","De droite à gauche","De haut en bas"],b:1},
+ {q:"Quelle lettre a un seul point en dessous ?",ar:1,r:["ث","ت","ب"],b:2},
+ {q:"Combien de points a la lettre ت ?",r:["1 point","2 points","3 points"],b:1},
+ {q:"Pour quelle lettre met-on le bout de la langue entre les dents ?",ar:1,r:["ث","ب","ا"],b:0},
+ {q:"Que fait l'alif (ا) quand il vient après une lettre ?",r:["Il allonge le son","Il se prononce « l »","Il ne change rien"],b:0}]}};
+const lireEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-lire")||"{}");}catch(e){return {};}};
+const lireSauve=o=>{try{localStorage.setItem("djm-lire",JSON.stringify(o));}catch(e){}};
+PAGES.lire=()=>{const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok),jours=new Set(Object.values(E).map(v=>v&&v.d)).size;
+ const ouvert=n=>n<=1,lecs=n=>Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n);
+ return `<div class="lr-bg">${entete("t-coran","Apprendre · lecture Warsh","Lire le Coran","Du tout début jusqu'aux makhârij : des leçons courtes et illustrées, un petit test après chaque leçon, un examen pour passer au niveau suivant.","","#jang")}
+ <div class="wrap stack" style="gap:14px">
+  <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>leçons réussies</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>jours d'étude</small></div><div class="lr-glass lr-stat"><b>${faites.length?4*faites.length:0}</b><small>lettres apprises</small></div></div>
+  ${LIRE_NIV.map(v=>{const L=lecs(v.n),f=L.filter(k=>E[k]&&E[k].ok).length,o=ouvert(v.n)&&L.length,h=o?`#lire-${L.find(k=>!(E[k]&&E[k].ok))||L[0]}`:"";
+   return `<${o?"a":"div"} class="lr-glass lr-niv${o?"":" ferme"}"${o?` href="${h}"`:""}><span class="lr-num">${v.n}</span><span style="flex:1;min-width:0"><b>${v.t}</b><small>${v.s}</small>${o?`<span class="lr-bar"><i style="width:${Math.round(f/Math.max(L.length,1)*100)}%"></i></span><small>${f} / ${L.length} leçon${L.length>1?"s":""} réussie${f>1?"s":""} · d'autres leçons arrivent bientôt</small>`:`<small>🔒 Bientôt disponible</small>`}</span>${o?chev():""}</${o?"a":"div"}>`;}).join("")}
+  <p class="note" style="opacity:.7">Le son de chaque lettre, enregistré par un oustaz du Daara, sera ajouté prochainement. Chaque niveau est relu par un oustaz avant d'être publié.</p>
+ </div></div>${pied()}`;};
+let LR_I=0,LR_Q=0,LR_SC=0,LR_ID="";
+function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb">${c.eb}</span>
+ ${c.g?`<div class="lr-grand" lang="ar">${c.g}</div>`:""}
+ ${c.trio?`<div class="lr-trio">${c.trio.map(([a,b,d])=>`<div class="lr-glass"><span class="lr-ar" lang="ar">${a}</span><b class="lr-pts">${b}</b><br><small>${d}</small></div>`).join("")}</div>`:""}
+ <h2 style="margin:0">${c.h}</h2>${c.pr?`<p style="margin:0;font-size:1.1rem">🗣️ <b>${c.pr}</b></p>`:""}
+ ${c.p.map(t=>`<div class="lr-ligne"><span class="ic">•</span><span>${t}</span></div>`).join("")}
+ ${c.piege?`<div class="lr-piege">⚠️ ${c.piege}</div>`:""}${c.ret?`<div class="lr-retenir">⭐ ${c.ret}</div>`:""}
+ ${c.g&&c.g.length===1?`<span class="lr-son">🔊 Son de l'oustaz : bientôt</span>`:""}</div>`;}
+function lireAller(d){const L=LIRE_LECONS[LR_ID];LR_I=Math.max(0,Math.min(L.cartes.length-1,LR_I+d));const z=$("#lrZone");if(z){z.innerHTML=lireCorps();window.scrollTo({top:0,behavior:"smooth"});}}
+function lireCorps(){const L=LIRE_LECONS[LR_ID],n=L.cartes.length,der=LR_I===n-1;
+ return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?`<a class="btn btn-or" href="#lire-${LR_ID}-test">Passer le test</a>`:`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
+function pageLecon(id){const L=LIRE_LECONS[id];if(!L)return PAGES.lire();if(LR_ID!==id){LR_ID=id;LR_I=0;}
+ return `<div class="lr-bg">${entete("t-coran","Niveau "+L.niv+" · Les lettres",L.t,"","","#lire")}<div class="wrap etroit stack" id="lrZone">${lireCorps()}</div></div>${pied()}`;}
+function pageTest(id){const L=LIRE_LECONS[id];if(!L)return PAGES.lire();LR_ID=id;LR_Q=0;LR_SC=0;
+ return `<div class="lr-bg">${entete("t-coran","Test de passage",L.t,"Il faut 4 bonnes réponses sur 5 pour réussir.","","#lire-"+id)}<div class="wrap etroit stack" id="lrTest">${questionLire()}</div></div>${pied()}`;}
+function questionLire(){const T=LIRE_LECONS[LR_ID].test;
+ if(LR_Q>=T.length){const ok=LR_SC>=4,E=lireEtat();if(ok){const d=new Date();E[LR_ID]={ok:1,sc:LR_SC,d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};lireSauve(E);}
+  return `<div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:90px">${ok?"🎉":"💪"}</div><h2 style="margin:0">${ok?"Leçon réussie !":"Encore un petit effort"}</h2><p>${LR_SC} bonne${LR_SC>1?"s":""} réponse${LR_SC>1?"s":""} sur ${T.length}.</p>
+   ${ok?`<a class="btn btn-or" href="#lire">Retour au programme</a>`:`<a class="btn btn-or" href="#lire-${LR_ID}">Revoir la leçon</a><button class="btn btn-doux" type="button" onclick="LR_Q=0;LR_SC=0;$('#lrTest').innerHTML=questionLire()">Refaire le test</button>`}</div>`;}
+ const q=T[LR_Q];return `<div class="lr-glass lr-q"><span class="lr-eb">Question ${LR_Q+1} / ${T.length}</span><h2 style="margin:.4em 0 0">${q.q}</h2>
+ <div class="lr-rep">${q.r.map((r,k)=>`<button type="button" onclick="repLire(this,${k})"><span class="${q.ar?"lr-ar":""}"${q.ar?' lang="ar"':""}>${r}</span></button>`).join("")}</div></div>`;}
+function repLire(b,k){const q=LIRE_LECONS[LR_ID].test[LR_Q],bs=b.parentNode.querySelectorAll("button");bs.forEach(x=>x.disabled=true);
+ if(k===q.b){b.classList.add("ok");LR_SC++;}else{b.classList.add("ko");bs[q.b].classList.add("ok");}
+ setTimeout(()=>{LR_Q++;const z=$("#lrTest");if(z)z.innerHTML=questionLire();},900);}
 </script>
 </body>
 </html>
