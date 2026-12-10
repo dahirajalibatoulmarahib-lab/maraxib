@@ -2865,6 +2865,7 @@ async function afficheJuz(j){
   for(let n=s1;n<=s2;n++){const S=SOURATES[n-1],V=CORAN.s[n-1],F=TRAD&&TRAD.s?TRAD.s[n-1]:null,d=n===s1?a1:1,f=n===s2?a2:S.v;
    h+=(d===1?teteM(n,1):"")+`<div class="sourate-j"><a href="#sourate-${n}"><b>Sourate ${esc(S.nom)}</b><small>N° ${n}${d>1?` · à partir du verset ${d}`:` · ${S.v} versets`}</small></a><span class="cadre cadre-j" lang="ar" dir="rtl"><span class="cd-t">${SOURAT_AR} ${S.ar}</span></span></div>`;
    if(d===1&&n!==1&&n!==9)h+=basmalaW();
+   const BJ=blocsW(n,d,f,F,false);if(BJ!==null){h+=BJ;continue;}
    for(let i=d;i<=f;i++)h+=`<div class="verset" role="button" tabindex="0" aria-label="Écouter le verset ${i}" onclick="lireVerset(${n},${i})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i})">${arV(n,i,V[i-1])}${F&&F[i-1]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i}.</b> ${esc(F[i-1])}</p>`:""}</div>`;}
   el.innerHTML=h;el.classList.toggle("papier",arSeulC);
 }
@@ -2911,10 +2912,10 @@ function lireSourate(n){if(TEST){toast("Récitation disponible à la mise en lig
   lireVerset(n,(n!==9)?0:1);}
 function majRecit(defile){
   const h="#sourate-"+rq.n;if(location.hash!==h)return;
-  document.querySelectorAll("#versets .verset").forEach(v=>v.classList.toggle("actif",v.id==="a"+rq.i));
-  if(defile&&rq.i>0){const v=document.getElementById("a"+rq.i);if(v)v.scrollIntoView({block:"center",behavior:"smooth"});}
+  const B=blocDe(rq.i);document.querySelectorAll("#versets .verset").forEach(v=>v.classList.toggle("actif",v===B));
+  if(defile&&rq.i>0&&B&&!B.dataset.vu){document.querySelectorAll("#versets .verset[data-vu]").forEach(v=>delete v.dataset.vu);B.dataset.vu=1;B.scrollIntoView({block:"center",behavior:"smooth"});}
   const b=$("#ppR");if(b){const j=!R.paused;b.innerHTML=ico(j?"pause":"play",22);b.setAttribute("aria-label",j?"Pause":"Écouter la sourate");}
-  const e=$("#etatR");if(e&&rq.i>=0)e.textContent=rq.i===0?"Basmala":`Verset ${rq.i} sur ${SOURATES[rq.n-1].v}`;
+  const e=$("#etatR");if(e&&rq.i>=0)e.textContent=rq.i===0?"Basmala":B&&B.dataset.w&&WARSH?`Verset ${B.dataset.w} sur ${nbW(rq.n)}`:`Verset ${rq.i} sur ${SOURATES[rq.n-1].v}`;
 }
 R.addEventListener("ended",()=>{const N=SOURATES[rq.n-1].v;if(rq.i<N){lireVerset(rq.n,rq.i+1);gardeC(true);}else{const o=lisPosC();delete o[rq.n];try{localStorage.setItem("djm-pos-coran",JSON.stringify(o));}catch(e){}rq.i=-1;majRecit();}});
 R.addEventListener("timeupdate",()=>gardeC());R.addEventListener("pause",()=>gardeC(true));addEventListener("pagehide",()=>gardeC(true));document.addEventListener("visibilitychange",()=>{if(document.hidden)gardeC(true);});
@@ -2922,6 +2923,12 @@ R.addEventListener("timeupdate",()=>gardeC());R.addEventListener("pause",()=>gar
 let WARSH=null;
 /* Texte Warsh officiel (Complexe Roi Fahd, Mushaf de Médine) placé sur la structure des versets de la traduction et de l'audio */
 const basmalaW=()=>WARSH?`<p class="ar arq basmala ww" lang="ar">${esc(WARSH.basmala)}</p>`:`<p class="ar arq basmala" lang="ar">${esc(CORAN.basmala)}</p>`;
+/* Versets groupés selon la numérotation Warsh : un bloc = un verset Warsh, avec la traduction et l'audio des versets correspondants */
+function blocsW(n,d,f,F,ids){const B=WARSH&&WARSH.v===2&&WARSH.s[n-1];if(!B)return null;
+ return B.filter(b=>b[1].some(h=>h>=d&&h<=f)).map(b=>{const h0=b[1][0],tr=F?b[1].map(h=>F[h-1]).filter(Boolean).join(" "):"";
+  return `<div class="verset"${ids?` id="a${h0}"`:""} data-h="${b[1].join(",")}" data-w="${b[2]}" role="button" tabindex="0" aria-label="Écouter le verset ${b[2]}" onclick="lireVerset(${n},${h0})" onkeydown="if(event.key==='Enter')lireVerset(${n},${h0})"><p class="ar arq ww" lang="ar">${esc(b[0])}</p>${tr?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${b[2]}.</b> ${esc(tr)}</p>`:""}</div>`;}).join("");}
+const nbW=n=>{const B=WARSH.s[n-1];return +String(B[B.length-1][2]).split("-").pop();};
+const blocDe=i=>[...document.querySelectorAll("#versets .verset")].find(v=>v.id==="a"+i||(v.dataset.h||"").split(",").includes(String(i)));
 function arV(n,i,t){const w=WARSH&&WARSH.s[n-1]&&WARSH.s[n-1][i-1];return w?`<p class="ar arq ww" lang="ar">${esc(w)}</p>`:`<p class="ar arq" lang="ar">${esc(t)} ${finV(i)}</p>`;}
 async function chargeCoran(){
   if(!CORAN){const r=await fetch("assets/coran/ar.json");if(!r.ok)throw new Error("coran");CORAN=await r.json();}
@@ -2932,8 +2939,10 @@ async function afficheSourate(n){
   try{await chargeCoran();}catch(e){const el=$("#versets");if(el)el.innerHTML=`<p class="muted" style="padding:24px 0">La sourate n'a pas pu être chargée. Réessayez dans un instant.</p>`;return;}
   if(location.hash!=="#sourate-"+n)return;const el=$("#versets");if(!el)return;setTimeout(()=>{if(rq.n===n)majRecit();},60);
   const V=CORAN.s[n-1],F=TRAD&&TRAD.s?TRAD.s[n-1]:null;
-  setTimeout(()=>{if(cibleVerset){const v=document.getElementById("a"+cibleVerset);cibleVerset=0;if(v){v.scrollIntoView({block:"center"});v.classList.add("actif");}}},50);
-  el.innerHTML=teteM(n)+(n!==9?basmalaW():"")+V.map((t,i)=>`<div class="verset" id="a${i+1}" role="button" tabindex="0" aria-label="Écouter le verset ${i+1}" onclick="lireVerset(${n},${i+1})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i+1})">${arV(n,i+1,t)}${F&&F[i]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i+1}.</b> ${esc(F[i])}</p>`:""}</div>`).join("");
+  setTimeout(()=>{if(cibleVerset){const v=blocDe(cibleVerset);cibleVerset=0;if(v){v.scrollIntoView({block:"center"});v.classList.add("actif");}}},50);
+  const BW=blocsW(n,1,V.length,F,true);
+  el.innerHTML=teteM(n)+(n!==9?basmalaW():"")+(BW!==null?BW:V.map((t,i)=>`<div class="verset" id="a${i+1}" role="button" tabindex="0" aria-label="Écouter le verset ${i+1}" onclick="lireVerset(${n},${i+1})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i+1})">${arV(n,i+1,t)}${F&&F[i]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i+1}.</b> ${esc(F[i])}</p>`:""}</div>`).join(""));
+  if(BW!==null){const nb=nbW(n),eb=document.querySelector(".tete-sour .eyebrow");if(eb)eb.textContent=eb.textContent.replace(/\d+ versets/,nb+" versets");}
   el.classList.toggle("papier",arSeulC);
 }
 function surligne(t){let k=-1;FATIHA.forEach((v,i)=>{if(t>=v.t[0]-.3&&t<=v.t[1]+.6)k=i;});FATIHA.forEach((v,i)=>{const e=document.getElementById("v"+i);if(e)e.classList.toggle("actif",i===k);});
