@@ -2015,7 +2015,11 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 </div>
 <div class="wrap">${blocDuJour()}${blocStats()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
-<div class="wrap">${GROUPES_A.filter(G=>G.k==="serigne-touba"||G.k==="khalifes").map(railArts).join("")}</div>
+<div class="wrap"><section class="dj" aria-labelledby="hiT"><div class="ac-h"><h2 id="hiT">Histoires</h2><a href="#mouridisme">Tout voir</a></div><div class="dj-liste">
+ ${ligneJ("#mouridisme-serigne-touba","assets/histoire/st_portrait.webp","Cheikh Ahmadou Bamba","Serigne Touba : sa vie et son œuvre","50% 12%")}
+ ${ligneJ("#mouridisme-khalifes","assets/khalifes/mountakha_1.webp","Les 8 khalifes de Serigne Touba","De 1927 à aujourd'hui","50% 15%")}
+ ${ligneJ("#mouridisme","assets/histoire/touba_mosquee.webp","L'histoire du mouridisme","Chapitre par chapitre")}
+</div></section></div>
 <div class="wrap section stack" style="padding-top:34px;gap:12px">${blocProgAccueil()}${blocReprise()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("dahira","Rejoindre le Dahira","#rejoindre")}<p class="fr-j">Une communauté vivante, ouverte à tous : formation, khidma, solidarité et fraternité autour de l'héritage de Serigne Touba.</p>
  ${barreL("#rejoindre","Adhésion","Je m'inscris au Dahira")}</div></div>
