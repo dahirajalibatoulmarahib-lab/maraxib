@@ -1506,6 +1506,30 @@ button.tuile{font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;min-he
 .pp-dates b{font-size:.7rem;font-weight:600;color:#fff;letter-spacing:.02em;line-height:1.3}
 .pp-dates b+b{font-size:.78rem;font-weight:700}
 .pp-lieu{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:.8rem;white-space:nowrap}
+
+/* Accueil : annonces en vraies couvertures, lignes « Aujourd'hui », visuels du jour */
+.anv{position:relative;flex:0 0 100%;scroll-snap-align:center;display:block;aspect-ratio:1200/560;overflow:hidden;border-radius:22px;background:#06433F}
+.anv img{display:block;width:100%;height:100%;object-fit:cover}
+.anv-c{position:absolute;right:12px;bottom:12px;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-weight:700;font-size:.76rem;letter-spacing:.02em;box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
+.anv-c.h{top:12px;bottom:auto}
+@media (min-width:900px){.ann-z{max-width:820px;margin-left:auto;margin-right:auto}}
+.dj{padding-top:30px}
+.dj .ac-h{align-items:center;margin-bottom:14px}
+.dj-d{font-size:.8rem;font-weight:500;color:var(--or)}
+.dj-liste{display:flex;flex-direction:column;gap:10px}
+.dj-l{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(243,210,122,.22);color:inherit;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,border-color .2s}
+.dj-l:hover{border-color:rgba(243,210,122,.55)}
+.dj-l:active{transform:scale(.985)}
+.dj-v{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#0B5558;box-shadow:0 0 0 1.5px rgba(243,210,122,.75),0 0 0 4px rgba(243,210,122,.12)}
+.dj-v img{display:block;width:100%;height:100%;object-fit:cover}
+.dj-sep{flex:none;width:1px;height:34px;background:rgba(243,210,122,.35)}
+.dj-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dj-t b{font-size:.98rem;font-weight:600;line-height:1.3}
+.dj-t small{font-size:.78rem;color:rgba(214,236,232,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dj-o{flex:none;display:flex;color:var(--or)}
+.vis-j{position:relative;width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#0E7C72,#04302E);box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.vis-j img{display:block;width:100%;height:100%}
+.vis-ch{color:rgba(255,255,255,.7);font-size:.85rem}
 </style>
 </head>
 <body class="verrou">
@@ -1618,6 +1642,7 @@ const ICONS = {
   agenda:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   compte:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
   oeil:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  ouvre:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   sortie:'<path d="M14 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/>'
 };
 const ico=(k,s=22)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
@@ -1828,15 +1853,10 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
  <nav class="mods-acc" aria-label="Rubriques">${MODS_ACC()}</nav>
  ${blocAnnonces()}
 </div>
-${blocNafilaAccueil()}
-${blocNafilaJour()}
-<div class="wrap section" style="padding-top:34px">${blocVerset()}</div>
-<div class="wrap section" style="padding-top:34px">${blocBayit()}</div>
-<div class="wrap section" style="padding-top:34px">${blocWax()}</div>
+<div class="wrap">${blocDuJour()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
 <div class="wrap">${GROUPES_A.filter(G=>G.k==="serigne-touba"||G.k==="khalifes").map(railArts).join("")}</div>
 <div class="wrap section stack" style="padding-top:34px;gap:12px">${blocProgAccueil()}${blocReprise()}</div>
-<div class="wrap section" style="padding-top:34px">${blocNdigel()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("dahira","Rejoindre le Dahira","#rejoindre")}<p class="fr-j">Une communauté vivante, ouverte à tous : formation, khidma, solidarité et fraternité autour de l'héritage de Serigne Touba.</p>
  ${barreL("#rejoindre","Adhésion","Je m'inscris au Dahira")}</div></div>
 </div>${pied(true)}`;
@@ -1976,10 +1996,125 @@ async function montreImg(o,nom){toast("Préparation de l'image…");const cv=awa
 async function envoieImg(b){if(!IMGP)return;const f=new File([IMGP.blob],IMGP.nom,{type:"image/png"});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}catch(e){if(e&&e.name==="AbortError")return;}enregImg(b);}
 async function enregImg(b){if(!IMGP)return;const u=URL.createObjectURL(IMGP.blob);await telecharger(u,IMGP.nom,b);setTimeout(()=>URL.revokeObjectURL(u),8000);}
-async function partageB(n,b){try{const d=await bayt(n),B=d.b[b],m=xDePart(n),j=bayitDuJour(),duJ=j&&j.n===n&&j.b===b;
- await montreImg({titre:duJ?"BEUYIT DU JOUR":"BEUYIT",ar:B.a,tr:B.tr.join(" · "),fr:B.fr,src:m.x.t+" · Cheikh Ahmadou Bamba"},`beuyit_${m.x.id}_${b+1}.png`);}catch(e){toast("Image impossible à préparer");}}
-async function partageV(s,v){try{await chargeCoranTxt();const j=JOUR[(jourAn()-1)%JOUR.length],duJ=j[0]===s&&j[1]===v,S=SOURATES[s-1];
- await montreImg({titre:duJ?"VERSET DU JOUR":"VERSET DU CORAN",q:true,ar:(duJ?j[2]:CORAN.s[s-1][v-1])+" ۝"+chiffresAr(v),fr:duJ?j[3]:(TRAD?TRAD.s[s-1][v-1]:""),src:`Sourate ${S.nom} · verset ${v}`},`verset_${s}_${v}.png`);}catch(e){toast("Image impossible à préparer");}}
+async function partageB(n,b){try{toast("Préparation du visuel…");const m=xDePart(n);montreCv(await imageBeuyitN(n,b),`beuyit_${m.x.id}_${b+1}.png`,"Partager en image");}catch(e){toast("Image impossible à préparer");}}
+async function partageV(s,v){try{toast("Préparation du visuel…");montreCv(await imageVersetN(s,v),`verset_${s}_${v}.png`,"Partager en image");}catch(e){toast("Image impossible à préparer");}}
+
+/* ===== Accueil : « Aujourd'hui » en lignes compactes ; un toucher ouvre la page complète ===== */
+const ligneJ=(h,img,t,st,pos)=>`<a class="dj-l" href="${h}"><span class="dj-v"><img src="${img}" alt="" loading="lazy"${pos?` style="object-position:${pos}"`:""}></span><span class="dj-sep" aria-hidden="true"></span><span class="dj-t"><b>${t}</b><small>${st}</small></span><span class="dj-o" aria-hidden="true">${ico("ouvre",19)}</span></a>`;
+function blocDuJour(){const j=jourJ(),x=XA.semaine[j],[n,a]=JOUR[(jourAn()-1)%JOUR.length],S=SOURATES[n-1],r=bayitDuJour(),w=waxDuJour(),k=ndigelIdx(),nr=nuitNafila(),d=new Date(aujUTC());
+ return `<section class="dj" aria-labelledby="djT"><div class="ac-h"><h2 id="djT">Aujourd'hui</h2><span class="dj-d">${JOURS_FR[d.getUTCDay()]} ${d.getUTCDate()===1?"1er":d.getUTCDate()} ${MOIS_L[d.getUTCMonth()]}</span></div><div class="dj-liste">
+ ${nr?ligneJ("#nafila-"+nr,"assets/histoire/souhaibou.webp","Nafila de cette nuit",`Ramadan · ${ordN(nr)} nuit · ${NAFILA.nuits[nr-1].rk} rakas`,"50% 14%"):""}
+ ${ligneJ("#nafila-jour-"+j,"assets/histoire/souhaibou.webp","Nafila du jour",`${JOURS_FR[j]} · ${x.jour.rk?x.jour.rk+" rakas · ":""}${esc(x.jour.q.toLowerCase())}`,"50% 14%")}
+ ${ligneJ("#verset-du-jour","assets/icones/coran_chapelet.webp","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`)}
+ ${r?ligneJ("#beuyit-du-jour","assets/kaggu/st_badge.jpg","Beuyit du jour",`${esc(r.x.t)} · beuyit ${r.b+1}`):""}
+ ${w?ligneJ("#parole-du-jour","assets/histoire/cif_portrait.webp","Parole du jour","Mame Cheikh Ibrahima Fall","50% 18%"):""}
+ ${ligneJ("#lettre","assets/icones/femme_priere.webp","Recommandation du jour",`Aux femmes · ${k+1} / 13 · Jawâbu Soxna Penda Diop`)}
+ </div></section>`;}
+
+/* ===== Identité visuelle 2026 : tous les visuels reprennent la structure des visuels « Nafila du jour »
+   (fond vert, mosquée de Touba en filigrane, cadre doré fin, lune + titre + intitulé doré + logo,
+   grande ligne avec pastille dorée, carte blanche, intitulé doré et texte, pied : source et MaraXib) ===== */
+const LUNE_P=new Path2D("M62 8A44 44 0 1 0 92 70 36 36 0 1 1 62 8Z"),ETOILE_P=new Path2D("M74 26l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z");
+const ebJour=()=>{const d=new Date(aujUTC());return "Du jour · "+(d.getUTCDate()===1?"1er":d.getUTCDate())+" "+MOIS_L[d.getUTCMonth()]+" "+d.getUTCFullYear();};
+function lignesAr(c,t,max){const w=[];t.split(/\s+/).filter(Boolean).forEach(m=>{if(/^\u06DD/.test(m)&&w.length)w[w.length-1]+=" "+m;else w.push(m);});const L=[];let l="";for(const m of w){const e=l?l+" "+m:m;if(c.measureText(e).width>max&&l){L.push(l);l=m;}else l=e;}if(l)L.push(l);return L;}
+async function visuelN(o){
+ try{await Promise.all(['700 84px Poppins','500 30px Poppins','400 30px Poppins','italic 400 24px Poppins','56px "Amiri Quran"','56px "KFGQPC Warsh"','34px "KFGQPC Hafs"'].map(f=>document.fonts.load(f)));}catch(e){}
+ const W=1080,H=1350,X=72,CW=W-2*X,KW=CW-80,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const c=cv.getContext("2d"),UI="Poppins,system-ui,sans-serif";
+ const esp=v=>{try{c.letterSpacing=v+"px";}catch(e){}};
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+ /* fond */
+ c.save();c.setTransform(1.2,0,0,1,W*.85,0);let g=c.createRadialGradient(0,0,0,0,0,H*.8);g.addColorStop(0,"#0E7C72");g.addColorStop(.45,"#075049");g.addColorStop(1,"#04302E");c.fillStyle=g;c.fillRect(-W,0,W*2,H);c.restore();
+ try{const m=await chargeImg("assets/histoire/touba_mosquee.webp"),k=Math.max(W/m.width,H/m.height),dw=m.width*k,dh=m.height*k;c.save();c.globalAlpha=.13;c.globalCompositeOperation="luminosity";c.drawImage(m,(W-dw)*.7,0,dw,dh);c.restore();}catch(e){}
+ c.strokeStyle="rgba(243,210,122,.45)";c.lineWidth=2;rr(28,28,W-56,H-56,34);c.stroke();
+ /* en-tête */
+ c.save();c.translate(X,86);c.scale(.86,.86);g=c.createLinearGradient(0,0,100,100);g.addColorStop(0,"#FBE6A6");g.addColorStop(1,"#C9922E");c.fillStyle=g;c.fill(LUNE_P);c.fillStyle="#F6DC8E";c.fill(ETOILE_P);c.restore();
+ c.textAlign="left";c.textBaseline="middle";c.fillStyle="#fff";c.font="700 84px "+UI;esp(-1);c.fillText(o.titre,180,106);esp(0);
+ {const eb=o.eb.toUpperCase(),mx=W-X-118-28-180;let es=25;c.font="500 25px "+UI;esp(4);while(c.measureText(eb).width>mx&&es>16){es--;c.font=`500 ${es}px ${UI}`;}c.fillStyle="#F3D27A";c.fillText(eb,180,174);esp(0);}
+ try{const lg=await chargeImg("assets/logo_dahira.png");c.save();c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=24;c.shadowOffsetY=8;c.beginPath();c.arc(W-X-59,129,59,0,7);c.fillStyle="#fff";c.fill();c.restore();c.save();c.beginPath();c.arc(W-X-59,129,51,0,7);c.clip();c.drawImage(lg,W-X-110,78,102,102);c.restore();}catch(e){}
+ /* grande ligne + pastille dorée */
+ const LB=333;let px=W-X;
+ if(o.pastille){c.font="700 42px "+UI;esp(2);const pw=c.measureText(o.pastille).width+68,py=LB-8-80;px=W-X-pw;g=c.createLinearGradient(0,py,0,py+80);g.addColorStop(0,"#F6DC8E");g.addColorStop(1,"#D4A23C");c.fillStyle=g;rr(px,py,pw,80,16);c.fill();c.fillStyle="#063B38";c.textAlign="center";c.textBaseline="middle";c.fillText(o.pastille,px+pw/2,py+43);esp(0);c.textAlign="left";}
+ c.textBaseline="alphabetic";c.fillStyle="#fff";{let gs=86;for(;gs>40;gs-=2){c.font=`700 ${gs}px ${UI}`;if(c.measureText(o.grand).width<=px-X-30)break;}esp(-1);c.fillText(o.grand,X,LB-16);esp(0);}
+ /* contenu : carte blanche puis texte sous un intitulé doré, mis à l'échelle pour tenir */
+ const POR=o.portrait?await chargeImg(o.portrait).catch(()=>null):null;
+ const T0=LB+34,B0=1186,AV=B0-T0;let P;
+ for(let k=1.45;k>=.5;k-=.03){P=plan(k);if(P.h<=AV)break;}
+ let y=T0+Math.max(0,(AV-P.h)*.4);
+ c.save();c.shadowColor="rgba(0,0,0,.28)";c.shadowBlur=40;c.shadowOffsetY=18;c.fillStyle="#fff";rr(X,y,CW,P.ch,30);c.fill();c.restore();
+ P.carte(y);y+=P.ch;if(P.bas)P.bas(y);
+ /* pied */
+ c.strokeStyle="rgba(255,255,255,.2)";c.lineWidth=1;c.beginPath();c.moveTo(X,1210);c.lineTo(W-X,1210);c.stroke();
+ const qx=W-X-97-26-66;c.textAlign="left";c.textBaseline="middle";
+ o.src.forEach(([k,v],i)=>{const yy=1246+i*31;c.font="400 21px "+UI;c.fillStyle="#BFDAD5";c.fillText(k+" : ",X,yy);const kw=c.measureText(k+" : ").width;c.font="500 21px "+UI;c.fillStyle="#F3D27A";let t=v;while(c.measureText(t).width>qx-X-kw-20&&t.length>4)t=t.slice(0,-2)+"…";c.fillText(t,X+kw,yy);});
+ try{const mx=await chargeImg("assets/logo_maraxib_blanc.png");c.drawImage(mx,W-X-97,1228,97,66);}catch(e){}
+ await dessineQR(c,qx,1228,66);
+ return cv;
+ function plan(k){
+  const lblH=53,pad=16;let ch=pad+lblH,parts=[];
+  if(o.type==="ar"||o.type==="bayit"){
+   const fam=o.type==="ar"?'"Amiri Quran"':'"KFGQPC Warsh"',fa=Math.round(Math.min(o.type==="ar"?72:76,(o.type==="ar"?56:60)*k)),lh=fa*(o.type==="ar"?1.95:1.85);c.font=`${fa}px ${fam}`;c.direction="rtl";
+   let L=[];(o.type==="ar"?[o.ar]:o.ar).forEach(t=>L.push(...lignesAr(c,t,KW)));c.direction="ltr";
+   let TR=[],ft=Math.max(19,Math.round(Math.min(28,24*k)));if(o.tr){c.font=`italic 400 ${ft}px ${UI}`;TR=lignesT(c,o.tr,KW);}
+   const ah=L.length*lh,th=TR.length?8+TR.length*ft*1.45:0;ch+=ah+th+22;
+   parts=[(y)=>{c.font=`${fa}px ${fam}`;c.direction="rtl";c.textAlign="center";c.textBaseline="middle";c.fillStyle="#111";L.forEach((l,i)=>c.fillText(l,W/2,y+lh*(i+.5)));c.direction="ltr";y+=ah;
+    if(TR.length){y+=8;c.font=`italic 400 ${ft}px ${UI}`;c.fillStyle="#5A7672";c.textBaseline="middle";TR.forEach((l,i)=>c.fillText(l,W/2,y+ft*1.45*(i+.5)));}}];
+  }else{
+   const ft=Math.round(Math.min(50,40*k)),lh=ft*1.5;c.font=`500 ${ft}px ${UI}`;const L=[];o.txt.split("\n").forEach(par=>L.push(...lignesT(c,par,KW)));ch+=L.length*lh+24;
+   parts=[(y)=>{c.font=`500 ${ft}px ${UI}`;c.textAlign="left";c.textBaseline="middle";c.fillStyle="#1D2B29";L.forEach((l,i)=>c.fillText(l,X+40,y+lh*(i+.5)));}];
+  }
+  const carte=y0=>{let y=y0+pad;c.font="500 22px "+UI;c.textAlign="left";c.textBaseline="middle";c.fillStyle="#5A7672";c.fillText(o.lbl,X+40,y+14+16);
+   if(o.lblAr){c.font='34px "KFGQPC Hafs","Amiri Quran",serif';c.direction="rtl";c.textAlign="right";c.fillStyle="#0A6E62";c.fillText(o.lblAr,W-X-40,y+14+18);c.direction="ltr";c.textAlign="left";}
+   c.strokeStyle="#E3ECEA";c.lineWidth=1.5;c.beginPath();c.moveTo(X+40,y+lblH);c.lineTo(W-X-40,y+lblH);c.stroke();
+   parts.forEach(f=>f(y+lblH+12));};
+  let h=ch,bas=null;
+  if(o.bas&&o.bas.txt){const fb=Math.max(22,Math.round(Math.min(44,40*k))),lhb=fb*1.45;c.font=`500 ${fb}px ${UI}`;const B=lignesT(c,o.bas.txt,CW);h+=28+33+10+B.length*lhb;
+   bas=y0=>{let y=y0+28;c.font="700 22px "+UI;esp(3);c.textAlign="left";c.textBaseline="middle";c.fillStyle="#F3D27A";c.fillText(o.bas.lbl.toUpperCase(),X,y+16);esp(0);y+=33+10;
+    c.font=`500 ${fb}px ${UI}`;c.fillStyle="#fff";B.forEach((l,i)=>c.fillText(l,X,y+lhb*(i+.5)));};}
+  else if(o.portrait){h+=30+104;bas=y0=>{const y=y0+30,cx=X+52,cy=y+52;
+   if(POR){c.save();c.beginPath();c.arc(cx,cy,52,0,7);c.clip();const s=Math.max(104/POR.width,104/POR.height);c.drawImage(POR,cx-POR.width*s/2,cy-POR.height*s*.36,POR.width*s,POR.height*s);c.restore();}
+   c.strokeStyle="#E9C46A";c.lineWidth=3;c.beginPath();c.arc(cx,cy,52,0,7);c.stroke();
+   c.textAlign="left";c.textBaseline="middle";c.fillStyle="#fff";c.font="700 36px "+UI;c.fillText(o.nom,X+128,y+34);c.fillStyle="#F3D27A";c.font="500 20px "+UI;esp(3);c.fillText(o.qual.toUpperCase(),X+128,y+76);esp(0);};}
+  return {h,ch,carte,bas};}
+}
+async function imageVersetN(s,v){await chargeCoranTxt();const j=JOUR[(jourAn()-1)%JOUR.length],duJ=j[0]===s&&j[1]===v,S=SOURATES[s-1];
+ return visuelN({titre:"Verset",eb:duJ?ebJour():"Le Saint Coran",grand:"Sourate "+S.nom,pastille:"VERSET "+v,type:"ar",lbl:"Le texte arabe",lblAr:SOURAT_AR+" "+S.ar,
+  ar:(duJ?j[2]:CORAN.s[s-1][v-1])+" ۝"+chiffresAr(v),bas:{lbl:"Sa traduction",txt:duJ?j[3]:(TRAD?TRAD.s[s-1][v-1]:"")},src:[["Source","Le Saint Coran (Tanzil)"],["Traduction","Muhammad Hamidullah"]]});}
+async function imageBeuyitN(n,b){const d=await bayt(n),B=d.b[b],m=xDePart(n),j=bayitDuJour(),duJ=j&&j.n===n&&j.b===b;
+ return visuelN({titre:"Beuyit",eb:duJ?ebJour():"Cheikh Ahmadou Bamba",grand:m.x.t,pastille:"BEUYIT "+(b+1),type:"bayit",lbl:"Le texte arabe",ar:B.a,tr:B.tr.join(" · "),
+  bas:{lbl:"Sa traduction",txt:B.fr},src:[["Source",m.x.t+(m.x.p.length>1?" · partie "+m.pi:"")],["Auteur","Cheikh Ahmadou Bamba"]]});}
+async function imageParoleN(i){const w=waxDe(i);if(!w)return null;const duJ=waxDuJour().i===i;
+ const o={titre:"Parole",eb:duJ?ebJour():"Mame Cheikh Ibrahima Fall",grand:"Ah doom,",type:"wo",lbl:"En wolof, telle qu'elle est rapportée",txt:w.t,portrait:"assets/histoire/cif_portrait.webp",nom:"Mame Cheikh Ibrahima Fall",qual:"Disciple de Serigne Touba",
+  src:[["Source","Wakhi Mame Cheikh Ibrahima Fall"],["Auteur","Mame Cheikh Ibrahima Fall"]]};
+ return visuelN(o);}
+function montreCv(cv,nom,titre){IMGP={nom,blob:null};cv.toBlob(b=>{IMGP.blob=b;},"image/png");
+ modale(titre,`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Aperçu du visuel">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);}
+/* pages du jour : le visuel en premier, puis le texte */
+let VISJ=null;
+async function visJ(gen,nom,alt){try{const cv=await gen();const e=$("#visJ");if(!e||!cv)return;VISJ={nom,cv};IMGP={nom,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
+ e.innerHTML=`<img src="${cv.toDataURL("image/jpeg",.92)}" alt="${esc(alt)}">`;e.classList.add("pret");}catch(err){const e=$("#visJ");if(e)e.innerHTML=`<span class="vis-ch">Le visuel n'a pas pu être préparé.</span>`;}}
+const cadreVis=()=>`<div class="vis-j" id="visJ"><span class="vis-ch">Préparation du visuel…</span></div>
+ <div class="row" style="justify-content:center;gap:10px;flex-wrap:nowrap"><button class="btn btn-or" style="min-height:46px;padding:0 18px" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" style="min-height:46px;padding:0 18px" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button></div>`;
+PAGES["verset-du-jour"]=()=>{const [n,a,ar,fr]=JOUR[(jourAn()-1)%JOUR.length],S=SOURATES[n-1],f=n===1?FATIHA[a-1]:null;
+ setTimeout(()=>visJ(()=>imageVersetN(n,a),`verset_du_jour_${n}_${a}.png`,`Verset du jour : sourate ${S.nom}, verset ${a}`),0);
+ return `${entete("t-coran","Aujourd'hui","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`,"","#accueil")}
+ <div class="wrap etroit stack" style="gap:16px">${cadreVis()}
+  <div class="card stack" style="gap:12px"><p class="ar arq ayat-ar" lang="ar" dir="rtl" style="margin:0">${esc(ar)} ۝${chiffresAr(a)}</p><p class="fr-j" style="margin:0">${esc(fr)}</p>
+   <div class="pied-j"><a class="src-j" href="#sourate-${n}" onclick="cibleVerset=${a}">Lire la sourate ${esc(S.nom)} →</a><span class="ic-j">${f?`<button class="ic-b" type="button" data-etat data-lbl="" onclick="jouer(${f.t[0]},${f.t[1]},this)" aria-label="Écouter Al-Hussary">${ico("play",16)}</button>`:""}${etoile("v",n,a)}</span></div></div>
+  <p class="note">Texte arabe : Tanzil (Uthmani). Traduction : Muhammad Hamidullah.</p></div>${pied()}`;};
+PAGES["beuyit-du-jour"]=()=>{const r=bayitDuJour();if(!r)return PAGES.xassidas();
+ setTimeout(()=>{visJ(()=>imageBeuyitN(r.n,r.b),`beuyit_du_jour_${r.x.id}_${r.b+1}.png`,`Beuyit du jour : ${r.x.t}, beuyit ${r.b+1}`);chargeBayit(r);},0);
+ return `${entete("t-coran","Aujourd'hui","Beuyit du jour",`${esc(r.x.t)} · beuyit ${r.b+1}`,"","#accueil")}
+ <div class="wrap etroit stack" style="gap:16px">${cadreVis()}
+  <div class="card stack" style="gap:12px"><div class="stack" style="gap:12px;width:100%" id="bayitCarte"><p class="muted" style="margin:0">…</p></div>
+   <div class="pied-j"><a class="src-j" href="#xassida-${r.x.id}${r.x.p.length>1?"-p"+r.pi:""}">Lire ${esc(r.x.t)} →</a><span class="ic-j">${etoile("b",r.n,r.b)}<a class="ic-b" href="#recherche" aria-label="Rechercher">${ico("loupe",16)}</a></span></div></div></div>${pied()}`;};
+PAGES["parole-du-jour"]=()=>{const w=waxDuJour();if(!w)return PAGES["wax-cif"]();
+ setTimeout(()=>visJ(()=>imageParoleN(w.i),`parole_du_jour_mame_cheikh_${w.i+1}.png`,"Parole du jour de Mame Cheikh Ibrahima Fall"),0);
+ return `${entete("t-dim","Aujourd'hui","Parole du jour","Mame Cheikh Ibrahima Fall","","#accueil")}
+ <div class="wrap etroit stack" style="gap:16px">${cadreVis()}
+  <div class="card stack" style="gap:10px"><b style="color:var(--or)">Ah doom,</b><p style="margin:0;line-height:1.6">${esc(w.t)}</p></div>
+  ${barreL("#wax-cif","Mame Cheikh Ibrahima Fall","Toutes ses paroles")}
+  <p class="note">Source : ${esc(SRC_WAX)}</p></div>${pied()}`;};
 
 /* Paroles de Mame Cheikh Ibrahima Fall : en wolof, recopiées telles quelles (seuls les émojis ont été retirés) */
 const WAX_CIF=["Aduna yeungou ak dal la bakho wayé loumou yeungou yeungou na nguène ko Khar thia dal gua.", "Cheikh ibra neee:diaamoudjilêênne yalla té bayyi thiaakhaane ndakh thiaakhaane mane naa mayé louné bamou dess YALLA", "Bou yawmal khiyamé ko ni yawa mounila doumane waye bouguiénnéma Fall yawa manilén domm mana", "Néna alxurann bamou dadjj ayya bousi nekkk S bamba khamna la takhhhh mou diokkkkk Té mane Ibra fall dieufff na la takhhhh mou dioukhhhhh.....\nNéna Cheikh Bamba fayé nako Alxurannnnnee......", "néna diakhasokk jiguén dio takoull limiy wangni bariwoull( guatt weursagu )gawa déé ) déé dém safar) néé lolou rek lay wangni) wall hiyaazu billah", "Mame chiekh Ibrahim nena.. a dom boy kholl nit di guiss ci môme ak bon. Khamal ne bakha go .", "Aah doom Bismillahi diaam kouy Root feessala guooo nguay tangk di tour fooy dieulem ndokh", "Sama mame chiekh ibrahima fall nèna ahh dome bouniou dèmè ba mouniouk diamono wakh dji dina bari lol wayè nanguen dieuf tè bayi ay wakh ndakh yalla dou fay wax bayi dieuf", "Mam cheikh Ibrahima fall néwona a dome bou niou démé ba thia kanam mak Serigne bamba dina niou am lou niou nakhari si yoonwi té mbatma yé nioukoy ték niou Niko louy mbatma mou ni Domi kilifa gu diangoul tarbiyawoul bayam Fatou mboolo topouko té mom khamoul foum dieum bay yobo", "Né wonna a dome guis na ba mél you sori té topou deureum reka takh", "Ah Doom Kouy def lo amm say mbok dunu si moss say kilifa dunu si moss boy faatu dalay bétt", "Ah Doom ligueyup Serigne Touba kouthie yabal sa Doom dou digué don saa baay", "Né wonna bou niou dé mé ba si kanam nit nie da niouy bayi lima len digeul dem di dieubalou si khalis Ak djigeune ??? Ken dou mam cheikh Ibrahima fall sama waji", "Ah Doom djirime nékkoul si gniak ay wadiour wayé mingui si niak xam-xam ak ay téguine", "MAM CHEIKH NENA, AH DOOM. Xam li yalla wax, xam li yalla be'gga ko geune, te yalla liggeeyal segn'' bamba la beugg.", "A doom bou yalla sokhla diam gni gnak", "NDIGUEUL THIABILA BOU EUPEE D'OÙ OUBI BOU YEESEE D'OÙ OUBI", "Ah doom diang dé bakhna day takh lo guiss kham ko wayé Ku liguéyal SERIGNE TOUBA lo beug amko", "Ah Doome lou liguéye di mayé rousse nako niane yalla", "Doom kouy kholl nit di guis si mom ak bon. Nala leir ni bakhago", "wakh diouromi faratala 1 kham lingaye wakh 2 kham gningaye wakhal 3 kham fingay wakhe' 4 mana wakh 5 gnu wakhlola", "Ahh domm makk Serigne bamba lenlanou dougnou niarre", "Ah dome kou nek si lila ware digha mouthie si lila weurr", "A dome kougniy toudou di toudou serigne bamba ni aduna eupé biiroup djiguéne lala eupé", "Ha dom teguena def ni mane nago liguey té newi beug beug", "Liguéyeul lén serigne bi lo beugg amko lo dougou guéneu si lo ame mou djikk leu", "Liguéy mo gueune djangue, djoxé gueune djouli, manou gueune koor", "Woyof ni xopp tekk si mandou, di deff si nite gni té bagna xare si gnom", "Yonnou serigne bamba wi bougensi diapé dina dem bougénsi diapoul dina dem tégene sédiape mouye demm moumelni yénakaye dokhale guene déssé sakbi", "Mame Cheikh Ibrahima Fall néna yowmal hiyam baye fall yi dinagne djap si karawam yi bamou fés mou withakh lén gnou dougou ardjana mou dora djakar lok sérigne Touba néko naka lay déf ak mourite yi", "Wétt goré wétalikou goré deunou goor sikar", "Ame fit dou meuna khoulo ak hékh waya mingui ci liguéye sa alal bamou léwla nga diokhéko té yalla takh", "Mame Cheikh nèna dabé ndap : kou beugua dap goor yalla yi dèl diokhé gnam", "Dana wakh nane :\nAh dom may souf louway fop tek si sama kaw wayé lou yagg si mane ma déf la ngay souf", "Ah Domme alkhouran wakhi yalla la wayé khasida wakhe ak yalla la", "Ah domme yèwolène thia wagni nèlaw yi dangène teudd ba doyal mame ada ma bame teudd balègu yagk na lolllll", "Ah dome bugnu déme ba euleuk ba koné yawa munéla du mane mane cheikh ibra kunéma mana manila mana nii dome mane cheikh ibra suff duma lekk luma mell fii nonu lay mell fé diarama sama Mame", "Am xel nekul ci Bari wax waye ligueyal sa bamel", "Ah dome diamano gou serigne bamba newoul Ibra fall newoufa ndaw jamano gou bari goumba ak gana", "Aaa dome manne beugouma aldiana ragalouma sawara serigne bamba la beugue foumou nek ma fékeukofa", "Cheikh Ibra nénna wa allakhira nignouma khamé boumako wa souff khaméwonn nonou lougnou liguey diokhma", "Mame cheikh mo wakhon a dome fril ma ba sin mim wadji né teck Mame ch néko. Ba: bayi loubon , Sin :sakhsi ndigual , Mim: mouthie adina ak alakhira", "Kou âme nama guërëme kou niakke nama kharame\nLi lepp mana", "Ah doom da guén di diamou yalla nioune niouy outt yalla", "A dom yaaram mbay,ku doxul ba giis bukki buy waccu mbaa nga giis xelum tân muy teey lottu nga ci xam ma man Yibrë Faal", "ah dome yoonu SERIGNE BAMBA wii dioub na hothieu, tall-li na niay-yeu seuss na reukk!! kone ku sobou té eggo yaa dohoul, ku réeur yaa diaddeu", "Chekh ibreu fall neena liguéyou Serigne Touba kousi yonii sap talibe bou diké done sap Serigne", "Ah dom tourou Serigne bamba si nopp mon dakh léme si guémign", "Wa saint -Louis dano nieuw niko cheikh sa diné dji khébou na diné diou amoul diouli cheikh khébou n'a Mouni yénama khép wayé l'islam khébouma louma am diox diine luma diour diox diine", "Déguna si Béne mak mouné mame cheikhe néna. Ndaw dafa wara yor djikoy tane,tane yakamtiwoul dara", "Ah dom magg serigne bamba fan andé d'où fiih", "Mame cheikh Ibra fall néna gninwouma kou tambali wayé kouyéguali là gnin yalla nagnou", "A dom ma kham léwon nakala ba niep kham nakala té souma dokhone ba dadiél daw kat mouni si bok dinako khamal nakala kou am nama guerem kou niank nama khalab lép mana", "AH DOOM DÈRÈTT DIOU TIILIMM NDOKH MEUNOUKO RAXASS NIAKALL SHEIXX BAMBA MOKOYY RAXASS", "À dom , mboke bou amone solo kone ndox dou togue jëne , gatax dou xambe dougoup , déguo rek mo am solo.", "Mame Cheikh ibrahima Fall néna keurouk adina manés na lali pékhé aki tappalé bamou diak wayé keurouk allahira kénn mounta lali pékhé aki tappalé bamou diak", "Lou way am bakok mom lo am bokoukok diam Yi", "Ahhh Domm Dieumi jamono Boléne defoul nii mane diguéne Sonou (Make gnii Niko Lo deff Fall mouniléne) Dama Naguo Liguéye Loll Té néwii Beug Beug", "Ah doom xolënma déé man souff douma lékk noma méll fii lay méll fééé kounima yawa manilla man la", "Ah dom waitt goré.waitalikou gore. Sentou fou sori . namfa lou bari...del fass lodul fécci tay diayanté lo meunn", "Ah doom\nNiom daniouy topou Yàlla yén naguéni wout Yàlla kouy topou Yàlla nagay Djouli, woor, naat asaka, dém maaka wayé kouy wout yalla sa baakan sa ndiabot ak sa aalal lagn la lathie\nKou topou Yàlla, yalla Yeureum leu wayé Kou wout yalla, yalla gëreum leu\nTé kou yalla Yeureum Gua dougou aldjana wayé Kou yalla gëreum dangay dougalaté aldjana"];
@@ -2034,7 +2169,7 @@ async function imageWax(i){const w=waxDe(i);if(!w)return null;
  c.fillStyle="rgba(255,255,255,.65)";c.font="400 21px "+UI;c.textAlign="center";c.fillText("Dahira Jalibatoul Marahib · Touba Pikine · MaraXib Digital",W/2,H-48);
  await dessineQR(c,W-206,1212,96,"Installer l'appli");
  return cv;}
-async function partageWax(i){try{toast("Préparation du visuel…");const cv=await imageWax(i);if(!cv)return;IMGP={nom:`wax_mame_cheikh_${i+1}.png`,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
+async function partageWax(i){try{toast("Préparation du visuel…");const cv=await imageParoleN(i);if(!cv)return;IMGP={nom:`wax_mame_cheikh_${i+1}.png`,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  modale("Wax Mame Cheikh",`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Visuel de la parole de Mame Cheikh Ibrahima Fall">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);}catch(e){toast("Visuel impossible à préparer");}}
 
 /* ===== Reprendre ma lecture (xassidas et sourates) ===== */
@@ -3037,17 +3172,17 @@ function blocEphem(){const L=ephem(),auj=L.filter(x=>x.j===0),x=auj[0]||L[0],[m,
 
 /* Annonces : bandeau qui défile (événement phare, prochain rendez-vous, Ziar, nafila, historique) */
 const LQ=()=>Date.parse(RAMADAN.debut+"T00:00:00Z")+25*864e5; /* soir de la nuit du 27e Ramadan */
+/* Couvertures prêtes pour les prochains Dahiras (tools/annonces.py) ; sinon couverture générique avec la date */
+const DAHIRA_COUV=["2026-12-13","2026-12-20"];
 function annonces(){const L=[],t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5);
- const tq=LQ(),jq=jd(tq);
- if(jq>=0)L.push({eb:"Notre événement phare",t:"Laylatoul Qadr 1448",s:"La nuit du destin, à Pikine · nuit du 27e Ramadan"+(RAMADAN.confirme?"":" (date à confirmer)"),img:"assets/dahira/femmes/f6.webp",pos:"50% 30%",m:jq===0?["Ce soir",""]:jq<=60?["J-"+jq,""]:[new Date(tq).getUTCDate(),MOIS_C[new Date(tq).getUTCMonth()]],h:"#laylatoul-qadr",or:1});
- const n=nuitNafila();if(n)L.push({eb:"Ramadan · cette nuit",t:"Nafila de la "+ordN(n)+" nuit",s:NAFILA.nuits[n-1].rk+" rakas · Serigne Souhaïbou Mbacké",img:"assets/histoire/souhaibou.webp",pos:"50% 12%",m:[n,"nuit"],h:"#nafila-"+n});
- const r=rdv();if(r&&r.iso){const d=new Date(r.iso+"T00:00:00Z");L.push({eb:r.quand+" · Dahira",t:r.titre||"Dahira du dimanche",s:(r.lieu||"Lieu annoncé dans la semaine")+(r.heure?" · "+r.heure:""),img:"assets/dahira/photos/kurel_chant.webp",pos:"50% 35%",m:[d.getUTCDate(),MOIS_C[d.getUTCMonth()]],h:"#calendrier"});}
- const jz=ziarJ();if(jz>=0)L.push({eb:"Grande Ziar 2026",t:"Touba Darou Minam",s:"Samedi 26 décembre · auprès du Khalife Général des Mourides",img:"assets/histoire/touba_mosquee.webp",pos:"50% 30%",m:[jz?"J-"+jz:"Jour J",""],h:"#ziar"});
- const x=ephem()[0];L.push({eb:(x.j===0?"Aujourd'hui":x.j===1?"Demain":"Dans "+x.j+" jours")+" · Historique",t:x.e[3],s:"Il y a "+x.ans+" ans, le "+(x.e[1]===1?"1er":x.e[1])+" "+MOIS_L[x.e[0]-1]+" "+x.e[2],img:PH_EPH[x.e[4]],pos:"50% 20%",m:[x.e[1],MOIS_C[x.e[0]-1]],h:x.e[5]});
+ const jz=ziarJ();if(jz>=0)L.push({c:"assets/annonces/ziar.webp",alt:"Grande Ziar 2026, samedi 26 décembre à Touba Darou Minam, auprès du Khalife Général des Mourides",chip:jz?"J-"+jz:"Jour J",cp:"h",h:"#ziar"});
+ const n=nuitNafila();if(n)L.push({c:"assets/annonces/nafila_ramadan.webp",alt:"Nafila du Ramadan, "+ordN(n)+" nuit",chip:ordN(n)+" nuit",h:"#nafila-"+n});
+ const r=rdv();if(r&&r.iso&&!(r.lien==="#ziar"&&jz>=0)){const pret=DAHIRA_COUV.includes(r.iso),d=new Date(r.iso+"T00:00:00Z");
+  L.push({c:pret?`assets/annonces/dahira_${r.iso}.webp`:"assets/annonces/dahira.webp",alt:(r.titre||"Dahira du dimanche")+", "+r.date+(r.lieu?", "+r.lieu:""),chip:pret?r.quand:r.quand+" · "+d.getUTCDate()+" "+MOIS_C[d.getUTCMonth()],h:r.lien||"#calendrier"});}
+ const tq=LQ(),jq=jd(tq);if(jq>=0)L.push({c:"assets/annonces/laylatoul_qadr.webp",alt:"Laylatoul Qadr 1448, la nuit du destin, à Pikine",chip:jq===0?"Ce soir":jq<=60?"J-"+jq:MOIS_L[new Date(tq).getUTCMonth()]+" "+new Date(tq).getUTCFullYear()+(RAMADAN.confirme?"":" (à confirmer)"),h:"#laylatoul-qadr"});
+ const x=ephem()[0];L.push({c:`assets/annonces/hist_${EPH.indexOf(x.e)}.webp`,alt:(x.e[1]===1?"1er":x.e[1])+" "+MOIS_L[x.e[0]-1]+" "+x.e[2]+" : "+x.e[3],chip:x.j===0?"Aujourd'hui":x.j===1?"Demain":"Dans "+x.j+" jours",h:x.e[5]});
  return L;}
-const blocAnnonces=()=>{const L=annonces();return `<div class="ann-z"><div class="ann" id="ann" aria-roledescription="carrousel" aria-label="Annonces">${L.map((a,i)=>`<a class="an${a.or?" an-or":""}" href="${a.h}" aria-label="${esc(a.t)}"><img class="an-ph" src="${a.img}" alt="" loading="${i?"lazy":"eager"}" style="object-position:${a.pos}"><span class="an-g"></span>
- <span class="an-c"><span class="an-eb">${esc(a.eb)}</span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span>
- <span class="an-m"><b>${a.m[0]}</b>${a.m[1]?`<small>${a.m[1]}</small>`:""}</span></a>`).join("")}</div>
+const blocAnnonces=()=>{const L=annonces();return `<div class="ann-z"><div class="ann" id="ann" aria-roledescription="carrousel" aria-label="Annonces">${L.map((a,i)=>`<a class="anv" href="${a.h}"><img src="${a.c}" alt="${esc(a.alt)}" width="1200" height="560" loading="${i?"lazy":"eager"}" decoding="async">${a.chip?`<span class="anv-c${a.cp==="h"?" h":""}">${esc(a.chip)}</span>`:""}</a>`).join("")}</div>
  <div class="ann-pts" aria-hidden="true">${L.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;};
 let annPause=0;
 setInterval(()=>{const a=$("#ann");if(!a||Date.now()<annPause||document.hidden)return;const w=a.clientWidth,n=a.children.length,i=Math.round(a.scrollLeft/w);a.scrollTo({left:((i+1)%n)*w,behavior:"smooth"});},5500);
