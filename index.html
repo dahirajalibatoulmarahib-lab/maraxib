@@ -3697,7 +3697,7 @@ function pageListe(k){
 /* Navigation */
 let GARDE=false;
 function ici(){GARDE=true;route();}
-/* Coran Daaray Kamil : le mushaf page par page (pages numérisées, un fichier par juz, gardé hors connexion après la 1re lecture) */
+/* Coran Kamil Darou Minam : le mushaf page par page (pages numérisées, un fichier par juz, gardé hors connexion après la 1re lecture) */
 const MUSHAF_N={"1":33,"2":31,"3":31,"4":30,"5":32,"6":31,"7":32,"8":31,"9":31,"10":31,"11":33,"12":33,"13":33,"14":32,"15":33,"16":33,"17":31,"18":32,"19":33,"20":32,"21":33,"23":33,"24":31,"25":33,"26":33,"27":33,"28":33,"29":33,"30":37};
 const MUSHAF_SRC=()=>(/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+"assets/mushaf/";
 const posMushaf=()=>{try{return JSON.parse(localStorage.getItem("djm-mushaf")||"null");}catch(e){return null;}};
@@ -3714,8 +3714,8 @@ async function chargeMushaf(j,prog){const fic=`j${String(j).padStart(2,"0")}.bin
  while(o+12<=buf.byteLength){const n=v.getUint32(o+4,true)+8;urls.push(URL.createObjectURL(new Blob([buf.slice(o,o+n)],{type:"image/webp"})));o+=n;}
  return urls;}
 const tuileMushaf=j=>{const n=MUSHAF_N[j];const mots=motsJuz(j);return n?`<a class="mu-t" href="#mushaf-${j}"><b>${j}</b>${mots?`<span class="mu-ar" lang="ar" dir="rtl">${mots}</span>`:""}<small>${n} pages</small></a>`:`<span class="mu-t mu-off"><b>${j}</b><small>Bientôt</small></span>`;};
-function carteMushaf(){const p=posMushaf();return `<a class="mu-carte" href="#${p?"mushaf-"+p.j:"mushaf"}"><span class="pic">${ico("livre",22)}</span><span class="mid"><b>Coran Daaray Kamil</b><small>${p?`Reprendre · juz ${p.j}, page ${p.p}`:"Le mushaf, page par page"}</small></span>${chev()}</a>`;}
-PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim","Kaggu · Coran","Coran Daaray Kamil","Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
+function carteMushaf(){const p=posMushaf();return `<a class="mu-carte" href="#${p?"mushaf-"+p.j:"mushaf"}"><span class="pic">${ico("livre",22)}</span><span class="mid"><b>Coran Kamil Darou Minam</b><small>${p?`Reprendre · juz ${p.j}, page ${p.p}`:"Le mushaf, page par page"}</small></span>${chev()}</a>`;}
+PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim","Kaggu · Coran","Coran Kamil Darou Minam","Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
  <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#mushaf-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>Juz ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
  <div class="mu-grille">${Array.from({length:30},(_,i)=>tuileMushaf(i+1)).join("")}</div>
  <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com</p></div>${pied()}`;};
@@ -3761,7 +3761,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   if(/^mushaf-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
-  const titres={mushaf:"Coran Daaray Kamil",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
+  const titres={mushaf:"Coran Kamil Darou Minam",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",actualite:"Actualité",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page])+" · ")+"Dahira Jalibatoul Marahib";
 }
 /* Compte membre : connexion avec le numéro de téléphone et le n° de carte (Firebase Authentication).
