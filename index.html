@@ -1837,6 +1837,31 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rep-dt b{font-size:1.2rem;line-height:1;color:#F3D27A}.rep-dt small{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .rep-dm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rep-dm small{font-size:.7rem;opacity:.7}.rep-dm b{font-size:.95rem}.rep-dm em{font-style:normal;font-size:.72rem;color:#F3D27A}
 .rep-d.fait .rep-dm em{color:#9FE3C1}
+
+/* ===== Schéma unique d'explication : la frise (ligne dorée + points), comme « Les grandes dates » ===== */
+.frise-n{counter-reset:fr}
+.frise-n>li{counter-increment:fr}
+.frise-n>li::before{content:counter(fr);width:20px;height:20px;left:-29px;top:1px;display:grid;place-items:center;font:700 .66rem/1 var(--f-ui);color:#203F3D}
+.frise li:last-child{padding-bottom:2px}
+.frise p{color:var(--b2)}
+.bk-sch{margin:0 0 16px;padding:14px 16px 12px 18px;border-radius:18px;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb)}
+.bk-sch-t{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+.bk-sch .frise{margin-left:8px}
+.bk-sch .frise b{color:#F5F8F6;font-size:.95rem;font-weight:600}
+.bk-sch-n{margin:6px 0 0;font-size:.78rem;color:var(--b2)}
+.lst-jn ol,.lst-jn ul,ol.liste-m,ul.liste-m,ol.lettre-l,ol.etapes{list-style:none!important;margin:2px 0 12px 8px!important;padding:0 0 0 18px!important;border-left:2px solid rgba(214,168,72,.45);display:block!important}
+.lst-jn ol,ol.liste-m,ol.lettre-l,ol.etapes{counter-reset:fr}
+.lst-jn li,.liste-m>li,.lettre-l>li,.etapes>li{position:relative;padding:0 0 12px 14px;margin:0}
+.lst-jn li:last-child,.liste-m>li:last-child,.lettre-l>li:last-child,.etapes>li:last-child{padding-bottom:2px}
+.lst-jn li::marker,.liste-m>li::marker,.lettre-l>li::marker,.etapes>li::marker{content:none}
+.lst-jn ul>li::before,ul.liste-m>li::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px var(--nuit)}
+.lst-jn ol>li,ol.liste-m>li,ol.lettre-l>li,ol.etapes>li{counter-increment:fr}
+.lst-jn ol>li::before,ol.liste-m>li::before,ol.lettre-l>li::before,ol.etapes>li::before{content:counter(fr);position:absolute;left:-29px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px var(--nuit);display:grid;place-items:center;font:700 .66rem/1 var(--f-ui);color:#203F3D}
+.texte-jn .lst-jn{border-left:1px solid var(--vb)!important}
+.lettre-l li.auj{background:rgba(236,196,98,.1);border:1px solid rgba(236,196,98,.45);border-radius:14px;padding:10px 12px 10px 14px;margin:0 0 10px}
+.lettre-l li.auj::before{top:12px}
+.lettre-l .wo-l,.wo-l{color:rgba(255,255,255,.75)}
+.lettre-l .fr-l+.wo-l{border-top-color:rgba(236,196,98,.35)}
 </style>
 </head>
 <body class="verrou">
@@ -2901,14 +2926,14 @@ PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"H
  <p class="note" style="margin-top:16px">Horaires publiés chaque semaine par le Dahira. La date hégirienne est calculée et peut varier d'un jour selon l'observation de la lune.</p></div>${pied()}`;};
 
 /* Téere Xam-xam yi : les livres de science, en bibliothèque. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
-const TEERE=[{h:"#jang-jawhar",fr:"Jawharu Nafis",sous:"Le joyau précieux",c:"#5a1a1a",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:""},
+const TEERE=[{h:"#jang-jawhar",fr:"Jawharu Nafis",sous:"Le joyau précieux",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:""},
  {h:"#jang-sighar",fr:"Tazawwud as-Sighâr",sous:"Le viatique des adolescents",c:"#123A2A",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"تَزَوُّدُ الصِّغَارِ"},
- {h:"#jang-shubban",fr:"Tazawwud ash-Shubbân",sous:"Le viatique de la jeunesse",c:"#14213D",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"تَزَوُّدُ الشُّبَّانِ",f:"sepia(.55)"},
- {h:"#xassida-kun-katiman",fr:"Kun Katiman",sous:"Xassida · science et conduite",c:"#3b2412",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"@kun-katiman",f:"sepia(.8) contrast(1.1)"},
+ {h:"#jang-shubban",fr:"Tazawwud ash-Shubbân",sous:"Le viatique de la jeunesse",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"تَزَوُّدُ الشُّبَّانِ",f:"sepia(.55)"},
+ {h:"#xassida-kun-katiman",fr:"Kun Katiman",sous:"Xassida · science et conduite",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"@kun-katiman",f:"sepia(.8) contrast(1.1)"},
  {h:"#sifaat",fr:"Sifaatu Saadiqil Murid",sous:"Les caractéristiques du Mouride Sadiq",c:"#0f3d3a",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",img:"assets/jang/sifaat/titre_ar.png",f:"sepia(.4)"},
  {h:"#xurratul-ayni",fr:"Xurratul Ayni",sous:"Serigne Souhaïbou Mbacké · Conseil à un ami",c:"#063B38",ph:"assets/histoire/souhaibou.webp",pos:"50% 12%",ar:""},
  {h:"#nafila",fr:"Nafila du Ramadan",sous:"Serigne Souhaïbou Mbacké · 30 nuits",c:"#063B38",ph:"assets/histoire/souhaibou.webp",pos:"50% 12%",ar:""},
- {h:"#lettre",fr:"Jawâbu Soxna Penda Diop",sous:"Recommandations aux femmes",c:"#2E1530",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",img:"assets/lettre/titre_ar.png",f:"grayscale(1) contrast(1.15)"}];
+ {h:"#lettre",fr:"Jawâbu Soxna Penda Diop",sous:"Recommandations aux femmes",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",img:"assets/lettre/titre_ar.png",f:"grayscale(1) contrast(1.15)"}];
 /* Sifaatu Saadiqil Murid : explication française et wolof reçue (publication de Keur Badiane Maï, Touba, 1er février 2021) */
 const SIFAAT={intro_fr:"À travers ce poème, Cheikh Ahmadou Bamba définit les quatre conditions pour être Mouride Sadikh (véridique). Les caractéristiques de l'aspirant véridique sont au nombre de quatre (4).",
  intro_wo:"Meeloy dëgg dëggi murit ci gàttal ñeent lañu yoo xamne waay na leen ngir raggal aw waru.",
@@ -3924,6 +3949,53 @@ function luBK(id,k,b){const c=cleBK(id,k);JNF[c]=!JNF[c];if(!JNF[c])delete JNF[c
  const L=lecBK(id),n=L.filter((_,i)=>faitBK(id,i+1)).length,p=$("#bkProg");if(p)p.style.width=Math.round(n/L.length*100)+"%";const t=$("#bkProgT");if(t)t.textContent=`${n} / ${L.length} leçons lues`;}
 const somBK=id=>{let i=0;return BK[id].modules.map(m=>`<div class="bk-som-ch"><small>${esc(m.st||"")}</small><b>${esc(m.t)}</b></div>${m.l.map(l=>{i++;return `<button type="button" class="bk-som-l" onclick="allerLec(${i})"><span>${i}</span>${esc(l.t)}</button>`;}).join("")}`).join("");};
 function ouvrirSomBK(id){modale("Sommaire",`<div class="bk-som-in bk-som-m">${somBK(id)}</div>`);}
+/* Schémas des Téere Xam-xam : la même frise que « Les grandes dates » de Serigne Touba, pour les obligations et les listes.
+   Chaque élément est repris du texte de la leçon, dans son ordre (n:1 = numéroté). */
+const PRIERE15=[["L'intention"],["Le takbîr d'entrée","« Allâhu akbar », la formule de sacralisation"],["Rester debout pendant ce takbîr"],["Réciter la Fâtiha"],["Rester debout pendant la Fâtiha"],["L'inclinaison (rukû')"],["Se redresser après l'inclinaison"],["La prosternation"],["Se redresser après la prosternation"],["L'intention de suivre l'imam","Pour celui qui prie derrière un imam, au début de la prière"],["Respecter l'ordre des actes"],["Marquer les temps de calme"],["L'équilibre"],["Le salut final","« Assalâmu alaykum »"],["Être assis pendant le salut final"]];
+const PRIERE18=[["L'iqâma","Le second appel, juste avant la prière"],["La sourate après la Fâtiha"],["Rester debout pendant cette sourate"],["Réciter à voix haute ou à voix basse","Chacune là où elle convient"],["Tous les takbîr, sauf le premier"],["Les deux tashahhud","Avec la prière sur le Prophète ﷺ dans le second"],["Être assis pour le premier et le second tashahhud"],["Prolonger un peu le calme dans chaque posture"],["Rester un instant assis après le salut final"],["Prononcer le salut final à voix audible"],["Rendre le salut à l'imam, ou à celui qui l'a donné"],["Se taire derrière l'imam quand il récite à voix haute"],["La sutra devant soi","Pour celui qui prie seul et pour l'imam ; celui qui suit l'imam s'en passe"]];
+const TAYAMMUM8=[["L'intention"],["Une terre pure (sa'îd)"],["Enchaîner sans interruption"],["La première frappe des paumes sur la terre"],["Passer les paumes sur le visage"],["Essuyer les mains jusqu'aux poignets"],["Le faire juste avant la prière"],["Le faire dans l'heure de la prière","Jamais avant"]];
+const TAYAMMUM3=[["Respecter l'ordre"],["Frapper une seconde fois la terre avec les paumes"],["Essuyer les avant-bras, des poignets aux coudes"]];
+const GHUSL_S4=[["Se laver les mains au début","Comme dans l'ablution"],["Se rincer la bouche"],["Aspirer l'eau par le nez"],["Nettoyer l'intérieur des oreilles"]];
+const JEUNE=[{t:"Les 2 obligations",n:1,l:[["L'intention de jeûner"],["S'abstenir de tout ce qui rompt le jeûne"]]},{t:"Les 3 actes traditionnels",n:1,l:[["Rompre le jeûne dès le coucher du soleil"],["Retarder le plus possible le repas de l'aube (suhûr)"],["Préserver sa langue du bavardage"]]}];
+const ZAKAT=[{t:"Les 4 obligations",n:1,l:[["L'intention"],["L'échéance","Une année écoulée"],["Le minimum imposable atteint"],["Le non-transfert de la donation"]]},{t:"Les 3 bons usages",n:1,l:[["La donner de bon gré"],["La prélever sur la qualité moyenne du bien"],["La donner discrètement","Loin des regards, par crainte de l'ostentation"]]}];
+const HAJJ4=[["L'intention (ihrâm)"],["Le tour de la Kaaba","Tawâf al-ifâda"],["La course entre Safâ et Marwa"],["La station à Arafat"]];
+const HAJJ12=[{t:"À l'ihrâm",n:1,l:[["Le grand bain avant l'ihrâm"],["Quitter tout vêtement cousu"],["Porter le pagne, le manteau et les sandales"],["La talbiya"]]},{t:"Pendant le tour de la Kaaba",n:1,l:[["La marche"],["Embrasser la pierre noire","Avec la bouche, ou en la touchant de la main"],["Le pas rapide des hommes (raml)","Les trois premiers tours"],["Les invocations"]]},{t:"Pendant la course entre Safâ et Marwa",n:1,l:[["Embrasser à nouveau la pierre noire","En quittant la Mosquée sacrée pour Safâ"],["Monter sur Safâ et sur Marwa"],["Accélérer le pas (hommes) à Batn al-Masîl"],["Les invocations sur les deux collines","Sans limite fixée"]]}];
+const PILIERS5=[["Le dhikr","La mention du nom de Dieu"],["La prière"],["Le jeûne"],["Le pèlerinage"],["L'aumône légale (zakât)"]];
+const BK_SCH={
+ sighar:{
+  "Les parties de la religion et les attributs de Dieu":[{t:"Les trois parties de la religion",n:1,l:[["La foi (Imân)"],["Les pratiques (Islâm)"],["La perfection spirituelle (Ihsân)"]]}],
+  "Les pratiques cultuelles":[{t:"Les cinq pratiques, toutes obligatoires",n:1,l:PILIERS5}],
+  "Les actes obligatoires de la prière":[{t:"Les 15 actes obligatoires de la prière",n:1,l:PRIERE15}],
+  "Les actes traditionnels de la prière":[{t:"Les actes traditionnels de la prière",l:PRIERE18}],
+  "Les actes obligatoires de la purification majeure":[{t:"Les 5 obligations du grand bain",n:1,l:[["L'intention, au début"],["Frotter en lavant"],["Enchaîner sans interruption"],["Frictionner les cheveux"],["Faire passer l'eau sous les tresses","Pour qui en porte"]]}],
+  "Les actes traditionnels de la purification majeure":[{t:"Les 4 actes traditionnels du grand bain",n:1,l:GHUSL_S4}],
+  "Les actes obligatoires du tayammum":[{t:"Les 8 obligations du tayammum",n:1,l:TAYAMMUM8}],
+  "Les actes traditionnels du tayammum":[{t:"Les 3 actes traditionnels du tayammum",n:1,l:TAYAMMUM3}],
+  "Le jeûne":JEUNE,
+  "L'aumône légale":ZAKAT,
+  "Le pèlerinage":[{t:"Les 4 obligations du pèlerinage",n:1,l:HAJJ4}],
+  "Les actes traditionnels du pèlerinage":HAJJ12},
+ shubban:{
+  "Les parties de la religion":[{t:"La foi, c'est croire…",n:1,l:[["En Dieu"],["En Ses anges"],["En Ses livres révélés"],["Au Jour dernier"],["En Ses envoyés"],["Au décret divin","Pour le bien comme pour le mal"]]}],
+  "Introduction à la jurisprudence":[{t:"L'Islâm",n:1,l:PILIERS5}],
+  "Les actes obligatoires de l'ablution":[{t:"Les 7 obligations de l'ablution",n:1,l:[["L'intention"],["Laver le visage"],["Laver les avant-bras"],["Enchaîner sans interruption"],["Frotter"],["Passer les mains mouillées sur la tête"],["Laver les pieds"]]}],
+  "Les actes traditionnels de l'ablution":[{t:"Les 7 actes traditionnels de l'ablution",n:1,l:[["Se laver les mains"],["Se rincer la bouche"],["Aspirer l'eau par le nez"],["Nettoyer les oreilles"],["Rejeter l'eau des narines"],["Repasser les mains sur la tête, en sens inverse"],["Respecter l'ordre des actes"]]},{t:"L'ablution complète, pas à pas",n:1,l:[["Laver les mains jusqu'aux poignets","En formulant l'intention"],["Se rincer la bouche trois fois","En se frottant les dents"],["Aspirer et rejeter l'eau par le nez, trois fois"],["Laver le visage trois fois"],["Laver les avant-bras trois fois chacun"],["Passer les mains mouillées sur la tête","Aller et retour"],["Nettoyer les oreilles","En reprenant de l'eau"],["Laver les pieds","En passant l'eau entre les orteils"]]}],
+  "Les actes obligatoires du grand bain":[{t:"Les 4 obligations du grand bain",n:1,l:[["L'intention, au début"],["Enchaîner sans interruption"],["Frotter en lavant"],["Frictionner les cheveux","Et faire passer l'eau sous les tresses"]]}],
+  "Les actes traditionnels du grand bain":[{t:"Les 4 actes traditionnels du grand bain",n:1,l:GHUSL_S4},{t:"Le grand bain complet, pas à pas",n:1,l:[["Se laver les mains trois fois, jusqu'aux poignets"],["Laver les parties du corps souillées"],["Se rincer la bouche, aspirer l'eau par le nez…","Jusqu'à la fin de l'ablution, un lavage par membre"],["Frictionner les cheveux à la racine","De la nuque vers le front, puis laver la tête par trois aspersions"],["Laver l'oreille droite, puis la gauche, puis la nuque"],["Laver le côté droit jusqu'au genou, puis le côté gauche"],["Laver la jambe droite jusqu'à la cheville, puis la gauche"],["Laver le dos, puis finir par le ventre et la poitrine"]]}],
+  "Complément":[{t:"Cinq gestes à éviter pendant l'ablution",n:1,l:[["Frapper le visage avec l'eau"],["Dire « Allâhu akbar » en lavant le visage"],["Prononcer la shahâda à ce moment"],["Verser l'eau en dessous du front"],["Secouer les mains avant de prendre l'eau"]]}],
+  "Les actes obligatoires du tayammum":[{t:"Les 8 obligations du tayammum",n:1,l:TAYAMMUM8}],
+  "Les actes traditionnels du tayammum":[{t:"Les 3 actes traditionnels du tayammum",n:1,l:TAYAMMUM3}],
+  "Les conditions de la prière":[{t:"Pour devoir prier",n:1,l:[["Être musulman"],["Être pubère"],["Être sain d'esprit"],["Que l'heure soit venue"],["Avoir reçu le message du Prophète ﷺ"]]},{t:"Pour que la prière soit valable",n:1,l:[["Être pur de l'impureté mineure (hadath)"],["Être sans souillure (khabath)"],["Se tourner vers la Kaaba"],["Couvrir sa nudité"],["Cesser de parler"]]}],
+  "Les obligations de la prière":[{t:"Les 15 actes obligatoires de la prière",n:1,l:PRIERE15,note:"Certains savants en comptent seize."}],
+  "Les actes traditionnels de la prière":[{t:"Les actes traditionnels de la prière",l:PRIERE18}],
+  "Le jeûne":JEUNE,
+  "L'aumône légale":ZAKAT.concat([{t:"Les 8 bénéficiaires cités dans le Coran",n:1,l:[["Le pauvre"],["Le miséreux"],["Celui qui administre la zakât"],["Celui dont le cœur est à gagner à l'Islâm"],["Le captif à affranchir"],["L'endetté"],["Celui qui œuvre dans la voie de Dieu"],["Le voyageur de passage"]]}]),
+  "Le pèlerinage":[{t:"Les 4 obligations du pèlerinage",n:1,l:HAJJ4}],
+  "Les actes traditionnels du pèlerinage":HAJJ12,
+  "Le combat contre l'âme charnelle":[{t:"Les quatre ennemis",n:1,l:[["L'âme charnelle"],["Le bas monde"],["Satan"],["La passion"]]}],
+  "Les membres":[{t:"Les sept membres à préserver",n:1,l:[["Le ventre"],["La langue"],["Le sexe"],["Les pieds"],["Les yeux"],["Les mains"],["Les oreilles"]]}],
+  "La langue":[{t:"Les huit défauts de la langue",n:1,l:[["Le mensonge"],["La médisance"],["La polémique"],["La controverse"],["La moquerie"],["Manquer à sa promesse"],["La grossièreté"],["Se louer soi-même"]]}]}};
+const schBK=(id,t)=>{const S=(BK_SCH[id]||{})[t];if(!S)return "";return S.map(g=>`<div class="bk-sch"><b class="bk-sch-t">${esc(g.t)}</b><ol class="frise${g.n?" frise-n":""}">${g.l.map(([b,p])=>`<li><b>${esc(b)}</b>${p?`<p>${esc(p)}</p>`:""}</li>`).join("")}</ol>${g.note?`<p class="bk-sch-n">${esc(g.note)}</p>`:""}</div>`).join("");};
 function pageBK(id,k){if(!BK[id]){chargeBK(id).then(route).catch(()=>toast("Chargement impossible"));return chargement("#jang");}
  const B=BK[id],L=lecBK(id),T=livreLec(id)||{c:"#123A2A",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%"},n=L.filter((_,i)=>faitBK(id,i+1)).length,au=BK_AUDIO[id]&&LISTES[BK_AUDIO[id]];
  const pos=POSL[id]||0,intro=BK_INTRO[id]||[],aCouleurs=JSON.stringify(B.modules).includes('class=\\"k-');
@@ -3932,7 +4004,7 @@ function pageBK(id,k){if(!BK[id]){chargeBK(id).then(route).catch(()=>toast("Char
  const corps=B.modules.map((m,mi)=>`<header class="bk-chap" style="--mc:${m.col}"><span class="bk-orn" aria-hidden="true"></span>${m.st?`<span class="bk-eb">${esc(m.st)}</span>`:""}<h2>${esc(m.t)}</h2>${intro[mi]?`<p>${esc(intro[mi])}</p>`:""}<small>${m.l.length} leçon${m.l.length>1?"s":""}</small></header>
   ${m.l.map(l=>{i++;const f=faitBK(id,i);return `<article class="bk-lec" id="lec-${i}" data-k="${i}" style="--mc:${m.col}">
    <div class="bk-lt"><span class="bk-n">${i}</span><h3>${esc(l.t)}</h3></div>
-   ${l.s?`<div class="bk-bref"><b>En bref</b>${esc(l.s)}</div>`:""}
+   ${l.s?`<div class="bk-bref"><b>En bref</b>${esc(l.s)}</div>`:""}${schBK(id,l.t)}
    <div class="texte-jn bk-txt">${l.b.join("")}</div>
    <div class="bk-pied"><button type="button" class="bk-lu${f?" on":""}" onclick="luBK('${id}',${i},this)">${f?"✓ Leçon lue":"Marquer comme lue"}</button></div></article>`;}).join("")}`).join("");
  return `<section class="plein bk-hero" style="--lc:${T.c}"><div class="wrap etroit">
