@@ -861,7 +861,7 @@ footer .reseaux svg{width:14px;height:14px}
 .i-logo{position:absolute;left:36px;top:22px;width:128px;height:128px;border-radius:50%;background:#fff;overflow:hidden;opacity:0}
 .i-logo img{width:100%;height:100%;object-fit:contain;padding:8%;display:block}
 .i-nom{position:absolute;left:-60px;right:-60px;top:182px;text-align:center}
-.i-nom b{display:block;min-height:1.4em;font-size:1.5rem;font-weight:700;letter-spacing:.6px;white-space:nowrap}
+.i-nom b{display:block;min-height:1.4em;font-size:1.32rem;font-weight:700;letter-spacing:.6px;white-space:nowrap}
 .i-nom b i{font-style:normal;display:inline-block;animation:iLettre .32s cubic-bezier(.2,.8,.2,1) both}
 .i-nom small{display:block;margin-top:6px;font-size:.74rem;font-weight:600;color:#ECC462;letter-spacing:12px;opacity:0}
 @keyframes iLettre{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
@@ -1697,7 +1697,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  <span class="i-trait"></span>
  <svg class="i-cercle" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97"/></svg>
  <div class="i-logo"><img src="assets/logo_dahira.png" alt=""></div>
- <div class="i-nom"><b id="iNom" aria-label="Jalibatoul Marahib"></b><small id="iVille">TOUBA PIKINE</small></div>
+ <div class="i-nom"><b id="iNom" aria-label="Daara Jalibatoul Marahib"></b><small id="iVille">TOUBA PIKINE</small></div>
 </div></div>
 <header class="top">
   <div class="wrap">
@@ -4267,12 +4267,12 @@ $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("co
 window.addEventListener("hashchange",route);
 chargePrefs();route();
 (function generique(){
-  /* Ouverture (≈3 s ; un toucher passe) : trait d'or → cercle → logo dévoilé → nom écrit lettre à lettre → l'application apparaît. Une fois par visite. */
+  /* Ouverture (≈3,4 s ; un toucher passe) : trait d'or → cercle → logo dévoilé → nom écrit lettre à lettre → l'application apparaît. Une fois par visite. */
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
   if(deja||!I){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
   const g=s=>I.querySelector(s),T=g(".i-trait"),C=g(".i-cercle circle"),L=g(".i-logo"),N=g("#iNom"),V=g("#iVille");
-  const NOM="Jalibatoul Marahib",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+  const NOM="Daara Jalibatoul Marahib",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
   const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let t0=0,fini=false,sortie=false,ecrit=0;
   const entre=()=>{const a=$("#app"),h=$(".top"),n=$(".nav-bas");[a,h,n].forEach(e=>e&&e.classList.add("entree"));setTimeout(()=>[a,h,n].forEach(e=>e&&e.classList.remove("entree")),1200);};
@@ -4286,9 +4286,9 @@ chargePrefs();route();
     if(t>1.25)L.style.boxShadow=`0 0 0 2px rgba(236,196,98,${.9*eo((t-1.25)/.4)}),0 0 ${48*eo((t-1.25)/.6)}px rgba(236,196,98,.35)`;
     const n=Math.max(0,Math.min(NOM.length,Math.floor((t-1.4)/.055)));
     while(ecrit<n){const c=NOM[ecrit++];const e=document.createElement("i");e.textContent=c===" "?" ":c;N.appendChild(e);}
-    const v=eo((t-2.4)/.5);V.style.opacity=v;V.style.letterSpacing=(5+7*(1-v))+"px";
+    const v=eo((t-2.75)/.5);V.style.opacity=v;V.style.letterSpacing=(5+7*(1-v))+"px";
   }
-  function boucle(ts){if(sortie)return;if(!t0)t0=ts;const t=(ts-t0)/1000;pose(t);if(t>=3.05)sors();else requestAnimationFrame(boucle);}
+  function boucle(ts){if(sortie)return;if(!t0)t0=ts;const t=(ts-t0)/1000;pose(t);if(t>=3.4)sors();else requestAnimationFrame(boucle);}
   if(reduit){pose(5);setTimeout(sors,900);}else requestAnimationFrame(boucle);
   I.addEventListener("click",()=>{if(!sortie){pose(5);sors();}});
 })();
