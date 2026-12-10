@@ -770,6 +770,17 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .cx-tard{align-self:center;border:0;background:none;color:var(--doux);font:500 .82rem var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:6px 12px;cursor:pointer}
 .sre .sr-m b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .sr-pre{font-weight:500;opacity:.75}
 .sre .sr-arq{font-size:1.2rem;white-space:nowrap;flex:none}
+.lc-tete{margin:2px 0 16px;display:flex;flex-direction:column;gap:4px} .lc-tete b{font-size:1.3rem;line-height:1.2}
+.lc-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lc-carte{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 12px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(236,196,98,.3);color:inherit;text-align:left;font:inherit;cursor:pointer;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.lc-carte:active{transform:scale(.97)} .lc-carte:hover{border-color:rgba(236,196,98,.6)}
+.lc-couv{position:relative;display:block;aspect-ratio:3/4.1;margin:2px 4px 6px 0;border-radius:5px 12px 12px 5px;overflow:hidden;box-shadow:8px 14px 26px rgba(0,0,0,.38);transform:perspective(700px) rotateY(-7deg);transform-origin:left center}
+.lc-couv img{width:100%;height:100%;object-fit:cover;display:block}
+.lc-couv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11%;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.16) 45%,transparent)}
+.lc-badge{position:absolute;right:8px;bottom:8px;z-index:2;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;background:rgba(4,38,42,.86);color:var(--or);padding:4px 9px;border-radius:999px;border:1px solid rgba(236,196,98,.55)}
+.lc-carte b{font-size:1rem;line-height:1.25} .lc-carte small{font-size:.8rem;opacity:.75;line-height:1.35}
+.lc-rep{align-self:flex-start;margin-top:4px;font-size:.7rem;font-weight:600;color:#06393D;background:var(--or);padding:4px 10px;border-radius:999px}
+.lc-retour{display:inline-block;margin:0 0 14px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .mu-carte{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 12px;border-radius:18px;border:1px solid rgba(243,210,122,.5);background:linear-gradient(135deg,rgba(243,210,122,.14),rgba(243,210,122,.04));color:inherit;text-decoration:none}
 .mu-carte .pic{color:#F3D27A} .mu-carte .mid{flex:1;min-width:0} .mu-carte b{display:block} .mu-carte small{color:#F3D27A;font-size:.8rem}
 .mu-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -839,12 +850,42 @@ footer .reseaux svg{width:14px;height:14px}
 .reseaux a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,196,98,.5);color:var(--or);display:inline-flex;align-items:center;justify-content:center}
 :root{--i-teal:#046468}
 /* Générique d'entrée : fond perle comme la vidéo d'intro, logo qui se construit, son du Dahira (5 s) */
-.intro{position:fixed;inset:0;z-index:100;background:var(--nuit);display:grid;place-items:center;perspective:700px;transition:opacity .35s ease}
-.intro.fin{opacity:0;pointer-events:none}
-.i-3d{width:150px;height:150px;transform-style:preserve-3d;animation:i3d 1s cubic-bezier(.2,.75,.25,1) both}
-.i-3d img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 3px #ECC462,0 18px 40px rgba(0,0,0,.5),0 0 70px rgba(236,196,98,.4)}
-@keyframes i3d{0%{transform:rotateY(-200deg) scale(.55);opacity:0}55%{opacity:1}100%{transform:rotateY(0) scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.i-3d{animation:none}}
+.intro{position:fixed;inset:0;z-index:100;perspective:1400px;overflow:hidden;color:#fff;cursor:pointer}
+.i-porte{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(ellipse 120% 70% at 100% 45%,#0B5F5C 0%,#063F3E 45%,#03201F 100%);transition:transform .8s cubic-bezier(.7,0,.25,1)}
+.i-porte::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ECC462' stroke-opacity='.13' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 0L14 14M72 0L58 14M0 72L14 58M72 72L58 58'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;background-position:center}
+.i-porte::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(236,196,98,.55),transparent)}
+.i-g{left:0;transform-origin:0 50%} .i-g::after{right:0}
+.i-d{right:0;transform-origin:100% 50%;background:radial-gradient(ellipse 120% 70% at 0% 45%,#0B5F5C 0%,#063F3E 45%,#03201F 100%)} .i-d::after{left:0}
+.i-scene{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .35s ease,transform .8s cubic-bezier(.7,0,.25,1)}
+.i-arche{position:absolute;left:50%;top:50%;width:min(76vw,320px);height:auto;transform:translate(-50%,-56%);overflow:visible}
+.i-arche path{fill:none;stroke-linecap:round}
+.i-a1{stroke:#ECC462;stroke-width:2.4;stroke-dasharray:1100;stroke-dashoffset:1100;animation:iTrace 1.1s .05s cubic-bezier(.45,0,.2,1) forwards;filter:drop-shadow(0 0 6px rgba(236,196,98,.55))}
+.i-a2{stroke:rgba(236,196,98,.35);stroke-width:1;stroke-dasharray:1100;stroke-dashoffset:-1100;animation:iTrace 1.2s .2s cubic-bezier(.45,0,.2,1) forwards}
+.i-pt{fill:#ECC462;transform-origin:160px 14px;transform:scale(0);animation:iPop .45s 1s cubic-bezier(.3,1.6,.5,1) forwards}
+.i-halo{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-300px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(236,196,98,.30) 0%,rgba(236,196,98,.08) 38%,transparent 66%),repeating-conic-gradient(from 0deg,rgba(236,196,98,.10) 0deg 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%);opacity:0;animation:iHalo 1s .3s ease forwards,iTourne 14s linear infinite}
+.i-logo{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-106px 0 0 -66px;border-radius:50%;background:#fff;opacity:0;transform:scale(.55);animation:iLogo .8s .3s cubic-bezier(.3,1.45,.45,1) forwards;box-shadow:0 18px 46px rgba(0,0,0,.45),0 0 60px rgba(236,196,98,.35);overflow:hidden;transition:transform .75s cubic-bezier(.65,0,.2,1),box-shadow .5s ease}
+.i-logo img{width:100%;height:100%;object-fit:contain;padding:9%;display:block}
+.i-logo svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible}
+.i-logo circle{fill:none;stroke:#ECC462;stroke-width:6;stroke-dasharray:604;stroke-dashoffset:604;transform:rotate(-90deg);transform-origin:100px 100px;animation:iAnneau .9s .45s cubic-bezier(.45,0,.2,1) forwards}
+.i-reflet{position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:iReflet .8s 1.35s ease forwards}
+.i-nom{position:absolute;left:0;right:0;top:50%;margin-top:66px;text-align:center}
+.i-nom b{display:block;font-size:1.65rem;font-weight:700;letter-spacing:.5px;opacity:0;transform:translateY(16px);animation:iMonte .6s .9s cubic-bezier(.2,.8,.2,1) forwards}
+.i-nom small{display:block;margin-top:6px;font-size:.78rem;font-weight:600;color:#ECC462;letter-spacing:12px;opacity:0;animation:iEcart .8s 1.15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes iTrace{to{stroke-dashoffset:0}}
+@keyframes iPop{to{transform:scale(1)}}
+@keyframes iHalo{to{opacity:1}}
+@keyframes iTourne{to{rotate:360deg}}
+@keyframes iLogo{to{opacity:1;transform:scale(1)}}
+@keyframes iAnneau{to{stroke-dashoffset:0}}
+@keyframes iReflet{to{left:130%}}
+@keyframes iMonte{to{opacity:1;transform:none}}
+@keyframes iEcart{from{opacity:0;letter-spacing:12px}to{opacity:1;letter-spacing:5px}}
+.intro.ouvre .i-g{transform:translateX(-102%) rotateY(28deg)}
+.intro.ouvre .i-d{transform:translateX(102%) rotateY(-28deg)}
+.intro.ouvre .i-arche,.intro.ouvre .i-halo,.intro.ouvre .i-nom{opacity:0;transition:opacity .3s ease}
+.intro.ouvre .i-logo{box-shadow:0 0 0 2px #ECC462}
+.intro.fin{opacity:0;transition:opacity .25s ease;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.intro *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.2s!important}}
 body.verrou{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--or);color:#06393D;font-weight:600;padding:10px 18px;border-radius:999px;font-size:.85rem;z-index:50}
 .contraste{--doux:#E3F1EE;--pale:#FFFFFF;--trait:rgba(236,196,98,.6);--ligne:rgba(255,255,255,.22)}
@@ -1484,7 +1525,15 @@ button.tuile{font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;min-he
 </head>
 <body class="verrou">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ckEnd" viewBox="0 0 44 86" preserveAspectRatio="none"><path d="M44 8 H30 C26 8 24 4 20 4 C15 4 14 9 17 11 C12 13 10 18 12 22 C7 24 4 30 6 36 C3 39 1 41 1 43 C1 45 3 47 6 50 C4 56 7 62 12 64 C10 68 12 73 17 75 C14 77 15 82 20 82 C24 82 26 78 30 78 H44 Z" fill="#0d5358"/><path d="M44 8 H30 C26 8 24 4 20 4 C15 4 14 9 17 11 C12 13 10 18 12 22 C7 24 4 30 6 36 C3 39 1 41 1 43 C1 45 3 47 6 50 C4 56 7 62 12 64 C10 68 12 73 17 75 C14 77 15 82 20 82 C24 82 26 78 30 78 H44" fill="none" stroke="#C9A14A" stroke-width="2"/><path d="M44 14 H32 C27 14 24 18 22 24 C18 27 15 33 16 38 C13 40 12 42 12 43 C12 44 13 46 16 48 C15 53 18 59 22 62 C24 68 27 72 32 72 H44" fill="none" stroke="rgba(236,196,98,.6)" stroke-width="1"/><circle cx="20" cy="43" r="2.2" fill="#C9A14A"/></symbol></svg>
-<div class="intro" id="intro" aria-hidden="true"><div class="i-3d"><img src="assets/logo_dahira.png" alt=""></div></div>
+<div class="intro" id="intro" aria-hidden="true">
+ <div class="i-porte i-g"></div><div class="i-porte i-d"></div>
+ <div class="i-scene">
+  <svg class="i-arche" viewBox="0 0 320 460" aria-hidden="true"><path class="i-a1" d="M14 452 V178 A146 146 0 0 1 306 178 V452"/><path class="i-a2" d="M30 452 V184 A130 130 0 0 1 290 184 V452"/><path class="i-pt" d="M160 6 l8 8 l-8 8 l-8 -8 z"/></svg>
+  <div class="i-halo"></div>
+  <div class="i-logo"><img src="assets/logo_dahira.png" alt=""><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/></svg><i class="i-reflet"></i></div>
+  <div class="i-nom"><b>Jalibatoul Marahib</b><small>TOUBA PIKINE</small></div>
+ </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#accueil" aria-label="Accueil Dahira Jalibatoul Marahib">
@@ -2383,8 +2432,18 @@ const livreT=(b,i)=>{const ar=b.ar&&b.ar[0]==="@"?(KHASSAIDES.find(x=>x.id===b.a
   <span class="arche"><img src="${b.ph}" alt="" loading="lazy" style="object-position:${b.pos};${b.f?`filter:${b.f}`:""}"></span><b>${esc(b.fr)}</b><small>${esc(b.sous)}</small></span></span></a>`;};
 
 /* Kaggu : trois onglets (Coran, Xassidas, Téere Xam-xam yi), listes en cartouches comme sur l'application Kaggu */
-let ongletK="coran",modeKC="s",fKC="";
-function ongletKaggu(o){ongletK=o;fKC="";route();window.scrollTo(0,0);}
+let ongletK="coran",modeKC="s",fKC="",lecKC="";
+function ongletKaggu(o){ongletK=o;fKC="";if(o==="coran")lecKC="";route();window.scrollTo(0,0);}
+/* Lire le Coran : on choisit d'abord sa lecture (mushaf numérisé ou texte de l'application ; d'autres PDF pourront s'ajouter ici) */
+const LECT_CORAN=[{id:"mushaf",t:"Coran Kamil Darou Minam",s:"Le mushaf écrit, page par page",b:"Mushaf",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf"},
+ {id:"texte",t:"Le Coran en texte",s:"Arabe, transcription et traduction, avec l'audio",b:"Texte",c:"assets/kaggu/coran_noir.jpg"}];
+function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
+function choixCoran(){const p=posMushaf(),lu=LU&&LU.typ==="v"?LU:null;
+ const rep=x=>x.id==="mushaf"&&p?`Reprendre · juz ${p.j}`:x.id==="texte"&&lu?`Reprendre · ${esc(lu.t.replace(/^Sourate /,""))}`:"";
+ return `<div class="lc-tete"><span class="eyebrow">Lire le Coran</span><b>Choisissez votre lecture</b></div>
+ <div class="lc-grille">${LECT_CORAN.map(x=>{const r=rep(x),inner=`<span class="lc-couv"><img src="${x.c}" alt="" loading="lazy"><i class="lc-badge">${x.b}</i></span><b>${x.t}</b><small>${x.s}</small>${r?`<span class="lc-rep">${r}</span>`:""}`;
+  return x.h?`<a class="lc-carte" href="${x.h}">${inner}</a>`:`<button type="button" class="lc-carte" onclick="choixLecture('${x.id}')">${inner}</button>`;}).join("")}</div>
+ <a class="barre-l" href="#coran-audio" style="margin-top:18px"><span><small>Écouter le Coran</small><b>10 récitateurs, sourate par sourate</b></span>${chev()}</a>`;}
 const cartouche=(href,haut,bas)=>`<a class="cartouche-k" href="${href}"><svg class="ck-g" aria-hidden="true"><use href="#ckEnd"/></svg><span class="ck-in"><b>${haut}</b>${bas?`<span class="ck-ar" lang="ar" dir="rtl">${bas}</span>`:""}</span><svg class="ck-d" aria-hidden="true"><use href="#ckEnd"/></svg></a>`;
 const chArab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function listeKC(){const q=norm(fKC),t=fKC.trim();
@@ -2398,7 +2457,8 @@ const livreS=x=>`<a class="dos-c" href="#sourate-${x.n}" data-couv="assets/kaggu
 function filtreKC(v){fKC=v;$("#listeKC").innerHTML=listeKC();}
 PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xam-xam yi"]];
  let corps="";
- if(ongletK==="coran")corps=`${carteMushaf()}<div class="seg-k" role="group" aria-label="Afficher par"><button type="button" aria-pressed="${modeKC==="s"}" onclick="modeKC='s';fKC='';ici()">Sourates</button><button type="button" aria-pressed="${modeKC==="j"}" onclick="modeKC='j';fKC='';ici()">Juz</button></div>
+ if(ongletK==="coran"&&!lecKC)corps=choixCoran();
+ else if(ongletK==="coran")corps=`<button type="button" class="lien-or lc-retour" onclick="choixLecture('')">← Choisir une autre lecture</button><div class="seg-k" role="group" aria-label="Afficher par"><button type="button" aria-pressed="${modeKC==="s"}" onclick="modeKC='s';fKC='';ici()">Sourates</button><button type="button" aria-pressed="${modeKC==="j"}" onclick="modeKC='j';fKC='';ici()">Juz</button></div>
   <div class="champ-r" style="margin-bottom:14px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher" placeholder="${modeKC==="j"?"Numéro du juz ou nom de sourate":"Nom ou numéro de la sourate"}" value="${esc(fKC)}" oninput="filtreKC(this.value)"></div>
   <div id="listeKC">${listeKC()}</div>
   <a class="barre-l" href="#coran-audio" style="margin-top:16px"><span><small>Écouter le Coran</small><b>10 récitateurs, sourate par sourate</b></span>${chev()}</a>`;
@@ -3843,12 +3903,20 @@ $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("co
 window.addEventListener("hashchange",route);
 chargePrefs();route();
 (function generique(){
-  /* Entrée rapide : le logo du Dahira pivote en 3D, puis la page s'affiche (1,3 s ; un toucher passe directement). Une fois par visite. */
+  /* Ouverture (2,6 s ; un toucher passe à la fin) : l'arche se dessine, le logo s'illumine, les battants s'ouvrent et le logo rejoint l'en-tête. Une fois par visite. */
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
   if(deja||!I){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
-  let fait=false;const fin=()=>{if(fait)return;fait=true;I.classList.add("fin");document.body.classList.remove("verrou");try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();entreeApp();},400);};
-  I.addEventListener("click",fin);setTimeout(fin,1300);
+  let ouvert=false,fini=false;
+  const termine=()=>{if(fini)return;fini=true;I.classList.add("fin");document.body.classList.remove("verrou");try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();entreeApp();},260);};
+  const ouvre=()=>{if(ouvert)return;ouvert=true;I.classList.add("ouvre");
+    // le logo vole jusqu'à la pastille de l'en-tête
+    const L=I.querySelector(".i-logo"),cible=document.querySelector(".brand .pastille");
+    if(L&&cible){const a=L.getBoundingClientRect(),b=cible.getBoundingClientRect();
+      if(b.width){L.style.transform="scale(1)";L.style.opacity="1";L.style.animation="none";void L.offsetWidth;const k=b.width/a.width,dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+        requestAnimationFrame(()=>{L.style.transform=`translate(${dx}px,${dy}px) scale(${k})`;});}}
+    setTimeout(termine,820);};
+  I.addEventListener("click",ouvre);setTimeout(ouvre,1850);
 })();
 /* Installer le site comme une application : proposé dès l'entrée sur le site, tant qu'elle n'est pas installée */
 let PROMPT_APP=null,NOUV_ATT=false;
