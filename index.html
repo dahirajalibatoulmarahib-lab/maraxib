@@ -2580,8 +2580,8 @@ PAGES.kaggu=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xa
   <div id="listeKC">${listeKC()}</div>
   <a class="barre-l" href="#coran-audio" style="margin-top:16px"><span><small>Écouter le Coran</small><b>10 récitateurs, sourate par sourate</b></span>${chev()}</a>`;
  else if(ongletK==="xas")corps=`<div class="row" style="gap:8px;margin-bottom:12px"><a class="btn btn-doux btn-p" href="#recherche">${ico("loupe",16)} Rechercher un beuyit</a><a class="btn btn-ligne btn-p" href="#favoris">${ico("etoile",16)} Mes favoris</a></div><div class="champ-r" style="margin-bottom:14px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Nom ou premiers mots de la xassida" value="${esc(fXas)}" oninput="filtreXas(this.value)"></div><div id="listeX">${listeXas()}</div>`;
- else corps=`<div class="fine">${TEERE.filter(b=>b.h==="#lettre").map(b=>`<a class="ligne" href="${b.h}"><span class="pic">${ico("livre",20)}</span><span class="mid"><b>${esc(b.fr)}</b><small>${esc(b.sous)}${b.h==="#jang-sighar"?" · à lire et à écouter":""}</small></span>${chev()}</a>`).join("")}</div>
-  <p class="note" style="margin-top:12px">Les recommandations de Cheikh Ahmadou Bamba aux femmes.</p>`;
+ else corps=`<div class="fine">${TEERE.map(b=>`<a class="ligne" href="${b.h}"><span class="pic">${ico("livre",20)}</span><span class="mid"><b>${esc(b.fr)}</b><small>${esc(b.sous)}${b.h==="#jang-sighar"?" · à lire et à écouter":""}</small></span>${chev()}</a>`).join("")}</div>
+  <p class="note" style="margin-top:12px">Les livres de Cheikh Ahmadou Bamba, leçon par leçon, et ses recommandations aux femmes.</p>`;
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Kaggu</h1>
   <div class="onglets-k" role="tablist">${T.map(([k,l])=>`<button role="tab" aria-selected="${ongletK===k}" onclick="ongletKaggu('${k}')">${l}</button>`).join("")}</div></div></section>
   <div class="wrap" style="padding-top:18px">${corps}</div></div>${pied()}`;};
