@@ -1023,6 +1023,13 @@ input[type=time]{color-scheme:dark}
 .bayt-x{position:relative;display:flex;flex-direction:column;gap:10px;text-align:center;padding:18px 16px 14px}
 .bayt-x .bn{position:absolute;top:10px;left:12px;font-size:.66rem;color:#9FC7C1;font-variant-numeric:tabular-nums}
 @font-face{font-family:"KFGQPC Warsh";src:url(assets/fonts/warsh.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Warsh Madina";src:url(assets/fonts/warsh10.woff2) format("woff2");font-display:swap}
+#versets .arq.ww,#juzV .arq.ww{font-family:"Warsh Madina","Amiri Quran",serif!important;font-size:2.05rem;line-height:2.15}
+#versets .basmala.ww,#juzV .basmala.ww{font-size:2rem}
+.verset{border-radius:16px;transition:background .3s,box-shadow .3s}
+.verset.actif{background:linear-gradient(90deg,rgba(236,196,98,.20),rgba(236,196,98,.05) 70%);box-shadow:inset 0 0 0 1px rgba(236,196,98,.5)}
+.verset.actif::before{left:0!important;top:10px!important;bottom:10px!important;width:5px!important;background:linear-gradient(#F3D27A,#C9982F)!important;box-shadow:0 0 12px rgba(236,196,98,.7)}
+.papier .verset.actif{background:rgba(236,196,98,.22)}
 .bayt-ar{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2em 1.6em;font-family:"KFGQPC Warsh","Amiri Quran",serif;font-size:1.9rem;line-height:2.1;color:#fff}
 .bayt-fr{margin:0;font-size:.95rem}
 .bayt-tr{font-size:.72rem;font-style:italic;color:#9FC7C1}
@@ -2631,7 +2638,7 @@ function pageJuz(j){
    <div class="lecteur"><div class="wrap"><span class="pic" style="width:50px;height:50px;border-radius:50%;background:var(--or);color:#06393D;display:grid;place-items:center">${ico("play",22)}</span>
     <div style="flex:1;min-width:0"><b style="font-size:.92rem;display:block">Mahmoud Khalil Al-Hussary</b><span class="note">${TEST?"Récitation disponible à la mise en ligne du site":"Touchez un verset pour l'écouter"}</span></div></div></div>
    <div class="wrap">${chipsArC()}<div id="juzV"><p class="muted" style="padding:24px 0">Chargement du juz…</p></div>
-   <p class="note" style="margin-top:16px">Texte du Coran : <a href="https://tanzil.net" style="color:var(--or)">Tanzil Project</a> (Uthmani, version 1.1), écriture KFGQPC. Traduction : Muhammad Hamidullah.</p>${nav}</div>${pied()}`;
+   <p class="note" style="margin-top:16px">Texte du Coran : Mushaf de Médine, lecture Warsh (Complexe Roi Fahd, écriture KFGQPC). Traduction : Muhammad Hamidullah.</p>${nav}</div>${pied()}`;
 }
 async function afficheJuz(j){
   try{await chargeCoran();}catch(e){const el=$("#juzV");if(el)el.innerHTML=`<p class="muted" style="padding:24px 0">Le juz n'a pas pu être chargé. Réessayez dans un instant.</p>`;return;}
@@ -2639,8 +2646,8 @@ async function afficheJuz(j){
   const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);let h="";
   for(let n=s1;n<=s2;n++){const S=SOURATES[n-1],V=CORAN.s[n-1],F=TRAD&&TRAD.s?TRAD.s[n-1]:null,d=n===s1?a1:1,f=n===s2?a2:S.v;
    h+=(d===1?teteM(n,1):"")+`<div class="sourate-j"><a href="#sourate-${n}"><b>Sourate ${esc(S.nom)}</b><small>N° ${n}${d>1?` · à partir du verset ${d}`:` · ${S.v} versets`}</small></a><span class="cadre cadre-j" lang="ar" dir="rtl"><span class="cd-t">${SOURAT_AR} ${S.ar}</span></span></div>`;
-   if(d===1&&n!==1&&n!==9)h+=`<p class="ar arq basmala" lang="ar">${esc(CORAN.basmala)}</p>`;
-   for(let i=d;i<=f;i++)h+=`<div class="verset" role="button" tabindex="0" aria-label="Écouter le verset ${i}" onclick="lireVerset(${n},${i})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i})"><p class="ar arq" lang="ar">${esc(V[i-1])} ${finV(i)}</p>${F&&F[i-1]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i}.</b> ${esc(F[i-1])}</p>`:""}</div>`;}
+   if(d===1&&n!==1&&n!==9)h+=basmalaW();
+   for(let i=d;i<=f;i++)h+=`<div class="verset" role="button" tabindex="0" aria-label="Écouter le verset ${i}" onclick="lireVerset(${n},${i})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i})">${arV(n,i,V[i-1])}${F&&F[i-1]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i}.</b> ${esc(F[i-1])}</p>`:""}</div>`;}
   el.innerHTML=h;el.classList.toggle("papier",arSeulC);
 }
 
@@ -2653,9 +2660,9 @@ function pageSourate(n){
   if(n!==1){setTimeout(()=>afficheSourate(n),0);return `${tetes}
    <div class="lecteur"><div class="wrap">
     <button class="ico" id="ppR" aria-label="Écouter la sourate" style="width:50px;height:50px;background:var(--or);color:#06393D;border:none" onclick="lireSourate(${n})">${ico("play",22)}</button>
-    <div style="flex:1;min-width:0"><b style="font-size:.92rem;display:block">Mahmoud Khalil Al-Hussary</b><span class="note" id="etatR">${TEST?"Récitation disponible à la mise en ligne du site":"Touchez un verset pour l'écouter"}</span></div></div></div>
+    <div style="flex:1;min-width:0"><b style="font-size:.92rem;display:block" id="nomR">${esc(recV().n)}</b><span class="note" id="etatR">${TEST?"Récitation disponible à la mise en ligne du site":"Touchez un verset pour l'écouter"}</span></div></div></div>
    <div class="wrap">${choixRecit(n)}${chipsArC()}<div id="versets"><p class="muted" style="padding:24px 0">Chargement de la sourate…</p></div>
-   <p class="note" style="margin-top:16px">Texte du Coran : <a href="https://tanzil.net" style="color:var(--or)">Tanzil Project</a> (Uthmani, version 1.1), écriture KFGQPC. Traduction : Muhammad Hamidullah.</p>${nav}</div>${pied()}`;}
+   <p class="note" style="margin-top:16px">Texte du Coran : Mushaf de Médine, lecture Warsh (Complexe Roi Fahd, écriture KFGQPC). Traduction : Muhammad Hamidullah.</p>${nav}</div>${pied()}`;}
   return `${tetes}
    <div class="lecteur"><div class="wrap">
     <button class="ico" id="pp" aria-label="Lire la sourate" style="width:50px;height:50px;background:var(--or);color:#06393D;border:none" onclick="lireTout()">${ico("play",22)}</button>
@@ -2668,11 +2675,15 @@ function pageSourate(n){
 let CORAN=null,TRAD=null;
 /* Récitation d'Al-Hussary, un fichier par verset (EveryAyah). Active à la mise en ligne (TEST = false). */
 const RECITATION="https://everyayah.com/data/Husary_128kbps/";
+/* Chaque récitateur, verset par verset (EveryAyah) : la lecture suit la voix choisie */
+const EVERY={husr:"Husary_128kbps",basit:"Abdul_Basit_Murattal_192kbps",minsh:"Minshawy_Murattal_128kbps",afs:"Alafasy_128kbps",sds:"Abdurrahmaan_As-Sudais_192kbps",shur:"Saood_ash-Shuraym_128kbps",maher:"MaherAlMuaiqly128kbps",s_gmd:"Ghamadi_40kbps",ajm:"ahmed_ibn_ali_al_ajamy_128kbps",yasser:"Yasser_Ad-Dussary_128kbps"};
+function recV(){try{const o=RECIT[recChoisi];if(o&&EVERY[o.c])return {u:"https://everyayah.com/data/"+EVERY[o.c]+"/",n:o.n};}catch(e){}return {u:RECITATION,n:"Mahmoud Khalil Al-Hussary"};}
+function changeRecV(v){recChoisi=+v;try{localStorage.setItem('djm-recit',v)}catch(e){}const N=$("#nomR");if(N)N.textContent=recV().n;if(rq.n&&rq.i>=0&&!R.paused)lireVerset(rq.n,rq.i);}
 const R=$("#recit");let rq={n:0,i:-1};
 const pad3=x=>String(x).padStart(3,"0");
 function lireVerset(n,i){
   if(TEST){toast("Récitation disponible à la mise en ligne du site");return;}
-  arreteSons("R");rq={n,i};R.src=RECITATION+(i===0?"001001":pad3(n)+pad3(i))+".mp3";const p=R.play();if(p)p.catch(()=>toast("Touchez à nouveau pour écouter"));majRecit(true);
+  arreteSons("R");rq={n,i};R.src=recV().u+(i===0?"001001":pad3(n)+pad3(i))+".mp3";const p=R.play();if(p)p.catch(()=>toast("Touchez à nouveau pour écouter"));majRecit(true);
 }
 const lisPosC=()=>{try{return JSON.parse(localStorage.getItem("djm-pos-coran")||"{}");}catch(e){return {};}};let dC=0;
 function gardeC(f){if(!rq.n||rq.i<0)return;const n=Date.now();if(!f&&n-dC<3000)return;dC=n;const o=lisPosC();o[rq.n]={i:rq.i,t:Math.floor(R.currentTime||0)};try{localStorage.setItem("djm-pos-coran",JSON.stringify(o));}catch(e){}}
@@ -2690,8 +2701,13 @@ function majRecit(defile){
 R.addEventListener("ended",()=>{const N=SOURATES[rq.n-1].v;if(rq.i<N){lireVerset(rq.n,rq.i+1);gardeC(true);}else{const o=lisPosC();delete o[rq.n];try{localStorage.setItem("djm-pos-coran",JSON.stringify(o));}catch(e){}rq.i=-1;majRecit();}});
 R.addEventListener("timeupdate",()=>gardeC());R.addEventListener("pause",()=>gardeC(true));addEventListener("pagehide",()=>gardeC(true));document.addEventListener("visibilitychange",()=>{if(document.hidden)gardeC(true);});
 ["play","pause"].forEach(ev=>R.addEventListener(ev,()=>majRecit()));
+let WARSH=null;
+/* Texte Warsh officiel (Complexe Roi Fahd, Mushaf de Médine) placé sur la structure des versets de la traduction et de l'audio */
+const basmalaW=()=>WARSH?`<p class="ar arq basmala ww" lang="ar">${esc(WARSH.basmala)}</p>`:`<p class="ar arq basmala" lang="ar">${esc(CORAN.basmala)}</p>`;
+function arV(n,i,t){const w=WARSH&&WARSH.s[n-1]&&WARSH.s[n-1][i-1];return w?`<p class="ar arq ww" lang="ar">${esc(w)}</p>`:`<p class="ar arq" lang="ar">${esc(t)} ${finV(i)}</p>`;}
 async function chargeCoran(){
   if(!CORAN){const r=await fetch("assets/coran/ar.json");if(!r.ok)throw new Error("coran");CORAN=await r.json();}
+  if(!WARSH){try{const r=await fetch("assets/coran/warsh.json");if(r.ok)WARSH=await r.json();}catch(e){}}
   if(TRAD===null){try{const r=await fetch("assets/coran/fr.json");TRAD=r.ok?await r.json():false;}catch(e){TRAD=false;}}
 }
 async function afficheSourate(n){
@@ -2699,7 +2715,7 @@ async function afficheSourate(n){
   if(location.hash!=="#sourate-"+n)return;const el=$("#versets");if(!el)return;setTimeout(()=>{if(rq.n===n)majRecit();},60);
   const V=CORAN.s[n-1],F=TRAD&&TRAD.s?TRAD.s[n-1]:null;
   setTimeout(()=>{if(cibleVerset){const v=document.getElementById("a"+cibleVerset);cibleVerset=0;if(v){v.scrollIntoView({block:"center"});v.classList.add("actif");}}},50);
-  el.innerHTML=teteM(n)+(n!==9?`<p class="ar arq basmala" lang="ar">${esc(CORAN.basmala)}</p>`:"")+V.map((t,i)=>`<div class="verset" id="a${i+1}" role="button" tabindex="0" aria-label="Écouter le verset ${i+1}" onclick="lireVerset(${n},${i+1})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i+1})"><p class="ar arq" lang="ar">${esc(t)} ${finV(i+1)}</p>${F&&F[i]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i+1}.</b> ${esc(F[i])}</p>`:""}</div>`).join("");
+  el.innerHTML=teteM(n)+(n!==9?basmalaW():"")+V.map((t,i)=>`<div class="verset" id="a${i+1}" role="button" tabindex="0" aria-label="Écouter le verset ${i+1}" onclick="lireVerset(${n},${i+1})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i+1})">${arV(n,i+1,t)}${F&&F[i]?`<p class="trad trad-c" style="text-align:left"${arSeulC?" hidden":""}><b class="nfr">${i+1}.</b> ${esc(F[i])}</p>`:""}</div>`).join("");
   el.classList.toggle("papier",arSeulC);
 }
 function surligne(t){let k=-1;FATIHA.forEach((v,i)=>{if(t>=v.t[0]-.3&&t<=v.t[1]+.6)k=i;});FATIHA.forEach((v,i)=>{const e=document.getElementById("v"+i);if(e)e.classList.toggle("actif",i===k);});
@@ -3774,7 +3790,7 @@ function listeRecit(o,cle){const k=cle||"qrx"+norm(o.c+o.r).replace(/[^a-z0-9]/g
 RECIT.forEach((o,i)=>listeRecit(o,"qr"+i));
 let RECIT_API=null,fRec="",recChoisi=0;try{recChoisi=Math.min(RECIT.length-1,+localStorage.getItem("djm-recit")||0);}catch(e){}
 /* Sur chaque sourate : choisir un récitateur et écouter la sourate entière (lecteur du bas de l'écran) */
-const choixRecit=n=>`<div class="choix-r"><label for="recSel">Écouter la sourate entière avec</label><div class="row" style="gap:8px;flex-wrap:nowrap"><select id="recSel" onchange="recChoisi=+this.value;try{localStorage.setItem('djm-recit',this.value)}catch(e){}">${RECIT.map((o,i)=>`<option value="${i}"${i===recChoisi?" selected":""}>${esc(o.n)}</option>`).join("")}</select><button class="btn btn-or" type="button" onclick="ecouterSourate(${n})" aria-label="Écouter la sourate entière">${ico("play",18)}</button></div><a class="lien-or" href="#coran-audio" style="font-size:.82rem">Voir tous les récitateurs →</a></div>`;
+const choixRecit=n=>`<div class="choix-r"><label for="recSel">${n!==1?"Lire en écoutant, avec":"Écouter la sourate entière avec"}</label><div class="row" style="gap:8px;flex-wrap:nowrap"><select id="recSel" onchange="changeRecV(this.value)">${RECIT.map((o,i)=>`<option value="${i}"${i===recChoisi?" selected":""}>${esc(o.n)}</option>`).join("")}</select><button class="btn btn-or" type="button" onclick="${n!==1?`lireSourate(${n})`:`ecouterSourate(${n})`}" aria-label="Écouter la sourate entière">${ico("play",18)}</button></div><a class="lien-or" href="#coran-audio" style="font-size:.82rem">Voir tous les récitateurs →</a></div>`;
 function ecouterSourate(n){const k="qr"+recChoisi,L=LISTES[k];if(!L)return;const i=L.pistes.findIndex(p=>p.src.endsWith("/"+pad3(n)+".mp3"));
  if(i<0){toast("Cette sourate n'est pas disponible avec ce récitateur");return;}if(cur.k===k&&cur.i===i){basculePod();return;}basculePod(k,i);}
 async function chargeRecit(){if(RECIT_API!==null)return;RECIT_API=false;
