@@ -1938,6 +1938,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .bu-ok{color:#9FE3C1;font-weight:600;white-space:nowrap}.bu-r{color:var(--or);white-space:nowrap}
 .bu-sel{max-width:46%;min-height:36px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--vb);padding:0 8px;font:500 .8rem var(--f-ui)}
 .bu-sel option{color:#000}
+.bio-pic{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:rgba(10,92,86,.1);color:#0A5C56}
+.bio-bt{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;border:2px solid #D4A23C;background:rgba(212,162,60,.12);color:#F3D27A;cursor:pointer}
+.bio-bt:active{transform:scale(.96)}
 </style>
 </head>
 <body class="verrou">
@@ -1999,6 +2002,7 @@ const CHRONO_H="17h00", CHRONO=[["17h00","Mise en place"],["17h40","Prestations 
 DAHIRAS.forEach(x=>{if(!x.titre){x.heure=x.heure||CHRONO_H;x.programme=(x.programme&&x.programme.length)?x.programme:CHRONO;}});
 
 const ICONS = {
+  doigt:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
   repetition:'<path d="M4.5 11.5a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.8 2.8v3.7h-3.7"/><path d="M19.5 12.5a7.5 7.5 0 0 1-12.8 5.3"/><path d="M6.2 21.2v-3.7h3.7"/><path d="M12.6 14.2V8.6l2.6-.8"/><circle cx="11.2" cy="14.4" r="1.5"/>',
   kurel:'<circle cx="12" cy="7.5" r="2.3"/><circle cx="5.5" cy="10" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M8.2 17.5a3.8 3.8 0 0 1 7.6 0"/><path d="M2 20a3.5 3.5 0 0 1 6.3-2.1"/><path d="M22 20a3.5 3.5 0 0 0-6.3-2.1"/>',
   stats:'<path d="M4 20.5h16"/><path d="M7 17v-4.5"/><path d="M12 17V7"/><path d="M17 17v-7.5"/>',
@@ -4776,7 +4780,7 @@ async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.q
  for(const e of ids){try{const j=await fbAuth("signInWithPassword",{email:e,password:mdp,returnSecureToken:true});
    const c=carte||(connus[tel]&&connus[tel].e===e&&connus[tel].c)||"";connus[tel]={e,c};try{localStorage.setItem("djm-idents",JSON.stringify(connus));}catch(x){}
    garderCompte({e,n:j.displayName||"",tel,c,rt:j.refreshToken,uid:j.localId,perso:!carte});TOKF={t:j.idToken,x:Date.now()+50*60e3};chargeProfil();
-   if(carte){TOK_CX=j.idToken;fermeConnexion(false,true);ecranCode();}else{fermeConnexion();toast(`Bienvenue ${prenomC()} !`);}
+   if(carte){TOK_CX=j.idToken;fermeConnexion(false,true);ecranCode();}else{fermeConnexion();toast(`Bienvenue ${prenomC()} !`);BIO_OK=true;setTimeout(proposerBio,900);}
    rafraichirCompte();return;
   }catch(x){err=x.message;if(!MAUVAIS.test(err))break;}}
  if(MAUVAIS.test(err)&&carte){try{if(await activerCompte(tel,carte)){bt.disabled=false;bt.innerHTML=t0;return;}}catch(x){err=x.message;}}
@@ -4807,9 +4811,33 @@ async function enregCode(ev){ev.preventDefault();const f=ev.target,msg=f.querySe
  try{let tok=TOK_CX;if(!tok&&!f.actuel)tok=await tokFb();if(f.actuel){const a=f.actuel.value.trim();try{tok=(await fbAuth("signInWithPassword",{email:COMPTE.e,password:carteNorm(a)||a,returnSecureToken:true})).idToken;}catch(x){throw new Error(MAUVAIS.test(x.message)?"ACTUEL":x.message);}}
   if(!tok)throw new Error("TOKEN_EXPIRED");
   const j=await fbAuth("update",{idToken:tok,password:n1,returnSecureToken:true});TOKF={t:j.idToken||"",x:j.idToken?Date.now()+50*60e3:0};
-  garderCompte(Object.assign({},COMPTE,{rt:j.refreshToken||COMPTE.rt,perso:true}));fermeConnexion();toast("Votre code personnel est enregistré");rafraichirCompte();
+  garderCompte(Object.assign({},COMPTE,{rt:j.refreshToken||COMPTE.rt,perso:true}));fermeConnexion();toast("Votre code personnel est enregistré");rafraichirCompte();BIO_OK=true;setTimeout(proposerBio,700);
  }catch(x){bt.disabled=false;bt.innerHTML=t0;msg.textContent=x.message==="ACTUEL"?"Le code actuel est incorrect.":msgFb(x.message);}}
-function deconnexion(){garderCompte(null);TOKF={t:"",x:0};toast("Vous êtes déconnecté");rafraichirCompte();}
+function deconnexion(){garderCompte(null);TOKF={t:"",x:0};BIO_OK=false;try{localStorage.removeItem(BIO_K);}catch(e){}toast("Vous êtes déconnecté");rafraichirCompte();}
+/* Ouverture par empreinte / Face ID : le verrouillage du téléphone protège le compte sur cet appareil (rien ne quitte le téléphone) */
+const BIO_K="djm-bio";let BIO_OK=false,BIO_CACHE=0;
+const bioCle=()=>{try{return JSON.parse(localStorage.getItem(BIO_K)||"null");}catch(e){return null;}};
+const bioActif=()=>{const b=bioCle();return !!(b&&COMPTE&&b.tel===COMPTE.tel);};
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const deb64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
+async function bioDispo(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());}catch(e){return false;}}
+async function activerBio(){if(!COMPTE)return;try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Jalibatoul Marahib"},
+  user:{id:crypto.getRandomValues(new Uint8Array(16)),name:telAff(COMPTE.tel),displayName:COMPTE.n||"Membre du Dahira"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}});
+  localStorage.setItem(BIO_K,JSON.stringify({id:b64u(c.rawId),tel:COMPTE.tel}));BIO_OK=true;fermeConnexion();toast("Ouverture par empreinte / Face ID activée");rafraichirCompte();}
+ catch(e){toast("Activation annulée");}}
+function desactiverBio(){try{localStorage.removeItem(BIO_K);}catch(e){}toast("Ouverture par empreinte / Face ID désactivée");rafraichirCompte();}
+async function proposerBio(){if(!COMPTE||bioActif()||$("#cxApp"))return;try{if(localStorage.getItem("djm-bio-non"))return;}catch(e){}if(!await bioDispo())return;
+ feuilleCx(`${heroCx("")}<div class="cx-corps stack centre" style="gap:14px"><span class="bio-pic">${ico("doigt",34)}</span><h2 class="cx-titre" style="margin:0">Ouvrir avec votre empreinte</h2>
+  <p class="muted" style="margin:0">Ou avec Face ID, sans retaper votre code.</p>
+  <button class="btn btn-or" type="button" onclick="activerBio()">Activer</button><button class="cx-tard" type="button" onclick="try{localStorage.setItem('djm-bio-non','1')}catch(e){};fermeConnexion()">Plus tard</button></div>`);}
+async function deverrouiller(cible){const b=bioCle();if(!b)return;try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:deb64u(b.id)}],userVerification:"required",timeout:60000}});
+  BIO_OK=true;if(location.hash===cible)ici();else location.hash=cible;}catch(e){toast("Non reconnu. Réessayez ou utilisez votre code.");}}
+function codeAuLieuBio(){try{localStorage.removeItem(BIO_K);}catch(e){}garderCompte(null);TOKF={t:"",x:0};BIO_OK=false;location.hash="#compte";ici();}
+const ecranVerrou=cible=>`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}<div class="cx-corps stack centre" style="gap:14px">
+ <h2 class="cx-titre" style="margin:0">Bonjour ${esc(prenomC())}</h2><button class="bio-bt" type="button" onclick="deverrouiller('${cible}')" aria-label="Déverrouiller avec l'empreinte ou Face ID">${ico("doigt",44)}</button>
+ <button class="btn btn-or" type="button" onclick="deverrouiller('${cible}')">Déverrouiller</button><button class="cx-tard" type="button" onclick="codeAuLieuBio()">Utiliser mon code</button></div></div></div></div>${pied()}`;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)BIO_CACHE=Date.now();else if(BIO_CACHE&&Date.now()-BIO_CACHE>5*60e3){BIO_OK=false;if(/^#(compte|bureau)/.test(location.hash)&&bioActif())ici();}});
 /* Au démarrage : le compte est vérifié en silence (suspendu ou code changé ailleurs : déconnexion) */
 async function verifCompte(){if(!COMPTE||!COMPTE.rt)return;try{const j=await fbAppel("https://securetoken.googleapis.com/v1/token?key="+FB_CLE,{grant_type:"refresh_token",refresh_token:COMPTE.rt},true);if(j.refresh_token&&j.refresh_token!==COMPTE.rt)garderCompte(Object.assign({},COMPTE,{rt:j.refresh_token}));
   TOKF={t:j.id_token,x:Date.now()+50*60e3};if(j.user_id&&COMPTE.uid!==j.user_id)garderCompte(Object.assign({},COMPTE,{uid:j.user_id}));
@@ -4818,9 +4846,10 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><span class="mc-ini">${esc(initialesC())}</span><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ROLES_B.includes(COMPTE.r)?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
+  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ROLES_B.includes(COMPTE.r)?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
+{const pc=PAGES.compte,pb=PAGES.bureau;PAGES.compte=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#compte"):pc();PAGES.bureau=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#bureau"):pb();}
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
 window.addEventListener("hashchange",route);
 chargePrefs();route();
