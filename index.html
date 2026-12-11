@@ -4036,7 +4036,7 @@ const fsDec=d=>{const o={id:d.name.split("/").pop()};for(const [k,v] of Object.e
 async function fsReq(meth,chemin,corps,anonyme){const h={"Content-Type":"application/json"};if(!anonyme)h.Authorization="Bearer "+await tokFb();
  const r=await fetch(FS+chemin,{method:meth,headers:h,body:corps?JSON.stringify(corps):undefined});const j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error((j.error&&j.error.status)||"ERREUR");return j;}
-async function fsGet(p){try{return fsDec(await fsReq("GET",p));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
+async function fsGet(p){try{return fsDec(await fsReq("GET",p,null,/^\/registre\//.test(p)));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
 async function fsList(col){let out=[],tk="";do{const j=await fsReq("GET",`/${col}?pageSize=300${tk?"&pageToken="+encodeURIComponent(tk):""}`);out=out.concat((j.documents||[]).map(fsDec));tk=j.nextPageToken||"";}while(tk);return out;}
 const fsSet=(p,o)=>fsReq("PATCH",p,fsEnc(o));
 const fsMaj=(p,o)=>fsReq("PATCH",p+"?"+Object.keys(o).map(k=>"updateMask.fieldPaths="+k).join("&")+"&currentDocument.exists=true",fsEnc(o));
@@ -4779,8 +4779,18 @@ async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.q
    if(carte){TOK_CX=j.idToken;fermeConnexion(false,true);ecranCode();}else{fermeConnexion();toast(`Bienvenue ${prenomC()} !`);}
    rafraichirCompte();return;
   }catch(x){err=x.message;if(!MAUVAIS.test(err))break;}}
+ if(MAUVAIS.test(err)&&carte){try{if(await activerCompte(tel,carte)){bt.disabled=false;bt.innerHTML=t0;return;}}catch(x){err=x.message;}}
  bt.disabled=false;bt.innerHTML=t0;
  msg.textContent=MAUVAIS.test(err)?"Numéro ou code incorrect. Pour la première connexion, utilisez le numéro écrit sur votre carte de membre. Si le problème continue, contactez le bureau.":msgFb(err);}
+/* Première connexion d'un membre du registre : le compte est créé avec le téléphone et le n° de carte, puis le code personnel est demandé */
+async function activerCompte(tel,carte){const r=await fsGet("/registre/"+carte+"_"+tel).catch(()=>null);if(!r)return false;
+ let j,e=`m${tel}@${FB_DOM}`;try{j=await fbAuth("signUp",{email:e,password:carte,returnSecureToken:true});}
+ catch(x){if(!/EMAIL_EXISTS/.test(x.message))throw x;e=`m${tel}.${carte.slice(-4)}@${FB_DOM}`;try{j=await fbAuth("signUp",{email:e,password:carte,returnSecureToken:true});}catch(y){if(/EMAIL_EXISTS/.test(y.message))return false;throw y;}}
+ try{await fbAuth("update",{idToken:j.idToken,displayName:r.nom});}catch(x){}
+ garderCompte({e,n:r.nom,tel,c:carte,rt:j.refreshToken,uid:j.localId,perso:false});TOKF={t:j.idToken,x:Date.now()+50*60e3};
+ await fsSet("/membres/"+j.localId,{nom:r.nom,tel,carte,role:r.role||"membre",actif:true,cree:new Date().toISOString(),par:"registre"});
+ let connus={};try{connus=JSON.parse(localStorage.getItem("djm-idents")||"{}");connus[tel]={e,c:carte};localStorage.setItem("djm-idents",JSON.stringify(connus));}catch(x){}
+ TOK_CX=j.idToken;fermeConnexion(false,true);chargeProfil();ecranCode();rafraichirCompte();return true;}
 /* Code personnel : proposé après la première connexion, modifiable ensuite dans « Mon compte » */
 function ecranCode(changer){if($("#cxApp"))return;
  feuilleCx(`${heroCx(changer?"fermeConnexion()":"")}<div class="cx-corps"><h1>${changer?"Changer mon code":`Bienvenue, ${esc(prenomC())}`}</h1>

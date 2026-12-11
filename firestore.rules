@@ -19,7 +19,30 @@ service cloud.firestore {
     // Registre des membres : chacun lit sa propre fiche ; le bureau lit tout ; seul l'administrateur écrit.
     match /membres/{uid} {
       allow read: if (connecte() && request.auth.uid == uid) || bureau();
+      allow create: if admin() || activation(uid);
+      allow update, delete: if admin();
+    }
+
+    // Registre : une fiche par membre (identifiant « n° de carte_téléphone »).
+    // Lisible seulement par qui connaît déjà la carte ET le téléphone ; jamais listable ; écrit par l'administrateur.
+    match /registre/{id} {
+      allow get: if true;
+      allow list: if admin();
       allow create, update, delete: if admin();
+    }
+
+    // Première connexion : le membre crée sa propre fiche, identique à sa ligne du registre.
+    function activation(uid) {
+      let d = request.resource.data;
+      let reg = /databases/$(database)/documents/registre/$(d.carte + '_' + d.tel);
+      return connecte() && request.auth.uid == uid
+        && d.keys().hasOnly(['nom', 'tel', 'carte', 'role', 'actif', 'cree', 'par'])
+        && d.carte is string && d.tel is string
+        && request.auth.token.email.matches('^m' + d.tel + '[.@].*')
+        && exists(reg)
+        && get(reg).data.nom == d.nom
+        && get(reg).data.role == d.role
+        && d.actif == true;
     }
 
     // Demandes d'adhésion : tout le monde peut en envoyer une ; seuls l'administrateur et la communication les lisent.
