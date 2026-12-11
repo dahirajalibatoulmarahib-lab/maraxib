@@ -1905,6 +1905,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rn-btn svg{width:16px;height:16px}
 .ek-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.ek-h img{width:56px;height:56px;border-radius:16px;object-fit:cover}.ek-h b{display:block;font-size:1.05rem}
 .ek-l{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}.ek-l small{opacity:.7;font-size:.75rem}.ek-l audio{width:100%;height:36px;margin-top:4px}
+
+/* Accueil : rangée « Nouveautés » (petits cadres, défilement horizontal) */
+.nv-sec{margin-top:18px}
+.nv-sec .ac-h{margin-bottom:10px}
+.nv-sec .ac-h h2{font-size:1.1rem}
+.nv-rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(76%,290px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.nv-rail::-webkit-scrollbar{display:none}
+.nv-c{scroll-snap-align:start;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;text-decoration:none;color:inherit;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf)}
+.nv-i{flex:none;width:50px;height:50px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:rgba(3,40,38,.55);border:1px solid rgba(243,210,122,.45);color:#F3D27A}
+.nv-i img{width:100%;height:100%;object-fit:cover}
+.nv-i span{font-family:"Amiri Quran","Amiri",serif;font-size:1.05rem;line-height:1}
+.nv-m{min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+.nv-m i{font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.nv-m b{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-m small{font-size:.7rem;color:var(--b2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body class="verrou">
@@ -2235,8 +2250,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocAnnonces()}
  ${blocRubriques()}
- ${blocRepNouveau()}
- ${blocApprendreLire()}
+ ${blocNouv()}
 </div>
 <div class="wrap">${blocDuJour()}${blocStats()}</div>
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("agenda","Programme du Dahira","#calendrier")}${banniereDim()}</div></div>
@@ -3056,6 +3070,14 @@ const LECT_CORAN=[{id:"mushaf",t:"Coran Kamil Darou Minam",s:"Le mushaf écrit, 
  {id:"texte",t:"Le Coran en texte",s:"Arabe, transcription et traduction, avec l'audio",b:"Texte",c:"assets/kaggu/coran_noir.jpg"}];
 function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
 /* Apprendre à lire le Coran (Warsh) : mis en avant à l'accueil et dans Kaggu */
+/* Accueil : « Nouveautés », une seule rangée de petits cadres qu'on fait glisser de côté.
+   Chaque nouveauté de l'application s'ajoute ici (en tête de liste), jamais en grand sur l'accueil. */
+const NOUV_ACC=[
+ {h:"#repetition",img:"assets/dahira/photos/kurel_cercle.webp",t:"Répétition des xassidas",s:"Le PDF et le son, un passage en boucle"},
+ {h:"#wird",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"},
+ {h:"#lire",ar:"ا ب ت",t:"Apprendre à lire le Coran",s:"Lecture Warsh, des premières lettres aux makhârij"},
+ {h:"#statistiques",ic:"agenda",t:"Mes statistiques",s:"Chapelet, programme et régularité"}];
+const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c" href="${n.h}"><span class="nv-i">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>Nouveau</i><b>${esc(n.t)}</b><small>${esc(n.s)}</small></span></a>`).join("")}</div></section>`;
 const blocApprendreLire=()=>`<a class="al-vedette" href="#lire"><span class="al-ar" lang="ar" dir="rtl">ا ب ت</span><span class="al-m"><span class="eyebrow">Nouveau · lecture Warsh</span><b>Apprendre à lire le Coran</b><small>Des premières lettres jusqu'aux makhârij · tests de passage</small></span>${chev()}</a>`;
 /* Modèle unique « Choisissez votre lecture » : même grille de couvertures pour le Coran, les xassidas et les Téere */
 function grilleLect(eb,titre,L,rep,act){return `<div class="lc-tete"><span class="eyebrow">${eb}</span><b>${titre}</b></div>
