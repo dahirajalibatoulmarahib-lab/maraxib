@@ -1941,6 +1941,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .bio-pic{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:rgba(10,92,86,.1);color:#0A5C56}
 .bio-bt{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;border:2px solid #D4A23C;background:rgba(212,162,60,.12);color:#F3D27A;cursor:pointer}
 .bio-bt:active{transform:scale(.96)}
+.bu-av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid rgba(243,210,122,.6)}
+.bu-ini{display:grid;place-items:center;background:rgba(243,210,122,.15);color:#F3D27A;font:700 .8rem var(--f-ui)}
+.bu-avl{cursor:pointer;flex:none}.bu-l .mid small{display:block}
+.bu-bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;align-items:center;gap:10px;font-size:.84rem}
+.bu-bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bu-bv{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.bu-bv i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D4A23C,#F3D27A)}
+.bu-bar.doux .bu-bv i{background:rgba(255,255,255,.35)}.bu-bar b{min-width:24px;text-align:right}
+.bu-genre{display:flex;gap:4px;border-radius:14px;overflow:hidden;font-size:.82rem}.bu-genre span{padding:10px 12px;background:rgba(243,210,122,.18);min-width:70px}.bu-genre span+span{background:rgba(159,227,193,.16)}
+.bu-genre b{font-size:1.1rem;color:#F3D27A}
+.mc-phl{position:relative;cursor:pointer;flex:none}.mc-ph{object-fit:cover;padding:0}
+.mc-cam{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#F3D27A;color:#04302F;border:2px solid #0E6A5B}
+.bu-dem{color:#F3D27A;font-weight:600}.bu-k{margin-top:6px;max-width:100%}
+.rep-libre{display:flex;align-items:center;gap:12px;padding:16px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(243,210,122,.16),rgba(255,255,255,.04));border:1px solid rgba(243,210,122,.55)}
+.rep-libre .mid{flex:1;display:flex;flex-direction:column;gap:2px}.rep-libre .mid b{font-size:1.05rem}.rep-libre .mid small{opacity:.8;font-size:.76rem}
+.rep-ferme img{filter:grayscale(.7) brightness(.7)}
 </style>
 </head>
 <body class="verrou">
@@ -3453,18 +3468,18 @@ PAGES["ecouter-kurel"]=()=>`${entete("t-mos","Médias · Xassidas","Kurel","Éco
 /* Lecteur de répétition : le PDF (page par page) et le son ensemble.
    Boucle A → B pour répéter une partie, vitesse ralentie, recul / avance de 5 s.
    Une entrée : { t, son, pdf, pages:{dir:"assets/…/dossier", n:nombre de pages} } */
-const srcRep=(src,i)=>src==="x"?[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr"))[i]:progK(src).L[i];
+const srcRep=(src,i)=>src==="moi"?srcMoi():src==="x"?[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr"))[i]:progK(src).L[i];
 const RP={a:null,b:null,n:0};
 const tps=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
 function pageRep(src,i){const o=srcRep(src,i);if(!o)return PAGES[src==="x"?"xassidas":src]();RP.a=RP.b=null;RP.n=0;
- const ret=src==="x"?"#xassidas":"#"+src,pg=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
- setTimeout(initRep,0);
- return `${entete("t-xassidas",src==="x"?"Xassida · lecture et écoute":"Répétition · "+((KURELS.find(z=>z.k===src)||{}).n||""),esc(o.t),"","",ret)}
+ const ret=src==="x"?"#xassidas":src==="moi"?"#repetition":"#"+src,pg=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
+ setTimeout(initRep,0);if(src==="moi"&&o.pdf&&!pg)setTimeout(()=>pdfEnImages(o.pdf,"#moiPages"),0);
+ return `${entete("t-xassidas",src==="x"?"Xassida · lecture et écoute":src==="moi"?"Ma répétition":"Répétition · "+((KURELS.find(z=>z.k===src)||{}).n||""),esc(o.t),"","",ret)}
  <div class="wrap etroit stack" style="gap:12px;padding-bottom:240px">
   ${o.voix?`<p class="muted" style="margin:0;text-align:center">Voix : ${esc(o.voix)}</p>`:""}
   ${o.xas?`<a class="barre-l" href="#xassida-${o.xas}"><span><small>Texte de la xassida</small><b>Lire ${esc(o.t)} en arabe et en français</b></span>${chev()}</a>`:""}
-  ${pg?`<div class="rp-pages">${pg}</div>`:o.pdf?`<div class="card stack centre" style="gap:10px"><p class="muted" style="margin:0">Le texte de cette xassida est en PDF.</p><a class="btn btn-ligne" href="${o.pdf}" target="_blank" rel="noopener">${ico("livre",16)} Ouvrir le PDF</a></div>`:""}
-  ${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}
+  ${src==="moi"?`${XAS_PDF.length?`<div class="champ"><label for="moiLib">Xassida de la bibliothèque</label><select id="moiLib" onchange="moiLib(this.value)"><option value="-1">— Mes propres fichiers —</option>${libXas().map((x,k)=>`<option value="${k}"${MOI.lib===k&&!MOI.pdf?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:""}<div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><label class="btn btn-ligne btn-p">${ico("livre",16)} ${o.pdf?"Changer le PDF":"Ajouter un PDF"}<input type="file" accept="application/pdf" hidden onchange="moiFichier(this,'pdf')"></label><label class="btn btn-ligne btn-p">${ico("son",16)} ${o.son?"Changer le son":"Ajouter un son"}<input type="file" accept="audio/*" hidden onchange="moiFichier(this,'son')"></label></div>${pg?`<div class="rp-pages">${pg}</div>`:o.pdf?`<div class="rp-pages" id="moiPages"><p class="muted centre">Ouverture du PDF…</p></div>`:""}`:pg?`<div class="rp-pages">${pg}</div>`:o.pdf?`<div class="card stack centre" style="gap:10px"><p class="muted" style="margin:0">Le texte de cette xassida est en PDF.</p><a class="btn btn-ligne" href="${o.pdf}" target="_blank" rel="noopener">${ico("livre",16)} Ouvrir le PDF</a></div>`:""}
+  ${o.pdf&&src!=="moi"?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}
  </div>
  ${o.son?`<div class="rp" id="rp"><audio id="rpA" src="${o.son}" preload="metadata"></audio>
   <div class="rp-barre" id="rpBar"><i id="rpZ"></i><i id="rpF"></i><input type="range" id="rpS" min="0" max="1000" value="0" aria-label="Position dans le son"><b class="rp-m" id="rpMA" hidden aria-label="Début A, à glisser">A</b><b class="rp-m" id="rpMB" hidden aria-label="Fin B, à glisser">B</b></div>
@@ -3561,7 +3576,7 @@ PAGES["ecouter-zikr"]=()=>`${entete("t-mos","Écouter","Zikrs Baye Fall","Les zi
 PAGES.kourels=()=>PAGES["ecouter-kurel"]();
 /* Répétition par date : chaque xassida des deux kurels classée selon sa date de début */
 function calRep(){const fmt=d=>{const x=new Date(d);return JOURS_REP[x.getUTCDay()]+" "+x.getUTCDate()+" "+MOIS_C[x.getUTCMonth()]+" "+x.getUTCFullYear();};
- const L=[];KURELS.forEach(k=>progK(k.k).L.forEach(z=>L.push({...z,k:k.k,n:k.n})));if(!L.length)return "";L.sort((a,b)=>b.d-a.d);
+ const L=[];KURELS.filter(k=>accesKurel(k.k)).forEach(k=>progK(k.k).L.forEach(z=>L.push({...z,k:k.k,n:k.n})));if(!L.length)return "";L.sort((a,b)=>b.d-a.d);
  return `<div class="bloc-j">${titreJour("agenda","Répétition par date","")}<div class="stack" style="gap:8px">${L.map(z=>`<a class="rep-d ${z.etat}" href="#rep-${z.k}-${z.i2}"><span class="rep-dt"><b>${new Date(z.d).getUTCDate()}</b><small>${MOIS_C[new Date(z.d).getUTCMonth()]}</small></span><span class="rep-dm"><small>${fmt(z.d)} · ${z.n}</small><b>${esc(z.t)}</b><em>${z.etat==="cours"?"● En répétition":z.etat==="fait"?"✓ Répétée":"À venir"}</em></span>${chev()}</a>`).join("")}</div></div>`;}
 const JOURS_REP=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 /* Accueil : la Répétition présentée comme une nouveauté */
@@ -3569,11 +3584,38 @@ function blocRepNouveau(){const C=KURELS.map(k=>({...k,c:progK(k.k).c})).filter(
  return `<a class="rn" href="#repetition"><img src="assets/dahira/photos/kurel_cercle.webp" alt="" loading="lazy"><span class="rn-g"></span>
   <span class="rn-c"><span class="rn-nv">Nouveau</span><b>Répétition des xassidas</b><small>Le PDF et le son ensemble · répéter un passage en boucle · ralentir</small>
   ${C.length?`<span class="rn-l">${C.map(k=>`<span><i>${k.n}</i>${esc(k.c.t)}</span>`).join("")}</span>`:""}<span class="rn-btn">Commencer à répéter ${chev()}</span></span></a>`;}
+/* Ma répétition : chacun choisit sur son téléphone un PDF de xassida et un son ; ils restent sur le téléphone (jamais envoyés) */
+const MOI={t:"Ma xassida",son:"",pdf:"",lib:-1};
+const libXas=()=>[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr"));
+function srcMoi(){const L=MOI.lib>=0?libXas()[MOI.lib]:null;return {t:MOI.pdf||MOI.son||!L?MOI.t:L.t,son:MOI.son||(L&&L.son)||"",pdf:MOI.pdf||(L&&L.pdf)||"",pages:MOI.pdf?null:(L&&L.pages)||null,lib:!!L};}
+function moiLib(v){MOI.lib=+v;if(MOI.pdf){URL.revokeObjectURL(MOI.pdf);MOI.pdf="";idbMet("pdf",null).catch(()=>{});}ici();}
+function idbRep(){return new Promise((ok,ko)=>{const r=indexedDB.open("djm-rep",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=ko;});}
+async function idbMet(k,v){const d=await idbRep();return new Promise(ok=>{const t=d.transaction("f","readwrite");t.objectStore("f").put(v,k);t.oncomplete=ok;});}
+async function idbLit(k){const d=await idbRep();return new Promise(ok=>{const q=d.transaction("f").objectStore("f").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null);});}
+async function chargeMoi(){try{for(const k of ["pdf","son"]){const f=await idbLit(k);if(f){if(MOI[k])URL.revokeObjectURL(MOI[k]);MOI[k]=URL.createObjectURL(f);if(k==="son"||!MOI.t0)MOI.t=(f.name||"Ma xassida").replace(/\.[a-z0-9]+$/i,"");}}}catch(e){}}
+async function moiFichier(inp,k){const f=inp.files[0];if(!f)return;try{await idbMet(k,f);}catch(e){}if(MOI[k])URL.revokeObjectURL(MOI[k]);MOI[k]=URL.createObjectURL(f);if(k==="son"||!MOI.son)MOI.t=f.name.replace(/\.[a-z0-9]+$/i,"");
+ if(location.hash==="#rep-moi-0")ici();else location.hash="#rep-moi-0";}
+let PDFJS=null;
+async function pdfEnImages(url,cible){const z=$(cible);if(!z)return;try{if(!PDFJS){PDFJS=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";}
+ const doc=await PDFJS.getDocument(url).promise;z.innerHTML="";const W=Math.min(900,z.clientWidth*(window.devicePixelRatio||1));
+ for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),v=pg.getViewport({scale:1}),sc=W/v.width,vp=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.className="rp-p";
+  await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;if(!$(cible))return;z.appendChild(c);}}
+ catch(e){z.innerHTML=`<p class="note centre">Ce PDF n'a pas pu s'ouvrir ici.</p><div class="row" style="justify-content:center"><a class="btn btn-ligne btn-p" href="${url}" target="_blank" rel="noopener">Ouvrir le PDF</a></div>`;}}
+chargeMoi();
+/* Répétition réservée aux membres des kurels (l'administrateur décide qui est dans quel kurel) */
+const accesKurel=k=>!!COMPTE&&(ROLES_B.includes(COMPTE.r)||(k?COMPTE.k===k:!!COMPTE.k));
+async function demanderKurel(k){if(!COMPTE)return;try{await tokFb();await fsMaj("/membres/"+COMPTE.uid,{demandeKurel:k});garderCompte(Object.assign({},COMPTE,{dk:k}));toast("Demande envoyée à l'administrateur");ici();}catch(e){toast(msgFs(e.message));}}
+const pageKurelFerme=k=>`${entete("t-mos","Répétition",k?"Réservé au "+((KURELS.find(x=>x.k===k)||{}).n||"kurel"):"Réservé aux kurels","","","#repetition")}<div class="wrap stack" style="max-width:520px;gap:14px">
+ ${!COMPTE?`<div class="card stack centre" style="gap:12px"><span class="pic">${ico("cadenas",22)}</span><b>Connectez-vous avec votre compte membre</b><a class="btn btn-or" href="#compte">Se connecter</a></div>`
+ :COMPTE.dk?`<div class="card stack centre" style="gap:10px"><span class="pic">${ico("horloge",22)}</span><b>Demande envoyée · ${esc((KURELS.find(x=>x.k===COMPTE.dk)||{}).n||"")}</b><small class="muted">L'administrateur va confirmer.</small></div>`
+ :`<div class="card stack centre" style="gap:12px"><span class="pic">${ico("casque",22)}</span><b>Vous faites partie d'un kurel ?</b><div class="row" style="gap:8px;justify-content:center">${KURELS.filter(x=>!k||x.k===k).map(x=>`<button class="btn btn-or btn-p" type="button" onclick="demanderKurel('${x.k}')">${x.n}</button>`).join("")}</div></div>`}
+ <a class="barre-l" href="#rep-moi-0"><span><small>Pour tout le monde</small><b>Répétition libre</b></span>${chev()}</a></div>${pied()}`;
 /* Rubrique Répétition : le programme annuel des deux kurels et le lecteur pour répéter */
 const AIDE_REP=[["livre","Le texte et le son ensemble","Chaque xassida du programme s'ouvre avec son PDF, page par page, et son enregistrement."],["play","Répéter un passage en boucle","Touchez A au début du passage, puis B à la fin : le passage tourne en boucle. Touchez B à nouveau pour l'enlever : le son continue, et un nouveau toucher place la nouvelle fin. Touchez A à nouveau pour repartir du début. Vous pouvez aussi glisser A et B sur la barre, ou les ajuster d'une seconde."],["casque","Ralentir pour bien apprendre","Écoutez à 0,5 ou 0,75 pour suivre chaque mot, puis revenez à la vitesse normale. Reculez ou avancez de 5 secondes."],["etoile","Reprendre où vous étiez","Le son reprend toujours là où vous vous étiez arrêté, même des jours plus tard."]];
 PAGES.repetition=()=>`${entete("t-mos","Nouveau","Répétition","Apprenez les xassidas du programme des kurels : le PDF et le son ensemble, passage par passage.","","#accueil")}
  <div class="wrap stack" style="gap:16px">
-  ${KURELS.map(x=>{const P=progK(x.k);return `<a class="rep-k" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">${x.n} · programme ${P.annee}</span><b>${P.c?esc(P.c.t):"Programme bientôt publié"}</b><small>${P.c?"En répétition en ce moment":"Chaque xassida avec son son et son PDF"}</small></span>${chev()}</a>`;}).join("")}
+  <a class="rep-libre" href="#rep-moi-0"><span class="pic">${ico("son",22)}</span><span class="mid"><small>Pour tout le monde</small><b>Répétition libre</b><small>Votre PDF et votre son, depuis le téléphone ou la bibliothèque</small></span>${chev()}</a>
+  ${KURELS.map(x=>{if(!accesKurel(x.k))return `<a class="rep-k rep-ferme" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">${x.n}</span><b>${ico("cadenas",16)} Réservé aux membres du ${x.n}</b><small>${COMPTE&&COMPTE.dk===x.k?"Demande envoyée · en attente":"Vous en faites partie ? Demandez l'accès"}</small></span>${chev()}</a>`;const P=progK(x.k);return `<a class="rep-k" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">${x.n} · programme ${P.annee}</span><b>${P.c?esc(P.c.t):"Programme bientôt publié"}</b><small>${P.c?"En répétition en ce moment":"Chaque xassida avec son son et son PDF"}</small></span>${chev()}</a>`;}).join("")}
   ${calRep()}
   <div class="bloc-j">${titreJour("casque","Comment répéter","")}<div class="stack" style="gap:10px">${AIDE_REP.map(([i,t,d])=>`<div class="rep-aide"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></div>`).join("")}</div></div>
  </div>${pied()}`;
@@ -4051,11 +4093,14 @@ const msgFs=e=>/PERMISSION_DENIED/.test(e)?"Accès refusé : cette action est r�
 /* Profil du membre connecté (nom, carte, fonction dans le bureau) */
 const ROLES={admin:"Administrateur",finance:"Commission finance",communication:"Commission communication",moral:"Responsable moral",membre:"Membre"};
 const ROLES_B=["admin","finance","communication","moral"];
+const majPageProfil=()=>{if(/^#(compte|parametres|repetition|kurel-[12])$/.test(location.hash))ici();};
 async function chargeProfil(){if(!COMPTE)return null;try{await tokFb();const p=await fsGet("/membres/"+COMPTE.uid);
-  if(p)garderCompte(Object.assign({},COMPTE,{n:p.nom||COMPTE.n,c:p.carte||COMPTE.c,r:p.actif===false?"":(p.role||"membre")}));return p;}catch(e){return null;}}
+  if(p){const av=COMPTE.r,ap=COMPTE.ph;garderCompte(Object.assign({},COMPTE,{n:p.nom||COMPTE.n,c:p.carte||COMPTE.c,r:p.actif===false?"":(p.role||"membre"),ph:p.photo||COMPTE.ph||"",k:p.kurel||"",dk:p.kurel?"":(p.demandeKurel||"")}));
+  if((!p.photo||!p.kurel)&&COMPTE.c)fsGet("/registre/"+COMPTE.c+"_"+COMPTE.tel).then(r=>{if(r&&((r.photo&&!COMPTE.ph)||(r.kurel&&!COMPTE.k))){garderCompte(Object.assign({},COMPTE,{ph:COMPTE.ph||r.photo||"",k:COMPTE.k||r.kurel||"",dk:COMPTE.k||r.kurel?"":COMPTE.dk}));majPageProfil();}}).catch(()=>{});
+  if(av!==COMPTE.r||ap!==COMPTE.ph)majPageProfil();}return p;}catch(e){return null;}}
 
 /* Espace bureau : connexion avec le compte membre ; chaque fonction voit ses rubriques */
-const BU={o:"resume",m:[],ins:[],ad:[],mois:"",ok:false,err:""};
+const BU={o:"resume",m:[],ins:[],ad:[],reg:[],mois:"",ok:false,err:"",q:""};
 const peut={ins:r=>r==="admin"||r==="communication",insG:r=>r==="admin",mem:r=>ROLES_B.includes(r),memG:r=>r==="admin",ad:r=>["admin","finance","moral"].includes(r),adG:r=>r==="admin"||r==="finance"};
 PAGES.bureau=()=>{if(!COMPTE)return `${entete("t-dim","Réservé au bureau","Espace bureau","Connectez-vous avec votre compte membre : l'espace s'ouvre selon votre fonction dans le bureau.")}
  <div class="wrap" style="max-width:520px"><div class="card stack centre" style="gap:12px"><span class="pic">${ico("cadenas",22)}</span><b>Connexion avec votre compte membre</b><a class="btn btn-or" href="#compte">Se connecter</a></div></div>${pied()}`;
@@ -4064,7 +4109,8 @@ PAGES.bureau=()=>{if(!COMPTE)return `${entete("t-dim","Réservé au bureau","Esp
 async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
  try{const p=await chargeProfil(),r=COMPTE&&COMPTE.r;
   if(!p||!ROLES_B.includes(r)){z.innerHTML=`<div class="card stack centre" style="gap:10px"><span class="pic">${ico("cadenas",22)}</span><b>Accès réservé au bureau</b><p class="muted" style="margin:0;max-width:40ch">Votre compte membre n'a pas de fonction dans le bureau. L'administrateur du Dahira peut vous en donner une.</p></div>`;return;}
-  const [m,ins,ad]=await Promise.all([fsList("membres"),peut.ins(r)?fsList("inscriptions"):[],peut.ad(r)?fsList("adiya"):[]]);
+  const [m,ins,ad,reg]=await Promise.all([fsList("membres"),peut.ins(r)?fsList("inscriptions"):[],peut.ad(r)?fsList("adiya"):[],fsList("registre").catch(()=>[])]);
+  BU.reg=reg.sort((a,b)=>String(a.carte).localeCompare(String(b.carte)));
   BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 function ongletB(o){BU.o=o;dessineBureau();}
@@ -4072,47 +4118,76 @@ function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE
  const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)],["ad","Adiya",peut.ad(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
- z.innerHTML=`<div class="bu-moi"><span class="mc-ini">${esc(initialesC())}</span><span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
+ z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
  <div class="chips" role="tablist">${ong.map(([k,t])=>`<button type="button" class="chip" role="tab" aria-pressed="${BU.o===k}" onclick="ongletB('${k}')">${t}${k==="ins"&&nIns?` <b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</div>
  <div id="bCorps">${BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
 const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
-function vueResume(r){const actifs=BU.m.filter(x=>x.actif!==false),mo=moisListe()[0],A=BU.ad.filter(a=>a.mois===mo.c),v=A.filter(a=>a.statut==="valide").length;
+/* Statistiques du bureau : effectifs, commissions, genre, comptes, adiya */
+const COMMS=["Culturelle","Kourel","Organisation","Finance","Secrétariat","Communication","Féminine","Sociale","Sonorisation","Comptabilité matière","Fondateurs"];
+function commsDe(c){c=String(c||"");if(!c.trim())return ["Sans commission"];const L=[];const t=c.toLowerCase();
+ if(/kourel|kurel/.test(t))L.push("Kourel");if(/culturel/.test(t))L.push("Culturelle");if(/organisation/.test(t))L.push("Organisation");if(/financ/.test(t))L.push("Finance");
+ if(/secr/.test(t))L.push("Secrétariat");if(/communication/.test(t))L.push("Communication");if(/fémin|femin/.test(t))L.push("Féminine");if(/social/.test(t))L.push("Sociale");
+ if(/sono/.test(t))L.push("Sonorisation");if(/comptab/.test(t))L.push("Comptabilité matière");if(/fondateur/.test(t))L.push("Fondateurs");if(/moral/.test(t))L.push("Responsable moral");
+ return L.length?L:["Autre"];}
+function vueResume(r){const R=BU.reg,actifs=BU.m.filter(x=>x.actif!==false),mo=moisListe()[0],A=BU.ad.filter(a=>a.mois===mo.c),v=A.filter(a=>a.statut==="valide").length;
+ const tot=R.length||actifs.length,H=R.filter(x=>/^m/i.test(x.genre||"")).length,F=R.filter(x=>/^f/i.test(x.genre||"")).length;
+ const C={};R.forEach(x=>commsDe(x.commission).forEach(k=>C[k]=(C[k]||0)+1));const CL=Object.entries(C).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...CL.map(x=>x[1]));
  const t=(n,l)=>`<div class="bu-stat"><b>${n}</b><small>${l}</small></div>`;
- return `<div class="bu-stats">${t(actifs.length,"membres avec un compte")}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas validés · "+mo.t)+t(montantF(v),"reçus ce mois-ci"):""}${peut.ad(r)?t(A.filter(a=>a.statut==="declare").length,"envois à vérifier"):""}</div>`;}
+ const barre=(l,n,tot2,cl="")=>`<div class="bu-bar ${cl}"><span class="bu-bl">${esc(l)}</span><span class="bu-bv"><i style="width:${Math.round(n/tot2*100)}%"></i></span><b>${n}</b></div>`;
+ return `<div class="bu-stats">${t(tot,"membres au registre")}${t(actifs.length,"comptes activés")}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas reçus · "+mo.t):""}${KURELS.map(z=>t(BU.reg.filter(x=>x.kurel===z.k).length||BU.m.filter(x=>x.kurel===z.k).length,"membres · "+z.n)).join("")}${peut.memG(r)&&BU.m.some(x=>x.demandeKurel&&!x.kurel)?t(BU.m.filter(x=>x.demandeKurel&&!x.kurel).length,"demandes de kurel"):""}</div>
+ ${H+F?`<div class="card stack" style="gap:10px;margin-top:12px"><span class="eyebrow">Baye Fall · Yaye Fall</span><div class="bu-genre"><span style="flex:${H}"><b>${H}</b> Baye Fall</span><span style="flex:${F}"><b>${F}</b> Yaye Fall</span></div></div>`:""}
+ ${CL.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Membres par commission</span>${CL.map(([k,n])=>barre(k,n,mx,k==="Sans commission"?"doux":"")).join("")}</div>`:""}
+ ${R.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Comptes dans l'application</span>${barre("Activés",actifs.length,tot)}${barre("Pas encore connectés",Math.max(0,tot-actifs.length),tot,"doux")}</div>`:""}
+ ${peut.ad(r)&&actifs.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Adiya · ${mo.t}</span>${barre("Reçus",v,actifs.length)}${barre("À vérifier",A.filter(a=>a.statut==="declare").length,actifs.length)}${barre("Pas encore envoyé",Math.max(0,actifs.length-A.length),actifs.length,"doux")}<b style="color:#F3D27A">${montantF(v)} reçus</b></div>`:""}`;}
 const lienWa=t=>`https://wa.me/${telNorm(t)}`;
 function vueIns(r){const L=BU.ins.filter(i=>i.statut==="nouvelle"),V=BU.ins.filter(i=>i.statut!=="nouvelle");
  if(!BU.ins.length)return `<p class="muted centre" style="padding:18px 0">Aucune demande d'adhésion pour l'instant.</p>`;
  const carte=i=>`<div class="card stack bu-c" style="gap:8px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(i.prenom)} ${esc(String(i.nom||"").toUpperCase())}</b><small class="muted">${i.le?dateFr(Date.parse(i.le)):""}</small></div>
   <small class="muted">${[telAff(telNorm(i.tel)),i.genre,i.quartier,i.commission,i.niveau].filter(Boolean).map(esc).join(" · ")}</small>${i.pourquoi?`<p style="margin:0;font-size:.88rem">${esc(i.pourquoi)}</p>`:""}
-  ${i.statut==="nouvelle"?`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ligne btn-p" href="${lienWa(i.tel)}" target="_blank" rel="noopener">WhatsApp</a>${peut.insG(r)?`<button class="btn btn-or btn-p" type="button" onclick="formCompte('${i.id}')">Créer son compte</button><button class="btn btn-doux btn-p" type="button" onclick="refuserIns('${i.id}')">Refuser</button>`:""}</div><div id="fc-${i.id}"></div>`:`<small class="${i.statut==="validee"?"bu-ok":"muted"}">${i.statut==="validee"?"✓ Compte créé":"Demande refusée"}</small>`}</div>`;
+  ${i.statut==="nouvelle"?`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ligne btn-p" href="${lienWa(i.tel)}" target="_blank" rel="noopener">WhatsApp</a>${peut.insG(r)?`<button class="btn btn-or btn-p" type="button" onclick="formCompte('${i.id}')">Ajouter au registre</button><button class="btn btn-doux btn-p" type="button" onclick="refuserIns('${i.id}')">Refuser</button>`:""}</div><div id="fc-${i.id}"></div>`:`<small class="${i.statut==="validee"?"bu-ok":"muted"}">${i.statut==="validee"?"✓ Ajouté au registre"+(i.carte?" · "+esc(i.carte):""):"Demande refusée"}</small>`}</div>`;
  return `<div class="stack" style="gap:10px">${L.map(carte).join("")}${V.length?`<details class="det"><summary>Demandes déjà traitées (${V.length})</summary><div class="stack" style="gap:10px;margin-top:10px">${V.map(carte).join("")}</div></details>`:""}</div>`;}
-function procCarte(){let mx=0;BU.m.forEach(x=>{const k=String(x.carte||"").match(/(\d{1,4})$/);if(k)mx=Math.max(mx,+k[1]);});return "JMTP-2026-"+String(mx+1).padStart(4,"0");}
+function procCarte(){let mx=0;BU.reg.concat(BU.m).forEach(x=>{const k=String(x.carte||"").match(/(\d{1,4})$/);if(k)mx=Math.max(mx,+k[1]);});return "JMTP-2026-"+String(mx+1).padStart(4,"0");}
 const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6px" onsubmit="creerCompte(event,'${id}')" novalidate>
  <div class="champ"><label>Prénom et nom</label><input name="nom" value="${esc(nom||"")}" required></div>
  <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Téléphone</label><input name="tel" inputmode="tel" value="${esc(tel||"")}" required></div>
  <div class="champ" style="flex:1;min-width:130px"><label>N° de carte</label><input name="carte" value="${procCarte()}" required></div></div>
  <small class="muted">Le membre se connectera avec ce téléphone et ce numéro de carte, puis choisira son code personnel.</small>
- <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">Créer le compte</button></form>`;
+ <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">Ajouter au registre</button></form>`;
 function formCompte(id){const i=BU.ins.find(x=>x.id===id),e=$("#fc-"+id);if(!e)return;e.innerHTML=e.innerHTML?"":formC(id,i?(i.prenom+" "+String(i.nom||"").toUpperCase()):"",i?i.tel:"");}
 async function creerCompte(ev,insId){ev.preventDefault();const f=ev.target,msg=f.querySelector(".note"),bt=f.querySelector("[type=submit]");msg.textContent="";
- const nom=f.nom.value.trim(),tel=telNorm(f.tel.value),carte=carteNorm(f.carte.value);
+ const nom=f.nom.value.trim(),tel=telNorm(f.tel.value),carte=carteNorm(f.carte.value),i=BU.ins.find(x=>x.id===insId);
  if(!nom){msg.textContent="Écrivez le prénom et le nom.";return;}if(tel.length<11){msg.textContent="Numéro de téléphone incomplet.";return;}if(!carte){msg.textContent="Numéro de carte invalide (ex. : JMTP-2026-0012).";return;}
- if(BU.m.some(x=>x.carte===carte)){msg.textContent="Ce numéro de carte est déjà utilisé.";return;}
- bt.disabled=true;bt.textContent="Création…";
- try{let j;try{j=await fbAuth("signUp",{email:`m${tel}@${FB_DOM}`,password:carte,returnSecureToken:true});}
-  catch(x){if(!/EMAIL_EXISTS/.test(x.message))throw x;j=await fbAuth("signUp",{email:`m${tel}.${carte.slice(-4)}@${FB_DOM}`,password:carte,returnSecureToken:true});}
-  try{await fbAuth("update",{idToken:j.idToken,displayName:nom});}catch(x){}
-  await fsSet("/membres/"+j.localId,{nom,tel,carte,role:"membre",actif:true,cree:new Date().toISOString(),par:COMPTE.uid});
-  if(insId&&insId!=="nouveau")await fsMaj("/inscriptions/"+insId,{statut:"validee",carte});
-  toast("Compte créé : "+nom+" · "+carte);await chargeBureau();
- }catch(x){bt.disabled=false;bt.textContent="Créer le compte";msg.textContent=/EMAIL_EXISTS/.test(x.message)?"Un compte existe déjà pour ce numéro et cette carte.":/WEAK_PASSWORD/.test(x.message)?"Numéro de carte trop court.":msgFs(x.message);}}
+ if(BU.reg.some(x=>x.carte===carte)){msg.textContent="Ce numéro de carte est déjà au registre.";return;}
+ bt.disabled=true;bt.textContent="Enregistrement…";
+ try{const o={nom,tel,carte,role:"membre"};if(i){o.genre=/yaye/i.test(i.genre||"")?"Féminin":/baye/i.test(i.genre||"")?"Masculin":"";o.commission=i.commission||"";o.profession=i.profession||"";}
+  await fsSet(`/registre/${carte}_${tel}`,o);
+  if(i)await fsMaj("/inscriptions/"+insId,{statut:"validee",carte});
+  toast(nom+" ajouté au registre · "+carte);await chargeBureau();
+ }catch(x){bt.disabled=false;bt.textContent="Ajouter au registre";msg.textContent=msgFs(x.message);}}
 async function refuserIns(id){try{await fsMaj("/inscriptions/"+id,{statut:"refusee"});toast("Demande refusée");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
-function vueMem(r){const L=BU.m;
- return `${peut.memG(r)?`<div class="card stack" style="gap:8px"><button class="btn btn-ligne" type="button" onclick="formCompte('nouveau')">${ico("plus",16)} Ajouter un membre qui a déjà sa carte</button><div id="fc-nouveau"></div></div>`:""}
- <div class="fine" style="margin-top:12px">${L.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${r!=="moral"?" · "+esc(telAff(x.tel)):""}${x.actif===false?" · suspendu":""}</small></span>
-  ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${x.id}',this.value)">${Object.keys(ROLES).reverse().map(k=>`<option value="${k}"${(x.role||"membre")===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:`<small class="bu-r">${ROLES[x.role||"membre"]}</small>`}</div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre pour l'instant.</p>`}</div>`;}
-async function changeRole(uid,role){if(uid===COMPTE.uid&&role!=="admin"&&!confirmeBureau())return dessineBureau();
- try{await fsMaj("/membres/"+uid,{role});toast("Fonction enregistrée : "+ROLES[role]);await chargeBureau();}catch(e){toast(msgFs(e.message));dessineBureau();}}
+const avatar=(x,cl="")=>x&&x.photo?`<img class="bu-av ${cl}" src="${x.photo}" alt="">`:`<span class="bu-av bu-ini ${cl}">${esc(String(x&&x.nom||"?").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</span>`;
+function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=BU.q.toLowerCase();
+ const L=(BU.reg.length?BU.reg:BU.m.map(x=>({nom:x.nom,carte:x.carte,tel:x.tel,role:x.role})))
+  .map(x=>({...x,cpt:comptes[x.carte],photo:(comptes[x.carte]&&comptes[x.carte].photo)||x.photo}))
+  .filter(x=>!q||(x.nom+" "+x.carte+" "+(x.commission||"")).toLowerCase().includes(q));
+ return `${peut.memG(r)?`<div class="card stack" style="gap:8px"><button class="btn btn-ligne" type="button" onclick="formCompte('nouveau')">${ico("plus",16)} Ajouter un membre au registre</button><div id="fc-nouveau"></div></div>`:""}
+ <div class="champ" style="margin-top:12px"><input type="search" placeholder="Rechercher un membre" value="${esc(BU.q)}" oninput="BU.q=this.value;clearTimeout(window._bq);window._bq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
+ <small class="muted">${L.length} membre${L.length>1?"s":""}</small>
+ <div class="fine" style="margin-top:8px">${L.map(x=>{const c=x.cpt,ro=(c&&c.role)||x.role||"membre";return `<div class="ligne bu-l">
+  ${peut.memG(r)?`<label class="bu-avl" title="Changer la photo">${avatar(x)}<input type="file" accept="image/*" hidden onchange="photoMembre(this,'${x.carte}','${x.tel}','${c?c.id:""}')"></label>`:avatar(x)}
+  <span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${x.commission?" · "+esc(x.commission):""}</small><small class="${c?"bu-ok":"muted"}">${c?"✓ Compte activé":"Pas encore connecté"}${c&&c.demandeKurel&&!c.kurel?` · <b class="bu-dem">demande ${esc((KURELS.find(z=>z.k===c.demandeKurel)||{}).n||"")}</b>`:""}</small>
+  ${peut.memG(r)?`<select class="bu-sel bu-k" aria-label="Kurel de ${esc(x.nom)}" onchange="changeKurel('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')"><option value="">Pas de kurel</option>${KURELS.map(z=>`<option value="${z.k}"${((c&&c.kurel)||x.kurel)===z.k?" selected":""}>${z.n}</option>`).join("")}</select>`:((c&&c.kurel)||x.kurel?`<small class="bu-r">${esc((KURELS.find(z=>z.k===((c&&c.kurel)||x.kurel))||{}).n||"")}</small>`:"")}</span>
+  ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')">${Object.keys(ROLES).reverse().map(k=>`<option value="${k}"${ro===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:(ro!=="membre"?`<small class="bu-r">${ROLES[ro]}</small>`:"")}</div>`;}).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre trouvé.</p>`}</div>`;}
+/* Photos : réduites sur le téléphone avant l'envoi (≈ 30 Ko) */
+function photoReduite(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const t=320,k=Math.min(1,t/Math.max(im.width,im.height)),c=document.createElement("canvas");
+ const w=Math.round(im.width*k),h=Math.round(im.height*k),cote=Math.min(w,h);c.width=c.height=Math.min(cote,t);const x=c.getContext("2d");
+ x.drawImage(im,(im.width-Math.min(im.width,im.height))/2,(im.height-Math.min(im.width,im.height))/2,Math.min(im.width,im.height),Math.min(im.width,im.height),0,0,c.width,c.height);
+ URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8));};im.onerror=ko;im.src=u;});}
+async function photoMembre(inp,carte,tel,uid){const f=inp.files[0];if(!f)return;try{const d=await photoReduite(f);await fsMaj(`/registre/${carte}_${tel}`,{photo:d});if(uid)await fsMaj("/membres/"+uid,{photo:d});toast("Photo enregistrée");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
+async function maPhoto(inp){const f=inp.files[0];if(!f||!COMPTE)return;try{await tokFb();const d=await photoReduite(f);await fsMaj("/membres/"+COMPTE.uid,{photo:d});garderCompte(Object.assign({},COMPTE,{ph:d}));toast("Votre photo est enregistrée");rafraichirCompte();}catch(e){toast(msgFs(e.message));}}
+async function changeRole(uid,role,carte,tel){if(uid===COMPTE.uid&&role!=="admin"&&!confirmeBureau())return dessineBureau();
+ try{if(carte)await fsMaj(`/registre/${carte}_${tel}`,{role}).catch(()=>{});if(uid)await fsMaj("/membres/"+uid,{role});toast("Fonction enregistrée : "+ROLES[role]);await chargeBureau();}catch(e){toast(msgFs(e.message));dessineBureau();}}
+async function changeKurel(uid,k,carte,tel){try{await fsMaj(`/registre/${carte}_${tel}`,{kurel:k}).catch(()=>{});if(uid)await fsMaj("/membres/"+uid,{kurel:k,demandeKurel:""});toast(k?"Ajouté au "+(KURELS.find(z=>z.k===k)||{}).n:"Retiré du kurel");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
 function confirmeBureau(){toast("Vous ne pouvez pas retirer votre propre accès administrateur.");return false;}
 function vueAd(r){const M=moisListe(),mo=BU.mois,A=BU.ad.filter(a=>a.mois===mo),dej=new Set(A.map(a=>a.uid)),sans=BU.m.filter(x=>x.actif!==false&&!dej.has(x.id));
  return `<div class="champ"><label for="buMois">Mois</label><select id="buMois" onchange="BU.mois=this.value;dessineBureau()">${M.map(x=>`<option value="${x.c}"${x.c===mo?" selected":""}>${x.t}</option>`).join("")}</select></div>
@@ -4718,7 +4793,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^mushafw?-\d+$/.test(h)){ED=MU_EDS[h.split("-")[0]];html=pageMushaf(+h.split("-")[1]);page="kaggu";}
   else if(/^jang-(jawhar|sighar|shubban)(-\d+)?$/.test(h)){const q=h.split("-");html=pageBK(q[1],+(q[2]||0));page="kaggu";}
   else if(/^xassida-[a-z0-9-]+$/.test(h)){const m=h.match(/^xassida-([a-z0-9-]+?)(?:-p(\d+))?$/);html=pageXassida(m[1],+(m[2]||1));page="xassidas";}
-  else if(/^rep-(kurel-1|kurel-2|x)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x)-(\d+)$/);html=pageRep(m[1],+m[2]);page=m[1]==="x"?"kaggu":"accueil";}
+  else if(/^rep-(kurel-1|kurel-2|x|moi)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x|moi)-(\d+)$/);html=pageRep(m[1],+m[2]);page=m[1]==="x"?"kaggu":"accueil";}
   else if(h==="laylatoul-qadr"){html=PAGES["laylatoul-qadr"]();page="dahira";}
   else if(/^nafila-jour-[0-6]$/.test(h)){html=pageNafSem(+h.split("-")[2]);page="kaggu";}
   else if(/^nafila-\d+$/.test(h)){html=pageNafila(+h.split("-")[1]);page="kaggu";}
@@ -4844,11 +4919,13 @@ async function verifCompte(){if(!COMPTE||!COMPTE.rt)return;try{const j=await fbA
   if(!COMPTE.perso)ecranCode();chargeProfil();}catch(e){if(/USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED/.test(e.message)){garderCompte(null);rafraichirCompte();}}}
 PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
-  <div class="mc-carte"><span class="mc-ini">${esc(initialesC())}</span><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
+  <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
   <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ROLES_B.includes(COMPTE.r)?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
+{KURELS.forEach(x=>{const f=PAGES[x.k];PAGES[x.k]=()=>accesKurel(x.k)?f():pageKurelFerme(x.k);});
+ const prp=pageRep;pageRep=(src,i)=>src!=="x"&&src!=="moi"&&!accesKurel(src)?pageKurelFerme(src):prp(src,i);}
 {const pc=PAGES.compte,pb=PAGES.bureau;PAGES.compte=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#compte"):pc();PAGES.bureau=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#bureau"):pb();}
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
 window.addEventListener("hashchange",route);

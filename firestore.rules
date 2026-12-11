@@ -20,14 +20,20 @@ service cloud.firestore {
     match /membres/{uid} {
       allow read: if (connecte() && request.auth.uid == uid) || bureau();
       allow create: if admin() || activation(uid);
-      allow update, delete: if admin();
+      // Le membre peut seulement changer sa photo et demander à rejoindre un kurel.
+      allow update: if admin()
+        || (connecte() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo', 'demandeKurel'])
+            && (!('photo' in request.resource.data) || texte(request.resource.data.photo, 200000))
+            && (!('demandeKurel' in request.resource.data) || request.resource.data.demandeKurel in ['', 'kurel-1', 'kurel-2']));
+      allow delete: if admin();
     }
 
     // Registre : une fiche par membre (identifiant « n° de carte_téléphone »).
     // Lisible seulement par qui connaît déjà la carte ET le téléphone ; jamais listable ; écrit par l'administrateur.
     match /registre/{id} {
       allow get: if true;
-      allow list: if admin();
+      allow list: if bureau();
       allow create, update, delete: if admin();
     }
 
