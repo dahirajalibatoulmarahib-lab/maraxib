@@ -1920,6 +1920,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .nv-m i{font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
 .nv-m b{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nv-m small{font-size:.7rem;color:var(--b2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Espace bureau */
+.bu-moi{display:flex;align-items:center;gap:12px}.bu-moi .mc-ini{width:44px;height:44px;font-size:.95rem}.bu-moi b{display:block}.bu-moi small{color:var(--or);font-size:.78rem}
+.bu-n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--or);color:#04302F;font-size:.7rem;margin-left:4px}
+.bu-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.bu-stat{padding:14px;border-radius:18px;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb)}.bu-stat b{display:block;font-size:1.5rem;color:#F3D27A;line-height:1.1}.bu-stat small{font-size:.76rem;color:var(--b2)}
+.bu-l{display:flex;align-items:center;gap:10px}.bu-l .mid{flex:1;min-width:0}
+.bu-ok{color:#9FE3C1;font-weight:600;white-space:nowrap}.bu-r{color:var(--or);white-space:nowrap}
+.bu-sel{max-width:46%;min-height:36px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--vb);padding:0 8px;font:500 .8rem var(--f-ui)}
+.bu-sel option{color:#000}
 </style>
 </head>
 <body class="verrou">
@@ -3978,14 +3988,110 @@ function pageMouridisme(c){const C=CHAP_M.find(x=>x[0]===c);
  return `<div class="mono">${entete("","L'histoire du mouridisme",C[2],C[3],"","#mouridisme")}<div class="wrap">${corps}</div></div>${pied()}`;}
 
 
-/* Espace bureau (administrateurs) : connexion réservée aux membres du bureau. Activée avec l'hébergement sécurisé. */
-function connexionBureau(ev){ev.preventDefault();$("#msgBureau").textContent="L'espace bureau n'est pas encore ouvert : il sera activé avec la connexion sécurisée.";}
-PAGES.bureau=()=>`${entete("t-dim","Réservé au bureau","Espace bureau","Connexion des membres du bureau du Dahira.")}
- <div class="wrap" style="max-width:520px"><form class="card stack" onsubmit="connexionBureau(event)">
-  <div class="champ"><label for="bTel">Numéro de téléphone</label><input id="bTel" inputmode="tel" autocomplete="username" placeholder="77 000 00 00" required></div>
-  <div class="champ"><label for="bMdp">Mot de passe</label><input id="bMdp" type="password" autocomplete="current-password" required></div>
-  <p class="note" id="msgBureau" role="status" style="color:#F6B4A0"></p>
-  <button class="btn btn-or" type="submit">${ico("cadenas",16)} Se connecter</button></form></div>${pied()}`;
+/* ===== Base de données du Dahira (Cloud Firestore, projet jalibatoul-marahib) =====
+   Lecture et écriture protégées par les règles de sécurité publiées dans la console Firebase :
+   chaque membre ne voit que ses propres données ; le bureau voit ce que sa fonction lui permet. */
+const FS="https://firestore.googleapis.com/v1/projects/jalibatoul-marahib/databases/(default)/documents";
+let TOKF={t:"",x:0};
+async function tokFb(){if(!COMPTE||!COMPTE.rt)throw new Error("NON_CONNECTE");if(TOKF.t&&Date.now()<TOKF.x)return TOKF.t;
+ const j=await fbAppel("https://securetoken.googleapis.com/v1/token?key="+FB_CLE,{grant_type:"refresh_token",refresh_token:COMPTE.rt},true);
+ TOKF={t:j.id_token,x:Date.now()+50*60e3};
+ if((j.user_id&&COMPTE.uid!==j.user_id)||(j.refresh_token&&j.refresh_token!==COMPTE.rt))garderCompte(Object.assign({},COMPTE,{uid:j.user_id||COMPTE.uid,rt:j.refresh_token||COMPTE.rt}));
+ return j.id_token;}
+const fsV=v=>v===null||v===undefined?{nullValue:null}:typeof v==="boolean"?{booleanValue:v}:typeof v==="number"?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):{stringValue:String(v)};
+const fsEnc=o=>({fields:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,fsV(v)]))});
+const fsDecV=v=>"stringValue" in v?v.stringValue:"integerValue" in v?+v.integerValue:"doubleValue" in v?v.doubleValue:"booleanValue" in v?v.booleanValue:"timestampValue" in v?v.timestampValue:null;
+const fsDec=d=>{const o={id:d.name.split("/").pop()};for(const [k,v] of Object.entries(d.fields||{}))o[k]=fsDecV(v);return o;};
+async function fsReq(meth,chemin,corps,anonyme){const h={"Content-Type":"application/json"};if(!anonyme)h.Authorization="Bearer "+await tokFb();
+ const r=await fetch(FS+chemin,{method:meth,headers:h,body:corps?JSON.stringify(corps):undefined});const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error((j.error&&j.error.status)||"ERREUR");return j;}
+async function fsGet(p){try{return fsDec(await fsReq("GET",p));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
+async function fsList(col){let out=[],tk="";do{const j=await fsReq("GET",`/${col}?pageSize=300${tk?"&pageToken="+encodeURIComponent(tk):""}`);out=out.concat((j.documents||[]).map(fsDec));tk=j.nextPageToken||"";}while(tk);return out;}
+const fsSet=(p,o)=>fsReq("PATCH",p,fsEnc(o));
+const fsMaj=(p,o)=>fsReq("PATCH",p+"?"+Object.keys(o).map(k=>"updateMask.fieldPaths="+k).join("&")+"&currentDocument.exists=true",fsEnc(o));
+const fsAdd=(col,o,anon)=>fsReq("POST","/"+col,fsEnc(o),anon);
+async function fsQuery(col,champ,val){const j=await fsReq("POST",":runQuery",{structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:champ},op:"EQUAL",value:fsV(val)}}}});return (j||[]).filter(x=>x.document).map(x=>fsDec(x.document));}
+const msgFs=e=>/PERMISSION_DENIED/.test(e)?"Accès refusé : cette action est réservée à une autre fonction du bureau.":/NON_CONNECTE|TOKEN|INVALID_REFRESH/.test(e)?"Reconnectez-vous à votre compte, puis réessayez.":"Pas de connexion internet. Vérifiez votre réseau et réessayez.";
+
+/* Profil du membre connecté (nom, carte, fonction dans le bureau) */
+const ROLES={admin:"Administrateur",finance:"Commission finance",communication:"Commission communication",moral:"Responsable moral",membre:"Membre"};
+const ROLES_B=["admin","finance","communication","moral"];
+async function chargeProfil(){if(!COMPTE)return null;try{await tokFb();const p=await fsGet("/membres/"+COMPTE.uid);
+  if(p)garderCompte(Object.assign({},COMPTE,{n:p.nom||COMPTE.n,c:p.carte||COMPTE.c,r:p.actif===false?"":(p.role||"membre")}));return p;}catch(e){return null;}}
+
+/* Espace bureau : connexion avec le compte membre ; chaque fonction voit ses rubriques */
+const BU={o:"resume",m:[],ins:[],ad:[],mois:"",ok:false,err:""};
+const peut={ins:r=>r==="admin"||r==="communication",insG:r=>r==="admin",mem:r=>ROLES_B.includes(r),memG:r=>r==="admin",ad:r=>["admin","finance","moral"].includes(r),adG:r=>r==="admin"||r==="finance"};
+PAGES.bureau=()=>{if(!COMPTE)return `${entete("t-dim","Réservé au bureau","Espace bureau","Connectez-vous avec votre compte membre : l'espace s'ouvre selon votre fonction dans le bureau.")}
+ <div class="wrap" style="max-width:520px"><div class="card stack centre" style="gap:12px"><span class="pic">${ico("cadenas",22)}</span><b>Connexion avec votre compte membre</b><a class="btn btn-or" href="#compte">Se connecter</a></div></div>${pied()}`;
+ setTimeout(chargeBureau,0);
+ return `${entete("t-dim","Réservé au bureau","Espace bureau","")}<div class="wrap stack" id="bZone" style="gap:14px;max-width:760px"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
+async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
+ try{const p=await chargeProfil(),r=COMPTE&&COMPTE.r;
+  if(!p||!ROLES_B.includes(r)){z.innerHTML=`<div class="card stack centre" style="gap:10px"><span class="pic">${ico("cadenas",22)}</span><b>Accès réservé au bureau</b><p class="muted" style="margin:0;max-width:40ch">Votre compte membre n'a pas de fonction dans le bureau. L'administrateur du Dahira peut vous en donner une.</p></div>`;return;}
+  const [m,ins,ad]=await Promise.all([fsList("membres"),peut.ins(r)?fsList("inscriptions"):[],peut.ad(r)?fsList("adiya"):[]]);
+  BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
+  dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
+function ongletB(o){BU.o=o;dessineBureau();}
+function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
+ const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)],["ad","Adiya",peut.ad(r)]].filter(x=>x[2]);
+ if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
+ const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
+ z.innerHTML=`<div class="bu-moi"><span class="mc-ini">${esc(initialesC())}</span><span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
+ <div class="chips" role="tablist">${ong.map(([k,t])=>`<button type="button" class="chip" role="tab" aria-pressed="${BU.o===k}" onclick="ongletB('${k}')">${t}${k==="ins"&&nIns?` <b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</div>
+ <div id="bCorps">${BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
+const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
+function vueResume(r){const actifs=BU.m.filter(x=>x.actif!==false),mo=moisListe()[0],A=BU.ad.filter(a=>a.mois===mo.c),v=A.filter(a=>a.statut==="valide").length;
+ const t=(n,l)=>`<div class="bu-stat"><b>${n}</b><small>${l}</small></div>`;
+ return `<div class="bu-stats">${t(actifs.length,"membres avec un compte")}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas validés · "+mo.t)+t(montantF(v),"reçus ce mois-ci"):""}${peut.ad(r)?t(A.filter(a=>a.statut==="declare").length,"envois à vérifier"):""}</div>`;}
+const lienWa=t=>`https://wa.me/${telNorm(t)}`;
+function vueIns(r){const L=BU.ins.filter(i=>i.statut==="nouvelle"),V=BU.ins.filter(i=>i.statut!=="nouvelle");
+ if(!BU.ins.length)return `<p class="muted centre" style="padding:18px 0">Aucune demande d'adhésion pour l'instant.</p>`;
+ const carte=i=>`<div class="card stack bu-c" style="gap:8px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(i.prenom)} ${esc(String(i.nom||"").toUpperCase())}</b><small class="muted">${i.le?dateFr(Date.parse(i.le)):""}</small></div>
+  <small class="muted">${[telAff(telNorm(i.tel)),i.genre,i.quartier,i.commission,i.niveau].filter(Boolean).map(esc).join(" · ")}</small>${i.pourquoi?`<p style="margin:0;font-size:.88rem">${esc(i.pourquoi)}</p>`:""}
+  ${i.statut==="nouvelle"?`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ligne btn-p" href="${lienWa(i.tel)}" target="_blank" rel="noopener">WhatsApp</a>${peut.insG(r)?`<button class="btn btn-or btn-p" type="button" onclick="formCompte('${i.id}')">Créer son compte</button><button class="btn btn-doux btn-p" type="button" onclick="refuserIns('${i.id}')">Refuser</button>`:""}</div><div id="fc-${i.id}"></div>`:`<small class="${i.statut==="validee"?"bu-ok":"muted"}">${i.statut==="validee"?"✓ Compte créé":"Demande refusée"}</small>`}</div>`;
+ return `<div class="stack" style="gap:10px">${L.map(carte).join("")}${V.length?`<details class="det"><summary>Demandes déjà traitées (${V.length})</summary><div class="stack" style="gap:10px;margin-top:10px">${V.map(carte).join("")}</div></details>`:""}</div>`;}
+function procCarte(){let mx=0;BU.m.forEach(x=>{const k=String(x.carte||"").match(/(\d{1,4})$/);if(k)mx=Math.max(mx,+k[1]);});return "JMTP-2026-"+String(mx+1).padStart(4,"0");}
+const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6px" onsubmit="creerCompte(event,'${id}')" novalidate>
+ <div class="champ"><label>Prénom et nom</label><input name="nom" value="${esc(nom||"")}" required></div>
+ <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Téléphone</label><input name="tel" inputmode="tel" value="${esc(tel||"")}" required></div>
+ <div class="champ" style="flex:1;min-width:130px"><label>N° de carte</label><input name="carte" value="${procCarte()}" required></div></div>
+ <small class="muted">Le membre se connectera avec ce téléphone et ce numéro de carte, puis choisira son code personnel.</small>
+ <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">Créer le compte</button></form>`;
+function formCompte(id){const i=BU.ins.find(x=>x.id===id),e=$("#fc-"+id);if(!e)return;e.innerHTML=e.innerHTML?"":formC(id,i?(i.prenom+" "+String(i.nom||"").toUpperCase()):"",i?i.tel:"");}
+async function creerCompte(ev,insId){ev.preventDefault();const f=ev.target,msg=f.querySelector(".note"),bt=f.querySelector("[type=submit]");msg.textContent="";
+ const nom=f.nom.value.trim(),tel=telNorm(f.tel.value),carte=carteNorm(f.carte.value);
+ if(!nom){msg.textContent="Écrivez le prénom et le nom.";return;}if(tel.length<11){msg.textContent="Numéro de téléphone incomplet.";return;}if(!carte){msg.textContent="Numéro de carte invalide (ex. : JMTP-2026-0012).";return;}
+ if(BU.m.some(x=>x.carte===carte)){msg.textContent="Ce numéro de carte est déjà utilisé.";return;}
+ bt.disabled=true;bt.textContent="Création…";
+ try{let j;try{j=await fbAuth("signUp",{email:`m${tel}@${FB_DOM}`,password:carte,returnSecureToken:true});}
+  catch(x){if(!/EMAIL_EXISTS/.test(x.message))throw x;j=await fbAuth("signUp",{email:`m${tel}.${carte.slice(-4)}@${FB_DOM}`,password:carte,returnSecureToken:true});}
+  try{await fbAuth("update",{idToken:j.idToken,displayName:nom});}catch(x){}
+  await fsSet("/membres/"+j.localId,{nom,tel,carte,role:"membre",actif:true,cree:new Date().toISOString(),par:COMPTE.uid});
+  if(insId&&insId!=="nouveau")await fsMaj("/inscriptions/"+insId,{statut:"validee",carte});
+  toast("Compte créé : "+nom+" · "+carte);await chargeBureau();
+ }catch(x){bt.disabled=false;bt.textContent="Créer le compte";msg.textContent=/EMAIL_EXISTS/.test(x.message)?"Un compte existe déjà pour ce numéro et cette carte.":/WEAK_PASSWORD/.test(x.message)?"Numéro de carte trop court.":msgFs(x.message);}}
+async function refuserIns(id){try{await fsMaj("/inscriptions/"+id,{statut:"refusee"});toast("Demande refusée");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
+function vueMem(r){const L=BU.m;
+ return `${peut.memG(r)?`<div class="card stack" style="gap:8px"><button class="btn btn-ligne" type="button" onclick="formCompte('nouveau')">${ico("plus",16)} Ajouter un membre qui a déjà sa carte</button><div id="fc-nouveau"></div></div>`:""}
+ <div class="fine" style="margin-top:12px">${L.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${r!=="moral"?" · "+esc(telAff(x.tel)):""}${x.actif===false?" · suspendu":""}</small></span>
+  ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${x.id}',this.value)">${Object.keys(ROLES).reverse().map(k=>`<option value="${k}"${(x.role||"membre")===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:`<small class="bu-r">${ROLES[x.role||"membre"]}</small>`}</div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre pour l'instant.</p>`}</div>`;}
+async function changeRole(uid,role){if(uid===COMPTE.uid&&role!=="admin"&&!confirmeBureau())return dessineBureau();
+ try{await fsMaj("/membres/"+uid,{role});toast("Fonction enregistrée : "+ROLES[role]);await chargeBureau();}catch(e){toast(msgFs(e.message));dessineBureau();}}
+function confirmeBureau(){toast("Vous ne pouvez pas retirer votre propre accès administrateur.");return false;}
+function vueAd(r){const M=moisListe(),mo=BU.mois,A=BU.ad.filter(a=>a.mois===mo),dej=new Set(A.map(a=>a.uid)),sans=BU.m.filter(x=>x.actif!==false&&!dej.has(x.id));
+ return `<div class="champ"><label for="buMois">Mois</label><select id="buMois" onchange="BU.mois=this.value;dessineBureau()">${M.map(x=>`<option value="${x.c}"${x.c===mo?" selected":""}>${x.t}</option>`).join("")}</select></div>
+ <div class="bu-stats" style="margin-top:10px"><div class="bu-stat"><b>${A.filter(a=>a.statut==="valide").length}</b><small>validés</small></div><div class="bu-stat"><b>${A.filter(a=>a.statut==="declare").length}</b><small>à vérifier</small></div><div class="bu-stat"><b>${sans.length}</b><small>sans envoi</small></div></div>
+ <div class="fine" style="margin-top:12px">${A.sort((a,b)=>(a.statut===b.statut?0:a.statut==="declare"?-1:1)).map(a=>`<div class="ligne bu-l"><span class="mid"><b>${esc(a.nom||"")}</b><small>${esc(a.moyen||"")} · ${a.le?dateFr(Date.parse(a.le)):""}</small></span>
+  ${a.statut==="valide"?`<small class="bu-ok">✓ Validé</small>`:peut.adG(r)?`<button class="btn btn-or btn-p" type="button" onclick="valideAd('${a.id}')">Valider</button>`:`<small class="muted">À vérifier</small>`}</div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucun envoi déclaré pour ce mois.</p>`}</div>
+ ${sans.length?`<details class="det" style="margin-top:12px"><summary>Pas encore d'envoi (${sans.length})</summary><div class="fine" style="margin-top:8px">${sans.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}</small></span>${r!=="moral"&&x.tel?`<a class="btn btn-ligne btn-p" href="${lienWa(x.tel)}" target="_blank" rel="noopener">Rappeler</a>`:""}</div>`).join("")}</div></details>`:""}`;}
+async function valideAd(id){try{await fsMaj("/adiya/"+id,{statut:"valide",valPar:COMPTE.uid,valLe:new Date().toISOString()});const a=BU.ad.find(x=>x.id===id);if(a)a.statut="valide";toast("Adiya validé");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+
+/* Adiya du membre connecté : la déclaration part au bureau, la commission finance la valide */
+async function declareAdiya(mois,moyen,nom){if(!COMPTE||!COMPTE.rt)return false;try{await tokFb();
+  await fsSet(`/adiya/${COMPTE.uid}_${mois}`,{uid:COMPTE.uid,nom:COMPTE.n||nom,tel:COMPTE.tel||"",mois,moyen,statut:"declare",le:new Date().toISOString()});return true;}catch(e){return false;}}
+async function chargeMesAdiyas(){const e=$("#mesAd");if(!e||!COMPTE)return;try{await tokFb();const L=await fsQuery("adiya","uid",COMPTE.uid),M=moisListe();
+  e.innerHTML=`<span class="eyebrow">Mes adiyas</span><div class="fine">${M.map(m=>{const a=L.find(x=>x.mois===m.c);return `<div class="ligne bu-l"><span class="mid"><b>${m.t}</b></span>${a?a.statut==="valide"?`<small class="bu-ok">✓ Reçu par la commission</small>`:`<small class="muted">Envoyé · en vérification</small>`:`<small class="muted">—</small>`}</div>`;}).join("")}</div>`;}catch(x){e.innerHTML="";}}
 
 /* Titres des rubriques de l'accueil : médaillon, titre, accès à la rubrique */
 const FOND_BADGE="";
@@ -4265,7 +4371,7 @@ function moisListe(){const n=new Date(),out=[];for(let k=0;k<6;k++){const d=new 
 function copierNum(){const t=ADIYA.tel.replace(/\s/g,"");try{navigator.clipboard.writeText(t).then(()=>toast("Numéro copié : "+ADIYA.tel),()=>toast("Numéro : "+ADIYA.tel));}catch(e){toast("Numéro : "+ADIYA.tel);}}
 function prevenirAD(ev){ev.preventDefault();const nm=$("#adNom").value.trim();if(!nm){toast("Écrivez votre prénom et nom");return;}
  const m=$("#adMois"),mo=$("#adMoyen").value,mt=m.options[m.selectedIndex].text;
- AD[m.value]={moyen:mo,le:cleJour(Date.now())};AD.nom=nm;sauveAD();
+ AD[m.value]={moyen:mo,le:cleJour(Date.now())};AD.nom=nm;sauveAD();declareAdiya(m.value,mo,nm).then(ok=>{if(ok)chargeMesAdiyas();});
  const txt=`Assalamou aleykoum ${ADIYA.nom}, je viens d'envoyer mon adiya de ${mt} (${ADIYA.montant}) par ${mo}.\nPrénom et nom : ${nm}\nDahira Jalibatoul Marahib Touba Pikine`;
  window.open("https://wa.me/"+ADIYA.wa+"?text="+encodeURIComponent(txt),"_blank","noopener");route();}
 function blocAdiyaAccueil(){const c=moisListe()[0];
@@ -4293,6 +4399,7 @@ PAGES.adiya=()=>{const L=moisListe(),c=L[0],an=new Date().getUTCFullYear();
   <div class="card stack" style="gap:10px"><span class="eyebrow">Mes mois ${an}</span>
    <div class="mois-g">${MOIS_L.map((m,i)=>{const k=moisCle(an,i);return `<span class="${AD[k]?"ok":""} ${k===c.c?"cour":""}">${AD[k]?"✓ ":""}${cap(m.slice(0,4))}${m.length>4?".":""}</span>`;}).join("")}</div>
    <small class="muted">Les mois que vous avez signalés depuis ce téléphone.</small></div>
+  ${COMPTE?(setTimeout(chargeMesAdiyas,0),`<div class="card stack" id="mesAd" style="gap:10px"></div>`):`<a class="barre-l" href="#compte"><span><small>Avec votre compte membre</small><b>Suivez vos adiyas reçus par la commission</b></span>${chev()}</a>`}
  </div>${pied()}`;};
 
 /* Programme complet des activités : consultable et téléchargeable (image, PDF, Word) */
@@ -4322,22 +4429,26 @@ PAGES.rejoindre=()=>`${entete("t-dim","Adhésion","Rejoindre le Dahira","Remplis
   <div class="champ"><label for="fonction">Fonction dans le Dahira (si vous en avez une)</label><input id="fonction" name="fonction" placeholder="Ex. : membre, responsable de commission…"></div>
   <div class="champ"><label for="photo">Photo pour la carte de membre</label><input id="photo" name="photo" type="file" accept="image/*" onchange="apercuPhoto(this)"><small class="muted">De face, sur un fond clair.</small><img id="apPhoto" alt="" style="display:none;width:110px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:2px solid var(--or);margin-top:8px"></div>
   <div class="champ"><label for="quartier">Quartier de résidence</label><input id="quartier" name="quartier" placeholder="Pikine, Dakar…"></div>
-  <fieldset class="champ" style="border:none;padding:0;margin:0"><legend style="margin-bottom:6px">Sexe *</legend><div class="choix"><label><input type="radio" name="genre" value="M"> M</label><label><input type="radio" name="genre" value="F"> F</label></div></fieldset>
+  <fieldset class="champ" style="border:none;padding:0;margin:0"><legend style="margin-bottom:6px">Vous êtes *</legend><div class="choix"><label><input type="radio" name="genre" value="Baye Fall"> Baye Fall</label><label><input type="radio" name="genre" value="Yaye Fall"> Yaye Fall</label></div></fieldset>
   <div class="champ"><label for="pourquoi">Pourquoi souhaitez-vous adhérer au Dahira ?</label><textarea id="pourquoi" name="pourquoi"></textarea></div>
   <div class="champ"><label for="niveau">Niveau en arabe / Khassaïdes</label><select id="niveau" name="niveau"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select></div>
   <div class="champ"><label for="commission">Commission souhaitée</label><select id="commission" name="commission">${[...COMMISSIONS.map(c=>"Commission "+c),"Kourel"].map(c=>`<option>${c}</option>`).join("")}</select></div>
   <p class="note" id="errAdh" role="alert" style="color:#F6B4A0"></p>
-  <button class="btn btn-or" type="submit">Préparer ma demande</button>
+  <button class="btn btn-or" type="submit">Envoyer ma demande</button>
  </form><div id="resAdh"></div></div>${pied()}`;
-function adhesion(e){e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
- if(!d.prenom||!d.nom||!d.tel||!d.genre){$("#errAdh").textContent="Merci de remplir le prénom, le nom, le téléphone et de choisir M ou F.";return;}
+async function adhesion(e){e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+ if(!d.prenom||!d.nom||!d.tel||!d.genre){$("#errAdh").textContent="Merci de remplir le prénom, le nom, le téléphone et de choisir Baye Fall ou Yaye Fall.";return;}
  const nf=t=>t?new Date(t+"T00:00:00Z").toLocaleDateString("fr-FR",{timeZone:"UTC"}):"-";
  $("#errAdh").textContent="";
  const msg=`Demande d'adhésion – Dahira Jalibatoul Marahib\nPrénom : ${d.prenom}\nNom : ${d.nom.toUpperCase()}\nDate de naissance : ${nf(d.naiss)}\nTéléphone : ${d.tel}\nProfession : ${d.profession||"-"}\nFonction : ${d.fonction||"-"}\nQuartier : ${d.quartier||"-"}\nSexe : ${d.genre}\nNiveau : ${d.niveau}\nCommission : ${d.commission}\nMotivation : ${d.pourquoi||"-"}`;
- $("#resAdh").innerHTML=`<div class="card stack" style="margin-top:16px"><span class="eyebrow">Votre demande est prête</span><pre style="white-space:pre-wrap;margin:0;font:400 .9rem var(--f-ui);color:var(--pale)">${esc(msg)}</pre>
-  <p class="note">Dans cette version de test, la demande n'est pas encore envoyée automatiquement. Copiez-la et envoyez-la au Dahira (Dahirajalibatoulmarahib@gmail.com)${$("#photo").files.length?", avec votre photo":""}.</p>
-  <div><button class="btn btn-doux" type="button" onclick="copier()">Copier ma demande</button></div></div>`;
- window._msg=msg;}
+ window._msg=msg;const bt=f.querySelector("[type=submit]"),t0=bt.innerHTML;bt.disabled=true;bt.textContent="Envoi…";
+ const cut=(v,n)=>String(v||"").trim().slice(0,n);
+ try{await fsAdd("inscriptions",{prenom:cut(d.prenom,60),nom:cut(d.nom,60),tel:cut(d.tel,20),naiss:cut(d.naiss,10),profession:cut(d.profession,80),fonction:cut(d.fonction,80),quartier:cut(d.quartier,80),genre:cut(d.genre,12),pourquoi:cut(d.pourquoi,900),niveau:cut(d.niveau,20),commission:cut(d.commission,60),le:new Date().toISOString(),statut:"nouvelle"},true);
+  f.reset();$("#apPhoto").style.display="none";
+  $("#resAdh").innerHTML=`<div class="card stack centre" style="margin-top:16px;gap:10px"><span class="pic">${ico("coeur",22)}</span><b>Votre demande est envoyée au bureau</b><p class="muted" style="margin:0;max-width:42ch">Le bureau la valide, prépare votre carte de membre et vous recontacte sur WhatsApp.${$("#photo").files.length?"":" Envoyez aussi votre photo au bureau sur WhatsApp pour la carte."}</p></div>`;
+ }catch(x){bt.disabled=false;bt.innerHTML=t0;
+  $("#resAdh").innerHTML=`<div class="card stack" style="margin-top:16px"><span class="eyebrow">L'envoi n'a pas abouti</span><p class="note">Vérifiez votre connexion et réessayez. Vous pouvez aussi copier votre demande et l'envoyer au Dahira (Dahirajalibatoulmarahib@gmail.com).</p><pre style="white-space:pre-wrap;margin:0;font:400 .9rem var(--f-ui);color:var(--pale)">${esc(msg)}</pre><div><button class="btn btn-doux" type="button" onclick="copier()">Copier ma demande</button></div></div>`;}
+ bt.disabled=false;bt.innerHTML=t0;}
 function apercuPhoto(i){const f=i.files&&i.files[0],im=$("#apPhoto");if(!f){im.style.display="none";return;}const u=URL.createObjectURL(f);im.src=u;im.style.display="block";}
 function copier(){try{navigator.clipboard.writeText(window._msg).then(()=>toast("Demande copiée"),()=>toast("Copie impossible ici"));}catch(e){toast("Copie impossible ici");}}
 
@@ -4633,7 +4744,7 @@ async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.q
  const t0=bt.innerHTML;bt.disabled=true;bt.textContent="Connexion…";let err="";
  for(const e of ids){try{const j=await fbAuth("signInWithPassword",{email:e,password:mdp,returnSecureToken:true});
    const c=carte||(connus[tel]&&connus[tel].e===e&&connus[tel].c)||"";connus[tel]={e,c};try{localStorage.setItem("djm-idents",JSON.stringify(connus));}catch(x){}
-   garderCompte({e,n:j.displayName||"",tel,c,rt:j.refreshToken,perso:!carte});
+   garderCompte({e,n:j.displayName||"",tel,c,rt:j.refreshToken,uid:j.localId,perso:!carte});TOKF={t:j.idToken,x:Date.now()+50*60e3};chargeProfil();
    if(carte){TOK_CX=j.idToken;fermeConnexion(false,true);ecranCode();}else{fermeConnexion();toast(`Bienvenue ${prenomC()} !`);}
    rafraichirCompte();return;
   }catch(x){err=x.message;if(!MAUVAIS.test(err))break;}}
@@ -4641,30 +4752,32 @@ async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.q
  msg.textContent=MAUVAIS.test(err)?"Numéro ou code incorrect. Pour la première connexion, utilisez le numéro écrit sur votre carte de membre. Si le problème continue, contactez le bureau.":msgFb(err);}
 /* Code personnel : proposé après la première connexion, modifiable ensuite dans « Mon compte » */
 function ecranCode(changer){if($("#cxApp"))return;
- feuilleCx(`${heroCx("fermeConnexion()")}<div class="cx-corps"><h1>${changer?"Changer mon code":`Bienvenue, ${esc(prenomC())}`}</h1>
- <p class="cx-sous">${changer?"Choisissez un nouveau code d'au moins 6 caractères. Il remplacera l'ancien pour vous connecter.":"Vous êtes connecté. Remplacez le numéro de carte par un code personnel, plus facile à retenir."}</p>
+ feuilleCx(`${heroCx(changer?"fermeConnexion()":"")}<div class="cx-corps"><h1>${changer?"Changer mon code":`Bienvenue, ${esc(prenomC())}`}</h1>
+ <p class="cx-sous">${changer?"Choisissez un nouveau code d'au moins 6 caractères. Il remplacera l'ancien pour vous connecter.":"Pour protéger votre compte, choisissez maintenant votre code personnel : le numéro de carte ne suffit plus pour se connecter."}</p>
  <form class="cx-f" onsubmit="enregCode(event)" novalidate>${changer?champCx("actuel","cadenas",COMPTE.perso?"Code actuel":"Numéro de carte","password","current-password"):""}${champCx("n1","cadenas","Nouveau code","password","new-password")}${champCx("n2","cadenas","Confirmer le nouveau code","password","new-password")}<p class="cx-aide2">Au moins 6 caractères.</p>
  <p class="cx-msg" role="status"></p><button class="cx-bt" type="submit">Enregistrer mon code</button></form>
- <button class="cx-tard" type="button" onclick="fermeConnexion()">${changer?"Annuler":"Plus tard"}</button></div>`);}
+ ${changer?`<button class="cx-tard" type="button" onclick="fermeConnexion()">Annuler</button>`:`<button class="cx-tard" type="button" onclick="deconnexion();fermeConnexion()">Se déconnecter</button>`}</div>`);}
 async function enregCode(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".cx-msg"),bt=f.querySelector("[type=submit]");const n1=f.n1.value,n2=f.n2.value;msg.textContent="";
  if(f.actuel&&!f.actuel.value.trim()){msg.textContent="Entrez votre code actuel.";return;}
  if(n1.length<6){msg.textContent="Le code doit contenir au moins 6 caractères.";return;}
  if(n1!==n2){msg.textContent="Les deux codes ne sont pas identiques.";return;}
  if(carteNorm(n1)){msg.textContent="Choisissez un code différent du numéro de carte.";return;}
  const t0=bt.innerHTML;bt.disabled=true;bt.textContent="Enregistrement…";
- try{let tok=TOK_CX;if(f.actuel){const a=f.actuel.value.trim();try{tok=(await fbAuth("signInWithPassword",{email:COMPTE.e,password:carteNorm(a)||a,returnSecureToken:true})).idToken;}catch(x){throw new Error(MAUVAIS.test(x.message)?"ACTUEL":x.message);}}
+ try{let tok=TOK_CX;if(!tok&&!f.actuel)tok=await tokFb();if(f.actuel){const a=f.actuel.value.trim();try{tok=(await fbAuth("signInWithPassword",{email:COMPTE.e,password:carteNorm(a)||a,returnSecureToken:true})).idToken;}catch(x){throw new Error(MAUVAIS.test(x.message)?"ACTUEL":x.message);}}
   if(!tok)throw new Error("TOKEN_EXPIRED");
-  const j=await fbAuth("update",{idToken:tok,password:n1,returnSecureToken:true});
+  const j=await fbAuth("update",{idToken:tok,password:n1,returnSecureToken:true});TOKF={t:j.idToken||"",x:j.idToken?Date.now()+50*60e3:0};
   garderCompte(Object.assign({},COMPTE,{rt:j.refreshToken||COMPTE.rt,perso:true}));fermeConnexion();toast("Votre code personnel est enregistré");rafraichirCompte();
  }catch(x){bt.disabled=false;bt.innerHTML=t0;msg.textContent=x.message==="ACTUEL"?"Le code actuel est incorrect.":msgFb(x.message);}}
-function deconnexion(){garderCompte(null);toast("Vous êtes déconnecté");rafraichirCompte();}
+function deconnexion(){garderCompte(null);TOKF={t:"",x:0};toast("Vous êtes déconnecté");rafraichirCompte();}
 /* Au démarrage : le compte est vérifié en silence (suspendu ou code changé ailleurs : déconnexion) */
-async function verifCompte(){if(!COMPTE||!COMPTE.rt)return;try{const j=await fbAppel("https://securetoken.googleapis.com/v1/token?key="+FB_CLE,{grant_type:"refresh_token",refresh_token:COMPTE.rt},true);if(j.refresh_token&&j.refresh_token!==COMPTE.rt)garderCompte(Object.assign({},COMPTE,{rt:j.refresh_token}));}catch(e){if(/USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED/.test(e.message)){garderCompte(null);rafraichirCompte();}}}
+async function verifCompte(){if(!COMPTE||!COMPTE.rt)return;try{const j=await fbAppel("https://securetoken.googleapis.com/v1/token?key="+FB_CLE,{grant_type:"refresh_token",refresh_token:COMPTE.rt},true);if(j.refresh_token&&j.refresh_token!==COMPTE.rt)garderCompte(Object.assign({},COMPTE,{rt:j.refresh_token}));
+  TOKF={t:j.id_token,x:Date.now()+50*60e3};if(j.user_id&&COMPTE.uid!==j.user_id)garderCompte(Object.assign({},COMPTE,{uid:j.user_id}));
+  if(!COMPTE.perso)ecranCode();chargeProfil();}catch(e){if(/USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED/.test(e.message)){garderCompte(null);rafraichirCompte();}}}
 PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><span class="mc-ini">${esc(initialesC())}</span><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
+  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ROLES_B.includes(COMPTE.r)?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);

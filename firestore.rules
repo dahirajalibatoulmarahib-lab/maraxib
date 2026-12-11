@@ -1,0 +1,63 @@
+rules_version = '2';
+// Règles de sécurité de la base du Dahira Jalibatoul Marahib (Cloud Firestore).
+// À publier dans la console Firebase : Firestore Database > Règles.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function connecte() { return request.auth != null; }
+    function fiche() { return get(/databases/$(database)/documents/membres/$(request.auth.uid)).data; }
+    function estMembre() {
+      return connecte()
+        && exists(/databases/$(database)/documents/membres/$(request.auth.uid))
+        && fiche().actif == true;
+    }
+    function role() { return estMembre() ? fiche().role : ''; }
+    function admin() { return role() == 'admin'; }
+    function bureau() { return role() in ['admin', 'finance', 'communication', 'moral']; }
+    function finance() { return role() in ['admin', 'finance']; }
+    function texte(v, max) { return v is string && v.size() <= max; }
+
+    // Registre des membres : chacun lit sa propre fiche ; le bureau lit tout ; seul l'administrateur écrit.
+    match /membres/{uid} {
+      allow read: if (connecte() && request.auth.uid == uid) || bureau();
+      allow create, update, delete: if admin();
+    }
+
+    // Demandes d'adhésion : tout le monde peut en envoyer une ; seuls l'administrateur et la communication les lisent.
+    match /inscriptions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['prenom', 'nom', 'tel', 'naiss', 'profession', 'fonction', 'quartier', 'genre', 'pourquoi', 'niveau', 'commission', 'le', 'statut'])
+        && texte(request.resource.data.prenom, 60) && request.resource.data.prenom.size() > 0
+        && texte(request.resource.data.nom, 60) && request.resource.data.nom.size() > 0
+        && texte(request.resource.data.tel, 20) && request.resource.data.tel.size() > 0
+        && texte(request.resource.data.naiss, 10) && texte(request.resource.data.profession, 80)
+        && texte(request.resource.data.fonction, 80) && texte(request.resource.data.quartier, 80)
+        && texte(request.resource.data.genre, 12) && texte(request.resource.data.pourquoi, 900)
+        && texte(request.resource.data.niveau, 20) && texte(request.resource.data.commission, 60)
+        && texte(request.resource.data.le, 40)
+        && request.resource.data.statut == 'nouvelle';
+      allow read: if admin() || role() == 'communication';
+      allow update, delete: if admin();
+    }
+
+    // Adiya : le membre déclare son envoi (document « uid_AAAA-MM ») ; la commission finance le valide.
+    match /adiya/{id} {
+      allow read: if finance() || role() == 'moral'
+        || (connecte() && resource.data.uid == request.auth.uid);
+      allow create: if estMembre()
+        && id == request.auth.uid + '_' + request.resource.data.mois
+        && request.resource.data.keys().hasOnly(['uid', 'nom', 'tel', 'mois', 'moyen', 'statut', 'le'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.statut == 'declare'
+        && texte(request.resource.data.nom, 80) && texte(request.resource.data.moyen, 20);
+      allow update: if finance()
+        || (estMembre() && resource.data.uid == request.auth.uid && resource.data.statut == 'declare'
+            && request.resource.data.uid == request.auth.uid && request.resource.data.statut == 'declare'
+            && request.resource.data.keys().hasOnly(['uid', 'nom', 'tel', 'mois', 'moyen', 'statut', 'le']));
+      allow delete: if finance();
+    }
+
+    // Tout le reste est fermé.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
