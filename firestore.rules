@@ -12,7 +12,7 @@ service cloud.firestore {
     }
     function role() { return estMembre() ? fiche().role : ''; }
     function admin() { return role() == 'admin'; }
-    function bureau() { return role() in ['admin', 'finance', 'communication', 'moral', 'organisation', 'culturelle', 'sociale', 'comptabilite', 'sonorisation', 'feminine']; }
+    function bureau() { return role() in ['admin', 'finance', 'communication', 'moral', 'organisation', 'culturelle', 'kurel', 'sociale', 'comptabilite', 'sonorisation', 'feminine']; }
     function finance() { return role() in ['admin', 'finance']; }
     function texte(v, max) { return v is string && v.size() <= max; }
 

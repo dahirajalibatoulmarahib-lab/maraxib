@@ -4106,8 +4106,8 @@ async function fsQuery(col,champ,val){const j=await fsReq("POST",":runQuery",{st
 const msgFs=e=>/PERMISSION_DENIED/.test(e)?"Accès refusé : cette action est réservée à une autre fonction du bureau.":/NON_CONNECTE|TOKEN|INVALID_REFRESH/.test(e)?"Reconnectez-vous à votre compte, puis réessayez.":"Pas de connexion internet. Vérifiez votre réseau et réessayez.";
 
 /* Profil du membre connecté (nom, carte, fonction dans le bureau) */
-const ROLES={admin:"Administrateur",moral:"Responsable moral",finance:"Resp. Finance",communication:"Resp. Secrétariat général et communication",organisation:"Resp. Organisation",culturelle:"Resp. Culturelle / Kurel",sociale:"Resp. Sociale",comptabilite:"Resp. Comptabilité matière (logistique)",sonorisation:"Resp. Sonorisation",feminine:"Resp. Commission féminine",oustaz:"Oustaz",membre:"Membre"};
-const ROLES_B=["admin","finance","communication","moral","organisation","culturelle","sociale","comptabilite","sonorisation","feminine"];
+const ROLES={admin:"Administrateur",moral:"Responsable moral",finance:"Resp. Finance",communication:"Resp. Secrétariat général et communication",organisation:"Resp. Organisation",culturelle:"Resp. Commission culturelle",kurel:"Resp. Kurel",sociale:"Resp. Sociale",comptabilite:"Resp. Comptabilité matière (logistique)",sonorisation:"Resp. Sonorisation",feminine:"Resp. Commission féminine",oustaz:"Oustaz",membre:"Membre"};
+const ROLES_B=["admin","finance","communication","moral","organisation","culturelle","kurel","sociale","comptabilite","sonorisation","feminine"];
 const majPageProfil=()=>{if(/^#(compte|parametres|repetition|kurel-[12])$/.test(location.hash))ici();};
 async function chargeProfil(){if(!COMPTE)return null;try{await tokFb();const p=await fsGet("/membres/"+COMPTE.uid);
   if(p){const av=COMPTE.r,ap=COMPTE.ph;garderCompte(Object.assign({},COMPTE,{n:p.nom||COMPTE.n,c:p.carte||COMPTE.c,r:p.actif===false?"":(p.role||"membre"),ph:p.photo||COMPTE.ph||"",k:p.kurel||"",dk:p.kurel?"":(p.demandeKurel||"")}));
