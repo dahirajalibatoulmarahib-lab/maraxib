@@ -1956,6 +1956,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rep-libre{display:flex;align-items:center;gap:12px;padding:16px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(243,210,122,.16),rgba(255,255,255,.04));border:1px solid rgba(243,210,122,.55)}
 .rep-libre .mid{flex:1;display:flex;flex-direction:column;gap:2px}.rep-libre .mid b{font-size:1.05rem}.rep-libre .mid small{opacity:.8;font-size:.76rem}
 .rep-ferme img{filter:grayscale(.7) brightness(.7)}
+/* Rubriques d'articles (page Dahira) : cartes compactes, comme l'accueil */
+.ac-sec{padding-top:26px}.ac-h{margin-bottom:10px}.ac-h h2{font-size:1.1rem}
+.ac-rail{grid-auto-columns:min(44%,190px);gap:10px}
+.ac{border-radius:18px}.ac-ph{aspect-ratio:4/3}
+.ac-tag{left:8px;top:8px;padding:3px 8px;font-size:.62rem}
+.ac-c{gap:4px;padding:10px 10px 12px}
+.ac-t{font-size:.86rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-ex,.ac-btn{display:none}
+.lr-voix{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
+.lr-ecoute{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font:700 .9rem var(--f-ui);cursor:pointer}
+.lr-oz{display:flex;gap:8px;align-items:center}
+.lr-rec{padding:9px 16px;border-radius:999px;border:1.5px dashed rgba(243,210,122,.7);background:rgba(243,210,122,.08);color:#F3D27A;font:600 .82rem var(--f-ui);cursor:pointer}
+.lr-rec.rec{border-style:solid;background:#B3261E;color:#fff;border-color:#B3261E;animation:recPulse 1.2s infinite}
+@keyframes recPulse{50%{box-shadow:0 0 0 8px rgba(179,38,30,.2)}}
+.lr-sup{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
 </style>
 </head>
 <body class="verrou">
@@ -4082,7 +4097,7 @@ const fsDec=d=>{const o={id:d.name.split("/").pop()};for(const [k,v] of Object.e
 async function fsReq(meth,chemin,corps,anonyme){const h={"Content-Type":"application/json"};if(!anonyme)h.Authorization="Bearer "+await tokFb();
  const r=await fetch(FS+chemin,{method:meth,headers:h,body:corps?JSON.stringify(corps):undefined});const j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error((j.error&&j.error.status)||"ERREUR");return j;}
-async function fsGet(p){try{return fsDec(await fsReq("GET",p,null,/^\/registre\//.test(p)));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
+async function fsGet(p){try{return fsDec(await fsReq("GET",p,null,/^\/(registre|voix)\//.test(p)));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
 async function fsList(col){let out=[],tk="";do{const j=await fsReq("GET",`/${col}?pageSize=300${tk?"&pageToken="+encodeURIComponent(tk):""}`);out=out.concat((j.documents||[]).map(fsDec));tk=j.nextPageToken||"";}while(tk);return out;}
 const fsSet=(p,o)=>fsReq("PATCH",p,fsEnc(o));
 const fsMaj=(p,o)=>fsReq("PATCH",p+"?"+Object.keys(o).map(k=>"updateMask.fieldPaths="+k).join("&")+"&currentDocument.exists=true",fsEnc(o));
@@ -4091,8 +4106,8 @@ async function fsQuery(col,champ,val){const j=await fsReq("POST",":runQuery",{st
 const msgFs=e=>/PERMISSION_DENIED/.test(e)?"Accès refusé : cette action est réservée à une autre fonction du bureau.":/NON_CONNECTE|TOKEN|INVALID_REFRESH/.test(e)?"Reconnectez-vous à votre compte, puis réessayez.":"Pas de connexion internet. Vérifiez votre réseau et réessayez.";
 
 /* Profil du membre connecté (nom, carte, fonction dans le bureau) */
-const ROLES={admin:"Administrateur",finance:"Commission finance",communication:"Commission communication",moral:"Responsable moral",membre:"Membre"};
-const ROLES_B=["admin","finance","communication","moral"];
+const ROLES={admin:"Administrateur",moral:"Responsable moral",finance:"Resp. Finance",communication:"Resp. Secrétariat général et communication",organisation:"Resp. Organisation",culturelle:"Resp. Culturelle / Kurel",sociale:"Resp. Sociale",comptabilite:"Resp. Comptabilité matière (logistique)",sonorisation:"Resp. Sonorisation",feminine:"Resp. Commission féminine",oustaz:"Oustaz",membre:"Membre"};
+const ROLES_B=["admin","finance","communication","moral","organisation","culturelle","sociale","comptabilite","sonorisation","feminine"];
 const majPageProfil=()=>{if(/^#(compte|parametres|repetition|kurel-[12])$/.test(location.hash))ici();};
 async function chargeProfil(){if(!COMPTE)return null;try{await tokFb();const p=await fsGet("/membres/"+COMPTE.uid);
   if(p){const av=COMPTE.r,ap=COMPTE.ph;garderCompte(Object.assign({},COMPTE,{n:p.nom||COMPTE.n,c:p.carte||COMPTE.c,r:p.actif===false?"":(p.role||"membre"),ph:p.photo||COMPTE.ph||"",k:p.kurel||"",dk:p.kurel?"":(p.demandeKurel||"")}));
@@ -4151,6 +4166,9 @@ const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6p
  <div class="champ"><label>Prénom et nom</label><input name="nom" value="${esc(nom||"")}" required></div>
  <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Téléphone</label><input name="tel" inputmode="tel" value="${esc(tel||"")}" required></div>
  <div class="champ" style="flex:1;min-width:130px"><label>N° de carte</label><input name="carte" value="${procCarte()}" required></div></div>
+ <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Genre</label><select name="genre"><option value="Masculin">Baye Fall</option><option value="Féminin">Yaye Fall</option></select></div>
+ <div class="champ" style="flex:1;min-width:130px"><label>Commission</label><select name="commission"><option value="">Aucune</option>${["Culturelle","Culturelle (Kourel)","Organisation","Finance","Secrétariat général et communication","Féminine","Sociale","Sonorisation","Comptabilité matière"].map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+ <div class="champ"><label>Fonction dans le bureau</label><select name="role">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}">${k==="membre"?"Membre (pas dans le bureau)":ROLES[k]}</option>`).join("")}</select></div>
  <small class="muted">Le membre se connectera avec ce téléphone et ce numéro de carte, puis choisira son code personnel.</small>
  <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">Ajouter au registre</button></form>`;
 function formCompte(id){const i=BU.ins.find(x=>x.id===id),e=$("#fc-"+id);if(!e)return;e.innerHTML=e.innerHTML?"":formC(id,i?(i.prenom+" "+String(i.nom||"").toUpperCase()):"",i?i.tel:"");}
@@ -4159,7 +4177,7 @@ async function creerCompte(ev,insId){ev.preventDefault();const f=ev.target,msg=f
  if(!nom){msg.textContent="Écrivez le prénom et le nom.";return;}if(tel.length<11){msg.textContent="Numéro de téléphone incomplet.";return;}if(!carte){msg.textContent="Numéro de carte invalide (ex. : JMTP-2026-0012).";return;}
  if(BU.reg.some(x=>x.carte===carte)){msg.textContent="Ce numéro de carte est déjà au registre.";return;}
  bt.disabled=true;bt.textContent="Enregistrement…";
- try{const o={nom,tel,carte,role:"membre"};if(i){o.genre=/yaye/i.test(i.genre||"")?"Féminin":/baye/i.test(i.genre||"")?"Masculin":"";o.commission=i.commission||"";o.profession=i.profession||"";}
+ try{const o={nom,tel,carte,role:f.role.value||"membre",genre:f.genre.value,commission:f.commission.value};if(i){o.genre=/yaye/i.test(i.genre||"")?"Féminin":/baye/i.test(i.genre||"")?"Masculin":"";o.commission=i.commission||"";o.profession=i.profession||"";}
   await fsSet(`/registre/${carte}_${tel}`,o);
   if(i)await fsMaj("/inscriptions/"+insId,{statut:"validee",carte});
   toast(nom+" ajouté au registre · "+carte);await chargeBureau();
@@ -4177,7 +4195,7 @@ function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=
   ${peut.memG(r)?`<label class="bu-avl" title="Changer la photo">${avatar(x)}<input type="file" accept="image/*" hidden onchange="photoMembre(this,'${x.carte}','${x.tel}','${c?c.id:""}')"></label>`:avatar(x)}
   <span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${x.commission?" · "+esc(x.commission):""}</small><small class="${c?"bu-ok":"muted"}">${c?"✓ Compte activé":"Pas encore connecté"}${c&&c.demandeKurel&&!c.kurel?` · <b class="bu-dem">demande ${esc((KURELS.find(z=>z.k===c.demandeKurel)||{}).n||"")}</b>`:""}</small>
   ${peut.memG(r)?`<select class="bu-sel bu-k" aria-label="Kurel de ${esc(x.nom)}" onchange="changeKurel('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')"><option value="">Pas de kurel</option>${KURELS.map(z=>`<option value="${z.k}"${((c&&c.kurel)||x.kurel)===z.k?" selected":""}>${z.n}</option>`).join("")}</select>`:((c&&c.kurel)||x.kurel?`<small class="bu-r">${esc((KURELS.find(z=>z.k===((c&&c.kurel)||x.kurel))||{}).n||"")}</small>`:"")}</span>
-  ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')">${Object.keys(ROLES).reverse().map(k=>`<option value="${k}"${ro===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:(ro!=="membre"?`<small class="bu-r">${ROLES[ro]}</small>`:"")}</div>`;}).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre trouvé.</p>`}</div>`;}
+  ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}"${ro===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:(ro!=="membre"?`<small class="bu-r">${ROLES[ro]}</small>`:"")}</div>`;}).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre trouvé.</p>`}</div>`;}
 /* Photos : réduites sur le téléphone avant l'envoi (≈ 30 Ko) */
 function photoReduite(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const t=320,k=Math.min(1,t/Math.max(im.width,im.height)),c=document.createElement("canvas");
  const w=Math.round(im.width*k),h=Math.round(im.height*k),cote=Math.min(w,h);c.width=c.height=Math.min(cote,t);const x=c.getContext("2d");
@@ -5070,13 +5088,38 @@ PAGES.lire=()=>{const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok
   <p class="note" style="opacity:.7">Le son de chaque lettre, enregistré par un oustaz du Daara, sera ajouté prochainement. Chaque niveau est relu par un oustaz avant d'être publié.</p>
  </div></div>${pied()}`;};
 var LR_I=0,LR_Q=0,LR_SC=0,LR_ID="";
+/* Voix de l'oustaz : un vocal par lettre (≤ 30 s), enregistré depuis l'application, écouté par tous */
+const VOIX={},VOIX_CH={};
+const voixId=l=>"lettre-"+[...l].map(c=>c.codePointAt(0).toString(16)).join("-");
+const estOustaz=()=>!!COMPTE&&["oustaz","admin"].includes(COMPTE.r);
+function voixBloc(l){const v=VOIX[l];if(v===undefined&&!VOIX_CH[l]){VOIX_CH[l]=1;fsGet("/voix/"+voixId(l)).then(d=>{VOIX[l]=d||null;majVoix(l);}).catch(()=>{VOIX[l]=null;majVoix(l);});}
+ return `${v?`<button class="lr-ecoute" type="button" onclick="ecouteVoix(this,'${l}')">${ico("son",20)} Écouter l'oustaz</button>`:v===null&&!estOustaz()?`<span class="lr-son">🔊 Son de l'oustaz : bientôt</span>`:""}
+ ${estOustaz()?`<div class="lr-oz"><button class="lr-rec" type="button" onclick="enregVoix(this,'${l}')">🎙 ${v?"Réenregistrer":"Enregistrer la prononciation"}</button>${v?`<button class="lr-sup" type="button" onclick="supVoix('${l}')" aria-label="Supprimer le vocal">${ico("reset",16)}</button>`:""}</div>`:""}`;}
+function majVoix(l){document.querySelectorAll(`.lr-voix[data-l="${l}"]`).forEach(e=>e.innerHTML=voixBloc(l));}
+let VOIX_A=null;function ecouteVoix(b,l){const v=VOIX[l];if(!v)return;if(VOIX_A){VOIX_A.pause();}VOIX_A=new Audio(v.audio);VOIX_A.play().catch(()=>toast("Le son n'a pas pu démarrer"));}
+let REC=null;
+async function enregVoix(b,l){if(REC){REC.stop();return;}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast("L'enregistrement n'est pas possible sur ce téléphone");return;}
+ let flux;try{flux=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}catch(e){toast("Autorisez le micro pour enregistrer");return;}
+ const ty=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+ const r=new MediaRecorder(flux,ty?{mimeType:ty,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}),bouts=[];REC=r;let t0=Date.now(),tm;
+ b.classList.add("rec");const maj=()=>{const s=Math.floor((Date.now()-t0)/1000);b.textContent=`⏹ Arrêter · ${s} s / 30`;if(s>=30)r.stop();};maj();tm=setInterval(maj,500);
+ r.ondataavailable=e=>e.data.size&&bouts.push(e.data);
+ r.onstop=async()=>{clearInterval(tm);REC=null;flux.getTracks().forEach(t=>t.stop());b.classList.remove("rec");b.textContent="Enregistrement…";
+  const bl=new Blob(bouts,{type:r.mimeType||ty||"audio/webm"});if(bl.size>700000){toast("Trop long : 30 secondes au maximum");majVoix(l);return;}
+  const d=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(bl);});
+  const ap=new Audio(d);ap.play().catch(()=>{});
+  try{await tokFb();const o={l,audio:d,mime:bl.type,nom:COMPTE.n||"",par:COMPTE.uid,le:new Date().toISOString()};await fsSet("/voix/"+voixId(l),o);VOIX[l]=o;toast("Vocal enregistré : tout le monde peut l'écouter");}
+  catch(e){toast(msgFs(e.message));}majVoix(l);};
+ r.start(1000);}
+async function supVoix(l){try{await tokFb();await fsReq("DELETE","/voix/"+voixId(l));VOIX[l]=null;toast("Vocal supprimé");majVoix(l);}catch(e){toast(msgFs(e.message));}}
 function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb">${c.eb}</span>
  ${c.g?`<div class="lr-grand" lang="ar">${c.g}</div>`:""}
  ${c.trio?`<div class="lr-trio">${c.trio.map(([a,b,d])=>`<div class="lr-glass"><span class="lr-ar" lang="ar">${a}</span><b class="lr-pts">${b}</b><br><small>${d}</small></div>`).join("")}</div>`:""}
  <h2 style="margin:0">${c.h}</h2>${c.pr?`<p style="margin:0;font-size:1.1rem">🗣️ <b>${c.pr}</b></p>`:""}
  ${c.p.map(t=>`<div class="lr-ligne"><span class="ic">•</span><span>${t}</span></div>`).join("")}
  ${c.piege?`<div class="lr-piege">⚠️ ${c.piege}</div>`:""}${c.ret?`<div class="lr-retenir">⭐ ${c.ret}</div>`:""}
- ${c.g&&c.g.length===1?`<span class="lr-son">🔊 Son de l'oustaz : bientôt</span>`:""}</div>`;}
+ ${c.g&&c.g.length===1?`<div class="lr-voix" data-l="${c.g}">${voixBloc(c.g)}</div>`:""}</div>`;}
 function lireAller(d){const L=LIRE_LECONS[LR_ID];LR_I=Math.max(0,Math.min(L.cartes.length-1,LR_I+d));const z=$("#lrZone");if(z){z.innerHTML=lireCorps();window.scrollTo({top:0,behavior:"smooth"});}}
 function lireCorps(){const L=LIRE_LECONS[LR_ID],n=L.cartes.length,der=LR_I===n-1;
  return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?`<a class="btn btn-or" href="#lire-${LR_ID}-test">Passer le test</a>`:`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
