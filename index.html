@@ -1072,6 +1072,7 @@ input[type=time]{color-scheme:dark}
 #xasCorps:not(.ar-seul) .bayt-ar{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:0;text-align:right;font-size:clamp(1.7rem,6.6vw,2.2rem);line-height:2}
 #xasCorps:not(.ar-seul) .bayt-tr{display:flex;flex-direction:column;font-size:1rem;font-style:normal;font-weight:600;line-height:1.45;color:#7FD6C0}
 #xasCorps:not(.ar-seul) .bayt-fr{font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.82)}
+#versets,#xasCorps{zoom:var(--zt,1)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ar-seul .bayt-fr,.ar-seul .bayt-tr{display:none}
 #xasCorps.ar-seul{gap:0!important;padding:0;background:none;box-shadow:none}
@@ -3644,7 +3645,7 @@ async function chargeMoi(){try{for(const k of ["pdf","son"]){const f=await idbLi
 async function moiFichier(inp,k){const f=inp.files[0];if(!f)return;try{await idbMet(k,f);}catch(e){}if(MOI[k])URL.revokeObjectURL(MOI[k]);MOI[k]=URL.createObjectURL(f);if(k==="son"||!MOI.son)MOI.t=f.name.replace(/\.[a-z0-9]+$/i,"");
  if(location.hash==="#rep-moi-0")ici();else location.hash="#rep-moi-0";}
 let PDFJS=null;
-/* L'application ne se zoome jamais : seuls les PDF et les visuels se zooment (pincer, double toucher, ou − / + en répétition) */
+/* L'application ne se zoome jamais : seuls les PDF, les visuels et les textes à lire se zooment (pincer, double toucher, ou − / + en répétition) */
 document.addEventListener("gesturestart",e=>e.preventDefault());
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 function zoomZ(Z,s,fx,fy){if(!Z)return;const I=Z.firstElementChild;if(!I)return;const s0=Z._s||1,self=Z.dataset.self==="1";s=Math.min(+(Z.dataset.max||4),Math.max(1,s));
@@ -3662,6 +3663,14 @@ function attacheZZ(Z){if(!Z||Z._zz)return;Z._zz=1;let d0=0,s0=1,tap=0,tx=0,ty=0,
   if(n-tap<320){tap=0;e.preventDefault();const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,tx-r.left,ty-r.top);}else tap=n;});
  Z.addEventListener("dblclick",e=>{const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,e.clientX-r.left,e.clientY-r.top);});}
 const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="3"><div class="rp-zi">${h}</div></div>`;};
+/* Textes à lire (Coran, xassidas) : pincer agrandit le texte, qui se remet à la ligne ; le reste de l'écran ne bouge pas */
+const ZT_SEL="#versets,#xasCorps";let ztD0=0,ztS0=1,ztF=0;
+const ztDist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+function ztMet(s){s=Math.min(3,Math.max(1,s));document.documentElement.style.setProperty("--zt",s.toFixed(2));try{localStorage.setItem("djm-zt",s.toFixed(2));}catch(e){}}
+try{const z=+localStorage.getItem("djm-zt");if(z>1)document.documentElement.style.setProperty("--zt",z);}catch(e){}
+document.addEventListener("touchstart",e=>{if(e.touches.length!==2||!(e.target.closest&&e.target.closest(ZT_SEL)))return;ztD0=ztDist(e.touches);ztS0=+(getComputedStyle(document.documentElement).getPropertyValue("--zt")||1)||1;},{passive:true});
+document.addEventListener("touchmove",e=>{if(e.touches.length!==2||!ztD0)return;const s=ztS0*ztDist(e.touches)/ztD0;if(!ztF)ztF=requestAnimationFrame(()=>{ztF=0;ztMet(s);});},{passive:true});
+document.addEventListener("touchend",e=>{if(e.touches.length<2)ztD0=0;});
 function zoomPdf(d){const Z=$("#rpZoom");if(Z)zoomZ(Z,(Z._s||1)+d);}
 /* Visuels : un toucher ouvre l'image en plein écran, où elle se zoome */
 function voirZoom(src,alt){const v=document.createElement("div");v.className="zv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",alt||"Image");
