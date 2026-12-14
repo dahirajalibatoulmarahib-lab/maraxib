@@ -4653,7 +4653,7 @@ const PREFS={scale:1,calme:false,contraste:false};
 function chargePrefs(){try{Object.assign(PREFS,JSON.parse(localStorage.getItem("djm-prefs")||"{}"));}catch(e){}appliquePrefs();}
 function appliquePrefs(){document.documentElement.style.setProperty("--scale",PREFS.scale);document.body.classList.toggle("calme",!!PREFS.calme);document.body.classList.toggle("contraste",!!PREFS.contraste);try{localStorage.setItem("djm-prefs",JSON.stringify(PREFS));}catch(e){}}
 /* Paramètres : Général, Affichage, Chapelet et sons, Infos, Réseaux sociaux */
-const SITE_URL="https://dahirajalibatoulmarahib-lab.github.io/maraxib/";
+const SITE_URL="https://maraxibdigital.com/";
 const RS_LIENS=[["fb","Facebook","Dahira Jalibatoul Marahib","https://www.facebook.com/share/1H6VvUvEx9/"],["ig","Instagram","@maraxib_digital","https://www.instagram.com/maraxib_digital"],["tk","TikTok","@maraxibdigital","https://www.tiktok.com/@maraxibdigital"]];
 const ligneP=(ic,t,sub,attr,val="")=>`<${attr.startsWith("href")?"a":"button type=\"button\""} class="ligne lp" ${attr}><span class="pic">${ico(ic,20)}</span><span class="mid"><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span>${val?`<span class="val">${val}</span>`:""}${chev()}</${attr.startsWith("href")?"a":"button"}>`;
 function tailleDonnees(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("djm-"))n+=(k.length+(localStorage.getItem(k)||"").length)*2;}}catch(e){}return n;}
@@ -4833,7 +4833,7 @@ const MUSHAF_W={"1":19,"2":18,"3":18,"4":18,"5":18,"6":19,"7":19,"8":18,"9":19,"
 const MU_EDS={mushaf:{h:"mushaf",N:MUSHAF_N,dir:"assets/mushaf/",cle:"djm-mushaf",nom:"Coran Kamil Darou Minam",w:873,ht:1223,src:"Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com"},
  mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"}};
 let ED=MU_EDS.mushaf;
-const MUSHAF_SRC=()=>(/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
+const MUSHAF_SRC=()=>(/(github\.io|maraxibdigital\.com)$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
 const posMushaf=(e=ED)=>{try{return JSON.parse(localStorage.getItem(e.cle)||"null");}catch(x){return null;}};
 let MUSH={j:0,e:"",urls:[]};
 async function chargeMushaf(j,prog){const fic=`j${String(j).padStart(2,"0")}.bin?v=1`,url=MUSHAF_SRC()+fic;let r=null,c=null;
