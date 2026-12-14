@@ -3,13 +3,8 @@
   "appName": "Jalibatoul Marahib",
   "webDir": "www",
   "server": {
-    "url": "https://maraxibdigital.com/",
-    "androidScheme": "https",
-    "allowNavigation": [
-      "maraxibdigital.com",
-      "www.maraxibdigital.com",
-      "dahirajalibatoulmarahib-lab.github.io"
-    ]
+    "url": "https://dahirajalibatoulmarahib-lab.github.io/maraxib/",
+    "androidScheme": "https"
   },
   "android": {
     "backgroundColor": "#04262A"
