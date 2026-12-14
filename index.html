@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dahira Jalibatoul Marahib</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#04262A">
@@ -637,7 +637,15 @@ footer.pied-s .ps-inst{display:inline-flex;align-items:center;gap:6px;margin:10p
 .rp-zb span{min-width:48px;text-align:center;font-size:.74rem;color:#fff;font-variant-numeric:tabular-nums}
 .rp-zoom{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;border-radius:12px}
 .rp-zi{width:100%}
-html.sans-zoom,html.sans-zoom body{touch-action:pan-x pan-y}
+html,body{touch-action:pan-x pan-y}
+.lv-zi{flex:none;align-self:flex-start;width:100%;display:flex;flex-direction:column;gap:12px}
+.livre-ov.lv-defile-on .lv-defile{overflow-x:auto;touch-action:pan-x pan-y}
+.zv{position:fixed;inset:0;z-index:300;background:rgba(2,20,19,.97)}
+.zv-z{position:absolute;inset:0;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.zv-i{flex:none;margin:auto;width:100%}
+.zv-i img{display:block;width:100%;height:auto}
+.zv-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,210,122,.5);background:rgba(3,40,38,.85);color:#F3D27A;font-size:1.1rem;cursor:pointer}
+.galerie img,#visJ img,img.img-p,.modale .boite>img,img.zoomable{cursor:zoom-in}
 .rp-barre{position:relative;height:28px} .rp-barre input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer}
 .rp-barre::before{content:"";position:absolute;left:0;right:0;top:12px;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
 .rp-barre #rpF{position:absolute;left:0;top:12px;height:5px;border-radius:3px;background:var(--or);pointer-events:none}
@@ -3412,7 +3420,7 @@ async function ouvrirLivreC(){const h=location.hash.slice(1);try{await chargeCor
 const BK_AR={sighar:{n:24,dir:"sighar_ar",pdf:"assets/jang/tazawwud_sighar_arabe.pdf",nom:"Tazawwud as-Sighar (arabe).pdf",src:"Édition numérique en arabe d'Abdoulaye Diagne (version du 12 avril 2024), reçue par le Dahira."},
  shubban:{n:51,dir:"shubban_ar",pdf:"assets/jang/tazawwud_shubban_arabe.pdf",nom:"Tazawwud ash-Shubban (arabe).pdf",src:"Édition numérique en arabe d'Abdoulaye Diagne (version du 14 juillet 2024), reçue par le Dahira."}};
 function ouvrirLivreAr(id){const A=BK_AR[id];if(!A)return;const o=ovLivre();o.className="livre-ov ouvert lv-defile-on";document.body.classList.add("verrou");$("#lvTitre").textContent=(BK[id]?BK[id].titre:"")+" · arabe";
- const D=$("#lvDefile");D.innerHTML=Array.from({length:A.n},(_,i)=>`<img src="assets/jang/${A.dir}/p${String(i+1).padStart(2,"0")}.webp" alt="Page ${i+1}" loading="lazy">`).join("");D.scrollTop=0;$("#lvNum").textContent=`${A.n} pages`;return;
+ const D=$("#lvDefile");D.dataset.self="1";D._s=1;D.innerHTML=`<div class="lv-zi">${Array.from({length:A.n},(_,i)=>`<img src="assets/jang/${A.dir}/p${String(i+1).padStart(2,"0")}.webp" alt="Page ${i+1}" loading="lazy">`).join("")}</div>`;D.scrollTop=0;D.scrollLeft=0;attacheZZ(D);$("#lvNum").textContent=`${A.n} pages`;return;
  LV.pages=Array.from({length:A.n},(_,i)=>`<img src="assets/jang/${A.dir}/p${String(i+1).padStart(2,"0")}.webp" alt="Page ${i+1}" ${i>1?'loading="lazy"':""}>`);LV.i=0;LV.occupe=false;
  $("#lvDessus").innerHTML=pageHTML(0);$("#lvDessous").innerHTML="";$("#lvNum").textContent=`1 / ${A.n}`;sonPage();
  for(let i=1;i<4&&i<A.n;i++){const im=new Image();im.src=`assets/jang/${A.dir}/p${String(i+1).padStart(2,"0")}.webp`;}}
@@ -3636,24 +3644,31 @@ async function chargeMoi(){try{for(const k of ["pdf","son"]){const f=await idbLi
 async function moiFichier(inp,k){const f=inp.files[0];if(!f)return;try{await idbMet(k,f);}catch(e){}if(MOI[k])URL.revokeObjectURL(MOI[k]);MOI[k]=URL.createObjectURL(f);if(k==="son"||!MOI.son)MOI.t=f.name.replace(/\.[a-z0-9]+$/i,"");
  if(location.hash==="#rep-moi-0")ici();else location.hash="#rep-moi-0";}
 let PDFJS=null;
-/* Répétition : seul le PDF se zoome (pincer ou − / +), le reste de l'écran ne bouge pas */
-const ZM={s:1};
-const zoneZoom=h=>{ZM.s=1;setTimeout(initZoom,0);return `<div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" onclick="zoomPdf(ZM.s-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv">100 %</span><button type="button" onclick="zoomPdf(ZM.s+.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom"><div class="rp-zi" id="rpZi">${h}</div></div>`;};
-function zoomPdf(s,fx,fy){const Z=$("#rpZoom"),I=$("#rpZi");if(!Z||!I)return;s=Math.min(3,Math.max(1,s));
- const r=Z.getBoundingClientRect();if(fx==null){fx=r.width/2;fy=Math.min(innerHeight/2,r.bottom)-r.top;}
- const cx=(Z.scrollLeft+fx)/ZM.s,cy=fy/ZM.s,y0=r.top+fy;ZM.s=s;I.style.width=(s*100)+"%";
- Z.scrollLeft=cx*s-fx;const r2=Z.getBoundingClientRect();scrollBy(0,(r2.top+cy*s)-y0);const v=$("#rpZv");if(v)v.textContent=Math.round(s*100)+" %";}
-function initZoom(){const Z=$("#rpZoom");if(!Z)return;let d0=0,s0=1;
+/* L'application ne se zoome jamais : seuls les PDF et les visuels se zooment (pincer, double toucher, ou − / + en répétition) */
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+function zoomZ(Z,s,fx,fy){if(!Z)return;const I=Z.firstElementChild;if(!I)return;const s0=Z._s||1,self=Z.dataset.self==="1";s=Math.min(+(Z.dataset.max||4),Math.max(1,s));
+ const r=Z.getBoundingClientRect();if(fx==null){fx=r.width/2;fy=self?r.height/2:Math.min(innerHeight/2,r.bottom)-r.top;}
+ const cx=(Z.scrollLeft+fx)/s0;
+ if(self){const cy=(Z.scrollTop+fy)/s0;I.style.width=(s*100)+"%";Z.scrollLeft=cx*s-fx;Z.scrollTop=cy*s-fy;}
+ else{const cy=fy/s0,y0=r.top+fy;I.style.width=(s*100)+"%";Z.scrollLeft=cx*s-fx;scrollBy(0,(Z.getBoundingClientRect().top+cy*s)-y0);}
+ Z._s=s;const v=Z.dataset.lbl&&$(Z.dataset.lbl);if(v)v.textContent=Math.round(s*100)+" %";}
+function attacheZZ(Z){if(!Z||Z._zz)return;Z._zz=1;let d0=0,s0=1,tap=0,tx=0,ty=0,bouge=false;
  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
- Z.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);s0=ZM.s;}},{passive:true});
- Z.addEventListener("touchmove",e=>{if(e.touches.length!==2||!d0)return;e.preventDefault();const r=Z.getBoundingClientRect(),t=e.touches;
-  zoomPdf(s0*dist(t)/d0,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);},{passive:false});
- Z.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0;});}
-function vpRep(){const m=document.querySelector('meta[name="viewport"]'),r=/^#rep-/.test(location.hash);if(!m)return;
- m.setAttribute("content","width=device-width, initial-scale=1, viewport-fit=cover"+(r?", maximum-scale=1, user-scalable=no":""));document.documentElement.classList.toggle("sans-zoom",r);}
-addEventListener("hashchange",vpRep);vpRep();
-document.addEventListener("gesturestart",e=>{if(/^#rep-/.test(location.hash))e.preventDefault();});
-document.addEventListener("touchmove",e=>{if(e.touches.length>1&&/^#rep-/.test(location.hash))e.preventDefault();},{passive:false});
+ Z.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);s0=Z._s||1;bouge=true;}else{bouge=false;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}},{passive:true});
+ Z.addEventListener("touchmove",e=>{const t=e.touches;if(t.length===1&&Math.hypot(t[0].clientX-tx,t[0].clientY-ty)>10)bouge=true;if(t.length!==2||!d0)return;e.preventDefault();const r=Z.getBoundingClientRect();
+  zoomZ(Z,s0*dist(t)/d0,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);},{passive:false});
+ Z.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0;if(e.touches.length||bouge)return;const n=Date.now();
+  if(n-tap<320){tap=0;e.preventDefault();const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,tx-r.left,ty-r.top);}else tap=n;});
+ Z.addEventListener("dblclick",e=>{const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,e.clientX-r.left,e.clientY-r.top);});}
+const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="3"><div class="rp-zi">${h}</div></div>`;};
+function zoomPdf(d){const Z=$("#rpZoom");if(Z)zoomZ(Z,(Z._s||1)+d);}
+/* Visuels : un toucher ouvre l'image en plein écran, où elle se zoome */
+function voirZoom(src,alt){const v=document.createElement("div");v.className="zv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",alt||"Image");
+ v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="zv-z" data-self="1" data-max="5"><div class="zv-i"><img src="${src}" alt="${esc(alt||"")}"></div></div>`;
+ document.body.appendChild(v);document.body.classList.add("verrou");const f=()=>{v.remove();if(!$(".modale,.zv,.livre-ov.ouvert"))document.body.classList.remove("verrou");document.removeEventListener("keydown",k);},k=e=>{if(e.key==="Escape")f();};
+ v.querySelector(".zv-x").onclick=f;document.addEventListener("keydown",k);attacheZZ(v.querySelector(".zv-z"));}
+document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".galerie img,#visJ img,img.img-p,.modale .boite>img,img.zoomable");if(!im||im.closest(".zv"))return;e.preventDefault();voirZoom(im.currentSrc||im.src,im.alt);});
 async function pdfEnImages(url,cible){const z=$(cible);if(!z)return;try{if(!PDFJS){PDFJS=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";}
  const doc=await PDFJS.getDocument(url).promise;z.innerHTML="";const W=Math.min(900,z.clientWidth*(window.devicePixelRatio||1));
  for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),v=pg.getViewport({scale:1}),sc=W/v.width,vp=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.className="rp-p";
@@ -4585,7 +4600,7 @@ PAGES.calendrier=()=>`${entete("t-dim","Daara Jalibatoul Marahib","Programme des
     <button class="btn btn-or" type="button" onclick="telecharger(PROG_DOCS.png,PROG_DOCS.nom+'.png',this)">${ico("image",16)} Image</button>
     <button class="btn btn-doux" type="button" onclick="telecharger(PROG_DOCS.pdf,PROG_DOCS.nom+'.pdf',this)">PDF</button>
     <button class="btn btn-ligne" type="button" onclick="telecharger(PROG_DOCS.docx,PROG_DOCS.nom+'.docx',this)">Word</button></div></div>
-  <img src="${PROG_DOCS.img}" alt="Programme des activités du Daara, octobre à décembre 2026" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
+  <img class="zoomable" src="${PROG_DOCS.img}" alt="Programme des activités du Daara, octobre à décembre 2026" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
   ${DAHIRAS.some(x=>x.video)?`<div class="stack" style="gap:8px"><span class="eyebrow">Les Dahiras en vidéo</span>${DAHIRAS.map((x,i)=>x.video?`<button type="button" class="barre-l barre-img" onclick="voirResume(${i})" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><img src="${x.couv}" alt=""><span><small>${dateFr(Date.parse(x.date+"T00:00:00Z"))}</small><b>${esc(x.lieu)}</b></span>${ico("play",18)}</button>`:"").join("")}</div>`:""}
   <div class="stack" style="gap:8px"><span class="eyebrow">Toutes les dates</span><div class="fine fine-2">${DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t).map(x=>{const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,tag=x.lien?"a":"div";
   return `<${tag} class="ligne" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.45":""}${pro?";border-color:var(--or)":""}"><span class="pic">${ico(x.titre?(x.lien?"etoile":"dahira"):"pin",20)}</span><span class="mid"><b>${dateFr(x.t)}${x.heure?" · "+esc(x.heure):""}</b><small>${x.titre?esc(x.titre)+(x.lieu?" · "+esc(x.lieu):""):"Dahira · "+esc(x.lieu)+(x.repere?" · "+esc(x.repere):"")}</small></span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.indexOf(DAHIRAS.find(z=>z.date===x.date))})" style="flex:none">${ico("play",14)} Résumé</button>`:`<small class="muted">Passé</small>`):pro?`<small style="color:var(--or);font-weight:600">Prochain</small>`:x.lien?chev():""}</${tag}>`;}).join("")}</div></div></div>
