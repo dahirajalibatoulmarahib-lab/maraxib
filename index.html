@@ -1051,6 +1051,13 @@ input[type=time]{color-scheme:dark}
 .bayt-ar{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2em 1.6em;font-family:"AAL Maghribi","KFGQPC Warsh","Amiri Quran",serif;font-size:1.9rem;line-height:2.1;color:#fff}
 .bayt-fr{margin:0;font-size:.95rem}
 .bayt-tr{font-size:.72rem;font-style:italic;color:#9FC7C1}
+#xasCorps:not(.ar-seul){gap:0!important}
+#xasCorps:not(.ar-seul) .bayt-x{gap:8px;text-align:left;padding:16px 2px 18px;background:none!important;border:0!important;border-bottom:1px solid rgba(236,196,98,.28)!important;border-radius:0;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#xasCorps:not(.ar-seul) .bayt-x:last-child{border-bottom:0!important}
+#xasCorps:not(.ar-seul) .bayt-x .bn{position:static;align-self:center;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--or);border-radius:50%;color:var(--or);font-size:.74rem;font-weight:600}
+#xasCorps:not(.ar-seul) .bayt-ar{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:0;text-align:right;font-size:clamp(1.7rem,6.6vw,2.2rem);line-height:2}
+#xasCorps:not(.ar-seul) .bayt-tr{display:flex;flex-direction:column;font-size:1rem;font-style:normal;font-weight:600;line-height:1.45;color:#7FD6C0}
+#xasCorps:not(.ar-seul) .bayt-fr{font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.82)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ar-seul .bayt-fr,.ar-seul .bayt-tr{display:none}
 #xasCorps.ar-seul{gap:0!important;padding:0;background:none;box-shadow:none}
@@ -3458,7 +3465,7 @@ async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
  try{const d=XCACHE[n]||(XCACHE[n]=await (await fetch("assets/xassidas/"+n+".json")).json());if(!$("#xasCorps"))return;
   e.innerHTML=(d.m?`<p class="note centre" style="margin:0 0 4px">Mètre : ${esc(d.m)}</p>`:"")+d.b.map((b,i)=>`<div class="card bayt-x" id="b${i+1}"><span class="bn">${i+1}</span>
    <div class="bayt-ar" lang="ar" dir="rtl">${b.a.map(h=>hemiX(h)).join("")}</div>
-   ${b.fr?`<p class="bayt-fr">${esc(b.fr)}</p>`:""}<small class="bayt-tr">${esc(b.tr.join(" · "))}</small></div>`).join("");if(arSeul)setTimeout(ajusteBaytsX,30);
+   <div class="bayt-tr">${b.tr.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${b.fr?`<p class="bayt-fr">${esc(b.fr)}</p>`:""}</div>`).join("");if(arSeul)setTimeout(ajusteBaytsX,30);
   if(cibleBayt){const v=document.getElementById("b"+cibleBayt);cibleBayt=0;if(v)setTimeout(()=>{v.scrollIntoView({block:"center"});v.classList.add("actif");},60);}}
  catch(err){e.innerHTML=`<p class="muted centre" style="padding:30px 0">Impossible de charger cette xassida pour le moment.</p>`;}}
 const porte=(href,img,icone,titre,sous,extra="",clic="")=>`<a class="porte-m" href="${href}" ${clic?`onclick="${clic}"`:""}><span class="tj-badge" aria-hidden="true">${FOND_BADGE}${icone.startsWith("assets/")?`<img class="tj-img" src="${icone}" alt="">`:`<span class="ic">${ico(icone,20)}</span>`}</span><span class="mid"><b>${titre}</b><small>${sous}</small></span>${extra}${chev()}</a>`;
