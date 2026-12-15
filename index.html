@@ -4523,8 +4523,8 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
  if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(avantP(h)===hh&&NT.prieres.quelles.includes(p)&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);jouerSonPriere();}});}
 setInterval(verifNotifs,20000);
-function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();if(k==="prieres")planifieNatif(true);}
-function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");}}
+function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres");}
+function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();}}
 function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();}
 async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",esc2=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
@@ -4540,7 +4540,7 @@ async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().rep
   if(dl){try{await dl.save({filename:"notifications_dahira.ics",data:bl});toast("Fichier enregistré : ouvrez-le pour l'ajouter à votre agenda");}catch(e){if(!(e&&e.code==="declined"))toast("Téléchargement impossible ici");}}
   else{const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download="notifications_dahira.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}}
  finally{b.disabled=false;}}
-const permTxt=()=>{try{if(!("Notification" in window))return "Non disponibles sur ce navigateur";return {granted:"Activées",denied:"Refusées par le navigateur",default:"Pas encore activées"}[Notification.permission];}catch(e){return "Non disponibles ici";}};
+const permTxt=()=>{if(estNatif())return {granted:"Activées",denied:"Refusées : autorisez-les dans les réglages du téléphone"}[PERM_NAT]||"Pas encore activées";try{if(!("Notification" in window))return "Non disponibles sur ce navigateur";return {granted:"Activées",denied:"Refusées par le navigateur",default:"Pas encore activées"}[Notification.permission];}catch(e){return "Non disponibles ici";}};
 const ligneNT=(k,ic,t,st)=>`<div class="prog-item" style="align-items:center"><span class="pic">${ico(ic,22)}</span><span class="mid"><b>${t}</b><small class="muted">${st}</small>
   ${NT[k].h!==undefined?`<label class="row" style="gap:8px;margin-top:6px;align-items:center;font-size:.85rem">À <input type="time" value="${NT[k].h}" onchange="heureNT('${k}',this.value)" style="width:auto;min-height:36px;padding:0 10px"></label>`:""}</span>
   <button class="bascule" aria-pressed="${NT[k].on}" aria-label="${t}" onclick="basculeNT('${k}')"></button></div>`;
@@ -4553,9 +4553,9 @@ PAGES.notifications=()=>`${entete("t-mos","Rappels","Notifications","Recevez cha
    ${NT.prieres.on?`<div class="jours" style="padding-left:58px">${HORAIRES.liste.map(([p,h])=>`<button type="button" class="chip" aria-pressed="${NT.prieres.quelles.includes(p)}" onclick="priereNT('${p}')">${p} ${hFr(h)}</button>`).join("")}</div>
     <small class="muted" style="padding-left:58px">L'appel sonne ${AVANCE_PRIERE} minutes avant chaque prière.</small>`:""}</div>
   <a class="card acc-prog" href="#programme" style="margin-top:0"><span class="pic">${ico("reveil",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Wird et lectures</small><b>Mes rappels de Mon programme</b></span>${chev()}</a>
-  <div class="card stack" style="gap:10px"><span class="eyebrow">Même site fermé</span>
+  ${estNatif()?`<div class="card stack" style="gap:6px"><span class="eyebrow">Même application fermée</span><p class="muted" style="font-size:.88rem;margin:0">L'appel à la prière sonne sur ce téléphone même quand l'application est fermée. Si rien ne sonne, retirez l'application des économies de batterie dans les réglages du téléphone.</p></div>`:`<div class="card stack" style="gap:10px"><span class="eyebrow">Même site fermé</span>
    <p class="muted" style="font-size:.88rem;margin:0">Le site vous prévient quand il est ouvert. Pour être prévenu même site fermé, ajoutez ces rappels à l'agenda de votre téléphone : les heures de prière de la semaine, et le beuyit et le verset du jour pour les 30 prochains jours.</p>
-   <div><button class="btn btn-ligne" type="button" onclick="agendaNT(this)">${ico("agenda",16)} Ajouter à mon agenda</button></div></div>
+   <div><button class="btn btn-ligne" type="button" onclick="agendaNT(this)">${ico("agenda",16)} Ajouter à mon agenda</button></div></div>`}
  </div>${pied()}`;
 
 /* Adiya mensuel : 1 000 F par mois, envoyés au responsable de la commission finance (Wave ou Orange Money) */
@@ -5075,19 +5075,30 @@ setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-m
 
 /* ===== Application Android (Capacitor) : l'appel à la prière programmé sur le téléphone, même application fermée ===== */
 function estNatif(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
-async function planifieNatif(demande){if(!estNatif())return;const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!L)return;
- try{let p=await L.checkPermissions();
-  if(p.display!=="granted"){if(!demande)return;p=await L.requestPermissions();if(p.display!=="granted"){toast("Notifications refusées : autorisez-les dans les réglages du téléphone");return;}}
+var PERM_NAT="",PN_FILE=Promise.resolve();
+/* horaires de la semaine qui couvre ce jour (sinon la dernière semaine connue) */
+const horairesPour=t=>{const j=cleJour(t);return HORAIRES_S.filter(h=>h.deb<=j).at(-1)||HORAIRES_S[0];};
+function planifieNatif(demande){PN_FILE=PN_FILE.then(()=>planifieNatif2(demande)).catch(()=>{});return PN_FILE;}
+async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!L)return;
+ try{let p=await L.checkPermissions();PERM_NAT=p.display;
+  if(p.display!=="granted"){if(!demande)return;p=await L.requestPermissions();PERM_NAT=p.display;if(location.hash==="#notifications")ici();if(p.display!=="granted"){toast("Notifications refusées : autorisez-les dans les réglages du téléphone");return;}}
   try{await L.createChannel({id:"adhan",name:"Appel à la prière",description:"Heures de prière du Dahira",importance:5,visibility:1,sound:"adhan.mp3",vibration:true,lights:true,lightColor:"#0C8080"});}catch(e){}
+  try{await L.createChannel({id:"rappels",name:"Rappels du jour",description:"Beuyit, verset et hadith du jour",importance:3,visibility:1,vibration:true});}catch(e){}
   const att=await L.getPending();if(att&&att.notifications&&att.notifications.length)await L.cancel({notifications:att.notifications.map(n=>({id:n.id}))});
-  if(!NT.prieres.on){if(demande)toast("Appel à la prière désactivé");return;}
-  const now=Date.now(),a0=aujUTC(),liste=[];
-  for(let j=0;j<21;j++){const t=a0+j*864e5;HORAIRES.liste.forEach(([pr,h],k)=>{if(!NT.prieres.quelles.includes(pr))return;const [H,M]=h.split(":").map(Number),at=t+(H*60+M-AVANCE_PRIERE)*6e4;if(at<=now+3e4)return;
-   liste.push({id:j*10+k+1,title:pr+" dans "+AVANCE_PRIERE+" minutes",body:"Prière à "+hFr(h)+" · "+HORAIRES.lieu,channelId:"adhan",sound:"adhan.mp3",smallIcon:"ic_stat_notif",iconColor:"#0C8080",schedule:{at:new Date(at),allowWhileIdle:true}});});}
+  const now=Date.now(),a0=aujUTC(),liste=[],ic={smallIcon:"ic_stat_notif",iconColor:"#0C8080"};
+  if(NT.prieres.on)for(let j=0;j<21;j++){const t=a0+j*864e5,Hs=horairesPour(t);Hs.liste.forEach(([pr,h],k)=>{if(!NT.prieres.quelles.includes(pr))return;const [H,M]=h.split(":").map(Number),at=t+(H*60+M-AVANCE_PRIERE)*6e4;if(at<=now+3e4)return;
+   liste.push({id:j*10+k+1,title:pr+" dans "+AVANCE_PRIERE+" minutes",body:"Prière à "+hFr(h)+" · "+Hs.lieu,channelId:"adhan",sound:"adhan.mp3",...ic,schedule:{at:new Date(at),allowWhileIdle:true}});});}
   if(liste.length)await L.schedule({notifications:liste});
-  if(demande)toast("L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie");
+  if(demande)toast(NT.prieres.on?"L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie":"Appel à la prière désactivé");
+  /* beuyit, verset et hadith du jour pour les 7 prochains jours */
+  const jr=[];for(let j=0;j<7;j++){const t=a0+j*864e5,quand=h=>{const [H,M]=h.split(":").map(Number);return t+(H*60+M)*6e4;};
+   if(NT.verset.on&&quand(NT.verset.h)>now+3e4){const v=versetJour(t);jr.push({id:1000+j*10+1,title:"Verset du jour",body:v.fr+" (sourate "+v.nom+", verset "+v.a+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.verset.h)),allowWhileIdle:true}});}
+   if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}
+   if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}
+  if(jr.length)await L.schedule({notifications:jr});
  }catch(e){if(demande)toast("Les rappels n'ont pas pu être programmés");}}
-if(estNatif()){setTimeout(()=>planifieNatif(false),2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)planifieNatif(false);});}
+/* au premier lancement de l'application : demander une seule fois l'autorisation des notifications */
+if(estNatif()){setTimeout(()=>{let d=false;try{d=!localStorage.getItem("djm-notif-demande");localStorage.setItem("djm-notif-demande","1");}catch(e){}planifieNatif(d);},2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)planifieNatif(false);});}
 
 /* ===== Apprendre à lire le Coran (lecture Warsh) : niveaux, leçons en cartes, tests de passage ===== */
 (function(){document.head.insertAdjacentHTML("beforeend",'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap">');const css=`
