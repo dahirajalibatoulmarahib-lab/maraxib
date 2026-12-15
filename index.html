@@ -811,6 +811,10 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .lc-tete{margin:2px 0 12px;display:flex;flex-direction:column;gap:3px}
 .lc-tete b{font-size:1.1rem;line-height:1.2}
 .lc-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lc-grille.lc-petit{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lc-petit .lc-carte{padding:6px 6px 8px;border-radius:13px}
+.lc-petit .lc-carte b{font-size:.68rem}
+.lc-petit .lc-carte small{font-size:.56rem}
 .lc-carte{position:relative;display:flex;flex-direction:column;gap:4px;padding:8px 8px 10px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(236,196,98,.3);color:inherit;text-align:left;font:inherit;cursor:pointer;text-decoration:none;transition:transform .2s ease,border-color .2s ease;min-width:0}
 .lc-carte:active{transform:scale(.97)}
 .lc-carte:hover{border-color:rgba(236,196,98,.6)}
@@ -3207,8 +3211,7 @@ const LECT_XAS=[{id:"texte",t:"Les xassidas en texte",s:"Arabe, transcription et
 let fXasP="";
 const xasPdfTri=()=>[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr"));
 function listeXasPdf(){const q=norm(fXasP),L=xasPdfTri().map((p,i)=>({...p,i})).filter(p=>!q||norm(p.t).includes(q)),G={};
- L.forEach(p=>{const l=p.t.normalize("NFD")[0].toUpperCase();(G[l]=G[l]||[]).push(p);});
- return L.length?Object.keys(G).sort().map(l=>`<p class="lettre-g">${l}</p><div class="fine">${G[l].map(p=>`<a class="ligne" href="#rep-x-${p.i}"><span class="pic">${ico("livre",20)}</span><span class="mid"><b>${esc(p.t)}</b><small>${p.pages&&p.pages.n?p.pages.n+" pages":"PDF"}${p.son?" · avec le son":""}</small></span>${chev()}</a>`).join("")}</div>`).join(""):`<p class="muted" style="padding:20px 0">${XAS_PDF.length?"Aucune xassida ne correspond.":"Les PDF arrivent : chaque xassida reçue s'ajoutera ici."}</p>`;}
+ return L.length?`<div class="lc-grille lc-petit">${L.map(p=>`<a class="lc-carte" href="#rep-x-${p.i}"><span class="lc-couv">${p.pages&&p.pages.n?`<img src="${p.pages.dir}/p01.webp" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">PDF</i></span><b>${esc(p.t)}</b><small>${p.pages&&p.pages.n?p.pages.n+" pages":"PDF"}${p.son?" · avec le son":""}</small></a>`).join("")}</div>`:`<p class="muted" style="padding:20px 0">${XAS_PDF.length?"Aucune xassida ne correspond.":"Les PDF arrivent : chaque xassida reçue s'ajoutera ici."}</p>`;}
 function filtreXasP(v){fXasP=v;$("#listeXP").innerHTML=listeXasPdf();}
 function choixLectXas(id){lecXas=id;fXas="";ici();window.scrollTo(0,0);}
 function choixXas(){const lu=LU&&LU.typ==="b"?LU:null;
@@ -3452,7 +3455,15 @@ const KHASSAIDES=[{"id":"ahazanil-baaqi","t":"Ahazanil Baaqi","p":[1],"c":[25],"
 let fXas="";
 /* Xassidas en PDF : { t: nom, pdf: fichier } — classés par ordre alphabétique à l'affichage */
 const XAS_PDF=[
- {t:"Matlabou Chifai",pages:{dir:"assets/kurel/kurel-1/matlabou_chifai",n:12},son:"assets/kurel/kurel-1/matlabou_chifai.mp3",xas:"matlabushiffa"}];
+ {t:"Matlabou Chifai",pages:{dir:"assets/kurel/kurel-1/matlabou_chifai",n:12},son:"assets/kurel/kurel-1/matlabou_chifai.mp3",xas:"matlabushiffa"},
+ {t:"Alhamdoulillahi Rabbil Alamine",pages:{dir:"assets/xassidas_pdf/alhamdoulillahi_rabbil_alamine",n:6},pdf:"assets/xassidas_pdf/alhamdoulillahi_rabbil_alamine.pdf"},
+ {t:"Fasayakfikahoumoul Lahou",pages:{dir:"assets/xassidas_pdf/fasayakfikahoumoul_lahou",n:4},pdf:"assets/xassidas_pdf/fasayakfikahoumoul_lahou.pdf"},
+ {t:"Houm Fiha",pages:{dir:"assets/xassidas_pdf/houm_fiha",n:4},pdf:"assets/xassidas_pdf/houm_fiha.pdf"},
+ {t:"Innabna Abdallahi",pages:{dir:"assets/xassidas_pdf/innabna_abdallahi",n:6},pdf:"assets/xassidas_pdf/innabna_abdallahi.pdf",xas:"innabna-laahi"},
+ {t:"La In Chakartoum",pages:{dir:"assets/xassidas_pdf/la_in_chakartoum",n:6},pdf:"assets/xassidas_pdf/la_in_chakartoum.pdf"},
+ {t:"Nazmur Rufaati",pages:{dir:"assets/xassidas_pdf/nazmur_rufaati",n:13},pdf:"assets/xassidas_pdf/nazmur_rufaati.pdf"},
+ {t:"Shakuru Rafihu",pages:{dir:"assets/xassidas_pdf/shakuru_rafihu",n:4},pdf:"assets/xassidas_pdf/shakuru_rafihu.pdf",xas:"shakuru-rafihu"},
+ {t:"Wajjahtu Kulliya",pages:{dir:"assets/xassidas_pdf/wajjahtu_kulliya",n:8},pdf:"assets/xassidas_pdf/wajjahtu_kulliya.pdf",xas:"wajjahtu-kulliya"}];
 const pdfDeXas=x=>{const p=XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t));return p?(p.pdf||p.pages&&p.pages.dir||""):"";};
 const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#rep-x-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son · répétition":"Texte en PDF"}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 const ligneXas=x=>`<a class="ligne" href="#xassida-${x.id}"><span class="pic">${ico("xassidas",20)}</span><span class="mid"><b>${esc(x.t)}</b><small>${x.p.length>1?x.p.length+" parties · ":""}${x.nb} bayts</small></span>${chev()}</a>`;
@@ -3486,7 +3497,7 @@ function pageXassida(id,pi){const x=KHASSAIDES.find(k=>k.id===id);if(!x)return P
  XAS_COUR.id=x.id;XAS_COUR.n=n;XAS_COUR.t=x.t+(multi?" · partie "+pi:"");setTimeout(()=>chargeXas(n),0);
  return `${entete("t-xassidas","Xassida · Cheikh Ahmadou Bamba",esc(x.t),`${multi?"Partie "+pi+" sur "+x.p.length+" · ":""}${x.nb} bayts${multi?" au total":""}`,"","#xassidas")}
  <div class="wrap etroit">${nav}<div class="row" id="modeX" role="group" aria-label="Mode de lecture" style="gap:6px;justify-content:center;margin-top:10px"><button class="chip" type="button" aria-pressed="${!arSeul}" onclick="modeXas(false)">Avec traduction</button><button class="chip" type="button" aria-pressed="${arSeul}" onclick="modeXas(true)">Arabe seul</button></div>
- ${pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#rep-x-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} PDF et son</a></div>`:""}
+ ${pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#rep-x-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} ${(XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t))||{}).son?"PDF et son":"PDF"}</a></div>`:""}
  <div id="xasCorps" class="stack ${arSeul?"ar-seul":""}" style="gap:12px;margin-top:14px"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${bas}
   <p class="note centre" style="margin-top:22px">Texte arabe, transcription et traduction : Khassida Dataset (licence MIT).</p></div>${pied()}`;}
 async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
