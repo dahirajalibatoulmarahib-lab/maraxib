@@ -1988,6 +1988,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .zr-src{margin:0;font-size:.72rem;color:var(--b2)}
 .kz-ar{font-family:"AAL Maghribi","Amiri Quran","Amiri",serif;font-size:1.5rem;font-weight:400;line-height:1.7}
 /* Zikrs recommandés en cartes illustrées (essai) : une grande carte par moment, puis chaque zikr numéroté */
+body.zc-uni{background:#1A3533!important;background-image:none!important}body.zc-uni::before,body.zc-uni::after{display:none!important}
 .zc-liste{display:grid;gap:16px;margin-top:4px}
 .zc-carte{display:block;border-radius:24px;overflow:hidden;text-decoration:none;color:#F5F8F6;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb);box-shadow:var(--vo)}
 .zc-img{position:relative;display:block;aspect-ratio:2.3/1;background:#04262A center/cover no-repeat}
@@ -3214,6 +3215,7 @@ function zaJoue(id){if(!ZA.a){ZA.a=new Audio();ZA.a.preload="none";
 function zaVit(){const V=[1,.75,1.25,1.5];ZA.v=V[(V.indexOf(ZA.v)+1)%V.length];if(ZA.a)ZA.a.playbackRate=ZA.v;zaMaj();}
 function zaRep(){ZA.rep=!ZA.rep;zaMaj();}
 window.addEventListener("hashchange",()=>{if(ZA.a&&!/^#essai-zikrs/.test(location.hash))ZA.a.pause();});
+const zcFond=()=>document.body.classList.toggle("zc-uni",/^#essai-zikrs/.test(location.hash));window.addEventListener("hashchange",zcFond);zcFond();
 function zcFav(id,el){const i=ZCF.indexOf(id),on=i<0;if(on)ZCF.unshift(id);else ZCF.splice(i,1);try{localStorage.setItem("djm-zr-fav",JSON.stringify(ZCF));}catch(e){}
  el.classList.toggle("on",on);el.setAttribute("aria-pressed",on);toast(on?"Ajouté à mes favoris":"Retiré de mes favoris");}
 async function zcPartage(id){const r=tousZR().find(x=>x.id===id);if(!r)return;const A=ZR_ARID[id];
