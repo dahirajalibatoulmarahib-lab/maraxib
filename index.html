@@ -3264,6 +3264,22 @@ function corpsEssai(){
   <div class="chips" style="margin-bottom:12px"><button type="button" class="chip" aria-pressed="${!ecrEs}" onclick="ecrEs='';ici()">Tous · ${G.length}</button>${ECR_ES.filter(([k])=>nb(k)).map(([k,l])=>`<button type="button" class="chip" aria-pressed="${ecrEs===k}" onclick="puceEs('${k}')">${l} · ${nb(k)}</button>`).join("")}</div>
   <div id="listeEs">${listeEs()}</div>`;}
  return choixTeere();}
+/* Essai Répétition (16/12) : choisir le PDF parmi les xassidas de l'application, avec les couvertures */
+let fRepEs="";
+function repEsChoix(i){MOI.lib=i;if(MOI.pdf){URL.revokeObjectURL(MOI.pdf);MOI.pdf="";idbMet("pdf",null).catch(()=>{});}location.hash="#rep-moi-0";}
+function ouvreRepEs(...I){const T=xasPdfTri(),V=I.map(i=>({...T[i],i}));if(V.length===1){repEsChoix(V[0].i);return;}
+ const m=document.createElement("div");m.className="modale es-feuille";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+ m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><span class="eyebrow">${V.length} PDF</span><h3>${esc(V[0].t)}</h3><p class="muted" style="margin:0 0 10px;font-size:.85rem">Choisissez l'écriture à répéter.</p>${V.map(v=>`<button type="button" class="es-ligne" style="width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer" onclick="repEsChoix(${v.i})"><span class="es-mini">${v.pages&&v.pages.n?`<img src="${v.pages.dir}/p01.webp" alt="" loading="lazy">`:""}</span><span class="sr-m"><b>${nomVersEs(V,v)}</b><small>${v.pages&&v.pages.n?v.pages.n+" pages":"PDF"}${v.son?" · avec le son":""}</small></span>${chev()}</button>`).join("")}</div>`;
+ document.body.appendChild(m);}
+function listeRepEs(){const q=norm(fRepEs),G=groupesEs().filter(V=>!q||norm(V[0].t).includes(q));
+ return G.length?`<div class="lc-grille lc-petit">${G.map(V=>{const p=V[0],n=V.length;return `<button type="button" class="lc-carte" onclick="ouvreRepEs(${V.map(v=>v.i).join(",")})"><span class="lc-couv">${p.pages&&p.pages.n?`<img src="${p.pages.dir}/p01.webp" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${n>1?n+" PDF":"PDF"}</i></span><b>${esc(p.t)}</b><small>${V.some(v=>v.son)?"avec le son":(p.pages&&p.pages.n?p.pages.n+" pages":"PDF")}</small></button>`;}).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucune xassida ne correspond.</p>`;}
+function filtreRepEs(v){fRepEs=v;$("#listeRepEs").innerHTML=listeRepEs();}
+PAGES["essai-repetition"]=()=>`${entete("t-mos","Essai · visible seulement par ce lien","Répétition libre","Choisissez le PDF à répéter : une xassida de l'application, ou un fichier de votre téléphone.","","#repetition")}
+ <div class="wrap stack" style="gap:14px">
+  <a class="rep-libre" href="#rep-moi-0" onclick="MOI.lib=-1"><span class="pic">${ico("livre",22)}</span><span class="mid"><small>Depuis mon téléphone</small><b>Mon PDF et mon son</b><small>Les fichiers enregistrés sur votre téléphone</small></span>${chev()}</a>
+  <div class="lc-tete"><span class="eyebrow">Dans l'application · ${groupesEs().length} xassidas</span><b>Choisissez une xassida</b></div>
+  <div class="champ-r">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Rechercher" value="${esc(fRepEs)}" oninput="filtreRepEs(this.value)"></div>
+  <div id="listeRepEs">${listeRepEs()}</div></div>${pied()}`;
 PAGES["essai-kaggu"]=()=>{const T=[["coran","Coran"],["xas","Xassidas"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Kaggu</h1><p class="es-essai">Essai · visible seulement par ce lien</p>
   <div class="onglets-k" role="tablist">${T.map(([k,l])=>`<button role="tab" aria-selected="${ongletK===k}" onclick="ongletK='${k}';ici();window.scrollTo(0,0)">${l}</button>`).join("")}</div></div></section>
