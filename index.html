@@ -1624,6 +1624,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .seg-k,.onglets-k{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .seg-k button,.onglets-k button{flex:1;min-height:40px;border-radius:999px;color:#fff;font-size:.88rem;text-shadow:none}
 .seg-k button[aria-pressed="true"],.onglets-k button[aria-selected="true"]{background:#fff;color:var(--vert);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.seg-k.seg-fin{padding:3px;max-width:240px;margin:0 auto 14px}
+.seg-k.seg-fin button{min-height:30px;padding:4px 0;font-size:.78rem;font-weight:500;letter-spacing:.02em}
+.seg-k.seg-fin button[aria-pressed="true"]{box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .tete-k h1,.env-biblio .onglets-k button{text-shadow:none}
 .recherche,.rch{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .recherche::placeholder,.rch input::placeholder{color:rgba(255,255,255,.55)}
@@ -3255,7 +3258,7 @@ function ouvreEs(...I){const T=xasPdfTri(),V=I.map(i=>({...T[i],i}));if(V.length
 function puceEs(k){ecrEs=ecrEs===k?"":k;ici();}
 function filtreEs(v){fEs=v;$("#listeEs").innerHTML=listeEs();}
 function vueEsK(o,v){vueEs[o]=v;if(o==="coran"&&v==="texte"){lecKC="texte";}ici();window.scrollTo(0,0);}
-const segEs=o=>`<div class="seg-k" role="group" aria-label="Affichage"><button type="button" aria-pressed="${vueEs[o]==="pdf"}" onclick="vueEsK('${o}','pdf')">PDF</button><button type="button" aria-pressed="${vueEs[o]==="texte"}" onclick="vueEsK('${o}','texte')">${o==="coran"?"Coran en texte":"Xassidas en texte"}</button></div>`;
+const segEs=o=>`<div class="seg-k seg-fin" role="group" aria-label="Affichage"><button type="button" aria-pressed="${vueEs[o]==="pdf"}" onclick="vueEsK('${o}','pdf')">PDF</button><button type="button" aria-pressed="${vueEs[o]==="texte"}" onclick="vueEsK('${o}','texte')">API</button></div>`;
 /* Coran en PDF (essai) : une ligne par PDF ; t = nom, e = écriture, c = couverture ; h = lecteur existant, sinon pages:{dir,n} ou pdf */
 const CORAN_PDF=[{t:"Coran Kamil Darou Minam",e:"Kamil Darou Minam",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf",s:"Page par page"},
  {t:"Mushaf de Médine",e:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw",s:"Complexe Roi Fahd · page par page"}];
