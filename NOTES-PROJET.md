@@ -69,9 +69,8 @@ Source de chaque point entre crochets :
 | `#essai-repetition` | Répétition : choisir le PDF dans une grille de couvertures | attend son oui |
 | `#essai-zikrs` (+ `#essai-zikrs-<k>`) | zikrs en cartes illustrées, fond uni | attend son oui |
 | `#essai-wird-mahfouz` | entrée du Wird Mahfouz avec calligraphie animée | attend son oui |
-| `essai-design.html` | nouveau design complet : Scheherazade New, fond uni, couleurs regroupées, page Dahira allégée (`5bd19b4`, 16/12 21 h 37) | question posée à 21 h 40 : « mettre en ligne pour tous ? » |
 
-Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. Pour `essai-design.html` : copier sur `index.html` sans le bandeau ni `noindex`. Si `index.html` a changé entre-temps, refaire le script (`maraxib-essai-design/design.py` côté sessions Claude).
+Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. `essai-design.html` : validé par Ousmane le 16/12 à 21 h 45, copié sur `index.html` et retiré (nouveau design en ligne pour tous).
 
 ### Prêt mais PAS poussé (risque de perte) [notes]
 - **Guide d'apprentissage** (prière 14 leçons, purification 13), page `#essai-guide` : commit local `5b5ceaf`, sauvé en patch `guide-apprentissage/essai-guide.patch`. Push bloqué. Attend son accord.
@@ -90,7 +89,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 - **Toute nouveauté d'abord sur une page cachée, mise en ligne pour tous seulement sur son oui.**
 - Fond des pages uni, très simple, sans motif, filigrane ni photo derrière les textes.
 - Chaque cadre doit être beau.
-- Police arabe : Scheherazade New, choisie le 16/12, en essai dans `essai-design.html`, pas encore pour tous. Aujourd'hui en ligne : AAL Maghribi grasse. Le Coran garde KFGQPC.
+- Police arabe : Scheherazade New, choisie le 16/12, en ligne pour tous depuis le 16/12 (remplace AAL Maghribi partout). Le Coran garde KFGQPC.
 - Textes arabe + transcription + français (xassidas, téere, etc.) : présentation du lecteur « Jawâbu Sokhna Penda Jòb » : vers numéroté, arabe, transcription, français.
 - Xassidas et Coran : présentation façon Kaggu, avec onglets PDF / API, une barre fine, PDF d'abord, plusieurs PDF par nom (écritures).
 - Les sons sont reliés aux PDF par le nom de la xassida.
@@ -115,7 +114,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
-| 16/12 21 h 40 | Claude (fil « Diagnostic design ») | `essai-design.html` | essai en ligne, attend le oui d'Ousmane |
+| 16/12 21 h 55 | Claude (fil « Diagnostic design ») | nouveau design sur `index.html`, `essai-design.html` retiré | fini |
 | | Claude (fil « Podcasts Telegram ») | Médias / Écouter, `SONS_XAS` | pas poussé, en attente |
 | | Claude (fil « Leçons sur la prière ») | `#essai-guide` | pas poussé, en attente |
 | 16/12 21 h 50 | Claude (fil « Mise en ligne et manuel ») | `cadreVis` (verset/beuyit/parole du jour) : fini · diagnostic design : constats seulement, rien poussé, en pause tant que `essai-design.html` n'est pas validé | en attente |
