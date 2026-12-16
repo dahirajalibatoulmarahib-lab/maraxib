@@ -1,0 +1,121 @@
+# NOTES-PROJET — MaraXib Digital (site et application du Dahira)
+
+Mis à jour le 16/12/2026 à 21 h 45 (heure de Dakar), d'après `main` = `5bd19b4`.
+Aucun mot de passe, clé, jeton ou code dans ce fichier. Les accès sont chez Ousmane.
+
+Source de chaque point entre crochets :
+[dépôt] = lu dans le dépôt · [notes] = notes de travail des sessions Claude · [Ousmane] = ses propres mots · **À VÉRIFIER** = pas confirmé.
+
+---
+
+## 1. Hébergement
+
+- **Le site est sur GitHub Pages, pas sur OVH.** Dépôt `dahirajalibatoulmarahib-lab/maraxib`, branche `main`, racine du dépôt. [dépôt + notes]
+- **OVH = le nom de domaine seulement.** `maraxibdigital.com` acheté le 14/12/2026, domaine seul pour 1 an, avec 1 boîte e-mail Zimbra Starter offerte. Aucun hébergement web OVH. [notes]
+- **DNS chez OVH** (changé le 14/12 vers 20 h 10) : `@` en A vers `185.199.108.153` et `www` en A vers `185.199.108.153` (GitHub Pages). Les 3 autres IP GitHub (109/110/111.153) ne sont pas ajoutées : c'est facultatif. [notes]
+- **Fichier `CNAME`** dans le dépôt = `maraxibdigital.com`. [dépôt]
+- **Comment les fichiers arrivent en ligne :** GitHub Pages publie tout seul depuis la branche `main`. Il n'y a ni FTP, ni SSH, ni workflow vers OVH. Le seul workflow du dépôt est `.github/workflows/android.yml`, qui fabrique l'appli Android. [dépôt]
+- **Un push sur `main` suffit.** En général 1 à 2 minutes. Ensuite, sur les téléphones :
+  - la page (`index.html`) est toujours prise en ligne d'abord, donc elle change tout de suite ; [dépôt, `sw.js`]
+  - les autres fichiers (images, JSON, polices) sont gardés en cache. Si tu changes un fichier sans changer son nom, augmente `CACHE` dans `sw.js` (aujourd'hui `maraxib-v5`) ou change le nom du fichier (exemple : `aalmaghribi-v2`). [dépôt + notes]
+  - Le service worker range toute page ouverte comme `index.html` hors ligne. Ouvrir `essai-design.html` peut donc montrer l'essai hors ligne sur ce téléphone-là. [notes]
+- **Fichiers hors du dépôt :** aucun sur OVH (pas d'hébergement), donc pas de `.htaccess`, de PHP ni de base MySQL. La seule chose hors dépôt est la base Firebase (voir 3). **À VÉRIFIER** : réglages GitHub Pages (case « Enforce HTTPS »), lus seulement par Ousmane ; HTTPS fonctionne. [notes]
+- **Gros fichiers :**
+  - Dans le dépôt : PDF des xassidas (`assets/xassidas_pdf/<slug>/pNN.webp` + `<slug>.pdf`, 154 PDF), vidéos mp4 (jusqu'à 14 Mo), quelques mp3. Le dépôt pèse environ 380 Mo, plus l'historique. Limites GitHub : 100 Mo par fichier, environ 1 Go pour Pages. [dépôt + notes]
+  - Hors dépôt, servis par des sites externes : récitations du Coran (mp3quran.net, everyayah.com), vidéos YouTube. [dépôt]
+  - Prévu pour les sons Telegram (kourels) : GitHub Releases du dépôt, mp3 mono 64 kb/s. **Rien n'est publié.** [notes]
+  - Google Drive d'Ousmane : seulement les fichiers sources (exports Telegram, dossier de PDF). Rien n'est servi depuis Drive. [notes]
+
+## 2. Application Android
+
+- **Adresse chargée :** `server.url = https://maraxibdigital.com/` dans `android-app/capacitor.config.json`, avec `allowNavigation` = maraxibdigital.com, www.maraxibdigital.com, dahirajalibatoulmarahib-lab.github.io. `appId = sn.jalibatoulmarahib.app`. [dépôt]
+- Les anciennes APK (avant le 15/12) chargent l'ancienne adresse github.io, qui redirige vers maraxibdigital.com et peut ouvrir Chrome au lieu de l'appli. Il faut installer la nouvelle APK. [notes]
+- **Une modification du site apparaît directement dans l'appli**, sans nouvelle APK, car l'appli affiche le site en ligne. Il faut une nouvelle APK seulement si on change `android-app/` (icône, autorisations, adresse, son de l'appel, notifications natives). [dépôt + notes]
+- **Fabrication :** workflow « Application Android » (`android.yml`). Il se lance à chaque push sur `main` qui touche `android-app/**` ou le workflow lui-même, ou à la main (workflow_dispatch). Capacitor 6 + `@capacitor/local-notifications`, puis publication dans les Releases sous le tag `android-vN`. Lien fixe : `https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk`. [dépôt]
+- **Bloqué aujourd'hui :** depuis le commit `0d86482` (15/12), l'APK est signée avec une clé privée. Le secret GitHub `ANDROID_KEY_PASSWORD` n'existe pas encore, donc la signature échoue et aucune nouvelle APK ne sort. Ousmane l'a reporté à plus tard. `android-app/release.keystore.enc` n'existe pas encore : il sera créé au premier passage réussi. [dépôt + notes]
+  - Dernière APK publiée connue : `android-v5` (15/12, adresse maraxibdigital.com, ancienne icône carrée). **À VÉRIFIER** dans les Releases.
+  - Quand le secret sera ajouté : tous les membres devront désinstaller l'ancienne appli puis installer la nouvelle, car la clé change. [notes]
+- Notifications : canal `adhan` (son `res/raw/adhan.mp3`, 10 min avant), canal `rappels` (beuyit, verset, hadith du jour, ids 1000+). L'autorisation est demandée au 1er lancement. Pas testé sur un vrai téléphone. iPhone : rien de prévu (push web à étudier). [notes + dépôt]
+
+## 3. Firebase et comptes
+
+- **Projet Firebase : `jalibatoul-marahib`.** L'appli utilise Firebase Auth (e-mail + mot de passe, via l'API REST identitytoolkit) et Cloud Firestore (REST). La clé web Firebase est dans `index.html` : elle est publique par nature et ce n'est pas un secret. [dépôt]
+- **Règles de sécurité :** fichier `firestore.rules` à la racine du dépôt. Il n'y a ni `firebase.json` ni outil de déploiement : les règles se publient **à la main dans la console Firebase** (Firestore Database > Règles) par Ousmane. **À VÉRIFIER** : que les règles publiées sont bien celles du dépôt (pas d'accès à la console depuis ici). [dépôt + notes]
+- Collections : `membres`, `registre`, `inscriptions`, `adiya`, `voix`. Tout le reste est fermé. Rôles : admin, finance, communication, moral, organisation, culturelle, kurel, sociale, comptabilite, sonorisation, feminine, oustaz. [dépôt]
+- Le domaine maraxibdigital.com est accepté par Firebase (testé le 15/12). [notes]
+- **Ne jamais modifier sans l'accord d'Ousmane :**
+  - `CNAME`, `SITE_URL` dans `index.html`, `server.url` et `allowNavigation` dans `capacitor.config.json` (sinon le site ou l'appli retombe sur une erreur) ;
+  - la zone DNS OVH ;
+  - le secret `ANDROID_KEY_PASSWORD` (une fois créé, ne jamais le changer) et `release.keystore.enc` ;
+  - `appId` de l'appli Android ;
+  - `firestore.rules`, la config Firebase et toute publication de règles ;
+  - les réglages GitHub (Pages, branches, secrets, collaborateurs) ;
+  - les clés `localStorage` `djm-*`, sinon les membres perdent leurs favoris, leur position de lecture et leur progression ;
+  - la police du Coran (KFGQPC Hafs / Warsh), car les autres polices n'ont pas tous les signes de lecture.
+
+## 4. État du travail
+
+### Fait et en ligne depuis le 11/12 [dépôt, `git log`]
+- 11/12 : base Firebase (inscriptions, registre, espace bureau par fonction, adiya, code personnel), activation du compte depuis le registre, connexion par empreinte / Face ID, espace bureau, Répétition libre, nouvelles icônes, zikrs recommandés.
+- 14/12 : Wird Mahfouz formule par formule (Khafif 23, Kamil 29, Khatim 16), police arabe AAL Maghribi grasse (`aalmaghribi-v2`), présentation des xassidas comme le modèle « Jawâbu », zoom limité aux textes et PDF.
+- 15/12 : domaine maraxibdigital.com (`63bad48`), clé Android privée et icône (`0d86482`, APK bloquée, voir 2), notifications Android (`d2dd39c`), icône partout (`ba5c32b`), 153 xassidas en PDF (`57b302a`, `1572641`).
+- 16/12 : fond blanc sur les pages PDF scannées (`9d52ddf`, `18a9703` ; les originaux sont dans `9d52ddf^`), lien son ↔ PDF par le nom (`SONS_XAS`, vide pour l'instant, `3481230`).
+- 16/12 21 h 33 : `0610426` « Verset, beuyit et parole du jour : Télécharger et Partager en petites icônes », poussé avec le compte GitHub du Dahira, fait par la session « Mise en ligne et manuel » (confirmé).
+
+### Pages d'essai cachées en ligne (rien de changé pour les membres) [dépôt]
+| Page | Contenu | Statut |
+|---|---|---|
+| `#essai-kaggu` | Kaggu façon PDF d'abord, onglets PDF / API, puces par écriture, Coran en PDF (`CORAN_PDF`) | attend son oui |
+| `#essai-repetition` | Répétition : choisir le PDF dans une grille de couvertures | attend son oui |
+| `#essai-zikrs` (+ `#essai-zikrs-<k>`) | zikrs en cartes illustrées, fond uni | attend son oui |
+| `#essai-wird-mahfouz` | entrée du Wird Mahfouz avec calligraphie animée | attend son oui |
+| `essai-design.html` | nouveau design complet : Scheherazade New, fond uni, couleurs regroupées, page Dahira allégée (`5bd19b4`, 16/12 21 h 37) | question posée à 21 h 40 : « mettre en ligne pour tous ? » |
+
+Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. Pour `essai-design.html` : copier sur `index.html` sans le bandeau ni `noindex`. Si `index.html` a changé entre-temps, refaire le script (`maraxib-essai-design/design.py` côté sessions Claude).
+
+### Prêt mais PAS poussé (risque de perte) [notes]
+- **Guide d'apprentissage** (prière 14 leçons, purification 13), page `#essai-guide` : commit local `5b5ceaf`, sauvé en patch `guide-apprentissage/essai-guide.patch`. Push bloqué. Attend son accord.
+- **Médias / Écouter** (Coran, Le Dahira, Xassidas par kourel > événement > jour, Rajas, Podcasts par Serigne, Zikrs, Vidéos) : branche locale `medias-ecouter`, patches `podcasts-telegram/0001` à `0003`. 174 sons Hizbut Tarqiyyah rangés, prévus en GitHub Releases `sons-ht-1`. À rebaser sur `main` (risque de doublon avec `SONS_XAS`). Attend son oui et les autres audios (lien Drive annoncé).
+- `essai-police` (commit local `f746774`) : remplacé par `essai-design.html`, plus utile.
+
+### Prévu / en attente d'Ousmane [notes + Ousmane]
+- Secret `ANDROID_KEY_PASSWORD`, puis nouvelle APK et réinstallation par tous.
+- PDF du Coran en plusieurs écritures (dossier annoncé le 16/12, chaîne Telegram « Al Quran Dioukki » illisible d'ici).
+- Essai « Jawâbu Sokhna Penda Jòb » vers par vers (il manque l'arabe et la transcription complets).
+- Choix des « téere » à retirer de Kaggu ; Nazmur Rufaati à confirmer.
+- Notifications sur iPhone (piste : Cloudflare Workers gratuit), pas commencé.
+- Protection de la branche `main`, alertes de sécurité GitHub : à faire par Ousmane dans les réglages.
+
+### Règles de design et de travail données par Ousmane [Ousmane, mémoire du projet]
+- **Toute nouveauté d'abord sur une page cachée, mise en ligne pour tous seulement sur son oui.**
+- Fond des pages uni, très simple, sans motif, filigrane ni photo derrière les textes.
+- Chaque cadre doit être beau.
+- Police arabe : Scheherazade New, choisie le 16/12, en essai dans `essai-design.html`, pas encore pour tous. Aujourd'hui en ligne : AAL Maghribi grasse. Le Coran garde KFGQPC.
+- Textes arabe + transcription + français (xassidas, téere, etc.) : présentation du lecteur « Jawâbu Sokhna Penda Jòb » : vers numéroté, arabe, transcription, français.
+- Xassidas et Coran : présentation façon Kaggu, avec onglets PDF / API, une barre fine, PDF d'abord, plusieurs PDF par nom (écritures).
+- Les sons sont reliés aux PDF par le nom de la xassida.
+- Les PDF sont dans l'appli, pas de liens vers d'autres sites.
+- L'appli ne se zoome pas ; seuls les textes à lire et les PDF se zooment.
+- Les sons des kurels du Daara sont réservés aux membres.
+- Ne jamais inventer un texte arabe ou une transcription qui manque : le signaler.
+- Usage surtout sur téléphone. Réponses courtes, en français.
+
+## 5. Règles pour travailler à deux sans conflit (proposition)
+
+1. **Toujours partir de la dernière version :** `git fetch origin && git pull --rebase origin main` juste avant de modifier, et encore juste avant de pousser.
+2. **Jamais de `--force`**, jamais de réécriture de l'historique de `main`, jamais de push d'une ancienne copie.
+3. **Une zone par session.** Avant de commencer, écrire en bas de ce fichier (section « Qui travaille sur quoi ») sa zone, par exemple `PAGES["wird-…"]`, `android-app/` ou `essai-design.html`, avec la date et l'heure. Ne pas toucher la zone d'une autre session tant qu'elle n'a pas noté « fini ».
+4. **`index.html` est un seul gros fichier.** Faire des commits petits et ciblés, et ne pas reformater ni réindenter tout le fichier.
+5. **Mise en ligne pour tous seulement sur le oui d'Ousmane.** Les essais vont sur une page cachée (`#essai-…` ou un fichier `essai-….html`).
+6. Toute modification de `android-app/` lance une nouvelle APK : prévenir avant.
+7. Ne pas toucher aux réglages de la section 3 sans son accord.
+8. Chaque commit a un message clair en français, qui dit ce que voit l'utilisateur.
+9. Après chaque push : vérifier sur maraxibdigital.com et noter le commit ici.
+
+### Qui travaille sur quoi (à tenir à jour)
+| Date | Session | Zone | État |
+|---|---|---|---|
+| 16/12 21 h 40 | Claude (fil « Diagnostic design ») | `essai-design.html` | essai en ligne, attend le oui d'Ousmane |
+| | Claude (fil « Podcasts Telegram ») | Médias / Écouter, `SONS_XAS` | pas poussé, en attente |
+| | Claude (fil « Leçons sur la prière ») | `#essai-guide` | pas poussé, en attente |
+| 16/12 21 h 50 | Claude (fil « Mise en ligne et manuel ») | `cadreVis` (verset/beuyit/parole du jour) : fini · diagnostic design : constats seulement, rien poussé, en pause tant que `essai-design.html` n'est pas validé | en attente |
