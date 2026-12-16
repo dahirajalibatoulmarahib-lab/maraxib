@@ -3256,9 +3256,30 @@ function puceEs(k){ecrEs=ecrEs===k?"":k;ici();}
 function filtreEs(v){fEs=v;$("#listeEs").innerHTML=listeEs();}
 function vueEsK(o,v){vueEs[o]=v;if(o==="coran"&&v==="texte"){lecKC="texte";}ici();window.scrollTo(0,0);}
 const segEs=o=>`<div class="seg-k" role="group" aria-label="Affichage"><button type="button" aria-pressed="${vueEs[o]==="pdf"}" onclick="vueEsK('${o}','pdf')">PDF</button><button type="button" aria-pressed="${vueEs[o]==="texte"}" onclick="vueEsK('${o}','texte')">${o==="coran"?"Coran en texte":"Xassidas en texte"}</button></div>`;
+/* Coran en PDF (essai) : une ligne par PDF ; t = nom, e = écriture, c = couverture ; h = lecteur existant, sinon pages:{dir,n} ou pdf */
+const CORAN_PDF=[{t:"Coran Kamil Darou Minam",e:"Kamil Darou Minam",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf",s:"Page par page"},
+ {t:"Mushaf de Médine",e:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw",s:"Complexe Roi Fahd · page par page"}];
+let ecrCP="",fCP="";
+const lienCP=p=>p.h||"#coran-pdf-"+CORAN_PDF.indexOf(p);
+function groupesCP(){const G=new Map();CORAN_PDF.forEach(p=>{const k=norm(p.t);if(!G.has(k))G.set(k,[]);G.get(k).push(p);});return [...G.values()].sort((a,b)=>a[0].t.localeCompare(b[0].t,"fr"));}
+function listeCP(){const q=norm(fCP),G=groupesCP().filter(V=>(!q||norm(V[0].t).includes(q)||V.some(v=>norm(v.e).includes(q)))&&(!ecrCP||V.some(v=>v.e===ecrCP)));
+ return G.length?`<div class="lc-grille">${G.map(V=>{const p=V[0],n=V.length,cv=p.c||(p.pages?p.pages.dir+"/p01.webp":"");return `<button type="button" class="lc-carte" onclick="ouvreCP(${V.map(v=>CORAN_PDF.indexOf(v)).join(",")})"><span class="lc-couv">${cv?`<img src="${cv}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${n>1?n+" PDF":"PDF"}</i></span><b>${esc(p.t)}</b><small>${esc(n>1?[...new Set(V.map(v=>v.e))].join(" · "):p.e)}</small></button>`;}).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucun Coran ne correspond.</p>`;}
+function puceCP(k){const e=[...new Set(CORAN_PDF.map(p=>p.e))][k];ecrCP=ecrCP===e?"":e;ici();}
+function filtreCP(v){fCP=v;$("#listeCP").innerHTML=listeCP();}
+function ouvreCP(...I){const V=I.map(i=>CORAN_PDF[i]);if(V.length===1){location.hash=lienCP(V[0]);return;}
+ const m=document.createElement("div");m.className="modale es-feuille";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+ m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><span class="eyebrow">${V.length} PDF</span><h3>${esc(V[0].t)}</h3><p class="muted" style="margin:0 0 10px;font-size:.85rem">Choisissez l'écriture.</p>${V.map(v=>`<a class="es-ligne" href="${lienCP(v)}"><span class="es-mini">${v.c||v.pages?`<img src="${v.c||v.pages.dir+"/p01.webp"}" alt="" loading="lazy">`:""}</span><span class="sr-m"><b>${esc(v.e)}</b><small>${v.pages?pg(v.pages.n):esc(v.s||"PDF")}</small></span>${chev()}</a>`).join("")}</div>`;
+ document.body.appendChild(m);}
+function pageCoranPdf(i){const o=CORAN_PDF[i];if(!o)return PAGES["essai-kaggu"]();if(o.h){location.hash=o.h;return "";}
+ const pgs=o.pages?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(String(o.pages.n).length>2?3:2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
+ if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#cpPages"),0);
+ return `${entete("t-coran","Coran en PDF · "+esc(o.e),esc(o.t),"","","#essai-kaggu")}<div class="wrap">${zoneZoom(`<div class="rp-pages" id="cpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}</div>${pied()}`;}
 function corpsEssai(){
  if(ongletK==="coran"){if(vueEs.coran==="texte"){lecKC="texte";return segEs("coran")+corpsCoranTxt();}
-  return segEs("coran")+`<div class="lc-grille">${LECT_CORAN.filter(x=>x.h).map(x=>`<a class="lc-carte" href="${x.h}"><span class="lc-couv"><img src="${x.c}" alt="" loading="lazy"><i class="lc-badge">PDF</i></span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></a>`).join("")}</div><p class="note" style="margin-top:14px">Les PDF du Coran dans d'autres écritures s'ajouteront ici. Si un même Coran a plusieurs écritures, on choisit la sienne en le touchant.</p>`;}
+  const G=groupesCP(),E=[...new Set(CORAN_PDF.map(p=>p.e))],nb=e=>G.filter(V=>V.some(v=>v.e===e)).length;
+  return segEs("coran")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher un Coran en PDF" placeholder="Rechercher" value="${esc(fCP)}" oninput="filtreCP(this.value)"></div>
+  <div class="chips" style="margin-bottom:12px"><button type="button" class="chip" aria-pressed="${!ecrCP}" onclick="ecrCP='';ici()">Tous · ${G.length}</button>${E.map((e,k)=>`<button type="button" class="chip" aria-pressed="${ecrCP===e}" onclick="puceCP(${k})">${esc(e)} · ${nb(e)}</button>`).join("")}</div>
+  <div id="listeCP">${listeCP()}</div><p class="note" style="margin-top:14px">Les Corans en PDF qui arrivent (Dioukki et autres écritures) se rangeront ici, chacun avec sa couverture. Un même Coran en plusieurs écritures garde une seule carte : on choisit l'écriture en la touchant.</p>`;}
  if(ongletK==="xas"){if(vueEs.xas==="texte")return segEs("xas")+corpsXasTxt();
   const G=groupesEs(),nb=k=>G.filter(V=>V.some(v=>k==="son"?v.son:ecrDe(v)===k)).length;
   return segEs("xas")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida en PDF" placeholder="Rechercher" value="${esc(fEs)}" oninput="filtreEs(this.value)"></div>
@@ -5095,6 +5116,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   if(/^mushafw?(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
   if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="kaggu";}
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="kaggu";}
+  else if(/^coran-pdf-\d+$/.test(h)){html=pageCoranPdf(+h.split("-")[2]);page="kaggu";}
   else if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
   else if(/^juz-\d+$/.test(h)){html=pageJuz(+h.split("-")[1]);page="coran";}
   else if(/^mushafw?-\d+$/.test(h)){ED=MU_EDS[h.split("-")[0]];html=pageMushaf(+h.split("-")[1]);page="kaggu";}
