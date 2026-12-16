@@ -1964,8 +1964,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .zc-img{position:relative;display:block;aspect-ratio:2.3/1;background:#04262A center/cover no-repeat}
 .zc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,30,33,0) 35%,rgba(3,30,33,.78))}
 .zc-img b{position:absolute;left:18px;right:18px;bottom:12px;z-index:1;font:700 1.55rem/1.15 var(--f-ui);letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-.zc-bas{display:flex;align-items:center;gap:12px;padding:13px 14px 14px 18px;border-top:1px solid rgba(236,196,98,.22)}
-.zc-bas span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zc-bas{display:flex;align-items:center;gap:12px;padding:13px 14px 14px 18px;background:rgba(3,30,33,.72);border-top:1px solid rgba(236,196,98,.22)}
+.zc-bas>span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .zc-bas strong{font-size:.98rem;font-weight:600}
 .zc-bas small{font-size:.78rem;color:var(--b2)}
 .zc-fl{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(236,196,98,.14);border:1px solid rgba(236,196,98,.35);color:#F3D27A}
@@ -3165,9 +3165,9 @@ const blocZR=()=>`<div class="stack" style="gap:10px;margin-top:10px"><span clas
  <div class="zr-g"><span class="zr-gt">Après la nafila du jour · Xurratul Ayni</span>${zrecXA().map(carteZR).join("")}</div></div>`;
 /* Zikrs recommandés en cartes illustrées (essai, #essai-zikrs) : mêmes données que ZREC, rien de nouveau dans les textes.
    Le son vient de la récitation d'Al-Hussary déjà utilisée par l'application (un fichier par verset), seulement pour les zikrs tirés du Coran. */
-const ZC=[{k:"matin",g:1,img:"assets/wird/zr_matin.webp",t:"Le matin",s:"Zikrs recommandés du matin"},
- {k:"soir",g:2,img:"assets/wird/zr_soir.webp",t:"Le soir",s:"Le soir et avant de dormir"},
- {k:"toujours",g:0,img:"assets/wird/zr_toujours.webp",t:"À tout moment",s:"Zikrs recommandés à tout moment"}];
+const ZC=[{k:"matin",g:1,img:"assets/wird/zr_matin.webp",t:"Le matin",s:"Zikrs du matin"},
+ {k:"soir",g:2,img:"assets/wird/zr_soir.webp",t:"Le soir",s:"Zikrs du soir et du coucher"},
+ {k:"toujours",g:0,img:"assets/wird/zr_toujours.webp",t:"À tout moment",s:"Zikrs de chaque jour"}];
 const ZR_AUD={basmala10:["001001"],basmala21:["001001"],oppresseur:["001001"],kursi:["002255"],ikhlas12:["112001","112002","112003","112004"],ikhlas200:["112001","112002","112003","112004"],achoura:["112001","112002","112003","112004"]};
 let ZCF=[];try{ZCF=JSON.parse(localStorage.getItem("djm-zr-fav")||"[]");}catch(e){}
 const ZA={a:null,id:"",l:[],i:0,v:1,rep:false};
