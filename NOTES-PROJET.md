@@ -69,8 +69,9 @@ Source de chaque point entre crochets :
 | `#essai-repetition` | Répétition : choisir le PDF dans une grille de couvertures | attend son oui |
 | `#essai-zikrs` (+ `#essai-zikrs-<k>`) | zikrs en cartes illustrées, fond uni | attend son oui |
 | `#essai-wird-mahfouz` | entrée du Wird Mahfouz avec calligraphie animée | attend son oui |
+| `essai-aide.html` | bouton Aide (?) en haut des pages qui ont des explications, explications retirées des pages ; page Répétition : Kurel 1 et 2 côte à côte, grande carte Répétition libre | attend son oui |
 
-Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. `essai-design.html` : validé par Ousmane le 16/12 à 21 h 45, copié sur `index.html` et retiré (nouveau design en ligne pour tous).
+Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. `essai-design.html` : validé par Ousmane le 16/12 à 21 h 45, copié sur `index.html` et retiré (nouveau design en ligne pour tous). Pour `essai-aide.html` : copier sur `index.html` sans le bandeau ni `noindex`. Si `index.html` a changé entre-temps, refaire le script (`maraxib-essai-aide/aide.py` côté sessions Claude).
 
 ### Prêt mais PAS poussé (risque de perte) [notes]
 - **Guide d'apprentissage** (prière 14 leçons, purification 13), page `#essai-guide` : commit local `5b5ceaf`, sauvé en patch `guide-apprentissage/essai-guide.patch`. Push bloqué. Attend son accord.
@@ -115,6 +116,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 | Date | Session | Zone | État |
 |---|---|---|---|
 | 16/12 21 h 55 | Claude (fil « Diagnostic design ») | nouveau design sur `index.html`, `essai-design.html` retiré | fini |
+| 16/12 22 h 05 | Claude (fil « Diagnostic design ») | `essai-aide.html` : bouton Aide + page Répétition (`PAGES.repetition`, `AIDE_REP`) | essai en ligne, attend le oui d'Ousmane |
 | | Claude (fil « Podcasts Telegram ») | Médias / Écouter, `SONS_XAS` | pas poussé, en attente |
 | | Claude (fil « Leçons sur la prière ») | `#essai-guide` | pas poussé, en attente |
 | 16/12 21 h 50 | Claude (fil « Mise en ligne et manuel ») | `cadreVis` (verset/beuyit/parole du jour) : fini · diagnostic design : constats seulement, rien poussé, en pause tant que `essai-design.html` n'est pas validé | en attente |
