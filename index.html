@@ -1992,6 +1992,35 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 /* Zikrs recommandés en cartes illustrées (essai) : une grande carte par moment, puis chaque zikr numéroté */
 body.zc-uni{background:#1A3533!important;background-image:none!important}body.zc-uni::before,body.zc-uni::after{display:none!important}
 .zc-liste{display:grid;gap:16px;margin-top:4px}
+/* Leçons (guide d'apprentissage) : thèmes en grandes cartes, puis leçons numérotées */
+.gd-ill{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(236,196,98,.16),transparent 62%),linear-gradient(150deg,#0B4A42,#04262A)}
+.gd-ill::before{content:"";position:absolute;inset:-20%;background:url(assets/fonds/mandala_or.webp) center/contain no-repeat;opacity:.13}
+.gd-ill svg{position:relative;z-index:1;color:#F3D27A;width:30%;height:auto;max-width:120px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35));margin-bottom:8%}
+.zc-carte.gd-bientot{opacity:.62;pointer-events:none}
+.gd-badge{flex:none;padding:5px 11px;border-radius:999px;border:1px solid rgba(236,196,98,.4);color:#F3D27A;font:600 .72rem var(--f-ui)}
+.gd-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 0 16px}
+.gd-prog i{display:block;height:100%;background:linear-gradient(90deg,#C99A3A,#F3D27A);border-radius:99px}
+.gd-liste{display:grid;gap:10px}
+.gd-l{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:18px;text-decoration:none;color:#F5F8F6;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb)}
+.gd-l>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gd-l strong{font-size:.95rem;font-weight:600;line-height:1.3}
+.gd-l small{font-size:.78rem;color:var(--b2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gd-l.lu .zc-n{background:rgba(236,196,98,.2)}
+.gd-l .zc-fl{width:34px;height:34px}
+.gd-eb{display:block;margin:2px 0 6px;font:600 .72rem var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.gd-h{margin:0 0 14px;font:700 1.55rem/1.2 var(--f-ui);color:#fff}
+.gd-pts{margin:0 0 16px;padding:0 0 0 20px;display:grid;gap:8px}
+.gd-pts li{font-size:.95rem;line-height:1.6;color:#E6EEEA}
+.gd-pts li::marker{color:var(--or)}
+.gd-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font:600 .66rem/1.6 var(--f-ui);vertical-align:2px;background:rgba(255,255,255,.08)}
+.frise li .gd-tag{font-weight:600}
+.gd-cle{display:flex;flex-wrap:wrap;gap:6px 4px;margin:-6px 0 14px;font-size:.75rem;color:var(--b2)}
+.gd-src{margin:18px 0 0;padding:12px 14px;border-radius:14px;border:1px dashed rgba(236,196,98,.35);font-size:.8rem;line-height:1.7;color:var(--b2)}
+.gd-src a{color:#F3D27A;text-decoration:none;white-space:nowrap}
+.gd-nav{display:flex;gap:10px;margin:18px 0 6px}
+.gd-nav a,.gd-nav button{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:14px;border:1px solid var(--vb);background:rgba(255,255,255,.06);color:#F5F8F6;font:600 .85rem var(--f-ui);text-decoration:none;cursor:pointer;text-align:center}
+.gd-nav .on{background:rgba(236,196,98,.2);border-color:rgba(236,196,98,.6);color:#F3D27A}
+.gd-nav a.gd-suiv{background:linear-gradient(135deg,#E0B653,#C38F2C);border-color:transparent;color:#1B2B24}
 .zc-carte{display:block;border-radius:24px;overflow:hidden;text-decoration:none;color:#F5F8F6;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb);box-shadow:var(--vo)}
 .zc-img{position:relative;display:block;aspect-ratio:2.3/1;background:#04262A center/cover no-repeat}
 .zc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,30,33,0) 35%,rgba(3,30,33,.78))}
@@ -2501,6 +2530,7 @@ const MODS_ACC=()=>[`<a class="mod-c" href="#coran-audio"><span class="mod-img m
  modImg("#xassidas","assets/kaggu/xassidas.jpg","Lire les xassidas",KHASSAIDES.length+" xassidas de Serigne Touba"),
  modImg("#podcast","assets/medias/podcast.jpg","Podcast","Les livres de Serigne Touba en wolof"),
  modImg("#dahira","assets/dahira/photos/talibes.webp","Notre Dahira","Histoire, programme, actualité"),
+ modImg("#lecons","assets/hero_mosquee.jpg","Leçons","La prière et les ablutions, pas à pas"),
  `<a class="mod-c" href="#plus"><span class="mod-img mod-ch"><span class="mod-plus">${ico("grille",40)}</span></span><span class="mod-t"><b>Plus</b><small>Toutes les rubriques</small></span></a>`].join("");
 const TUILES=[["#coran","coran","Coran"],["#ecouter","casque","Écouter"],["#xassidas","xassidas","Xassidas"],["#wird","chapelet","Chapelet"],["#podcast","micro","Podcast"],["#dahira","dahira","Dahira"],["#plus","grille","Plus"]];
 function banniereDim(){
@@ -2531,7 +2561,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 </div>${pied(true)}`;
 
 PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine plus-g">${[["#ziar","minaret","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","lettre","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#wird-mahfouz","wirdm","Wird Mahfouz","Al Khafif, Al Kamil et Al Khaatim"],["#wird","chapelet","Wird","Vos zikrs personnels, avec le chapelet"],["#nouveautes","nouveau","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#statistiques","stats","Mes statistiques","Chapelet, programme et régularité, jour après jour"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne 10 minutes avant chaque prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","micro","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","kurel","Kurels du Daara","Kurel 1 et Kurel 2"],["#repetition","repetition","Répétition","Le programme des kurels : le PDF et le son, passage par passage"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#compte","compte","Mon compte","Connexion avec votre carte de membre"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+ <div class="wrap"><div class="fine plus-g">${[["#ziar","minaret","Grande Ziar 2026","Samedi 26 décembre · Touba Darou Minam"],["#coran","coran","Le Coran","114 sourates et 30 juz, arabe et français, Al-Hussary"],["#ecouter","casque","Écouter","Le Coran, les kurels du Daara, les rajas"],["#xassidas","xassidas","Xassidas","Les écrits de Serigne Touba, par ordre alphabétique"],["#lecons","livre","Leçons","La purification et la prière, leçon par leçon"],["#jang","livre","Apprendre","Jawharu Nafis, Tazawwud as-Sighâr et ash-Shubbân"],["#lettre","lettre","Jawâbu Soxna Penda Diop","13 recommandations de Serigne Touba aux femmes"],["#wird-mahfouz","wirdm","Wird Mahfouz","Al Khafif, Al Kamil et Al Khaatim"],["#wird","chapelet","Wird","Vos zikrs personnels, avec le chapelet"],["#nouveautes","nouveau","Nouveautés","Ce qui a changé dans la dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Dans toutes les xassidas, par mot ou à la voix"],["#favoris","etoile","Mes favoris","Les beuyits et versets que vous avez gardés"],["#programme","reveil","Mon programme","Heures de zikr, de Coran et de xassidas, avec rappels"],["#statistiques","stats","Mes statistiques","Chapelet, programme et régularité, jour après jour"],["#notifications","cloche","Notifications","Beuyit et verset du jour, heures de prière"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","À installer : l'appel sonne 10 minutes avant chaque prière"],["#horaires","horloge","Horaires et Qibla","Les heures de prière de la semaine"],["#podcast","micro","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","kurel","Kurels du Daara","Kurel 1 et Kurel 2"],["#repetition","repetition","Répétition","Le programme des kurels : le PDF et le son, passage par passage"],["#dahira","dahira","Notre Dahira","Missions, Dahira Dimanche, commissions"],["#compte","compte","Mon compte","Connexion avec votre carte de membre"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Taille du texte et affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -3320,6 +3350,43 @@ function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const 
   <div class="zc-tete" style="background-image:url('${c.img}')"><div><b>${esc(c.t)}</b><small>${esc(c.s)} · ${L.length} zikr${L.length>1?"s":""}</small></div></div>
   <p class="zc-intro">Pour chaque zikr : le texte, le nombre à faire et ses bienfaits, tels que les livres les donnent. Touchez « Chapelet » pour compter.</p>
   ${L.map(zcEl).join("")}</div>${pied()}`;}
+/* Leçons : guide d'apprentissage par thèmes (#lecons) : contenu dans assets/guide/guide.json */
+let GD=null;const GD_LU=JSON.parse(localStorage.getItem("gdLu")||"{}");
+const GD_ILL={croissant:'<path d="M74 22a40 40 0 1 0 26 58 32 32 0 1 1-26-58z"/><path d="M84 40l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',main:'<path d="M40 100V54a6 6 0 0 1 12 0v22M52 64V40a6 6 0 0 1 12 0v36M64 62V44a6 6 0 0 1 12 0v32M76 66V56a6 6 0 0 1 12 0v20c0 16-10 26-24 26h-4c-10 0-16-6-20-14l-8-16a6 6 0 0 1 10-6l6 10"/>',kaaba:'<path d="M28 44l32-14 32 14v48L60 106 28 92z"/><path d="M28 44l32 14 32-14M60 58v48"/><path d="M28 56l32 14 32-14"/><path d="M50 76v22l10 4V80z"/>'};
+const gdIll=k=>`<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GD_ILL[k]||ILLU[k]||ILLU.etoile}</svg>`;
+const gdCouv=(t,cls,inner)=>t.ph?`<span class="${cls}" style="background-image:url('${t.ph}');background-position:${t.pos||"center"}">${inner}</span>`:`<span class="${cls} gd-ill">${gdIll(t.ill)}${inner}</span>`;
+const gdSauve=()=>localStorage.setItem("gdLu",JSON.stringify(GD_LU));
+const gdNbLu=k=>((GD&&GD.lecons[k])||[]).filter((_,i)=>GD_LU[k+"-"+(i+1)]).length;
+function gdCharge(){if(!GD)fetch("assets/guide/guide.json").then(r=>r.json()).then(d=>{GD=d;route();}).catch(()=>toast("Chargement impossible"));return chargement("#lecons");}
+const GD_TAG={o:["Obligatoire","k-ob"],s:["Sunna","k-tr"],m:["Méritoire","k-me"]};
+const gdTag=c=>GD_TAG[c]?`<span class="gd-tag ${GD_TAG[c][1]}">${GD_TAG[c][0]}</span>`:"";
+function gdBloc(b){
+ if(b.f){const f=b.f,tg=f.l.some(x=>GD_TAG[x[1]]);return `<div class="bk-sch"><b class="bk-sch-t">${esc(f.t)}</b>${tg?`<p class="gd-cle">${Object.keys(GD_TAG).map(gdTag).join("")}</p>`:""}<ol class="frise${f.n?" frise-n":""}">${f.l.map(x=>{if(GD_TAG[x[1]])return `<li><b>${esc(x[0])}</b>${gdTag(x[1])}${x[2]?`<p>${esc(x[2])}${gdTag(x[3])}</p>`:""}</li>`;return `<li><b>${esc(x[0])}</b>${x[1]?`<p>${esc(x[1])}</p>`:""}</li>`;}).join("")}</ol>${f.note?`<p class="bk-sch-n">${esc(f.note)}</p>`:""}</div>`;}
+ if(b.p)return `<ul class="gd-pts">${b.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ if(b.ret)return `<div class="zc-bf"><span>À retenir</span><ul><li>${esc(b.ret)}</li></ul></div>`;
+ if(b.box)return `<div class="zc-bf"><span>${esc(b.box.t)}</span><ul>${b.box.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+ return "";}
+PAGES.lecons=()=>{if(!GD)return gdCharge();
+ return `${entete("t-mos","Dahira · Apprendre","Leçons","Les bases de la religion, leçon par leçon, d'après les Téere Xam-xam.","","#dahira")}
+ <div class="wrap etroit"><p class="zc-intro">Choisissez un thème. Chaque leçon résume les livres de l'application (Jawharu Nafis, Tazawwud as-Sighâr, Tazawwud ash-Shubbân) et renvoie au passage d'origine.</p>
+ <div class="zc-liste">${GD.themes.map(t=>{const L=GD.lecons[t.k],n=L?L.length:0,lu=n?gdNbLu(t.k):0;
+  return `<${n?`a href="#lecons-${t.k}"`:"span"} class="zc-carte${n?"":" gd-bientot"}">${gdCouv(t,"zc-img",`<b>${esc(t.t)}</b>`)}<span class="zc-bas"><span><strong>${esc(t.s)}</strong><small>${n?`${n} leçons${lu?` · ${lu} lue${lu>1?"s":""}`:""}`:"En préparation"}</small></span>${n?`<span class="zc-fl">${icoFl}</span>`:`<span class="gd-badge">Bientôt</span>`}</span></${n?"a":"span"}>`;}).join("")}</div></div>${pied()}`;};
+function pageGD(k){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L)return PAGES.lecons();
+ const lu=gdNbLu(k);
+ return `<div class="wrap etroit" style="padding-top:14px"><a href="#lecons" class="lien-or">← Leçons</a>
+  ${gdCouv(t,"zc-tete",`<div><b>${esc(t.t)}</b><small>${L.length} leçons · ${lu} lue${lu>1?"s":""}</small></div>`)}
+  <div class="gd-prog" aria-label="${lu} leçons lues sur ${L.length}"><i style="width:${Math.round(lu*100/L.length)}%"></i></div>
+  <div class="gd-liste">${L.map((l,i)=>`<a class="gd-l${GD_LU[k+"-"+(i+1)]?" lu":""}" href="#lecons-${k}-${i+1}"><span class="zc-n">${GD_LU[k+"-"+(i+1)]?"✓":i+1}</span><span><strong>Leçon ${i+1} · ${esc(l.t)}</strong><small>${esc(l.r)}</small></span><span class="zc-fl">${icoFl}</span></a>`).join("")}</div></div>${pied()}`;}
+function luGD(k,n,b){const c=k+"-"+n;if(GD_LU[c])delete GD_LU[c];else GD_LU[c]=1;gdSauve();b.classList.toggle("on",!!GD_LU[c]);b.textContent=GD_LU[c]?"✓ Leçon lue":"Marquer comme lue";}
+function pageGDL(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return pageGD(k);
+ const l=L[n-1],f=GD_LU[k+"-"+n];
+ return `<div class="wrap etroit" style="padding-top:14px"><a href="#lecons-${k}" class="lien-or">← ${esc(t.t)}</a>
+  <span class="gd-eb" style="margin-top:14px">Leçon ${n} sur ${L.length}</span><h1 class="gd-h">${esc(l.t)}</h1>
+  <p class="zc-intro">${esc(l.r)}</p>
+  ${l.b.map(gdBloc).join("")}
+  <p class="gd-src">Sources : ${l.src.map(([b,i])=>`<a href="#jang-${b}-${i}">${esc(GD.livres[b])}, leçon ${i}</a>`).join(" · ")}</p>
+  <div class="gd-nav"><button type="button" class="${f?"on":""}" onclick="luGD('${k}',${n},this)">${f?"✓ Leçon lue":"Marquer comme lue"}</button></div>
+  <div class="gd-nav">${n>1?`<a href="#lecons-${k}-${n-1}">← Leçon ${n-1}</a>`:`<a href="#lecons-${k}">Sommaire</a>`}${n<L.length?`<a class="gd-suiv" href="#lecons-${k}-${n+1}">Leçon ${n+1} →</a>`:`<a class="gd-suiv" href="#lecons-${k}">Sommaire</a>`}</div></div>${pied()}`;}
 const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 2">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}<span>Étape ${n} sur 2 · ${t}</span></div>`;
 PAGES.wird=()=>PAGES["mes-wirds"]();
 function allerZ(id){W.cur=id;sauveW();location.hash="#chapelet";}
@@ -3433,7 +3500,7 @@ function choixXas(){const lu=LU&&LU.typ==="b"?LU:null;
 function choixTeere(){const L=TEERE.map((b,i)=>{const ar=b.ar&&b.ar[0]==="@"?(KHASSAIDES.find(x=>x.id===b.ar.slice(1))||{}).a||"":b.ar;
   return {h:b.h,t:esc(b.fr),s:esc(b.sous)+(b.h==="#jang-sighar"?" · à lire et à écouter":""),b:"Livre",
    couv:`<span class="couv-x couv-t ${TPL[i%3]}"><span class="zone">${b.img?`<img class="tt-img" src="${b.img}" alt="">`:ar?`<span class="ar-x ar-t" lang="ar" dir="rtl">${esc(ar)}</span>`:`<span class="orn-t">۞</span>`}<span class="arche"><img src="${b.ph}" alt="" loading="lazy" style="object-position:${b.pos};${b.f?`filter:${b.f}`:""}"></span></span></span>`};});
- return grilleLect("Téere Xam-xam yi","Choisissez votre livre",L)+`<p class="note" style="margin-top:12px">Les livres de Cheikh Ahmadou Bamba, leçon par leçon, et ses recommandations aux femmes.</p>`;}
+ return grilleLect("Téere Xam-xam yi","Choisissez votre livre",L)+`<div style="margin-top:12px">${barreL("#lecons","La purification et la prière, résumées","Leçons pas à pas")}</div><p class="note" style="margin-top:12px">Les livres de Cheikh Ahmadou Bamba, leçon par leçon, et ses recommandations aux femmes.</p>`;}
 const cartouche=(href,haut,bas)=>`<a class="cartouche-k" href="${href}"><svg class="ck-g" aria-hidden="true"><use href="#ckEnd"/></svg><span class="ck-in"><b>${haut}</b>${bas?`<span class="ck-ar" lang="ar" dir="rtl">${bas}</span>`:""}</span><svg class="ck-d" aria-hidden="true"><use href="#ckEnd"/></svg></a>`;
 const chArab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function listeKC(){const q=norm(fKC),t=fKC.trim();
@@ -4221,7 +4288,7 @@ PAGES.dahira=()=>`<div class="mono">
  <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme")}${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}</div>
- <div class="section">${blocJangu()}</div>
+ <div class="section">${blocJangu()}<a class="lj-barre" href="#lecons" style="--lc:#0B4A42;margin-top:10px"><span class="lj-livre"><img src="assets/hero_mosquee.jpg" alt="" style="object-position:50% 38%"></span><span class="lj-mid"><span class="lj-eb">Apprendre pas à pas</span><b>Leçons</b><small>La purification et la prière, leçon par leçon</small></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t)).join("")}</div></div>
  <div class="section">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira")}</div>
  </div></div>${pied()}`;
@@ -5350,11 +5417,12 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^lire-[a-z-]+-\d+$/.test(h)){const m=h.match(/^lire-([a-z-]+)-(\d+)$/);html=pageArticle(m[1],+m[2]);page="dahira";}
   else if(/^mouridisme(-[a-z-]+)?$/.test(h)){html=pageMouridisme(h.slice(11));page="dahira";}
   else if(/^(essai-)?zikrs-[a-z]+$/.test(h)){html=pageZC(h.replace(/^(essai-)?zikrs-/,""));page="accueil";}
+  else if(/^lecons-[a-z]+(-\d+)?$/.test(h)){const m=h.match(/^lecons-([a-z]+)(?:-(\d+))?$/);html=m[2]?pageGDL(m[1],+m[2]):pageGD(m[1]);page="dahira";}
   else if(pageK()){html=pageListe(pageK());const L=LISTES[pageK()];page=L&&L.cat==="#coran-audio"?"al-quran":"medias";}
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  const actif={kaggu:"les-xassidas","rep-choix":"les-xassidas",lire:"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas"}[page]??page;
+  const actif={lecons:"dahira",kaggu:"les-xassidas","rep-choix":"les-xassidas",lire:"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
