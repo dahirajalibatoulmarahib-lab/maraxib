@@ -2757,7 +2757,7 @@ let VISJ=null;
 async function visJ(gen,nom,alt){try{const cv=await gen();const e=$("#visJ");if(!e||!cv)return;VISJ={nom,cv};IMGP={nom,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  e.innerHTML=`<img src="${cv.toDataURL("image/jpeg",.92)}" alt="${esc(alt)}">`;e.classList.add("pret");}catch(err){const e=$("#visJ");if(e)e.innerHTML=`<span class="vis-ch">Le visuel n'a pas pu être préparé.</span>`;}}
 function montreVisJ(){const e=$("#visJ");if(e)e.style.display="";}
-const cadreVis=()=>`<div class="row" style="justify-content:center;gap:10px;flex-wrap:nowrap"><button class="btn btn-or" style="min-height:46px;padding:0 18px" type="button" onclick="montreVisJ();enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" style="min-height:46px;padding:0 18px" type="button" onclick="montreVisJ();envoieImg(this)">${ico("partage",16)} Partager</button></div>
+const cadreVis=()=>`<div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:nowrap;margin-top:-6px"><button class="ic-b" type="button" onclick="montreVisJ();enregImg(this)" aria-label="Télécharger le visuel" title="Télécharger">${ico("dl",16)}</button><button class="ic-b" type="button" onclick="montreVisJ();envoieImg(this)" aria-label="Partager le visuel" title="Partager">${ico("partage",16)}</button></div>
  <div class="vis-j" id="visJ" style="display:none"><span class="vis-ch">Préparation du visuel…</span></div>`;
 PAGES["verset-du-jour"]=()=>{const [n,a,ar,fr]=JOUR[(jourAn()-1)%JOUR.length],S=SOURATES[n-1],f=n===1?FATIHA[a-1]:null;
  setTimeout(()=>visJ(()=>imageVersetN(n,a),`verset_du_jour_${n}_${a}.png`,`Verset du jour : sourate ${S.nom}, verset ${a}`),0);
