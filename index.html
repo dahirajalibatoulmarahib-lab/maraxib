@@ -3369,12 +3369,12 @@ function gdBloc(b){
 PAGES.lecons=()=>{if(!GD)return gdCharge();
  return `${entete("t-mos","Dahira · Apprendre","Leçons","Les bases de la religion, leçon par leçon, d'après les Téere Xam-xam.","","#dahira")}
  <div class="wrap etroit"><p class="zc-intro">Choisissez un thème. Chaque leçon résume les livres de l'application (Jawharu Nafis, Tazawwud as-Sighâr, Tazawwud ash-Shubbân) et renvoie au passage d'origine.</p>
- <div class="zc-liste">${GD.themes.map(t=>{const L=GD.lecons[t.k],n=L?L.length:0,lu=n?gdNbLu(t.k):0;
+ <div class="zc-liste">${[...GD.themes].sort((a,b)=>!GD.lecons[a.k]-!GD.lecons[b.k]).map(t=>{const L=GD.lecons[t.k],n=L?L.length:0,lu=n?gdNbLu(t.k):0;
   return `<${n?`a href="#lecons-${t.k}"`:"span"} class="zc-carte${n?"":" gd-bientot"}">${gdCouv(t,"zc-img",`<b>${esc(t.t)}</b>`)}<span class="zc-bas"><span><strong>${esc(t.s)}</strong><small>${n?`${n} leçons${lu?` · ${lu} lue${lu>1?"s":""}`:""}`:"En préparation"}</small></span>${n?`<span class="zc-fl">${icoFl}</span>`:`<span class="gd-badge">Bientôt</span>`}</span></${n?"a":"span"}>`;}).join("")}</div></div>${pied()}`;};
 function pageGD(k){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L)return PAGES.lecons();
  const lu=gdNbLu(k);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#lecons" class="lien-or">← Leçons</a>
-  ${gdCouv(t,"zc-tete",`<div><b>${esc(t.t)}</b><small>${L.length} leçons · ${lu} lue${lu>1?"s":""}</small></div>`)}
+  ${gdCouv(t,"zc-tete",`<div><b>${esc(t.t)}</b><small>${L.length} leçons${lu?` · ${lu} lue${lu>1?"s":""}`:""}</small></div>`)}
   <div class="gd-prog" aria-label="${lu} leçons lues sur ${L.length}"><i style="width:${Math.round(lu*100/L.length)}%"></i></div>
   <div class="gd-liste">${L.map((l,i)=>`<a class="gd-l${GD_LU[k+"-"+(i+1)]?" lu":""}" href="#lecons-${k}-${i+1}"><span class="zc-n">${GD_LU[k+"-"+(i+1)]?"✓":i+1}</span><span><strong>Leçon ${i+1} · ${esc(l.t)}</strong><small>${esc(l.r)}</small></span><span class="zc-fl">${icoFl}</span></a>`).join("")}</div></div>${pied()}`;}
 function luGD(k,n,b){const c=k+"-"+n;if(GD_LU[c])delete GD_LU[c];else GD_LU[c]=1;gdSauve();b.classList.toggle("on",!!GD_LU[c]);b.textContent=GD_LU[c]?"✓ Leçon lue":"Marquer comme lue";}
