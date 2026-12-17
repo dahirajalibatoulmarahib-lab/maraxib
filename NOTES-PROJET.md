@@ -117,6 +117,6 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 | 17/12 9 h 35 | Claude (fil « Diagnostic design ») | bouton Aide + page Répétition sur `index.html`, `essai-aide.html` retiré | fini |
 | 17/12 9 h 50 | Claude (fil « Diagnostic design ») | barre en 5 : `#navBas`, `PAGES.accueil`, `PAGES.kaggu` → Xassidas, page Al-Qur'an, `PAGES.repetition`, statistiques de l'accueil (Médias : seulement l'onglet, pas le contenu) | fini (606a7ed, 3e2dcfe) |
 | 17/12 9 h 40 | Claude (fil « Wird Mahfouz ») | `PAGES["wird-mahfouz"]` : page d'entrée animée en ligne, `#essai-wird-mahfouz` retiré | fini |
-| | Claude (fil « Podcasts Telegram ») | Médias / Écouter, `SONS_XAS` | pas poussé, en attente |
+| 17/12 10 h 45 | Claude (fil « Podcasts Telegram ») | Médias : `PAGES["ramadan-sons"]`, `#ramadan-sons-AAAA`, `SONS_RAMADAN` (vide, sons à venir, hébergés dans une Release du dépôt en prerelease) ; les 174 anciens sons abandonnés | fini (a0bb6d0), en attente des sons |
 | | Claude (fil « Leçons sur la prière ») | `#essai-guide` | pas poussé, en attente |
 | 16/12 21 h 50 | Claude (fil « Mise en ligne et manuel ») | `cadreVis` (verset/beuyit/parole du jour) : fini · diagnostic design : constats seulement, rien poussé, en pause tant que `essai-design.html` n'est pas validé | en attente |
