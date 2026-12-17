@@ -5748,6 +5748,8 @@ PAGES["signes-warsh"]=()=>{const s=x=>x.split("%SON%").join(ico("son",16)).repla
   ${s(SW_D)}
   <p class="note centre" style="opacity:.75;margin-top:8px">Pour bien réciter, rien ne remplace l'oreille d'un oustaz. Les leçons complètes sont dans <a class="lien-or" href="#lire">Lire le Coran</a>.</p>
  </div></div>${pied()}`;};
+/* la page est déclarée après le premier route() : on l'affiche si on arrive directement dessus */
+if(location.hash==="#signes-warsh")route();
 /* ===== Apprendre à lire le Coran (lecture Warsh) : niveaux, leçons en cartes, tests de passage ===== */
 (function(){document.head.insertAdjacentHTML("beforeend",'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap">');const css=`
 .lr-bg{background:radial-gradient(120% 80% at 80% 0%,rgba(236,196,98,.10),transparent 60%),radial-gradient(90% 70% at 0% 30%,rgba(4,100,104,.35),transparent 70%)}
