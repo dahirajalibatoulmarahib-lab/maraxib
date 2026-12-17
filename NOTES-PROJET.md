@@ -68,9 +68,8 @@ Source de chaque point entre crochets :
 | `#essai-kaggu` | Kaggu façon PDF d'abord, onglets PDF / API, puces par écriture, Coran en PDF (`CORAN_PDF`) | attend son oui |
 | `#essai-repetition` | Répétition : choisir le PDF dans une grille de couvertures | attend son oui |
 | `#essai-zikrs` (+ `#essai-zikrs-<k>`) | zikrs en cartes illustrées, fond uni | attend son oui |
-| `#essai-wird-mahfouz` | entrée du Wird Mahfouz avec calligraphie animée | attend son oui |
 
-Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. `essai-design.html` : validé par Ousmane le 16/12 à 21 h 45, copié sur `index.html` et retiré (nouveau design en ligne pour tous). `essai-aide.html` : validé le 17/12, copié sur `index.html` et retiré (bouton Aide `AIDES`/`ouvreAide` et page Répétition en ligne pour tous). Pour une nouvelle aide de page : ajouter une ligne dans `AIDES`.
+Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane dit oui : remplacer la vraie page par l'essai, retirer l'étiquette « Essai », puis retirer la page d'essai. `essai-design.html` : validé par Ousmane le 16/12 à 21 h 45, copié sur `index.html` et retiré (nouveau design en ligne pour tous). `essai-aide.html` : validé le 17/12, copié sur `index.html` et retiré (bouton Aide `AIDES`/`ouvreAide` et page Répétition en ligne pour tous). `#essai-wird-mahfouz` : validé le 17/12, copié sur `PAGES["wird-mahfouz"]` (calligraphie animée, CSS `.wmx`) et retiré. Pour une nouvelle aide de page : ajouter une ligne dans `AIDES`.
 
 ### Prêt mais PAS poussé (risque de perte) [notes]
 - **Guide d'apprentissage** (prière 14 leçons, purification 13), page `#essai-guide` : commit local `5b5ceaf`, sauvé en patch `guide-apprentissage/essai-guide.patch`. Push bloqué. Attend son accord.
@@ -116,6 +115,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 |---|---|---|---|
 | 16/12 21 h 55 | Claude (fil « Diagnostic design ») | nouveau design sur `index.html`, `essai-design.html` retiré | fini |
 | 17/12 9 h 35 | Claude (fil « Diagnostic design ») | bouton Aide + page Répétition sur `index.html`, `essai-aide.html` retiré | fini |
+| 17/12 9 h 40 | Claude (fil « Wird Mahfouz ») | `PAGES["wird-mahfouz"]` : page d'entrée animée en ligne, `#essai-wird-mahfouz` retiré | fini |
 | | Claude (fil « Podcasts Telegram ») | Médias / Écouter, `SONS_XAS` | pas poussé, en attente |
 | | Claude (fil « Leçons sur la prière ») | `#essai-guide` | pas poussé, en attente |
 | 16/12 21 h 50 | Claude (fil « Mise en ligne et manuel ») | `cadreVis` (verset/beuyit/parole du jour) : fini · diagnostic design : constats seulement, rien poussé, en pause tant que `essai-design.html` n'est pas validé | en attente |
