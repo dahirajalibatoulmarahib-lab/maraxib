@@ -3490,6 +3490,7 @@ function ongletKaggu(o){ongletK=o;fKC="";if(o==="coran")lecKC="";if(o==="xas")le
 /* Lire le Coran : on choisit d'abord sa lecture (mushaf numérisé ou texte de l'application ; d'autres PDF pourront s'ajouter ici) */
 const LECT_CORAN=[{id:"mushaf",t:"Coran Kamil Darou Minam",s:"Le mushaf écrit, page par page",b:"Mushaf",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf"},
  {id:"mushafw",t:"Mushaf de Médine · Warsh",s:"Le mushaf officiel du Complexe Roi Fahd, page par page",b:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw"},
+ {id:"diouki",t:"Al Quran Warch",s:"Kamil · le Coran en 30 Diouki, page par page",b:"Kamil",c:"assets/coran_kamil/warch/couv.webp",h:"#diouki"},
  {id:"texte",t:"Le Coran en texte",s:"Arabe, transcription et traduction, avec l'audio",b:"Texte",c:"assets/kaggu/coran_noir.jpg"}];
 function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
 /* Apprendre à lire le Coran (Warsh) : mis en avant à l'accueil et dans Kaggu */
@@ -3564,12 +3565,13 @@ function vueEsK(o,v){vueEs[o]=v;if(o==="coran"&&v==="texte"){lecKC="texte";}ici(
 const segEs=o=>`<div class="seg-k seg-fin" role="group" aria-label="Affichage"><button type="button" aria-pressed="${vueEs[o]==="pdf"}" onclick="vueEsK('${o}','pdf')">PDF</button><button type="button" aria-pressed="${vueEs[o]==="texte"}" onclick="vueEsK('${o}','texte')">API</button></div>`;
 /* Coran en PDF (essai) : une ligne par PDF ; t = nom, e = écriture, c = couverture ; h = lecteur existant, sinon pages:{dir,n} ou pdf */
 const CORAN_PDF=[{t:"Coran Kamil Darou Minam",e:"Kamil Darou Minam",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf",s:"Page par page"},
- {t:"Mushaf de Médine",e:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw",s:"Complexe Roi Fahd · page par page"}];
+ {t:"Mushaf de Médine",e:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw",s:"Complexe Roi Fahd · page par page"},
+ {t:"Al Quran Warch",e:"Al Quran Warch",c:"assets/coran_kamil/warch/couv.webp",h:"#diouki",s:"Kamil · 30 Diouki",k:"30 Diouki"}];
 let ecrCP="",fCP="";
 const lienCP=p=>p.h||"#coran-pdf-"+CORAN_PDF.indexOf(p);
 function groupesCP(){const G=new Map();CORAN_PDF.forEach(p=>{const k=norm(p.t);if(!G.has(k))G.set(k,[]);G.get(k).push(p);});return [...G.values()].sort((a,b)=>a[0].t.localeCompare(b[0].t,"fr"));}
 function listeCP(){const q=norm(fCP),G=groupesCP().filter(V=>(!q||norm(V[0].t).includes(q)||V.some(v=>norm(v.e).includes(q)))&&(!ecrCP||V.some(v=>v.e===ecrCP)));
- return G.length?`<div class="lc-grille">${G.map(V=>{const p=V[0],n=V.length,cv=p.c||(p.pages?p.pages.dir+"/p01.webp":"");return `<button type="button" class="lc-carte" onclick="ouvreCP(${V.map(v=>CORAN_PDF.indexOf(v)).join(",")})"><span class="lc-couv">${cv?`<img src="${cv}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${n>1?n+" PDF":"PDF"}</i></span><b>${esc(p.t)}</b><small>${esc(n>1?[...new Set(V.map(v=>v.e))].join(" · "):p.e)}</small></button>`;}).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucun Coran ne correspond.</p>`;}
+ return G.length?`<div class="lc-grille">${G.map(V=>{const p=V[0],n=V.length,cv=p.c||(p.pages?p.pages.dir+"/p01.webp":"");return `<button type="button" class="lc-carte" onclick="ouvreCP(${V.map(v=>CORAN_PDF.indexOf(v)).join(",")})"><span class="lc-couv">${cv?`<img src="${cv}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${n>1?n+" PDF":p.k||"PDF"}</i></span><b>${esc(p.t)}</b><small>${esc(n>1?[...new Set(V.map(v=>v.e))].join(" · "):p.k?p.s:p.e)}</small></button>`;}).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucun Coran ne correspond.</p>`;}
 function puceCP(k){const e=[...new Set(CORAN_PDF.map(p=>p.e))][k];ecrCP=ecrCP===e?"":e;ici();}
 function filtreCP(v){fCP=v;$("#listeCP").innerHTML=listeCP();}
 function ouvreCP(...I){const V=I.map(i=>CORAN_PDF[i]);if(V.length===1){location.hash=lienCP(V[0]);return;}
@@ -5431,9 +5433,13 @@ function ici(){GARDE=true;route();}
 /* Coran Kamil Darou Minam : le mushaf page par page (pages numérisées, un fichier par juz, gardé hors connexion après la 1re lecture) */
 const MUSHAF_N={"1":33,"2":31,"3":31,"4":30,"5":32,"6":31,"7":32,"8":31,"9":31,"10":31,"11":33,"12":33,"13":33,"14":32,"15":33,"16":33,"17":31,"18":32,"19":33,"20":32,"21":33,"23":33,"24":31,"25":33,"26":33,"27":33,"28":33,"29":33,"30":37};
 const MUSHAF_W={"1":19,"2":18,"3":18,"4":18,"5":18,"6":19,"7":19,"8":18,"9":19,"10":17,"11":19,"12":20,"13":18,"14":19,"15":20,"16":21,"17":19,"18":21,"19":20,"20":20,"21":19,"22":20,"23":20,"24":19,"25":20,"26":21,"27":21,"28":21,"29":22,"30":25};
+/* Kamil « Al Quran Warch » (17/12) : 30 Diouki, pages numérisées, un fichier par Diouki (#diouki). Les kamils Darou Minane et Serigne Samba Diagne (Telegram) viendront ici, sur le même modèle. */
+const KAMIL_WARCH={"1":45,"2":42,"3":42,"4":42,"5":42,"6":42,"7":48,"8":48,"9":46,"10":44,"11":46,"12":48,"13":46,"14":46,"15":48,"16":47,"17":42,"18":46,"19":45,"20":42,"21":44,"22":46,"23":42,"24":38,"25":44,"26":46,"27":48,"28":42,"29":46,"30":57};
 /* Deux mushafs numérisés : Kamil Darou Minam (#mushaf) et Mushaf de Médine en lecture Warsh (#mushafw) */
 const MU_EDS={mushaf:{h:"mushaf",N:MUSHAF_N,dir:"assets/mushaf/",cle:"djm-mushaf",nom:"Coran Kamil Darou Minam",w:873,ht:1223,src:"Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com"},
- mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"}};
+ mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"},
+ diouki:{h:"diouki",N:KAMIL_WARCH,dir:"assets/coran_kamil/warch/",cle:"djm-kamil-warch",nom:"Al Quran Warch",w:383,ht:531,src:"Kamil Al Quran Warch · 30 Diouki",lab:"Diouki",eb:"Al-Qur'an · Kamil",sous:"Le Coran en 30 Diouki, page par page. Chaque Diouki reste disponible hors connexion une fois ouvert."}};
+const labJ=()=>ED.lab||"Juz";
 let ED=MU_EDS.mushaf;
 const MUSHAF_SRC=()=>(/(github\.io|maraxibdigital\.com)$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
 const posMushaf=(e=ED)=>{try{return JSON.parse(localStorage.getItem(e.cle)||"null");}catch(x){return null;}};
@@ -5451,20 +5457,20 @@ async function chargeMushaf(j,prog){const fic=`j${String(j).padStart(2,"0")}.bin
  return urls;}
 const tuileMushaf=j=>{const n=ED.N[j];const mots=motsJuz(j);return n?`<a class="mu-t" href="#${ED.h}-${j}"><b>${j}</b>${mots?`<span class="mu-ar" lang="ar" dir="rtl">${mots}</span>`:""}<small>${n} pages</small></a>`:`<span class="mu-t mu-off"><b>${j}</b><small>Bientôt</small></span>`;};
 function carteMushaf(){const p=posMushaf(MU_EDS.mushaf);return `<a class="mu-carte" href="#${p?"mushaf-"+p.j:"mushaf"}"><span class="pic">${ico("livre",22)}</span><span class="mid"><b>Coran Kamil Darou Minam</b><small>${p?`Reprendre · juz ${p.j}, page ${p.p}`:"Le mushaf, page par page"}</small></span>${chev()}</a>`;}
-PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim","Al-Qur'an",ED.nom,"Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
- <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#${ED.h}-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>Juz ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
+PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim",ED.eb||"Al-Qur'an",ED.nom,ED.sous||"Le mushaf écrit, juz par juz. Chaque juz reste disponible hors connexion une fois ouvert.")}
+ <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#${ED.h}-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>${labJ()} ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
  <div class="mu-grille">${Array.from({length:30},(_,i)=>tuileMushaf(i+1)).join("")}</div>
  <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : ${ED.src}</p></div>${pied()}`;};
-PAGES.mushafw=PAGES.mushaf;
+PAGES.mushafw=PAGES.mushaf;PAGES.diouki=PAGES.mushaf;
 function pageMushaf(j){const NN=ED.N;if(!NN[j])return PAGES.mushaf();const n=NN[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>NN[k]),suiv=[...Array(30-j)].map((_,i)=>j+1+i).find(k=>NN[k]);
- return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des juz">${ico("gauche",20)}</a><span class="mu-titre"><b>Juz ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="Juz précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="Juz suivant">${ico("droite",18)}</a>`:""}</span></div>
- <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du juz ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ 2 à 3 Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
- ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#${ED.h}-${suiv}">Juz suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
+ return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des ${labJ()}">${ico("gauche",20)}</a><span class="mu-titre"><b>${labJ()} ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="${labJ()} précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="${labJ()} suivant">${ico("droite",18)}</a>`:""}</span></div>
+ <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ 2 à 3 Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
+ ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#${ED.h}-${suiv}">${labJ()} suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
 async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=document.querySelector("header.top,.top");if(t)document.documentElement.style.setProperty("--h-top",t.offsetHeight+"px");}
  const E=ED;try{if(MUSH.j!==j||MUSH.e!==E.h){MUSH.urls.forEach(u=>URL.revokeObjectURL(u));MUSH={j:0,e:"",urls:[]};const urls=await chargeMushaf(j,x=>{const b=$("#muProg");if(b)b.style.width=Math.round(x*100)+"%";});MUSH={j,e:E.h,urls};}
- }catch(e){if($("#muPages")===box)box.innerHTML=`<div class="mu-charge"><b>Impossible de charger le juz ${j}</b><small>Vérifiez votre connexion internet, puis réessayez.</small><button class="btn btn-or" type="button" onclick="ouvreMushaf(${j})">Réessayer</button></div>`;return;}
+ }catch(e){if($("#muPages")===box)box.innerHTML=`<div class="mu-charge"><b>Impossible de charger le ${labJ()} ${j}</b><small>Vérifiez votre connexion internet, puis réessayez.</small><button class="btn btn-or" type="button" onclick="ouvreMushaf(${j})">Réessayer</button></div>`;return;}
  if($("#muPages")!==box||location.hash!=="#"+E.h+"-"+j)return;
- box.innerHTML=MUSH.urls.map((u,i)=>`<img class="mu-page" src="${u}" data-p="${i+1}" width="${E.w}" height="${E.ht}" alt="Juz ${j}, page ${i+1}" ${i>2?'loading="lazy"':""} decoding="async">`).join("");
+ box.innerHTML=MUSH.urls.map((u,i)=>`<img class="mu-page" src="${u}" data-p="${i+1}" width="${E.w}" height="${E.ht}" alt="${labJ()} ${j}, page ${i+1}" ${i>2?'loading="lazy"':""} decoding="async">`).join("");
  const pos=posMushaf(E);if(pos&&pos.j===j&&pos.p>1){const im=box.querySelector(`[data-p="${pos.p}"]`);if(im)setTimeout(()=>im.scrollIntoView({block:"start"}),60);}
  const sauve=p=>{const s=$("#muP");if(s)s.textContent=p;try{localStorage.setItem(E.cle,JSON.stringify({j,p}));}catch(e){}};
  if(!pos||pos.j!==j)sauve(1);else{const s=$("#muP");if(s)s.textContent=pos.p;}
@@ -5474,13 +5480,13 @@ function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
-  if(/^mushafw?(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
+  if(/^(mushafw?|diouki)(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
   if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="al-quran";}
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="al-quran";}
   else if(/^coran-pdf-\d+$/.test(h)){html=pageCoranPdf(+h.split("-")[2]);page="al-quran";}
   else if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
   else if(/^juz-\d+$/.test(h)){html=pageJuz(+h.split("-")[1]);page="coran";}
-  else if(/^mushafw?-\d+$/.test(h)){ED=MU_EDS[h.split("-")[0]];html=pageMushaf(+h.split("-")[1]);page="al-quran";}
+  else if(/^(mushafw?|diouki)-\d+$/.test(h)){ED=MU_EDS[h.split("-")[0]];html=pageMushaf(+h.split("-")[1]);page="al-quran";}
   else if(/^jang-(jawhar|sighar|shubban)(-\d+)?$/.test(h)){const q=h.split("-");html=pageBK(q[1],+(q[2]||0));page="les-xassidas";}
   else if(/^xassida-[a-z0-9-]+$/.test(h)){const m=h.match(/^xassida-([a-z0-9-]+?)(?:-p(\d+))?$/);html=pageXassida(m[1],+(m[2]||1));page="xassidas";}
   else if(/^rep-(kurel-1|kurel-2|x|moi)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x|moi)-(\d+)$/);html=pageRep(m[1],+m[2]);page=m[1]==="x"||m[1]==="moi"?"les-xassidas":"dahira";}
@@ -5501,7 +5507,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
-  if(/^mushafw?-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
+  if(/^(mushafw?|diouki)-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();
   const titres={mushaf:"Coran Kamil Darou Minam",mushafw:"Mushaf de Médine · Warsh",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ramadan-sons":"Sons du Ramadan","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour","histoire-daara":"Histoire du Dahira",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
@@ -5675,7 +5681,7 @@ function proposeInstall(force){if(!force){if(appInstallee())return;try{if(sessio
  document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeInstall();});}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
 /* Nouveautés : présentées une fois après chaque mise à jour */
-const VERSION_APP="2026.12.17",NOUV=[["xassidas","La nouvelle barre en 5","Accueil, Xassidas, Dahira, Al-Qur'an et Médias : chaque chose à sa place.","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","Le PDF et le son ensemble, un passage en boucle, le son ralenti : apprenez le programme de votre kurel.","#repetition"],["livre","Apprendre à lire le Coran","Lecture Warsh, des premières lettres jusqu'aux makhârij, avec des tests de passage.","#lire"],["coran","Choisissez votre Coran","Kamil Darou Minam, Mushaf de Médine Warsh ou texte avec le son.","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
+const VERSION_APP="2026.12.17",NOUV=[["coran","Nouveau · Al Quran Warch","Le Coran en 30 Diouki, page par page, dans Al-Qur'an > Lire.","#diouki"],["xassidas","La nouvelle barre en 5","Accueil, Xassidas, Dahira, Al-Qur'an et Médias : chaque chose à sa place.","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","Le PDF et le son ensemble, un passage en boucle, le son ralenti : apprenez le programme de votre kurel.","#repetition"],["livre","Apprendre à lire le Coran","Lecture Warsh, des premières lettres jusqu'aux makhârij, avec des tests de passage.","#lire"],["coran","Choisissez votre Coran","Kamil Darou Minam, Mushaf de Médine Warsh ou texte avec le son.","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.slice(0,6).map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
 (function(){try{const v=localStorage.getItem("djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v&&v!==VERSION_APP)setTimeout(()=>{if(!document.querySelector(".modale,[role=dialog]"))nouveautes();},2500);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
