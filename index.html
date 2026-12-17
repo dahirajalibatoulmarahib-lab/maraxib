@@ -5999,13 +5999,27 @@ function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class=
   LIRE_LECONS[id]={niv:+id[0],t:"Leçon "+id.slice(2)+" · "+it[0],n:0,cartes:cartes,test:test};});
 })();
 
+
+/* ===== 5-5 : s'arrêter sur un mot ===== */
+(function(){
+ const P=[["bâboun","bâb","une porte","ba5"],["dâroun","dâr","une maison","dar"],["kitâboun","kitâb","un livre","kit"],["kalboun","kalb","un chien","kal"],["chamsoun","chams","un soleil","cha"],["najmoun","najm","une étoile","naj"],["bahroun","bahr","une mer","bah"],["jaddoun","jadd","un grand-père","jad"]];
+ const src={};for(const k of ["5-2","5-3","5-4"])for(const w of LRS_W[k])src[w[0]]=w;
+ const L=P.filter(p=>src[p[0]]).map(p=>{const w=src[p[0]];return {tr:p[0],stop:p[1],fr:p[2],ar:lrsMot(w[2]),st:lrsMot(w[2]).replace(/\u064C$/,"")};});
+ LRS_W["5-5"]=L.map(x=>[x.tr,"à l'arrêt : "+x.stop+" · "+x.fr,[]]);
+ const rows=[];for(let i=0;i<L.length;i+=4)rows.push(i);
+ const cartes=[{eb:"Explication",h:"S'arrêter sur un mot",p:["À la fin d'une phrase, on s'arrête sur le dernier mot. Le tanwîn (le « oun » doublé) ne se prononce plus : « bâboun » devient « bâb ».","Dans un texte, tu lis « bâboun » au milieu d'une phrase et « bâb » quand tu t'arrêtes."]}].concat(rows.map((r,k)=>({eb:"Mots · "+(k+1)+" / "+rows.length,h:"Lis, puis arrête-toi",p:["Lis le mot entier, puis dis-le comme si tu t'arrêtais."],stopmots:L.slice(r,r+4)}))).concat([{eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu sais t'arrêter sur un mot."],ret:"À l'arrêt, on ne dit pas le « oun » de la fin."}]);
+ const test=lrsMel(L.map((_,i)=>i)).slice(0,6).map(i=>{const x=L[i];const o=lrsMel(L.filter((_,j)=>j!==i).map(y=>y.stop)).slice(0,2);const r=lrsMel([x.stop].concat(o));return {q:"À l'arrêt, comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.stop)};});
+ LIRE_LECONS["5-5"]={niv:5,t:"Leçon 5 · S'arrêter sur un mot",n:0,cartes:cartes,test:test};
+ window.LRS_STOP=L;
+})();
+function lrsStopMots(L){return `<div class="lrs-mots">${L.map(w=>`<div class="lrs-mot" onclick="lrsPlay('mots',this.dataset.k)" data-k="${w.ar}"><button class="lrs-pl" type="button" aria-label="Écouter">${ico("son",22)}</button><span class="lrs-ma" lang="ar">${w.ar}</span><span class="lrs-mt"><b>${w.tr}</b><small>à l'arrêt : <b>${w.stop}</b> · ${w.fr}</small></span></div>`).join("")}</div>`;}
 function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb">${c.eb}</span>
  ${c.g?`<div class="lr-grand" lang="ar">${c.g}</div>`:""}
  ${c.trio?`<div class="lr-trio">${c.trio.map(([a,b,d])=>`<div class="lr-glass"><span class="lr-ar" lang="ar">${a}</span><b class="lr-pts">${b}</b><br><small>${d}</small></div>`).join("")}</div>`:""}
  <h2 style="margin:0">${c.h}</h2>${c.pr?`<p style="margin:0;font-size:1.1rem">🗣️ <b>${c.pr}</b></p>`:""}
  ${c.p.map(t=>`<div class="lr-ligne"><span class="ic">•</span><span>${t}</span></div>`).join("")}
  ${c.piege?`<div class="lr-piege">⚠️ ${c.piege}</div>`:""}${c.ret?`<div class="lr-retenir">⭐ ${c.ret}</div>`:""}
- ${lrsBtnExpl(c.ex)}${c.fm?lrsFormes(c.fm):""}${c.vs!==undefined?lrsVerset(c.vs):""}${c.mots?lrsMotsPart(c):""}${c.gr?lrsGrille(c.gr):""}${c.g&&c.g.length===1?`<div class="lr-son-q" style="margin:0">${lrsBtnLettre(c.g)}</div><div class="lr-voix" data-l="${c.g}">${voixBloc(c.g)}</div>`:""}</div>`;}
+ ${lrsBtnExpl(c.ex)}${c.fm?lrsFormes(c.fm):""}${c.vs!==undefined?lrsVerset(c.vs):""}${c.mots?lrsMotsPart(c):""}${c.stopmots?lrsStopMots(c.stopmots):""}${c.gr?lrsGrille(c.gr):""}${c.g&&c.g.length===1?`<div class="lr-son-q" style="margin:0">${lrsBtnLettre(c.g)}</div><div class="lr-voix" data-l="${c.g}">${voixBloc(c.g)}</div>`:""}</div>`;}
 function lireAller(d){const L=LIRE_LECONS[LR_ID];LR_I=Math.max(0,Math.min(L.cartes.length-1,LR_I+d));const z=$("#lrZone");if(z){z.innerHTML=lireCorps();window.scrollTo({top:0,behavior:"smooth"});}}
 function lireCorps(){const L=LIRE_LECONS[LR_ID],n=L.cartes.length,der=LR_I===n-1;
  return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?`<a class="btn btn-or" href="#lire-${LR_ID}-test">Passer le test</a>`:`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
