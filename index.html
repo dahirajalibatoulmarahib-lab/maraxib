@@ -5478,7 +5478,8 @@ function route(){const yG=GARDE?window.scrollY:0;
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
   if(/^(mushafw?|diouki)(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
-  if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="al-quran";}
+  if(/^attestation-\d$/.test(h)){html=pageAttestation(+h.slice(12));page="al-quran";}
+  else if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="al-quran";}
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="al-quran";}
   else if(/^coran-pdf-\d+$/.test(h)){html=pageCoranPdf(+h.split("-")[2]);page="al-quran";}
   else if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
@@ -5854,7 +5855,7 @@ PAGES["programme-lire"]=()=>{lrsExamens();const E=lireEtat(),ok=k=>E[k]&&E[k].ok
   return `<details class="lr-glass" style="padding:12px 14px;border-radius:16px"><summary style="cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none"><span class="lr-num">${p.n}</span><b style="flex:1">${LIRE_NIV[p.n].t}</b><small>${v?"✓ validé":verr?"🔒":f+" / "+lc.length}</small></summary>
   ${H("Objectif général")}${P(p.gen)}${H("À la fin du niveau, l'élève sait")}${UL(p.spec)}${H("Prérequis")}${P(p.pre)}
   ${H("Séquence ("+lc.length+" leçons · environ "+dur+" min)")}<ul style="margin:0 0 6px;padding-left:0;list-style:none">${lc.map(k=>`<li style="margin-bottom:6px">${ok(k)?"✓":"○"} <a href="#lire-${k}" style="color:inherit"><b>${LIRE_LECONS[k].t}</b></a><br><small>Objectif : ${LRS_OBJ[k]||""}</small></li>`).join("")}</ul>
-  ${H("Évaluation")}${P(ex?`Test après chaque leçon, puis <b>${LIRE_LECONS[ex].t}</b> (10 questions).`:"Test après chaque leçon.")}${P("<b>Critère de réussite :</b> "+p.ind)}${H("Remédiation")}${P(p.rem)}</details>`;};
+  ${H("Évaluation")}${P(ex?`Test après chaque leçon, puis <b>${LIRE_LECONS[ex].t}</b> (10 questions).`:"Test après chaque leçon.")}${v&&ex?`<p style="margin:0 0 6px"><a class="lien-or" href="#attestation-${p.n}">📜 Mon attestation du niveau ${p.n}</a></p>`:""}${P("<b>Critère de réussite :</b> "+p.ind)}${H("Remédiation")}${P(p.rem)}</details>`;};
  return `<div class="lr-bg">${entete("t-coran","Apprendre · lecture Warsh","Programme du cours","Référentiel pédagogique : finalités, progression, évaluation.","","#lire")}
  <div class="wrap stack" style="gap:12px">
   <details open class="lr-glass" style="padding:12px 14px;border-radius:16px"><summary style="cursor:pointer;list-style:none"><b>1 · Finalité et public</b></summary>
@@ -5871,6 +5872,36 @@ PAGES["programme-lire"]=()=>{lrsExamens();const E=lireEtat(),ok=k=>E[k]&&E[k].ok
   <a class="btn btn-or" href="#lire" style="text-align:center">Commencer ou continuer</a>
  </div></div>${pied()}`;};
 if(location.hash==="#programme-lire")route();
+/* Attestation de réussite d'un niveau (image à télécharger, générée sur l'appareil) */
+function lrsNomAtt(v){try{if(v===undefined)return localStorage.getItem("lire_nom")||"";localStorage.setItem("lire_nom",v);}catch(e){return "";}}
+function lrsDateExam(n){const e=lrsExamNiv(n),E=lireEtat(),d=e&&E[e]&&E[e].d;if(!d)return dateFr(Date.now());const p=d.split("-");return dateFr(new Date(+p[0],+p[1]-1,+p[2]).getTime());}
+function lrsDessineAtt(cv,n,nom){const W=1600,H=1130,c=cv.getContext("2d");cv.width=W;cv.height=H;
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#27504d");g.addColorStop(1,"#162b2a");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle="#d4af37";c.lineWidth=6;c.strokeRect(40,40,W-80,H-80);c.lineWidth=2;c.strokeRect(62,62,W-124,H-124);
+ const T=(t,y,sz,col,w,fam)=>{c.fillStyle=col;c.textAlign="center";c.font=(w||"")+" "+sz+"px "+(fam||"Poppins,Arial,sans-serif");c.fillText(t,W/2,y);};
+ T("Dahira Jalibatoul Marahib · Touba Pikine",150,34,"#d4af37","600");
+ T("ATTESTATION DE RÉUSSITE",270,78,"#ffffff","700");
+ c.fillStyle="#d4af37";c.fillRect(W/2-120,300,240,4);
+ T("Le Dahira atteste que",385,36,"#cfe0dc");
+ const nm=(nom||"").trim()||"…………………………";let sz=84;c.font="700 "+sz+"px Poppins,Arial,sans-serif";while(c.measureText(nm).width>W-300&&sz>34){sz-=4;c.font="700 "+sz+"px Poppins,Arial,sans-serif";}
+ T(nm,505,sz,"#ffe08a","700");
+ T("a réussi le niveau "+n+" du cours",610,38,"#cfe0dc");
+ T("« "+((LIRE_NIV[n]||{}).t||"")+" »",695,64,"#ffffff","700");
+ T("Apprendre à lire le Coran · lecture Warsh",765,36,"#d4af37","600");
+ T("après avoir validé tous les tests et réussi l'examen du niveau (80 % requis).",830,30,"#cfe0dc");
+ T("بَارَكَ ٱللَّهُ فِيكَ",930,62,"#ffffff","400","'Scheherazade New','Amiri',serif");
+ T("Fait le "+lrsDateExam(n),995,32,"#cfe0dc");
+ T("Application du Dahira Jalibatoul Marahib",1038,24,"#8fb3ad");}
+function lrsMajAtt(n){const cv=document.getElementById("attCv");if(!cv)return;const nom=document.getElementById("attNom"),v=nom?nom.value:lrsNomAtt();const f=()=>lrsDessineAtt(cv,n,v);try{if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px Poppins"),document.fonts.load("40px 'Scheherazade New'")]).then(f,f);else f();}catch(e){f();}f();}
+function lrsTelAtt(n){const cv=document.getElementById("attCv"),nom=(document.getElementById("attNom")||{}).value||"";lrsNomAtt(nom);lrsDessineAtt(cv,n,nom);cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Attestation niveau "+n+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);},"image/png");}
+function pageAttestation(n){if(!window.LIRE_LECONS)return "";lrsExamens();const nv=LIRE_NIV[n];
+ if(!nv||!lrsExamNiv(n)||!lrsNivOK(n))return `<div class="lr-bg">${entete("t-coran","Attestation","Attestation de réussite","","","#lire")}<div class="wrap etroit stack"><div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:70px">🔒</div><p>Réussis d'abord l'examen du niveau ${n} pour obtenir ton attestation.</p><a class="btn btn-or" href="#lire">Retour au programme</a></div></div></div>${pied()}`;
+ setTimeout(()=>lrsMajAtt(n),60);
+ return `<div class="lr-bg">${entete("t-coran","Niveau "+n+" · "+nv.t,"Mon attestation","Écris ton nom, puis télécharge l'image.","","#lire")}<div class="wrap etroit stack" style="gap:12px">
+  <div class="lr-glass" style="padding:12px 14px;border-radius:16px"><label for="attNom"><b>Ton nom complet</b></label><input id="attNom" type="text" value="${lrsNomAtt().replace(/"/g,"&quot;")}" maxlength="60" autocomplete="name" placeholder="Prénom et nom" oninput="lrsNomAtt(this.value);lrsMajAtt(${n})" style="width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:10px;font-size:1rem"></div>
+  <canvas id="attCv" style="width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35)"></canvas>
+  <button class="btn btn-or" type="button" onclick="lrsTelAtt(${n})">Télécharger mon attestation</button>
+  <a class="btn btn-doux" href="#programme-lire" style="text-align:center">Retour au programme</a></div></div>${pied()}`;}
 var LR_I=0,LR_Q=0,LR_SC=0,LR_ID="";
 /* Voix de l'oustaz : un vocal par lettre (≤ 30 s), enregistré depuis l'application, écouté par tous */
 const VOIX={},VOIX_CH={};
@@ -6091,7 +6122,7 @@ function pageTest(id){if(!window.LIRE_LECONS)return "";lrsExamens();const L=LIRE
 function questionLire(){const T=LIRE_LECONS[LR_ID].test;
  if(LR_Q>=T.length){const ok=LR_SC>=Math.ceil(T.length*.8),E=lireEtat(),X=LIRE_LECONS[LR_ID];if(ok){const d=new Date();E[LR_ID]={ok:1,sc:LR_SC,d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};lireSauve(E);}
   return `<div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:90px">${ok?"🎉":"💪"}</div><h2 style="margin:0">${ok?(X.exam?"Niveau "+X.niv+" réussi !":"Leçon réussie !"):"Encore un petit effort"}</h2><p>${LR_SC} bonne${LR_SC>1?"s":""} réponse${LR_SC>1?"s":""} sur ${T.length}.</p>
-   ${ok&&X.exam?`<div class="lr-glass lr-certif"><span class="lr-eb">Dahira Jalibatoul Marahib · Touba Pikine</span><h2>Certificat · Niveau ${X.niv}</h2><p style="margin:0">${(LIRE_NIV[X.niv]||{}).t||""} — réussi le ${dateFr(Date.now())}</p><p class="lr-ar" lang="ar" style="margin:.3em 0 0">بَارَكَ ٱللَّهُ فِيكَ</p></div>`:""}${ok?`${lrsSuivantBtn(LR_ID)}<a class="btn btn-doux" href="#lire">Retour au programme</a>`:`<a class="btn btn-or" href="#lire-${LR_ID}">Revoir la leçon</a><button class="btn btn-doux" type="button" onclick="LR_Q=0;LR_SC=0;lrsMelTest(LR_ID);$('#lrTest').innerHTML=questionLire()">Refaire le test</button>`}</div>`;}
+   ${ok&&X.exam?`<div class="lr-glass lr-certif"><span class="lr-eb">Dahira Jalibatoul Marahib · Touba Pikine</span><h2>Certificat · Niveau ${X.niv}</h2><p style="margin:0">${(LIRE_NIV[X.niv]||{}).t||""} — réussi le ${dateFr(Date.now())}</p><p class="lr-ar" lang="ar" style="margin:.3em 0 0">بَارَكَ ٱللَّهُ فِيكَ</p></div><a class="btn btn-or" href="#attestation-${X.niv}">Obtenir mon attestation</a>`:""}${ok?`${lrsSuivantBtn(LR_ID)}<a class="btn btn-doux" href="#lire">Retour au programme</a>`:`<a class="btn btn-or" href="#lire-${LR_ID}">Revoir la leçon</a><button class="btn btn-doux" type="button" onclick="LR_Q=0;LR_SC=0;lrsMelTest(LR_ID);$('#lrTest').innerHTML=questionLire()">Refaire le test</button>`}</div>`;}
  const q=T[LR_Q];if(q.son)setTimeout(()=>lrsPlay(q.son[0],q.son[1]),350);return `<div class="lr-glass lr-q"><span class="lr-eb">Question ${LR_Q+1} / ${T.length}</span><h2 style="margin:.4em 0 0">${q.q}</h2>${q.son?`<div class="lr-son-q"><button class="lr-ecoute" type="button" onclick="lrsPlay('${q.son[0]}','${q.son[1]}')">${ico("son",22)} Écouter</button></div>`:""}
  <div class="lr-rep">${q.r.map((r,k)=>`<button type="button" onclick="repLire(this,${k})"><span class="${q.ar?"lr-ar":""}"${q.ar?' lang="ar"':""}>${r}</span></button>`).join("")}</div></div>`;}
 function repLire(b,k){const q=LIRE_LECONS[LR_ID].test[LR_Q],bs=b.parentNode.querySelectorAll("button");bs.forEach(x=>x.disabled=true);
