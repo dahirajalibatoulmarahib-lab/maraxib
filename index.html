@@ -5431,7 +5431,7 @@ const KAMIL_WARCH={"1":45,"2":42,"3":42,"4":42,"5":42,"6":42,"7":48,"8":48,"9":4
 /* Deux mushafs numérisés : Kamil Darou Minam (#mushaf) et Mushaf de Médine en lecture Warsh (#mushafw) */
 const MU_EDS={mushaf:{h:"mushaf",N:MUSHAF_N,dir:"assets/mushaf/",cle:"djm-mushaf",nom:"Coran Kamil Darou Minam",w:873,ht:1223,src:"Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com"},
  mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"},
- diouki:{h:"diouki",N:KAMIL_WARCH,dir:"assets/coran_kamil/warch-hd/",cle:"djm-kamil-warch",nom:"Al Quran Warch",w:575,ht:797,src:"Kamil Al Quran Warch · 30 Diouki",lab:"Diouki",eb:"Al-Qur'an · Kamil",sous:"Le Coran en 30 Diouki, page par page. Chaque Diouki reste disponible hors connexion une fois ouvert."}};
+ diouki:{h:"diouki",N:KAMIL_WARCH,dir:"assets/coran_kamil/warch-hd/",cle:"djm-kamil-warch",nom:"Al Quran Warch",w:575,ht:797,mo:"3 à 4",src:"Kamil Al Quran Warch · 30 Diouki",lab:"Diouki",eb:"Al-Qur'an · Kamil",sous:"Le Coran en 30 Diouki, page par page. Chaque Diouki reste disponible hors connexion une fois ouvert."}};
 const labJ=()=>ED.lab||"Juz";
 let ED=MU_EDS.mushaf;
 const MUSHAF_SRC=()=>(/(github\.io|maraxibdigital\.com)$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
@@ -5457,7 +5457,7 @@ PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim",ED.eb||"Al-Qur'an
 PAGES.mushafw=PAGES.mushaf;PAGES.diouki=PAGES.mushaf;
 function pageMushaf(j){const NN=ED.N;if(!NN[j])return PAGES.mushaf();const n=NN[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>NN[k]),suiv=[...Array(30-j)].map((_,i)=>j+1+i).find(k=>NN[k]);
  return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des ${labJ()}">${ico("gauche",20)}</a><span class="mu-titre"><b>${labJ()} ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="${labJ()} précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="${labJ()} suivant">${ico("droite",18)}</a>`:""}</span></div>
- <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ 2 à 3 Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
+ <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ ${ED.mo||"2 à 3"} Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
  ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#${ED.h}-${suiv}">${labJ()} suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
 async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=document.querySelector("header.top,.top");if(t)document.documentElement.style.setProperty("--h-top",t.offsetHeight+"px");}
  const E=ED;try{if(MUSH.j!==j||MUSH.e!==E.h){MUSH.urls.forEach(u=>URL.revokeObjectURL(u));MUSH={j:0,e:"",urls:[]};const urls=await chargeMushaf(j,x=>{const b=$("#muProg");if(b)b.style.width=Math.round(x*100)+"%";});MUSH={j,e:E.h,urls};}
