@@ -5809,7 +5809,7 @@ var LIRE_NIV=[
  {n:1,t:"Les lettres",s:"Les 28 lettres, quatre par leçon : forme, nom et prononciation"},
  {n:2,t:"Les voyelles",s:"Fatha, kasra, damma, soukoun, tanwîn et chadda"},
  {n:3,t:"Les lettres attachées",s:"Début, milieu et fin de mot"},
- {n:4,t:"Les prolongations",s:"Alif, wâw et yâ' qui allongent le son"},
+ {n:4,t:"Wâw, yâ' et hamza",s:"Quand ا و ي sont des consonnes, le hamza, les lettres qui ne s'attachent pas"},
  {n:5,t:"Lire des mots",s:"Lettres solaires et lunaires, hamza, liaison"},
  {n:6,t:"Lire le Coran",s:"La Fâtiha, puis les petites sourates"},
  {n:7,t:"Les makhârij",s:"D'où sort chaque lettre : gorge, langue, lèvres, nez"},
@@ -5833,7 +5833,7 @@ var LIRE_LECONS={"1-1":{niv:1,t:"Leçon 1 · ا ب ت ث",cartes:[
 const lireEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-lire")||"{}");}catch(e){return {};}};
 const lireSauve=o=>{try{localStorage.setItem("djm-lire",JSON.stringify(o));}catch(e){}};
 PAGES.lire=()=>{const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok),jours=new Set(Object.values(E).map(v=>v&&v.d)).size;
- const ouvert=n=>n<=3||n===5||n===6,lecs=n=>Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n);
+ const ouvert=n=>n<=6,lecs=n=>Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n);
  return `<div class="lr-bg">${entete("t-coran","Apprendre · lecture Warsh","Lire le Coran","Du tout début jusqu'aux makhârij : des leçons courtes et illustrées, un petit test après chaque leçon, un examen pour passer au niveau suivant.","","#jang")}
  <div class="wrap stack" style="gap:14px">
   <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>leçons réussies</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>jours d'étude</small></div><div class="lr-glass lr-stat"><b>${faites.reduce((a,k)=>a+((LIRE_LECONS[k]||{}).n||0),0)}</b><small>lettres apprises</small></div></div>
@@ -5966,8 +5966,12 @@ function lrsVerset(i){const v=FATIHA[i];return `<div class="lrs-verset" lang="ar
 
 /* ===== Niveau 5 : lire des mots (mots courants, construits lettre par lettre) ===== */
 var LRS_MK={a:"\u064E",i:"\u0650",u:"\u064F",o:"\u0652",s:"\u0651",A:"\u064B",I:"\u064D",U:"\u064C"};
-function lrsMot(sp){return sp.map(t=>{const k=t[0],m=t[1]||"";return LRS_AR[LRS_KY.indexOf(k)]+[...m].map(c=>LRS_MK[c]).join("");}).join("");}
+function lrsMot(sp){return sp.map(t=>{const k=t[0],m=t[1]||"";return (k[0]==="~"?k.slice(1):LRS_AR[LRS_KY.indexOf(k)])+[...m].map(c=>LRS_MK[c]).join("");}).join("");}
 var LRS_W={
+ "4-1":[["yadoun","une main",[["ya","a"],["dal","U"]]],["waladoun","un garçon",[["waw","a"],["lam","a"],["dal","U"]]],["wardatoun","une rose",[["waw","a"],["ra","o"],["dal","a"],["~ة","U"]]],["yamînoun","la droite",[["ya","a"],["mim","i"],["ya"],["nun","U"]]],["waqtoun","un moment",[["waw","a"],["qaf","o"],["ta","U"]]],["wajhoun","un visage",[["waw","a"],["jim","o"],["ha2","U"]]]],
+ "4-2":[["kâ'soun","un verre",[["kaf","a"],["~أ","o"],["sin","U"]]],["ra'soun","une tête",[["ra","a"],["~أ","o"],["sin","U"]]],["samâ'oun","un ciel",[["sin","a"],["mim","a"],["alif"],["~ء","U"]]],["mâ'oun","de l'eau",[["mim","a"],["alif"],["~ء","U"]]],["hâ'itoun","un mur",[["ha","a"],["alif"],["~ئ","i"],["ta2","U"]]],["su'âloun","une question",[["sin","u"],["~ؤ","a"],["alif"],["lam","U"]]]],
+ "4-3":[["bâboun","une porte",[["ba","a"],["alif"],["ba","U"]]],["dâroun","une maison",[["dal","a"],["alif"],["ra","U"]]],["dhahaboun","de l'or",[["dhal","a"],["ha2","a"],["ba","U"]]],["manziloun","une maison",[["mim","a"],["nun","o"],["zay","i"],["lam","U"]]],["miftâhoun","une clé",[["mim","i"],["fa","o"],["ta","a"],["alif"],["ha","U"]]],["dhoubâbatoun","une mouche",[["dhal","u"],["ba","a"],["alif"],["ba","a"],["~ة","U"]]]],
+ "4-4":[["toufâhatoun","une pomme",[["ta","u"],["fa","sa"],["alif"],["ha","a"],["~ة","U"]]],["'ummoun","une mère",[["~أ","u"],["mim","sU"]]],["jaddî","mon grand-père",[["jim","a"],["dal","si"],["ya"]]],["rabbî","mon Seigneur",[["ra","a"],["ba","si"],["ya"]]],["mouhammadoun","Mouhammad",[["mim","u"],["ha","a"],["mim","sa"],["dal","U"]]],["mou'allimoun","un enseignant",[["mim","u"],["ayn","a"],["lam","si"],["mim","U"]]]],
  "5-1":[["waladoun","un garçon",[["waw","a"],["lam","a"],["dal","U"]]],["qamaroun","une lune",[["qaf","a"],["mim","a"],["ra","U"]]],["rajouloun","un homme",[["ra","a"],["jim","u"],["lam","U"]]],["dhahaboun","de l'or",[["dhal","a"],["ha2","a"],["ba","U"]]],["qalamoun","un stylo",[["qaf","a"],["lam","a"],["mim","U"]]],["jamaloun","un chameau",[["jim","a"],["mim","a"],["lam","U"]]],["chajaroun","un arbre",[["shin","a"],["jim","a"],["ra","U"]]],["samakoun","un poisson",[["sin","a"],["mim","a"],["kaf","U"]]]],
  "5-2":[["bâboun","une porte",[["ba","a"],["alif"],["ba","U"]]],["dâroun","une maison",[["dal","a"],["alif"],["ra","U"]]],["kitâboun","un livre",[["kaf","i"],["ta","a"],["alif"],["ba","U"]]],["tourâboun","de la terre",[["ta","u"],["ra","a"],["alif"],["ba","U"]]],["noûroun","une lumière",[["nun","u"],["waw"],["ra","U"]]],["dînoun","une religion",[["dal","i"],["ya"],["nun","U"]]],["kabîroun","grand",[["kaf","a"],["ba","i"],["ya"],["ra","U"]]],["saghîroun","petit",[["sad","a"],["ghayn","i"],["ya"],["ra","U"]]],["jamîloun","beau",[["jim","a"],["mim","i"],["ya"],["lam","U"]]]],
  "5-3":[["kalboun","un chien",[["kaf","a"],["lam","o"],["ba","U"]]],["chamsoun","un soleil",[["shin","a"],["mim","o"],["sin","U"]]],["najmoun","une étoile",[["nun","a"],["jim","o"],["mim","U"]]],["qalboun","un cœur",[["qaf","a"],["lam","o"],["ba","U"]]],["bahroun","une mer",[["ba","a"],["ha","o"],["ra","U"]]],["'ilmoun","une science",[["ayn","i"],["lam","o"],["mim","U"]]],["sabroun","la patience",[["sad","a"],["ba","o"],["ra","U"]]],["miftâhoun","une clé",[["mim","i"],["fa","o"],["ta","a"],["alif"],["ha","U"]]],["manziloun","une maison",[["mim","a"],["nun","o"],["zay","i"],["lam","U"]]]],
@@ -5975,8 +5979,12 @@ var LRS_W={
 function lrsMotsPart(c){const id=c.mots;return lrsMots(id,c.de,c.a);}
 function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class="lrs-mots">${W.map(w=>`<div class="lrs-mot"><span class="lrs-ma" lang="ar">${lrsMot(w[2])}</span><span class="lrs-mt"><b>${w[0]}</b><small>${w[1]}</small></span></div>`).join("")}</div>`;}
 (function(){
- const ids=["5-1","5-2","5-3","5-4"];
- const intro={"5-1":["Lire un mot","Lire un mot, c'est lire chaque lettre avec sa voyelle, de droite à gauche, puis les assembler.","Ici, tu lis des mots courts : trois voyelles brèves et, à la fin, le tanwîn « oun » (le signe doublé)."],
+ const ids=["4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4"];
+ const intro={"4-1":["Yâ\' et wâw consonnes","Un yâ\' ou un wâw qui porte une voyelle brève est une vraie consonne : « ya-doun », « wa-la-doun ». Il ne prolonge pas le son.","Compare avec « dîn » et « noûr » où ils allongent le son."],
+  "4-2":["Le hamza","Le hamza (ء) est un petit arrêt dans la gorge. Il peut s'écrire seul ou sur un alif (أ), un wâw (ؤ) ou un yâ' (ئ).","« kâ\'soun », « samâ\'oun », « hâ\'itoun » : on marque l'arrêt, puis on continue."],
+  "4-3":["Les lettres qui ne s'attachent pas","ا د ذ ر ز و ne s'attachent pas à la lettre suivante : on laisse un petit espace dans le mot.","« bâ-boun », « dâ-roun », « dhou-bâ-ba-toun » : la lettre d'après repart de zéro."],
+  "4-4":["La lettre doublée","La chadda double la lettre : « toufâhatoun » se lit « touf-fâ-ha-toun ».","On appuie sur la lettre : on l'entend deux fois."],
+  "5-1":["Lire un mot","Lire un mot, c'est lire chaque lettre avec sa voyelle, de droite à gauche, puis les assembler.","Ici, tu lis des mots courts : trois voyelles brèves et, à la fin, le tanwîn « oun » (le signe doublé)."],
   "5-2":["Les sons longs","Quand un alif, un yâ' ou un wâw prolonge la voyelle, on tire sur le son : « bâ-boun », « kabî-roun », « noû-roun ».","Rappel : ا د ذ ر ز و ne s'attachent pas à la lettre suivante. Dans دَارٌ, le رَ reste séparé."],
   "5-3":["Le soukoûn dans un mot","Le petit rond arrête la lettre : on la dit avec la syllabe d'avant. « kalboun » se lit « kal-boun », pas « ka-la-boun ».","Fais attention à la dernière lettre : à l'arrêt, le tanwîn n'est pas prononcé, mais ici tu le lis en entier."],
   "5-4":["Chadda, « ay » et « aw »","La chadda double la lettre : « jaddoun » se lit « jad-doun ». On appuie sur la lettre et on l'entend deux fois.","Un yâ' ou un wâw avec soukoûn après une fatha donne « ay » et « aw » : « khay-roun », « yaw-moun »."]};
@@ -5987,7 +5995,7 @@ function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class=
   seq.slice(0,6).forEach((i,n)=>{const w=W[i];
    if(n%2===0){const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i)).slice(0,2).map(j=>lrsMot(W[j][2]));const q=lrsQ(null,lrsMot(w[2]),o);q.q="Quel mot se lit « "+w[0]+" » ?";delete q.son;test.push(q);}
    else{const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i&&W[j][1]!==w[1])).slice(0,2).map(j=>W[j][1]);const r=lrsMel([w[1]].concat(o));test.push({q:"Que veut dire <span class=\"lr-ar\" lang=\"ar\">"+lrsMot(w[2])+"</span> ("+w[0]+") ?",r:r,b:r.indexOf(w[1])});}});
-  LIRE_LECONS[id]={niv:5,t:"Leçon "+id.slice(2)+" · "+it[0],n:0,cartes:cartes,test:test};});
+  LIRE_LECONS[id]={niv:+id[0],t:"Leçon "+id.slice(2)+" · "+it[0],n:0,cartes:cartes,test:test};});
 })();
 
 function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb">${c.eb}</span>
