@@ -3263,11 +3263,15 @@ const blocZR=()=>`<div class="stack" style="gap:10px;margin-top:10px"><span clas
  <p class="muted" style="margin:0;font-size:.84rem">Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.</p>
  ${ZREC.map(g=>`<div class="zr-g"><span class="zr-gt">${esc(g.g)}</span>${g.l.map(carteZR).join("")}</div>`).join("")}
  <div class="zr-g"><span class="zr-gt">Après la nafila du jour · Xurratul Ayni</span>${zrecXA().map(carteZR).join("")}</div></div>`;
-/* Zikrs recommandés en cartes illustrées (essai, #essai-zikrs) : mêmes données que ZREC, rien de nouveau dans les textes.
+/* Zikrs recommandés en cartes illustrées (#zikrs) : mêmes données que ZREC, rien de nouveau dans les textes.
    Le son vient de la récitation d'Al-Hussary déjà utilisée par l'application (un fichier par verset), seulement pour les zikrs tirés du Coran. */
 const ZC=[{k:"matin",g:1,img:"assets/wird/zr_matin.webp",t:"Le matin",s:"Zikrs du matin"},
  {k:"soir",g:2,img:"assets/wird/zr_soir.webp",t:"Le soir",s:"Zikrs du soir et du coucher"},
- {k:"toujours",g:0,img:"assets/wird/zr_toujours.webp",t:"À tout moment",s:"Zikrs de chaque jour"}];
+ {k:"toujours",g:0,img:"assets/wird/zr_toujours.webp",t:"À tout moment",s:"Zikrs de chaque jour"},
+ {k:"vendredi",g:3,img:"assets/wird/zr_vendredi.webp",t:"Le vendredi",s:"Zikrs du vendredi"},
+ {k:"autres",g:4,img:"assets/wird/zr_autres.webp",t:"Autres moments",s:"Zikrs pour d'autres moments"},
+ {k:"nafila",g:"xa",img:"assets/wird/zr_nafila.webp",t:"Après la nafila",s:"Nafila du jour · Xurratul Ayni"}];
+const zcL=c=>c.g==="xa"?zrecXA():ZREC[c.g].l;
 const ZR_AUD={basmala10:["001001"],basmala21:["001001"],oppresseur:["001001"],kursi:["002255"],ikhlas12:["112001","112002","112003","112004"],ikhlas200:["112001","112002","112003","112004"],achoura:["112001","112002","112003","112004"]};
 let ZCF=[];try{ZCF=JSON.parse(localStorage.getItem("djm-zr-fav")||"[]");}catch(e){}
 const ZA={a:null,id:"",l:[],i:0,v:1,rep:false};
@@ -3284,8 +3288,8 @@ function zaJoue(id){if(!ZA.a){ZA.a=new Audio();ZA.a.preload="none";
  ZA.id=id;ZA.l=ZR_AUD[id]||[];ZA.i=0;if(ZA.l.length)zaPiste();}
 function zaVit(){const V=[1,.75,1.25,1.5];ZA.v=V[(V.indexOf(ZA.v)+1)%V.length];if(ZA.a)ZA.a.playbackRate=ZA.v;zaMaj();}
 function zaRep(){ZA.rep=!ZA.rep;zaMaj();}
-window.addEventListener("hashchange",()=>{if(ZA.a&&!/^#essai-zikrs/.test(location.hash))ZA.a.pause();});
-const zcFond=()=>document.body.classList.toggle("zc-uni",/^#essai-zikrs/.test(location.hash));window.addEventListener("hashchange",zcFond);zcFond();
+window.addEventListener("hashchange",()=>{if(ZA.a&&!/^#(essai-)?zikrs/.test(location.hash))ZA.a.pause();});
+const zcFond=()=>document.body.classList.toggle("zc-uni",/^#(essai-)?zikrs/.test(location.hash));window.addEventListener("hashchange",zcFond);zcFond();
 function zcFav(id,el){const i=ZCF.indexOf(id),on=i<0;if(on)ZCF.unshift(id);else ZCF.splice(i,1);try{localStorage.setItem("djm-zr-fav",JSON.stringify(ZCF));}catch(e){}
  el.classList.toggle("on",on);el.setAttribute("aria-pressed",on);toast(on?"Ajouté à mes favoris":"Retiré de mes favoris");}
 async function zcPartage(id){const r=tousZR().find(x=>x.id===id);if(!r)return;const A=ZR_ARID[id];
@@ -3305,11 +3309,14 @@ const zcEl=(r,i)=>{const aud=ZR_AUD[r.id],fav=ZCF.includes(r.id),so=ZR_SOUR[r.id
   ${r.n||so?`<div class="zc-act" style="margin-top:12px">${r.n?`<button type="button" class="zc-b zc-go" onclick="faireR('${r.id}')">${ico("play",14)} Chapelet · ${r.n.toLocaleString("fr-FR")}×</button>`:""}${so?`<a class="zc-b" href="#sourate-${so}">Lire la sourate</a>`:""}</div>`:""}
   ${r.bf&&r.bf.length?`<div class="zc-bf"><span>Les bienfaits</span><ul>${r.bf.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
   ${r.src?`<p class="zc-src">${esc(r.src)}</p>`:""}</article>`;};
-PAGES["essai-zikrs"]=()=>`${entete("t-mos","Essai · visible seulement par ce lien","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
- <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=ZREC[c.g].l.length;return `<a class="zc-carte" href="#essai-zikrs-${c.k}"><span class="zc-img" style="background-image:url('${c.img}')"><b>${esc(c.t)}</b></span><span class="zc-bas"><span><strong>${esc(c.s)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
-function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES["essai-zikrs"]();const L=ZREC[c.g].l;
- return `<div class="wrap etroit" style="padding-top:14px"><a href="#essai-zikrs" class="lien-or">← Zikrs recommandés</a>
-  <div class="zc-tete" style="background-image:url('${c.img}')"><div><b>${esc(c.t)}</b><small>${esc(c.s)} · ${L.length} zikrs</small></div></div>
+const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class="stack" style="gap:10px;margin-top:10px"><span class="eyebrow">Zikrs recommandés</span>
+ <a class="zc-carte" href="#zikrs"><span class="zc-img" style="background-image:url('assets/wird/zr_toujours.webp')"><b>Zikrs recommandés</b></span><span class="zc-bas"><span><strong>Matin, soir, vendredi et plus</strong><small>${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
+PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
+ <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte" href="#zikrs-${c.k}"><span class="zc-img" style="background-image:url('${c.img}')"><b>${esc(c.t)}</b></span><span class="zc-bas"><span><strong>${esc(c.s)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
+PAGES["essai-zikrs"]=PAGES.zikrs;
+function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
+ return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
+  <div class="zc-tete" style="background-image:url('${c.img}')"><div><b>${esc(c.t)}</b><small>${esc(c.s)} · ${L.length} zikr${L.length>1?"s":""}</small></div></div>
   <p class="zc-intro">Pour chaque zikr : le texte, le nombre à faire et ses bienfaits, tels que les livres les donnent. Touchez « Chapelet » pour compter.</p>
   ${L.map(zcEl).join("")}</div>${pied()}`;}
 const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 2">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}<span>Étape ${n} sur 2 · ${t}</span></div>`;
@@ -3324,7 +3331,7 @@ PAGES["mes-wirds"]=()=>`${entete("t-mos","Wird · vos zikrs et le chapelet","Cho
    <div class="champ"><label for="zFr">Note (facultatif)</label><input id="zFr"></div>
    <div class="champ"><label for="zObj">Objectif (nombre)</label><input id="zObj" inputmode="numeric" placeholder="100"></div>
    <button class="btn btn-or" type="submit">Enregistrer et commencer</button></form>
-  ${blocZR()}
+  ${blocZC()}
  </div>${pied()}`;
 PAGES.chapelet=()=>{const z=zCur();
  return `${entete("t-mos","Wird · "+esc(z.tl),"Mon chapelet","","","#wird")}
@@ -5336,7 +5343,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^nafila-\d+$/.test(h)){html=pageNafila(+h.split("-")[1]);page="kaggu";}
   else if(/^lire-[a-z-]+-\d+$/.test(h)){const m=h.match(/^lire-([a-z-]+)-(\d+)$/);html=pageArticle(m[1],+m[2]);page="dahira";}
   else if(/^mouridisme(-[a-z-]+)?$/.test(h)){html=pageMouridisme(h.slice(11));page="dahira";}
-  else if(/^essai-zikrs-[a-z]+$/.test(h)){html=pageZC(h.slice(12));page="accueil";}
+  else if(/^(essai-)?zikrs-[a-z]+$/.test(h)){html=pageZC(h.replace(/^(essai-)?zikrs-/,""));page="accueil";}
   else if(pageK()){html=pageListe(pageK());const L=LISTES[pageK()];page="medias";}
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
