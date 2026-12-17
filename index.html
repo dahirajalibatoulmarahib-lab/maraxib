@@ -4203,7 +4203,7 @@ const rpi=(k,s=20)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox=
 const RPR=(()=>{const d={key:0,vit:1,bass:0,suite:false,rep1:false,mini:false,reste:false};try{return {...d,...JSON.parse(localStorage.getItem("djm-rp")||"{}")};}catch(e){return d;}})();
 const rpSave=()=>{try{localStorage.setItem("djm-rp",JSON.stringify(RPR));}catch(e){}};
 const vitTxt=v=>"x"+v.toFixed(2).replace(".",",");
-const keyTxt=k=>"Key "+(k>0?"+":"")+k;
+const keyTxt=k=>"Key "+(k>=0?"+":"")+k;
 const tpsF=t=>isFinite(t)&&t>=0?tps(t)+"."+Math.floor((t%1)*10):"—";
 function lecteurRep(o,src,i){const nom=String(o.t||"son").replace(/[^\w\- ]+/g," ").trim()||"son";
  return `<div class="rp rp2${RPR.mini?" mini":""}" id="rp"><audio id="rpA" src="${o.son}" preload="metadata"></audio>
