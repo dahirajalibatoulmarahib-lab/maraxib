@@ -1990,7 +1990,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .zr-src{margin:0;font-size:.72rem;color:var(--b2)}
 .kz-ar{font-family:"Scheherazade New","Amiri Quran","Amiri",serif;font-size:1.5rem;font-weight:400;line-height:1.7}
 /* Zikrs recommandés en cartes illustrées (essai) : une grande carte par moment, puis chaque zikr numéroté */
-body.zc-uni{background:#1A3533!important;background-image:none!important}body.zc-uni::before,body.zc-uni::after{display:none!important}
+body.zc-uni{background:var(--fond)!important;background-image:none!important}body.zc-uni::before,body.zc-uni::after{display:none!important}
 .zc-liste{display:grid;gap:16px;margin-top:4px}
 /* Leçons (guide d'apprentissage) : thèmes en grandes cartes, puis leçons numérotées */
 .gd-ill{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(236,196,98,.16),transparent 62%),linear-gradient(150deg,#0B4A42,#04262A)}
@@ -2186,6 +2186,12 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .jb .jb-fr{margin:0;color:rgba(255,255,255,.86);font-size:1rem;line-height:1.6}
 .jb-x{align-self:center;color:var(--doux);font-size:.86rem}
 .jb-titre{margin:12px 0 16px}.jb-titre h1{margin:0;font-size:1.8rem;font-weight:700;color:#fff}.jb-titre p{margin:4px 0 0;font-size:.92rem;color:var(--doux)}
+/* Zikrs : cartes sans photo, fond vert uni (les couvertures des lecons gardent leur style) */
+.zk{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none}
+.zk .zc-bas{padding:18px 16px 18px 18px;background:none;border-top:0}
+.zk .zc-bas strong{font-size:1.2rem;font-weight:700}
+.zk .zc-bas small{font-size:.86rem;color:var(--doux)}
+.zk .zc-fl{background:none;border-color:rgba(255,255,255,.2);color:rgba(245,248,246,.85)}
 /* bandeau d'essai */
 .essai-bandeau{position:relative;z-index:60;text-align:center;padding:6px 12px;font:600 .74rem/1.3 "Poppins",sans-serif;color:#203F3D;background:var(--or)}
 </style>
@@ -3317,12 +3323,12 @@ const blocZR=()=>`<div class="stack" style="gap:10px;margin-top:10px"><span clas
  <div class="zr-g"><span class="zr-gt">Après la nafila du jour · Xurratul Ayni</span>${zrecXA().map(carteZR).join("")}</div></div>`;
 /* Zikrs recommandés en cartes illustrées (#zikrs) : mêmes données que ZREC, rien de nouveau dans les textes.
    Le son vient de la récitation d'Al-Hussary déjà utilisée par l'application (un fichier par verset), seulement pour les zikrs tirés du Coran. */
-const ZC=[{k:"matin",g:1,img:"assets/wird/zr_matin.webp",t:"Le matin",s:"Zikrs du matin"},
- {k:"soir",g:2,img:"assets/wird/zr_soir.webp",t:"Le soir",s:"Zikrs du soir et du coucher"},
- {k:"toujours",g:0,img:"assets/wird/zr_toujours.webp",t:"À tout moment",s:"Zikrs de chaque jour"},
- {k:"vendredi",g:3,img:"assets/wird/zr_vendredi.webp",t:"Le vendredi",s:"Zikrs du vendredi"},
- {k:"autres",g:4,img:"assets/wird/zr_autres.webp",t:"Autres moments",s:"Zikrs pour d'autres moments"},
- {k:"nafila",g:"xa",img:"assets/wird/zr_nafila.webp",t:"Après la nafila",s:"Nafila du jour · Xurratul Ayni"}];
+const ZC=[{k:"matin",g:1,t:"Le matin",s:"Zikrs du matin"},
+ {k:"soir",g:2,t:"Le soir",s:"Zikrs du soir et du coucher"},
+ {k:"toujours",g:0,t:"À tout moment",s:"Zikrs de chaque jour"},
+ {k:"vendredi",g:3,t:"Le vendredi",s:"Zikrs du vendredi"},
+ {k:"autres",g:4,t:"Autres moments",s:"Zikrs pour d'autres moments"},
+ {k:"nafila",g:"xa",t:"Après la nafila",s:"Nafila du jour · Xurratul Ayni"}];
 const zcL=c=>c.g==="xa"?zrecXA():ZREC[c.g].l;
 const ZR_AUD={basmala10:["001001"],basmala21:["001001"],oppresseur:["001001"],kursi:["002255"],ikhlas12:["112001","112002","112003","112004"],ikhlas200:["112001","112002","112003","112004"],achoura:["112001","112002","112003","112004"]};
 let ZCF=[];try{ZCF=JSON.parse(localStorage.getItem("djm-zr-fav")||"[]");}catch(e){}
@@ -3362,13 +3368,13 @@ const zcEl=(r,i)=>{const aud=ZR_AUD[r.id],fav=ZCF.includes(r.id),so=ZR_SOUR[r.id
   ${r.bf&&r.bf.length?`<div class="zc-bf"><span>Les bienfaits</span><ul>${r.bf.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
   ${r.src?`<p class="zc-src">${esc(r.src)}</p>`:""}</article>`;};
 const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class="stack" style="gap:10px;margin-top:10px"><span class="eyebrow">Zikrs recommandés</span>
- <a class="zc-carte" href="#zikrs"><span class="zc-img" style="background-image:url('assets/wird/zr_toujours.webp')"><b>Zikrs recommandés</b></span><span class="zc-bas"><span><strong>Matin, soir, vendredi et plus</strong><small>${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
+ <a class="zc-carte zk" href="#zikrs"><span class="zc-bas"><span><strong>Zikrs recommandés</strong><small>Matin, soir, vendredi et plus · ${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
 PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
- <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte" href="#zikrs-${c.k}"><span class="zc-img" style="background-image:url('${c.img}')"><b>${esc(c.t)}</b></span><span class="zc-bas"><span><strong>${esc(c.s)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
+ <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte zk" href="#zikrs-${c.k}"><span class="zc-bas"><span><strong>${esc(c.t)}</strong><small>${esc(c.s)} · ${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
-  <div class="zc-tete" style="background-image:url('${c.img}')"><div><b>${esc(c.t)}</b><small>${esc(c.s)} · ${L.length} zikr${L.length>1?"s":""}</small></div></div>
+  <div class="jb-titre"><h1>${esc(c.t)}</h1><p>${esc(c.s)} · ${L.length} zikr${L.length>1?"s":""}</p></div>
   <p class="zc-intro">Pour chaque zikr : le texte, le nombre à faire et ses bienfaits, tels que les livres les donnent. Touchez « Chapelet » pour compter.</p>
   ${L.map(zcEl).join("")}</div>${pied()}`;}
 /* Leçons : guide d'apprentissage par thèmes (#lecons) : contenu dans assets/guide/guide.json */
