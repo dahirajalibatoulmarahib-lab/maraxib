@@ -3483,7 +3483,7 @@ function ongletKaggu(o){ongletK=o;fKC="";if(o==="coran")lecKC="";if(o==="xas")le
 /* Lire le Coran : on choisit d'abord sa lecture (mushaf numérisé ou texte de l'application ; d'autres PDF pourront s'ajouter ici) */
 const LECT_CORAN=[{id:"mushaf",t:"Coran Kamil Darou Minam",s:"Le mushaf écrit, page par page",b:"Mushaf",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf"},
  {id:"mushafw",t:"Mushaf de Médine · Warsh",s:"Le mushaf officiel du Complexe Roi Fahd, page par page",b:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw"},
- {id:"diouki",t:"Al Quran Warch",s:"Kamil · le Coran en 30 Diouki, page par page",b:"Kamil",c:"assets/coran_kamil/warch/couv.webp",h:"#diouki"},
+ {id:"diouki",t:"Al Quran Warch",s:"Kamil · le Coran en 30 Diouki, page par page",b:"Kamil",c:"assets/coran_kamil/warch-hd/couv.webp",h:"#diouki"},
  {id:"texte",t:"Le Coran en texte",s:"Arabe, transcription et traduction, avec l'audio",b:"Texte",c:"assets/kaggu/coran_noir.jpg"}];
 function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
 /* Apprendre à lire le Coran (Warsh) : mis en avant à l'accueil et dans Kaggu */
@@ -3559,7 +3559,7 @@ const segEs=o=>`<div class="seg-k seg-fin" role="group" aria-label="Affichage"><
 /* Coran en PDF (essai) : une ligne par PDF ; t = nom, e = écriture, c = couverture ; h = lecteur existant, sinon pages:{dir,n} ou pdf */
 const CORAN_PDF=[{t:"Coran Kamil Darou Minam",e:"Kamil Darou Minam",c:"assets/kaggu/couv_mushaf_kamil.webp",h:"#mushaf",s:"Page par page"},
  {t:"Mushaf de Médine",e:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw",s:"Complexe Roi Fahd · page par page"},
- {t:"Al Quran Warch",e:"Al Quran Warch",c:"assets/coran_kamil/warch/couv.webp",h:"#diouki",s:"Kamil · 30 Diouki",k:"30 Diouki"}];
+ {t:"Al Quran Warch",e:"Al Quran Warch",c:"assets/coran_kamil/warch-hd/couv.webp",h:"#diouki",s:"Kamil · 30 Diouki",k:"30 Diouki"}];
 let ecrCP="",fCP="";
 const lienCP=p=>p.h||"#coran-pdf-"+CORAN_PDF.indexOf(p);
 function groupesCP(){const G=new Map();CORAN_PDF.forEach(p=>{const k=norm(p.t);if(!G.has(k))G.set(k,[]);G.get(k).push(p);});return [...G.values()].sort((a,b)=>a[0].t.localeCompare(b[0].t,"fr"));}
@@ -5431,7 +5431,7 @@ const KAMIL_WARCH={"1":45,"2":42,"3":42,"4":42,"5":42,"6":42,"7":48,"8":48,"9":4
 /* Deux mushafs numérisés : Kamil Darou Minam (#mushaf) et Mushaf de Médine en lecture Warsh (#mushafw) */
 const MU_EDS={mushaf:{h:"mushaf",N:MUSHAF_N,dir:"assets/mushaf/",cle:"djm-mushaf",nom:"Coran Kamil Darou Minam",w:873,ht:1223,src:"Bibliothèque Cheikhoul Khadim Daaray Kamil · daaraykamil.com"},
  mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"},
- diouki:{h:"diouki",N:KAMIL_WARCH,dir:"assets/coran_kamil/warch/",cle:"djm-kamil-warch",nom:"Al Quran Warch",w:383,ht:531,src:"Kamil Al Quran Warch · 30 Diouki",lab:"Diouki",eb:"Al-Qur'an · Kamil",sous:"Le Coran en 30 Diouki, page par page. Chaque Diouki reste disponible hors connexion une fois ouvert."}};
+ diouki:{h:"diouki",N:KAMIL_WARCH,dir:"assets/coran_kamil/warch-hd/",cle:"djm-kamil-warch",nom:"Al Quran Warch",w:575,ht:797,src:"Kamil Al Quran Warch · 30 Diouki",lab:"Diouki",eb:"Al-Qur'an · Kamil",sous:"Le Coran en 30 Diouki, page par page. Chaque Diouki reste disponible hors connexion une fois ouvert."}};
 const labJ=()=>ED.lab||"Juz";
 let ED=MU_EDS.mushaf;
 const MUSHAF_SRC=()=>(/(github\.io|maraxibdigital\.com)$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
