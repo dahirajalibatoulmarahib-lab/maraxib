@@ -5741,6 +5741,11 @@ if(estNatif()){setTimeout(()=>{let d=false;try{d=!localStorage.getItem("djm-noti
 
 .lrs-verset{font-family:"Scheherazade New","KFGQPC Hafs","Amiri Quran",serif;font-size:2.1rem;line-height:2.1;text-align:center;color:#fff}
 .lrs-tl{margin:0;text-align:center;color:var(--or);font-weight:600}
+
+.lrs-mots{display:grid;gap:8px;margin-top:6px}
+.lrs-mot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+.lrs-ma{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:2.4rem;line-height:1.6;direction:rtl;color:#fff;flex:none}
+.lrs-mt{display:flex;flex-direction:column;text-align:left;min-width:0}.lrs-mt b{color:var(--or);font-size:1.05rem}.lrs-mt small{opacity:.85}
 .lrs-grille{display:grid;gap:8px;margin-top:6px}
 .lrs-r{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px;align-items:center}
 .lrs-l{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:1.9rem;text-align:center;color:var(--or)}
@@ -5784,7 +5789,7 @@ var LIRE_LECONS={"1-1":{niv:1,t:"Leçon 1 · ا ب ت ث",cartes:[
 const lireEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-lire")||"{}");}catch(e){return {};}};
 const lireSauve=o=>{try{localStorage.setItem("djm-lire",JSON.stringify(o));}catch(e){}};
 PAGES.lire=()=>{const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok),jours=new Set(Object.values(E).map(v=>v&&v.d)).size;
- const ouvert=n=>n<=3||n===6,lecs=n=>Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n);
+ const ouvert=n=>n<=3||n===5||n===6,lecs=n=>Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n);
  return `<div class="lr-bg">${entete("t-coran","Apprendre · lecture Warsh","Lire le Coran","Du tout début jusqu'aux makhârij : des leçons courtes et illustrées, un petit test après chaque leçon, un examen pour passer au niveau suivant.","","#jang")}
  <div class="wrap stack" style="gap:14px">
   <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>leçons réussies</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>jours d'étude</small></div><div class="lr-glass lr-stat"><b>${faites.reduce((a,k)=>a+((LIRE_LECONS[k]||{}).n||0),0)}</b><small>lettres apprises</small></div></div>
@@ -5913,13 +5918,40 @@ function lrsVerset(i){const v=FATIHA[i];return `<div class="lrs-verset" lang="ar
  LIRE_LECONS["6-2"]={niv:6,t:"Leçon 2 · La Fâtiha, versets 5 à 7",n:0,cartes:[V(4),V(5),V(6),{eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu as lu toute la Fâtiha."],ret:"Relis-la chaque jour, à voix haute."}],test:TQ([4,5,6])};
 })();
 
+
+/* ===== Niveau 5 : lire des mots (mots courants, construits lettre par lettre) ===== */
+var LRS_MK={a:"\u064E",i:"\u0650",u:"\u064F",o:"\u0652",s:"\u0651",A:"\u064B",I:"\u064D",U:"\u064C"};
+function lrsMot(sp){return sp.map(t=>{const k=t[0],m=t[1]||"";return LRS_AR[LRS_KY.indexOf(k)]+[...m].map(c=>LRS_MK[c]).join("");}).join("");}
+var LRS_W={
+ "5-1":[["waladoun","un garçon",[["waw","a"],["lam","a"],["dal","U"]]],["qamaroun","une lune",[["qaf","a"],["mim","a"],["ra","U"]]],["rajouloun","un homme",[["ra","a"],["jim","u"],["lam","U"]]],["dhahaboun","de l'or",[["dhal","a"],["ha2","a"],["ba","U"]]],["qalamoun","un stylo",[["qaf","a"],["lam","a"],["mim","U"]]],["jamaloun","un chameau",[["jim","a"],["mim","a"],["lam","U"]]],["chajaroun","un arbre",[["shin","a"],["jim","a"],["ra","U"]]],["samakoun","un poisson",[["sin","a"],["mim","a"],["kaf","U"]]]],
+ "5-2":[["bâboun","une porte",[["ba","a"],["alif"],["ba","U"]]],["dâroun","une maison",[["dal","a"],["alif"],["ra","U"]]],["kitâboun","un livre",[["kaf","i"],["ta","a"],["alif"],["ba","U"]]],["tourâboun","de la terre",[["ta","u"],["ra","a"],["alif"],["ba","U"]]],["noûroun","une lumière",[["nun","u"],["waw"],["ra","U"]]],["dînoun","une religion",[["dal","i"],["ya"],["nun","U"]]],["kabîroun","grand",[["kaf","a"],["ba","i"],["ya"],["ra","U"]]],["saghîroun","petit",[["sad","a"],["ghayn","i"],["ya"],["ra","U"]]],["jamîloun","beau",[["jim","a"],["mim","i"],["ya"],["lam","U"]]]],
+ "5-3":[["kalboun","un chien",[["kaf","a"],["lam","o"],["ba","U"]]],["chamsoun","un soleil",[["shin","a"],["mim","o"],["sin","U"]]],["najmoun","une étoile",[["nun","a"],["jim","o"],["mim","U"]]],["qalboun","un cœur",[["qaf","a"],["lam","o"],["ba","U"]]],["bahroun","une mer",[["ba","a"],["ha","o"],["ra","U"]]],["'ilmoun","une science",[["ayn","i"],["lam","o"],["mim","U"]]],["sabroun","la patience",[["sad","a"],["ba","o"],["ra","U"]]],["miftâhoun","une clé",[["mim","i"],["fa","o"],["ta","a"],["alif"],["ha","U"]]],["manziloun","une maison",[["mim","a"],["nun","o"],["zay","i"],["lam","U"]]]],
+ "5-4":[["jaddoun","un grand-père",[["jim","a"],["dal","sU"]]],["'ammoun","un oncle paternel",[["ayn","a"],["mim","sU"]]],["haqqoun","la vérité",[["ha","a"],["qaf","sU"]]],["habboun","un grain",[["ha","a"],["ba","sU"]]],["khayroun","un bien",[["kha","a"],["ya","o"],["ra","U"]]],["baytoun","une maison",[["ba","a"],["ya","o"],["ta","U"]]],["yawmoun","un jour",[["ya","a"],["waw","o"],["mim","U"]]],["nawmoun","le sommeil",[["nun","a"],["waw","o"],["mim","U"]]]]};
+function lrsMotsPart(c){const id=c.mots;return lrsMots(id,c.de,c.a);}
+function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class="lrs-mots">${W.map(w=>`<div class="lrs-mot"><span class="lrs-ma" lang="ar">${lrsMot(w[2])}</span><span class="lrs-mt"><b>${w[0]}</b><small>${w[1]}</small></span></div>`).join("")}</div>`;}
+(function(){
+ const ids=["5-1","5-2","5-3","5-4"];
+ const intro={"5-1":["Lire un mot","Lire un mot, c'est lire chaque lettre avec sa voyelle, de droite à gauche, puis les assembler.","Ici, tu lis des mots courts : trois voyelles brèves et, à la fin, le tanwîn « oun » (le signe doublé)."],
+  "5-2":["Les sons longs","Quand un alif, un yâ' ou un wâw prolonge la voyelle, on tire sur le son : « bâ-boun », « kabî-roun », « noû-roun ».","Rappel : ا د ذ ر ز و ne s'attachent pas à la lettre suivante. Dans دَارٌ, le رَ reste séparé."],
+  "5-3":["Le soukoûn dans un mot","Le petit rond arrête la lettre : on la dit avec la syllabe d'avant. « kalboun » se lit « kal-boun », pas « ka-la-boun ».","Fais attention à la dernière lettre : à l'arrêt, le tanwîn n'est pas prononcé, mais ici tu le lis en entier."],
+  "5-4":["Chadda, « ay » et « aw »","La chadda double la lettre : « jaddoun » se lit « jad-doun ». On appuie sur la lettre et on l'entend deux fois.","Un yâ' ou un wâw avec soukoûn après une fatha donne « ay » et « aw » : « khay-roun », « yaw-moun »."]};
+ ids.forEach(id=>{const W=LRS_W[id],it=intro[id],ar=W.map(w=>lrsMot(w[2]));
+  const rows=[];for(let i=0;i<W.length;i+=4)rows.push(i);
+  const cartes=[{eb:"Explication",h:it[0],p:[it[1],it[2]]}].concat(rows.map((r,k)=>({eb:"Mots · "+(k+1)+" / "+rows.length,h:"Lis chaque mot",p:["Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."],mots:id,de:r,a:Math.min(W.length,r+4)})),[{eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu sais lire ces mots lettre par lettre."],ret:"Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."}]);
+  const test=[];let seq=[];while(seq.length<6)seq=seq.concat(lrsMel(W.map((_,i)=>i)));
+  seq.slice(0,6).forEach((i,n)=>{const w=W[i];
+   if(n%2===0){const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i)).slice(0,2).map(j=>lrsMot(W[j][2]));const q=lrsQ(null,lrsMot(w[2]),o);q.q="Quel mot se lit « "+w[0]+" » ?";delete q.son;test.push(q);}
+   else{const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i&&W[j][1]!==w[1])).slice(0,2).map(j=>W[j][1]);const r=lrsMel([w[1]].concat(o));test.push({q:"Que veut dire <span class=\"lr-ar\" lang=\"ar\">"+lrsMot(w[2])+"</span> ("+w[0]+") ?",r:r,b:r.indexOf(w[1])});}});
+  LIRE_LECONS[id]={niv:5,t:"Leçon "+id.slice(2)+" · "+it[0],n:0,cartes:cartes,test:test};});
+})();
+
 function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb">${c.eb}</span>
  ${c.g?`<div class="lr-grand" lang="ar">${c.g}</div>`:""}
  ${c.trio?`<div class="lr-trio">${c.trio.map(([a,b,d])=>`<div class="lr-glass"><span class="lr-ar" lang="ar">${a}</span><b class="lr-pts">${b}</b><br><small>${d}</small></div>`).join("")}</div>`:""}
  <h2 style="margin:0">${c.h}</h2>${c.pr?`<p style="margin:0;font-size:1.1rem">🗣️ <b>${c.pr}</b></p>`:""}
  ${c.p.map(t=>`<div class="lr-ligne"><span class="ic">•</span><span>${t}</span></div>`).join("")}
  ${c.piege?`<div class="lr-piege">⚠️ ${c.piege}</div>`:""}${c.ret?`<div class="lr-retenir">⭐ ${c.ret}</div>`:""}
- ${lrsBtnExpl(c.ex)}${c.fm?lrsFormes(c.fm):""}${c.vs!==undefined?lrsVerset(c.vs):""}${c.gr?lrsGrille(c.gr):""}${c.g&&c.g.length===1?`<div class="lr-son-q" style="margin:0">${lrsBtnLettre(c.g)}</div><div class="lr-voix" data-l="${c.g}">${voixBloc(c.g)}</div>`:""}</div>`;}
+ ${lrsBtnExpl(c.ex)}${c.fm?lrsFormes(c.fm):""}${c.vs!==undefined?lrsVerset(c.vs):""}${c.mots?lrsMotsPart(c):""}${c.gr?lrsGrille(c.gr):""}${c.g&&c.g.length===1?`<div class="lr-son-q" style="margin:0">${lrsBtnLettre(c.g)}</div><div class="lr-voix" data-l="${c.g}">${voixBloc(c.g)}</div>`:""}</div>`;}
 function lireAller(d){const L=LIRE_LECONS[LR_ID];LR_I=Math.max(0,Math.min(L.cartes.length-1,LR_I+d));const z=$("#lrZone");if(z){z.innerHTML=lireCorps();window.scrollTo({top:0,behavior:"smooth"});}}
 function lireCorps(){const L=LIRE_LECONS[LR_ID],n=L.cartes.length,der=LR_I===n-1;
  return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?`<a class="btn btn-or" href="#lire-${LR_ID}-test">Passer le test</a>`:`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
