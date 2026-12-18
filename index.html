@@ -1985,8 +1985,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rp2-pt{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0}
 .rp2-pill{height:30px;border-radius:999px;border:1px solid rgba(236,196,98,.25);background:#021817;color:#fff;font:700 .86rem var(--f-ui);font-variant-numeric:tabular-nums;cursor:pointer;white-space:pre;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .rp2-pill.on{background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39;border-color:transparent}
-.rp2-fin{display:flex;justify-content:space-around;gap:6px}
-.rp2-fin button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(236,196,98,.25);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:var(--doux);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.rp2-fin{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.rp2-fin button{min-width:0;height:34px;border-radius:10px;border:1px solid rgba(236,196,98,.25);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:var(--doux);font:700 .84rem var(--f-ui);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .rp2-boucle{height:76px;border-radius:14px;border:1px solid rgba(236,196,98,.25);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));color:rgba(216,236,232,.6);display:flex;align-items:center;justify-content:center;gap:1px;font:700 .82rem var(--f-ui);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .rp2-boucle.on{background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39;border-color:transparent;box-shadow:0 0 0 3px rgba(236,196,98,.18),0 4px 12px rgba(0,0,0,.3)}
 .rp2-saut{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
@@ -2005,7 +2005,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rp2-fi{flex:none;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(236,196,98,.12);color:var(--or)}
 .rp2-liste .es-ligne.ici{border-color:rgba(236,196,98,.8);background:rgba(236,196,98,.12)}
 .rp2-liste .es-ligne.sans{opacity:.6}
-@media (max-width:360px){.rp2-ab{grid-template-columns:26px 1fr 60px 1fr 26px}.rp2-fin button{width:36px;height:36px}.rp2-o{width:40px}}
+@media (max-width:360px){.rp2-ab{grid-template-columns:26px 1fr 60px 1fr 26px}.rp2-fin button{height:32px;font-size:.78rem}.rp2-o{width:40px}}
 
 /* Zikrs recommandés (rubrique Wird) : une ligne simple, le nombre pour commencer, le détail au toucher */
 .zr-g{display:grid;gap:8px;margin-top:6px}
@@ -4092,9 +4092,9 @@ function lecteurRep(o,src,i){const nom=String(o.t||"son").replace(/[^\w\- ]+/g,"
  <div class="rp-barre rp2-barre" id="rpBar"><i id="rpZ"></i><i id="rpF"></i><input type="range" id="rpS" min="0" max="1000" value="0" aria-label="Position dans le son"><b class="rp-m" id="rpMA" hidden aria-label="Début A, à glisser">A</b><b class="rp-m" id="rpMB" hidden aria-label="Fin B, à glisser">B</b></div>
  <div class="rp2-ab">
   <div class="rp2-cote"><button type="button" id="rpSuite" class="${RPR.suite?"on":""}" onclick="suiteRep()" aria-label="Lecture à la suite">${rpi("suite",18)}</button><button type="button" onclick="decaleRep(-1)" aria-label="Passage A-B précédent">${rpi("fg",18)}</button></div>
-  <div class="rp2-pt"><button type="button" class="rp2-pill" id="rpBA" onclick="marqueRep('a')">A</button><div class="rp2-fin"><button type="button" onclick="ajRep('a',-1)" aria-label="A plus tôt">${rpi("g",18)}</button><button type="button" onclick="ajRep('a',1)" aria-label="A plus tard">${rpi("d",18)}</button></div></div>
+  <div class="rp2-pt"><button type="button" class="rp2-pill" id="rpBA" onclick="marqueRep('a')">A</button><div class="rp2-fin"><button type="button" onclick="ajRep('a',-1)" aria-label="A une seconde plus tôt">‹ 1</button><button type="button" onclick="ajRep('a',1)" aria-label="A une seconde plus tard">1 ›</button><button type="button" onclick="ajRep('a',-3)" aria-label="A trois secondes plus tôt">‹ 3</button><button type="button" onclick="ajRep('a',3)" aria-label="A trois secondes plus tard">3 ›</button></div></div>
   <button type="button" class="rp2-boucle" id="rpAB" onclick="boucleRep()" aria-pressed="false" aria-label="Boucle A-B"><span>A</span>${rpi("ab",26)}<span>B</span></button>
-  <div class="rp2-pt"><button type="button" class="rp2-pill" id="rpBB" onclick="marqueRep('b')">B</button><div class="rp2-fin"><button type="button" onclick="ajRep('b',-1)" aria-label="B plus tôt">${rpi("g",18)}</button><button type="button" onclick="ajRep('b',1)" aria-label="B plus tard">${rpi("d",18)}</button></div></div>
+  <div class="rp2-pt"><button type="button" class="rp2-pill" id="rpBB" onclick="marqueRep('b')">B</button><div class="rp2-fin"><button type="button" onclick="ajRep('b',-1)" aria-label="B une seconde plus tôt">‹ 1</button><button type="button" onclick="ajRep('b',1)" aria-label="B une seconde plus tard">1 ›</button><button type="button" onclick="ajRep('b',-3)" aria-label="B trois secondes plus tôt">‹ 3</button><button type="button" onclick="ajRep('b',3)" aria-label="B trois secondes plus tard">3 ›</button></div></div>
   <div class="rp2-cote"><button type="button" id="rpRep1" class="${RPR.rep1?"on":""}" onclick="rep1Rep()" aria-label="Répéter le son">${rpi("rep1",18)}</button><button type="button" onclick="decaleRep(1)" aria-label="Passage A-B suivant">${rpi("fd",18)}</button></div>
  </div>
  <div class="rp2-saut">${[[-5,"‹ 5"],[-3,"‹ 3"],[3,"3 ›"],[5,"5 ›"]].map(([v,l])=>`<button type="button" onclick="sautRep(${v})" aria-label="${v<0?"Reculer":"Avancer"} de ${Math.abs(v)} secondes">${l}</button>`).join("")}</div>
@@ -4164,7 +4164,7 @@ function initRep(){const A=$("#rpA");if(!A)return;const S=$("#rpS");
  if(auto)jouerRep();}
 /* A et B : un toucher place le repère à l'endroit où l'on est ; B lance la boucle.
    Retoucher A ou B le libère (le son continue) ; un nouveau toucher le replace là où l'on est.
-   A⇄B arrête ou relance la boucle sans perdre A et B. < > déplacent A ou B d'un dixième de seconde… par pas de 0,2 s.
+   A⇄B arrête ou relance la boucle sans perdre A et B. ‹ 1 et 1 › déplacent A ou B d'une seconde, ‹ 3 et 3 › de trois secondes.
    ← / → : le passage précédent ou suivant, de la même longueur. On peut aussi glisser A et B sur la barre. */
 const debRep=()=>RP.a!==null?RP.a:0;
 function jouerRep(){const A=$("#rpA");if(!A)return;if(A.paused){if(besoinG())grapheRep(A).catch(()=>{});else if(RPCTX&&RPCTX.state==="suspended")RPCTX.resume().catch(()=>{});
@@ -4181,10 +4181,10 @@ function marqueRep(k){const A=$("#rpA");if(!A)return;const t=A.currentTime||0;
  RP.n=0;txtRep();}
 function boucleRep(){const A=$("#rpA");if(!A)return;if(RP.b===null){toast("Touchez A au début du passage, puis B à la fin");return;}
  RP.on=!RP.on;RP.n=0;if(RP.on&&(A.currentTime<debRep()||A.currentTime>=RP.b))A.currentTime=debRep();txtRep();toast(RP.on?"Boucle A-B en marche":"Boucle arrêtée : le son continue");}
-function ajRep(k,s){const A=$("#rpA");if(!A)return;const d=A.duration||0,p=.2*s;
- if(k==="a"){const n=Math.max(0,debRep()+p);if(RP.b!==null&&n>RP.b-.3)return;RP.a=Math.round(n*10)/10;if(RP.on&&A.currentTime<RP.a)A.currentTime=RP.a;}
- else{if(RP.b===null){toast("Placez d'abord B");return;}const n=Math.min(d||RP.b+p,RP.b+p);if(n<debRep()+.3)return;RP.b=Math.round(n*10)/10;if(RP.on&&A.currentTime>=RP.b)A.currentTime=debRep();}
- txtRep();}
+function ajRep(k,s){const A=$("#rpA");if(!A)return;const d=A.duration||0;
+ if(k==="a"){let n=debRep()+s;if(RP.b!==null)n=Math.min(n,RP.b-.3);n=Math.max(0,n);if(RP.a===null&&n<=0&&s<0)return;RP.a=Math.round(n*10)/10;if(RP.on&&RP.b!==null)A.currentTime=RP.a;}
+ else{if(RP.b===null){toast("Placez d'abord B");return;}let n=RP.b+s;if(d)n=Math.min(d,n);n=Math.max(debRep()+.3,n);RP.b=Math.round(n*10)/10;if(RP.on)A.currentTime=Math.max(debRep(),RP.b-1.5);}
+ RP.n=0;txtRep();}
 function decaleRep(dir){const A=$("#rpA");if(!A)return;if(RP.b===null){toast("Placez A et B : les flèches passent au passage suivant");return;}
  const d=A.duration||0,a=debRep(),l=RP.b-a;let na=a+dir*l,nb=RP.b+dir*l;if(na<0){na=0;nb=l;}if(d&&nb>d){nb=d;na=Math.max(0,d-l);}
  RP.a=na;RP.b=nb;RP.on=true;RP.n=0;A.currentTime=na;if(A.paused)jouerRep();txtRep();}
@@ -4320,7 +4320,7 @@ const pageKurelFerme=k=>`${entete("t-mos","Répétition",k?"Réservé au "+((KUR
  :`<div class="card stack centre" style="gap:12px"><span class="pic">${ico("casque",22)}</span><b>Vous faites partie d'un kurel ?</b><div class="row" style="gap:8px;justify-content:center">${KURELS.filter(x=>!k||x.k===k).map(x=>`<button class="btn btn-or btn-p" type="button" onclick="demanderKurel('${x.k}')">${x.n}</button>`).join("")}</div></div>`}
  <a class="barre-l" href="#rep-choix"><span><b>Répétition libre</b></span>${chev()}</a></div>${pied()}`;
 /* Rubrique Répétition : le programme annuel des deux kurels et le lecteur pour répéter */
-const AIDE_REP=[["livre","Le texte et le son ensemble","Chaque xassida s'ouvre avec son PDF, page par page, et son enregistrement. Le lecteur est en bas : touchez la petite barre en haut du lecteur pour le réduire ou l'agrandir."],["play","Répéter un passage en boucle","Touchez A au début du passage, puis B à la fin : il tourne en boucle. Retouchez B pour le libérer : le son continue, et un nouveau B fixe la fin là où vous êtes. A marche pareil. Les flèches < > déplacent A ou B un tout petit peu. A⇄B arrête ou relance la boucle. Les flèches ← → des côtés passent au passage précédent ou suivant, de la même longueur."],["casque","Vitesse et hauteur (Key)","Les − + de droite ralentissent ou accélèrent sans changer la voix. Les − + de gauche (Key) rendent la voix plus grave ou plus aiguë sans changer la vitesse. Touchez Key ou x1,00 pour revenir à zéro."],["son","Sauts, liste et basses","‹5 ‹3 3› 5› reculent ou avancent de 5 ou 3 secondes. Précédent, stop et suivant passent d'un son à l'autre dans la liste. La barre Basses renforce ou adoucit les sons graves."],["etoile","Reprendre où vous étiez","Le son reprend là où vous vous étiez arrêté, même des jours plus tard. Vos réglages restent sur le téléphone."]];
+const AIDE_REP=[["livre","Le texte et le son ensemble","Chaque xassida s'ouvre avec son PDF, page par page, et son enregistrement. Le lecteur est en bas : touchez la petite barre en haut du lecteur pour le réduire ou l'agrandir."],["play","Répéter un passage en boucle","Touchez A au début du passage, puis B à la fin : il tourne en boucle. Retouchez B pour le libérer : le son continue, et un nouveau B fixe la fin là où vous êtes. A marche pareil. Sous A et B, ‹ 1 et 1 › reculent ou avancent le repère d'une seconde, ‹ 3 et 3 › de trois secondes : on peut les toucher plusieurs fois. A⇄B arrête ou relance la boucle. Les flèches ← → des côtés passent au passage précédent ou suivant, de la même longueur."],["casque","Vitesse et hauteur (Key)","Les − + de droite ralentissent ou accélèrent sans changer la voix. Les − + de gauche (Key) rendent la voix plus grave ou plus aiguë sans changer la vitesse. Touchez Key ou x1,00 pour revenir à zéro."],["son","Sauts, liste et basses","‹5 ‹3 3› 5› reculent ou avancent de 5 ou 3 secondes. Précédent, stop et suivant passent d'un son à l'autre dans la liste. La barre Basses renforce ou adoucit les sons graves."],["etoile","Reprendre où vous étiez","Le son reprend là où vous vous étiez arrêté, même des jours plus tard. Vos réglages restent sur le téléphone."]];
 const repKurels=()=>`<div class="rep-2">${KURELS.map(x=>{if(!accesKurel(x.k))return `<a class="rep-k rep-sq rep-ferme" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">Répétition</span><b>${x.n}</b><small>${ico("cadenas",13)} ${COMPTE&&COMPTE.dk===x.k?"Demande en attente":"Réservé aux membres"}</small></span></a>`;const P=progK(x.k);return `<a class="rep-k rep-sq" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">Répétition</span><b>${x.n}</b><small>${P.c?esc(P.c.t):"Programme bientôt publié"}</small></span></a>`;}).join("")}</div>`;
 PAGES.repetition=()=>`${entete("t-mos","Dahira","Répétition des kurels","Le PDF et le son ensemble, passage par passage.","","#dahira")}
  <div class="wrap stack" style="gap:16px">
