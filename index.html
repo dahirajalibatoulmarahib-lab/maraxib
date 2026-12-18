@@ -1998,9 +1998,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rp2-bass span{flex:none;padding:3px 10px;border-radius:8px;border:1px solid rgba(236,196,98,.3);font-size:.76rem;color:var(--doux)}
 .rp2-bass input{flex:1;accent-color:#ECC462;height:24px}
 .rp2-bass b{flex:none;min-width:46px;text-align:right;font-size:.74rem;color:var(--or);font-variant-numeric:tabular-nums}
-.rp2.mini .rp2-outils,.rp2.mini .rp2-l1,.rp2.mini .rp2-ab,.rp2.mini .rp2-saut,.rp2.mini .rp2-bass,.rp2.mini .rp2-kv{display:none}
-.rp2.mini .rp2-ecran{padding:5px 10px}
+.rp2-poig{height:22px;touch-action:none}
+.rp2-poig i{margin-top:8px}
+.rp2-poig.tire i{background:var(--or);width:60px}
+.rp2.mini .rp2-outils,.rp2.mini .rp2-kv,.rp2.mini .rp2-saut,.rp2.mini .rp2-bass,.rp2.mini .rp2-cote,.rp2.mini .rp2-fin,.rp2.mini .rp2-l1 .rp2-r{display:none}
+.rp2.mini .rp2-ecran{padding:4px 10px}
+.rp2.mini .rp2-ecran b{font-size:.84rem}
+.rp2.mini .rp2-l1{grid-template-columns:1fr;margin-top:6px}
+.rp2.mini .rp2-tps{height:30px;font-size:.92rem}
 .rp2.mini .rp2-barre{margin-top:14px!important}
+.rp2.mini .rp2-ab{grid-template-columns:1fr 62px 1fr;margin-top:8px}
+.rp2.mini .rp2-boucle{height:32px;border-radius:999px}
+.rp2.mini .rp2-tr{margin-top:8px}
+.rp2.mini .rp2-tr button{height:40px}
 .rp2-f .es-ligne{width:100%;text-align:left;font:inherit;cursor:pointer}
 .rp2-fi{flex:none;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(236,196,98,.12);color:var(--or)}
 .rp2-liste .es-ligne.ici{border-color:rgba(236,196,98,.8);background:rgba(236,196,98,.12)}
@@ -4137,7 +4147,7 @@ const keyTxt=k=>"Key "+(k>=0?"+":"")+k;
 const tpsF=t=>isFinite(t)&&t>=0?tps(t)+"."+Math.floor((t%1)*10):"—";
 function lecteurRep(o,src,i){const nom=String(o.t||"son").replace(/[^\w\- ]+/g," ").trim()||"son";
  return `<div class="rp rp2${RPR.mini?" mini":""}" id="rp"><audio id="rpA" src="${o.son}" preload="metadata"></audio>
- <button type="button" class="rp2-poig" onclick="miniRep()" aria-label="Agrandir ou réduire le lecteur"><i></i></button>
+ <button type="button" class="rp2-poig" id="rpPoig" aria-label="Glisser vers le bas pour réduire le lecteur, vers le haut pour l'agrandir"><i></i></button>
  <div class="rp2-outils">
   <label class="rp2-o" aria-label="Ouvrir un son du téléphone">${rpi("dossier")}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.amr" hidden onchange="moiFichier(this,'son')"></label>
   <a class="rp2-o" href="#rep-choix" aria-label="Choisir une autre xassida">${rpi("biblio")}</a>
@@ -4199,7 +4209,13 @@ function vitPas(d){vitRep(Math.round((RPR.vit+.05*d)*100)/100);}
 function vitRep(v){RPR.vit=Math.max(.25,Math.min(2,v));rpSave();appliqueRep();}
 function bassRep(v){RPR.bass=v;rpSave();const A=$("#rpA");if(A&&besoinG())grapheRep(A).catch(()=>{});appliqueRep();}
 function resteRep(){RPR.reste=!RPR.reste;rpSave();if(RP.maj)RP.maj();}
-function miniRep(){RPR.mini=!RPR.mini;rpSave();const R=$("#rp");if(R)R.classList.toggle("mini",RPR.mini);hauteurRep();}
+function miniRep(v){RPR.mini=v===undefined?!RPR.mini:!!v;rpSave();const R=$("#rp");if(R)R.classList.toggle("mini",RPR.mini);hauteurRep();setTimeout(hauteurRep,60);}
+/* Poignée : glisser vers le bas = lecteur réduit (l'essentiel), vers le haut = lecteur complet ; un simple toucher bascule. */
+function poigRep(){const P=$("#rpPoig");if(!P)return;let y0=null,dy=0;
+ P.addEventListener("pointerdown",e=>{y0=e.clientY;dy=0;try{P.setPointerCapture(e.pointerId);}catch(_){}P.classList.add("tire");});
+ P.addEventListener("pointermove",e=>{if(y0!==null)dy=e.clientY-y0;});
+ const fin=()=>{if(y0===null)return;P.classList.remove("tire");y0=null;if(dy>25)miniRep(true);else if(dy<-25)miniRep(false);else miniRep();};
+ P.addEventListener("pointerup",fin);P.addEventListener("pointercancel",()=>{P.classList.remove("tire");y0=null;});}
 function hauteurRep(){const R=$("#rp");if(R)document.documentElement.style.setProperty("--rp-h",(R.offsetHeight+24)+"px");}
 function suiteRep(){RPR.suite=!RPR.suite;if(RPR.suite)RPR.rep1=false;rpSave();majCotes();toast(RPR.suite?"Lecture à la suite : le son suivant démarre tout seul":"Lecture à la suite arrêtée");}
 function rep1Rep(){RPR.rep1=!RPR.rep1;if(RPR.rep1)RPR.suite=false;rpSave();majCotes();toast(RPR.rep1?"Le son recommence à la fin":"Répétition du son arrêtée");}
@@ -4224,7 +4240,7 @@ function initRep(){const A=$("#rpA");if(!A)return;const S=$("#rpS");
  A.addEventListener("ended",()=>{if(RP.on&&RP.b!==null){A.currentTime=debRep();RP.n++;txtRep();A.play();}else if(RPR.rep1){A.currentTime=0;A.play();}else if(RPR.suite)suivRep(true);});
  S.addEventListener("input",()=>{RP.glisse=true;const d=A.duration||0;if(d)A.currentTime=S.value/1000*d;});
  S.addEventListener("change",()=>{RP.glisse=false;});
- majCotes();txtRep();hauteurRep();setTimeout(hauteurRep,300);
+ majCotes();txtRep();poigRep();hauteurRep();setTimeout(hauteurRep,300);
  if(auto)jouerRep();}
 /* A et B : un toucher place le repère à l'endroit où l'on est ; B lance la boucle.
    Retoucher A ou B le libère (le son continue) ; un nouveau toucher le replace là où l'on est.
@@ -4384,7 +4400,7 @@ const pageKurelFerme=k=>`${entete("t-mos","Répétition",k?"Réservé au "+((KUR
  :`<div class="card stack centre" style="gap:12px"><span class="pic">${ico("casque",22)}</span><b>Vous faites partie d'un kurel ?</b><div class="row" style="gap:8px;justify-content:center">${KURELS.filter(x=>!k||x.k===k).map(x=>`<button class="btn btn-or btn-p" type="button" onclick="demanderKurel('${x.k}')">${x.n}</button>`).join("")}</div></div>`}
  <a class="barre-l" href="#rep-choix"><span><b>Répétition libre</b></span>${chev()}</a></div>${pied()}`;
 /* Rubrique Répétition : le programme annuel des deux kurels et le lecteur pour répéter */
-const AIDE_REP=[["livre","Le texte et le son ensemble","Chaque xassida s'ouvre avec son PDF, page par page, et son enregistrement. Le lecteur est en bas : touchez la petite barre en haut du lecteur pour le réduire ou l'agrandir."],["play","Répéter un passage en boucle","Touchez A au début du passage, puis B à la fin : il tourne en boucle. Retouchez B pour le libérer : le son continue, et un nouveau B fixe la fin là où vous êtes. A marche pareil. Sous A et B, ‹ 1 et 1 › reculent ou avancent le repère d'une seconde, ‹ 3 et 3 › de trois secondes : on peut les toucher plusieurs fois. A⇄B arrête ou relance la boucle. Les flèches ← → des côtés passent au passage précédent ou suivant, de la même longueur."],["casque","Vitesse et hauteur (Key)","Les − + de droite ralentissent ou accélèrent sans changer la voix. Les − + de gauche (Key) rendent la voix plus grave ou plus aiguë sans changer la vitesse. Touchez Key ou x1,00 pour revenir à zéro."],["son","Sauts, liste et basses","‹5 ‹3 3› 5› reculent ou avancent de 5 ou 3 secondes. Précédent, stop et suivant passent d'un son à l'autre dans la liste. La barre Basses renforce ou adoucit les sons graves."],["etoile","Reprendre où vous étiez","Le son reprend là où vous vous étiez arrêté, même des jours plus tard. Vos réglages restent sur le téléphone."]];
+const AIDE_REP=[["livre","Le texte et le son ensemble","Chaque xassida s'ouvre avec son PDF, page par page, et son enregistrement. Le lecteur est en bas : glissez la petite barre en haut du lecteur vers le bas pour le réduire, vers le haut pour l'agrandir."],["play","Répéter un passage en boucle","Touchez A au début du passage, puis B à la fin : il tourne en boucle. Retouchez B pour le libérer : le son continue, et un nouveau B fixe la fin là où vous êtes. A marche pareil. Sous A et B, ‹ 1 et 1 › reculent ou avancent le repère d'une seconde, ‹ 3 et 3 › de trois secondes : on peut les toucher plusieurs fois. A⇄B arrête ou relance la boucle. Les flèches ← → des côtés passent au passage précédent ou suivant, de la même longueur."],["casque","Vitesse et hauteur (Key)","Les − + de droite ralentissent ou accélèrent sans changer la voix. Les − + de gauche (Key) rendent la voix plus grave ou plus aiguë sans changer la vitesse. Touchez Key ou x1,00 pour revenir à zéro."],["son","Sauts, liste et basses","‹5 ‹3 3› 5› reculent ou avancent de 5 ou 3 secondes. Précédent, stop et suivant passent d'un son à l'autre dans la liste. La barre Basses renforce ou adoucit les sons graves."],["etoile","Reprendre où vous étiez","Le son reprend là où vous vous étiez arrêté, même des jours plus tard. Vos réglages restent sur le téléphone."]];
 const repKurels=()=>`<div class="rep-2">${KURELS.map(x=>{if(!accesKurel(x.k))return `<a class="rep-k rep-sq rep-ferme" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">Répétition</span><b>${x.n}</b><small>${ico("cadenas",13)} ${COMPTE&&COMPTE.dk===x.k?"Demande en attente":"Réservé aux membres"}</small></span></a>`;const P=progK(x.k);return `<a class="rep-k rep-sq" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">Répétition</span><b>${x.n}</b><small>${P.c?esc(P.c.t):"Programme bientôt publié"}</small></span></a>`;}).join("")}</div>`;
 PAGES.repetition=()=>`${entete("t-mos","Dahira","Répétition des kurels","Le PDF et le son ensemble, passage par passage.","","#dahira")}
  <div class="wrap stack" style="gap:16px">
@@ -5798,7 +5814,7 @@ function proposeInstall(force){if(!force){if(appInstallee())return;try{if(sessio
  document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeInstall();});}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
 /* Nouveautés : présentées une fois après chaque mise à jour */
-const VERSION_APP="2026.12.18e",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas","12 PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
+const VERSION_APP="2026.12.18f",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas","12 PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.slice(0,6).map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
 (function(){try{const v=localStorage.getItem("djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v&&v!==VERSION_APP)setTimeout(()=>{if(!document.querySelector(".modale,[role=dialog]"))nouveautes();},2500);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
