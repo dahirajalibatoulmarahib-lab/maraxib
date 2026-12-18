@@ -2343,7 +2343,7 @@ const DAHIRAS = [
   {date:"2027-01-31", hote:"Mamadou Massaly", lieu:"Chez Mamadou Massaly", repere:"Medina"}
 ];
 /* Avatars des hôtes : photo si elle existe, sinon initiales sur fond doux */
-const TITRES_H=/^(dieuwrine|dieuwrigne|dwrn|soxna|sokhna|serigne|seydina)$/i;
+const TITRES_H=/^(dieuwrine|dieuwrigne|dwrn|soxna|sokhna|serigne)$/i;
 const nomsHote=h=>(h||"").split(/\s+et\s+/).map(x=>x.trim()).filter(Boolean);
 const slugH=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(dieuwrine|dieuwrigne|dwrn|soxna|sokhna|serigne) /,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
 const initH=n=>{const m=n.split(/\s+/).filter(w=>!TITRES_H.test(w));const w=m.length?m:n.split(/\s+/);return ((w[0]||"")[0]+((w.length>1?w[w.length-1]:"")[0]||"")).toUpperCase();};
