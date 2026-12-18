@@ -2134,6 +2134,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .nv-c{scroll-snap-align:start;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;text-decoration:none;color:inherit;background:linear-gradient(145deg,var(--v1),var(--v2));border:1px solid var(--vb);-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf)}
 .nv-i{flex:none;width:50px;height:50px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:rgba(3,40,38,.55);border:1px solid rgba(243,210,122,.45);color:var(--or)}
 .nv-i img{width:100%;height:100%;object-fit:cover}
+.nv-wm{border-color:rgba(243,210,122,.6)}.nv-wm .nv-i{background:radial-gradient(circle at 50% 40%,#0B5A55,#032826)}.nv-wm .nv-i img{object-fit:contain;padding:5px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .nv-i span{font-family:"Scheherazade New","Amiri Quran","Amiri",serif;font-size:1.05rem;line-height:1}
 .nv-m{min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
 .nv-m i{font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
@@ -2626,7 +2627,6 @@ function banniereDim(){
 PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocAnnonces()}
- ${blocWirdAccueil()}
  ${blocNouv()}
  ${blocRubriques()}
 </div>
@@ -3550,13 +3550,14 @@ function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
 /* Accueil : « Nouveautés », une seule rangée de petits cadres qu'on fait glisser de côté.
    Chaque nouveauté de l'application s'ajoute ici (en tête de liste), jamais en grand sur l'accueil. */
 const NOUV_ACC=[
+ {h:"#wird-mahfouz",img:"assets/wird/titre_or.png",wm:1,tag:"Chaque jour",t:"Wird Mahfouz",s:""},
+ {h:"#rep-choix",ic:"repetition",t:"Répétition libre",s:"Le PDF et le son, un passage en boucle"},
  {h:"#lire",ar:"ا ب ت",t:"Apprendre à lire",s:"Pas à pas, avec tests"},
  {h:"#lecons",ic:"livre",t:"Leçons",s:""},
  {h:"#les-xassidas",ic:"xassidas",t:"Xassidas",s:"Drous en PDF, écouter, et la Répétition libre"},
  {h:"#al-quran",ic:"coran",t:"Al-Qur'an",s:"Lire et écouter le Coran, au même endroit"},
- {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"},
- {h:"#rep-choix",ic:"repetition",t:"Répétition libre",s:"Le PDF et le son, un passage en boucle"}];
-const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c" href="${n.h}"><span class="nv-i">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>Nouveau</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
+ {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"}];
+const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
 const blocApprendreLire=()=>`<a class="al-vedette" href="#lire"><span class="al-ar" lang="ar" dir="rtl">ا ب ت</span><span class="al-m"><span class="eyebrow">Nouveau · lecture Warsh</span><b>Apprendre à lire</b><small>Pas à pas, avec tests</small></span>${chev()}</a>`;
 /* Modèle unique « Choisissez votre lecture » : même grille de couvertures pour le Coran, les xassidas et les Téere */
 function grilleLect(eb,titre,L,rep,act){return `<div class="lc-tete"><span class="eyebrow">${eb}</span><b>${titre}</b></div>
