@@ -113,6 +113,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 18/12 9 h | Claude (fil « Notifications des heures de prière ») | suivi des prières : `carteSuivi` sur `PAGES.horaires`, `spFen` (fenêtres), `localStorage` « djm-prieres », notifications natives « As-tu prié ? » (ids 2000+ et 3000+, canal « suivi », actions PRIERE) dans `planifieNatif2` | fini |
 | 16/12 21 h 55 | Claude (fil « Diagnostic design ») | nouveau design sur `index.html`, `essai-design.html` retiré | fini |
 | 17/12 9 h 35 | Claude (fil « Diagnostic design ») | bouton Aide + page Répétition sur `index.html`, `essai-aide.html` retiré | fini |
 | 17/12 9 h 50 | Claude (fil « Diagnostic design ») | barre en 5 : `#navBas`, `PAGES.accueil`, `PAGES.kaggu` → Xassidas, page Al-Qur'an, `PAGES.repetition`, statistiques de l'accueil (Médias : seulement l'onglet, pas le contenu) | fini (606a7ed, 3e2dcfe) |
