@@ -1809,18 +1809,18 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .wmx>*{position:relative}
 .wmx-haut{display:flex;align-items:center;justify-content:space-between;padding-top:6px}
 .wmx-haut .es-essai{margin:0}
-.wmx-scene{position:relative;width:min(94%,540px);margin:18px auto 0;padding:34px 0 10px}
-.wmx-l{position:relative;display:block;margin:0 auto;-webkit-clip-path:inset(-30% -8% -30% 100%);clip-path:inset(-30% -8% -30% 100%);animation:wmxEcrit .5s cubic-bezier(.55,.1,.3,1) forwards}
-.wmx-l img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(236,196,98,.35))}
-.wmx-l1{width:100%;animation-delay:0s}
-.wmx-l2{width:76%;margin-top:4%;animation-delay:.25s;animation-duration:.4s}
-.wmx-l3{width:75%;margin-top:3%;animation-delay:.45s;animation-duration:.4s}
-.wmx-nom{display:block;margin-top:22px;font:600 .92rem/1 var(--f-ui);letter-spacing:.34em;color:var(--or);opacity:0;animation:wmxNom .4s ease-out .6s forwards}
-.wmx-trait{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;width:min(70%,260px);color:var(--or);opacity:0;animation:wmxApp .3s ease-out .65s forwards}
+.wmx-scene{position:relative;width:min(92%,460px);margin:10px auto 0;padding:22px 0 4px}
+.wmx-ar{display:block;font-family:"Amiri Quran","Scheherazade New",var(--f-ar);filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(236,196,98,.3))}
+.wmx-l{position:relative;display:block;margin:0 auto;white-space:nowrap;background:linear-gradient(180deg,#FCE7A6,#E8C468 55%,#B98A2E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-clip-path:inset(-30% -8% -30% 100%);clip-path:inset(-30% -8% -30% 100%);animation:wmxEcrit .5s cubic-bezier(.55,.1,.3,1) forwards}
+.wmx-l1{font-size:clamp(1.9rem,8.4vw,2.5rem);line-height:1.9;animation-delay:0s}
+.wmx-l2{font-size:clamp(1rem,4.3vw,1.2rem);line-height:2;margin-top:2px;animation-delay:.25s;animation-duration:.4s}
+.wmx-l3{font-size:clamp(1rem,4.3vw,1.2rem);line-height:2;animation-delay:.45s;animation-duration:.4s}
+.wmx-nom{display:block;margin-top:14px;font:600 .8rem/1 var(--f-ui);letter-spacing:.34em;color:var(--or);opacity:0;animation:wmxNom .4s ease-out .6s forwards}
+.wmx-trait{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;width:min(70%,260px);color:var(--or);opacity:0;animation:wmxApp .3s ease-out .65s forwards}
 .wmx-trait::before,.wmx-trait::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}.wmx-trait::after{transform:scaleX(-1)}
 .wmx-trait b{width:8px;height:8px;transform:rotate(45deg);border:1px solid currentColor}
 .wmx-txt{max-width:440px;margin:20px auto 0;opacity:0;animation:wmxApp .3s ease-out .7s forwards}
-.wmx-txt p{margin:0 0 10px;font-size:1.12rem;line-height:1.6;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.wmx-txt p{margin:0 0 8px;font-size:1.02rem;line-height:1.6;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .wmx-go{display:block;max-width:440px;margin:28px auto 0;padding:17px;border-radius:999px;text-decoration:none;background:linear-gradient(90deg,#C9A14A,#F7DE96 50%,#C9A14A);color:#06393D;font:700 1.25rem var(--f-ui);box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.25) inset;opacity:0;animation:wmxApp .3s ease-out .7s forwards}
 @keyframes wmxEcrit{0%{-webkit-clip-path:inset(-30% -8% -30% 100%);clip-path:inset(-30% -8% -30% 100%);transform:translateY(8px)}100%{-webkit-clip-path:inset(-30% -8% -30% -8%);clip-path:inset(-30% -8% -30% -8%);transform:none}}
 @keyframes wmxNom{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.34em}}
@@ -2125,7 +2125,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .zc-src{margin:8px 0 0;font-size:.72rem;color:var(--b2)}
 .rn{position:relative;display:block;margin-top:16px;min-height:220px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;border:1.5px solid #F3D27A;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .rn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pic.a-pp,.tuile .ic.a-pp,.tj-badge .ic.a-pp{background:none!important;border:0!important;padding:0;overflow:visible}.pic>img.pp{width:44px;height:44px;display:block;border-radius:13px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.pic.a-pp{width:44px;height:44px}.tuile .ic>img.pp{width:46px;height:46px;display:block;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.tuiles.t-ligne .tuile .ic>img.pp{width:38px;height:38px}.tj-badge .ic>img.pp{width:36px;height:36px;border-radius:11px}
+.pic.a-pp,.tuile .ic.a-pp,.tj-badge .ic.a-pp{background:none!important;border:0!important;padding:0;overflow:visible}.pic>img.pp{width:44px;height:44px;display:block;border-radius:13px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.pic.a-pp{width:44px;height:44px}.tuile .ic>img.pp{width:46px;height:46px;display:block;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.tuiles.t-ligne .tuile .ic>img.pp{width:38px;height:38px}.tj-badge .ic>img.pp{width:36px;height:36px;border-radius:11px}.barre-l.bp{justify-content:flex-start}.barre-l.bp>span{flex:1}.barre-l>img.pp{flex:none;width:40px;height:40px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.lj-barre>img.pp{flex:none;width:52px;height:52px;border-radius:15px;box-shadow:0 6px 14px rgba(0,0,0,.35);position:relative;z-index:1}
 .ban-ill{display:block;margin:0 0 16px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.5);box-shadow:0 10px 26px rgba(0,0,0,.3);aspect-ratio:8/3}.ban-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.stack>.ban-ill{margin:0}
 .rep-ill{display:block;margin-bottom:12px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.3)}.rep-ill img{display:block;width:100%;height:auto}
 .rn-g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,40,38,.15),rgba(3,40,38,.75) 50%,rgba(3,40,38,.97))}
@@ -2396,7 +2396,7 @@ const ICONS = {
 const ico=(k,s=22)=>`<svg data-i="${k}" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
 Object.assign(ICONS,{tablette:ICONS.livre,magal:ICONS.minaret,organisation:ICONS.grille,secretariat:ICONS.livre,communication:ICONS.direct});
 /* Icônes dessinées (assets/pictos) : remplacent l'icône au trait dans les pastilles .pic et les tuiles */
-const PICTOS=new Set(["agenda", "boussole", "cadenas", "casque", "chapelet", "cloche", "coeur", "communication", "compte", "coran", "dahira", "dl", "etoile", "horloge", "kurel", "lettre", "lieu", "livre", "loupe", "lune", "magal", "mains", "medias", "micro", "minaret", "monnaie", "nouveau", "organisation", "play", "reglages", "repetition", "reveil", "secretariat", "son", "stats", "tablette", "tel", "userplus", "wirdm", "xassidas"]);
+const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda", "boussole", "cadenas", "casque", "chapelet", "cloche", "coeur", "communication", "compte", "coran", "dahira", "dl", "etoile", "horloge", "kurel", "lettre", "lieu", "livre", "loupe", "lune", "magal", "mains", "medias", "micro", "minaret", "monnaie", "nouveau", "organisation", "play", "reglages", "repetition", "reveil", "secretariat", "son", "stats", "tablette", "tel", "userplus", "wirdm", "xassidas"]);
 let _pp=0;const posePictos=()=>{_pp=0;document.querySelectorAll(".pic>svg[data-i],.tuile>.ic>svg[data-i],.tj-badge>.ic>svg[data-i]").forEach(v=>{const k=v.dataset.i;if(!PICTOS.has(k))return;const im=document.createElement("img");im.className="pp";im.src="assets/pictos/"+k+".svg";im.alt="";im.width=44;im.height=44;v.parentNode.classList.add("a-pp");v.replaceWith(im);});};
 new MutationObserver(()=>{if(!_pp){_pp=1;requestAnimationFrame(posePictos);}}).observe(document.documentElement,{childList:true,subtree:true});
 const ETOILE='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.2 4.3 5.3-.8-.8 5.3L23 12l-4.3 3.2.8 5.3-5.3-.8L12 23l-3.2-4.3-5.3.8.8-5.3L1 12l4.3-3.2-.8-5.3 5.3.8z" fill="currentColor"/></svg>';
@@ -4470,12 +4470,12 @@ PAGES.dahira=()=>`<div class="mono">
 
  <div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div>
  <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
- <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme")}${dernierResume()}</div>
+ <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme","","agenda")}${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div><a class="rep-ill" href="#repetition" aria-label="Répétition des kurels"><img src="assets/dahira/rep_kurel.svg" alt="" width="800" height="440" loading="lazy"></a>${repKurels()}</div>
- <div class="section">${blocJangu()}<a class="lj-barre" href="#lecons" style="--lc:#0B4A42;margin-top:10px"><span class="lj-livre"><img src="assets/hero_mosquee.jpg" alt="" style="object-position:50% 38%"></span><span class="lj-mid"><span class="lj-eb">Apprendre pas à pas</span><b>Leçons</b></span>${chev()}</a></div>
- <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t)).join("")}</div></div>
- <div class="section">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira")}</div>
+ <div class="section">${blocJangu()}<a class="lj-barre" href="#lecons" style="--lc:#0B4A42;margin-top:10px"><img class="pp" src="assets/pictos/livre.svg" alt="" width="52" height="52"><span class="lj-mid"><span class="lj-eb">Apprendre pas à pas</span><b>Leçons</b></span>${chev()}</a></div>
+ <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t,"",G.pic)).join("")}</div></div>
+ <div class="section">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira","","userplus")}</div>
  </div></div>${pied()}`;
 /* L'histoire du Dahira en cartes « Le saviez-vous ? » (textes du Dahira repris tels quels) */
 const SV_DAHIRA=()=>[
@@ -4728,12 +4728,12 @@ const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
 const MISSION_D="Engagés dans la foi, unis dans la khidma : faire vivre et transmettre l'enseignement de Serigne Touba, par les xassidas, l'éducation et le service, de Pikine à Touba.";
 const PH_H="assets/histoire/";
 const GROUPES_A=[
- {k:"dahira",t:"Notre Dahira",tag:"Notre Dahira",tout:"#histoire-daara",ph:["assets/dahira/photos/talibes.webp","assets/dahira/photos/kurel_cercle.webp","assets/dahira/photos/lecteur.webp","assets/dahira/photos/jeunes.webp"]},
- {k:"quoi",t:"Le mouridisme",tag:"Mouridisme",tout:"#mouridisme-quoi",ph:[PH_H+"st_disciples.webp",PH_H+"touba_mosquee2.webp",PH_H+"touba_mosquee.webp"]},
- {k:"serigne-touba",t:"Cheikh Ahmadou Bamba",tag:"Serigne Touba",tout:"#mouridisme-serigne-touba",ph:[PH_H+"st_portrait.webp",PH_H+"st_disciples.webp",PH_H+"touba_mosquee.webp"]},
- {k:"cheikh-ibra",t:"Mame Cheikh Ibrahima Fall",tag:"Cheikh Ibra Fall",tout:"#mouridisme-cheikh-ibra",ph:[PH_H+"cif_portrait.webp",PH_H+"lamp_fall.webp",PH_H+"cif_debout.webp"]},
- {k:"xassidas",t:"Les xassidas de Serigne Touba",tag:"Xassidas",tout:"#xassidas",ph:["assets/kaggu/xassidas.jpg"],arts:()=>ARTS_XAS},
- {k:"khalifes",t:"Les 8 khalifes de Serigne Touba",tag:"Khalife",tout:"#mouridisme-khalifes",ph:[PH_H+"touba_mosquee.webp",PH_H+"touba_mosquee2.webp"]}];
+ {k:"dahira",pic:"dahira",t:"Notre Dahira",tag:"Notre Dahira",tout:"#histoire-daara",ph:["assets/dahira/photos/talibes.webp","assets/dahira/photos/kurel_cercle.webp","assets/dahira/photos/lecteur.webp","assets/dahira/photos/jeunes.webp"]},
+ {k:"quoi",pic:"minaret",t:"Le mouridisme",tag:"Mouridisme",tout:"#mouridisme-quoi",ph:[PH_H+"st_disciples.webp",PH_H+"touba_mosquee2.webp",PH_H+"touba_mosquee.webp"]},
+ {k:"serigne-touba",pic:"plume",t:"Cheikh Ahmadou Bamba",tag:"Serigne Touba",tout:"#mouridisme-serigne-touba",ph:[PH_H+"st_portrait.webp",PH_H+"st_disciples.webp",PH_H+"touba_mosquee.webp"]},
+ {k:"cheikh-ibra",pic:"bayefall",t:"Mame Cheikh Ibrahima Fall",tag:"Cheikh Ibra Fall",tout:"#mouridisme-cheikh-ibra",ph:[PH_H+"cif_portrait.webp",PH_H+"lamp_fall.webp",PH_H+"cif_debout.webp"]},
+ {k:"xassidas",pic:"xassidas",t:"Les xassidas de Serigne Touba",tag:"Xassidas",tout:"#xassidas",ph:["assets/kaggu/xassidas.jpg"],arts:()=>ARTS_XAS},
+ {k:"khalifes",pic:"khalifes",t:"Les 8 khalifes de Serigne Touba",tag:"Khalife",tout:"#mouridisme-khalifes",ph:[PH_H+"touba_mosquee.webp",PH_H+"touba_mosquee2.webp"]}];
 const ARTS_XAS=[{"t": "Que veut dire « xassida » ?", "img": {"src": "assets/kaggu/xassidas.jpg", "pos": "50% 40%"}, "body": "<p>Le mot vient de la poésie arabe : une xassida est un poème d'au moins sept vers. En dessous, on parle simplement de vers (« abiyât »).</p><p>Serigne Touba en a donné un autre sens, à partir des lettres du mot en arabe : lire et méditer le Coran, prier sur le Prophète (PSL), savoir et attester qu'Allah est Unique, et en faire un viatique pour sa vie.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}, {"t": "Ce dont parlent les xassidas", "img": {"src": "assets/kaggu/couv_bleu.webp", "pos": "50% 40%"}, "body": "<p>Serigne Touba a écrit sur tout ce qui est utile au croyant : les piliers de l'islam et leur pratique, l'Unicité d'Allah, les louanges et les prières sur le Prophète (PSL), le récit de sa vie et de ses compagnons, et la gratitude envers Allah pour Ses bienfaits.</p><p>Il disait qu'il ne serait pas resté une seule nuit sur terre, si ce n'était pour faire revivre le Coran et la Sunna, et servir tout musulman.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}, {"t": "Les trois héritages de Serigne Touba", "img": {"src": "assets/histoire/touba_mosquee.webp", "pos": "50% 40%"}, "body": "<p>Serigne Touba a laissé à ses disciples trois repères : la grande mosquée de Touba, sa descendance, et ses xassidas.</p><p>De ses xassidas, il disait qu'elles sont ses traces : celui qui s'y attache arrive jusqu'à lui. Il disait aussi que, comme miracle, il ne retenait que ses écrits.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}, {"t": "Qui a transcrit les xassidas ?", "img": {"src": "assets/kaggu/bibliotheque.jpg", "pos": "50% 40%"}, "body": "<p>Nous devons la transcription des écrits de Serigne Touba surtout à son frère, Serigne Massamba Mbacké, et à Serigne Amzatou Diakhaté, son scribe pendant l'exil en Mauritanie.</p><p>Leur nombre est impossible à fixer : Serigne Abdoul Ahad disait qu'on en remplirait un camion, et Serigne Fallou que sept dromadaires ne pourraient les porter. Certaines ont été enfouies dans la terre, d'autres confiées à la mer.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}, {"t": "Avant, pendant et après l'exil", "img": {"src": "assets/histoire/st_disciples.webp", "pos": "50% 40%"}, "body": "<p>Serigne Touba classait lui-même ses écrits en trois périodes : avant le départ en exil, pendant le voyage en mer et l'exil, et après le retour au Sénégal.</p><p>Les xassidas du retour d'exil sont considérées comme les plus précieuses. Mais certaines œuvres d'avant l'exil restent très célèbres, comme Mafâtîhul Bichri ou Sindîdi.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}, {"t": "Les styles d'écriture", "img": {"src": "assets/kaggu/couv_bordeaux.webp", "pos": "50% 40%"}, "body": "<p>Serigne Touba a surtout écrit dans le mètre « rajaz », mais aussi dans le « wâfir », le « basît » et d'autres mètres de la poésie arabe.</p><p>Certaines xassidas, comme « Jaawartu », suivent un rythme qui n'existe dans aucun traité de poésie : un style qui lui est propre.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}, {"t": "Comment lire les xassidas", "img": {"src": "assets/kaggu/couv_canard.webp", "pos": "50% 40%"}, "body": "<p>La lecture d'une xassida est comme un oiseau qui vole : ceux qui lisent en sont les ailes, ceux qui écoutent en sont les plumes.</p><p>On la commence concentré et présent de cœur, après les ablutions, sans chercher à se faire remarquer. Les airs chantés aujourd'hui viennent des compagnons de Serigne Touba, transmis notamment chez Serigne Massamba et Serigne Saliou.</p><p class=\"note\">Source : « Les Khassaides de Serigne Touba », daaraykamil.com, avec un extrait de Serigne Khadim Lo Gaydel. Texte résumé par la Commission Digitale.</p>"}];
 const TITRES_SANS={"serigne-touba":"Qui est Cheikh Ahmadou Bamba ?","cheikh-ibra":"Qui est Mame Cheikh Ibrahima Fall ?"};
 const txtBrut=h=>{const d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim();};
@@ -4772,11 +4772,11 @@ let WMC={};try{WMC=JSON.parse(localStorage.getItem("djm-wm")||"{}");}catch(e){}
 const sauveWM=()=>{try{localStorage.setItem("djm-wm",JSON.stringify(WMC));}catch(e){}};
 /* Écran 1 : accueil (parchemin, Commencer) · Écran 2 : choix Al Khafif / Al Kamil · Écran 3 : lecture plein écran, compteur et chapelet */
 const pWM=(t,re)=>{const x=WIRD.sections.find(z=>z.t===t);const m=x?x.h.match(/<p>(.*?)<\/p>/g):[];return (m||[]).map(q=>q.replace(/<\/?p>/g,"")).filter(q=>!re||re.test(q));};
-PAGES["wird-mahfouz"]=()=>{const L=(n,w,h)=>`<span class="wmx-l wmx-l${n}"><img src="assets/wird/wmx_l${n}.webp" alt="" width="${w}" height="${h}"></span>`;
+PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</span>`;
  return `<section class="wmx">
  <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("gauche",22)}</a></div>
  <div class="wmx-scene" role="img" aria-label="Al Wirdoul Ma'houz">
-  ${L(1,1432,405)}${L(2,928,154)}${L(3,919,151)}<span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
+  <span class="wmx-ar" lang="ar" dir="rtl">${L(1,"الْوِرْدُ الْمَأْخُوذُ")}${L(2,"مِنَ اللّٰهِ تَبَارَكَ وَتَعَالَى بِوَاسِطَةِ")}${L(3,"رَسُولِهِ صَلَّى اللّٰهُ تَعَالَى عَلَيْهِ وَسَلَّمَ")}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
  <div class="wmx-trait" aria-hidden="true"><b></b></div>
  <div class="wrap wmx-txt">${pWM("Les bienfaits").slice(0,2).map(q=>`<p>${q}</p>`).join("")}</div>
  <div class="wrap"><a class="wmx-go" href="#wird-choix">Commencer</a></div></section>`;};
@@ -5013,7 +5013,7 @@ async function chargeMesAdiyas(){const e=$("#mesAd");if(!e||!COMPTE)return;try{a
 
 /* Titres des rubriques de l'accueil : médaillon, titre, accès à la rubrique */
 const FOND_BADGE="";
-const barreL=(href,haut,bas,clic="")=>`<a class="barre-l" href="${href}"${clic?` onclick="${clic}"`:""}><span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
+const barreL=(href,haut,bas,clic="",pic="")=>`<a class="barre-l${pic?" bp":""}" href="${href}"${clic?` onclick="${clic}"`:""}>${pic?`<img class="pp" src="assets/pictos/${pic}.svg" alt="" width="40" height="40">`:""}<span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
 const titreJour=(k,t,lien,img)=>`<div class="tj ac-h"><h2>${t}</h2>${lien?`<a class="tj-tv" href="${lien}">Tout voir</a>`:""}</div>`;
 
 /* Leçon du jour : chaque jour, une leçon tirée des livres de la rubrique Apprendre (même leçon pour tout le monde ce jour-là) */
@@ -5024,7 +5024,7 @@ const livreLec=id=>TEERE.find(x=>x.h==="#jang-"+id);
 /* Page Dahira : une simple barre ; la leçon s'ouvre sur sa propre page */
 function blocJangu(){setTimeout(chargeJangu,0);const {id,k}=leconDuJour(),T=livreLec(id);
  return `<a class="lj-barre" id="jangu" href="#lecon-du-jour" style="--lc:${T.c}">
-  <span class="lj-livre"><img src="${T.ph}" alt="" style="object-position:${T.pos};${T.f?"filter:"+T.f:""}"></span>
+  <img class="pp" src="assets/pictos/lecon.svg" alt="" width="52" height="52">
   <span class="lj-mid"><span class="lj-eb">Leçon du jour</span><b id="janguT">${esc(T.fr)}</b><small>${esc(T.fr)} · leçon ${k}</small></span>${chev()}</a>`;}
 async function chargeJangu(){const {id,k}=leconDuJour();try{await chargeBK(id);const e=$("#janguT"),l=lecBK(id)[k-1];if(e&&l)e.textContent=l.t;}catch(err){}}
 PAGES["lecon-du-jour"]=()=>{const {id,k}=leconDuJour();
