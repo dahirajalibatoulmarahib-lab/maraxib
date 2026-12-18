@@ -39,6 +39,8 @@ Source de chaque point entre crochets :
 
 ## 3. Firebase et comptes
 
+- **18/12 : sécurité de l'activation.** Une carte = un seul compte (le uid du compte est inscrit dans `registre`), l'activation donne toujours le rôle `membre` (la fonction du bureau est donnée ensuite par l'administrateur dans l'Espace bureau), adresse de connexion limitée à `@jalibatoul-marahib.firebaseapp.com`, photos de profil = vraies images seulement. Les règles de `firestore.rules` doivent être publiées dans la console Firebase pour que cela protège.
+
 - **Projet Firebase : `jalibatoul-marahib`.** L'appli utilise Firebase Auth (e-mail + mot de passe, via l'API REST identitytoolkit) et Cloud Firestore (REST). La clé web Firebase est dans `index.html` : elle est publique par nature et ce n'est pas un secret. [dépôt]
 - **Règles de sécurité :** fichier `firestore.rules` à la racine du dépôt. Il n'y a ni `firebase.json` ni outil de déploiement : les règles se publient **à la main dans la console Firebase** (Firestore Database > Règles) par Ousmane. **À VÉRIFIER** : que les règles publiées sont bien celles du dépôt (pas d'accès à la console depuis ici). [dépôt + notes]
 - Collections : `membres`, `registre`, `inscriptions`, `adiya`, `voix`. Tout le reste est fermé. Rôles : admin, finance, communication, moral, organisation, culturelle, kurel, sociale, comptabilite, sonorisation, feminine, oustaz. [dépôt]

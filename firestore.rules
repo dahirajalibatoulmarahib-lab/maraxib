@@ -15,6 +15,10 @@ service cloud.firestore {
     function bureau() { return role() in ['admin', 'finance', 'communication', 'moral', 'organisation', 'culturelle', 'kurel', 'sociale', 'comptabilite', 'sonorisation', 'feminine']; }
     function finance() { return role() in ['admin', 'finance']; }
     function texte(v, max) { return v is string && v.size() <= max; }
+    // Une photo de profil doit être une vraie image (rien d'autre ne peut s'y cacher).
+    function photoOk(v) { return v is string && v.size() <= 200000 && v.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'); }
+    // Adresse de connexion créée par l'application : m<téléphone>@… ou m<téléphone>.<4 chiffres>@…
+    function emailDe(tel) { return request.auth.token.email.matches('^m' + tel + '([.][0-9]{4})?@jalibatoul-marahib[.]firebaseapp[.]com$'); }
 
     // Registre des membres : chacun lit sa propre fiche ; le bureau lit tout ; seul l'administrateur écrit.
     match /membres/{uid} {
@@ -24,30 +28,43 @@ service cloud.firestore {
       allow update: if admin()
         || (connecte() && request.auth.uid == uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo', 'demandeKurel'])
-            && (!('photo' in request.resource.data) || texte(request.resource.data.photo, 200000))
+            && (!('photo' in request.resource.data) || request.resource.data.photo == '' || photoOk(request.resource.data.photo))
             && (!('demandeKurel' in request.resource.data) || request.resource.data.demandeKurel in ['', 'kurel-1', 'kurel-2']));
       allow delete: if admin();
     }
 
     // Registre : une fiche par membre (identifiant « n° de carte_téléphone »).
     // Lisible seulement par qui connaît déjà la carte ET le téléphone ; jamais listable ; écrit par l'administrateur.
+    // À la première connexion, le membre y inscrit son compte (uid) : une carte = un seul compte.
     match /registre/{id} {
       allow get: if true;
       allow list: if bureau();
-      allow create, update, delete: if admin();
+      allow create, delete: if admin();
+      allow update: if admin()
+        || (connecte()
+            && !('uid' in resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid'])
+            && request.resource.data.uid == request.auth.uid
+            && resource.data.tel is string && resource.data.tel.matches('^[0-9]{8,15}$')
+            && emailDe(resource.data.tel)
+            && existsAfter(/databases/$(database)/documents/membres/$(request.auth.uid))
+            && getAfter(/databases/$(database)/documents/membres/$(request.auth.uid)).data.carte == resource.data.carte);
     }
 
-    // Première connexion : le membre crée sa propre fiche, identique à sa ligne du registre.
+    // Première connexion : le membre crée sa propre fiche, toujours comme simple membre.
+    // Une fonction du bureau est donnée ensuite par l'administrateur, jamais par l'activation.
     function activation(uid) {
       let d = request.resource.data;
       let reg = /databases/$(database)/documents/registre/$(d.carte + '_' + d.tel);
       return connecte() && request.auth.uid == uid
         && d.keys().hasOnly(['nom', 'tel', 'carte', 'role', 'actif', 'cree', 'par'])
-        && d.carte is string && d.tel is string
-        && request.auth.token.email.matches('^m' + d.tel + '[.@].*')
+        && d.carte is string && d.tel is string && d.tel.matches('^[0-9]{8,15}$')
+        && emailDe(d.tel)
         && exists(reg)
+        && !('uid' in get(reg).data)
+        && getAfter(reg).data.uid == uid
         && get(reg).data.nom == d.nom
-        && get(reg).data.role == d.role
+        && d.role == 'membre'
         && d.actif == true;
     }
 

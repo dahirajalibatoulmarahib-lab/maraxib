@@ -4987,7 +4987,8 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
   if(!p||!ROLES_B.includes(r)){z.innerHTML=`<div class="card stack centre" style="gap:10px"><span class="pic">${ico("cadenas",22)}</span><b>Accès réservé au bureau</b><p class="muted" style="margin:0;max-width:40ch">Votre compte membre n'a pas de fonction dans le bureau. L'administrateur du Dahira peut vous en donner une.</p></div>`;return;}
   const [m,ins,ad,reg]=await Promise.all([fsList("membres"),peut.ins(r)?fsList("inscriptions"):[],peut.ad(r)?fsList("adiya"):[],fsList("registre").catch(()=>[])]);
   BU.reg=reg.sort((a,b)=>String(a.carte).localeCompare(String(b.carte)));
-  BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
+  BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));
+  if(r==="admin")reg.filter(g=>!g.uid).forEach(g=>{const c=m.filter(x=>x.carte===g.carte&&x.tel===g.tel).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)))[0];if(c){g.uid=c.id;fsMaj(`/registre/${g.id}`,{uid:c.id}).catch(()=>{});}});BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 function ongletB(o){BU.o=o;dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
@@ -5044,7 +5045,8 @@ async function creerCompte(ev,insId){ev.preventDefault();const f=ev.target,msg=f
   toast(nom+" ajouté au registre · "+carte);await chargeBureau();
  }catch(x){bt.disabled=false;bt.textContent="Ajouter au registre";msg.textContent=msgFs(x.message);}}
 async function refuserIns(id){try{await fsMaj("/inscriptions/"+id,{statut:"refusee"});toast("Demande refusée");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
-const avatar=(x,cl="")=>x&&x.photo?`<img class="bu-av ${cl}" src="${x.photo}" alt="">`:`<span class="bu-av bu-ini ${cl}">${esc(String(x&&x.nom||"?").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</span>`;
+const photoSure=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v||""))||/^assets\/[\w./-]+$/.test(String(v||""));
+const avatar=(x,cl="")=>x&&photoSure(x.photo)?`<img class="bu-av ${cl}" src="${esc(x.photo)}" alt="">`:`<span class="bu-av bu-ini ${cl}">${esc(String(x&&x.nom||"?").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</span>`;
 function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=BU.q.toLowerCase();
  const L=(BU.reg.length?BU.reg:BU.m.map(x=>({nom:x.nom,carte:x.carte,tel:x.tel,role:x.role})))
   .map(x=>({...x,cpt:comptes[x.carte],photo:(comptes[x.carte]&&comptes[x.carte].photo)||x.photo}))
@@ -5054,7 +5056,7 @@ function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=
  <small class="muted">${L.length} membre${L.length>1?"s":""}</small>
  <div class="fine" style="margin-top:8px">${L.map(x=>{const c=x.cpt,ro=(c&&c.role)||x.role||"membre";return `<div class="ligne bu-l">
   ${peut.memG(r)?`<label class="bu-avl" title="Changer la photo">${avatar(x)}<input type="file" accept="image/*" hidden onchange="photoMembre(this,'${x.carte}','${x.tel}','${c?c.id:""}')"></label>`:avatar(x)}
-  <span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${x.commission?" · "+esc(x.commission):""}</small><small class="${c?"bu-ok":"muted"}">${c?"✓ Compte activé":"Pas encore connecté"}${c&&c.demandeKurel&&!c.kurel?` · <b class="bu-dem">demande ${esc((KURELS.find(z=>z.k===c.demandeKurel)||{}).n||"")}</b>`:""}</small>
+  <span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${x.commission?" · "+esc(x.commission):""}</small><small class="${c?"bu-ok":"muted"}">${c?"✓ Compte activé":"Pas encore connecté"}${c&&BU.m.filter(z=>z.carte===x.carte).length>1?` · <b class="bu-dem">${BU.m.filter(z=>z.carte===x.carte).length} comptes</b>`:""}${c&&ro==="membre"&&x.role&&x.role!=="membre"&&ROLES[x.role]?` · <b class="bu-dem">fonction à confirmer : ${esc(ROLES[x.role])}</b>`:""}${c&&c.demandeKurel&&!c.kurel?` · <b class="bu-dem">demande ${esc((KURELS.find(z=>z.k===c.demandeKurel)||{}).n||"")}</b>`:""}</small>
   ${peut.memG(r)?`<select class="bu-sel bu-k" aria-label="Kurel de ${esc(x.nom)}" onchange="changeKurel('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')"><option value="">Pas de kurel</option>${KURELS.map(z=>`<option value="${z.k}"${((c&&c.kurel)||x.kurel)===z.k?" selected":""}>${z.n}</option>`).join("")}</select>`:((c&&c.kurel)||x.kurel?`<small class="bu-r">${esc((KURELS.find(z=>z.k===((c&&c.kurel)||x.kurel))||{}).n||"")}</small>`:"")}</span>
   ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}"${ro===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:(ro!=="membre"?`<small class="bu-r">${ROLES[ro]}</small>`:"")}</div>`;}).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre trouvé.</p>`}</div>`;}
 /* Photos : réduites sur le téléphone avant l'envoi (≈ 30 Ko) */
@@ -5771,7 +5773,7 @@ function carteNorm(v){const t=String(v||"").replace(/\s/g,"");if(!/jmtp/i.test(t
 async function fbAppel(url,corps,form){const r=await fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?new URLSearchParams(corps):JSON.stringify(corps)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||"ERREUR");return j;}
 const fbAuth=(act,c)=>fbAppel("https://identitytoolkit.googleapis.com/v1/accounts:"+act+"?key="+FB_CLE,c);
 const MAUVAIS=/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/;
-function msgFb(m){m=String(m||"");if(/TOO_MANY/.test(m))return "Trop d'essais. Patientez quelques minutes, puis réessayez.";if(/USER_DISABLED/.test(m))return "Ce compte est suspendu. Contactez le bureau du Dahira.";if(/WEAK_PASSWORD/.test(m))return "Le code doit contenir au moins 6 caractères.";if(/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|INVALID_ID_TOKEN/.test(m))return "Pour votre sécurité, déconnectez-vous puis reconnectez-vous.";if(MAUVAIS.test(m))return "Numéro ou code incorrect.";return "Pas de connexion internet. Vérifiez votre réseau et réessayez.";}
+function msgFb(m){m=String(m||"");if(/CARTE_DEJA_ACTIVEE/.test(m))return "Cette carte a déjà un compte. Connectez-vous avec votre code personnel, ou contactez le bureau du Dahira.";if(/TOO_MANY/.test(m))return "Trop d'essais. Patientez quelques minutes, puis réessayez.";if(/USER_DISABLED/.test(m))return "Ce compte est suspendu. Contactez le bureau du Dahira.";if(/WEAK_PASSWORD/.test(m))return "Le code doit contenir au moins 6 caractères.";if(/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|INVALID_ID_TOKEN/.test(m))return "Pour votre sécurité, déconnectez-vous puis reconnectez-vous.";if(MAUVAIS.test(m))return "Numéro ou code incorrect.";return "Pas de connexion internet. Vérifiez votre réseau et réessayez.";}
 function garderCompte(c){COMPTE=c;try{c?localStorage.setItem("djm-compte",JSON.stringify(c)):localStorage.removeItem("djm-compte");}catch(e){}majCompte();}
 function majCompte(){const b=$("#btnCompte");if(b){b.classList.toggle("on",!!COMPTE);b.setAttribute("aria-label",COMPTE?"Mon compte":"Se connecter");}}
 const prenomC=()=>COMPTE?String(COMPTE.n||"").trim().split(/\s+/)[0]:"";
@@ -5810,12 +5812,15 @@ async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.q
  bt.disabled=false;bt.innerHTML=t0;
  msg.textContent=MAUVAIS.test(err)?"Numéro ou code incorrect. Pour la première connexion, utilisez le numéro écrit sur votre carte de membre. Si le problème continue, contactez le bureau.":msgFb(err);}
 /* Première connexion d'un membre du registre : le compte est créé avec le téléphone et le n° de carte, puis le code personnel est demandé */
-async function activerCompte(tel,carte){const r=await fsGet("/registre/"+carte+"_"+tel).catch(()=>null);if(!r)return false;
+async function activerCompte(tel,carte){const r=await fsGet("/registre/"+carte+"_"+tel).catch(()=>null);if(!r)return false;if(r.uid)throw new Error("CARTE_DEJA_ACTIVEE");
  let j,e=`m${tel}@${FB_DOM}`;try{j=await fbAuth("signUp",{email:e,password:carte,returnSecureToken:true});}
  catch(x){if(!/EMAIL_EXISTS/.test(x.message))throw x;e=`m${tel}.${carte.slice(-4)}@${FB_DOM}`;try{j=await fbAuth("signUp",{email:e,password:carte,returnSecureToken:true});}catch(y){if(/EMAIL_EXISTS/.test(y.message))return false;throw y;}}
  try{await fbAuth("update",{idToken:j.idToken,displayName:r.nom});}catch(x){}
  garderCompte({e,n:r.nom,tel,c:carte,rt:j.refreshToken,uid:j.localId,perso:false});TOKF={t:j.idToken,x:Date.now()+50*60e3};
- await fsSet("/membres/"+j.localId,{nom:r.nom,tel,carte,role:r.role||"membre",actif:true,cree:new Date().toISOString(),par:"registre"});
+ const fiche={nom:r.nom,tel,carte,role:"membre",actif:true,cree:new Date().toISOString(),par:"registre"},RACINE=FS.slice(FS.indexOf("projects/"));
+ try{await fsReq("POST",":commit",{writes:[{update:{name:RACINE+"/membres/"+j.localId,...fsEnc(fiche)},currentDocument:{exists:false}},
+   {update:{name:RACINE+"/registre/"+carte+"_"+tel,...fsEnc({uid:j.localId})},updateMask:{fieldPaths:["uid"]},currentDocument:{exists:true}}]});}
+ catch(x){if(!/PERMISSION_DENIED/.test(x.message))throw x;await fsSet("/membres/"+j.localId,Object.assign(fiche,{role:r.role||"membre"}));}
  let connus={};try{connus=JSON.parse(localStorage.getItem("djm-idents")||"{}");connus[tel]={e,c:carte};localStorage.setItem("djm-idents",JSON.stringify(connus));}catch(x){}
  TOK_CX=j.idToken;fermeConnexion(false,true);chargeProfil();ecranCode();rafraichirCompte();return true;}
 /* Code personnel : proposé après la première connexion, modifiable ensuite dans « Mon compte » */
@@ -5867,7 +5872,7 @@ async function verifCompte(){if(!COMPTE||!COMPTE.rt)return;try{const j=await fbA
   if(!COMPTE.perso)ecranCode();chargeProfil();}catch(e){if(/USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED/.test(e.message)){garderCompte(null);rafraichirCompte();}}}
 PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
-  <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
+  <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
   <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ROLES_B.includes(COMPTE.r)?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
