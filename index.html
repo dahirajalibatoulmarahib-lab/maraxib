@@ -2125,6 +2125,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .zc-src{margin:8px 0 0;font-size:.72rem;color:var(--b2)}
 .rn{position:relative;display:block;margin-top:16px;min-height:220px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;border:1.5px solid #F3D27A;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .rn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ban-ill{display:block;margin:0 0 16px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.5);box-shadow:0 10px 26px rgba(0,0,0,.3);aspect-ratio:8/3}.ban-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.stack>.ban-ill{margin:0}
 .rep-ill{display:block;margin-bottom:12px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.3)}.rep-ill img{display:block;width:100%;height:auto}
 .rn-g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,40,38,.15),rgba(3,40,38,.75) 50%,rgba(3,40,38,.97))}
 .rn-c{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;padding:70px 18px 18px}
@@ -3483,7 +3484,7 @@ const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 2">${[1,2].map
 PAGES.wird=()=>PAGES["mes-wirds"]();
 function allerZ(id){W.cur=id;sauveW();location.hash="#chapelet";}
 PAGES["mes-wirds"]=()=>`${entete("t-mos","Wird · vos zikrs et le chapelet","Choisissez votre zikr","")}
- <div class="wrap stack" style="gap:14px">${etapeW(1,"Le zikr")}
+ <div class="wrap stack" style="gap:14px"><span class="ban-ill"><img src="assets/modules/wird.svg" alt="" width="800" height="440"></span>${etapeW(1,"Le zikr")}
   ${listeZ().map(z=>`<button class="wz" type="button" onclick="allerZ('${z.id}')"><span class="wz-n">${pad2(W.n[z.id]||0)}</span><span class="mid"><b>${esc(z.tl)}</b><small>${z.libre?"Comptez librement, sans nom":z.fr?esc(z.fr):"Mon zikr"}</small></span>${chev()}</button>`).join("")}
   <button class="btn btn-or" type="button" onclick="nouveauZ()">+ Ajouter un zikr</button>
   <form class="card stack wform" id="wForm" onsubmit="creeZ(event)">
@@ -3745,13 +3746,13 @@ const corpsEcouterX=()=>`<div class="choix-kaggu">
  </div><p class="note" style="margin-top:14px">D'autres sons de xassidas s'ajouteront ici.</p>`;
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drous"],["ecouter","Écouter"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Xassidas</h1>${ongletsMod(T,ongletX,"vaX")}</div></section>
-  <div class="wrap" style="padding-top:18px"><div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
+  <div class="wrap" style="padding-top:18px"><span class="ban-ill"><img src="assets/modules/xassidas.svg" alt="" width="800" height="440"></span><div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
 const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `<div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p>`;};
 PAGES["al-quran"]=()=>{const T=[["lire","Lire"],["ecouter","Écouter"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Al-Qur'an</h1>${ongletsMod(T,ongletQ,"vaQ")}</div></section>
-  <div class="wrap" style="padding-top:18px">${ongletQ==="lire"?corpsEssai("coran"):corpsEcouterQ()}${lienStats("Mon programme de lecture du Coran")}</div></div>${pied()}`;};
+  <div class="wrap" style="padding-top:18px"><span class="ban-ill"><img src="assets/modules/coran.svg" alt="" width="800" height="440"></span>${ongletQ==="lire"?corpsEssai("coran"):corpsEcouterQ()}${lienStats("Mon programme de lecture du Coran")}</div></div>${pied()}`;};
 PAGES.coran=()=>`${entete("t-coran","Al-Qur'an · Le Coran intégral","Le Coran","114 sourates · 30 juz · 6 236 versets · arabe et français",
  modeC==="s"?`<div class="champ-r" style="margin-top:10px">${ico("loupe",20)}<input id="qS" class="recherche" type="search" aria-label="Rechercher une sourate" placeholder="Nom ou numéro, ex. Yâ-Sîn, 36" oninput="filtreS(this.value)"></div>`:"","#al-quran")}
  <div class="wrap" style="margin-bottom:14px"><div class="chips" role="group" aria-label="Lire par"><button class="chip" aria-pressed="${modeC==="s"}" onclick="modeCoran('s')">Par sourate · 114</button><button class="chip" aria-pressed="${modeC==="j"}" onclick="modeCoran('j')">Par juz · 30</button></div></div>
@@ -4028,7 +4029,7 @@ async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
  catch(err){e.innerHTML=`<p class="muted centre" style="padding:30px 0">Impossible de charger cette xassida pour le moment.</p>`;}}
 const porte=(href,img,icone,titre,sous,extra="",clic="")=>`<a class="porte-m" href="${href}" ${clic?`onclick="${clic}"`:""}><span class="tj-badge" aria-hidden="true">${FOND_BADGE}${icone.startsWith("assets/")?`<img class="tj-img" src="${icone}" alt="">`:`<span class="ic">${ico(icone,20)}</span>`}</span><span class="mid"><b>${titre}</b><small>${sous}</small></span>${extra}${chev()}</a>`;
 PAGES.medias=()=>`${entete("t-mos","MaraXib Digital","Médias","Les podcasts du Daara.")}
- <div class="wrap"><div class="choix-kaggu">
+ <div class="wrap"><span class="ban-ill"><img src="assets/modules/medias.svg" alt="" width="800" height="440"></span><div class="choix-kaggu">
   ${porte("#podcast","assets/medias/podcast.jpg","micro","Podcast","Les livres de Serigne Touba en wolof")}
   ${porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour")}
  </div></div>${pied()}`;
@@ -6626,6 +6627,7 @@ main{padding-bottom:24px;min-height:0}
 .tete-page{padding:14px 0 12px}.tete-page h1{font-size:1.35rem}
 .mini{left:auto;right:16px;bottom:12px;width:360px}
 .rep-ill{max-width:520px;margin-left:auto;margin-right:auto}
+.ban-ill{max-width:520px;margin-left:auto!important;margin-right:auto!important}
 .mu-barre{padding:4px 14px}.rep-k.rep-sq{aspect-ratio:16/9}.an{aspect-ratio:auto;height:240px;min-height:0}
 .rp2{left:auto!important;right:12px;bottom:10px;width:min(44vw,420px);max-width:none;margin:0;max-height:calc(100vh - 72px);border-radius:20px;border:1px solid rgba(243,210,122,.45)}
 .rp2:not(.reduit){top:62px}
