@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
 // Toucher une notification : ouvrir l'application
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus();}return self.clients.openWindow('./');}));});
 // Heures de prière même application fermée (iPhone, navigateurs) : alerte envoyée par le service push-worker
-const PUSH_API='';
+const PUSH_API='https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev';
 self.addEventListener('push',e=>{e.waitUntil((async()=>{let d={};try{if(e.data)d=e.data.json();}catch(_){}
  if(!d.titre&&PUSH_API){try{d=await (await fetch(PUSH_API+'/maintenant',{cache:'no-store'})).json();}catch(_){}}
  await self.registration.showNotification(d.titre||'Heure de prière',{body:d.corps||'L\'appel à la prière',icon:'./assets/icons/icon-192.png',badge:'./assets/icons/icon-192.png',tag:'priere',renotify:true,vibrate:[300,150,300,150,600]});})());});

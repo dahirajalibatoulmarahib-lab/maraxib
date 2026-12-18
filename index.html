@@ -5296,7 +5296,7 @@ try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
 const sauveNT=()=>{try{localStorage.setItem("djm-notif",JSON.stringify(NT));}catch(e){}};
 /* Heures de prière même site fermé (iPhone, navigateurs) : service d'envoi Cloudflare (dossier push-worker) */
-const PUSH_API="";
+const PUSH_API="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev";
 const iosP=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const enAppli=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;}catch(e){return false;}};
 const pushPossible=()=>!!PUSH_API&&!estNatif()&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
@@ -5959,12 +5959,17 @@ async function essaiNotif(){const L=plugLN();if(!L)return;try{await planifieNati
  await L.schedule({notifications:[{id:9999,title:"Essai · Appel à la prière",body:"Ça sonne : tout est bon ✓",channelId:"adhan",sound:"adhan.mp3",smallIcon:"ic_stat_notif",iconColor:"#0C8080",schedule:{at:new Date(Date.now()+6e4),allowWhileIdle:true}}]});
  toast("Ferme l'appli : ça sonne dans 1 min");}catch(e){toast("Essai impossible");}}
 function androidWeb(){return !estNatif()&&/android/i.test(navigator.userAgent)&&!estIOS();}
-function carteApk(){return `<div class="card stack" style="gap:10px"><span class="eyebrow">🔔 Même application fermée</span><p class="muted" style="font-size:.88rem;margin:0">Seulement avec l'appli Android.</p><div><a class="btn btn-or" href="${APK_URL}" onclick="toast('Téléchargement en cours…')">${ico("dl",16)} Télécharger l'appli</a></div></div>`;}
+function carteApk(){return `<div class="card stack" style="gap:10px"><span class="eyebrow">🔔 Même application fermée</span><p class="muted" style="font-size:.88rem;margin:0">Avec le son de l'adhan : appli Android.</p><div><a class="btn btn-or" href="${APK_URL}" onclick="toast('Téléchargement en cours…')">${ico("dl",16)} Télécharger l'appli</a></div></div>`;}
 function conseilApk(){if(!androidWeb()||!NT.prieres.on||dansAppli())return;const j=cleJour(aujUTC());try{if(localStorage.getItem("djm-apk-vu")===j)return;}catch(e){}
  const f=()=>{if(document.querySelector(".modale,[role=dialog]")){setTimeout(f,4000);return;}try{localStorage.setItem("djm-apk-vu",j);}catch(e){}
   modale("🔔 Appel à la prière",`<p style="margin:0;font-size:1.05rem">Pour qu'il sonne même appli fermée, installe l'appli Android.</p><a class="btn btn-or" href="${APK_URL}" onclick="toast('Téléchargement en cours…')">${ico("dl",16)} Télécharger l'appli</a><p class="note" style="margin:0">Ouvre maraxib.apk › Installer</p>`);};f();}
 if(estNatif()){setTimeout(verifNatif,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)planifieNatif(false);});}
-else setTimeout(()=>{try{conseilApk();}catch(e){}},4500);
+/* iPhone (site ajouté à l'écran d'accueil) : proposer l'appel à la prière une fois par jour tant qu'il n'est pas activé */
+function autorisePush(b){const m=b.closest(".modale");activePush(b).then(()=>fermeM(m));}
+function conseilIOS(){if(!iosP()||!enAppli()||!pushPossible()||NT.push||!NT.prieres.on)return;try{if(Notification.permission==="denied")return;}catch(e){return;}const j=cleJour(aujUTC());try{if(localStorage.getItem("djm-push-vu")===j)return;}catch(e){}
+ const f=()=>{if(document.querySelector(".modale,[role=dialog]")){setTimeout(f,4000);return;}try{localStorage.setItem("djm-push-vu",j);}catch(e){}
+  modale("🔔 Appel à la prière",`<p style="margin:0;font-size:1.05rem">Recevoir l'appel à la prière, même appli fermée ?</p><button class="btn btn-or" type="button" onclick="autorisePush(this)">${ico("cloche",16)} Autoriser</button>`);};f();}
+if(!estNatif())setTimeout(()=>{try{conseilApk();conseilIOS();}catch(e){}},4500);
 
 /* ===== Les signes de lecture du Warsh : chaque signe, sa prononciation, ses règles (exemples tirés des xassidas et du Coran Warsh de l'appli) ===== */
 (function(){document.head.insertAdjacentHTML("beforeend",`<style>.sw-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.sw-nav::-webkit-scrollbar{display:none}.sw-nav .chip{flex:none}
