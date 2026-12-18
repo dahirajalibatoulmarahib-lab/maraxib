@@ -5409,7 +5409,7 @@ PAGES.adiya=()=>{const L=moisListe(),c=L[0],an=new Date().getUTCFullYear();
  </div>${pied()}`;};
 
 /* Programme complet des activités : consultable et téléchargeable (image, PDF, Word) */
-const PROG_DOCS={img:"assets/dahira/programme/programme_dahira.jpg",png:"assets/dahira/programme/programme_dahira.png",pdf:"assets/dahira/programme/programme_dahira.pdf",docx:"/_blob/6cb65390db986140c7dab35880e9ded6",nom:"programme_dahira_octobre-decembre_2026"};
+const PROG_DOCS={img:"assets/dahira/programme/programme_dahira.jpg",png:"assets/dahira/programme/programme_dahira.png",png2:"assets/dahira/programme/programme_dahira_janvier.png",img2:"assets/dahira/programme/programme_dahira_janvier.jpg",pdf:"assets/dahira/programme/programme_dahira.pdf",docx:"assets/dahira/programme/programme_dahira.docx",nom:"programme_dahira_octobre-2026_janvier-2027"};
 /* Programme : une ligne par rendez-vous, avec l'hôte ; mois à venir d'abord, dates passées repliées */
 function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,tag=x.lien?"a":"div";
  const vis=x.hote?avHote(x.hote,44):`<span class="pic">${ico(x.lien?"etoile":"dahira",20)}</span>`;
@@ -5430,10 +5430,12 @@ PAGES.calendrier=()=>`${entete("t-dim","Daara Jalibatoul Marahib","Programme des
   ${DAHIRAS.some(x=>x.video)?`<div class="stack" style="gap:8px"><span class="eyebrow">Les Dahiras en vidéo</span>${DAHIRAS.map((x,i)=>x.video?`<button type="button" class="barre-l barre-img" onclick="voirResume(${i})" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><img src="${x.couv}" alt=""><span><small>${dateFr(Date.parse(x.date+"T00:00:00Z"))}</small><b>${esc(x.lieu)}</b></span>${ico("play",18)}</button>`:"").join("")}</div>`:""}
   <div class="card stack" style="gap:12px"><span class="eyebrow">Télécharger le programme</span>
    <div class="row" style="gap:8px">
-    <button class="btn btn-or" type="button" onclick="telecharger(PROG_DOCS.png,PROG_DOCS.nom+'.png',this)">${ico("image",16)} Image</button>
+    <button class="btn btn-or" type="button" onclick="telecharger(PROG_DOCS.png,PROG_DOCS.nom+'-oct-dec.png',this)">${ico("image",16)} Oct.–Déc.</button>
+    <button class="btn btn-or" type="button" onclick="telecharger(PROG_DOCS.png2,PROG_DOCS.nom+'-janvier.png',this)">${ico("image",16)} Janvier</button>
     <button class="btn btn-doux" type="button" onclick="telecharger(PROG_DOCS.pdf,PROG_DOCS.nom+'.pdf',this)">PDF</button>
     <button class="btn btn-ligne" type="button" onclick="telecharger(PROG_DOCS.docx,PROG_DOCS.nom+'.docx',this)">Word</button></div></div>
   <img class="zoomable" src="${PROG_DOCS.img}" alt="Programme des activités du Daara, octobre à décembre 2026" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
+  <img class="zoomable" src="${PROG_DOCS.img2}" alt="Programme des activités du Daara, janvier 2027" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
  </div>${pied()}`;
 
 PAGES.rejoindre=()=>`${entete("t-dim","Adhésion","Rejoindre le Dahira","Remplissez ce formulaire. Le bureau valide votre inscription, prépare votre carte de membre et vous recontacte sur WhatsApp.")}
