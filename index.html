@@ -3906,7 +3906,15 @@ const XAS_PDF=[
  {t:"Barakatul Lezii",pages:{dir:"assets/xassidas_pdf/barakatul_lezii",n:5},pdf:"assets/xassidas_pdf/barakatul_lezii.pdf",xas:"barakatu"},
  {t:"Jalibatoul Marahib",pages:{dir:"assets/xassidas_pdf/jalibatoul_marahib",n:96},pdf:"assets/xassidas_pdf/jalibatoul_marahib.pdf",son:"assets/kurel/kurel-2/jalibatoul_marahib.mp3",xas:"jalibatul-maraghibi"},
  {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi",n:12},pdf:"assets/xassidas_pdf/sindidi.pdf",xas:"sindidi"},
- {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi_2",n:12},pdf:"assets/xassidas_pdf/sindidi_2.pdf",xas:"sindidi"}];
+ {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi_2",n:12},pdf:"assets/xassidas_pdf/sindidi_2.pdf",xas:"sindidi"},
+ {t:"Bismil Ilaahil Lazi",pages:{dir:"assets/xassidas_pdf/bismil_ilaahil_lazi",n:2},pdf:"assets/xassidas_pdf/bismil_ilaahil_lazi.pdf",xas:"bismil-ilaahil-lazi"},
+ {t:"Jazbul Qulub",pages:{dir:"assets/xassidas_pdf/jazbul_qulub",n:39},pdf:"assets/xassidas_pdf/jazbul_qulub.pdf",xas:"jazbu"},
+ {t:"Madahtu Nabiyal",pages:{dir:"assets/xassidas_pdf/madahtu_nabiyal",n:4},pdf:"assets/xassidas_pdf/madahtu_nabiyal.pdf",xas:"madahtu-nabiyyal-muntaqa"},
+ {t:"Mafatihul Bishri",pages:{dir:"assets/xassidas_pdf/mafatihul_bishri",n:95},pdf:"assets/xassidas_pdf/mafatihul_bishri.pdf",xas:"mafatihul-bishri"},
+ {t:"Mafatihul Jinan",pages:{dir:"assets/xassidas_pdf/mafatihul_jinan",n:26},pdf:"assets/xassidas_pdf/mafatihul_jinan.pdf",xas:"mafatihul-jinan"},
+ {t:"Matlabul Fawzayni",pages:{dir:"assets/xassidas_pdf/matlabul_fawzayni",n:21},pdf:"assets/xassidas_pdf/matlabul_fawzayni.pdf",xas:"matlabul-fawzayni"},
+ {t:"Mawahibu Nafih",pages:{dir:"assets/xassidas_pdf/mawahibu_nafih",n:31},pdf:"assets/xassidas_pdf/mawahibu_nafih.pdf"},
+ {t:"Muqaddamatul Amdah",pages:{dir:"assets/xassidas_pdf/muqaddamatul_amdah",n:40},pdf:"assets/xassidas_pdf/muqaddamatul_amdah.pdf",xas:"muqadamatul-amdah"}];
 const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof"};
 const pdfDeXas=x=>{const p=XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t));return p?(p.pdf||p.pages&&p.pages.dir||""):"";};
 const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#rep-x-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son · répétition":"Texte en PDF"}${p.l?" · "+LANGX[p.l]:""}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
