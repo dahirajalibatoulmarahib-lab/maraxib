@@ -3433,13 +3433,13 @@ const zcEl=(r,i)=>{const aud=ZR_AUD[r.id],fav=ZCF.includes(r.id),so=ZR_SOUR[r.id
   ${r.bf&&r.bf.length?`<div class="zc-bf"><span>Les bienfaits</span><ul>${r.bf.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
   ${r.src?`<p class="zc-src">${esc(r.src)}</p>`:""}</article>`;};
 const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class="stack" style="gap:10px;margin-top:10px"><span class="eyebrow">Zikrs recommandés</span>
- <a class="zc-carte zk" href="#zikrs"><span class="zc-bas"><span><strong>Zikrs recommandés</strong><small>Matin, soir, vendredi et plus · ${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
+ <a class="zc-carte zk" href="#zikrs"><span class="zc-bas"><span><strong>Zikrs recommandés</strong><small>${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
 PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
- <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte zk" href="#zikrs-${c.k}"><span class="zc-bas"><span><strong>${esc(c.t)}</strong><small>${esc(c.s)} · ${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
+ <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte zk" href="#zikrs-${c.k}"><span class="zc-bas"><span><strong>${esc(c.t)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
-  <div class="jb-titre"><h1>${esc(c.t)}</h1><p>${esc(c.s)} · ${L.length} zikr${L.length>1?"s":""}</p></div>
+  <div class="jb-titre"><h1>${esc(c.t)}</h1><p>${L.length} zikr${L.length>1?"s":""}</p></div>
   
   ${L.map(zcEl).join("")}</div>${pied()}`;}
 /* Leçons : guide d'apprentissage par thèmes (#lecons) : contenu dans assets/guide/guide.json */
