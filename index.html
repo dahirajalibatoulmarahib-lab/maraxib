@@ -5150,6 +5150,24 @@ let NT={bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
 const sauveNT=()=>{try{localStorage.setItem("djm-notif",JSON.stringify(NT));}catch(e){}};
+/* Heures de prière même site fermé (iPhone, navigateurs) : service d'envoi Cloudflare (dossier push-worker) */
+const PUSH_API="";
+const iosP=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const enAppli=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;}catch(e){return false;}};
+const pushPossible=()=>!!PUSH_API&&!estNatif()&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const u8b64=b=>{const s=atob((b+"===".slice((b.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(s,c=>c.charCodeAt(0));};
+async function activePush(btn){if(btn)btn.disabled=true;
+ try{if(!pushPossible()){toast("Pas disponible sur ce navigateur");return;}
+  const perm=await Notification.requestPermission();if(perm!=="granted"){toast("Notifications refusées : autorisez-les dans les réglages du téléphone");return;}
+  const reg=await navigator.serviceWorker.ready,{cle}=await (await fetch(PUSH_API+"/cle")).json();
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8b64(cle)});
+  const r=await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[]})});
+  if(!r.ok)throw 0;NT.push=true;sauveNT();toast("L'appel sonnera "+AVANCE_PRIERE+" minutes avant chaque prière, même application fermée");}
+ catch(e){toast("L'activation n'a pas pu se faire, réessayez");}finally{if(btn)btn.disabled=false;ici();}}
+async function majPush(){if(!NT.push||!pushPossible())return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub){NT.push=false;sauveNT();return;}
+ await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[]})});}catch(e){}}
+async function coupePush(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(PUSH_API+"/desabonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe();}}catch(e){}
+ NT.push=false;sauveNT();toast("Appel désactivé sur ce téléphone");ici();}
 let SON_PRIERE="assets/audio/adhan.mp3"; /* son des heures de prière : à recevoir (ex. "assets/audio/priere.mp3") */
 /* l'appel à la prière sonne toujours 10 minutes avant l'heure */
 const AVANCE_PRIERE=10;
@@ -5165,11 +5183,11 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  if(NT.bayit.on&&NT.bayit.h===hh&&fois("bayit")){let c="";try{const b=await texteBayit();if(b)c=b.fr+" (extrait de "+b.x+")";}catch(e){}notifier("Beuyit du jour",c);}
  if(NT.hadith.on&&NT.hadith.h===hh&&fois("hadith")){let c="";try{c=(await hadithPour()).t;}catch(e){}notifier("Hadith du jour",c);}
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
- if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(avantP(h)===hh&&NT.prieres.quelles.includes(p)&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);jouerSonPriere();}});}
+ if(NT.prieres.on&&!estNatif()&&!NT.push)HORAIRES.liste.forEach(([p,h])=>{if(avantP(h)===hh&&NT.prieres.quelles.includes(p)&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);jouerSonPriere();}});}
 setInterval(verifNotifs,20000);
-function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres");}
+function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres");if(k==="prieres")majPush();}
 function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();}}
-function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();}
+function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();majPush();}
 async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",esc2=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
  const ev=(uid,t,dur,titre,desc,av=0)=>{const dt=new Date(t).toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";L.push("BEGIN:VEVENT","UID:"+uid+"@dahirajalibatoulmarahib","DTSTAMP:"+st,"DTSTART:"+dt,"DURATION:PT"+dur+"M","SUMMARY:"+esc2(titre),"DESCRIPTION:"+esc2(desc),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(titre),"TRIGGER:-PT"+av+"M","END:VALARM","END:VEVENT");};
@@ -5197,7 +5215,11 @@ PAGES.notifications=()=>`${entete("t-mos","Rappels","Notifications","Recevez cha
    ${NT.prieres.on?`<div class="jours" style="padding-left:58px">${HORAIRES.liste.map(([p,h])=>`<button type="button" class="chip" aria-pressed="${NT.prieres.quelles.includes(p)}" onclick="priereNT('${p}')">${p} ${hFr(h)}</button>`).join("")}</div>
     <small class="muted" style="padding-left:58px">L'appel sonne ${AVANCE_PRIERE} minutes avant chaque prière.</small>`:""}</div>
   <a class="card acc-prog" href="#programme" style="margin-top:0"><span class="pic">${ico("reveil",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Wird et lectures</small><b>Mes rappels de Mon programme</b></span>${chev()}</a>
-  ${estNatif()?`<div class="card stack" style="gap:6px"><span class="eyebrow">🔔 Même application fermée ✓</span></div>`:`<div class="card stack" style="gap:10px"><span class="eyebrow">Même site fermé</span>
+  ${estNatif()?`<div class="card stack" style="gap:6px"><span class="eyebrow">🔔 Même application fermée ✓</span></div>`:`${PUSH_API?`<div class="card stack" style="gap:10px"><span class="eyebrow">🔔 Même application fermée</span>
+   ${iosP()&&!enAppli()?`<p class="muted" style="font-size:.88rem;margin:0">Sur iPhone : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ». Ouvrez l'application depuis cette icône et revenez ici.</p>`
+   :!pushPossible()?`<p class="muted" style="font-size:.88rem;margin:0">Pas disponible sur ce navigateur.</p>`
+   :NT.push?`<div class="row" style="gap:8px;align-items:center"><span class="note">✓ Activé</span><button class="btn btn-ligne" type="button" onclick="coupePush()">Désactiver</button></div>`
+   :`<div><button class="btn btn-or" type="button" onclick="activePush(this)">${ico("cloche",16)} Activer sur ce téléphone</button></div>`}</div>`:""}<div class="card stack" style="gap:10px"><span class="eyebrow">Même site fermé</span>
    <div><button class="btn btn-ligne" type="button" onclick="agendaNT(this)">${ico("agenda",16)} Ajouter à mon agenda</button></div></div>`}
  </div>${pied()}`;
 

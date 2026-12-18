@@ -1,0 +1,50 @@
+# Met en ligne le service d'envoi des notifications des heures de prière (Cloudflare Workers, gratuit).
+# Il faut une fois le secret CLOUDFLARE_API_TOKEN (Settings > Secrets and variables > Actions).
+name: Notifications iPhone
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "push-worker/**"
+      - ".github/workflows/push-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: push-worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier la clé Cloudflare
+        id: cle
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Secret CLOUDFLARE_API_TOKEN pas encore ajouté : rien n'est mis en ligne."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+
+      - uses: actions/setup-node@v4
+        if: steps.cle.outputs.ok == '1'
+        with:
+          node-version: "20"
+
+      - name: Mettre en ligne
+        if: steps.cle.outputs.ok == '1'
+        run: |
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@3 deploy 2>&1 | tee deploy.log
+          grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1 > adresse.txt || true
+          echo "Adresse du service : $(cat adresse.txt)"

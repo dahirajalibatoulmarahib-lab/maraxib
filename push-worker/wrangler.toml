@@ -1,0 +1,13 @@
+# Service d'envoi des notifications des heures de prière (iPhone et navigateurs)
+# Cloudflare Workers, offre gratuite. Mis en ligne par .github/workflows/push-worker.yml
+name = "maraxib-prieres"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "6219a6d6f63845358e634eeba9941a8f"
