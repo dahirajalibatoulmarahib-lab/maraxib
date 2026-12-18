@@ -382,7 +382,8 @@ a.ligne:active{background:var(--verre)}
 .wm-txt{margin-top:34px} .wm-txt p{margin:0 0 12px;font-size:1.06rem;line-height:1.55;color:#F2F7F5}
 .wm-go{display:block;margin-top:26px;padding:17px;border-radius:999px;text-align:center;text-decoration:none;background:linear-gradient(90deg,#C9A14A,#F3D58A 50%,#C9A14A);color:#06393D;font:700 1.25rem var(--f-ui);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.35)}
 .wm-menu{margin-top:-1px;min-height:calc(100vh - 64px);padding:6px 0 120px;background:radial-gradient(120% 60% at 50% 0,#0f7a6c,#06393D 55%,#04262A)}
-.wm-titre{display:block;width:min(74%,320px);height:auto;margin:30px auto 0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.wm-ar{display:inline-block;font-family:"AAL Maghribi","Amiri Quran",var(--f-ar);line-height:1.7;white-space:nowrap;background:linear-gradient(180deg,#FCE7A6,#E8C468 55%,#B98A2E);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(236,196,98,.25))}
+.wm-titre{margin:22px auto 4px;text-align:center}.wm-titre .wm-ar{font-size:clamp(2.4rem,11vw,3.1rem)}.wm-une-t .wm-ar{font-size:2.1rem;margin:0}.nv-wm .wm-ar{font-size:1.15rem;line-height:1.3}
 .wm-lat{margin:8px 0 0;text-align:center;font:500 1.5rem var(--f-ui);color:#fff}
 .wm-btns{display:flex;flex-direction:column;gap:16px;margin:32px auto 0;max-width:440px}
 .wm-or{display:block;padding:9px;border-radius:999px;text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg fill='none' stroke='%23ECC462' stroke-opacity='.75' stroke-width='.9'%3E%3Ccircle cx='11' cy='6.5' r='3.2'/%3E%3Ccircle cx='11' cy='15.5' r='3.2'/%3E%3Ccircle cx='6.5' cy='11' r='3.2'/%3E%3Ccircle cx='15.5' cy='11' r='3.2'/%3E%3Ccircle cx='11' cy='11' r='1.3' fill='%23ECC462'/%3E%3C/g%3E%3C/svg%3E") center/20px 20px,#06393D;box-shadow:inset 0 0 0 1.5px #C9A14A,0 8px 20px rgba(0,0,0,.35)}
@@ -3648,7 +3649,7 @@ const NOUV_ACC=[
  {h:"#les-xassidas",ic:"xassidas",t:"Xassidas",s:"Drous en PDF, écouter"},
  {h:"#al-quran",ic:"coran",t:"Al-Qur'an",s:"Lire et écouter le Coran, au même endroit"},
  {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"}];
-const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
+const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.wm?WM_AR:n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
 const blocApprendreLire=()=>`<a class="al-vedette" href="#lire"><span class="al-ar" lang="ar" dir="rtl">ا ب ت</span><span class="al-m"><span class="eyebrow">Nouveau · lecture Warsh</span><b>Apprendre à lire</b><small>Pas à pas, avec tests</small></span>${chev()}</a>`;
 /* Modèle unique « Choisissez votre lecture » : même grille de couvertures pour le Coran, les xassidas et les Téere */
 function grilleLect(eb,titre,L,rep,act){return `<div class="lc-tete"><span class="eyebrow">${eb}</span><b>${titre}</b></div>
@@ -4741,9 +4742,11 @@ const blocEcouteAccueil=()=>`<div class="section ec-acc"><div class="ec-une">
  <div class="ec-vite">${SOUR_A.map(n=>`<button type="button" class="chip" onclick="$('#ecSour').value=${n};ecouterSourate(${n})">${esc(SOURATES[n-1].nom)}</button>`).join("")}</div>
  <div class="ec-liens"><a href="#coran-audio">Tous les récitateurs</a><a href="#ecouter">Xassidas et zikrs</a></div></div></div>`;
 function recAcc(i){recChoisi=i;try{localStorage.setItem("djm-recit",i)}catch(e){}document.querySelectorAll(".ec-r").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));const N=$("#ecNom");if(N)N.textContent=RECIT[i].n;}
+/* Titre arabe du Wird, en écriture maghribi dorée (même rendu partout) */
+const WM_AR=`<span class="wm-ar" lang="ar" dir="rtl">الْوِرْدُ الْمَأْخُوذْ</span>`;
 /* Accueil : Wird Mahfouz mis en avant */
 const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
- <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span><img src="assets/wird/titre_or.png" alt="Al Wirdoul Ma'houz" width="1458" height="735"><b>Wird Mahfouz</b></span>
+ <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span>${WM_AR}<b>Wird Mahfouz</b></span>
  <span class="wm-une-b"><span>Al Khafif</span><span>Al Kamil</span><span>Al Khaatim</span></span></a>`;
 
 
@@ -4799,13 +4802,13 @@ PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</s
  return `<section class="wmx">
  <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("gauche",22)}</a></div>
  <div class="wmx-scene" role="img" aria-label="Al Wirdoul Ma'houz">
-  <span class="wmx-ar" lang="ar" dir="rtl">${L(1,"الورد المأخوذ")}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
+  <span class="wmx-ar" lang="ar" dir="rtl">${L(1,"الْوِرْدُ الْمَأْخُوذْ")}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
  <div class="wmx-trait" aria-hidden="true"><b></b></div>
  <div class="wrap wmx-txt">${pWM("Les bienfaits").slice(0,2).map(q=>`<p>${q}</p>`).join("")}</div>
  <div class="wrap"><a class="wmx-go" href="#wird-choix">Commencer</a></div></section>`;};
 PAGES["wird-choix"]=()=>`<section class="wm-menu"><div class="wrap">
  <div class="wm-tete"><a class="wm-ib" href="#wird-mahfouz" aria-label="Retour">${ico("gauche",22)}</a><b>Al Wirdoul Ma'houz</b></div>
- <img class="wm-titre" src="assets/wird/titre_or.png" alt="Al Wirdoul Ma'houz" width="1458" height="735"><p class="wm-lat">Al Wirdoul Ma'houz</p>
+ <div class="wm-titre">${WM_AR}</div>
  <div class="wm-btns"><a class="wm-or" href="#wird-khafif"><span>Al Khafif<small>Le wird léger · ${WMF.khafif.length} formules</small></span></a><a class="wm-or" href="#wird-kamil"><span>Al Kamil<small>Le wird complet · ${WMF.kamil.length} formules</small></span></a><a class="wm-or" href="#wird-khatim"><span>Al Khaatim<small>${WMF.khatim.length} formules</small></span></a></div>
  <div class="wm-tout"><span>Tout lire à la suite</span>${Object.keys(WMF).map(k=>`<a href="#wird-texte-${k}">${NOM_WM[k]}</a>`).join("")}</div>
  <p class="note centre" style="margin:0 0 12px"><a class="lien-or" href="#signes-warsh">Les signes de lecture du Warsh : comment les dire</a></p>
