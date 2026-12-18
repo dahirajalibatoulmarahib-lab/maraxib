@@ -1819,12 +1819,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .wmx-haut{display:flex;align-items:center;justify-content:space-between;padding-top:6px}
 .wmx-haut .es-essai{margin:0}
 .wmx-scene{position:relative;width:min(92%,460px);margin:10px auto 0;padding:22px 0 4px}
-.wmx-ar{display:block;font-family:"Amiri Quran","Scheherazade New",var(--f-ar);filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(236,196,98,.3))}
+.wmx-ar{display:block;font-family:"AAL Maghribi","Amiri Quran",var(--f-ar);filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(236,196,98,.3))}
 .wmx-l{position:relative;display:block;margin:0 auto;white-space:nowrap;background:linear-gradient(180deg,#FCE7A6,#E8C468 55%,#B98A2E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-clip-path:inset(-30% -8% -30% 100%);clip-path:inset(-30% -8% -30% 100%);animation:wmxEcrit .5s cubic-bezier(.55,.1,.3,1) forwards}
-.wmx-l1{font-size:clamp(1.9rem,8.4vw,2.5rem);line-height:1.9;animation-delay:0s}
+.wmx-l1{font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.7;animation-delay:0s}
 .wmx-l2{font-size:clamp(1rem,4.3vw,1.2rem);line-height:2;margin-top:2px;animation-delay:.25s;animation-duration:.4s}
 .wmx-l3{font-size:clamp(1rem,4.3vw,1.2rem);line-height:2;animation-delay:.45s;animation-duration:.4s}
-.wmx-nom{display:block;margin-top:14px;font:600 .8rem/1 var(--f-ui);letter-spacing:.34em;color:var(--or);opacity:0;animation:wmxNom .4s ease-out .6s forwards}
+.wmx-nom{display:block;margin-top:10px;font:600 .66rem/1 var(--f-ui);letter-spacing:.34em;color:var(--or);opacity:0;animation:wmxNom .4s ease-out .6s forwards}
 .wmx-trait{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;width:min(70%,260px);color:var(--or);opacity:0;animation:wmxApp .3s ease-out .65s forwards}
 .wmx-trait::before,.wmx-trait::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}.wmx-trait::after{transform:scaleX(-1)}
 .wmx-trait b{width:8px;height:8px;transform:rotate(45deg);border:1px solid currentColor}
@@ -4799,7 +4799,7 @@ PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</s
  return `<section class="wmx">
  <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("gauche",22)}</a></div>
  <div class="wmx-scene" role="img" aria-label="Al Wirdoul Ma'houz">
-  <span class="wmx-ar" lang="ar" dir="rtl">${L(1,"الْوِرْدُ الْمَأْخُوذُ")}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
+  <span class="wmx-ar" lang="ar" dir="rtl">${L(1,"الورد المأخوذ")}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
  <div class="wmx-trait" aria-hidden="true"><b></b></div>
  <div class="wrap wmx-txt">${pWM("Les bienfaits").slice(0,2).map(q=>`<p>${q}</p>`).join("")}</div>
  <div class="wrap"><a class="wmx-go" href="#wird-choix">Commencer</a></div></section>`;};
