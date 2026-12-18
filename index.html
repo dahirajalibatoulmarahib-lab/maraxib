@@ -2115,6 +2115,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .zc-src{margin:8px 0 0;font-size:.72rem;color:var(--b2)}
 .rn{position:relative;display:block;margin-top:16px;min-height:220px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;border:1.5px solid #F3D27A;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .rn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rep-ill{display:block;margin-bottom:12px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.3)}.rep-ill img{display:block;width:100%;height:auto}
 .rn-g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,40,38,.15),rgba(3,40,38,.75) 50%,rgba(3,40,38,.97))}
 .rn-c{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;padding:70px 18px 18px}
 .rn-nv{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#063B38;background:#F3D27A;padding:4px 10px;border-radius:999px}
@@ -4333,6 +4334,7 @@ const AIDE_REP=[["livre","Le texte et le son ensemble","Chaque xassida s'ouvre a
 const repKurels=()=>`<div class="rep-2">${KURELS.map(x=>{if(!accesKurel(x.k))return `<a class="rep-k rep-sq rep-ferme" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">Répétition</span><b>${x.n}</b><small>${ico("cadenas",13)} ${COMPTE&&COMPTE.dk===x.k?"Demande en attente":"Réservé aux membres"}</small></span></a>`;const P=progK(x.k);return `<a class="rep-k rep-sq" href="#${x.k}"><img src="${x.img}" alt="" loading="lazy"><span class="rep-g"></span><span class="rep-c"><span class="eyebrow">Répétition</span><b>${x.n}</b><small>${P.c?esc(P.c.t):"Programme bientôt publié"}</small></span></a>`;}).join("")}</div>`;
 PAGES.repetition=()=>`${entete("t-mos","Dahira","Répétition des kurels","Le PDF et le son ensemble, passage par passage.","","#dahira")}
  <div class="wrap stack" style="gap:16px">
+  <span class="rep-ill"><img src="assets/dahira/rep_kurel.svg" alt="" width="800" height="440"></span>
   ${repKurels()}
   ${calRep()}
  </div>${pied()}`;
@@ -4393,7 +4395,7 @@ PAGES.dahira=()=>`<div class="mono">
  <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
  <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme")}${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","")}${blocGrandsRdv()}</div>
- <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}</div>
+ <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div><a class="rep-ill" href="#repetition" aria-label="Répétition des kurels"><img src="assets/dahira/rep_kurel.svg" alt="" width="800" height="440" loading="lazy"></a>${repKurels()}</div>
  <div class="section">${blocJangu()}<a class="lj-barre" href="#lecons" style="--lc:#0B4A42;margin-top:10px"><span class="lj-livre"><img src="assets/hero_mosquee.jpg" alt="" style="object-position:50% 38%"></span><span class="lj-mid"><span class="lj-eb">Apprendre pas à pas</span><b>Leçons</b></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t)).join("")}</div></div>
  <div class="section">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira")}</div>
