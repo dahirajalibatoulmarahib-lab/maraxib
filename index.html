@@ -5992,8 +5992,8 @@ var LIRE_LECONS={"1-1":{niv:1,t:"Leçon 1 · ا ب ت ث",cartes:[
  {eb:"À retenir",g:"ا ب ت ث",h:"Bravo, vous connaissez 4 lettres !",p:["Alif : support ou prolongation.","Bâ' : « b » · Tâ' : « t » · Thâ' : « th »."],ret:"Passez maintenant le petit test : il faut 4 bonnes réponses sur 5."}],
  test:[
  {q:"Dans quel sens lit-on l'arabe ?",r:["De gauche à droite","De droite à gauche","De haut en bas"],b:1},
- {q:"Quelle lettre a un seul point en dessous ?",ar:1,r:["ث","ت","ب"],b:2},
- {q:"Combien de points a la lettre ت ?",r:["1 point","2 points","3 points"],b:1},
+ {q:"Quelle lettre s'appelle « Bâ' » ?",ar:1,r:["ث","ت","ب"],b:2},
+ {q:"Comment se lit la lettre ت ?",r:["« b »","« t »","« th »"],b:1},
  {q:"Pour quelle lettre met-on le bout de la langue entre les dents ?",ar:1,r:["ث","ب","ا"],b:0},
  {q:"Que fait l'alif (ا) quand il vient après une lettre ?",r:["Il allonge le son","Il se prononce « l »","Il ne change rien"],b:0}]}};
 const lireEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-lire")||"{}");}catch(e){return {};}};
@@ -6141,9 +6141,9 @@ function lrsMel(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 function lrsQ(son,bonne,autres){const r=lrsMel([bonne].concat(autres));return {q:"Écoute, puis choisis ce que tu entends",son:son,ar:1,r:r,b:r.indexOf(bonne)};}
 function lrsTestLettres(idx,n){const pool=idx.filter(i=>i>0).length>=3?idx.filter(i=>i>0):[1,2,3,4,5,6];
  return lrsMel(pool).slice(0,n).map(i=>{const o=lrsMel(pool.filter(j=>j!==i)).slice(0,2).map(j=>LRS_AR[j]);return lrsQ(["lettres",LRS_KY[i]],LRS_AR[i],o);});}
-function lrsTestCat(c,idx){const C=LRS_CAT[c],p=idx.filter(i=>i>=C.a0),qs=[];
- lrsMel(p).slice(0,3).forEach(i=>{const k=Math.floor(Math.random()*3),o=[0,1,2].filter(x=>x!==k).map(x=>lrsSyl(c,i,x).ar);qs.push(lrsQ([c,lrsSyl(c,i,k).key],lrsSyl(c,i,k).ar,o));});
- lrsMel(p).slice(0,3).forEach(i=>{const k=Math.floor(Math.random()*3),o=lrsMel(p.filter(j=>j!==i)).slice(0,2).map(j=>lrsSyl(c,j,k).ar);qs.push(lrsQ([c,lrsSyl(c,i,k).key],lrsSyl(c,i,k).ar,o));});
+function lrsTestCat(c,idx){const C=LRS_CAT[c],p=idx.filter(i=>i>=C.a0),qs=[],vu={};
+ lrsMel(p).slice(0,3).forEach(i=>{const k=Math.floor(Math.random()*3),o=[0,1,2].filter(x=>x!==k).map(x=>lrsSyl(c,i,x).ar);vu[lrsSyl(c,i,k).key]=1;qs.push(lrsQ([c,lrsSyl(c,i,k).key],lrsSyl(c,i,k).ar,o));});
+ lrsMel(p).filter(i=>[0,1,2].some(k=>!vu[lrsSyl(c,i,k).key])).slice(0,3).forEach(i=>{const ks=lrsMel([0,1,2].filter(x=>!vu[lrsSyl(c,i,x).key])),k=ks[0],o=lrsMel(p.filter(j=>j!==i)).slice(0,2).map(j=>lrsSyl(c,j,k).ar);vu[lrsSyl(c,i,k).key]=1;qs.push(lrsQ([c,lrsSyl(c,i,k).key],lrsSyl(c,i,k).ar,o));});
  return lrsMel(qs);}
 (function(){
  /* Leçons du niveau 1 : on ajoute des questions d'écoute au test */
@@ -6179,7 +6179,9 @@ function lrsForme(i,t){const L=LRS_AR[i],Z="\u200D",nj=LRS_NJ.indexOf(i)>=0;
 function lrsFormes(l){return `<div class="lrs-formes"><div class="lrs-fh"><span></span><small>Fin</small><small>Milieu</small><small>Début</small><small>Seule</small></div>${l.map(i=>{const k=LRS_KY[i];
  return `<div class="lrs-fr"><button type="button" class="lrs-fn" onclick="lrsPlay('lettres','${k}')" aria-label="Écouter">${ico("son",18)}<small>${LRS_NM[i]}</small></button>${[3,2,1,0].map(t=>{const f=lrsForme(i,t);return `<span class="lrs-fc${f?"":" vide"}" lang="ar">${f||"—"}</span>`;}).join("")}</div>`;}).join("")}</div>`;}
 function lrsTestForme(idx,n){const pool=idx.concat([1,2,3,4,5,11,15,17,19,22,23,24,27]).filter((v,i,a)=>a.indexOf(v)===i);
- let seq=[];while(seq.length<n)seq=seq.concat(lrsMel(idx));return seq.slice(0,n).map(i=>{const t=LRS_NJ.indexOf(i)>=0?0:1,o=lrsMel(pool.filter(j=>j!==i&&(t===0||LRS_NJ.indexOf(j)<0))).slice(0,2).map(j=>lrsForme(j,t));
+ let seq=[];while(seq.length<n)seq=seq.concat(lrsMel(idx));return seq.slice(0,n).map((i,m)=>{const t=LRS_NJ.indexOf(i)>=0?0:(m<idx.length?1:[1,2,3][m%3]);
+  if(m>=idx.length){const r=lrsMel([LRS_NM[i]].concat(lrsMel(pool.filter(j=>j!==i)).slice(0,2).map(j=>LRS_NM[j])));return {q:"Comment s'appelle cette lettre : <span class=\"lr-ar\" lang=\"ar\">"+lrsForme(i,t)+"</span> ?",r:r,b:r.indexOf(LRS_NM[i])};}
+  const o=lrsMel(pool.filter(j=>j!==i&&(t===0||LRS_NJ.indexOf(j)<0))).slice(0,2).map(j=>lrsForme(j,t));
   const q=lrsQ(["lettres",LRS_KY[i]],lrsForme(i,t),o);q.q=t===0?"Écoute, puis choisis la lettre":"Écoute, puis choisis la lettre en début de mot";return q;});}
 (function(){
  const cartesLettres=(l)=>l.length>4?[{eb:"Les formes",h:"Regarde les 4 formes",p:["Touche le haut-parleur pour entendre la lettre.","Cherche ce qui reste pareil dans chaque forme : c'est le corps de la lettre, et les points."],fm:l.slice(0,Math.ceil(l.length/2))},{eb:"Les formes",h:"Suite",p:["Compare la forme de début avec la forme seule."],fm:l.slice(Math.ceil(l.length/2))}]:[{eb:"Les formes",h:"Regarde les 4 formes",p:["Touche le haut-parleur pour entendre la lettre.","Cherche ce qui reste pareil dans chaque forme : c'est le corps de la lettre, et les points."],fm:l}];
@@ -6202,7 +6204,7 @@ function lrsLettresSon(a){return `<div class="lr-son-q" style="display:flex;flex
 function lrsVerset(i){if(typeof i==="string"){const p=i.split(":"),S=LRS_SR[p[0]],j=+p[1];return `<div class="lrs-verset" lang="ar" dir="rtl" style="font-family:'Warsh Madina','KFGQPC Warsh','Scheherazade New',serif">${S.ar[j]}</div><p style="margin:0">${S.fr[j]}</p><div class="lr-son-q"><button class="lr-ecoute" type="button" onclick="lrsPlay('sr','${i}')">${ico("son",20)} Écouter le verset</button></div>`;}const v=FATIHA[i];return `<div class="lrs-verset" lang="ar" dir="rtl">${v.ar}</div><p class="lrs-tl">${v.tl}</p><p style="margin:0">${v.fr}</p><div class="lr-son-q"><button class="lr-ecoute" type="button" onclick="lrsPlay('fat','${i}')">${ico("son",20)} Écouter le verset</button></div>`;}
 (function(){
  const V=(i)=>({eb:"Verset "+(i+1),h:"Verset "+(i+1),p:["Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."],vs:i});
- const TQ=(ids)=>{let seq=[];while(seq.length<6)seq=seq.concat(lrsMel(ids));return seq.slice(0,6).map(i=>{const o=lrsMel([0,1,2,3,4,5,6].filter(j=>j!==i)).slice(0,2).map(j=>FATIHA[j].ar);const q=lrsQ(["fat",String(i)],FATIHA[i].ar,o);q.q="Écoute, puis choisis le verset que tu entends";return q;});};
+ const TQ=(ids)=>{const seq=lrsMel(ids).concat(lrsMel([0,1,2,3,4,5,6].filter(j=>ids.indexOf(j)<0)));return seq.slice(0,Math.max(ids.length,5)).map(i=>{const o=lrsMel([0,1,2,3,4,5,6].filter(j=>j!==i)).slice(0,2).map(j=>FATIHA[j].ar);const q=lrsQ(["fat",String(i)],FATIHA[i].ar,o);q.q="Écoute, puis choisis le verset que tu entends";return q;});};
  LIRE_LECONS["6-1"]={niv:6,t:"Leçon 1 · La Fâtiha, versets 1 à 4",n:0,cartes:[{eb:"La Fâtiha",g:"✓",h:"La sourate qui ouvre le Coran",p:["Tu connais maintenant les lettres, les voyelles et les signes. Tu peux commencer à lire.","Pour chaque verset : écoute, répète, puis lis seul. Texte du Mushaf (Complexe Roi Fahd), récitation d'Al-Hussary."]},V(0),V(1),V(2),V(3),{eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu as lu les 4 premiers versets de la Fâtiha."],ret:"Écoute, répète, puis lis seul."}],test:TQ([0,1,2,3])};
  LIRE_LECONS["6-2"]={niv:6,t:"Leçon 2 · La Fâtiha, versets 5 à 7",n:0,cartes:[V(4),V(5),V(6),{eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu as lu toute la Fâtiha."],ret:"Relis-la chaque jour, à voix haute."}],test:TQ([4,5,6])};
 })();
@@ -6214,7 +6216,7 @@ function lrsVerset(i){if(typeof i==="string"){const p=i.split(":"),S=LRS_SR[p[0]
   const cartes=[{eb:"Sourate "+n,g:"✓",h:S.nom,p:["Sourate n° "+n+" du Coran, "+N+" versets.","Pour chaque verset : écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche."],ret:"Écoute d'abord, lis ensuite."}];
   ids.forEach(j=>cartes.push({eb:"Verset "+(j+1),h:"Verset "+(j+1),p:["Écoute, puis lis à voix haute."],vs:n+":"+j}));
   cartes.push({eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu as lu toute la sourate "+S.nom+"."],ret:"Relis-la chaque jour, à voix haute."});
-  let seq=[];while(seq.length<6)seq=seq.concat(lrsMel(ids));
+  const seq=lrsMel(ids);
   const test=seq.slice(0,6).map(j=>{const o=lrsMel(ids.filter(x=>x!==j)).slice(0,2).map(x=>S.ar[x]);const q=lrsQ(["sr",n+":"+j],S.ar[j],o);q.q="Écoute, puis choisis le verset que tu entends";return q;});
   LIRE_LECONS[id]={niv:6,t:t,n:0,cartes:cartes,test:test};});
 })();
@@ -6269,9 +6271,9 @@ function lrsVerset(i){if(typeof i==="string"){const p=i.split(":"),S=LRS_SR[p[0]
   {eb:"Ce cours",g:"✓",h:"Comment avancer",p:["Chaque leçon : découvrir, écouter, répéter, puis un test.","Il faut 80 % de bonnes réponses pour avancer. À la fin d'un niveau, un examen ouvre le niveau suivant."],ret:"80 % pour réussir."},
   FIN("Tu connais les convenances et le déroulement du cours.","Tu peux commencer le niveau 1.")],
   test:[
-  q("Comment tient-on le Coran ?",["Avec respect, propre et à bonne hauteur","Posé à terre","Avec rien de particulier"],0),
+  q("Comment tient-on le Coran ?",["Avec respect, propre et à bonne hauteur","Posé à terre","Sans aucune précaution"],0),
   q("Quel pourcentage faut-il pour réussir un test ?",["80 %","20 %","50 %"],0),
-  q("Que fait-on avant de commencer à lire ?",["On cherche la protection d'Allah puis on dit la basmala","On ne dit rien","On court"],0)]}
+  q("Que fait-on avant de commencer à lire ?",["On cherche la protection d'Allah puis on dit la basmala","On ne dit rien","On dit seulement « amîn »"],0)]}
  });
 })();
 
@@ -6281,7 +6283,7 @@ var LRS_MK={a:"\u064E",i:"\u0650",u:"\u064F",o:"\u0652",s:"\u0651",A:"\u064B",I:
 function lrsMot(sp){return sp.map(t=>{const k=t[0],m=t[1]||"";return (k[0]==="~"?k.slice(1):LRS_AR[LRS_KY.indexOf(k)])+[...m].map(c=>LRS_MK[c]).join("");}).join("");}
 var LRS_W={
  "4-1":[["yadoun","une main",[["ya","a"],["dal","U"]]],["waladoun","un garçon",[["waw","a"],["lam","a"],["dal","U"]]],["wardatoun","une rose",[["waw","a"],["ra","o"],["dal","a"],["~ة","U"]]],["yamînoun","la droite",[["ya","a"],["mim","i"],["ya"],["nun","U"]]],["waqtoun","un moment",[["waw","a"],["qaf","o"],["ta","U"]]],["wajhoun","un visage",[["waw","a"],["jim","o"],["ha2","U"]]]],
- "4-2":[["kâ'soun","un verre",[["kaf","a"],["~أ","o"],["sin","U"]]],["ra'soun","une tête",[["ra","a"],["~أ","o"],["sin","U"]]],["samâ'oun","un ciel",[["sin","a"],["mim","a"],["alif"],["~ء","U"]]],["mâ'oun","de l'eau",[["mim","a"],["alif"],["~ء","U"]]],["hâ'itoun","un mur",[["ha","a"],["alif"],["~ئ","i"],["ta2","U"]]],["su'âloun","une question",[["sin","u"],["~ؤ","a"],["alif"],["lam","U"]]]],
+ "4-2":[["ka'soun","un verre",[["kaf","a"],["~أ","o"],["sin","U"]]],["ra'soun","une tête",[["ra","a"],["~أ","o"],["sin","U"]]],["samâ'oun","un ciel",[["sin","a"],["mim","a"],["alif"],["~ء","U"]]],["mâ'oun","de l'eau",[["mim","a"],["alif"],["~ء","U"]]],["hâ'itoun","un mur",[["ha","a"],["alif"],["~ئ","i"],["ta2","U"]]],["su'âloun","une question",[["sin","u"],["~ؤ","a"],["alif"],["lam","U"]]]],
  "4-3":[["bâboun","une porte",[["ba","a"],["alif"],["ba","U"]]],["dâroun","une maison",[["dal","a"],["alif"],["ra","U"]]],["dhahaboun","de l'or",[["dhal","a"],["ha2","a"],["ba","U"]]],["manziloun","une maison",[["mim","a"],["nun","o"],["zay","i"],["lam","U"]]],["miftâhoun","une clé",[["mim","i"],["fa","o"],["ta","a"],["alif"],["ha","U"]]],["dhoubâbatoun","une mouche",[["dhal","u"],["ba","a"],["alif"],["ba","a"],["~ة","U"]]]],
  "4-4":[["toufâhatoun","une pomme",[["ta","u"],["fa","sa"],["alif"],["ha","a"],["~ة","U"]]],["'ummoun","une mère",[["~أ","u"],["mim","sU"]]],["jaddî","mon grand-père",[["jim","a"],["dal","si"],["ya"]]],["rabbî","mon Seigneur",[["ra","a"],["ba","si"],["ya"]]],["mouhammadoun","Mouhammad",[["mim","u"],["ha","a"],["mim","sa"],["dal","U"]]],["mou'allimoun","un enseignant",[["mim","u"],["ayn","a"],["lam","si"],["mim","U"]]]],
  "5-1":[["waladoun","un garçon",[["waw","a"],["lam","a"],["dal","U"]]],["qamaroun","une lune",[["qaf","a"],["mim","a"],["ra","U"]]],["rajouloun","un homme",[["ra","a"],["jim","u"],["lam","U"]]],["dhahaboun","de l'or",[["dhal","a"],["ha2","a"],["ba","U"]]],["qalamoun","un stylo",[["qaf","a"],["lam","a"],["mim","U"]]],["jamaloun","un chameau",[["jim","a"],["mim","a"],["lam","U"]]],["chajaroun","un arbre",[["shin","a"],["jim","a"],["ra","U"]]],["samakoun","un poisson",[["sin","a"],["mim","a"],["kaf","U"]]]],
@@ -6293,7 +6295,7 @@ function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class=
 (function(){
  const ids=["4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4"];
  const intro={"4-1":["Yâ\' et wâw consonnes","Un yâ\' ou un wâw qui porte une voyelle brève est une vraie consonne : « ya-doun », « wa-la-doun ». Il ne prolonge pas le son.","Compare avec « dîn » et « noûr » où ils allongent le son."],
-  "4-2":["Le hamza","Le hamza (ء) est un petit arrêt dans la gorge. Il peut s'écrire seul ou sur un alif (أ), un wâw (ؤ) ou un yâ' (ئ).","« kâ\'soun », « samâ\'oun », « hâ\'itoun » : on marque l'arrêt, puis on continue."],
+  "4-2":["Le hamza","Le hamza (ء) est un petit arrêt dans la gorge. Il peut s'écrire seul ou sur un alif (أ), un wâw (ؤ) ou un yâ' (ئ).","« ka\'soun », « samâ\'oun », « hâ\'itoun » : on marque l'arrêt, puis on continue."],
   "4-3":["Les lettres qui ne s'attachent pas","ا د ذ ر ز و ne s'attachent pas à la lettre suivante : on laisse un petit espace dans le mot.","« bâ-boun », « dâ-roun », « dhou-bâ-ba-toun » : la lettre d'après repart de zéro."],
   "4-4":["La lettre doublée","La chadda double la lettre : « toufâhatoun » se lit « touf-fâ-ha-toun ».","On appuie sur la lettre : on l'entend deux fois."],
   "5-1":["Lire un mot","Lire un mot, c'est lire chaque lettre avec sa voyelle, de droite à gauche, puis les assembler.","Ici, tu lis des mots courts : trois voyelles brèves et, à la fin, le tanwîn « oun » (le signe doublé)."],
@@ -6306,7 +6308,7 @@ function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class=
   const test=[];let seq=[];while(seq.length<6)seq=seq.concat(lrsMel(W.map((_,i)=>i)));
   seq.slice(0,6).forEach((i,n)=>{const w=W[i];
    if(n%2===0){const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i)).slice(0,2).map(j=>lrsMot(W[j][2]));const q=lrsQ(null,lrsMot(w[2]),o);q.q="Quel mot se lit « "+w[0]+" » ?";delete q.son;test.push(q);}
-   else{const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i&&W[j][1]!==w[1])).slice(0,2).map(j=>W[j][1]);const r=lrsMel([w[1]].concat(o));test.push({q:"Que veut dire <span class=\"lr-ar\" lang=\"ar\">"+lrsMot(w[2])+"</span> ("+w[0]+") ?",r:r,b:r.indexOf(w[1])});}});
+   else{const o=lrsMel(W.map((_,j)=>j).filter(j=>j!==i&&W[j][0]!==w[0])).slice(0,2).map(j=>W[j][0]);const r=lrsMel([w[0]].concat(o));test.push({q:"Comment se lit <span class=\"lr-ar\" lang=\"ar\">"+lrsMot(w[2])+"</span> ?",r:r,b:r.indexOf(w[0])});}});
   LIRE_LECONS[id]={niv:+id[0],t:"Leçon "+id.slice(2)+" · "+it[0],n:0,cartes:cartes,test:test};});
 })();
 
@@ -6319,7 +6321,7 @@ function lrsMots(id,d,a){const W=LRS_W[id].slice(d||0,a||99);return `<div class=
  LRS_W["5-5"]=L.map(x=>[x.tr,"à l'arrêt : "+x.stop+" · "+x.fr,[]]);
  const rows=[];for(let i=0;i<L.length;i+=4)rows.push(i);
  const cartes=[{eb:"Explication",h:"S'arrêter sur un mot",p:["À la fin d'une phrase, on s'arrête sur le dernier mot. Le tanwîn (le « oun » doublé) ne se prononce plus : « bâboun » devient « bâb ».","Dans un texte, tu lis « bâboun » au milieu d'une phrase et « bâb » quand tu t'arrêtes."]}].concat(rows.map((r,k)=>({eb:"Mots · "+(k+1)+" / "+rows.length,h:"Lis, puis arrête-toi",p:["Lis le mot entier, puis dis-le comme si tu t'arrêtais."],stopmots:L.slice(r,r+4)}))).concat([{eb:"À retenir",g:"✓",h:"Bravo !",p:["Tu sais t'arrêter sur un mot."],ret:"À l'arrêt, on ne dit pas le « oun » de la fin."}]);
- const test=lrsMel(L.map((_,i)=>i)).slice(0,6).map(i=>{const x=L[i];const o=lrsMel(L.filter((_,j)=>j!==i).map(y=>y.stop)).slice(0,2);const r=lrsMel([x.stop].concat(o));return {q:"À l'arrêt, comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.stop)};});
+ const test=lrsMel(L.map((_,i)=>i)).slice(0,6).map(i=>{const x=L[i];const o=[x.tr,x.stop+"a"];const r=lrsMel([x.stop].concat(o));return {q:"À l'arrêt, comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.stop)};});
  LIRE_LECONS["5-5"]={niv:5,t:"Leçon 5 · S'arrêter sur un mot",n:0,cartes:cartes,test:test};
  window.LRS_STOP=L;
 })();
@@ -6333,12 +6335,12 @@ function carteLire(c){return `<div class="lr-glass lr-carte"><span class="lr-eb"
  ${lrsBtnExpl(c.ex)}${c.fm?lrsFormes(c.fm):""}${c.vs!==undefined?lrsVerset(c.vs):""}${c.ls?lrsLettresSon(c.ls):""}${c.mots?lrsMotsPart(c):""}${c.stopmots?lrsStopMots(c.stopmots):""}${c.gr?lrsGrille(c.gr):""}${c.g&&c.g.length===1?`<div class="lr-son-q" style="margin:0">${lrsBtnLettre(c.g)}</div><div class="lr-voix" data-l="${c.g}">${voixBloc(c.g)}</div>`:""}</div>`;}
 function lireAller(d){const L=LIRE_LECONS[LR_ID];LR_I=Math.max(0,Math.min(L.cartes.length-1,LR_I+d));const z=$("#lrZone");if(z){z.innerHTML=lireCorps();window.scrollTo({top:0,behavior:"smooth"});}}
 /* Programme pas à pas : on avance leçon après leçon, un examen par niveau */
-function lrsExamMots(n){const W=[];[1,2,3,4].forEach(i=>(LRS_W[n+"-"+i]||[]).forEach(w=>W.push({tr:w[0],fr:w[1],ar:lrsMot(w[2])})));if(W.length<8)return null;
+function lrsExamMots(n){const W=[];[1,2,3,4].forEach(i=>(LRS_W[n+"-"+i]||[]).forEach(w=>{if(!W.some(y=>y.tr===w[0]))W.push({tr:w[0],fr:w[1],ar:lrsMot(w[2])});}));if(W.length<8)return null;
  const ms=lrsMel(W),T=[];
  const cl=z=>/^(un|une|la|le|l'|mon|ma|mes|de l'|du|de la)\b/.test(z.fr),aut=(x,key,k)=>lrsMel(W.filter(y=>y[key]!==x[key]&&y.fr!==x.fr&&cl(y)===cl(x))).slice(0,k).map(y=>y[key]);
  ms.slice(0,5).forEach(x=>{const r=lrsMel([x.ar].concat(aut(x,"ar",2)));T.push({q:"Quel mot se lit « "+x.tr+" » ?",ar:1,r:r,b:r.indexOf(x.ar)});});
- ms.slice(5,10).forEach(x=>{const r=lrsMel([x.fr].concat(aut(x,"fr",2)));T.push({q:"Que veut dire <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.fr)});});
- if(n===5&&window.LRS_STOP){const L=window.LRS_STOP;lrsMel(L).slice(0,2).forEach((x,i)=>{const r=lrsMel([x.stop].concat(lrsMel(L.filter(y=>y.stop!==x.stop).map(y=>y.stop)).slice(0,2)));T[8+i]={q:"À l'arrêt, comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.stop)};});}
+ ms.slice(5,10).forEach(x=>{const r=lrsMel([x.tr].concat(lrsMel(W.filter(y=>y.tr!==x.tr)).slice(0,2).map(y=>y.tr)));T.push({q:"Comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.tr)});});
+ if(n===5&&window.LRS_STOP){const L=window.LRS_STOP;lrsMel(L).slice(0,2).forEach((x,i)=>{const r=lrsMel([x.stop,x.tr,x.stop+"a"]);T[8+i]={q:"À l'arrêt, comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.stop)};});}
  return T;}
 function lrsExamens(){if(window.LRS_EXOK)return;window.LRS_EXOK=1;
  [2,3,4,5,6,7,8,9].forEach(n=>{const ks=Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n&&!LIRE_LECONS[k].exam).sort((a,b)=>a.split("-")[1]-b.split("-")[1]);
@@ -6457,12 +6459,12 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
  const NL=[[0,["ha2","ha","ayn","kha","ghayn"]],[1,["ya","ra","mim","lam","waw"]],[2,["ba"]],[3,["ta","tha","jim","dal","dhal","zay","sin","shin","sad","dad","ta2","zha","fa","qaf","kaf"]]];
  const nq=(k,r)=>q("Après un noûn sâkin ou un tanwîn, la lettre "+A(G(k))+" entraîne…",NR,r);
  const nT=[];NL.forEach(([r,ks])=>ks.forEach(k=>nT.push([k,r])));
- const nTest=mix(nT).slice(0,3).map(x=>nq(x[0],x[1]));
+ const nTest=mix(nT.filter(x=>["ba","kaf","ayn"].indexOf(x[0])<0)).slice(0,3).map(x=>nq(x[0],x[1]));
  nTest.push(nq("ba",2),nq("kaf",3),nq("ayn",0));
  const MR=["Ikhfâ' chafawî (dissimulation)","Idghâm (fusion)","Izhâr chafawî (clair)"];
  const mq=(k,r)=>q("Après un mîm sâkin, la lettre "+A(G(k))+" entraîne…",MR,r);
  const QAL=["qaf","ta2","ba","jim","dal"],NQ=["sin","ra","kaf","lam","mim","nun","ha2","fa","ta","zay"];
- const qq=()=>{const k=QAL[Math.floor(Math.random()*5)],o=mix(NQ).slice(0,3).map(G),r=mix([G(k)].concat(o));return {q:"Laquelle de ces lettres est une lettre de qalqala ?",r:r,b:r.indexOf(G(k)),ar:1};};
+ const qq=k=>{o=mix(NQ).slice(0,3).map(G),r=mix([G(k)].concat(o));return {q:"Laquelle de ces lettres est une lettre de qalqala ?",r:r,b:r.indexOf(G(k)),ar:1};};
  Object.assign(LIRE_LECONS,{
  "8-1":{niv:8,t:"Leçon 1 · Ce qui distingue la lecture Warsh",n:0,cartes:[
   {eb:"Un même Coran",g:"✓",h:"Les lectures ne changent pas le texte",p:["Toutes les lectures reconnues transmettent le même Coran. Elles diffèrent surtout par la façon de dire certains mots.","Warsh, transmetteur de Nâfi', a ses particularités. Tu vas en voir les principales."],ret:"Même texte, façons de dire différentes."},
@@ -6516,12 +6518,12 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
   {eb:"Idghâm",g:"م",h:"Devant م",p:["Devant "+A(G("mim"))+", les deux mîm se fondent en un seul, avec ghunna."],ret:"Devant م : idghâm."},
   {eb:"Izhâr chafawî",g:"✓",h:"Devant toutes les autres lettres",p:["Devant les autres lettres, le mîm est dit net, sans ghunna.","Attention surtout devant "+A(G("waw"))+" et "+A(G("fa"))+" : ne le fonds pas."],ret:"Autres lettres : mîm clair."},
   FIN("Tu connais les 3 règles du mîm sâkin.","ب dissimulé · م fusion · autres clair.")],
-  test:[mq("ba",0),mq("mim",1),mq("ta",2),mq("ra",2),mq("waw",2),mq("ba",0)]},
+  test:[mq("ba",0),mq("mim",1),mq("ta",2),mq("ra",2),mq("waw",2),mq("sin",2)]},
  "9-3":{niv:9,t:"Leçon 3 · La qalqala",n:0,cartes:[
   {eb:"Définition",g:"✓",h:"Un petit écho",p:["La qalqala est un petit rebond du son sur une lettre sâkin, comme un léger écho.","Elle concerne cinq lettres : "+QAL.map(k=>A(G(k))).join(" ")+"."],ret:"5 lettres : ق ط ب ج د."},
   {eb:"Comment",g:"✓",h:"Rebondir sans ajouter de voyelle",p:["On fait rebondir la lettre sans lui donner de voyelle claire.","Elle est plus forte à la fin d'un mot, quand on s'arrête dessus."],piege:"Ne transforme pas la qalqala en voyelle : c'est un écho, pas un « a ».",ret:"Écho léger, sans voyelle."},
   FIN("Tu connais les lettres de la qalqala.","ق ط ب ج د.")],
-  test:[qq(),qq(),qq(),qq(),qq(),q("Combien y a-t-il de lettres de qalqala ?",["5","3","8"],0)]},
+  test:QAL.map(qq).concat([q("Combien y a-t-il de lettres de qalqala ?",["5","3","8"],0)])},
  "9-4":{niv:9,t:"Leçon 4 · L'arrêt (waqf) et la reprise",n:0,cartes:[
   {eb:"S'arrêter",g:"✓",h:"À l'arrêt, on met un soukoûn",p:["Quand on s'arrête sur un mot, on dit sa dernière lettre avec un soukoûn, sans sa voyelle.","Le tanwîn de la damma et de la kasra disparaît."],ret:"Arrêt : dernière lettre en soukoûn."},
   {eb:"Cas courants",g:"✓",h:"Trois cas",p:["Le tanwîn avec fatha devient un son long « â ».","La lettre ة (tâ' marbûta) se lit comme un « h ».","Le reste des cas se précise avec ton oustaz."],ret:"Tanwîn fatha → « â » · ة → h."},
@@ -6557,9 +6559,9 @@ Object.assign(LIRE_LECONS,{
  {eb:"Lettre 7",g:"خ",h:"Khâ'",pr:"« kh », comme un « r » raclé",p:["Même crochet, avec un point au-dessus.","Le son vient du haut de la gorge, comme quand on se racle la gorge doucement."],piege:"Ne dites pas « k » : le son ne s'arrête pas, il frotte."},
  {eb:"Comparer",trio:[["ج","1 point","dedans, en bas"],["ح","0 point","rien"],["خ","1 point","au-dessus"]],h:"Le crochet et ses points",p:["Les trois lettres ont la même forme.","Le point décide : dedans en bas, rien, ou au-dessus."],ret:"ج = « dj » · ح = souffle de gorge · خ = « kh » raclé."}],
  test:[
- {q:"Quelle lettre n'a aucun point ?",ar:1,r:["خ","ح","ج"],b:1},
+ {q:"Comment s'appelle la lettre ح ?",r:["Jîm","Hâ'","Khâ'"],b:1},
  {q:"Comment se prononce ج ?",r:["« dj » comme dans « Djibril »","« h » soufflé du milieu de la gorge","« kh » raclé du fond de la gorge"],b:0},
- {q:"Où est le point de la lettre خ ?",r:["En dessous","Au-dessus","Il n'y en a pas"],b:1},
+ {q:"Comment s'appelle la lettre خ ?",r:["Jîm","Hâ'","Khâ'"],b:2},
  {q:"Quelle lettre se prononce comme un souffle fort du milieu de la gorge ?",ar:1,r:["ج","خ","ح"],b:2},
  {q:"Quelle lettre ressemble à un « r » raclé ?",ar:1,r:["خ","ح","ب"],b:0}]},
 "1-3":{niv:1,t:"Leçon 3 · د ذ ر ز",n:4,cartes:[
@@ -6571,7 +6573,7 @@ Object.assign(LIRE_LECONS,{
  test:[
  {q:"Quelle lettre se prononce comme le « th » anglais de « this » ?",ar:1,r:["د","ذ","ز"],b:1},
  {q:"Comment prononce-t-on ر ?",r:["« r » de gorge, comme en français","« r » roulé avec le bout de la langue","« l » avec le bout de la langue"],b:1},
- {q:"Quelle est la différence entre ر et ز ?",r:["Un point au-dessus","Deux points dessous","Aucune"],b:0},
+ {q:"Comment s'appelle la lettre ز ?",r:["Râ'","Zây","Dhâl"],b:1},
  {q:"Ces lettres s'attachent-elles à la lettre suivante ?",r:["Oui, toujours","Non, jamais","Seulement à la fin"],b:1},
  {q:"Quelle lettre se prononce « d » ?",ar:1,r:["ز","ر","د"],b:2}]},
 "1-4":{niv:1,t:"Leçon 4 · س ش ص ض",n:4,cartes:[
@@ -6582,8 +6584,8 @@ Object.assign(LIRE_LECONS,{
  {eb:"Comparer",trio:[["س","ش","léger · ch"],["ص","ض","lourds"],["ص","س","lourd ≠ léger"]],h:"Léger ou lourd ?",p:["س est léger, ص est lourd : même « s », bouche différente.","Les lettres lourdes donnent un son plus grave, comme si la bouche était pleine."],ret:"س « s » léger · ش « ch » · ص « s » lourd · ض « d » lourd."}],
  test:[
  {q:"Quelle lettre se prononce « ch » ?",ar:1,r:["س","ش","ص"],b:1},
- {q:"Quelle est la différence entre س et ص ?",r:["ص est plus lourd","س a un point","Aucune différence"],b:0},
- {q:"Combien de points a ش ?",r:["1","2","3"],b:2},
+ {q:"Quelle est la différence entre س et ص ?",r:["ص se dit lourd, س léger","س se dit lourd, ص léger","Elles se disent pareil"],b:0},
+ {q:"Comment s'appelle la lettre ص ?",r:["Sîn","Shîn","Sâd"],b:2},
  {q:"Quelle lettre s'appuie sur les côtés de la langue ?",ar:1,r:["ض","ص","س"],b:0},
  {q:"Comment appelle-t-on parfois l'arabe ?",r:["La langue du sîn","La langue du dâd","La langue du bâ'"],b:1}]},
 "1-5":{niv:1,t:"Leçon 5 · ط ظ ع غ",n:4,cartes:[
@@ -6596,7 +6598,7 @@ Object.assign(LIRE_LECONS,{
  {q:"Quelle lettre est le « t » lourd ?",ar:1,r:["ت","ط","ث"],b:1},
  {q:"D'où vient le son de ع ?",r:["Des lèvres, bien fermées","Du milieu de la gorge","Du nez, en soufflant"],b:1},
  {q:"Quelle lettre ressemble au « r » parisien ?",ar:1,r:["غ","ع","ر"],b:0},
- {q:"Quelle est la différence entre ط et ظ ?",r:["Un point au-dessus","Deux points dessous","La couleur"],b:0},
+ {q:"Comment s'appelle la lettre ع ?",r:["'Ayn","Ghayn","Tâ' lourd"],b:0},
  {q:"Pour ظ, où se place le bout de la langue ?",r:["Au fond de la bouche","Entre les dents","Sur les lèvres"],b:1}]},
 "1-6":{niv:1,t:"Leçon 6 · ڢ ڧ ك ل",n:4,cartes:[
  {eb:"Écriture Warsh",trio:[["ڢ","fâ'","point dessous"],["ڧ","qâf","1 point dessus"],["ف ق","Hafs","autre écriture"]],h:"Attention : en Warsh, ces lettres changent",p:["Dans le Mushaf Warsh, le fâ' a son point EN DESSOUS.","Le qâf n'a qu'UN seul point au-dessus.","Dans les Corans en Hafs, on les écrit ف et ق : ce sont les mêmes lettres."],ret:"Dans votre Mushaf Warsh : ڢ = f · ڧ = q."},
@@ -6606,7 +6608,7 @@ Object.assign(LIRE_LECONS,{
  {eb:"Lettre 23",g:"ل",h:"Lâm",pr:"« l » comme dans « lune »",p:["Une grande barre qui descend en crochet.","Le bout de la langue touche le haut, derrière les dents."]}],
  test:[
  {q:"Dans le Mushaf Warsh, où est le point du fâ' ?",r:["Au-dessus","En dessous","Il n'en a pas"],b:1},
- {q:"Combien de points a le qâf en Warsh ?",r:["1 point","2 points","Aucun"],b:0},
+ {q:"Dans le Mushaf Warsh, quelle lettre est le qâf ?",ar:1,r:["ڢ","ڧ","ك"],b:1},
  {q:"Quelle lettre sort le plus au fond de la bouche ?",r:["ك (kâf)","ڧ (qâf)","ل (lâm)"],b:1},
  {q:"Comment se prononce ل ?",r:["« l »","« k »","« f »"],b:0},
  {q:"Pour ڢ, que touchent les dents du haut ?",r:["La langue","La lèvre du bas","Le palais dur"],b:1}]},
@@ -6620,13 +6622,13 @@ Object.assign(LIRE_LECONS,{
  test:[
  {q:"Quelle lettre se prononce avec les lèvres fermées ?",ar:1,r:["م","ن","و"],b:0},
  {q:"Quelle est la différence entre ه et ح ?",r:["ه est un soupir léger, ح un souffle fort","ه est plus fort que ح, qui est léger","ه et ح ont le même son"],b:0},
- {q:"Combien de points a ي ?",r:["1 au-dessus","2 en dessous","Aucun"],b:1},
+ {q:"Comment s'appelle la lettre ن ?",r:["Noûn","Yâ'","Mîm"],b:0},
  {q:"Quelle lettre peut faire le son « ou » long ?",ar:1,r:["و","ي","ن"],b:0},
  {q:"Combien de lettres compte l'alphabet arabe ?",r:["26","28","30"],b:1}]},
 "1-8":{niv:1,t:"Examen du niveau 1",n:0,exam:1,cartes:[
  {eb:"Examen de passage",g:"✦",h:"Prêt pour l'examen ?",p:["10 questions sur toutes les lettres.","Il faut 8 bonnes réponses sur 10 pour réussir le niveau 1 et recevoir votre certificat."],ret:"Prenez votre temps, et regardez bien les points."}],
  test:[
- {q:"Quelle lettre a 3 points au-dessus ?",ar:1,r:["ت","ث","ب"],b:1},
+ {q:"Quelle lettre s'appelle « Thâ' » ?",ar:1,r:["ت","ث","ب"],b:1},
  {q:"Quelle lettre se prononce « dj » ?",ar:1,r:["ح","ج","خ"],b:1},
  {q:"Quelle lettre ne s'attache pas à la lettre suivante ?",ar:1,r:["ب","د","س"],b:1},
  {q:"Quelle lettre se prononce « ch » ?",ar:1,r:["ش","س","ص"],b:0},
