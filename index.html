@@ -2629,6 +2629,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocAnnonces()}
  ${blocNouv()}
+ <div class="section" style="padding-top:26px"><div class="ac-h"><h2>Répétition libre</h2><a href="#rep-choix">Commencer</a></div><a class="rep-ill" href="#rep-choix" aria-label="Répétition libre"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></a></div>
  ${blocRubriques()}
 </div>
 <div class="wrap">${blocDuJour()}</div>
@@ -3552,7 +3553,6 @@ function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
    Chaque nouveauté de l'application s'ajoute ici (en tête de liste), jamais en grand sur l'accueil. */
 const NOUV_ACC=[
  {h:"#wird-mahfouz",img:"assets/wird/titre_or.png",wm:1,tag:"Chaque jour",t:"Wird Mahfouz",s:""},
- {h:"#rep-choix",ic:"repetition",t:"Répétition libre",s:"Le PDF et le son, un passage en boucle"},
  {h:"#lire",ar:"ا ب ت",t:"Apprendre à lire",s:"Pas à pas, avec tests"},
  {h:"#lecons",ic:"livre",t:"Leçons",s:""},
  {h:"#les-xassidas",ic:"xassidas",t:"Xassidas",s:"Drous en PDF, écouter"},
@@ -3664,7 +3664,7 @@ function listeRepEs(){const q=norm(fRepEs),G=groupesEs().filter(V=>!q||norm(V[0]
  return G.length?`<div class="lc-grille lc-petit">${G.map(V=>{const p=V[0],n=V.length;return `<button type="button" class="lc-carte" onclick="ouvreRepEs(${V.map(v=>v.i).join(",")})"><span class="lc-couv">${p.pages&&p.pages.n?`<img src="${p.pages.dir}/p01.webp" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${n>1?n+" PDF":"PDF"}</i></span><b>${esc(p.t)}</b><small>${V.some(v=>v.son)?"avec le son":(p.pages&&p.pages.n?pg(p.pages.n):"PDF")}</small></button>`;}).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucune xassida ne correspond.</p>`;}
 function filtreRepEs(v){fRepEs=v;$("#listeRepEs").innerHTML=listeRepEs();}
 PAGES["rep-choix"]=()=>`${entete("t-mos","Répétition","Répétition libre","Choisissez le PDF à répéter : une xassida de l'application, ou un fichier de votre téléphone.","","#accueil")}
- <div class="wrap stack" style="gap:14px">
+ <div class="wrap stack" style="gap:14px"><span class="rep-ill" style="margin:0"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></span>
   <a class="rep-libre" href="#rep-moi-0" onclick="MOI.lib=-1"><span class="pic">${ico("livre",22)}</span><span class="mid"><small>Depuis mon téléphone</small><b>Mon PDF et mon son</b><small>Les fichiers enregistrés sur votre téléphone</small></span>${chev()}</a>
   <div class="lc-tete"><span class="eyebrow">Dans l'application · ${groupesEs().length} xassidas</span><b>Choisissez une xassida</b></div>
   <div class="champ-r">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Rechercher" value="${esc(fRepEs)}" oninput="filtreRepEs(this.value)"></div>
@@ -5905,7 +5905,7 @@ const LRS_SGN={2:[["a","ـَ Signes"]],8:[["b","Warsh"],["c","Mushaf"]],9:[["d",
 PAGES.lire=()=>{lrsExamens();const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok),jours=new Set(Object.values(E).map(v=>v&&v.d)).size;
  const ouvert=n=>n<=9&&lrsNivOuvert(n),lecs=n=>lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);
  return `<div class="lr-bg">${lireTete("lire")}
- <div class="wrap stack" style="gap:12px">
+ <div class="wrap stack" style="gap:12px"><span class="rep-ill" style="margin:0"><img src="assets/accueil/lire.svg" alt="" width="800" height="440"></span>
   <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>✓ leçons</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>📅 jours</small></div><div class="lr-glass lr-stat"><b>${faites.reduce((a,k)=>a+((LIRE_LECONS[k]||{}).n||0),0)}</b><small>ا ب lettres</small></div></div>
   <div class="lr-cartes">${LIRE_NIV.map(v=>{const L=lecs(v.n),f=L.filter(k=>E[k]&&E[k].ok).length,o=ouvert(v.n)&&L.length,h=o?`#lire-${L.find(k=>!(E[k]&&E[k].ok))||L[0]}`:"",ex=lrsExamNiv(v.n-1),ok=lrsNivOK(v.n),c=LRS_CARTE[v.n]||["",""];
    return `<${o?`a href="${h}"`:"div"} class="zc-carte${o?"":" ferme"}"><span class="zc-img gd-ill"><span class="lr-gl" lang="ar" dir="rtl">${c[0]}</span><b><i>${ok?"✓":v.n}</i>${v.t}</b></span><span class="zc-bas"><span><strong>${c[1]}</strong><small>${o?`${f} / ${L.length} leçons`:`🔒 ${L.length?L.length+" leçons":"Bientôt"}`}</small>${o?`<span class="lr-bar"><i style="width:${Math.round(f/Math.max(L.length,1)*100)}%"></i></span>`:""}</span>${o?`<span class="zc-fl">${icoFl}</span>`:(L.length&&ex?`<a href="#lire-${ex}" class="chip" style="flex:none;text-decoration:none">⏭ Examen ${v.n-1}</a>`:"")}</span></${o?"a":"div"}>${o?lrsChips(v.n):""}`;}).join("")}</div>
