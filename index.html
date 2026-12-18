@@ -797,6 +797,8 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 .ins-txt{margin:0;font-size:.93rem;line-height:1.6;color:var(--doux)}
 .ins-note{margin:0;padding:10px 12px;border-radius:12px;background:rgba(243,210,122,.12);border:1px solid rgba(243,210,122,.45);font-size:.86rem;line-height:1.5}
 .ins-go{width:100%;justify-content:center} .ins-go[hidden]{display:none}
+.ins-safari{font-size:1.15rem;padding:16px}.ins-etapes[hidden]{display:none}
+.ins-ios{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.ins-ios:empty{display:none}.ins-ios span{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--ligne);font-size:.9rem}.ins-ios b{color:#F3D27A}.ins-ios small{opacity:.7;width:100%;text-align:center}
 .ins-etapes{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--ligne)}
 .ins-etapes ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:ie;display:flex;flex-direction:column;gap:10px}
 .ins-etapes li{counter-increment:ie;display:flex;align-items:center;gap:10px;font-size:.9rem;line-height:1.45}
@@ -2408,6 +2410,7 @@ const ICONS = {
   reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
   reveil:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M4.5 5.5l3-2.5M19.5 5.5l-3-2.5"/>',
   dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  partios:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/>',
   partage:'<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
   lieu:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   tel:'<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
@@ -3457,7 +3460,7 @@ async function zcPartage(id){const r=tousZR().find(x=>x.id===id);if(!r)return;co
 const zcEl=(r,i)=>{const aud=ZR_AUD[r.id],fav=ZCF.includes(r.id),so=ZR_SOUR[r.id];
  return `<article class="zc-el"><div class="zc-act"><span class="zc-n">${i+1}</span><span class="zc-esp"></span>
   ${aud?`<button type="button" class="zc-b zc-ec" data-id="${r.id}" onclick="zaJoue('${r.id}')">${ico("play",15)} Écouter</button><button type="button" class="zc-b zc-v" aria-label="Vitesse du son" onclick="zaVit()">${String(ZA.v).replace(".",",")}×</button><button type="button" class="zc-b zc-ic zc-rp${ZA.rep?" on":""}" aria-pressed="${ZA.rep}" aria-label="Répéter le son" onclick="zaRep()">${icoRep}</button>`:""}
-  <button type="button" class="zc-b zc-ic" aria-label="Partager" onclick="zcPartage('${r.id}')">${ico("partage",18)}</button>
+  <button type="button" class="zc-b zc-ic" aria-label="Partager" onclick="zcPartage('${r.id}')">${ico("partios",18)}</button>
   <button type="button" class="zc-b zc-ic${fav?" on":""}" aria-pressed="${fav}" aria-label="Garder dans mes favoris" onclick="zcFav('${r.id}',this)">${ico("etoile",18)}</button></div>
   <h3 class="zc-t">${esc(r.t)}</h3>${r.nt?`<span class="zc-nt">${esc(r.nt)}</span>`:""}
   ${ZR_ARID[r.id]?`<p class="zc-ar" lang="ar" dir="rtl">${ZR_ARID[r.id].map(esc).join("<br>")}</p>`:so?`<p class="zc-ar zc-ars" lang="ar" dir="rtl">سورة ${S_AR[so-1]}</p>`:""}
@@ -5765,7 +5768,7 @@ const corpsConnexion=tard=>`<div class="cx-corps"><h1>Bienvenue</h1><p class="cx
 function feuilleCx(html){const m=document.createElement("div");m.className="cx-plein";m.id="cxApp";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Compte membre");m.innerHTML=`<div class="cx-v">${html}</div>`;document.body.appendChild(m);document.body.classList.add("verrou");return m;}
 function fermeConnexion(plusTard,suite){const m=$("#cxApp");if(m)m.remove();TOK_CX=suite?TOK_CX:"";if(!$(".modale"))document.body.classList.remove("verrou");if(plusTard)try{sessionStorage.setItem("djm-cx-vu","1");}catch(e){}if(!suite&&NOUV_ATT){NOUV_ATT=false;setTimeout(nouveautes,400);}}
 function ecranConnexion(){if($("#cxApp")||COMPTE)return;feuilleCx(heroCx("fermeConnexion(true)")+corpsConnexion(true));}
-function entreeApp(){if(!COMPTE&&estAppli()){let vu=false;try{vu=sessionStorage.getItem("djm-cx-vu")==="1";}catch(e){}if(!vu)return ecranConnexion();}if(!estNatif())proposeInstall();}
+function entreeApp(){if(!COMPTE&&estAppli()){let vu=false;try{vu=sessionStorage.getItem("djm-cx-vu")==="1";}catch(e){}if(!vu)return ecranConnexion();}if(!estNatif()){versSafari();let f=false;try{f=horsSafari()&&!sessionStorage.getItem("djm-install-vu");}catch(e){}proposeInstall(f);}}
 const rafraichirCompte=()=>{if(/^#(compte|parametres)$/.test(location.hash))ici();};
 async function connexionMembre(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".cx-msg"),bt=f.querySelector("[type=submit]");
  const tel=telNorm(f.tel.value),code=f.code.value.trim();msg.textContent="";
@@ -5886,19 +5889,24 @@ addEventListener("appinstalled",()=>{try{localStorage.setItem("djm-installee","1
 function appInstallee(){try{if(estNatif())return true;return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||localStorage.getItem("djm-installee")==="1";}catch(e){return false;}}
 const estIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const dansAppli=()=>/FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|; wv\)/i.test(navigator.userAgent);
+function horsSafari(){return iosP()&&!enAppli()&&(/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|YaBrowser|DuckDuckGo/.test(navigator.userAgent)||dansAppli());}
+function lienSafari(){return "x-safari-"+location.href.replace(/^http:/,"https:");}
+function versSafari(){if(!horsSafari())return;try{if(sessionStorage.getItem("djm-safari")==="1")return;sessionStorage.setItem("djm-safari","1");}catch(e){return;}try{location.href=lienSafari();}catch(e){}}
 async function installerApp(b){if(!PROMPT_APP)return;PROMPT_APP.prompt();try{const r=await PROMPT_APP.userChoice;if(r.outcome==="accepted"){try{localStorage.setItem("djm-installee","1");}catch(e){}fermeInstall();}}catch(e){}PROMPT_APP=null;}
 function fermeInstall(jamais){const m=$("#installApp");if(m)m.remove();document.body.classList.remove("verrou");try{sessionStorage.setItem("djm-install-vu","1");localStorage.setItem("djm-install-date",String(Date.now()));if(jamais)localStorage.setItem("djm-installee","1");}catch(e){}if(NOUV_ATT){NOUV_ATT=false;setTimeout(nouveautes,400);}}
 function proposeInstall(force){if(!force){if(appInstallee())return;try{if(sessionStorage.getItem("djm-install-vu")==="1")return;const t=+localStorage.getItem("djm-install-date")||0;if(Date.now()-t<7*864e5)return;}catch(e){}}
- if($("#installApp"))return;const ios=estIOS(),inApp=dansAppli();
+ if($("#installApp"))return;const ios=estIOS(),inApp=dansAppli(),hs=ios&&horsSafari();
  const etapes=ios?[["Ouvrez ce site dans <b>Safari</b>.",""],["Touchez le bouton <b>Partager</b> en bas de l'écran.",ico("partage",16)],["Choisissez <b>« Sur l'écran d'accueil »</b>.",ico("plus",16)],["Touchez <b>« Ajouter »</b> en haut à droite.",""]]
   :[["Ouvrez ce site dans <b>Chrome</b>.",""],["Touchez le menu <b>⋮</b> en haut à droite.",""],["Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.",ico("plus",16)],["Confirmez avec <b>« Installer »</b>.",""]];
  const m=document.createElement("div");m.className="modale ins-app";m.id="installApp";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Installer l'application");
  m.innerHTML=`<div class="ins-boite"><div class="ins-tete"><img src="assets/logo_dahira.png" alt=""><div><b>Installez l'application</b><small>Dahira Jalibatoul Marahib</small></div></div>
   <p class="ins-txt">Une icône sur l'écran d'accueil, en plein écran. Gratuit.</p>
-  ${inApp?`<p class="ins-note">Vous avez ouvert le lien depuis WhatsApp ou un réseau social : touchez d'abord <b>⋮</b> ou <b>…</b>, puis <b>« Ouvrir dans ${ios?"Safari":"Chrome"} »</b>.</p>`:""}
+  ${hs?`<a class="btn btn-or ins-go ins-safari" href="${lienSafari()}">🧭 Ouvrir dans Safari</a>`:""}
+  ${ios?`<div class="ins-ios">${hs?(/CriOS/.test(navigator.userAgent)?`<small>ou</small><span>${ico("partios",18)}</span><b>›</b><span>${ico("plus",18)} Sur l'écran d'accueil</span>`:""):`<span>${ico("partios",18)}</span><b>›</b><span>${ico("plus",18)} Sur l'écran d'accueil</span><b>›</b><span>Ajouter</span><b>›</b><span>🔔 Autoriser</span>`}</div>`:""}
+  ${inApp&&!ios?`<p class="ins-note">Vous avez ouvert le lien depuis WhatsApp ou un réseau social : touchez d'abord <b>⋮</b> ou <b>…</b>, puis <b>« Ouvrir dans ${ios?"Safari":"Chrome"} »</b>.</p>`:""}
   ${ios?"":`<a class="btn btn-or ins-go" href="https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk" onclick="toast('Téléchargement en cours…')">${ico("dl",18)} Télécharger l'application Android</a><p class="ins-note">Après le téléchargement, ouvrez le fichier <b>maraxib.apk</b> et touchez <b>« Installer »</b>. Si le téléphone le demande, autorisez l'installation depuis cette source. Avec l'application Android, l'appel à la prière sonne même quand elle est fermée.</p><span class="eyebrow" style="text-align:center;display:block">Ou bien, sans téléchargement</span>`}
   <button class="btn btn-or ins-go" id="btnInstall" type="button" onclick="installerApp(this)" ${PROMPT_APP?"":"hidden"}>${ico("dl",18)} Installer maintenant</button>
-  <div class="ins-etapes"><span class="eyebrow">${ios?"Sur iPhone":"Sur Android"}</span><ol>${etapes.map(([t,i])=>`<li><span>${t}</span>${i?`<i>${i}</i>`:""}</li>`).join("")}</ol></div>
+  <div class="ins-etapes" ${ios?"hidden":""}><span class="eyebrow">${ios?"Sur iPhone":"Sur Android"}</span><ol>${etapes.map(([t,i])=>`<li><span>${t}</span>${i?`<i>${i}</i>`:""}</li>`).join("")}</ol></div>
   <div class="ins-pied"><button class="btn btn-ligne" type="button" onclick="fermeInstall()">Plus tard</button><button class="btn btn-doux" type="button" onclick="fermeInstall(true)">Déjà installée</button></div></div>`;
  document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeInstall();});}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
