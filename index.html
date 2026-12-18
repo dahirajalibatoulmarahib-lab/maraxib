@@ -6233,8 +6233,8 @@ function lrsVerset(i){if(typeof i==="string"){const p=i.split(":"),S=LRS_SR[p[0]
   {eb:"Avant de commencer",g:"✓",h:"De la patience, un peu chaque jour",p:["Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare.","Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire."],ret:"Régularité avant rapidité."},
   FIN("Tu sais pourquoi tu apprends et comment avancer.","Un peu chaque jour.")],
   test:[
-  q("Que t'apprend ce cours ?",["À lire le Coran soi-même, en lecture Warsh","À parler arabe couramment","À écrire des livres"],0),
-  q("Combien de temps faut-il consacrer à une leçon ?",["Dix minutes environ, chaque jour","Trois heures d'un coup","Une seule fois par mois"],0),
+  q("Que t'apprend ce cours ?",["À lire le Coran soi-même, en lecture Warsh","À parler arabe couramment","À traduire des livres"],0),
+  q("Combien de temps faut-il consacrer à une leçon ?",["Dix minutes environ, chaque jour","Trois heures d'un coup, une fois par mois","Dix minutes, une fois par an"],0),
   q("Si une leçon est difficile, que faire ?",["La refaire autant de fois que nécessaire","Abandonner le cours","Passer directement à la fin"],0)]},
  "0-2":{niv:0,t:"Leçon 2 · L'imam Nâfi' et la lecture Warsh",n:0,cartes:[
   {eb:"Les lectures du Coran",g:"✓",h:"Plusieurs lectures authentiques",p:["Le Coran se récite selon plusieurs lectures (qirâ'ât) transmises de génération en génération.","Elles viennent toutes du Prophète (PSL) et partagent le même texte ; elles diffèrent surtout par la façon de prononcer certains mots."],ret:"Plusieurs lectures, un même Coran."},
@@ -6243,7 +6243,7 @@ function lrsVerset(i){if(typeof i==="string"){const p=i.split(":"),S=LRS_SR[p[0]
   {eb:"Ce que tu verras",g:"ڢ ڧ",h:"Une écriture un peu différente",p:["Dans le style Warsh, le fâ' porte son point en dessous et le qâf son point au-dessus.","Tu l'apprendras au niveau des lettres."],ret:"Fâ' : point dessous. Qâf : point dessus."},
   FIN("Tu sais qui est Nâfi' et ce qu'est la lecture Warsh.","Nâfi' → Warsh.")],
   test:[
-  q("De quelle ville est l'imam Nâfi' ?",["Médine","Dakar","Alger"],0),
+  q("De quelle ville est l'imam Nâfi' ?",["Médine","La Mecque","Bassora"],0),
   q("Warsh est…",["Un transmetteur de la lecture de Nâfi'","Un livre de grammaire","Une sourate"],0),
   q("Dans le style Warsh, où est le point du qâf ?",["Au-dessus","En dessous","Il n'y en a pas"],0)]},
  "0-3":{niv:0,t:"Leçon 3 · Le respect du Coran",n:0,cartes:[
@@ -6253,7 +6253,7 @@ function lrsVerset(i){if(typeof i==="string"){const p=i.split(":"),S=LRS_SR[p[0]
   {eb:"Ce cours",g:"✓",h:"Comment avancer",p:["Chaque leçon : découvrir, écouter, répéter, puis un test.","Il faut 80 % de bonnes réponses pour avancer. À la fin d'un niveau, un examen ouvre le niveau suivant."],ret:"80 % pour réussir."},
   FIN("Tu connais les convenances et le déroulement du cours.","Tu peux commencer le niveau 1.")],
   test:[
-  q("Comment tient-on le Coran ?",["Avec respect, propre et à bonne hauteur","Posé à terre","Sans aucune précaution"],0),
+  q("Comment tient-on le Coran ?",["Avec respect, propre et à bonne hauteur","Posé par terre, près des chaussures","Tenu d'une main, en marchant"],0),
   q("Quel pourcentage faut-il pour réussir un test ?",["80 %","20 %","50 %"],0),
   q("Que fait-on avant de commencer à lire ?",["On cherche la protection d'Allah puis on dit la basmala","On ne dit rien","On dit seulement « amîn »"],0)]}
  });
@@ -6458,8 +6458,8 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
   q("Les différentes lectures du Coran transmettent…",["Le même Coran","Des Corans différents","Des livres sans rapport"],0),
   q("Warsh est un transmetteur de la lecture de…",["Nâfi'","Hafs","Ibn Kathîr"],0),
   q("Dans le style Warsh, le point du fâ' est…",["En dessous","Au-dessus","Absent"],0),
-  q("Le naql concerne…",["La voyelle de la hamza","Le chiffre des versets","Le nom de la sourate"],0),
-  q("En cas de doute sur une longueur, que faire ?",["Demander à son oustaz","Deviner","Ne plus lire"],0)]},
+  q("Le naql concerne…",["La voyelle de la hamza","La longueur du madd","Le tanwîn"],0),
+  q("En cas de doute sur une longueur, que faire ?",["Demander à son oustaz","Prendre la longueur la plus courte","Sauter le passage"],0)]},
  "8-2":{niv:8,t:"Leçon 2 · Le naql (transfert de la hamza)",n:0,cartes:[
   {eb:"Le principe",g:"✓",h:"La hamza donne sa voyelle",p:["Quand un mot commence par une hamza et que le mot précédent finit par une lettre sâkin, Warsh fait passer la voyelle de la hamza à cette lettre.","La hamza disparaît alors à la lecture."],ret:"La voyelle de la hamza passe à la lettre sâkin avant elle."},
   {eb:"Un exemple",g:"✓",h:"« qad aflaha » se dit « qadaflaha »",p:["Le dâl sâkin de « qad » prend la voyelle fatha de la hamza de « aflaha ». La hamza ne se prononce plus.","On lit donc « qa-da-fla-ha » en un seul souffle."],ret:"qad aflaha → qadaflaha."},
@@ -6469,7 +6469,7 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
   q("Dans le naql, que devient la voyelle de la hamza ?",["Elle passe à la lettre sâkin précédente","Elle devient un soukoûn","Elle disparaît sans rien changer"],0),
   q("Dans le naql, la hamza…",["Ne se prononce plus","Se prononce deux fois","Devient un alif"],0),
   q("« qad aflaha » se lit en Warsh…",["qadaflaha","qad'aflaha","qadiflaha"],0),
-  q("Le naql est une particularité de…",["La lecture Warsh","La conjugaison française","L'écriture du fâ'"],0),
+  q("Le naql est une particularité de…",["La lecture Warsh","La lecture de Hafs uniquement","L'alphabet arabe"],0),
   q("Le naql s'applique-t-il dans tous les cas ?",["Non, il a des exceptions","Oui, sans exception","Jamais"],0)]},
  "8-3":{niv:8,t:"Leçon 3 · Le lâm lourd après ص ط ظ",n:0,cartes:[
   {eb:"La règle",g:W.sal,h:"Lâm lourd après ص ط ظ",p:["En Warsh, un lâm qui a une fatha (ou une chadda avec fatha), précédé de "+A(G("sad"))+", "+A(G("ta2"))+" ou "+A(G("zha"))+", se dit lourd.","La bouche se remplit comme pour la lettre qui précède."],ret:"ص ط ظ + lâm avec fatha → lourd."},
@@ -6486,7 +6486,7 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
   q("Quel mot contient un madd al-badal ?",[W.am,W.sl,W.kl],0,1),
   q("Quel mot contient un madd al-badal ?",[W.im,W.jl,W.tal],0,1),
   q("En Warsh, le madd al-badal est…",["Plus long qu'un madd naturel","Toujours supprimé","Toujours de 2 temps"],0),
-  q("La longueur exacte se prend avec…",["Ton oustaz","Le hasard","Un dictionnaire"],0)]},
+  q("La longueur exacte se prend avec…",["Un oustaz, en écoutant la récitation","Le nombre de lettres du mot","La longueur de la sourate"],0)]},
  "9-1":{niv:9,t:"Leçon 1 · Noûn sâkin et tanwîn",n:0,cartes:[
   {eb:"Quatre règles",g:"ن",h:"Selon la lettre qui suit",p:["Quand un noûn sâkin ou un tanwîn est suivi d'une lettre, on applique une règle selon cette lettre.","Il y en a quatre : izhâr, idghâm, iqlâb et ikhfâ'."],ret:"Quatre règles, selon la lettre suivante."},
   {eb:"Izhâr",g:"✓",h:"Clair : 6 lettres de gorge",p:["Devant "+A(HZ)+" "+A(G("ha2"))+" "+A(G("ayn"))+" "+A(G("ha"))+" "+A(G("ghayn"))+" "+A(G("kha"))+", le noûn se dit net, sans fusion."],ret:"Lettres de gorge : noûn clair."},
@@ -6557,7 +6557,7 @@ Object.assign(LIRE_LECONS,{
  {q:"Quelle lettre se prononce comme le « th » anglais de « this » ?",ar:1,r:["د","ذ","ز"],b:1},
  {q:"Comment prononce-t-on ر ?",r:["« r » de gorge, comme en français","« r » roulé avec le bout de la langue","« l » avec le bout de la langue"],b:1},
  {q:"Comment s'appelle la lettre ز ?",r:["Râ'","Zây","Dhâl"],b:1},
- {q:"Ces lettres s'attachent-elles à la lettre suivante ?",r:["Oui, toujours","Non, jamais","Seulement à la fin"],b:1},
+ {q:"Les lettres د ذ ر ز s'attachent-elles à la lettre suivante ?",r:["Oui, toujours","Non, jamais","Seulement à la fin"],b:1},
  {q:"Quelle lettre se prononce « d » ?",ar:1,r:["ز","ر","د"],b:2}]},
 "1-4":{niv:1,t:"Leçon 4 · س ش ص ض",n:4,cartes:[
  {eb:"Lettre 12",g:"س",h:"Sîn",pr:"« s » léger comme dans « salam »",p:["Trois petites dents, puis une courbe.","Le bout de la langue près des dents du bas, le son siffle doucement."]},
