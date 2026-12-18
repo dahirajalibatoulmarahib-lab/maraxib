@@ -249,6 +249,15 @@ body.avec-mini main{padding-bottom:180px}
 @media (min-width:900px){.priere{max-width:760px;margin-left:auto;margin-right:auto}.etroit{max-width:796px}
  .fine-3{display:grid;grid-template-columns:repeat(3,1fr)}.fine-3 .ligne{border-top:none}.fine-3 .ligne+.ligne{border-left:1px solid var(--ligne)}}
 /* Listes fines */
+.av-h{--t:44px;display:inline-flex;flex:none}
+.av-h>img,.av-h>i{width:var(--t);height:var(--t);border-radius:50%;object-fit:cover;border:2px solid var(--or);background:linear-gradient(150deg,var(--sarcelle),var(--carte));color:var(--or);font-style:normal;font-weight:600;font-size:calc(var(--t)*.36);display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.av-d>*+*{margin-left:calc(var(--t)*-.32)}
+.rdv>.av-h{margin-bottom:4px}
+.lp{gap:12px}.lp-j{flex:none;width:34px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.lp-j b{font-size:1.15rem;color:var(--perle)}.lp-j small{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+.lp-pro{background:rgba(236,196,98,.08);box-shadow:inset 3px 0 0 var(--or)}.lp-pro .lp-j b{color:var(--or)}
+.lp-tag{flex:none;color:#06393D!important;background:var(--or);border-radius:999px;padding:2px 9px;font-weight:600;font-size:.7rem!important}
+.lp-passes summary{cursor:pointer;color:var(--doux);font-size:.85rem;padding:6px 2px;list-style-position:inside}
 .fine{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
 .ligne{display:flex;align-items:center;gap:14px;padding:13px 16px;text-decoration:none;color:var(--perle);border-top:1px solid var(--ligne);min-height:62px}
 .ligne:first-child{border-top:none}
@@ -2306,26 +2315,40 @@ const YT = "https://www.youtube.com/@maraxibdigital";
 const DIRECT = {chaine:"", video:"", titre:"Xassidas & Coran, jour et nuit"};
 const TEST = true;
 
-/* Programme des activités (tableau Google « Programme_Activites_Octobre_Decembre_2026 ») : une ligne par rendez-vous.
+/* Programme des activités (tableau Google « Programme_Activites_Octobre_Decembre_2026 », d'octobre 2026 à janvier 2027) : une ligne par rendez-vous.
    lieu = « Chez » + responsable ; titre = activité autre qu'un Dahira (réunion, Ziar) ; heure vide = non affichée. */
-const PROG_TITRE = "Octobre – décembre 2026";
+const PROG_TITRE = "Octobre 2026 – janvier 2027";
+/* hote = qui reçoit (photo : assets/dahira/hotes/<nom>.webp, sinon initiales) ; plusieurs hôtes séparés par « et » */
+const HOTES_PHOTOS = {};
 const DAHIRAS = [
-  {date:"2026-10-18", lieu:"Chez Demba Ndiaye", repere:"Pikine"},
-  {date:"2026-10-25", lieu:"Chez Fallou Diallo"},
-  {date:"2026-11-01", lieu:"Chez Matar Mandjang"},
-  {date:"2026-11-08", lieu:"Chez Dieuwrine Moustapha Sall"},
-  {date:"2026-11-15", lieu:"Chez Laye Faye"},
-  {date:"2026-11-22", lieu:"Chez Seydina Aliou et Dieuwrine Mame Cheikh", repere:"Pikine, côté École 8", heure:"17h00",
+  {date:"2026-10-18", hote:"Demba Ndiaye", lieu:"Chez Demba Ndiaye", repere:"Pikine"},
+  {date:"2026-10-25", hote:"Fallou Diallo", lieu:"Chez Fallou Diallo"},
+  {date:"2026-11-01", hote:"Matar Mandjang", lieu:"Chez Matar Mandjang"},
+  {date:"2026-11-08", hote:"Dieuwrine Moustapha Sall", lieu:"Chez Dieuwrine Moustapha Sall"},
+  {date:"2026-11-15", hote:"Laye Faye", lieu:"Chez Laye Faye"},
+  {date:"2026-11-22", hote:"Seydina Aliou et Dieuwrine Mame Cheikh", lieu:"Chez Seydina Aliou et Dieuwrine Mame Cheikh", repere:"Pikine, côté École 8", heure:"17h00",
    programme:[["17h00","Mise en place"],["17h40","Prestations kourel"],["20h00","Waxtane"],["20h30","Niane"]],
    affiche:"assets/dahira/dahira_dimanche_2026-11-22.jpg",video:"assets/dahira/resume_2026-11-22.mp4",couv:"assets/dahira/resume_2026-11-22.jpg"},
-  {date:"2026-11-29", lieu:"Chez Soxna Mame Diarra Niang",video:"assets/dahira/resume_2026-11-29.mp4",couv:"assets/dahira/resume_2026-11-29.jpg"},
-  {date:"2026-12-06", titre:"Réunion générale", lieu:"Chez Dieuwrine Omar Ndiaye", repere:"Pikine, en face centre BA", heure:"17h00",
+  {date:"2026-11-29", hote:"Soxna Mame Diarra Niang", lieu:"Chez Soxna Mame Diarra Niang",video:"assets/dahira/resume_2026-11-29.mp4",couv:"assets/dahira/resume_2026-11-29.jpg"},
+  {date:"2026-12-06", titre:"Réunion générale", hote:"Dieuwrine Omar Ndiaye", lieu:"Chez Dieuwrine Omar Ndiaye", repere:"Pikine, en face centre BA", heure:"17h00",
    programme:[["17h00","Mise en place"],["17h30","Prestations kourel"],["18h00","Waxtane"],["20h30","Niane"]],
    affiche:"assets/dahira/reunion_generale_2026-12-06.jpg"},
-  {date:"2026-12-13", lieu:"Chez Dieuwrine Abdou Niane"},
+  {date:"2026-12-13", hote:"Dieuwrine Abdou Niane", lieu:"Chez Dieuwrine Abdou Niane"},
   {date:"2026-12-20", titre:"Réunion de préparation de la Ziar", lieu:""},
-  {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"}
+  {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"},
+  {date:"2027-01-03", titre:"Réunion générale · Kazzu Rajab", lieu:""},
+  {date:"2027-01-10", hote:"Mbène Niang", lieu:"Chez Mbène Niang", repere:"Wakhinane 2"},
+  {date:"2027-01-17", hote:"Ndoumbé Gueye", lieu:"Chez Ndoumbé Gueye", repere:"Wakhinane 2"},
+  {date:"2027-01-24", hote:"Pape Sarr", lieu:"Chez Pape Sarr", repere:"Malika Bén Barak"},
+  {date:"2027-01-31", hote:"Mamadou Massaly", lieu:"Chez Mamadou Massaly", repere:"Medina"}
 ];
+/* Avatars des hôtes : photo si elle existe, sinon initiales sur fond doux */
+const TITRES_H=/^(dieuwrine|dieuwrigne|dwrn|soxna|sokhna|serigne|seydina)$/i;
+const nomsHote=h=>(h||"").split(/\s+et\s+/).map(x=>x.trim()).filter(Boolean);
+const slugH=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(dieuwrine|dieuwrigne|dwrn|soxna|sokhna|serigne) /,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+const initH=n=>{const m=n.split(/\s+/).filter(w=>!TITRES_H.test(w));const w=m.length?m:n.split(/\s+/);return ((w[0]||"")[0]+((w.length>1?w[w.length-1]:"")[0]||"")).toUpperCase();};
+function avHote(h,taille=44){const N=nomsHote(h);if(!N.length)return "";
+ return `<span class="av-h${N.length>1?" av-d":""}" style="--t:${taille}px" aria-hidden="true">${N.slice(0,2).map(n=>{const ph=HOTES_PHOTOS[slugH(n)];return ph?`<img src="${ph}" alt="" loading="lazy">`:`<i>${esc(initH(n))}</i>`;}).join("")}</span>`;}
 /* Chronogramme du Dahira : le même pour chaque Dahira tant qu'il ne change pas */
 const CHRONO_H="17h00", CHRONO=[["17h00","Mise en place"],["17h40","Prestations kourel"],["20h00","Waxtane"],["20h30","Niane"]];
 DAHIRAS.forEach(x=>{if(!x.titre){x.heure=x.heure||CHRONO_H;x.programme=(x.programme&&x.programme.length)?x.programme:CHRONO;}});
@@ -2471,7 +2494,7 @@ const aVenir=()=>DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).filt
 function rdv(){
   const auj=aujUTC(),p=aVenir()[0];
   const cible=p?p.t:auj+((7-new Date().getUTCDay())%7)*864e5,j=Math.round((cible-auj)/864e5);
-  return {date:dateFr(cible),iso:new Date(cible).toISOString().slice(0,10),lieu:p?p.lieu:"",repere:(p&&p.repere)||"",heure:(p&&p.heure)||"",programme:(p&&p.programme)||[],affiche:(p&&p.affiche)||"",titre:(p&&p.titre)||"",lien:(p&&p.lien)||"",quand:j===0?"Aujourd'hui":j===1?"Demain":"Dans "+j+" jours"};
+  return {date:dateFr(cible),iso:new Date(cible).toISOString().slice(0,10),lieu:p?p.lieu:"",repere:(p&&p.repere)||"",heure:(p&&p.heure)||"",programme:(p&&p.programme)||[],affiche:(p&&p.affiche)||"",titre:(p&&p.titre)||"",hote:(p&&p.hote)||"",lien:(p&&p.lien)||"",quand:j===0?"Aujourd'hui":j===1?"Demain":"Dans "+j+" jours"};
 }
 
 /* Lecteur audio Al-Fâtiha */
@@ -2499,7 +2522,7 @@ function blocPriere(extra=""){
 function basculePrieres(b){prieresOuvertes=!prieresOuvertes;const t=$("#toutes");if(t)t.hidden=!prieresOuvertes;b.setAttribute("aria-expanded",prieresOuvertes);b.textContent=prieresOuvertes?"Masquer les heures":"Toutes les heures de prière";}
 function blocRdv(prog=true){
   const r=rdv();
-  return `<div class="rdv"><span class="quand">${r.quand}</span>${r.titre?`<b style="color:var(--or)">${esc(r.titre)}</b>`:""}<b class="rdv-date">${r.date}${r.heure?" · "+esc(r.heure):""}</b>
+  return `<div class="rdv">${r.hote?avHote(r.hote,72):""}<span class="quand">${r.quand}</span>${r.titre?`<b style="color:var(--or)">${esc(r.titre)}</b>`:""}<b class="rdv-date">${r.date}${r.heure?" · "+esc(r.heure):""}</b>
    ${r.lieu?`<span class="rdv-lieu">${ico("pin",18)}${esc(r.lieu)}${r.repere?`<br><small class="muted">${esc(r.repere)}</small>`:""}</span>`:`<span class="rdv-lieu">Lieu annoncé dans la semaine</span>`}
    ${prog&&r.programme.length?`<div class="programme">${r.programme.map(([h,t])=>`<div><b>${esc(h)}</b><span></span><em>${esc(t)}</em></div>`).join("")}</div>`:""}</div>`;
 }
@@ -5342,18 +5365,30 @@ PAGES.adiya=()=>{const L=moisListe(),c=L[0],an=new Date().getUTCFullYear();
 
 /* Programme complet des activités : consultable et téléchargeable (image, PDF, Word) */
 const PROG_DOCS={img:"assets/dahira/programme/programme_dahira.jpg",png:"assets/dahira/programme/programme_dahira.png",pdf:"assets/dahira/programme/programme_dahira.pdf",docx:"/_blob/6cb65390db986140c7dab35880e9ded6",nom:"programme_dahira_octobre-decembre_2026"};
+/* Programme : une ligne par rendez-vous, avec l'hôte ; mois à venir d'abord, dates passées repliées */
+function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,tag=x.lien?"a":"div";
+ const vis=x.hote?avHote(x.hote,44):`<span class="pic">${ico(x.lien?"etoile":"dahira",20)}</span>`;
+ const titre=x.titre?esc(x.titre):x.hote?esc(nomsHote(x.hote).join(" & ")):"Dahira";
+ const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
+ const d=new Date(x.t);
+ return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>`:x.lien?chev():""}</${tag}>`;}
+function listeProg(){const L=DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
+ const mois=t=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
+ const grp=arr=>{const G=[];arr.forEach(x=>{const m=mois(x.t);let g=G.find(z=>z.m===m);if(!g)G.push(g={m,l:[]});g.l.push(x);});return G;};
+ const av=L.filter(x=>x.t>=auj),pa=L.filter(x=>x.t<auj);
+ return `${grp(av).map(g=>`<div class="stack" style="gap:8px"><span class="eyebrow" style="text-transform:capitalize">${g.m}</span><div class="fine">${g.l.map(ligneProg).join("")}</div></div>`).join("")}
+  ${pa.length?`<details class="lp-passes"><summary>Dates passées · ${pa.length}</summary><div class="fine" style="margin-top:8px">${pa.slice().reverse().map(ligneProg).join("")}</div></details>`:""}`;}
 PAGES.calendrier=()=>`${entete("t-dim","Daara Jalibatoul Marahib","Programme des activités",PROG_TITRE,"","#dahira")}
  <div class="wrap stack" style="gap:16px">
   <div class="card stack centre" style="gap:10px"><span class="eyebrow">Prochain rendez-vous</span>${blocRdv(false)}</div>
+  ${listeProg()}
+  ${DAHIRAS.some(x=>x.video)?`<div class="stack" style="gap:8px"><span class="eyebrow">Les Dahiras en vidéo</span>${DAHIRAS.map((x,i)=>x.video?`<button type="button" class="barre-l barre-img" onclick="voirResume(${i})" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><img src="${x.couv}" alt=""><span><small>${dateFr(Date.parse(x.date+"T00:00:00Z"))}</small><b>${esc(x.lieu)}</b></span>${ico("play",18)}</button>`:"").join("")}</div>`:""}
   <div class="card stack" style="gap:12px"><span class="eyebrow">Télécharger le programme</span>
    <div class="row" style="gap:8px">
     <button class="btn btn-or" type="button" onclick="telecharger(PROG_DOCS.png,PROG_DOCS.nom+'.png',this)">${ico("image",16)} Image</button>
     <button class="btn btn-doux" type="button" onclick="telecharger(PROG_DOCS.pdf,PROG_DOCS.nom+'.pdf',this)">PDF</button>
     <button class="btn btn-ligne" type="button" onclick="telecharger(PROG_DOCS.docx,PROG_DOCS.nom+'.docx',this)">Word</button></div></div>
   <img class="zoomable" src="${PROG_DOCS.img}" alt="Programme des activités du Daara, octobre à décembre 2026" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
-  ${DAHIRAS.some(x=>x.video)?`<div class="stack" style="gap:8px"><span class="eyebrow">Les Dahiras en vidéo</span>${DAHIRAS.map((x,i)=>x.video?`<button type="button" class="barre-l barre-img" onclick="voirResume(${i})" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><img src="${x.couv}" alt=""><span><small>${dateFr(Date.parse(x.date+"T00:00:00Z"))}</small><b>${esc(x.lieu)}</b></span>${ico("play",18)}</button>`:"").join("")}</div>`:""}
-  <div class="stack" style="gap:8px"><span class="eyebrow">Toutes les dates</span><div class="fine fine-2">${DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t).map(x=>{const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,tag=x.lien?"a":"div";
-  return `<${tag} class="ligne" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.45":""}${pro?";border-color:var(--or)":""}"><span class="pic">${ico(x.titre?(x.lien?"etoile":"dahira"):"pin",20)}</span><span class="mid"><b>${dateFr(x.t)}${x.heure?" · "+esc(x.heure):""}</b><small>${x.titre?esc(x.titre)+(x.lieu?" · "+esc(x.lieu):""):"Dahira · "+esc(x.lieu)+(x.repere?" · "+esc(x.repere):"")}</small></span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.indexOf(DAHIRAS.find(z=>z.date===x.date))})" style="flex:none">${ico("play",14)} Résumé</button>`:`<small class="muted">Passé</small>`):pro?`<small style="color:var(--or);font-weight:600">Prochain</small>`:x.lien?chev():""}</${tag}>`;}).join("")}</div></div></div>
  </div>${pied()}`;
 
 PAGES.rejoindre=()=>`${entete("t-dim","Adhésion","Rejoindre le Dahira","Remplissez ce formulaire. Le bureau valide votre inscription, prépare votre carte de membre et vous recontacte sur WhatsApp.")}
