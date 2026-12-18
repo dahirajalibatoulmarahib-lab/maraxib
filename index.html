@@ -2021,6 +2021,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .rp2.reduit .rp2-boucle{height:32px;border-radius:999px}
 .rp2.reduit .rp2-tr{margin-top:8px}
 .rp2.reduit .rp2-tr button{height:40px}
+.rp-barre .ls-f{position:absolute;left:0;top:12px;height:5px;border-radius:3px;background:var(--or);pointer-events:none}
+.rp-simple .rp2-l1{grid-template-columns:1fr}
 .rp2-f .es-ligne{width:100%;text-align:left;font:inherit;cursor:pointer}
 .rp2-fi{flex:none;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(236,196,98,.12);color:var(--or)}
 .rp2-liste .es-ligne.ici{border-color:rgba(236,196,98,.8);background:rgba(236,196,98,.12)}
@@ -3727,7 +3729,45 @@ function ouvreCP(...I){const V=I.map(i=>CORAN_PDF[i]);if(V.length===1){location.
 function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-xassidas"]();
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
- return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px">${o.son?`<audio controls preload="none" src="${o.son}" style="width:100%"></audio>`:""}${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}</div>${pied()}`;}
+ if(o.son)setTimeout(()=>initLs(i),0);
+ return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
+/* Lecteur simple (18/12) : pour écouter une xassida avec son PDF, sans les outils de répétition.
+   Titre, temps, barre, précédent / lecture / stop / suivant. La barre du haut se glisse pour le réduire.
+   Le lecteur de répétition (A, B, Key, vitesse…) reste dans Répétition libre et dans la répétition des kurels. */
+const lecteurSimple=o=>`<div class="rp rp2 rp-simple${RPR.mini?" reduit":""}" id="rp"><audio id="lsA" src="${o.son}" preload="metadata"></audio>
+ <button type="button" class="rp2-poig" id="rpPoig" aria-label="Glisser vers le bas pour réduire le lecteur, vers le haut pour l'agrandir"><i></i></button>
+ <div class="rp2-ecran"><b>${esc(o.t)}</b>${o.voix?`<small>${esc(o.voix)}</small>`:""}</div>
+ <div class="rp2-l1"><button type="button" class="rp2-tps" onclick="RPR.reste=!RPR.reste;rpSave();LS.maj&&LS.maj()" aria-label="Temps écoulé ou restant"><span id="lsT">0:00</span> / <span id="lsD">0:00</span></button></div>
+ <div class="rp-barre rp2-barre"><i id="lsF" class="ls-f"></i><input type="range" id="lsS" min="0" max="1000" value="0" aria-label="Position dans le son"></div>
+ <div class="rp2-tr">
+  <button type="button" onclick="precLs()" aria-label="Son précédent">${rpi("prec",22)}</button>
+  <button type="button" class="rp2-jouer" id="lsP" onclick="jouerLs()" aria-label="Lecture">${ico("play",28)}</button>
+  <button type="button" onclick="stopLs()" aria-label="Stop">${rpi("stop",20)}</button>
+  <button type="button" onclick="suivLs()" aria-label="Son suivant">${rpi("suiv",22)}</button>
+ </div></div>`;
+const LS={i:-1,glisse:false,maj:null};
+const listeLs=()=>xasPdfTri().map((p,k)=>({...avecSon(p),k})).filter(z=>z.son);
+function initLs(i){const A=$("#lsA");if(!A)return;LS.i=i;const S=$("#lsS"),cle=A.getAttribute("src");
+ try{const P=$("#pod");if(P&&!P.paused)P.pause();}catch(e){}
+ const lit=()=>{try{return JSON.parse(localStorage.getItem("djm-pos-son")||"{}");}catch(e){return {};}};let dS=0;
+ const garde=f=>{const n=Date.now();if(!f&&n-dS<3000)return;dS=n;const o=lit(),d=A.duration||0,t=A.currentTime||0;if(d&&t>d-3)delete o[cle];else if(t>2)o[cle]=Math.floor(t);try{localStorage.setItem("djm-pos-son",JSON.stringify(o));}catch(e){}};
+ const maj=()=>{if(!$("#lsA"))return;const d=A.duration||0,t=A.currentTime||0;$("#lsT").textContent=RPR.reste&&d?"−"+tps(d-t):tps(t);$("#lsD").textContent=tps(d);if(!LS.glisse)S.value=d?Math.round(t/d*1000):0;$("#lsF").style.width=(d?t/d*100:0)+"%";};
+ LS.maj=maj;let auto=false;try{auto=sessionStorage.getItem("ls-auto")==="1";sessionStorage.removeItem("ls-auto");}catch(e){}
+ A.addEventListener("loadedmetadata",()=>{const t=auto?0:(lit()[cle]||0);if(t>2&&(!A.duration||t<A.duration-3)){try{A.currentTime=t;}catch(e){}toast("Reprise à "+tps(t));}maj();},{once:true});
+ A.addEventListener("timeupdate",()=>{maj();garde();});A.addEventListener("seeked",()=>{maj();garde(true);});
+ A.addEventListener("play",()=>{const P=$("#lsP");if(P){P.innerHTML=ico("pause",28);P.setAttribute("aria-label","Pause");}});
+ A.addEventListener("pause",()=>{garde(true);const P=$("#lsP");if(P){P.innerHTML=ico("play",28);P.setAttribute("aria-label","Lecture");}});
+ A.addEventListener("ended",()=>{const P=$("#lsP");if(P){P.innerHTML=ico("play",28);P.setAttribute("aria-label","Lecture");}});
+ addEventListener("hashchange",()=>garde(true),{once:true});
+ S.addEventListener("input",()=>{LS.glisse=true;const d=A.duration||0;if(d)A.currentTime=S.value/1000*d;});
+ S.addEventListener("change",()=>{LS.glisse=false;});
+ poigRep();hauteurRep();setTimeout(hauteurRep,300);if(auto)jouerLs();}
+function jouerLs(){const A=$("#lsA");if(!A)return;if(A.paused)A.play().catch(()=>toast("Lecture impossible"));else A.pause();}
+function stopLs(){const A=$("#lsA");if(!A)return;A.pause();A.currentTime=0;}
+function allerLs(k,auto){if(auto){try{sessionStorage.setItem("ls-auto","1");}catch(e){}}location.hash="#xpdf-"+k;}
+function voisinLs(dir){const L=listeLs(),j=L.findIndex(z=>z.k===LS.i);return j<0?null:L[j+dir]||null;}
+function precLs(){const A=$("#lsA");if(A&&A.currentTime>3){A.currentTime=0;return;}const z=voisinLs(-1);if(z)allerLs(z.k,A&&!A.paused);else{if(A)A.currentTime=0;toast("C'est le premier son");}}
+function suivLs(){const A=$("#lsA");const z=voisinLs(1);if(z)allerLs(z.k,A&&!A.paused);else toast("C'est le dernier son");}
 function pageCoranPdf(i){const o=CORAN_PDF[i];if(!o)return PAGES.kaggu();if(o.h){location.hash=o.h;return "";}
  const pgs=o.pages?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(String(o.pages.n).length>2?3:2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#cpPages"),0);
@@ -4014,7 +4054,7 @@ const XAS_PDF=[
  {t:"Muqaddamatul Amdah",pages:{dir:"assets/xassidas_pdf/muqaddamatul_amdah",n:40},pdf:"assets/xassidas_pdf/muqaddamatul_amdah.pdf",xas:"muqadamatul-amdah"}];
 const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof"};
 const pdfDeXas=x=>{const p=XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t));return p?(p.pdf||p.pages&&p.pages.dir||""):"";};
-const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#xpdf-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son · répétition":"Texte en PDF"}${p.l?" · "+LANGX[p.l]:""}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
+const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#xpdf-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son":"Texte en PDF"}${p.l?" · "+LANGX[p.l]:""}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 const ligneXas=x=>`<a class="ligne" href="#xassida-${x.id}"><span class="pic">${ico("xassidas",20)}</span><span class="mid"><b>${esc(x.t)}</b><small>${x.p.length>1?x.p.length+" parties · ":""}${x.nb} bayts</small></span>${chev()}</a>`;
 /* Couvertures : trois modèles reçus (bleu nuit, bleu canard, bordeaux), en alternance */
 const TPL=["tpl0","tpl1","tpl2"];
@@ -5858,7 +5898,7 @@ function proposeInstall(force){if(!force){if(appInstallee())return;try{if(sessio
  document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeInstall();});}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
 /* Nouveautés : présentées une fois après chaque mise à jour */
-const VERSION_APP="2026.12.18g",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas","12 PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
+const VERSION_APP="2026.12.18h",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas","12 PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.slice(0,6).map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
 (function(){try{const v=localStorage.getItem("djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v&&v!==VERSION_APP)setTimeout(()=>{if(!document.querySelector(".modale,[role=dialog]"))nouveautes();},2500);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
