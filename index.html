@@ -2298,10 +2298,10 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 </div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#accueil" aria-label="Accueil Dahira Jalibatoul Marahib">
+    <span class="top-g"><button class="ico top-ret" type="button" id="btnRetour" aria-label="Retour" onclick="retourApp()" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><a class="brand" href="#accueil" aria-label="Accueil Dahira Jalibatoul Marahib">
       <span class="pastille"><img src="assets/logo_dahira.png" alt=""></span>
       <span><b>Jalibatoul Marahib</b><small>TOUBA PIKINE</small></span>
-    </a>
+    </a></span>
     <nav class="nav-haut" aria-label="Navigation principale" id="navHaut"></nav>
     <span class="top-ico"><button class="ico" type="button" id="btnAide" aria-label="Aide" onclick="ouvreAide()" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".5" fill="currentColor"/></svg></button><a class="ico" href="#compte" aria-label="Se connecter" id="btnCompte"></a><a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a></span>
   </div>
@@ -5881,8 +5881,45 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  const prp=pageRep;pageRep=(src,i)=>src!=="x"&&src!=="moi"&&!accesKurel(src)?pageKurelFerme(src):prp(src,i);}
 {const pc=PAGES.compte,pb=PAGES.bureau;PAGES.compte=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#compte"):pc();PAGES.bureau=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#bureau"):pb();}
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
+/* Retour : bouton fixe dans l'en-tête + geste retour du téléphone (un écran en arrière, jamais une sortie) */
+const RACINES=["accueil","les-xassidas","dahira","al-quran","medias"];
+const hAct=()=>(location.hash||"#accueil").slice(1)||"accueil";
+const estRacine=()=>RACINES.includes(hAct());
+(function(){try{if(hAct()!=="accueil"&&!(history.state&&history.state.mx)){const c=location.hash;history.replaceState({mx:1},"","#accueil");history.pushState({mx:1},"",c);}}catch(e){}})();
+function majRetour(){const b=document.getElementById("btnRetour");if(!b)return;const r=estRacine();b.hidden=r;document.body.classList.toggle("a-retour",!r);}
+new MutationObserver(majRetour).observe(document.getElementById("app"),{childList:true});
+addEventListener("hashchange",majRetour);
+function fermeDessus(){
+ const z=document.querySelector(".zv .zv-x");if(z){z.click();return true;}
+ if(document.querySelector(".livre-ov.ouvert")){fermeLivre();return true;}
+ const m=[...document.querySelectorAll(".modale")].pop();
+ if(m){const f=m.querySelector("[data-fermer]");if(f)f.click();else{m.remove();if(!document.querySelector(".modale,.zv,.livre-ov.ouvert,.cx-plein"))document.body.classList.remove("verrou");}return true;}
+ const cx=document.querySelector(".cx-plein");if(cx){const f=cx.querySelector(".cx-retour,.cx-tard");if(f){f.click();return true;}return "bloque";}
+ return false;}
+function retourApp(){if(fermeDessus())return;
+ if(hAct()==="accueil")return;
+ const a=document.querySelector('#app .tete-page a[aria-label="Retour"]'),h=a&&a.getAttribute("href");
+ if(h&&/^#lire-\d/.test(h)){location.hash=h;return;}
+ if(history.length>1){history.back();return;}
+ location.hash=h||"#accueil";}
+/* Application Android : le geste ou bouton retour revient d'un écran ; à l'accueil, l'application passe en arrière-plan */
+(function(){try{const C=window.Capacitor,A=C&&C.isPluginAvailable&&C.isPluginAvailable("App")&&C.Plugins.App;if(!A||!A.addListener)return;
+ A.addListener("backButton",()=>{const f=fermeDessus();if(f===true)return;
+  if(f==="bloque"||hAct()==="accueil"){if(A.minimizeApp)A.minimizeApp();return;}
+  retourApp();});}catch(e){}})();
+/* iPhone (application ajoutée à l'écran d'accueil) : glisser depuis le bord gauche ou droit = retour */
+(function(){if(navigator.standalone!==true)return;
+ const g=document.createElement("div");g.id="gesteR";g.setAttribute("aria-hidden","true");g.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';document.body.appendChild(g);
+ let x0=0,y0=0,bord=0,suivi=false;const SEUIL=70;
+ const cache=()=>{g.style.opacity="0";g.classList.remove("pret");};
+ const montre=(dx,y)=>{const d=Math.min(dx,SEUIL+20),x=bord>0?d-44:innerWidth-d;g.style.transform=`translate(${x}px,${y-22}px)`;g.style.opacity=String(Math.min(1,dx/SEUIL));g.classList.toggle("pret",dx>=SEUIL);};
+ addEventListener("touchstart",e=>{suivi=false;if(e.touches.length!==1)return;const t=e.touches[0];bord=t.clientX<26?1:t.clientX>innerWidth-26?-1:0;if(!bord)return;if(hAct()==="accueil"&&!document.querySelector(".modale,.zv,.livre-ov.ouvert,.cx-plein"))return;x0=t.clientX;y0=t.clientY;suivi=true;},{passive:true});
+ addEventListener("touchmove",e=>{if(!suivi)return;const t=e.touches[0],dx=(t.clientX-x0)*bord,dy=Math.abs(t.clientY-y0);if(dy>40&&dy>dx){suivi=false;cache();return;}montre(Math.max(0,dx),t.clientY);},{passive:true});
+ addEventListener("touchend",e=>{if(!suivi)return;suivi=false;const t=e.changedTouches[0],dx=(t.clientX-x0)*bord;cache();if(dx>=SEUIL)retourApp();},{passive:true});
+ addEventListener("touchcancel",()=>{suivi=false;cache();},{passive:true});})();
 window.addEventListener("hashchange",route);
 chargePrefs();route();
+majRetour();
 (function generique(){
   /* Ouverture (≈3,4 s ; un toucher passe) : trait d'or → cercle → logo dévoilé → nom écrit lettre à lettre → l'application apparaît. Une fois par visite. */
   const I=$("#intro");let deja=false;
@@ -6798,6 +6835,15 @@ main{padding-bottom:24px;min-height:0}
 main:has(>.rp2)>.wrap.etroit{max-width:none;margin:0;padding-left:16px;padding-right:calc(min(44vw,420px) + 28px);padding-bottom:24px!important}
 }
 @media (orientation:landscape) and (max-height:620px) and (max-width:899px){.brand>span:not(.pastille){display:none}.nav-haut a{padding:7px 10px}}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-tête */
+.top-g{display:flex;align-items:center;gap:8px;min-width:0}
+.top-ret{flex:none;color:var(--or);border-color:rgba(243,210,122,.45)}
+.top-ret:active{transform:scale(.94)}
+.tete-page>.wrap>a[aria-label="Retour"]{display:none!important}
+.wmx-haut>a.wm-ib[aria-label="Retour"]{visibility:hidden}
+@media (max-width:480px){body.a-retour .brand>span:not(.pastille){display:none}}
+#gesteR{position:fixed;top:0;left:0;z-index:500;width:44px;height:44px;border-radius:50%;background:rgba(3,40,38,.94);border:1px solid rgba(243,210,122,.55);color:var(--or);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s,background .12s;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#gesteR.pret{background:var(--or);color:#06393D}</style>`);
 </script>
 </body>
 </html>
