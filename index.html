@@ -2708,7 +2708,7 @@ function banniereDim(){
    ${r.affiche?`<img class="aff" src="${r.affiche}" alt="Affiche du Dahira Dimanche">`:""}</div>`;
 }
 /* Accueil : « Jàng » met en avant Apprendre à lire et les farata */
-function blocJang(){const E=lireEtat(),fL=Object.keys(E).filter(k=>E[k]&&E[k].ok).length,nL=window.LIRE_LECONS?Object.keys(LIRE_LECONS).length:0,fF=Object.keys(FT).length,nF=GD?FT_K.reduce((a,k)=>a+(GD.lecons[k]||[]).length,0):27;
+function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lire")||"{}");fF=Object.keys(JSON.parse(localStorage.getItem("farata")||"{}")).length;}catch(e){}const fL=Object.keys(E).filter(k=>E[k]&&E[k].ok).length,nL=window.LIRE_LECONS?Object.keys(window.LIRE_LECONS).length:0,nF=27;
  const c=(h,ill,t,st,f,n)=>`<a class="jg-c" href="${h}"><span class="jg-ill">${ill}</span><b>${t}</b><small>${st}</small><span class="lr-bar"><i style="width:${n?Math.round(f*100/n):0}%"></i></span><em>${f}${n?" / "+n:""} ✓</em></a>`;
  return `<section class="section jg" style="padding-top:24px" aria-labelledby="jgT"><div class="ac-h"><h2 id="jgT">Jàng <small class="ft-tr" style="display:inline">· apprendre</small></h2></div><div class="jg-g">
   ${c("#lire",`<span lang="ar" dir="rtl" class="jg-ar">ا ب ت</span>`,"Apprendre à lire","Lettres · voyelles · Coran",fL,nL)}
