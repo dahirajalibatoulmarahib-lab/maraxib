@@ -2181,6 +2181,10 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .bu-ok{color:#9FE3C1;font-weight:600;white-space:nowrap}.bu-r{color:var(--or);white-space:nowrap}
 .bu-sel{max-width:46%;min-height:36px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--vb);padding:0 8px;font:500 .8rem var(--f-ui)}
 .bu-sel option{color:#000}
+.bu-add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:18px;border:1.5px dashed rgba(243,210,122,.55);background:rgba(243,210,122,.08);color:var(--or);font:600 .95rem var(--f-ui);cursor:pointer}
+.bu-add:active{transform:scale(.98)}
+.bu-nv{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.bu-nv .pic{background:rgba(159,227,193,.14);color:#9FE3C1}
+.bu-nv .row{width:100%}.bu-nv .row .btn{flex:1}
 .bio-pic{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:rgba(10,92,86,.1);color:#0A5C56}
 .bio-bt{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;border:2px solid #D4A23C;background:rgba(212,162,60,.12);color:var(--or);cursor:pointer}
 .bio-bt:active{transform:scale(.96)}
@@ -4617,7 +4621,8 @@ async function pdfEnImages(url,cible){const z=$(cible);if(!z)return;try{if(!PDFJ
  catch(e){z.innerHTML=`<p class="note centre">Ce PDF n'a pas pu s'ouvrir ici.</p><div class="row" style="justify-content:center"><a class="btn btn-ligne btn-p" href="${url}" target="_blank" rel="noopener">Ouvrir le PDF</a></div>`;}}
 chargeMoi();
 /* Répétition réservée aux membres des kurels (l'administrateur décide qui est dans quel kurel) */
-const accesKurel=k=>!!COMPTE&&(ROLES_B.includes(COMPTE.r)||(k?COMPTE.k===k:!!COMPTE.k));
+const dansKurel=(v,k)=>String(v||"").split(/[ ,]+/).includes(k);
+const accesKurel=k=>!!COMPTE&&(ROLES_B.includes(COMPTE.r)||(k?dansKurel(COMPTE.k,k):!!COMPTE.k));
 async function demanderKurel(k){if(!COMPTE)return;try{await tokFb();await fsMaj("/membres/"+COMPTE.uid,{demandeKurel:k});garderCompte(Object.assign({},COMPTE,{dk:k}));toast("Demande envoyée à l'administrateur");ici();}catch(e){toast(msgFs(e.message));}}
 const pageKurelFerme=k=>`${entete("t-mos","Répétition",k?"Réservé au "+((KURELS.find(x=>x.k===k)||{}).n||"kurel"):"Réservé aux kurels","","","#repetition")}<div class="wrap stack" style="max-width:520px;gap:14px">
  ${!COMPTE?`<div class="card stack centre" style="gap:12px"><span class="pic">${ico("cadenas",22)}</span><b>Connectez-vous avec votre compte membre</b><a class="btn btn-or" href="#compte">Se connecter</a></div>`
@@ -5169,13 +5174,14 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
   BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));
   if(r==="admin")reg.filter(g=>!g.uid).forEach(g=>{const c=m.filter(x=>x.carte===g.carte&&x.tel===g.tel).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)))[0];if(c){g.uid=c.id;fsMaj(`/registre/${g.id}`,{uid:c.id}).catch(()=>{});}});BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
-function ongletB(o){BU.o=o;dessineBureau();}
+function ongletB(o){BU.o=o;BU.nouv=null;dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
  const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)],["ad","Adiya",peut.ad(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
  z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
  <div class="chips" role="tablist">${ong.map(([k,t])=>`<button type="button" class="chip" role="tab" aria-pressed="${BU.o===k}" onclick="ongletB('${k}')">${t}${k==="ins"&&nIns?` <b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</div>
+ ${BU.nouv||(peut.memG(r)&&(BU.o==="resume"||BU.o==="mem"))?blocAjout():""}
  <div id="bCorps">${BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
 const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
 /* Statistiques du bureau : effectifs, commissions, genre, comptes, adiya */
@@ -5190,7 +5196,7 @@ function vueResume(r){const R=BU.reg,actifs=BU.m.filter(x=>x.actif!==false),mo=m
  const C={};R.forEach(x=>commsDe(x.commission).forEach(k=>C[k]=(C[k]||0)+1));const CL=Object.entries(C).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...CL.map(x=>x[1]));
  const t=(n,l)=>`<div class="bu-stat"><b>${n}</b><small>${l}</small></div>`;
  const barre=(l,n,tot2,cl="")=>`<div class="bu-bar ${cl}"><span class="bu-bl">${esc(l)}</span><span class="bu-bv"><i style="width:${Math.round(n/tot2*100)}%"></i></span><b>${n}</b></div>`;
- return `<div class="bu-stats">${t(tot,"membres au registre")}${t(actifs.length,"comptes activés")}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas reçus · "+mo.t):""}${KURELS.map(z=>t(BU.reg.filter(x=>x.kurel===z.k).length||BU.m.filter(x=>x.kurel===z.k).length,"membres · "+z.n)).join("")}${peut.memG(r)&&BU.m.some(x=>x.demandeKurel&&!x.kurel)?t(BU.m.filter(x=>x.demandeKurel&&!x.kurel).length,"demandes de kurel"):""}</div>
+ return `<div class="bu-stats">${t(tot,"membres au registre")}${t(actifs.length,"comptes activés")}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas reçus · "+mo.t):""}${KURELS.map(z=>t(BU.reg.filter(x=>dansKurel(x.kurel,z.k)).length||BU.m.filter(x=>dansKurel(x.kurel,z.k)).length,"membres · "+z.n)).join("")}${peut.memG(r)&&BU.m.some(x=>x.demandeKurel&&!x.kurel)?t(BU.m.filter(x=>x.demandeKurel&&!x.kurel).length,"demandes de kurel"):""}</div>
  ${H+F?`<div class="card stack" style="gap:10px;margin-top:12px"><span class="eyebrow">Baye Fall · Yaye Fall</span><div class="bu-genre"><span style="flex:${H}"><b>${H}</b> Baye Fall</span><span style="flex:${F}"><b>${F}</b> Yaye Fall</span></div></div>`:""}
  ${CL.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Membres par commission</span>${CL.map(([k,n])=>barre(k,n,mx,k==="Sans commission"?"doux":"")).join("")}</div>`:""}
  ${R.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Comptes dans l'application</span>${barre("Activés",actifs.length,tot)}${barre("Pas encore connectés",Math.max(0,tot-actifs.length),tot,"doux")}</div>`:""}
@@ -5202,6 +5208,11 @@ function vueIns(r){const L=BU.ins.filter(i=>i.statut==="nouvelle"),V=BU.ins.filt
   <small class="muted">${[telAff(telNorm(i.tel)),i.genre,i.quartier,i.commission,i.niveau].filter(Boolean).map(esc).join(" · ")}</small>${i.pourquoi?`<p style="margin:0;font-size:.88rem">${esc(i.pourquoi)}</p>`:""}
   ${i.statut==="nouvelle"?`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ligne btn-p" href="${lienWa(i.tel)}" target="_blank" rel="noopener">WhatsApp</a>${peut.insG(r)?`<button class="btn btn-or btn-p" type="button" onclick="formCompte('${i.id}')">Ajouter au registre</button><button class="btn btn-doux btn-p" type="button" onclick="refuserIns('${i.id}')">Refuser</button>`:""}</div><div id="fc-${i.id}"></div>`:`<small class="${i.statut==="validee"?"bu-ok":"muted"}">${i.statut==="validee"?"✓ Ajouté au registre"+(i.carte?" · "+esc(i.carte):""):"Demande refusée"}</small>`}</div>`;
  return `<div class="stack" style="gap:10px">${L.map(carte).join("")}${V.length?`<details class="det"><summary>Demandes déjà traitées (${V.length})</summary><div class="stack" style="gap:10px;margin-top:10px">${V.map(carte).join("")}</div></details>`:""}</div>`;}
+const msgBienvenue=n=>`Bienvenue au Dahira Jalibatoul Marahib, ${n.nom}.\nVotre carte de membre : ${n.carte}\nConnexion : https://maraxibdigital.com/#compte avec votre téléphone et ce numéro de carte.`;
+function blocAjout(){const n=BU.nouv;if(n)return `<div class="card bu-nv"><span class="pic">${ico("check",22)}</span><b>${esc(n.nom)}</b><small class="muted">${esc(n.carte)}${n.kurel?" · "+esc(nomsKurel(n.kurel)):""}</small>
+ <div class="row" style="gap:8px"><a class="btn btn-or btn-p" href="${lienWa(n.tel)}?text=${encodeURIComponent(msgBienvenue(n))}" target="_blank" rel="noopener">${ico("bulle",16)} Envoyer sa carte</a><button class="btn btn-ligne btn-p" type="button" onclick="BU.nouv=null;dessineBureau();formCompte('nouveau')">${ico("userplus",16)} Un autre</button></div></div>`;
+ return `<div class="stack" style="gap:8px"><button class="bu-add" type="button" onclick="formCompte('nouveau')">${ico("userplus",18)} Nouveau membre</button><div id="fc-nouveau"></div></div>`;}
+const nomsKurel=k=>KURELS.filter(z=>String(k||"").split(/[ ,]+/).includes(z.k)).map(z=>z.n).join(" · ");
 function procCarte(){let mx=0;BU.reg.concat(BU.m).forEach(x=>{const k=String(x.carte||"").match(/(\d{1,4})$/);if(k)mx=Math.max(mx,+k[1]);});return "JMTP-2026-"+String(mx+1).padStart(4,"0");}
 const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6px" onsubmit="creerCompte(event,'${id}')" novalidate>
  <div class="champ"><label>Prénom et nom</label><input name="nom" value="${esc(nom||"")}" required></div>
@@ -5209,19 +5220,19 @@ const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6p
  <div class="champ" style="flex:1;min-width:130px"><label>N° de carte</label><input name="carte" value="${procCarte()}" required></div></div>
  <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Genre</label><select name="genre"><option value="Masculin">Baye Fall</option><option value="Féminin">Yaye Fall</option></select></div>
  <div class="champ" style="flex:1;min-width:130px"><label>Commission</label><select name="commission"><option value="">Aucune</option>${["Culturelle","Culturelle (Kourel)","Organisation","Finance","Secrétariat général et communication","Féminine","Sociale","Sonorisation","Comptabilité matière"].map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+ <div class="champ"><label>Kurel</label><select name="kurel"><option value="">Aucun</option>${KURELS.map(z=>`<option value="${z.k}">${z.n}</option>`).join("")}<option value="kurel-1 kurel-2">Les deux kurels</option></select></div>
  <div class="champ"><label>Fonction dans le bureau</label><select name="role">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}">${k==="membre"?"Membre (pas dans le bureau)":ROLES[k]}</option>`).join("")}</select></div>
- <small class="muted">Le membre se connectera avec ce téléphone et ce numéro de carte, puis choisira son code personnel.</small>
- <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">Ajouter au registre</button></form>`;
+  <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">Ajouter au registre</button></form>`;
 function formCompte(id){const i=BU.ins.find(x=>x.id===id),e=$("#fc-"+id);if(!e)return;e.innerHTML=e.innerHTML?"":formC(id,i?(i.prenom+" "+String(i.nom||"").toUpperCase()):"",i?i.tel:"");}
 async function creerCompte(ev,insId){ev.preventDefault();const f=ev.target,msg=f.querySelector(".note"),bt=f.querySelector("[type=submit]");msg.textContent="";
  const nom=f.nom.value.trim(),tel=telNorm(f.tel.value),carte=carteNorm(f.carte.value),i=BU.ins.find(x=>x.id===insId);
  if(!nom){msg.textContent="Écrivez le prénom et le nom.";return;}if(tel.length<11){msg.textContent="Numéro de téléphone incomplet.";return;}if(!carte){msg.textContent="Numéro de carte invalide (ex. : JMTP-2026-0012).";return;}
  if(BU.reg.some(x=>x.carte===carte)){msg.textContent="Ce numéro de carte est déjà au registre.";return;}
  bt.disabled=true;bt.textContent="Enregistrement…";
- try{const o={nom,tel,carte,role:f.role.value||"membre",genre:f.genre.value,commission:f.commission.value};if(i){o.genre=/yaye/i.test(i.genre||"")?"Féminin":/baye/i.test(i.genre||"")?"Masculin":"";o.commission=i.commission||"";o.profession=i.profession||"";}
+ try{const o={nom,tel,carte,role:f.role.value||"membre",genre:f.genre.value,commission:f.commission.value};if(f.kurel.value)o.kurel=f.kurel.value;if(i){o.genre=/yaye/i.test(i.genre||"")?"Féminin":/baye/i.test(i.genre||"")?"Masculin":"";o.commission=i.commission||"";o.profession=i.profession||"";}
   await fsSet(`/registre/${carte}_${tel}`,o);
   if(i)await fsMaj("/inscriptions/"+insId,{statut:"validee",carte});
-  toast(nom+" ajouté au registre · "+carte);await chargeBureau();
+  BU.nouv={nom,tel,carte,kurel:o.kurel||""};toast(nom+" ajouté au registre · "+carte);await chargeBureau();window.scrollTo({top:0,behavior:"smooth"});
  }catch(x){bt.disabled=false;bt.textContent="Ajouter au registre";msg.textContent=msgFs(x.message);}}
 async function refuserIns(id){try{await fsMaj("/inscriptions/"+id,{statut:"refusee"});toast("Demande refusée");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
 const photoSure=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v||""))||/^assets\/[\w./-]+$/.test(String(v||""));
@@ -5230,13 +5241,12 @@ function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=
  const L=(BU.reg.length?BU.reg:BU.m.map(x=>({nom:x.nom,carte:x.carte,tel:x.tel,role:x.role})))
   .map(x=>({...x,cpt:comptes[x.carte],photo:(comptes[x.carte]&&comptes[x.carte].photo)||x.photo}))
   .filter(x=>!q||(x.nom+" "+x.carte+" "+(x.commission||"")).toLowerCase().includes(q));
- return `${peut.memG(r)?`<div class="card stack" style="gap:8px"><button class="btn btn-ligne" type="button" onclick="formCompte('nouveau')">${ico("plus",16)} Ajouter un membre au registre</button><div id="fc-nouveau"></div></div>`:""}
- <div class="champ" style="margin-top:12px"><input type="search" placeholder="Rechercher un membre" value="${esc(BU.q)}" oninput="BU.q=this.value;clearTimeout(window._bq);window._bq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
+ return `<div class="champ"><input type="search" placeholder="Rechercher un membre" value="${esc(BU.q)}" oninput="BU.q=this.value;clearTimeout(window._bq);window._bq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
  <small class="muted">${L.length} membre${L.length>1?"s":""}</small>
  <div class="fine" style="margin-top:8px">${L.map(x=>{const c=x.cpt,ro=(c&&c.role)||x.role||"membre";return `<div class="ligne bu-l">
   ${peut.memG(r)?`<label class="bu-avl" title="Changer la photo">${avatar(x)}<input type="file" accept="image/*" hidden onchange="photoMembre(this,'${x.carte}','${x.tel}','${c?c.id:""}')"></label>`:avatar(x)}
   <span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${x.commission?" · "+esc(x.commission):""}</small><small class="${c?"bu-ok":"muted"}">${c?"✓ Compte activé":"Pas encore connecté"}${c&&BU.m.filter(z=>z.carte===x.carte).length>1?` · <b class="bu-dem">${BU.m.filter(z=>z.carte===x.carte).length} comptes</b>`:""}${c&&ro==="membre"&&x.role&&x.role!=="membre"&&ROLES[x.role]?` · <b class="bu-dem">fonction à confirmer : ${esc(ROLES[x.role])}</b>`:""}${c&&c.demandeKurel&&!c.kurel?` · <b class="bu-dem">demande ${esc((KURELS.find(z=>z.k===c.demandeKurel)||{}).n||"")}</b>`:""}</small>
-  ${peut.memG(r)?`<select class="bu-sel bu-k" aria-label="Kurel de ${esc(x.nom)}" onchange="changeKurel('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')"><option value="">Pas de kurel</option>${KURELS.map(z=>`<option value="${z.k}"${((c&&c.kurel)||x.kurel)===z.k?" selected":""}>${z.n}</option>`).join("")}</select>`:((c&&c.kurel)||x.kurel?`<small class="bu-r">${esc((KURELS.find(z=>z.k===((c&&c.kurel)||x.kurel))||{}).n||"")}</small>`:"")}</span>
+  ${peut.memG(r)?`<select class="bu-sel bu-k" aria-label="Kurel de ${esc(x.nom)}" onchange="changeKurel('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')"><option value="">Pas de kurel</option>${KURELS.map(z=>`<option value="${z.k}"${((c&&c.kurel)||x.kurel)===z.k?" selected":""}>${z.n}</option>`).join("")}<option value="kurel-1 kurel-2"${((c&&c.kurel)||x.kurel)==="kurel-1 kurel-2"?" selected":""}>Les deux</option></select>`:((c&&c.kurel)||x.kurel?`<small class="bu-r">${esc(nomsKurel((c&&c.kurel)||x.kurel))}</small>`:"")}</span>
   ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}"${ro===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:(ro!=="membre"?`<small class="bu-r">${ROLES[ro]}</small>`:"")}</div>`;}).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre trouvé.</p>`}</div>`;}
 /* Photos : réduites sur le téléphone avant l'envoi (≈ 30 Ko) */
 function photoReduite(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const t=320,k=Math.min(1,t/Math.max(im.width,im.height)),c=document.createElement("canvas");
@@ -5247,7 +5257,7 @@ async function photoMembre(inp,carte,tel,uid){const f=inp.files[0];if(!f)return;
 async function maPhoto(inp){const f=inp.files[0];if(!f||!COMPTE)return;try{await tokFb();const d=await photoReduite(f);await fsMaj("/membres/"+COMPTE.uid,{photo:d});garderCompte(Object.assign({},COMPTE,{ph:d}));toast("Votre photo est enregistrée");rafraichirCompte();}catch(e){toast(msgFs(e.message));}}
 async function changeRole(uid,role,carte,tel){if(uid===COMPTE.uid&&role!=="admin"&&!confirmeBureau())return dessineBureau();
  try{if(carte)await fsMaj(`/registre/${carte}_${tel}`,{role}).catch(()=>{});if(uid)await fsMaj("/membres/"+uid,{role});toast("Fonction enregistrée : "+ROLES[role]);await chargeBureau();}catch(e){toast(msgFs(e.message));dessineBureau();}}
-async function changeKurel(uid,k,carte,tel){try{await fsMaj(`/registre/${carte}_${tel}`,{kurel:k}).catch(()=>{});if(uid)await fsMaj("/membres/"+uid,{kurel:k,demandeKurel:""});toast(k?"Ajouté au "+(KURELS.find(z=>z.k===k)||{}).n:"Retiré du kurel");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
+async function changeKurel(uid,k,carte,tel){try{await fsMaj(`/registre/${carte}_${tel}`,{kurel:k}).catch(()=>{});if(uid)await fsMaj("/membres/"+uid,{kurel:k,demandeKurel:""});toast(k?"Kurel : "+nomsKurel(k):"Retiré du kurel");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
 function confirmeBureau(){toast("Vous ne pouvez pas retirer votre propre accès administrateur.");return false;}
 function vueAd(r){const M=moisListe(),mo=BU.mois,A=BU.ad.filter(a=>a.mois===mo),dej=new Set(A.map(a=>a.uid)),sans=BU.m.filter(x=>x.actif!==false&&!dej.has(x.id));
  return `<div class="champ"><label for="buMois">Mois</label><select id="buMois" onchange="BU.mois=this.value;dessineBureau()">${M.map(x=>`<option value="${x.c}"${x.c===mo?" selected":""}>${x.t}</option>`).join("")}</select></div>
