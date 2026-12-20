@@ -2306,6 +2306,52 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 /* bandeau d'essai */
 .essai-bandeau{position:relative;z-index:60;text-align:center;padding:6px 12px;font:600 .74rem/1.3 "Poppins",sans-serif;color:#203F3D;background:var(--or)}
 </style>
+<style id="lecture-2027">
+/* Barre de lecture : bouton Aa sur les textes à lire (− / + taille, fond clair ou sombre) */
+#lecB{position:fixed;right:12px;bottom:96px;z-index:41;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(3,40,38,.95);border:1px solid rgba(243,210,122,.5);box-shadow:0 10px 26px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#lecB[hidden]{display:none}
+#lecB button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--or);font:700 1.3rem/1 "Poppins",system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#lecB button:active{transform:scale(.92)}
+#lecB .lb-v{width:auto;min-width:56px;padding:0 4px;border-radius:12px;background:none;color:#fff;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}
+#lecB .lb-aa{width:50px;height:50px;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#203F3D;font-size:1.05rem;letter-spacing:-.02em}
+#lecB .lb-x{background:none;color:rgba(255,255,255,.7);font-size:1rem}
+#lecB.ouvert{padding:4px 4px 4px 6px}
+.rp-zb button{width:40px;height:40px;font-size:1.3rem}
+.rp-zb span{cursor:pointer}
+.mu-z{display:flex;flex-direction:column}
+.mu-z .mu-pages{max-width:none}
+.mu-z .rp-zb{top:calc(var(--h-top,64px) + 70px);margin:8px 10px -50px 0}
+/* Fond de lecture clair : le texte sur une page crème, comme un livre */
+.lec-clair .jb:not(.papier),.lec-clair #xasCorps,.lec-clair .lire-c{background:#FBF7EC;color:#1D2B29;border-radius:18px;padding:6px 16px 8px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.lec-clair .jb:not(.papier) .jb-v{border-bottom-color:rgba(29,43,41,.12)}
+.lec-clair .jb .jb-ar,.lec-clair .jb:not(.papier) .verset.actif .jb-ar,.lec-clair .jb:not(.papier) .verset.actif .ar,.lec-clair .jb .ar{color:#14201E}
+.lec-clair .jb .jb-tr,.lec-clair #xasCorps .bayt-tr{color:#0B6E5E}
+.lec-clair .jb .jb-fr,.lec-clair #xasCorps .bayt-fr{color:#33423F}
+.lec-clair .jb-n,.lec-clair #xasCorps .bayt-x .bn{border-color:#B8892D;color:#8A6516}
+.lec-clair .jb-x,.lec-clair .jb .muted,.lec-clair #xasCorps .note,.lec-clair #xasCorps .muted{color:#5A7672}
+.lec-clair .jb:not(.papier) .verset.actif{background:rgba(212,162,60,.16);box-shadow:inset 0 0 0 1px rgba(184,137,45,.45)}
+.lec-clair #xasCorps .bayt-ar,.lec-clair #xasCorps .ar{color:#14201E}
+.lec-clair #xasCorps .bayt-x{border-bottom-color:rgba(184,137,45,.3)!important}
+.lec-clair #xasCorps.ar-seul .bayt-x{background:none!important;border-color:rgba(184,137,45,.3)!important;box-shadow:none!important}
+.lec-clair .lire-c{padding:16px 18px 6px}
+.lec-clair .lire-c :is(h2,h3,h4,b,strong){color:#0B5E52}
+.lec-clair .lire-c a{color:#8A6516}
+.lec-clair .lire-c figcaption{color:#5A7672}
+.lec-clair .bk-papier{background:#FBF7EC!important;border-color:rgba(0,0,0,.06)!important}
+.lec-clair .bk-papier,.lec-clair .bk-papier .bk-txt{color:#1D2B29}
+.lec-clair .bk-leg,.lec-clair .bk-avant,.lec-clair .bk-bref{background:#EEF4F1!important;color:#20403B}
+.lec-clair .bk-leg summary,.lec-clair .bk-avant summary,.lec-clair .bk-chap h2,.lec-clair .bk-lt h3,.lec-clair .bk-papier .bk-txt .maj{color:#0B5E52}
+.lec-clair .bk-chap p,.lec-clair .bk-src,.lec-clair .bk-chap small,.lec-clair .bk-papier .bk-txt .manque,.lec-clair .bk-papier .bk-txt .note-jn{color:#55706B}
+.lec-clair .bk-eb,.lec-clair .bk-bref b{color:#9A7420}
+.lec-clair .bk-n{background:#0B5E52;color:#fff}
+.lec-clair .bk-lu{background:#fff;color:#0B5E52;border-color:#CFE0DC}
+.lec-clair .bk-lu.on{background:#0B5E52;color:#fff}
+.lec-clair .bk-lec{border-top-color:#E6E1D3}
+.lec-clair .bk-papier .bk-txt .lst-jn{background:#F2F7F5}
+.lec-clair .bk-papier .bk-txt .rg-jn{background:#FBF1D9;color:#3D3412}
+/* le texte suit le zoom de lecture */
+#juzV,.jb,.bk-papier,.lire-c,.ft-carte{zoom:var(--zt,1)}
+</style>
 <style id="aide-2027">
 #btnAide[hidden]{display:none}
 .modale.aide-m{z-index:130}
@@ -4634,20 +4680,41 @@ function attacheZZ(Z){if(!Z||Z._zz)return;Z._zz=1;let d0=0,s0=1,tap=0,tx=0,ty=0,
  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
  Z.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);s0=Z._s||1;bouge=true;}else{bouge=false;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}},{passive:true});
  Z.addEventListener("touchmove",e=>{const t=e.touches;if(t.length===1&&Math.hypot(t[0].clientX-tx,t[0].clientY-ty)>10)bouge=true;if(t.length!==2||!d0)return;e.preventDefault();const r=Z.getBoundingClientRect();
-  zoomZ(Z,s0*dist(t)/d0,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top);},{passive:false});
+  const s=s0*dist(t)/d0,x=(t[0].clientX+t[1].clientX)/2-r.left,y=(t[0].clientY+t[1].clientY)/2-r.top;if(!Z._f)Z._f=requestAnimationFrame(()=>{Z._f=0;zoomZ(Z,s,x,y);});},{passive:false});
  Z.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0;if(e.touches.length||bouge)return;const n=Date.now();
   if(n-tap<320){tap=0;e.preventDefault();const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,tx-r.left,ty-r.top);}else tap=n;});
  Z.addEventListener("dblclick",e=>{const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,e.clientX-r.left,e.clientY-r.top);});}
-const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="3"><div class="rp-zi">${h}</div></div>`;};
+const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv" role="button" tabindex="0" onclick="zoomPdf(0)" aria-label="Taille normale">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="5"><div class="rp-zi">${h}</div></div>`;};
 /* Textes à lire (Coran, xassidas) : pincer agrandit le texte, qui se remet à la ligne ; le reste de l'écran ne bouge pas */
-const ZT_SEL="#versets,#xasCorps";let ztD0=0,ztS0=1,ztF=0;
+const ZT_SEL="#versets,#juzV,#xasCorps,.jb,.bk-papier,.lire-c,.ft-carte";let ztD0=0,ztS0=1,ztF=0;
 const ztDist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-function ztMet(s){s=Math.min(3,Math.max(1,s));document.documentElement.style.setProperty("--zt",s.toFixed(2));try{localStorage.setItem("djm-zt",s.toFixed(2));}catch(e){}}
-try{const z=+localStorage.getItem("djm-zt");if(z>1)document.documentElement.style.setProperty("--zt",z);}catch(e){}
-document.addEventListener("touchstart",e=>{if(e.touches.length!==2||!(e.target.closest&&e.target.closest(ZT_SEL)))return;ztD0=ztDist(e.touches);ztS0=+(getComputedStyle(document.documentElement).getPropertyValue("--zt")||1)||1;},{passive:true});
-document.addEventListener("touchmove",e=>{if(e.touches.length!==2||!ztD0)return;const s=ztS0*ztDist(e.touches)/ztD0;if(!ztF)ztF=requestAnimationFrame(()=>{ztF=0;ztMet(s);});},{passive:true});
+function ztMet(s){s=Math.min(3,Math.max(.8,s));document.documentElement.style.setProperty("--zt",s.toFixed(2));try{localStorage.setItem("djm-zt",s.toFixed(2));}catch(e){}}
+try{const z=+localStorage.getItem("djm-zt");if(z&&z!==1)document.documentElement.style.setProperty("--zt",z);}catch(e){}
+document.addEventListener("touchstart",e=>{if(e.touches.length!==2||!e.target.closest||e.target.closest(".rp-zoom,.zv,.zv-z")||!(e.target.closest(ZT_SEL)||(LEC_ESSAI&&$("#app").querySelector(ZT_SEL))))return;ztD0=ztDist(e.touches);ztS0=+(getComputedStyle(document.documentElement).getPropertyValue("--zt")||1)||1;},{passive:true});
+document.addEventListener("touchmove",e=>{if(e.touches.length!==2||!ztD0)return;const s=ztS0*ztDist(e.touches)/ztD0;if(!ztF)ztF=requestAnimationFrame(()=>{ztF=0;ztMet(s);const v=$("#lecB .lb-v");if(v)v.textContent=Math.round(ztVal()*100)+" %";});},{passive:true});
 document.addEventListener("touchend",e=>{if(e.touches.length<2)ztD0=0;});
-function zoomPdf(d){const Z=$("#rpZoom");if(Z)zoomZ(Z,(Z._s||1)+d);}
+function zoomPdf(d){const Z=$("#rpZoom");if(Z)zoomZ(Z,d?(Z._s||1)*(d>0?1.3:1/1.3):1);}
+/* Barre de lecture des textes (Coran, xassidas, wird, livres, articles, farata) : Aa ouvre − / + et le fond clair ou sombre */
+const LEC_ESSAI=(()=>{try{return localStorage.getItem("djm-essai-lec")==="1";}catch(e){return false;}})();
+PAGES["essai-lecture"]=()=>{try{localStorage.setItem("djm-essai-lec","1");}catch(e){}location.replace("#sourate-36");setTimeout(()=>location.reload(),50);return "";};
+ICONS.soleil='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>';
+let LEC_O=false;
+function ztVal(){return +(getComputedStyle(document.documentElement).getPropertyValue("--zt")||1)||1;}
+function ztPas(d){ztMet(Math.round(ztVal()*(d>0?1.15:1/1.15)*20)/20);majLecB();}
+function lecClair(v){PREFS.lc=v==null?!PREFS.lc:!!v;appliquePrefs();majLecB();}
+function lecOuvre(o){LEC_O=o;majLecB();}
+function majLecB(){let b=$("#lecB");const z=LEC_ESSAI&&$("#app")&&$("#app").querySelector(ZT_SEL);
+ if(!z){if(b)b.hidden=true;return;}
+ if(!b){b=document.createElement("div");b.id="lecB";b.setAttribute("role","group");b.setAttribute("aria-label","Lecture");document.body.appendChild(b);}
+ b.hidden=false;b.classList.toggle("ouvert",LEC_O);
+ b.innerHTML=LEC_O?`<button type="button" onclick="ztPas(-1)" aria-label="Texte plus petit">−</button><button type="button" class="lb-v" onclick="ztMet(1);majLecB()" aria-label="Taille normale">${Math.round(ztVal()*100)} %</button><button type="button" onclick="ztPas(1)" aria-label="Texte plus grand">+</button><button type="button" onclick="lecClair()" aria-label="${PREFS.lc?"Fond sombre":"Fond clair"}">${ico(PREFS.lc?"lune":"soleil",22)}</button><button type="button" class="lb-x" onclick="lecOuvre(false)" aria-label="Fermer">✕</button>`
+  :`<button type="button" class="lb-aa" onclick="lecOuvre(true)" aria-label="Taille du texte et fond de lecture">Aa</button>`;
+ lecPos();}
+function lecPos(){const b=$("#lecB");if(!b||b.hidden)return;let t=innerHeight;
+ document.querySelectorAll("#navBas,.mini,.rp,.bk-flot").forEach(e=>{const c=getComputedStyle(e);if(c.position!=="fixed"||c.display==="none"||c.visibility==="hidden"||e.hidden)return;const r=e.getBoundingClientRect();if(r.height&&r.top<t&&r.top>innerHeight*.4)t=r.top;});
+ b.style.bottom=Math.round(innerHeight-t+10)+"px";}
+addEventListener("resize",lecPos);
+new MutationObserver(()=>lecPos()).observe(document.body,{attributes:true,attributeFilter:["class"]});
 /* Visuels : un toucher ouvre l'image en plein écran, où elle se zoome */
 function voirZoom(src,alt){const v=document.createElement("div");v.className="zv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",alt||"Image");
  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="zv-z" data-self="1" data-max="5"><div class="zv-i"><img src="${src}" alt="${esc(alt||"")}"></div></div>`;
@@ -5783,9 +5850,9 @@ async function adhesion(e){e.preventDefault();const f=e.target,d=Object.fromEntr
 function apercuPhoto(i){const f=i.files&&i.files[0],im=$("#apPhoto");if(!f){im.style.display="none";return;}const u=URL.createObjectURL(f);im.src=u;im.style.display="block";}
 function copier(){try{navigator.clipboard.writeText(window._msg).then(()=>toast("Demande copiée"),()=>toast("Copie impossible ici"));}catch(e){toast("Copie impossible ici");}}
 
-const PREFS={scale:1,calme:false,contraste:false};
+const PREFS={scale:1,calme:false,contraste:false,lc:false};
 function chargePrefs(){try{Object.assign(PREFS,JSON.parse(localStorage.getItem("djm-prefs")||"{}"));}catch(e){}appliquePrefs();}
-function appliquePrefs(){document.documentElement.style.setProperty("--scale",PREFS.scale);document.body.classList.toggle("calme",!!PREFS.calme);document.body.classList.toggle("contraste",!!PREFS.contraste);try{localStorage.setItem("djm-prefs",JSON.stringify(PREFS));}catch(e){}}
+function appliquePrefs(){document.documentElement.style.setProperty("--scale",PREFS.scale);document.body.classList.toggle("calme",!!PREFS.calme);document.body.classList.toggle("contraste",!!PREFS.contraste);document.body.classList.toggle("lec-clair",!!PREFS.lc);try{localStorage.setItem("djm-prefs",JSON.stringify(PREFS));}catch(e){}}
 /* Paramètres : Général, Affichage, Chapelet et sons, Infos, Réseaux sociaux */
 const SITE_URL="https://maraxibdigital.com/";
 const RS_LIENS=[["fb","Facebook","Dahira Jalibatoul Marahib","https://www.facebook.com/share/1H6VvUvEx9/"],["ig","Instagram","@maraxib_digital","https://www.instagram.com/maraxib_digital"],["tk","TikTok","@maraxibdigital","https://www.tiktok.com/@maraxibdigital"]];
@@ -5811,6 +5878,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
  </div>
  <h2 class="reg-t">Affichage</h2><div class="fine">
  <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Taille du texte</b><small>Pour lire plus confortablement</small></span><div class="row" style="gap:6px">${[[0.9,"A−"],[1,"A"],[1.12,"A+"],[1.25,"A++"]].map(([v,l])=>`<button class="chip" aria-pressed="${PREFS.scale===v}" onclick="PREFS.scale=${v};appliquePrefs();route()">${l}</button>`).join("")}</div></div>
+ ${LEC_ESSAI?`<div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Fond de lecture</b><small>Coran, xassidas, livres</small></span><div class="row" style="gap:6px"><button class="chip" aria-pressed="${!PREFS.lc}" onclick="lecClair(false);route()">${ico("lune",16)} Sombre</button><button class="chip" aria-pressed="${!!PREFS.lc}" onclick="lecClair(true);route()">${ico("soleil",16)} Clair</button></div></div>`:""}
  <label class="ligne" style="cursor:pointer"><span class="mid"><b>Réduire les animations</b><small>Transitions et défilements</small></span><input type="checkbox" ${PREFS.calme?"checked":""} onchange="PREFS.calme=this.checked;appliquePrefs()" style="width:24px;height:24px;accent-color:#ECC462"></label>
  <label class="ligne" style="cursor:pointer"><span class="mid"><b>Contraste renforcé</b><small>Textes plus clairs, contours plus nets</small></span><input type="checkbox" ${PREFS.contraste?"checked":""} onchange="PREFS.contraste=this.checked;appliquePrefs()" style="width:24px;height:24px;accent-color:#ECC462"></label>
  </div>
@@ -5994,7 +6062,7 @@ PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim",ED.eb||"Al-Qur'an
 PAGES.mushafw=PAGES.mushaf;PAGES.diouki=PAGES.mushaf;
 function pageMushaf(j){const NN=ED.N;if(!NN[j])return PAGES.mushaf();const n=NN[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>NN[k]),suiv=[...Array(30-j)].map((_,i)=>j+1+i).find(k=>NN[k]);
  return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des ${labJ()}">${ico("gauche",20)}</a><span class="mu-titre"><b>${labJ()} ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="${labJ()} précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="${labJ()} suivant">${ico("droite",18)}</a>`:""}</span></div>
- <div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ ${ED.mo||"2 à 3"} Mo. Ensuite, il reste disponible hors connexion.</small></div></div>
+ ${(h=>LEC_ESSAI?`<div class="mu-z">${zoneZoom(h)}</div>`:h)(`<div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ ${ED.mo||"2 à 3"} Mo. Ensuite, il reste disponible hors connexion.</small></div></div>`)}
  ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#${ED.h}-${suiv}">${labJ()} suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
 async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=document.querySelector("header.top,.top");if(t)document.documentElement.style.setProperty("--h-top",t.offsetHeight+"px");}
  const E=ED;try{if(MUSH.j!==j||MUSH.e!==E.h){MUSH.urls.forEach(u=>URL.revokeObjectURL(u));MUSH={j:0,e:"",urls:[]};const urls=await chargeMushaf(j,x=>{const b=$("#muProg");if(b)b.style.width=Math.round(x*100)+"%";});MUSH={j,e:E.h,urls};}
@@ -6044,7 +6112,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
   if(/^(mushafw?|diouki)-\d+$/.test(h))ouvreMushaf(+h.split("-")[1]);
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
-  majPod();
+  majPod();LEC_O=false;majLecB();
   const titres={mushaf:"Coran Kamil Darou Minam",lire:"Apprendre à lire","programme-lire":"Apprendre à lire","signes-warsh":"Apprendre à lire","signes-a":"Apprendre à lire","signes-b":"Apprendre à lire","signes-c":"Apprendre à lire","signes-d":"Apprendre à lire",mushafw:"Mushaf de Médine · Warsh",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ramadan-sons":"Sons du Ramadan","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour",farata:"Les farata","histoire-daara":"Histoire du Dahira",album:"Album photos",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
   document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page]||"MaraXib")+" · ")+"Dahira Jalibatoul Marahib";
 }
