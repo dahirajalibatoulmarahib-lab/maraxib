@@ -23,6 +23,13 @@ service cloud.firestore {
     function a(d) { return admin() || (estMembre() && d in droits()); }
     function voitListe() { return a('membres') || a('ajout') || a('kurels') || a('presences') || a('coran'); }
     function kurelOk(v) { return v in ['', 'kurel-1', 'kurel-2', 'kurel-1 kurel-2']; }
+    // Membre du kurel k (sur sa fiche, ou sur le registre s'il a été placé avant d'activer son compte).
+    function dansKurel(k) {
+      return estMembre() && (k in fiche().get('kurel', '').split(' ')
+        || k in get(/databases/$(database)/documents/registre/$(fiche().carte + '_' + fiche().tel)).data.get('kurel', '').split(' '));
+    }
+    // Voit la répétition du kurel k : ses membres, qui la suit (droit sup1 / sup2) et qui envoie (droit envoi).
+    function voitKurel(k) { return k in ['kurel-1', 'kurel-2'] && (a('envoi') || a(k == 'kurel-1' ? 'sup1' : 'sup2') || dansKurel(k)); }
     function texte(v, max) { return v is string && v.size() <= max; }
     // Une photo de profil doit être une vraie image (rien d'autre ne peut s'y cacher).
     function photoOk(v) { return v is string && v.size() <= 200000 && v.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'); }
@@ -129,6 +136,24 @@ service cloud.firestore {
             && request.resource.data.uid == request.auth.uid && request.resource.data.statut == 'declare'
             && request.resource.data.keys().hasOnly(['uid', 'nom', 'tel', 'mois', 'moyen', 'statut', 'le']));
       allow delete: if a('adiyaV');
+    }
+
+    // Répétition des kurels : xassidas envoyées depuis l'Espace bureau (droit « envoi »).
+    // Fiche kurels/{k}/reps/{id} ; son et PDF découpés en morceaux kurels/{k}/reps/{id}/fs/{n} et /fp/{n}.
+    match /kurels/{k}/reps/{id} {
+      allow read: if voitKurel(k);
+      allow create: if k in ['kurel-1', 'kurel-2'] && a('envoi')
+        && request.resource.data.keys().hasOnly(['t', 'lib', 'p1', 'p2', 'du', 'voix', 'mime', 'taille', 'par', 'le', 'nSon', 'nPdf'])
+        && texte(request.resource.data.t, 120) && request.resource.data.t.size() > 0
+        && texte(request.resource.data.du, 10) && request.resource.data.par == request.auth.uid
+        && request.resource.data.nSon is int && request.resource.data.nPdf is int;
+      allow delete: if a('envoi');
+      match /{t}/{n} {
+        allow read: if t in ['fs', 'fp'] && voitKurel(k);
+        allow create: if t in ['fs', 'fp'] && k in ['kurel-1', 'kurel-2'] && a('envoi')
+          && request.resource.data.keys().hasOnly(['d']) && request.resource.data.d is string && request.resource.data.d.size() <= 950000;
+        allow delete: if a('envoi');
+      }
     }
 
     // Voix de l'oustaz (une par lettre) : tout le monde écoute ; seuls l'oustaz et l'administrateur enregistrent.

@@ -2195,6 +2195,9 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .bu-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
 .bu-drc input:checked+.bu-sw{background:var(--or)}.bu-drc input:checked+.bu-sw::after{transform:translateX(18px);background:#04302F}
 .bu-drc input:focus-visible+.bu-sw{outline:2px solid var(--or);outline-offset:2px}
+.bu-fi{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;border:1px dashed var(--vb);background:rgba(255,255,255,.05);color:var(--b2);cursor:pointer;overflow:hidden}.bu-fi span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bu-fi input{position:absolute;opacity:0;width:1px;height:1px}
+#bCorps [hidden]{display:none!important}.bu-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bu-2 .champ{min-width:0}.bu-2 input{width:100%;min-width:0}
+.rp-tel .pic{color:var(--or)}.rp-tel b{font-size:1.6rem;color:var(--or)}
 .bio-pic{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:rgba(10,92,86,.1);color:#0A5C56}
 .bio-bt{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;border:2px solid #D4A23C;background:rgba(212,162,60,.12);color:var(--or);cursor:pointer}
 .bio-bt:active{transform:scale(.96)}
@@ -3872,7 +3875,7 @@ function ouvreCP(...I){const V=I.map(i=>CORAN_PDF[i]);if(V.length===1){location.
  m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><span class="eyebrow">${V.length} PDF</span><h3>${esc(V[0].t)}</h3><p class="muted" style="margin:0 0 10px;font-size:.85rem">Choisissez l'écriture.</p>${V.map(v=>`<a class="es-ligne" href="${lienCP(v)}"><span class="es-mini">${v.c||v.pages?`<img src="${v.c||v.pages.dir+"/p01.webp"}" alt="" loading="lazy">`:""}</span><span class="sr-m"><b>${esc(v.e)}</b><small>${v.pages?pg(v.pages.n):esc(v.s||"PDF")}</small></span>${chev()}</a>`).join("")}</div>`;
  document.body.appendChild(m);}
 function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-xassidas"]();
- const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
+ const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
  if(o.son)setTimeout(()=>initLs(i),0);
  return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
@@ -4336,13 +4339,14 @@ const srcRep=(src,i)=>src==="moi"?srcMoi():src==="x"?avecSon([...XAS_PDF].sort((
 const RP={a:null,b:null,n:0};
 const tps=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
 function pageRep(src,i){const o=srcRep(src,i);if(!o)return PAGES[src==="x"?"xassidas":src]();RP.a=RP.b=null;RP.n=0;RP.on=false;RP.src=src;RP.i=i;
- const ret=src==="x"?"#les-xassidas":src==="moi"?"#rep-choix":"#"+src,pg=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
+ const ret=src==="x"?"#les-xassidas":src==="moi"?"#rep-choix":"#"+src,pg=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  setTimeout(initRep,0);if(src==="moi"&&o.pdf&&!pg)setTimeout(()=>pdfEnImages(o.pdf,"#moiPages"),0);
+ const attDyn=o.dyn&&((o.nSon&&!o.son)||(o.nPdf&&!o.pdfDyn));if(attDyn)setTimeout(()=>telDyn(src,o.dyn),0);if(o.pdfDyn)setTimeout(()=>pdfEnImages(o.pdfDyn,"#moiPages"),0);
  return `${entete("t-xassidas",src==="x"?"Xassida · lecture et écoute":src==="moi"?"Ma répétition":"Répétition · "+((KURELS.find(z=>z.k===src)||{}).n||""),esc(o.t),"","",ret)}
  <div class="wrap etroit stack" style="gap:12px;padding-bottom:var(--rp-h,240px)">
   ${o.voix?`<p class="muted" style="margin:0;text-align:center">Voix : ${esc(o.voix)}</p>`:""}
   ${o.xas?`<a class="barre-l" href="#xassida-${o.xas}"><span><small>Texte de la xassida</small><b>Lire ${esc(o.t)} en arabe et en français</b></span>${chev()}</a>`:""}
-  ${src==="moi"?`${XAS_PDF.length?`<div class="champ"><label for="moiLib">Xassida de la bibliothèque</label><select id="moiLib" onchange="moiLib(this.value)"><option value="-1">— Mes propres fichiers —</option>${libXas().map((x,k)=>`<option value="${k}"${MOI.lib===k&&!MOI.pdf?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:""}<div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><label class="btn btn-ligne btn-p">${ico("livre",16)} ${o.pdf?"Changer le PDF":"Ajouter un PDF"}<input type="file" accept="application/pdf,.pdf" hidden onchange="moiFichier(this,'pdf')"></label><label class="btn btn-ligne btn-p">${ico("son",16)} ${o.son?"Changer le son":"Ajouter un son"}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.amr" hidden onchange="moiFichier(this,'son')"></label></div>${pg?`${zoneZoom(`<div class="rp-pages">${pg}</div>`)}`:o.pdf?`${zoneZoom(`<div class="rp-pages" id="moiPages"><p class="muted centre">Ouverture du PDF…</p></div>`)}`:""}`:pg?`${zoneZoom(`<div class="rp-pages">${pg}</div>`)}`:o.pdf?`<div class="card stack centre" style="gap:10px"><p class="muted" style="margin:0">Le texte de cette xassida est en PDF.</p><a class="btn btn-ligne" href="${o.pdf}" target="_blank" rel="noopener">${ico("livre",16)} Ouvrir le PDF</a></div>`:""}
+  ${src==="moi"?`${XAS_PDF.length?`<div class="champ"><label for="moiLib">Xassida de la bibliothèque</label><select id="moiLib" onchange="moiLib(this.value)"><option value="-1">— Mes propres fichiers —</option>${libXas().map((x,k)=>`<option value="${k}"${MOI.lib===k&&!MOI.pdf?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:""}<div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><label class="btn btn-ligne btn-p">${ico("livre",16)} ${o.pdf?"Changer le PDF":"Ajouter un PDF"}<input type="file" accept="application/pdf,.pdf" hidden onchange="moiFichier(this,'pdf')"></label><label class="btn btn-ligne btn-p">${ico("son",16)} ${o.son?"Changer le son":"Ajouter un son"}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.amr" hidden onchange="moiFichier(this,'son')"></label></div>${pg?`${zoneZoom(`<div class="rp-pages">${pg}</div>`)}`:o.pdf?`${zoneZoom(`<div class="rp-pages" id="moiPages"><p class="muted centre">Ouverture du PDF…</p></div>`)}`:""}`:attDyn?`<div class="card stack centre rp-tel" id="dynSon" style="gap:10px"><span class="pic">${ico("dl",22)}</span><b id="dynPct">0 %</b><small class="muted">Téléchargement, une seule fois</small></div>`:o.pdfDyn?`${zoneZoom(`<div class="rp-pages" id="moiPages"><p class="muted centre">Ouverture du PDF…</p></div>`)}`:pg?`${zoneZoom(`<div class="rp-pages">${pg}</div>`)}`:o.pdf?`<div class="card stack centre" style="gap:10px"><p class="muted" style="margin:0">Le texte de cette xassida est en PDF.</p><a class="btn btn-ligne" href="${o.pdf}" target="_blank" rel="noopener">${ico("livre",16)} Ouvrir le PDF</a></div>`:""}
   ${o.pdf&&src!=="moi"?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}
  </div>
  ${o.son?lecteurRep(o,src,i):""}${pied()}`;}
@@ -4542,13 +4546,32 @@ const KUREL_PROG={
   {t:"Matlabou Chifai",du:"2026-10-10",son:"assets/kurel/kurel-1/matlabou_chifai.mp3",pages:{dir:"assets/kurel/kurel-1/matlabou_chifai",n:12},xas:"matlabushiffa"}]},
  "kurel-2":{annee:"2026 – 2027",items:[
   {t:"Jalibatoul Marahib · partie 1",du:"2026-12-10",son:"assets/kurel/kurel-2/jalibatoul_marahib.mp3",pages:{dir:"assets/kurel/kurel-2/jalibatoul_p1",n:7},xas:"jalibatul-maraghibi-p1",voix:"Serigne Moustapha Gningue"}]}};
-function progK(k){const P=KUREL_PROG[k]||{items:[]},t0=aujUTC(),L=P.items.map((x,i)=>({...x,i,d:Date.parse(x.du+"T00:00:00Z")})).sort((a,b)=>a.d-b.d);
+/* Répétitions envoyées depuis l'Espace bureau : fiche dans kurels/{k}/reps/{id}, son et PDF découpés en morceaux (fs/…, fp/…) */
+const REPS={"kurel-1":[],"kurel-2":[]},DYN={son:{},pdf:{}},DYN_EN={};let REPS_T=0;
+const libDe=t=>XAS_PDF.find(x=>x.t===t)||null;
+function repDyn(k,r){const L=libDe(r.lib),d=Math.max(1,+r.p1||1),f=L&&L.pages?Math.min(L.pages.n,+r.p2||L.pages.n):0,c=k+"/"+r.id;
+ return {t:r.t,du:r.du,dyn:r.id,voix:r.voix||"",xas:L&&L.xas||"",nSon:r.nSon||0,nPdf:r.nPdf||0,son:DYN.son[c]||"",pdfDyn:DYN.pdf[c]||"",pages:L&&L.pages&&!r.nPdf&&f>=d?{dir:L.pages.dir,n:f-d+1,d}:null};}
+async function chargeReps(force){if(!COMPTE||!COMPTE.rt||(!force&&Date.now()-REPS_T<60e3))return;REPS_T=Date.now();let ch=false;
+ for(const z of KURELS){if(!accesKurel(z.k))continue;try{await tokFb();const L=await fsList(`kurels/${z.k}/reps`);if(JSON.stringify(L)!==JSON.stringify(REPS[z.k])){REPS[z.k]=L;ch=true;}}catch(e){}}
+ if(ch&&/^#(repetition|kurel-[12]|bureau)$/.test(location.hash))ici();}
+function b64Blob(parts,type){const B=parts.map(x=>{const s=atob(x),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;});return new Blob(B,{type});}
+async function telDyn(k,id){const c=k+"/"+id;if(DYN_EN[c])return;DYN_EN[c]=1;
+ try{const r=(REPS[k]||[]).find(x=>x.id===id);if(!r)return;const tot=(r.nSon||0)+(r.nPdf||0);let fait=0;
+  for(const [t,n,ty] of [["pdf",r.nPdf,"application/pdf"],["son",r.nSon,r.mime||"audio/mpeg"]]){if(!n||DYN[t][c])continue;
+   let b=await idbLit("rep:"+c+":"+t).catch(()=>null);
+   if(!b){const P=[];let tk="";do{const j=await fsReq("GET",`/kurels/${k}/reps/${id}/${t==="son"?"fs":"fp"}?pageSize=2${tk?"&pageToken="+encodeURIComponent(tk):""}`);(j.documents||[]).map(fsDec).forEach(x=>P.push(x));tk=j.nextPageToken||"";
+     const e=$("#dynPct");if(e)e.textContent=Math.min(99,Math.round((fait+P.length)/tot*100))+" %";}while(tk);
+    P.sort((a,b2)=>a.id.localeCompare(b2.id));b=b64Blob(P.map(x=>x.d),ty);idbMet("rep:"+c+":"+t,b).catch(()=>{});}
+   fait+=n;DYN[t][c]=URL.createObjectURL(b);}
+  if(location.hash==="#rep-"+k+"-"+(progK(k).L.find(x=>x.dyn===id)||{}).i2)ici();}
+ catch(e){const z=$("#dynSon");if(z)z.innerHTML=`<p class="note centre" style="color:#F6B4A0;margin:0">${msgFs(e.message)}</p>`;}finally{delete DYN_EN[c];}}
+function progK(k){const P=KUREL_PROG[k]||{items:[]},t0=aujUTC(),L=P.items.concat((REPS[k]||[]).map(r=>repDyn(k,r))).map((x,i)=>({...x,i,d:Date.parse(x.du+"T00:00:00Z")})).sort((a,b)=>a.d-b.d);
  let c=-1;L.forEach((x,j)=>{if(x.d<=t0)c=j;});L.forEach((x,j)=>{x.etat=j<c?"fait":j===c?"cours":"avenir";x.i2=j;});
  const pistes=L.filter(x=>x.son).map(x=>({t:x.t,d:0,s:"Répétition",src:x.son,img:"assets/dahira/photos/kurel_chant.webp"}));
  LISTES["kp-"+k]={cat:"#"+k,genre:"Kurel",titre:(KURELS.find(z=>z.k===k)||{}).n,voix:"Daara Jalibatoul Marahib",photo:"assets/dahira/photos/kurel_chant.webp",eb:"Répétition",unite:"xassidas",pistes};
  return {annee:P.annee,L,c:L[c]||null,pistes};}
 const jouerK=(k,t)=>{const i=LISTES["kp-"+k].pistes.findIndex(p=>p.t===t);if(i>=0)basculePod("kp-"+k,i);};
-const actK=(k,x)=>(x.son||x.pdf)?`<a class="kp-b" href="#rep-${k}-${x.i2}">${ico("play",16)}<span>Répéter</span></a>`:"";
+const actK=(k,x)=>(x.son||x.pdf||x.dyn)?`<a class="kp-b" href="#rep-${k}-${x.i2}">${ico("play",16)}<span>Répéter</span></a>`:"";
 const actK0=(k,x)=>`${x.son?`<button class="kp-b" type="button" onclick="jouerK('${k}',${JSON.stringify(x.t).replace(/"/g,"&quot;")})" aria-label="Écouter ${esc(x.t)}">${ico("play",16)}<span>Écouter</span></button>`:""}${x.pdf?`<a class="kp-b" href="${x.pdf}" target="_blank" rel="noopener" aria-label="Ouvrir le PDF de ${esc(x.t)}">${ico("livre",16)}<span>PDF</span></a>`:""}`;
 KURELS.forEach(x=>{PAGES[x.k]=()=>{const P=progK(x.k),fmt=d=>new Date(d).getUTCDate()+" "+MOIS_C[new Date(d).getUTCMonth()]+" "+new Date(d).getUTCFullYear();
  return `${entete("t-mos","Répétition",x.n+" du Daara Jalibatoul Marahib","Le programme annuel de répétition, avec le son et le PDF de chaque xassida.","","#repetition")}
@@ -4623,7 +4646,8 @@ async function pdfEnImages(url,cible){const z=$(cible);if(!z)return;try{if(!PDFJ
 chargeMoi();
 /* Répétition réservée aux membres des kurels (l'administrateur décide qui est dans quel kurel) */
 const dansKurel=(v,k)=>String(v||"").split(/[ ,]+/).includes(k);
-const accesKurel=k=>!!COMPTE&&(ROLES_B.includes(COMPTE.r)||(k?dansKurel(COMPTE.k,k):!!COMPTE.k));
+const supK=k=>dr("envoi")||dr(k==="kurel-1"?"sup1":"sup2");
+const accesKurel=k=>!!COMPTE&&(COMPTE.r==="admin"||(k?dansKurel(COMPTE.k,k)||supK(k):!!COMPTE.k||KURELS.some(z=>supK(z.k))));
 async function demanderKurel(k){if(!COMPTE)return;try{await tokFb();await fsMaj("/membres/"+COMPTE.uid,{demandeKurel:k});garderCompte(Object.assign({},COMPTE,{dk:k}));toast("Demande envoyée à l'administrateur");ici();}catch(e){toast(msgFs(e.message));}}
 const pageKurelFerme=k=>`${entete("t-mos","Répétition",k?"Réservé au "+((KURELS.find(x=>x.k===k)||{}).n||"kurel"):"Réservé aux kurels","","","#repetition")}<div class="wrap stack" style="max-width:520px;gap:14px">
  ${!COMPTE?`<div class="card stack centre" style="gap:12px"><span class="pic">${ico("cadenas",22)}</span><b>Connectez-vous avec votre compte membre</b><a class="btn btn-or" href="#compte">Se connecter</a></div>`
@@ -5183,15 +5207,15 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
   BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));
   if(r==="admin")reg.filter(g=>!g.uid).forEach(g=>{const c=m.filter(x=>x.carte===g.carte&&x.tel===g.tel).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)))[0];if(c){g.uid=c.id;fsMaj(`/registre/${g.id}`,{uid:c.id}).catch(()=>{});}});BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
-function ongletB(o){BU.o=o;BU.nouv=null;dessineBureau();}
+function ongletB(o){BU.o=o;BU.nouv=null;BU.repOk=0;dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
- const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["dr","Droits",peut.droits(r)]].filter(x=>x[2]);
+ const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["rep","Répétition",dr("envoi")],["dr","Droits",peut.droits(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
  z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
  <div class="chips" role="tablist">${ong.map(([k,t])=>`<button type="button" class="chip" role="tab" aria-pressed="${BU.o===k}" onclick="ongletB('${k}')">${t}${k==="ins"&&nIns?` <b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</div>
  ${BU.nouv||(peut.ajout(r)&&(BU.o==="resume"||BU.o==="mem"))?blocAjout():""}
- <div id="bCorps">${BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
+ <div id="bCorps">${BU.o==="rep"?vueRepB():BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
 const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
 /* Statistiques du bureau : effectifs, commissions, genre, comptes, adiya */
 const COMMS=["Culturelle","Kourel","Organisation","Finance","Secrétariat","Communication","Féminine","Sociale","Sonorisation","Comptabilité matière","Fondateurs"];
@@ -5247,17 +5271,52 @@ async function creerCompte(ev,insId){ev.preventDefault();const f=ev.target,msg=f
 async function refuserIns(id){try{await fsMaj("/inscriptions/"+id,{statut:"refusee"});toast("Demande refusée");await chargeBureau();}catch(e){toast(msgFs(e.message));}}
 const photoSure=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v||""))||/^assets\/[\w./-]+$/.test(String(v||""));
 const avatar=(x,cl="")=>x&&photoSure(x.photo)?`<img class="bu-av ${cl}" src="${esc(x.photo)}" alt="">`:`<span class="bu-av bu-ini ${cl}">${esc(String(x&&x.nom||"?").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</span>`;
-function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=BU.q.toLowerCase();
+function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=BU.q.toLowerCase(),fk=BU.fk||"";
  const L=(BU.reg.length?BU.reg:BU.m.map(x=>({nom:x.nom,carte:x.carte,tel:x.tel,role:x.role})))
   .map(x=>({...x,cpt:comptes[x.carte],photo:(comptes[x.carte]&&comptes[x.carte].photo)||x.photo}))
-  .filter(x=>!q||(x.nom+" "+x.carte+" "+(x.commission||"")).toLowerCase().includes(q));
+  .filter(x=>!q||(x.nom+" "+x.carte+" "+(x.commission||"")).toLowerCase().includes(q))
+  .filter(x=>!fk||dansKurel((x.cpt&&x.cpt.kurel)||x.kurel,fk));
  return `<div class="champ"><input type="search" placeholder="Rechercher un membre" value="${esc(BU.q)}" oninput="BU.q=this.value;clearTimeout(window._bq);window._bq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
+ <div class="chips" style="margin-top:8px">${[["","Tous"],...KURELS.map(z=>[z.k,z.n])].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${fk===k}" onclick="BU.fk='${k}';dessineBureau()">${t}</button>`).join("")}</div>
  <small class="muted">${L.length} membre${L.length>1?"s":""}</small>
  <div class="fine" style="margin-top:8px">${L.map(x=>{const c=x.cpt,ro=(c&&c.role)||x.role||"membre";return `<div class="ligne bu-l">
   ${peut.memG(r)?`<label class="bu-avl" title="Changer la photo">${avatar(x)}<input type="file" accept="image/*" hidden onchange="photoMembre(this,'${x.carte}','${x.tel}','${c?c.id:""}')"></label>`:avatar(x)}
   <span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}${x.commission?" · "+esc(x.commission):""}</small><small class="${c?"bu-ok":"muted"}">${c?"✓ Compte activé":"Pas encore connecté"}${c&&BU.m.filter(z=>z.carte===x.carte).length>1?` · <b class="bu-dem">${BU.m.filter(z=>z.carte===x.carte).length} comptes</b>`:""}${c&&ro==="membre"&&x.role&&x.role!=="membre"&&ROLES[x.role]?` · <b class="bu-dem">fonction à confirmer : ${esc(ROLES[x.role])}</b>`:""}${c&&c.demandeKurel&&!c.kurel?` · <b class="bu-dem">demande ${esc((KURELS.find(z=>z.k===c.demandeKurel)||{}).n||"")}</b>`:""}</small>
   ${peut.kurels(r)?`<select class="bu-sel bu-k" aria-label="Kurel de ${esc(x.nom)}" onchange="changeKurel('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')"><option value="">Pas de kurel</option>${KURELS.map(z=>`<option value="${z.k}"${((c&&c.kurel)||x.kurel)===z.k?" selected":""}>${z.n}</option>`).join("")}<option value="kurel-1 kurel-2"${((c&&c.kurel)||x.kurel)==="kurel-1 kurel-2"?" selected":""}>Les deux</option></select>`:((c&&c.kurel)||x.kurel?`<small class="bu-r">${esc(nomsKurel((c&&c.kurel)||x.kurel))}</small>`:"")}</span>
   ${peut.memG(r)?`<select class="bu-sel" aria-label="Fonction de ${esc(x.nom)}" onchange="changeRole('${c?c.id:""}',this.value,'${x.carte}','${x.tel}')">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}"${ro===k?" selected":""}>${ROLES[k]}</option>`).join("")}</select>`:(ro!=="membre"?`<small class="bu-r">${ROLES[ro]}</small>`:"")}</div>`;}).join("")||`<p class="muted centre" style="padding:14px 0">Aucun membre trouvé.</p>`}</div>`;}
+/* Onglet Répétition (droit « envoi ») : envoyer aux kurels une xassida à répéter, avec son son et ses pages */
+const RB={ouv:false,k:"kurel-1",lib:"",pr:""};
+const tailleF=n=>n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" Mo":Math.max(1,Math.round(n/1024))+" Ko";
+function vueRepB(){if(!BU.repOk){BU.repOk=1;REPS_T=0;chargeReps(true).then(()=>{if(BU.o==="rep")dessineBureau();});}
+ const libs=libXas(),fmt=d=>{const x=new Date(Date.parse(d+"T00:00:00Z"));return x.getUTCDate()+" "+MOIS_C[x.getUTCMonth()];};
+ return `<div class="stack" style="gap:12px">${RB.ouv?`<form class="card stack" style="gap:10px" onsubmit="envoyerRep(event)" novalidate>
+  <div class="chips" role="radiogroup">${KURELS.map(z=>`<button type="button" class="chip" aria-pressed="${RB.k===z.k}" onclick="RB.k='${z.k}';this.parentNode.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===this))">${z.n}</button>`).join("")}</div>
+  <div class="champ"><label for="rbLib">Xassida</label><select id="rbLib" name="lib" onchange="choixLibRep(this)"><option value="">Envoyer un PDF</option>${libs.map(x=>`<option${RB.lib===x.t?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>
+  ${(()=>{const L=libDe(RB.lib),n=L&&L.pages?L.pages.n:1;return `<div class="bu-2" id="rbPg"${RB.lib?"":" hidden"}><div class="champ"><label>Page</label><input name="p1" inputmode="numeric" value="1"></div><div class="champ"><label>à</label><input name="p2" inputmode="numeric" value="${n}"></div></div>`;})()}
+  <div class="stack" id="rbPdf" style="gap:10px"${RB.lib?" hidden":""}><div class="champ"><label>Titre</label><input name="t" placeholder="Nom de la xassida"></div><label class="bu-fi">${ico("livre",18)}<span>PDF</span><input type="file" name="pdf" accept="application/pdf,.pdf" onchange="this.previousElementSibling.textContent=this.files[0]?this.files[0].name:'PDF'"></label></div>
+  <label class="bu-fi">${ico("son",18)}<span>Son</span><input type="file" name="son" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.amr" onchange="this.previousElementSibling.textContent=this.files[0]?this.files[0].name:'Son'"></label>
+  <div class="bu-2"><div class="champ"><label>Début</label><input type="date" name="du" value="${new Date().toISOString().slice(0,10)}"></div><div class="champ"><label>Voix</label><input name="voix"></div></div>
+  <div class="bu-bv" id="rbPr" hidden><i style="width:0"></i></div>
+  <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><button class="btn btn-or" type="submit">${ico("son",16)} Envoyer</button></form>`
+  :`<button class="bu-add" type="button" onclick="RB.ouv=true;dessineBureau()">${ico("plus",18)} À répéter</button>`}
+ ${KURELS.map(z=>{const L=(REPS[z.k]||[]).slice().sort((a,b)=>String(b.du).localeCompare(String(a.du)));return `<div class="card stack" style="gap:6px"><span class="eyebrow">${z.n}</span>${L.length?`<div class="fine">${L.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.t)}</b><small>${fmt(x.du)}${x.voix?" · "+esc(x.voix):""}${x.taille?" · "+tailleF(x.taille):""}</small></span><button class="btn btn-doux btn-p" type="button" onclick="supprRep('${z.k}','${x.id}',this)" aria-label="Retirer ${esc(x.t)}">Retirer</button></div>`).join("")}</div>`:`<small class="muted">Rien d'envoyé</small>`}</div>`;}).join("")}</div>`;}
+function choixLibRep(sel){RB.lib=sel.value;const L=libDe(sel.value);$("#rbPg").hidden=!sel.value;$("#rbPdf").hidden=!!sel.value;if(L&&L.pages){sel.form.p1.value=1;sel.form.p2.value=L.pages.n;}}
+function lireB64(blob){return new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(",")[1]||"");f.onerror=ko;f.readAsDataURL(blob);});}
+async function envoyerMorceaux(base,file,pre,cb){const T=675000,n=Math.ceil(file.size/T);for(let i=0;i<n;i++){await fsSet(`${base}/${pre}/${String(i).padStart(3,"0")}`,{d:await lireB64(file.slice(i*T,(i+1)*T))});cb(i+1);}return n;}
+async function envoyerRep(ev){ev.preventDefault();const f=ev.target,msg=f.querySelector(".note"),bt=f.querySelector("[type=submit]"),son=f.son.files[0],pdf=!RB.lib&&f.pdf&&f.pdf.files[0];msg.textContent="";
+ const t=RB.lib||(f.t&&f.t.value.trim())||"";if(!t){msg.textContent="Choisissez la xassida ou écrivez son nom.";return;}
+ if(!son){msg.textContent="Ajoutez le son.";return;}if(!RB.lib&&!pdf){msg.textContent="Ajoutez le PDF.";return;}
+ if(son.size+(pdf?pdf.size:0)>30*1048576){msg.textContent="Fichiers trop lourds (30 Mo au plus).";return;}
+ const id=Date.now().toString(36),base=`/kurels/${RB.k}/reps/${id}`,tot=Math.ceil(son.size/675000)+(pdf?Math.ceil(pdf.size/675000):0),pr=$("#rbPr");let fait=0;
+ bt.disabled=true;pr.hidden=false;const av=()=>{pr.firstElementChild.style.width=Math.round(fait/tot*100)+"%";bt.textContent=Math.round(fait/tot*100)+" %";};av();
+ try{const o={t:t.slice(0,120),lib:RB.lib,du:f.du.value||new Date().toISOString().slice(0,10),voix:f.voix.value.trim().slice(0,80),mime:son.type||"audio/mpeg",taille:son.size+(pdf?pdf.size:0),par:COMPTE.uid,le:new Date().toISOString(),nSon:0,nPdf:0};
+  if(RB.lib){o.p1=Math.max(1,parseInt(f.p1.value)||1);o.p2=Math.max(o.p1,parseInt(f.p2.value)||o.p1);}
+  await tokFb();if(pdf)o.nPdf=await envoyerMorceaux(base,pdf,"fp",()=>{fait++;av();});o.nSon=await envoyerMorceaux(base,son,"fs",()=>{fait++;av();});
+  await fsSet(base,o);toast(t+" envoyé au "+KURELS.find(z=>z.k===RB.k).n);RB.ouv=false;RB.lib="";REPS_T=0;await chargeReps(true);dessineBureau();
+ }catch(e){bt.disabled=false;bt.textContent="Réessayer";msg.textContent=msgFs(e.message);}}
+async function supprRep(k,id,b){const r=(REPS[k]||[]).find(x=>x.id===id);if(!r||!confirm("Retirer « "+r.t+" » de la répétition ?"))return;b.disabled=true;
+ try{await tokFb();const base=`/kurels/${k}/reps/${id}`;for(let i=0;i<(r.nSon||0);i++)await fsReq("DELETE",`${base}/fs/${String(i).padStart(3,"0")}`);for(let i=0;i<(r.nPdf||0);i++)await fsReq("DELETE",`${base}/fp/${String(i).padStart(3,"0")}`);
+  await fsReq("DELETE",base);REPS[k]=REPS[k].filter(x=>x.id!==id);toast("Retiré");dessineBureau();}catch(e){b.disabled=false;toast(msgFs(e.message));}}
 /* Onglet Droits (administrateur) : chaque personne et ce qu'elle peut faire */
 function vueDroits(){const L=BU.m.filter(x=>x.actif!==false&&x.role!=="admin"&&(ROLES_B.includes(x.role)||Array.isArray(x.droits)&&x.droits.length||BU.drAj===x.id)).sort((a,b)=>(ROLES_B.includes(b.role)-ROLES_B.includes(a.role))||String(a.nom).localeCompare(String(b.nom),"fr"));
  const autres=BU.m.filter(x=>x.actif!==false&&x.role!=="admin"&&!L.includes(x));
@@ -6087,7 +6146,8 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
   <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
-{KURELS.forEach(x=>{const f=PAGES[x.k];PAGES[x.k]=()=>accesKurel(x.k)?f():pageKurelFerme(x.k);});
+{KURELS.forEach(x=>{const f=PAGES[x.k];PAGES[x.k]=()=>{if(accesKurel(x.k)){setTimeout(chargeReps,0);return f();}return pageKurelFerme(x.k);};});
+ const pr=PAGES.repetition;PAGES.repetition=()=>{setTimeout(chargeReps,0);return pr();};
  const prp=pageRep;pageRep=(src,i)=>src!=="x"&&src!=="moi"&&!accesKurel(src)?pageKurelFerme(src):prp(src,i);}
 {const pc=PAGES.compte,pb=PAGES.bureau;PAGES.compte=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#compte"):pc();PAGES.bureau=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#bureau"):pb();}
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
