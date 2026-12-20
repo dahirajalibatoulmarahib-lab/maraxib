@@ -9,10 +9,16 @@ self.addEventListener('fetch',e=>{
   // Fichiers (images, textes) : copie locale d'abord, puis en ligne
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&!/\.(mp4|mp3|bin)$/i.test(r.url)){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})));
 });
-// Toucher une notification : ouvrir l'application
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus();}return self.clients.openWindow('./');}));});
+// Toucher une notification : ouvrir l'application ; « as-tu prié ? » : cocher (bouton Oui) ou demander dans l'application
+self.addEventListener('notificationclick',e=>{e.notification.close();const x=e.notification.data||{};
+ if(x.type==='suivi'&&e.action==='non')return;
+ const s=x.type==='suivi'?{suivi:x.p,d:x.d,ok:e.action==='oui'}:null;
+ const url=s?'./?prie='+encodeURIComponent(s.suivi)+'&j='+s.d+(s.ok?'&ok=1':'')+'#horaires':'./';
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){if(s)c.postMessage(s);return c.focus();}}return self.clients.openWindow(url);}));});
 // Heures de prière même application fermée (iPhone, navigateurs) : alerte envoyée par le service push-worker
 const PUSH_API='https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev';
 self.addEventListener('push',e=>{e.waitUntil((async()=>{let d={};try{if(e.data)d=e.data.json();}catch(_){}
  if(!d.titre&&PUSH_API){try{d=await (await fetch(PUSH_API+'/maintenant',{cache:'no-store'})).json();}catch(_){}}
- await self.registration.showNotification(d.titre||'Heure de prière',{body:d.corps||'L\'appel à la prière',icon:'./assets/icons/icon-192.png',badge:'./assets/icons/icon-192.png',tag:'priere',renotify:true,vibrate:[300,150,300,150,600]});})());});
+ const su=d.type==='suivi'&&d.p;
+ await self.registration.showNotification(d.titre||'Heure de prière',{body:d.corps||'L\'appel à la prière',icon:'./assets/icons/icon-192.png',badge:'./assets/icons/icon-192.png',tag:su?'suivi-'+d.p:'priere',renotify:true,vibrate:[300,150,300,150,600],
+  data:su?{type:'suivi',p:d.p,d:d.d}:{},actions:su?[{action:'oui',title:'✅ Oui, j\'ai prié'},{action:'non',title:'⏳ Pas encore'}]:[]});})());});

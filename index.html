@@ -3642,16 +3642,41 @@ function basculeSuivi(p){const S=lireSuivi(),t=aujUTC(),d=cleJour(t),w=spFen(t,p
  if(r){delete S.j[d][p];ecrireSuivi(S);if(estNatif())planifieNatif(false);}
  else{if(Date.now()<w.deb){toast(p+" : "+spHm(w.deb));return;}marquePriere(d,p,Date.now());}
  const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();}
+function spInfo(t,S,now){const R=S.j[cleJour(t)]||{},z={o:[],tard:[],rate:[],cours:[],avenir:[]};
+ SUIVI_P.forEach(p=>{const w=spFen(t,p),r=R[p];if(r)(r.a?z.o:z.tard).push(p);else if(now<w.deb)z.avenir.push(p);else if(now>w.fin)z.rate.push(p);else z.cours.push(p);});z.fait=z.o.length+z.tard.length;return z;}
+const spPl=(l,m)=>l.join(", ")+" "+m+(l.length>1?"s":"");
+function resumeJour(t,S,now,nom){const z=spInfo(t,S,now),fini=!z.cours.length&&!z.avenir.length,auj=t===aujUTC();let l,v="";
+ if(z.fait===5)l=z.o.length===5?"🌟 5/5 à l'heure. Machallah !":"✅ 5/5 faites, "+z.o.length+" à l'heure";
+ else{const q=[z.fait+"/5 ✓"];if(z.rate.length)q.push(spPl(z.rate,"manquée"));if(z.tard.length)q.push(spPl(z.tard,"en retard"));
+  if(auj&&z.cours.length)q.push("⏳ "+z.cours[0]+" : il reste "+spDuree((spFen(t,z.cours[0]).fin-now)/6e4));else if(auj&&z.avenir.length)q.push("Prochaine : "+z.avenir[0]+" "+spHm(spFen(t,z.avenir[0]).deb));l=q.join(" · ");}
+ if(fini){const R0=S.j[cleJour(aujUTC())]||{},c=[...z.rate,...z.tard].find(p=>auj||!R0[p]);v=c?(auj?"Demain":t===aujUTC()-864e5?"Aujourd'hui":"La prochaine fois")+", vise "+c+" 💪":(z.fait===5&&z.o.length===5?"":"");}
+ return `<p class="sp-l"><b>${nom}</b><span>${l}${v?`<em>${v}</em>`:""}</span></p>`;}
+const SP_J=["Dim.","Lun.","Mar.","Mer.","Jeu.","Ven.","Sam."];
+function spJour(j){const S=lireSuivi(),t=aujUTC()-j*864e5,e=document.getElementById("spRes");if(!e)return;const d=new Date(t);
+ e.innerHTML=j===0?resumeJour(t,S,Date.now(),"Aujourd'hui"):resumeJour(t,S,Date.now(),j===1?"Hier":SP_J[d.getUTCDay()]+" "+d.getUTCDate());
+ document.querySelectorAll(".sj").forEach(x=>x.classList.toggle("sel",+x.dataset.j===j));}
 function carteSuivi(){const S=lireSuivi(),now=Date.now(),a0=aujUTC(),d0=cleJour(a0);
  const btn=SUIVI_P.map(p=>{const w=spFen(a0,p),r=(S.j[d0]||{})[p];let c,b;
   if(r){c=r.a?"ok":"tard";b="✓ "+spHm(r.t);}else if(now<w.deb){c="";b=spHm(w.deb);}else if(now<=w.fin){c="cours";b=spDuree((w.fin-now)/6e4);}else{c="rate";b="✗";}
   return `<button type="button" class="sp ${c}" onclick="basculeSuivi('${p}')" aria-label="${p}"><small>${p}</small><b>${b}</b></button>`;}).join("");
- const deb=S.deb?Date.parse(S.deb+"T00:00:00Z"):null;let stat="";
- if(deb!==null){const cpt=n=>{let f=0,o=0;for(let j=0;j<n;j++){const t=a0-j*864e5;if(t<deb)break;const k=cleJour(t);SUIVI_P.forEach(p=>{if(spFen(t,p).deb>now)return;f++;const r=(S.j[k]||{})[p];if(r&&r.a)o++;});}return [o,f];};
-  const [o7,f7]=cpt(7),[o30,f30]=cpt(30),J="DLMMJVS";let g="";
-  for(let j=6;j>=0;j--){const t=a0-j*864e5,k=cleJour(t);g+=`<div class="sj">${SUIVI_P.map(p=>{if(t<deb||spFen(t,p).deb>now)return '<i></i>';const r=(S.j[k]||{})[p];return `<i class="${r?(r.a?"ok":"tard"):"non"}"></i>`;}).join("")}<small>${J[new Date(t).getUTCDay()]}</small></div>`;}
-  stat=`<div class="st-row"><div class="st"><b>${o7}<span>/${f7}</span></b><small>7 jours</small></div><div class="st"><b>${f30?Math.round(o30*100/f30):0}<span> %</span></b><small>30 jours</small></div><div class="sgrille" aria-hidden="true">${g}</div></div>`;}
- return `<div class="card stack suivi" id="suiviP"><span class="eyebrow">Mes prières à l'heure</span><div class="sps">${btn}</div>${stat}</div>`;}
+ const deb=S.deb?Date.parse(S.deb+"T00:00:00Z"):null;
+ if(deb===null)return `<div class="card stack suivi" id="suiviP"><span class="eyebrow">Mes prières à l'heure</span><div class="sps">${btn}</div><p class="sp-vide">Touchez une prière faite ✓</p></div>`;
+ const res=resumeJour(a0,S,now,"Aujourd'hui")+(a0-864e5>=deb?resumeJour(a0-864e5,S,now,"Hier"):"");
+ let o30=0,f30=0,o7=0,f7=0;const pp={};SUIVI_P.forEach(p=>pp[p]=[0,0]);
+ for(let j=0;j<30;j++){const t=a0-j*864e5;if(t<deb)break;const R=S.j[cleJour(t)]||{};SUIVI_P.forEach(p=>{if(spFen(t,p).deb>now)return;f30++;pp[p][1]++;if(j<7)f7++;if(R[p]&&R[p].a){o30++;pp[p][0]++;if(j<7)o7++;}});}
+ let serie=0;{const zA=spInfo(a0,S,now);if(zA.fait===5)serie++;for(let j=1;j<400;j++){const t=a0-j*864e5;if(t<deb)break;if(spInfo(t,S,now).fait===5)serie++;else break;}}
+ const pc=SUIVI_P.map(p=>pp[p][1]?Math.round(pp[p][0]*100/pp[p][1]):null),vals=pc.filter(x=>x!==null),mn=Math.min(...vals),mx=Math.max(...vals);
+ const barres=SUIVI_P.map((p,i)=>{const v=pc[i];return `<div class="spb${v!==null&&v===mn&&mn<mx?" faible":""}"><i style="height:${v===null?0:Math.max(4,v)}%"></i><b>${v===null?"–":v}</b><small>${p.slice(0,3)}</small></div>`;}).join("");
+ const J="DLMMJVS";let g="";
+ for(let j=6;j>=0;j--){const t=a0-j*864e5,k=cleJour(t);g+=`<button type="button" class="sj${j?"":" sel"}" data-j="${j}" onclick="spJour(${j})" aria-label="${SP_J[new Date(t).getUTCDay()]}">${SUIVI_P.map(p=>{if(t<deb||spFen(t,p).deb>now)return '<i></i>';const r=(S.j[k]||{})[p];return `<i class="${r?(r.a?"ok":"tard"):"non"}"></i>`;}).join("")}<small>${J[new Date(t).getUTCDay()]}</small></button>`;}
+ return `<div class="card stack suivi" id="suiviP"><span class="eyebrow">Mes prières à l'heure</span><div class="sps">${btn}</div>
+ <div class="sp-res" id="spRes">${res}</div>
+ <div class="st-row"><div class="st"><b>${serie}<span> j</span></b><small>🔥 Série 5/5</small></div><div class="st"><b>${f7?Math.round(o7*100/f7):0}<span> %</span></b><small>À l'heure · 7 j</small></div><div class="st"><b>${f30?Math.round(o30*100/f30):0}<span> %</span></b><small>À l'heure · 30 j</small></div></div>
+ <div class="sp-bas"><div class="spbs" aria-label="À l'heure par prière, 30 jours">${barres}</div><div class="sgrille">${g}</div></div></div>`;}
+document.head.insertAdjacentHTML("beforeend",`<style>.sp-res{display:flex;flex-direction:column;gap:6px}.sp-l{margin:0;display:flex;gap:10px;font-size:.86rem;line-height:1.4}.sp-l b{flex:0 0 74px;color:var(--or);font-weight:600}.sp-l em{display:block;font-style:normal;color:var(--or);margin-top:2px}.sp-vide{margin:0;text-align:center;color:var(--doux);font-size:.85rem}
+.st-row .st{flex:1}.sp-bas{display:flex;gap:14px;align-items:flex-end;justify-content:space-between}.spbs{display:flex;gap:7px;align-items:flex-end;height:84px}.spb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:28px;gap:2px}.spb i{width:12px;border-radius:6px 6px 3px 3px;background:#2BB673;min-height:3px}.spb.faible i{background:#E0A23B}.spb b{font-size:.68rem;font-weight:600}.spb small{font-size:.62rem;color:var(--doux)}.spb.faible b,.spb.faible small{color:#E0A23B}
+button.sj{border:0;background:none;padding:4px 2px;border-radius:8px;cursor:pointer;color:inherit;font:inherit}button.sj.sel{background:rgba(243,210,122,.14)}
+@media (max-width:380px){.sp-bas{flex-direction:column;align-items:stretch}.spbs{justify-content:space-around}.sgrille{margin:0 auto}}</style>`);
 document.head.insertAdjacentHTML("beforeend",`<style>.suivi{gap:14px}.sps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .sp{border:1px solid var(--ligne);border-radius:12px;background:var(--verre);color:inherit;padding:8px 2px;text-align:center;font:inherit;min-height:56px;cursor:pointer}
 .sp small{display:block;font-size:.7rem;color:var(--doux)}.sp b{font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -3662,10 +3687,24 @@ document.head.insertAdjacentHTML("beforeend",`<style>.suivi{gap:14px}.sps{displa
 .sgrille{margin-left:auto;display:flex;gap:5px}.sj{display:flex;flex-direction:column;gap:3px;align-items:center}.sj i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.06)}
 .sj i.ok{background:#2BB673}.sj i.tard{background:#E0A23B}.sj i.non{background:rgba(224,122,107,.55)}.sj small{font-size:.6rem;color:var(--doux)}
 @media (max-width:360px){.sp b{font-size:.72rem}.sgrille{gap:3px}}</style>`);
-/* réponse depuis la notification (Oui / Pas encore), même si l'application était fermée */
+/* « as-tu prié ? » : petite fenêtre Oui / Pas encore (depuis une notification) */
+function demandeSuivi(p,d){if(!SUIVI_P.includes(p)||!/^\d{4}-\d\d-\d\d$/.test(d))return;const t=Date.parse(d+"T00:00:00Z");if(!(t<=aujUTC()&&t>=aujUTC()-2*864e5))return;
+ const S=lireSuivi();if((S.j[d]||{})[p]){toast(p+" ✓");return;}const w=spFen(t,p),now=Date.now();
+ document.querySelectorAll(".modale.sp-dem").forEach(m=>m.remove());const m=document.createElement("div");m.className="modale sp-dem";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","As-tu prié ?");
+ m.innerHTML=`<div class="boite stack" style="gap:14px;text-align:center"><div style="font-size:2.4rem;line-height:1">🕌</div><h3 style="margin:0;font-size:1.35rem">${p} : as-tu prié ?</h3>${now<w.fin?`<small class="muted">Il reste ${spDuree((w.fin-now)/6e4)} · fin à ${spHm(w.fin)}</small>`:""}
+  <button class="btn btn-or" type="button" data-oui style="justify-content:center;font-size:1.1rem;padding:14px">✅ Oui, j'ai prié</button><button class="btn btn-ligne" type="button" data-non style="justify-content:center">⏳ Pas encore</button></div>`;
+ document.body.appendChild(m);document.body.classList.add("verrou");const f=()=>{m.remove();document.body.classList.remove("verrou");};
+ m.querySelector("[data-oui]").onclick=()=>{marquePriere(d,p,Date.now());f();toast(p+" ✓ Machallah");const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();};
+ m.querySelector("[data-non]").onclick=f;m.addEventListener("click",e=>{if(e.target===m)f();});}
+function versSuivi(p,d,ok){if(ok){if(SUIVI_P.includes(p)&&/^\d{4}-\d\d-\d\d$/.test(d)&&Date.parse(d+"T00:00:00Z")>=aujUTC()-2*864e5){marquePriere(d,p,Date.now());toast(p+" ✓ Machallah");}}
+ const aff=()=>{const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();if(!ok)demandeSuivi(p,d);};
+ if(location.hash==="#horaires")aff();else{location.hash="#horaires";setTimeout(aff,500);}}
+/* réponse depuis la notification (Oui / Pas encore / toucher), même si l'application était fermée */
 if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(L&&L.addListener)L.addListener("localNotificationActionPerformed",ev=>{const n=ev&&ev.notification,x=n&&n.extra;if(!x||!x.p||!x.d)return;
- if(ev.actionId==="oui"){marquePriere(x.d,x.p,Date.now());toast(x.p+" ✓");}
- if(location.hash==="#horaires"){const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();}else location.hash="#horaires";});}catch(e){}}
+ if(ev.actionId==="non")return;setTimeout(()=>versSuivi(x.p,x.d,ev.actionId==="oui"),ev.actionId==="oui"?0:900);});}catch(e){}}
+/* site et iPhone : depuis la notification (lien ?prie=… ou message du service worker) */
+if(!estNatif()){try{const q=new URLSearchParams(location.search),p=q.get("prie"),d=q.get("j");if(p&&d){history.replaceState(null,"",location.pathname+(location.hash||"#horaires"));setTimeout(()=>versSuivi(p,d,q.get("ok")==="1"),1800);}}catch(e){}
+ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const x=e.data||{};if(x.suivi&&x.d)versSuivi(x.suivi,x.d,!!x.ok);});}catch(e){}}
 PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"Horaires de prière",HORAIRES.periode,`<img class="ic-tete" src="assets/icones/homme_priere.webp" alt="">`)}
  <div class="wrap"><div class="grille grille-2" style="margin-top:6px">${blocPriere("sans-marge")}
  <div class="card stack centre"><span class="eyebrow">La vidéo de la semaine</span>
@@ -6119,10 +6158,10 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   if(liste.length)await L.schedule({notifications:liste});
   /* suivi : 10 min après l'heure « As-tu prié ? », puis 20 min avant la fin du temps si pas de réponse (7 jours) */
   try{await L.createChannel({id:"suivi",name:"Suivi des prières",description:"As-tu prié ?",importance:4,visibility:1,vibration:true});}catch(e){}
-  try{await L.registerActionTypes({types:[{id:"PRIERE",actions:[{id:"oui",title:"Oui ✓"},{id:"non",title:"Pas encore"}]}]});}catch(e){}
-  if(NT.prieres.on){const S=lireSuivi();for(let j=0;j<7;j++){const t=a0+j*864e5,d=cleJour(t);SUIVI_P.forEach(p=>{if(!NT.prieres.quelles.includes(p)||(S.j[d]||{})[p])return;const w=spFen(t,p),a1=w.deb+10*6e4,a2=w.fin-20*6e4,x={actionTypeId:"PRIERE",extra:{p,d},channelId:"suivi",...ic};
-   if(a1>now+3e4&&a1<w.fin-5*6e4)liste2.push({id:idSuivi(t,p,2000),title:p+" : as-tu prié ?",body:"Il reste "+spDuree((w.fin-a1)/6e4)+" · fin à "+spHm(w.fin),...x,schedule:{at:new Date(a1),allowWhileIdle:true}});
-   if(a2>a1+10*6e4&&a2>now+3e4)liste2.push({id:idSuivi(t,p,3000),title:p+" : plus que 20 min",body:"Fin à "+spHm(w.fin)+". As-tu prié ?",...x,schedule:{at:new Date(a2),allowWhileIdle:true}});});}}
+  try{await L.registerActionTypes({types:[{id:"PRIERE",actions:[{id:"oui",title:"✅ Oui, j'ai prié"},{id:"non",title:"⏳ Pas encore"}]}]});}catch(e){}
+  if(NT.prieres.on){const S=lireSuivi();for(let j=0;j<7;j++){const t=a0+j*864e5,d=cleJour(t);SUIVI_P.forEach(p=>{if((S.j[d]||{})[p])return;const w=spFen(t,p),a1=w.deb+10*6e4,a2=w.fin-20*6e4,x={actionTypeId:"PRIERE",extra:{p,d},channelId:"suivi",...ic};
+   if(a1>now+3e4&&a1<w.fin-5*6e4)liste2.push({id:idSuivi(t,p,2000),title:"🕌 "+p+" : as-tu prié ?",body:"Touche ✅ Oui si c'est fait · reste "+spDuree((w.fin-a1)/6e4),...x,schedule:{at:new Date(a1),allowWhileIdle:true}});
+   if(a2>a1+10*6e4&&a2>now+3e4)liste2.push({id:idSuivi(t,p,3000),title:"⏳ "+p+" : plus que 20 min",body:"As-tu prié ? Touche ✅ Oui si c'est fait",...x,schedule:{at:new Date(a2),allowWhileIdle:true}});});}}
   if(liste2.length)await L.schedule({notifications:liste2});
   if(demande)toast(NT.prieres.on?"L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie":"Appel à la prière désactivé");
   /* beuyit, verset et hadith du jour pour les 7 prochains jours */
