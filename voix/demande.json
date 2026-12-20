@@ -1,0 +1,5 @@
+{"lot":"essai-wolof-1","items":[
+ {"id":"wolof-v3","model":"eleven_v3","text":"Maa ngi tàmblee ci turu Yàlla. Gëm mooy nga gëm Yàlla ak malaakaam yi, ak teereem yi mu wàcce, ak alaaxira, ak yonenteem yi ak dogal bi."},
+ {"id":"wolof-multi","model":"eleven_multilingual_v2","text":"Maa ngi tàmblee ci turu Yàlla. Gëm mooy nga gëm Yàlla ak malaakaam yi, ak teereem yi mu wàcce, ak alaaxira, ak yonenteem yi ak dogal bi."},
+ {"id":"francais-multi","model":"eleven_multilingual_v2","text":"Se purifier est obligatoire : la prière n'est jamais valable sans purification."}
+]}

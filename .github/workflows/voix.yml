@@ -1,0 +1,57 @@
+# Génère des voix avec ElevenLabs à partir de voix/demande.json, et range les mp3 dans assets/voix/.
+# Il faut le secret ELEVENLABS_API_KEY (Settings > Secrets and variables > Actions).
+# demande.json : {"lot":"essai-1","items":[{"id":"nom-du-fichier","text":"...","model":"eleven_v3","voice":"JBFqnCBsd6RMkjVDRZzb"}]}
+name: Voix ElevenLabs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "voix/demande.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voix
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Générer les voix
+        run: |
+          lot=$(jq -r '.lot' voix/demande.json)
+          out="assets/voix/$lot"; mkdir -p "$out"
+          rapport="$out/rapport.txt"; : > "$rapport"
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "cle: absente" >> "$rapport"; else echo "cle: presente" >> "$rapport"; fi
+          n=$(jq '.items|length' voix/demande.json)
+          for i in $(seq 0 $((n-1))); do
+            id=$(jq -r ".items[$i].id" voix/demande.json)
+            voice=$(jq -r ".items[$i].voice // \"JBFqnCBsd6RMkjVDRZzb\"" voix/demande.json)
+            body=$(jq -c ".items[$i] | {text, model_id: (.model // \"eleven_multilingual_v2\")} + (if .language then {language_code: .language} else {} end)" voix/demande.json)
+            code=$(curl -s -o "$out/$id.mp3" -w "%{http_code}" -X POST \
+              "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
+              -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body")
+            if [ "$code" = "200" ]; then
+              echo "$id: ok $(stat -c %s "$out/$id.mp3") octets" >> "$rapport"
+            else
+              echo "$id: erreur $code $(head -c 400 "$out/$id.mp3" | tr '\n' ' ')" >> "$rapport"
+              rm -f "$out/$id.mp3"
+            fi
+          done
+          cat "$rapport"
+
+      - name: Enregistrer
+        run: |
+          git config user.name "MaraXib Digital"
+          git config user.email "noreply@anthropic.com"
+          git add assets/voix
+          git commit -m "Voix ElevenLabs : $(jq -r '.lot' voix/demande.json)" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
