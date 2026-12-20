@@ -4599,7 +4599,7 @@ function albVoir(i,j){const o=ALBUM[i],P=albPh(o),y=o[0].slice(0,4),v=document.c
  v.querySelector(".alb-x").onclick=f;document.addEventListener("keydown",k);
  s.addEventListener("click",e=>{const im=e.target.closest("img");if(im)voirZoom(im.currentSrc||im.src,im.alt);});}
 const albBande=()=>{const C=ALBUM.map(o=>[o[3],o[2]+" "+o[0].slice(0,4)]);return `<div class="section"><div class="ac-h"><h2>Album photos</h2><a href="#album">Tout voir</a></div><a class="alb-bd" href="#album" aria-label="Album photos">${C.slice(0,8).map(([n,t])=>`<img src="${albSrc(n)}" alt="${esc(t)}" loading="lazy" width="300" height="400">`).join("")}</a></div>`;};
-/* Album retiré du site pour l'instant (photos gardées dans l'historique git, tag album-photos-v1). Pour le remettre : ALBUM_ON=true, rétablir ${albBande()} dans PAGES.dahira et les fichiers assets/dahira/album. */
+/* Album retiré du site pour l'instant (photos gardées dans l'historique git, branche album-photos-v1). Pour le remettre : ALBUM_ON=true, rétablir ${albBande()} dans PAGES.dahira et les fichiers assets/dahira/album. */
 const ALBUM_ON=false;
 if(ALBUM_ON)PAGES.album=()=>`<div class="mono">${entete("","Notre Dahira","Album photos","","","#dahira")}<div class="wrap"><div id="albC" class="stack" style="gap:2px;margin-top:4px">${albChips()}</div><div id="albL">${albListe()}</div></div></div>${pied()}`;
 /* L'histoire du Dahira en cartes « Le saviez-vous ? » (textes du Dahira repris tels quels) */
