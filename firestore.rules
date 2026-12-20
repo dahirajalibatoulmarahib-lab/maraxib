@@ -12,8 +12,17 @@ service cloud.firestore {
     }
     function role() { return estMembre() ? fiche().role : ''; }
     function admin() { return role() == 'admin'; }
-    function bureau() { return role() in ['admin', 'finance', 'communication', 'moral', 'organisation', 'culturelle', 'kurel', 'sociale', 'comptabilite', 'sonorisation', 'feminine']; }
-    function finance() { return role() in ['admin', 'finance']; }
+    // Droits donnés par l'administrateur à chaque membre (liste « droits » de sa fiche).
+    // Sans liste, les droits viennent de sa fonction dans le bureau. L'administrateur a tous les droits.
+    function droitsParDefaut() {
+      return {'finance': ['membres', 'adiya', 'adiyaV'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'inscriptions'],
+              'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2'], 'sociale': ['membres', 'presences'],
+              'organisation': ['membres'], 'culturelle': ['membres'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres']};
+    }
+    function droits() { return !estMembre() ? [] : (('droits' in fiche()) && fiche().droits is list ? fiche().droits : droitsParDefaut().get(fiche().role, [])); }
+    function a(d) { return admin() || (estMembre() && d in droits()); }
+    function voitListe() { return a('membres') || a('ajout') || a('kurels') || a('presences') || a('coran'); }
+    function kurelOk(v) { return v in ['', 'kurel-1', 'kurel-2', 'kurel-1 kurel-2']; }
     function texte(v, max) { return v is string && v.size() <= max; }
     // Une photo de profil doit être une vraie image (rien d'autre ne peut s'y cacher).
     function photoOk(v) { return v is string && v.size() <= 200000 && v.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'); }
@@ -22,10 +31,14 @@ service cloud.firestore {
 
     // Registre des membres : chacun lit sa propre fiche ; le bureau lit tout ; seul l'administrateur écrit.
     match /membres/{uid} {
-      allow read: if (connecte() && request.auth.uid == uid) || bureau();
+      allow read: if (connecte() && request.auth.uid == uid) || voitListe();
       allow create: if admin() || activation(uid);
       // Le membre peut seulement changer sa photo et demander à rejoindre un kurel.
       allow update: if admin()
+        // Droit « kurels » : mettre un membre dans le kurel 1, le kurel 2 ou les deux.
+        || (a('kurels')
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kurel', 'demandeKurel'])
+            && kurelOk(request.resource.data.get('kurel', '')) && request.resource.data.get('demandeKurel', '') == '')
         || (connecte() && request.auth.uid == uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo', 'demandeKurel'])
             && (!('photo' in request.resource.data) || request.resource.data.photo == '' || photoOk(request.resource.data.photo))
@@ -38,9 +51,22 @@ service cloud.firestore {
     // À la première connexion, le membre y inscrit son compte (uid) : une carte = un seul compte.
     match /registre/{id} {
       allow get: if true;
-      allow list: if bureau();
-      allow create, delete: if admin();
+      allow list: if voitListe();
+      // Droit « ajout » : ajouter un simple membre (jamais une fonction du bureau).
+      allow create: if admin()
+        || (a('ajout')
+            && request.resource.data.keys().hasOnly(['nom', 'tel', 'carte', 'role', 'genre', 'commission', 'kurel', 'profession'])
+            && id == request.resource.data.carte + '_' + request.resource.data.tel
+            && texte(request.resource.data.nom, 80) && request.resource.data.nom.size() > 0
+            && request.resource.data.tel is string && request.resource.data.tel.matches('^[0-9]{8,15}$')
+            && texte(request.resource.data.carte, 30)
+            && request.resource.data.role == 'membre'
+            && kurelOk(request.resource.data.get('kurel', '')));
+      allow delete: if admin();
       allow update: if admin()
+        || (a('kurels')
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kurel'])
+            && kurelOk(request.resource.data.get('kurel', '')))
         || (connecte()
             && !('uid' in resource.data)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid'])
@@ -80,13 +106,17 @@ service cloud.firestore {
         && texte(request.resource.data.niveau, 20) && texte(request.resource.data.commission, 60)
         && texte(request.resource.data.le, 40)
         && request.resource.data.statut == 'nouvelle';
-      allow read: if admin() || role() == 'communication';
-      allow update, delete: if admin();
+      allow read: if a('inscriptions');
+      allow update: if admin()
+        || (a('inscriptions') && a('ajout')
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'carte'])
+            && request.resource.data.statut in ['validee', 'refusee']);
+      allow delete: if admin();
     }
 
     // Adiya : le membre déclare son envoi (document « uid_AAAA-MM ») ; la commission finance le valide.
     match /adiya/{id} {
-      allow read: if finance() || role() == 'moral'
+      allow read: if a('adiya') || a('adiyaV')
         || (connecte() && resource.data.uid == request.auth.uid);
       allow create: if estMembre()
         && id == request.auth.uid + '_' + request.resource.data.mois
@@ -94,11 +124,11 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.statut == 'declare'
         && texte(request.resource.data.nom, 80) && texte(request.resource.data.moyen, 20);
-      allow update: if finance()
+      allow update: if a('adiyaV')
         || (estMembre() && resource.data.uid == request.auth.uid && resource.data.statut == 'declare'
             && request.resource.data.uid == request.auth.uid && request.resource.data.statut == 'declare'
             && request.resource.data.keys().hasOnly(['uid', 'nom', 'tel', 'mois', 'moyen', 'statut', 'le']));
-      allow delete: if finance();
+      allow delete: if a('adiyaV');
     }
 
     // Voix de l'oustaz (une par lettre) : tout le monde écoute ; seuls l'oustaz et l'administrateur enregistrent.
