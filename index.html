@@ -3716,7 +3716,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>.suivi{gap:14px}.sps{displa
 @media (max-width:360px){.sp b{font-size:.72rem}.sgrille{gap:3px}}</style>`);
 /* « as-tu prié ? » : petite fenêtre Oui / Pas encore (depuis une notification) */
 function demandeSuivi(p,d){if(!SUIVI_P.includes(p)||!/^\d{4}-\d\d-\d\d$/.test(d))return;const t=Date.parse(d+"T00:00:00Z");if(!(t<=aujUTC()&&t>=aujUTC()-2*864e5))return;
- const S=lireSuivi();if((S.j[d]||{})[p]){toast(p+" ✓");return;}const w=spFen(t,p),now=Date.now();
+ const S=lireSuivi();if((S.j[d]||{})[p]){toast(p+" ✓");return;}const w=spFen(t,p),now=Date.now();if(now<w.deb){toast(p+" : "+spHm(w.deb));return;}
  document.querySelectorAll(".modale.sp-dem").forEach(m=>m.remove());const m=document.createElement("div");m.className="modale sp-dem";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","As-tu prié ?");
  m.innerHTML=`<div class="boite stack" style="gap:14px;text-align:center"><div style="font-size:2.4rem;line-height:1">🕌</div><h3 style="margin:0;font-size:1.35rem">${p} : as-tu prié ?</h3>${now<w.fin?`<small class="muted">Il reste ${spDuree((w.fin-now)/6e4)} · fin à ${spHm(w.fin)}</small>`:""}
   <button class="btn btn-or" type="button" data-oui style="justify-content:center;font-size:1.1rem;padding:14px">✅ Oui, j'ai prié</button><button class="btn btn-ligne" type="button" data-non style="justify-content:center">⏳ Pas encore</button></div>`;
