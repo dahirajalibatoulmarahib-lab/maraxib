@@ -6983,8 +6983,8 @@ document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-tÃ
 const reg=N.map((n,i)=>({id:"JMTP-2026-"+String(i+1).padStart(4,"0")+"_22177000000"+i,nom:n,carte:"JMTP-2026-"+String(i+1).padStart(4,"0"),tel:"22177000000"+i,genre:i>5&&i<8?"FÃ©minin":"Masculin",commission:["Culturelle (Kourel)","Finance","Organisation","Sociale",""][i%5],kurel:i%3==0?"kurel-1":i%3==1?"kurel-2":"",role:i==0?"moral":i==1?"finance":"membre"}));
 const mem=reg.slice(0,6).map((x,i)=>({id:"u"+i,nom:x.nom,carte:x.carte,tel:x.tel,role:i==0?"admin":x.role,actif:true,kurel:x.kurel,cree:"2026-12-1"+i}));
 window.ESSAI={reg,mem,ins:[{id:"i1",prenom:"Aliou",nom:"Ba",tel:"771112233",genre:"Baye Fall",quartier:"Pikine",commission:"Sociale",statut:"nouvelle",le:"2026-12-19T10:00:00Z"}],ad:[{id:"u1_2026-12",uid:"u1",nom:"Omar Ndiaye",mois:"2026-12",moyen:"Wave",statut:"valide",le:"2026-12-05"}]};
-COMPTE={uid:"u0",n:"Ousmane Diop",c:"JMTP-2026-0001",tel:"221770000000",r:"admin",rt:"x"};
-tokFb=async()=>"x";chargeProfil=async()=>ESSAI.mem[0];
+window.FAUX={uid:"u0",n:"Ousmane Diop",c:"JMTP-2026-0001",tel:"221770000000",r:"admin",rt:"x",perso:1};COMPTE=Object.assign({},FAUX);garderCompte=c=>{COMPTE=c?c:Object.assign({},FAUX);try{majCompte();}catch(e){}};
+verifCompte=async()=>{};fbAppel=async()=>{throw new Error("ESSAI");};tokFb=async()=>"x";chargeProfil=async()=>ESSAI.mem[0];
 fsList=async c=>JSON.parse(JSON.stringify(c==="membres"?ESSAI.mem:c==="registre"?ESSAI.reg:c==="inscriptions"?ESSAI.ins:c==="adiya"?ESSAI.ad:(ESSAI[c]||[])));
 const col=c=>c==="registre"?ESSAI.reg:c==="membres"?ESSAI.mem:c==="inscriptions"?ESSAI.ins:c==="adiya"?ESSAI.ad:(ESSAI[c]=ESSAI[c]||[]);
 fsReq=async(m,ch,corps)=>{const pa=ch.split("?")[0].split("/");const c=pa[1],id=decodeURIComponent(pa[2]||"");const o=corps&&corps.fields?fsDec({name:"x/"+id,fields:corps.fields}):{};delete o.id;
