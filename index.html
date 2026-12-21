@@ -2681,6 +2681,7 @@ const AIDES=[
  [h=>/^(repetition|kurel-[12]|rep-(kurel-1|kurel-2|x|moi)-\d+)$/.test(h),"Répéter une xassida",()=>AIDE_REP.map(a=>[a[1],a[2]])],
  [h=>h==="dahira","Notre Dahira",()=>[["Notre mission",MISSION_D]]],
  [h=>h==="programme","Mon programme",()=>[["Les rappels","Quand le site est ouvert, il vous prévient à l'heure dite, avec un son doux."],["Site fermé","Ajoutez votre programme à l'agenda de votre téléphone."]]],
+ [h=>h==="adhan","Notifications et Adhan",()=>[["Android (appli)","L'Adhan joue à l'heure, appli fermée et écran verrouillé. Bouton « Arrêter » dans la notification. Après un redémarrage, tout se reprogramme seul."],["Si rien ne sonne","Réglez les lignes marquées « Régler » : heure exacte, batterie sans restriction, volume des alarmes. Tecno, Infinix, itel, Xiaomi : activez aussi le démarrage auto."],["Silencieux","Avec « Respecter silencieux », le téléphone en silencieux ou Ne pas déranger ne joue pas l'Adhan : vibreur ou notification seulement."],["iPhone","Apple ne laisse pas un site jouer l'Adhan appli fermée : la notification arrive à l'heure avec le son d'Apple. L'Adhan complet joue quand l'appli est ouverte à l'écran."]]],
  [h=>h==="notifications","Notifications",()=>[["Site fermé","Ajoutez les rappels à l'agenda du téléphone : heures de prière de la semaine, beuyit et verset du jour pour 30 jours."],["Application fermée","L'appel sonne même application fermée. Si rien ne sonne, retirez l'application des économies de batterie."],["iPhone","<a class=\"lien-or\" href=\"#guide-iphone\">Guide pas à pas : installer et autoriser</a>"]]],
  [h=>h==="statistiques","Vos statistiques",()=>[["Ce qui est compté","Le chapelet compte chaque perle touchée, le programme compte les rendez-vous cochés « fait »."],["Jour actif","Un jour est actif dès qu'il y a l'un des deux, ou une leçon de lecture réussie."]]],
  [h=>h==="ziar","La Grande Ziar",()=>[["Les affiches","Glissez pour voir les affiches, touchez-en une pour l'agrandir."],["Ma préparation","Cochez au fur et à mesure : votre liste reste sur votre téléphone."]]],
@@ -5647,6 +5648,7 @@ async function chargeHadith(){const e=$("#hadithCarte");if(!e)return;
 /* Notifications : Beuytü Bess bi, verset du jour, heures de prière (site ouvert) + agenda du téléphone (site fermé) */
 let NT={bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
+NT.adhan=Object.assign({mode:"complet",son:"adhan",avant:true,silencieux:true},NT.adhan||{});
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
 const sauveNT=()=>{try{localStorage.setItem("djm-notif",JSON.stringify(NT));}catch(e){}};
 /* Heures de prière même site fermé (iPhone, navigateurs) : service d'envoi Cloudflare (dossier push-worker) */
@@ -5661,7 +5663,7 @@ async function activePush(btn){if(btn)btn.disabled=true;
   const reg=await navigator.serviceWorker.ready,{cle}=await (await fetch(PUSH_API+"/cle")).json();
   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8b64(cle)});
   const r=await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[]})});
-  if(!r.ok)throw 0;NT.push=true;sauveNT();toast("L'appel sonnera "+AVANCE_PRIERE+" minutes avant chaque prière, même application fermée");}
+  if(!r.ok)throw 0;NT.push=true;sauveNT();toast("🕌 Rappel à l'heure de chaque prière, même application fermée");}
  catch(e){toast("L'activation n'a pas pu se faire, réessayez");}finally{if(btn)btn.disabled=false;ici();}}
 async function majPush(){if(!NT.push||!pushPossible())return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub){NT.push=false;sauveNT();return;}
  await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[]})});}catch(e){}}
@@ -5671,7 +5673,13 @@ let SON_PRIERE="assets/audio/adhan.mp3"; /* son des heures de prière : à recev
 /* l'appel à la prière sonne toujours 10 minutes avant l'heure */
 const AVANCE_PRIERE=10;
 const avantP=h=>{const m=(minutes(h)-AVANCE_PRIERE+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");};
-let ADHAN=null;function jouerSonPriere(){if(SON_PRIERE){try{if(ADHAN)ADHAN.pause();arreteSons();ADHAN=new Audio(SON_PRIERE);ADHAN.play().catch(()=>sonRappel());return;}catch(e){}}sonRappel();}
+/* Adhan : sons disponibles (on peut en ajouter ici et dans android-app/res/raw) */
+const ADHANS=[{id:"adhan",nom:"Adhan du Dahira",src:SON_PRIERE,duree:"1 min 40"}];
+const adhanSrc=()=>(ADHANS.find(a=>a.id===NT.adhan.son)||ADHANS[0]).src;
+let ADHAN=null;function jouerSonPriere(court,force){const m=NT.adhan.mode;if(court===undefined)court=m==="court";
+ if(!force&&(m==="vibreur"||m==="silence")){try{if(m==="vibreur"&&navigator.vibrate)navigator.vibrate([600,300,600,300,1200]);}catch(e){}return;}
+ try{if(ADHAN)ADHAN.pause();arreteSons();const a=ADHAN=new Audio(adhanSrc());a.play().catch(()=>sonRappel());if(court)setTimeout(()=>{if(ADHAN===a){a.pause();ADHAN=null;}},22000);return;}catch(e){}sonRappel();}
+function arreteAdhan(){try{if(ADHAN){ADHAN.pause();ADHAN=null;}}catch(e){}}
 function notifier(titre,corps){toast(titre);montreNotif(titre,corps);}
 async function montreNotif(titre,corps){try{if(!("Notification" in window)||Notification.permission!=="granted")return;const o={body:corps,icon:"assets/icons/icon-192.png",badge:"assets/icons/icon-192.png",vibrate:[300,150,300,150,600],tag:titre,renotify:true,requireInteraction:true};
  if("serviceWorker" in navigator){const r=await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(titre,o);return;}}new Notification(titre,o);}catch(e){try{new Notification(titre,{body:corps});}catch(_){}}}
@@ -5682,7 +5690,9 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  if(NT.bayit.on&&NT.bayit.h===hh&&fois("bayit")){let c="";try{const b=await texteBayit();if(b)c=b.fr+" (extrait de "+b.x+")";}catch(e){}notifier("Beuyit du jour",c);}
  if(NT.hadith.on&&NT.hadith.h===hh&&fois("hadith")){let c="";try{c=(await hadithPour()).t;}catch(e){}notifier("Hadith du jour",c);}
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
- if(NT.prieres.on&&!estNatif()&&!NT.push)HORAIRES.liste.forEach(([p,h])=>{if(avantP(h)===hh&&NT.prieres.quelles.includes(p)&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);jouerSonPriere();}});}
+ if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(!NT.prieres.quelles.includes(p))return;
+  if(h===hh&&fois("a-"+p)){if(!NT.push)notifier("🕌 "+p+" · "+hFr(h),"C'est l'heure de la prière · "+HORAIRES.lieu);jouerSonPriere();}
+  if(NT.adhan.avant&&!NT.push&&avantP(h)===hh&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);sonRappel();}});}
 setInterval(verifNotifs,20000);
 function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres");if(k==="prieres")majPush();}
 function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();}}
@@ -5728,6 +5738,52 @@ PAGES["guide-iphone"]=()=>`${entete("t-mos","Installer","Sur iPhone","")}
 function giVa(d){const r=document.getElementById("giRail");if(r)r.scrollBy({left:d*r.clientWidth,behavior:"smooth"});}
 function giSuivi(){const r=document.getElementById("giRail");if(!r)return;const k=Math.round(r.scrollLeft/r.clientWidth);document.querySelectorAll(".gi-pts i").forEach((e,i)=>e.classList.toggle("on",i===k));}
 document.head.insertAdjacentHTML("beforeend",`<style>.gi{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gi::-webkit-scrollbar{display:none}.gi-et{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 4px 8px;text-align:center}.gi-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:#06393D;background:linear-gradient(135deg,#F3D27A,#d9a93f)}.gi-t{margin:0;font-size:1.3rem;line-height:1.25}.gi-tel{width:min(62vw,230px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}.gi-p{margin:0;font-size:.85rem;opacity:.75}.gi-go{min-width:220px;justify-content:center;font-size:1.05rem}.gi-cible{fill:none;stroke:#F3D27A;stroke-width:3}.gi-onde{fill:none;stroke:#F3D27A;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:giOnde 1.6s ease-out infinite}.gi-cadre{fill:rgba(243,210,122,.18);stroke:#d9a93f;stroke-width:2.5;animation:giCl 1.4s ease-in-out infinite}@keyframes giOnde{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}@keyframes giCl{50%{opacity:.45}}.gi-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 4px}.gi-b{font-size:1.6rem;width:48px;height:48px}.gi-pts{display:flex;gap:7px}.gi-pts i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}.gi-pts i.on{background:#F3D27A;width:22px;border-radius:4px}@media (prefers-reduced-motion:reduce){.gi-onde,.gi-cadre{animation:none}}</style>`);
+/* ===== Notifications et Adhan : réglages (Android natif, iPhone, site) ===== */
+let ADHAN_ETAT=null;
+function plugAdhan(){try{const C=window.Capacitor;return C&&C.isPluginAvailable&&C.isPluginAvailable("Adhan")&&C.Plugins&&C.Plugins.Adhan?C.Plugins.Adhan:null;}catch(e){return null;}}
+function modeAdhan(m){NT.adhan.mode=m;sauveNT();ici();planifieNatif(false);}
+function optAdhan(k){NT.adhan[k]=!NT.adhan[k];sauveNT();ici();planifieNatif(false);}
+function sonAdhan(id){NT.adhan.son=id;sauveNT();ici();planifieNatif(false);}
+function ecouteAdhan(b){if(ADHAN&&!ADHAN.paused){arreteAdhan();b.textContent="▶ Écouter";return;}jouerSonPriere(NT.adhan.mode==="court",true);b.textContent="⏹ Arrêter";const a=ADHAN;if(a)a.onended=a.onpause=()=>{b.textContent="▶ Écouter";};}
+function reglageAdhan(q){const A=plugAdhan();if(A)A.ouvrirReglage({quoi:q}).catch(()=>{});}
+const AD_MODES=[["complet","🔊","Adhan complet"],["court","🔉","Adhan court"],["vibreur","📳","Vibreur"],["silence","🔕","Silencieux"]];
+const adLigne=(ic,t,ok,q,val)=>`<div class="ad-l"><span>${ic}</span><b>${t}</b>${val?`<small>${val}</small>`:""}${ok?'<i class="ad-ok">✓</i>':q?`<button class="btn btn-or ad-r" type="button" onclick="reglageAdhan('${q}')">Régler</button>`:'<i class="ad-ko">!</i>'}</div>`;
+async function remplitEtatAdhan(){const z=document.getElementById("adEtat"),A=plugAdhan();if(!z||!A)return;let e;try{e=await A.etat();}catch(x){z.remove();return;}if(!document.getElementById("adEtat"))return;
+ const so={normal:"Sonnerie",vibreur:"Vibreur",silence:"Silencieux"}[e.sonnerie]||"",pro=e.prochaine?new Date(e.prochaine):null,oem=/tecno|infinix|itel|xiaomi|redmi|oppo|vivo|realme|huawei|honor|transsion/i.test(e.marque||"");
+ z.innerHTML=`<span class="eyebrow">Ce téléphone</span>
+  ${adLigne("🔔","Notifications",e.notifications,"notifications")}
+  ${adLigne("⏰","Heure exacte",e.exact,"exact")}
+  ${adLigne("🔋","Batterie sans restriction",e.batterie,"batterie")}
+  ${adLigne("🔊","Volume des alarmes",e.volumeAlarme>0,"son",e.volumeMax?Math.round(e.volumeAlarme*100/e.volumeMax)+" %":"")}
+  ${adLigne(e.sonnerie==="normal"?"📱":"🤫",so,e.sonnerie==="normal"||!NT.adhan.silencieux,NT.adhan.silencieux?"son":"",e.sonnerie==="normal"?"":"Adhan : "+(e.sonnerie==="vibreur"?"📳":"🔕"))}
+  ${e.nePasDeranger?adLigne("🌙","Ne pas déranger",!NT.adhan.silencieux,"son","🔕"):""}
+  ${oem?adLigne("🚀","Démarrage auto",false,"appli"):""}
+  <p class="ad-pro">${pro&&e.actif?`Prochain Adhan : <b>${spHm(+pro)}</b> · ${e.programmees} programmés`:"Aucun Adhan programmé"}</p>`;}
+async function carteMajApk(){const z=document.getElementById("adMaj");if(!z)return;try{const r=await fetch("https://api.github.com/repos/dahirajalibatoulmarahib-lab/maraxib/releases/latest",{cache:"no-store"});const j=await r.json(),n=+String(j.tag_name||"").replace(/\D/g,"");
+ if(n>5)z.innerHTML=`<span class="eyebrow">🕌 Adhan complet, appli fermée</span><div><a class="btn btn-or" href="${APK_URL}" onclick="toast('Téléchargement en cours…')">${ico("dl",16)} Nouvelle version de l'appli</a></div>`;else z.remove();}catch(e){z.remove();}}
+PAGES.adhan=()=>{const nat=estNatif(),AD=plugAdhan(),ios=iosP(),on=NT.prieres.on;
+ if(nat&&AD)setTimeout(remplitEtatAdhan,60);if(nat&&!AD)setTimeout(carteMajApk,60);
+ return `${entete("t-mos","Paramètres","Notifications et Adhan","")}
+ <div class="wrap stack" style="gap:16px;max-width:720px">
+  <div class="card stack" style="gap:14px">${ligneNT("prieres","minaret","Adhan à l'heure de la prière",HORAIRES.lieu)}
+   ${on?`<div class="jours">${HORAIRES.liste.map(([p,h])=>`<button type="button" class="chip" aria-pressed="${NT.prieres.quelles.includes(p)}" onclick="priereNT('${p}')">${p} ${hFr(h)}</button>`).join("")}</div>`:""}</div>
+  ${on?`<div class="card stack" style="gap:12px"><span class="eyebrow">Son</span>
+   <div class="ad-modes">${AD_MODES.map(([k,i,t])=>`<button type="button" class="ad-m" aria-pressed="${NT.adhan.mode===k}" onclick="modeAdhan('${k}')"><span>${i}</span>${t}</button>`).join("")}</div>
+   <span class="eyebrow">Adhan</span>${ADHANS.map(a=>`<button type="button" class="ad-son" aria-pressed="${NT.adhan.son===a.id}" onclick="sonAdhan('${a.id}')"><b>${a.nom}</b><small>${a.duree}</small></button>`).join("")}
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-ligne" type="button" onclick="ecouteAdhan(this)">▶ Écouter</button>${nat&&AD?`<button class="btn btn-ligne" type="button" onclick="essaiNotif()">🔒 Essai dans 1 min</button>`:""}</div></div>
+  <div class="card stack" style="gap:14px">
+   <div class="prog-item" style="align-items:center"><span class="pic">${ico("reveil",22)}</span><span class="mid"><b>Rappel ${AVANCE_PRIERE} min avant</b></span><button class="bascule" aria-pressed="${NT.adhan.avant}" aria-label="Rappel avant" onclick="optAdhan('avant')"></button></div>
+   ${nat?`<div class="prog-item" style="align-items:center"><span class="pic">🤫</span><span class="mid"><b>Respecter silencieux</b><small class="muted">et Ne pas déranger</small></span><button class="bascule" aria-pressed="${NT.adhan.silencieux}" aria-label="Respecter le mode silencieux" onclick="optAdhan('silencieux')"></button></div>`:""}</div>`:""}
+  ${nat?(AD?`<div class="card stack ad-etat" id="adEtat" style="gap:10px"><span class="eyebrow">Ce téléphone</span><p class="muted" style="margin:0">…</p></div>`:`<div class="card stack" id="adMaj" style="gap:10px"></div>`)
+   :ios?`<div class="card stack" style="gap:10px"><span class="eyebrow">📱 iPhone</span>
+     ${adLigne("🔔","À l'heure, appli fermée",!!NT.push,"","son d'Apple")}${adLigne("🕌","Adhan complet",true,"","appli ouverte")}
+     ${!enAppli()?`<a class="btn btn-or" href="#guide-iphone">📱 Installer sur iPhone · pas à pas</a>`:pushPossible()&&!NT.push?`<div><button class="btn btn-or" type="button" onclick="activePush(this).then(()=>setTimeout(ici,800))">${ico("cloche",16)} Activer</button></div>`:""}</div>`
+   :androidWeb()?carteApk():`<div class="card stack" style="gap:10px"><span class="eyebrow">💻 Ordinateur</span>${adLigne("🕌","Adhan complet",true,"","site ouvert")}</div>`}
+ </div>${pied()}`;};
+document.head.insertAdjacentHTML("beforeend",`<style>.ad-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ad-m{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;border:1px solid var(--ligne);background:var(--verre);color:inherit;font:inherit;font-size:.74rem;line-height:1.2;cursor:pointer;text-align:center}.ad-m span{font-size:1.35rem}.ad-m[aria-pressed=true]{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or);color:var(--or)}
+.ad-son{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--ligne);background:var(--verre);color:inherit;font:inherit;cursor:pointer}.ad-son[aria-pressed=true]{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}.ad-son small{color:var(--doux)}
+.ad-l{display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--ligne);padding-bottom:6px}.ad-l:last-of-type{border-bottom:0}.ad-l>span{width:26px;text-align:center;font-size:1.1rem}.ad-l b{flex:1;font-weight:500;font-size:.92rem}.ad-l small{color:var(--doux);font-size:.8rem}.ad-ok{font-style:normal;color:#2BB673;font-weight:700}.ad-ko{font-style:normal;color:#E0A23B;font-weight:700}.ad-r{padding:6px 12px;min-height:0;font-size:.8rem}.ad-pro{margin:4px 0 0;font-size:.85rem;color:var(--doux)}.ad-pro b{color:var(--or)}
+@media (max-width:360px){.ad-m{font-size:.66rem}}</style>`);
 PAGES.notifications=()=>`${entete("t-mos","Rappels","Notifications","Recevez chaque jour le beuyit et le verset du jour, et les heures de prière.")}
  <div class="wrap stack" style="gap:16px">
   <div class="card stack" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Sur ce téléphone</span><span class="note">${permTxt()}</span></div>
@@ -5735,7 +5791,7 @@ PAGES.notifications=()=>`${entete("t-mos","Rappels","Notifications","Recevez cha
   <div class="card stack" style="gap:16px">${ligneNT("bayit","xassidas","Beuyit du jour","Un bayt des xassidas, chaque jour")}${ligneNT("verset","coran","Verset du jour","Un verset du Coran, chaque jour")}${ligneNT("hadith","livre","Hadith du jour","Une parole prophétique traduite, chaque jour")}
    ${ligneNT("prieres","minaret","Heures de prière",HORAIRES.periode+" · "+HORAIRES.lieu)}
    ${NT.prieres.on?`<div class="jours" style="padding-left:58px">${HORAIRES.liste.map(([p,h])=>`<button type="button" class="chip" aria-pressed="${NT.prieres.quelles.includes(p)}" onclick="priereNT('${p}')">${p} ${hFr(h)}</button>`).join("")}</div>
-    <small class="muted" style="padding-left:58px">L'appel sonne ${AVANCE_PRIERE} minutes avant chaque prière.</small>`:""}</div>
+    <a class="lien-or" href="#adhan" style="padding-left:58px">🕌 Son de l'Adhan, essai ›</a>`:""}</div>
   <a class="card acc-prog" href="#programme" style="margin-top:0"><span class="pic">${ico("reveil",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Wird et lectures</small><b>Mes rappels de Mon programme</b></span>${chev()}</a>
   ${estNatif()?`<div class="card stack" style="gap:10px"><span class="eyebrow">🔔 Même application fermée ${PERM_NAT==="granted"?"✓":""}</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-ligne" type="button" onclick="essaiNotif()">🔔 Essai dans 1 min</button><button class="btn btn-ligne" type="button" onclick="conseilBatterie()">🔋 Batterie</button></div></div>`:`${androidWeb()?carteApk():""}${PUSH_API?`<div class="card stack" style="gap:10px"><span class="eyebrow">🔔 Même application fermée</span>
    ${iosP()&&!enAppli()?`<a class="btn btn-or" href="#guide-iphone">📱 Installer sur iPhone · pas à pas</a>`
@@ -5871,6 +5927,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
  <h2 class="reg-t">Général</h2><div class="fine">
   ${ligneP("compte",COMPTE?"Mon compte":"Se connecter",COMPTE?esc(COMPTE.n||"Membre du Dahira"):"Avec votre carte de membre",'href="#compte"')}
   ${ligneP("cloche","Notifications","Du jour · prières",'href="#notifications"')}
+  ${ligneP("minaret","Notifications et Adhan","Son · prières · essai",'href="#adhan"')}
   ${ligneP("globe","Langue","",'onclick="langueP()"',"Français")}
   ${ligneP("stock","Stockage","Données gardées sur ce téléphone",'onclick="stockageP()"',koFr(tailleDonnees()))}
   ${ligneP("partage","Partager l'application","Envoyer le lien à un proche",'onclick="partageApp()"')}
@@ -6348,7 +6405,13 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   try{await L.createChannel({id:"rappels",name:"Rappels du jour",description:"Beuyit, verset et hadith du jour",importance:3,visibility:1,vibration:true});}catch(e){}
   const att=await L.getPending(),ann=(att&&att.notifications||[]).filter(n=>n.id!==9999);if(ann.length)await L.cancel({notifications:ann.map(n=>({id:n.id}))});
   const now=Date.now(),a0=aujUTC(),liste=[],liste2=[],ic={smallIcon:"ic_stat_notif",iconColor:"#0C8080"};
-  if(NT.prieres.on)for(let j=0;j<21;j++){const t=a0+j*864e5,Hs=horairesPour(t);Hs.liste.forEach(([pr,h],k)=>{if(!NT.prieres.quelles.includes(pr))return;const [H,M]=h.split(":").map(Number),at=t+(H*60+M-AVANCE_PRIERE)*6e4;if(at<=now+3e4)return;
+  const AD=plugAdhan();
+  if(AD){try{await L.createChannel({id:"avant",name:"Rappel avant la prière",description:AVANCE_PRIERE+" minutes avant",importance:4,visibility:1,vibration:true});}catch(e){}
+   const al=[];if(NT.prieres.on)for(let j=0;j<30;j++){const t=a0+j*864e5,Hs=horairesPour(t);Hs.liste.forEach(([pr,h],k)=>{if(!NT.prieres.quelles.includes(pr))return;const [H,M]=h.split(":").map(Number),at=t+(H*60+M)*6e4;
+    if(at>now+3e4)al.push({at,p:pr,t:"🕌 "+pr+" · "+hFr(h),c:"C'est l'heure de la prière · "+Hs.lieu});
+    if(NT.adhan.avant&&j<21&&at-AVANCE_PRIERE*6e4>now+3e4)liste.push({id:j*10+k+1,title:pr+" dans "+AVANCE_PRIERE+" minutes",body:"Prière à "+hFr(h)+" · "+Hs.lieu,channelId:"avant",...ic,schedule:{at:new Date(at-AVANCE_PRIERE*6e4),allowWhileIdle:true}});});}
+   try{ADHAN_ETAT=await AD.planifier({actif:NT.prieres.on&&al.length>0,alarmes:al,reglages:{mode:NT.adhan.mode,son:NT.adhan.son,silencieux:NT.adhan.silencieux}});}catch(e){}}
+  else if(NT.prieres.on)for(let j=0;j<21;j++){const t=a0+j*864e5,Hs=horairesPour(t);Hs.liste.forEach(([pr,h],k)=>{if(!NT.prieres.quelles.includes(pr))return;const [H,M]=h.split(":").map(Number),at=t+(H*60+M-AVANCE_PRIERE)*6e4;if(at<=now+3e4)return;
    liste.push({id:j*10+k+1,title:pr+" dans "+AVANCE_PRIERE+" minutes",body:"Prière à "+hFr(h)+" · "+Hs.lieu,channelId:"adhan",sound:"adhan.mp3",...ic,schedule:{at:new Date(at),allowWhileIdle:true}});});}
   if(liste.length)await L.schedule({notifications:liste});
   /* suivi : 10 min après l'heure « As-tu prié ? », puis 20 min avant la fin du temps si pas de réponse (7 jours) */
@@ -6358,7 +6421,7 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
    if(a1>now+3e4&&a1<w.fin-5*6e4)liste2.push({id:idSuivi(t,p,2000),title:"🕌 "+p+" : as-tu prié ?",body:"Touche ✅ Oui si c'est fait · reste "+spDuree((w.fin-a1)/6e4),...x,schedule:{at:new Date(a1),allowWhileIdle:true}});
    if(a2>a1+10*6e4&&a2>now+3e4)liste2.push({id:idSuivi(t,p,3000),title:"⏳ "+p+" : plus que 20 min",body:"As-tu prié ? Touche ✅ Oui si c'est fait",...x,schedule:{at:new Date(a2),allowWhileIdle:true}});});}}
   if(liste2.length)await L.schedule({notifications:liste2});
-  if(demande)toast(NT.prieres.on?"L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie":"Appel à la prière désactivé");
+  if(demande)toast(NT.prieres.on?(AD?"🕌 L'Adhan sonnera à l'heure de chaque prière choisie":"L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie"):"Appel à la prière désactivé");
   /* beuyit, verset et hadith du jour pour les 7 prochains jours */
   const jr=[];for(let j=0;j<7;j++){const t=a0+j*864e5,quand=h=>{const [H,M]=h.split(":").map(Number);return t+(H*60+M)*6e4;};
    if(NT.verset.on&&quand(NT.verset.h)>now+3e4){const v=versetJour(t);jr.push({id:1000+j*10+1,title:"Verset du jour",body:v.fr+" (sourate "+v.nom+", verset "+v.a+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.verset.h)),allowWhileIdle:true}});}
@@ -6385,6 +6448,7 @@ async function conseilBatterie(){try{localStorage.setItem("djm-batterie","1");}c
  <ol class="note" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;text-align:left"><li>Paramètres › Applications › Jalibatoul Marahib › Batterie › <b>Sans restriction</b></li><li>Tecno, Infinix, itel, Xiaomi : activer aussi <b>Démarrage auto</b></li></ol>
  <button class="btn btn-ligne" type="button" onclick="essaiNotif()">🔔 Essai dans 1 min</button>`);}
 async function essaiNotif(){const L=plugLN();if(!L)return;try{await planifieNatif(false);if(PERM_NAT!=="granted"){toast("Autorise d'abord les notifications");return;}
+ const AD=plugAdhan();if(AD){await AD.tester({dans:60,mode:NT.adhan.mode==="silence"||NT.adhan.mode==="vibreur"?NT.adhan.mode:NT.adhan.mode});toast("🔒 Verrouille le téléphone : l'Adhan sonne dans 1 min");return;}
  await L.schedule({notifications:[{id:9999,title:"Essai · Appel à la prière",body:"Ça sonne : tout est bon ✓",channelId:"adhan",sound:"adhan.mp3",smallIcon:"ic_stat_notif",iconColor:"#0C8080",schedule:{at:new Date(Date.now()+6e4),allowWhileIdle:true}}]});
  toast("Ferme l'appli : ça sonne dans 1 min");}catch(e){toast("Essai impossible");}}
 function androidWeb(){return !estNatif()&&/android/i.test(navigator.userAgent)&&!estIOS();}

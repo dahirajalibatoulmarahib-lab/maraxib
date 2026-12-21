@@ -3,7 +3,7 @@
    - POST /abonner      { sub:{endpoint,...}, prieres:["Fadiar",...] }
    - POST /desabonner   { endpoint }
    - GET  /maintenant   { titre, corps } : texte affiché par le téléphone
-   - cron chaque minute : envoie l'alerte AVANCE minutes avant chaque prière,
+   - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
      puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
 const SITE = "https://maraxibdigital.com/";
 const ORIGINES = ["https://maraxibdigital.com", "https://www.maraxibdigital.com", "https://dahirajalibatoulmarahib-lab.github.io"];
@@ -11,7 +11,7 @@ const SERVICES_PUSH = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^up
 const PRIERES = ["Fadiar", "Souba", "Tisbar", "Takous", "Timis", "Guéé"];
 const SUIVI = ["Fadiar", "Tisbar", "Takous", "Timis", "Guéé"];
 const APRES = 10;   // minutes après l'heure pour « as-tu prié ? »
-const AVANCE = 10;   // minutes avant l'heure
+const AVANCE = 0;    // alerte à l'heure de la prière (avant : 10 minutes plus tôt)
 const LOT = 40;      // envois par minute (limite de l'offre gratuite : 50 requêtes)
 const ETALEMENT = 8; // minutes maximum pour envoyer à tout le monde
 
@@ -126,6 +126,10 @@ export function texteMaintenant(semaines, maintenant) {
       const fin = finPriere(semaines, jourDe(maintenant), p);
       return { type: "suivi", p, d: new Date(maintenant).toISOString().slice(0, 10), titre: "🕌 " + p + " : as-tu prié ?", corps: "Touche pour cocher ✅ · fin à " + hm(fin) };
     }
+  }
+  for (const [p, h] of sem.liste) {
+    const k = (min - (minutes(h) - AVANCE) + 1440) % 1440;
+    if (k <= ETALEMENT + 2) return { titre: "🕌 " + p + " · " + hFr(h), corps: "C'est l'heure de la prière · " + sem.lieu };
   }
   let prochaine = null;
   for (const [p, h] of sem.liste) {
