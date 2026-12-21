@@ -2235,6 +2235,11 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .fi-mois{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;font-size:.84rem;align-items:center;padding:4px 0}
 .fi-recu{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .fi-recu-c{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:linear-gradient(160deg,#173f3a,#0f2b28);border:1px solid rgba(212,162,60,.45);border-radius:22px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.fi-recu-c small{color:var(--b2)}.fi-recu-l{border-top:1px dashed rgba(212,162,60,.35);padding-top:12px}.fi-recu-c img{filter:none}.fi-recu-m{font-size:2rem;color:var(--or)}.fi-recu-l{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;width:100%;margin-top:8px;font-size:.9rem}.fi-recu-l span{color:var(--b2)}
+.bu-l>.mid{min-width:0;flex:1}.bu-l>.bu-sel{width:38%;max-width:38%;flex:0 0 auto;text-overflow:ellipsis}
+.bu-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 6px}.bu-tu{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--vb);color:inherit;font:500 .72rem var(--f-ui);text-align:center;cursor:pointer;line-height:1.2}
+.bu-tui{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(212,162,60,.14);color:var(--or)}.bu-tu .bu-n{position:absolute;top:6px;right:8px}
+.bu-sec{gap:10px;align-items:center;margin:2px 0 4px}.bu-sec b{font-size:1.15rem}
+@media (max-width:360px){.bu-grille{grid-template-columns:repeat(3,1fr)}}
 .co-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.co-t{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:18px;background:var(--surface,rgba(255,255,255,.05));border:1px solid var(--vb);color:inherit;font:inherit;text-align:left;cursor:pointer}.co-t.moi{border-color:rgba(212,162,60,.7)}.co-t small{color:var(--b2);font-size:.74rem}
 .co-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(212,162,60,.14);color:var(--or);font-weight:700;font-size:.85rem}
 .co-fil{display:flex;flex-direction:column;gap:8px;padding:12px;max-height:56vh;overflow:auto}.co-m{max-width:85%;align-self:flex-start;background:rgba(255,255,255,.06);border-radius:14px 14px 14px 4px;padding:8px 12px}.co-m.moi{align-self:flex-end;background:rgba(212,162,60,.16);border-radius:14px 14px 4px 14px}.co-m small{color:var(--b2);font-size:.7rem}.co-m p{margin:2px 0 0;white-space:pre-wrap;font-size:.92rem;line-height:1.45}
@@ -5505,13 +5510,15 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
   BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));
   if(r==="admin")reg.filter(g=>!g.uid).forEach(g=>{const c=m.filter(x=>x.carte===g.carte&&x.tel===g.tel).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)))[0];if(c){g.uid=c.id;fsMaj(`/registre/${g.id}`,{uid:c.id}).catch(()=>{});}});BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
-function ongletB(o){BU.o=o;BU.nouv=null;BU.repOk=0;PRS.ok=0;CS.ok=0;FI.ok=0;CO.ok=0;CO.c="";dessineBureau();}
+const ICO_B={ins:"lettre",mem:"compte",ad:"monnaie",pres:"agenda",cor:"coran",fin:"stock",grp:"kurel",com:"bulle",rep:"repetition",dr:"cadenas"};
+function ongletB(o){if(o!==BU.o)try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}BU.o=o;BU.nouv=null;BU.repOk=0;PRS.ok=0;CS.ok=0;FI.ok=0;CO.ok=0;CO.c="";dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
  const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["fin","Finance",dr("fin")],["grp","Cotisations",GRPS.some(g=>dr(g.d))],["com","Commissions",estBureau()],["rep","Répétition",dr("envoi")],["dr","Rôles",peut.droits(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
  z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
- <div class="chips" role="tablist">${ong.map(([k,t])=>`<button type="button" class="chip" role="tab" aria-pressed="${BU.o===k}" onclick="ongletB('${k}')">${t}${k==="ins"&&nIns?` <b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</div>
+ ${BU.o==="resume"?`<nav class="bu-grille" aria-label="Rubriques du bureau">${ong.filter(x=>x[0]!=="resume").map(([k,t])=>`<button type="button" class="bu-tu" onclick="ongletB('${k}')"><span class="bu-tui">${ico(ICO_B[k]||"grille",22)}</span><span>${t}</span>${k==="ins"&&nIns?`<b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</nav>`
+  :`<div class="row bu-sec"><button type="button" class="chip" onclick="ongletB('resume')">‹ Bureau</button><b>${(ong.find(x=>x[0]===BU.o)||["",""])[1]}</b></div>`}
  ${BU.nouv||(peut.ajout(r)&&(BU.o==="resume"||BU.o==="mem"))?blocAjout():""}
  <div id="bCorps">${BU.o==="com"?vueComs():BU.o==="fin"?vueFin():BU.o==="grp"?vueGrp():BU.o==="cor"?vueCoranB():BU.o==="pres"?vuePres():BU.o==="rep"?vueRepB():BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
 const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
