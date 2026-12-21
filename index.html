@@ -5544,7 +5544,18 @@ function vueIns(r){const L=BU.ins.filter(i=>i.statut==="nouvelle"),V=BU.ins.filt
 const msgBienvenue=n=>`Bienvenue au Dahira Jalibatoul Marahib, ${n.nom}.\nVotre carte de membre : ${n.carte}\nConnexion : https://maraxibdigital.com/#compte avec votre téléphone et ce numéro de carte.`;
 function blocAjout(){const n=BU.nouv;if(n)return `<div class="card bu-nv"><span class="pic">${ico("check",22)}</span><b>${esc(n.nom)}</b><small class="muted">${esc(n.carte)}${n.kurel?" · "+esc(nomsKurel(n.kurel)):""}</small>
  <div class="row" style="gap:8px"><a class="btn btn-or btn-p" href="${lienWa(n.tel)}?text=${encodeURIComponent(msgBienvenue(n))}" target="_blank" rel="noopener">${ico("bulle",16)} Envoyer sa carte</a><button class="btn btn-ligne btn-p" type="button" onclick="BU.nouv=null;dessineBureau();formCompte('nouveau')">${ico("userplus",16)} Un autre</button></div></div>`;
- return `<div class="stack" style="gap:8px"><button class="bu-add" type="button" onclick="formCompte('nouveau')">${ico("userplus",18)} Nouveau membre</button><div id="fc-nouveau"></div></div>`;}
+ return `<div class="stack" style="gap:8px"><button class="bu-add" type="button" onclick="formCompte('nouveau')">${ico("userplus",18)} Nouveau membre</button>${COMPTE&&COMPTE.r==="admin"?`<label class="btn btn-ligne btn-p" style="align-self:flex-start">${ico("dl",16)} Importer un lot de cartes<input type="file" hidden onchange="importLot(this)"></label>`:""}<div id="fc-nouveau"></div></div>`;}
+/* Lot de cartes préparé par le Secrétariat (fichier .json) : chaque membre avec téléphone entre au registre ; les cartes déjà présentes sont gardées telles quelles */
+function importLot(inp){const f=inp.files[0];inp.value="";if(!f||!COMPTE||COMPTE.r!=="admin")return;const rd=new FileReader();
+ rd.onload=async()=>{let L=[];try{L=JSON.parse(rd.result).membres||[];}catch(e){}if(!Array.isArray(L)||!L.length){toast("Fichier de lot non reconnu");return;}
+  let a=0,d=0,s=0;toast("Import en cours…");
+  for(const m of L){const tel=telNorm(m.tel),carte=carteNorm(m.carte),nom=String(m.nom||"").trim().slice(0,80);
+   if(!nom||tel.length<11||!carte){s++;continue;}if(BU.reg.some(x=>x.carte===carte)){d++;continue;}
+   const o={nom,tel,carte,role:"membre",genre:/^f/i.test(m.genre||"")?"Féminin":/^m/i.test(m.genre||"")?"Masculin":"",commission:String(m.commission||"").slice(0,80),profession:String(m.profession||"").slice(0,80)};
+   if(typeof m.photo==="string"&&m.photo.length<=200000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.photo))o.photo=m.photo;
+   try{await fsSet(`/registre/${carte}_${tel}`,o);BU.reg.push(o);a++;}catch(e){s++;}}
+  toast(`${a} ajouté${a>1?"s":""} au registre`+(d?` · ${d} déjà présent${d>1?"s":""}`:"")+(s?` · ${s} sans téléphone ou refusé${s>1?"s":""}`:""));await chargeBureau();};
+ rd.readAsText(f);}
 const nomsKurel=k=>KURELS.filter(z=>String(k||"").split(/[ ,]+/).includes(z.k)).map(z=>z.n).join(" · ");
 function procCarte(){let mx=0;BU.reg.concat(BU.m).forEach(x=>{const k=String(x.carte||"").match(/(\d{1,4})$/);if(k)mx=Math.max(mx,+k[1]);});return "JMTP-2026-"+String(mx+1).padStart(4,"0");}
 const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6px" onsubmit="creerCompte(event,'${id}')" novalidate>
