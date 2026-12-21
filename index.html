@@ -2363,6 +2363,21 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 @keyframes ixVille{to{opacity:1;letter-spacing:7px;padding-left:7px}}
 @keyframes ixSort{to{opacity:0;transform:scale(1.12);filter:blur(10px)}}
 @media (prefers-reduced-motion:reduce){.ix *,.ix{animation:none!important}.ix-logo,.ix-nom span,.ix-ville,.ix-halo{opacity:1!important;transform:none!important;filter:none!important}.ix-motif{opacity:.16!important;transform:translate(-50%,-50%)!important}}
+
+.qb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px 20px!important}
+.qb-h{width:100%;display:flex;align-items:center;justify-content:space-between}
+.qb-b{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(243,210,122,.45);background:rgba(243,210,122,.08);color:#F3D27A;font:600 .8rem/1 var(--f-ui,Poppins,sans-serif);cursor:pointer}
+.qb-b.on{background:#D9A940;color:#0A2E2C;border-color:#D9A940}
+.qb-svg{width:min(78vw,280px);height:auto;display:block;margin:6px auto 2px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.qb-svg text{font:600 15px var(--f-ui,Poppins,sans-serif);fill:rgba(245,248,246,.75)}
+.qb-svg .qb-n{fill:#F3D27A;font-weight:700;font-size:17px}
+.qb-tel{opacity:0;transition:opacity .3s}.qb-b.on~svg .qb-tel,.qb:has(.qb-b.on) .qb-tel{opacity:1}
+.qb-v{display:flex;flex-direction:column;align-items:center;gap:2px}
+.qb-v b{font:700 2.4rem/1 var(--f-ui,Poppins,sans-serif);color:#F5F8F6;letter-spacing:-.5px}
+.qb-v span{font-size:.86rem;color:var(--doux,#A9B8B3)}
+.qb-ok{margin:6px 0 0;padding:6px 14px;border-radius:99px;background:rgba(243,210,122,.16);color:#F3D27A;font-weight:600;font-size:.85rem}
+.qb-face .qb-kb circle{animation:qbPouls 1.2s ease-in-out infinite}
+@keyframes qbPouls{50%{r:30}}
 </style>
 
 <style id="design-2027">
@@ -4030,6 +4045,45 @@ if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.Lo
 /* site et iPhone : depuis la notification (lien ?prie=… ou message du service worker) */
 if(!estNatif()){try{const q=new URLSearchParams(location.search),p=q.get("prie"),d=q.get("j");if(p&&d){history.replaceState(null,"",location.pathname+(location.hash||"#horaires"));setTimeout(()=>versSuivi(p,d,q.get("ok")==="1"),1800);}}catch(e){}
  try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const x=e.data||{};if(x.suivi&&x.d)versSuivi(x.suivi,x.d,!!x.ok);});}catch(e){}}
+
+/* Qibla premium (21/12) : cadran gradué, Kaaba au bout de l'aiguille, boussole du téléphone. Aperçu : ?qibla=nouveau */
+function qiblaKm(){const r=Math.PI/180,la1=14.7547*r,lo1=-17.3906*r,la2=21.4225*r,lo2=39.8262*r,a=Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2;return Math.round(6371*2*Math.asin(Math.sqrt(a))/10)*10;}
+const DIR16=["nord","nord-nord-est","nord-est","est-nord-est","est","est-sud-est","sud-est","sud-sud-est","sud","sud-sud-ouest","sud-ouest","ouest-sud-ouest","ouest","ouest-nord-ouest","nord-ouest","nord-nord-ouest"];
+const KAABA_SVG=`<g class="qb-kb"><circle r="24" fill="url(#qbG)"/><path d="M-15 -6L0 -13L15 -6L0 1Z" fill="#3a3a3a"/><path d="M-15 -6L0 1L0 19L-15 12Z" fill="#101010"/><path d="M0 1L15 -6L15 12L0 19Z" fill="#1e1e1e"/><path d="M-15 -2.2L0 4.8L15 -2.2" fill="none" stroke="#E9C46A" stroke-width="2.4"/><path d="M5.5 6.6L10.5 4.3L10.5 12L5.5 14.3Z" fill="#D9A940"/></g>`;
+function qbPos(q,R){const a=(q-90)*Math.PI/180;return [150+R*Math.cos(a),150+R*Math.sin(a)];}
+function carteQibla(q){
+ let t="";for(let d=0;d<360;d+=5){const M=d%30===0,[x1,y1]=qbPos(d,128),[x2,y2]=qbPos(d,M?114:121);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${M?"#E9C46A":"rgba(233,196,106,.45)"}" stroke-width="${M?2:1}" stroke-linecap="round"/>`;}
+ const L=[["N",0],["E",90],["S",180],["O",270]].map(([c,d])=>{const [x,y]=qbPos(d,100);return `<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" class="${c==="N"?"qb-n":"qb-c"}">${c}</text>`;}).join("");
+ let st="";for(let k=0;k<16;k++){const a=Math.PI*k/8,rr=k%2?13:20;st+=(k?"L":"M")+(150+rr*Math.cos(a)).toFixed(1)+" "+(150+rr*Math.sin(a)).toFixed(1);}
+ const [kx,ky]=qbPos(q,78),[ax,ay]=qbPos(q,58);
+ return `<div class="card qb"><div class="qb-h"><span class="eyebrow">Qibla</span><button class="qb-b" type="button" id="qbB" onclick="qbBoussole(this)">${ico("boussole",16)} Boussole</button></div>
+ <svg class="qb-svg" viewBox="0 0 300 300" role="img" aria-label="La Qibla est à ${Math.round(q)} degrés du nord">
+  <defs><radialGradient id="qbF" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#1D5A55"/><stop offset="1" stop-color="#0A2E2C"/></radialGradient>
+  <radialGradient id="qbG"><stop offset="0" stop-color="rgba(243,210,122,.55)"/><stop offset="1" stop-color="rgba(243,210,122,0)"/></radialGradient>
+  <linearGradient id="qbA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(233,196,106,.1)"/><stop offset="1" stop-color="#F3D27A"/></linearGradient></defs>
+  <circle cx="150" cy="150" r="140" fill="url(#qbF)" stroke="rgba(243,210,122,.55)" stroke-width="1.5"/>
+  <circle cx="150" cy="150" r="133" fill="none" stroke="rgba(243,210,122,.18)"/>
+  <g id="qbD" style="transform-origin:150px 150px;transition:transform .25s linear">${t}${L}
+   <path d="${st}Z" fill="none" stroke="rgba(243,210,122,.5)" stroke-width="1.2"/>
+   <line x1="150" y1="150" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#E9C46A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="150" cy="150" r="5" fill="#F3D27A"/>
+  <path class="qb-tel" d="M150 4l7 12h-14z" fill="#F5F8F6"/>
+  <g id="qbK" transform="translate(${kx.toFixed(1)} ${ky.toFixed(1)})">${KAABA_SVG}</g>
+ </svg>
+ <div class="qb-v"><b>${Math.round(q)}°</b><span>${DIR16[Math.round(q/22.5)%16]} · ${qiblaKm().toLocaleString("fr-FR")} km</span></div>
+ <p class="qb-ok" id="qbOk" hidden>Vous êtes face à la Qibla</p></div>`;}
+let qbH=null,qbVu=false;
+function qbMaj(h){const q=qiblaDeg(),D=document.getElementById("qbD"),K=document.getElementById("qbK"),O=document.getElementById("qbOk");if(!D||!K){qbStop();return;}
+ D.style.transform=`rotate(${-h}deg)`;const [x,y]=qbPos(q-h,78);K.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+ const e=Math.abs(((q-h)%360+540)%360-180),ok=e<4;if(O)O.hidden=!ok;document.querySelector(".qb")?.classList.toggle("qb-face",ok);if(ok&&!qbVu){qbVu=true;try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}}if(!ok)qbVu=false;}
+function qbEv(e){let h=null;if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==="number")h=360-e.alpha;if(h!==null)qbMaj(h);}
+function qbStop(){removeEventListener("deviceorientationabsolute",qbEv,true);removeEventListener("deviceorientation",qbEv,true);qbH=null;}
+function qbBoussole(b){if(qbH){qbStop();b.classList.remove("on");const D=document.getElementById("qbD");if(D)D.style.transform="";ici();return;}
+ const go=()=>{qbH=1;b.classList.add("on");if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",qbEv,true);else addEventListener("deviceorientation",qbEv,true);toast("Tenez le téléphone à plat");};
+ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){DeviceOrientationEvent.requestPermission().then(r=>r==="granted"?go():toast("Boussole non autorisée")).catch(()=>toast("Boussole indisponible"));}
+ else if(typeof DeviceOrientationEvent!=="undefined")go();else toast("Boussole indisponible sur ce téléphone");}
+addEventListener("hashchange",qbStop);
 PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"Horaires de prière",HORAIRES.periode,`<img class="ic-tete" src="assets/icones/homme_priere.webp" alt="">`)}
  <div class="wrap"><div class="grille grille-2" style="margin-top:6px">${blocPriere("sans-marge")}
  <div class="card stack centre"><span class="eyebrow">La vidéo de la semaine</span>
@@ -4037,10 +4091,10 @@ PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"H
   <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)">Télécharger la vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)">Télécharger l'affiche</button></div>
   </div></div>
  <div class="section">${carteSuivi()}</div>
- <div class="section"><div class="card stack centre"><span class="eyebrow">Qibla</span>
+ <div class="section">${/[?&]qibla=nouveau\b/.test(location.search)?carteQibla(q):`<div class="card stack centre"><span class="eyebrow">Qibla</span>
   <div class="qibla" role="img" aria-label="La Qibla est à ${Math.round(q)} degrés du nord"><span class="n">N</span><span class="aig" style="transform:rotate(${q}deg)"></span></div>
   <p style="font-size:1.5rem;font-weight:700">${Math.round(q)}° <span class="muted" style="font-size:.9rem;font-weight:400">depuis le nord</span></p>
-  <p class="note" style="max-width:40ch">Depuis Pikine : est-nord-est.</p></div></div>
+  <p class="note" style="max-width:40ch">Depuis Pikine : est-nord-est.</p></div>`}</div>
  </div>${pied()}`;};
 
 /* Téere Xam-xam yi : les livres de science, en bibliothèque. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
