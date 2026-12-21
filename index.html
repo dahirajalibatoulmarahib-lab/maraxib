@@ -2509,13 +2509,13 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
  <span class="i-trait"></span>
  <svg class="i-cercle" viewBox="0 0 200 200"><rect x="3" y="3" width="194" height="194" rx="54"/></svg>
  <div class="i-logo"><img src="assets/icons/icon-512.png" alt=""></div>
- <div class="i-nom"><b id="iNom" aria-label="MaraXib Digital"></b><small id="iVille">TOUBA PIKINE</small></div>
+ <div class="i-nom"><b id="iNom" aria-label="MaraXib Digital"></b><small id="iVille"></small></div>
 </div></div>
 <header class="top">
   <div class="wrap">
     <span class="top-g"><button class="ico top-ret" type="button" id="btnRetour" aria-label="Retour" onclick="retourApp()" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><a class="brand" href="#accueil" aria-label="Accueil MaraXib Digital">
       <span class="pastille"><img src="assets/logo_dahira.png" alt=""></span>
-      <span><b>MaraXib Digital</b><small>TOUBA PIKINE</small></span>
+      <span><b>MaraXib Digital</b></span>
     </a></span>
     <nav class="nav-haut" aria-label="Navigation principale" id="navHaut"></nav>
     <span class="top-ico"><button class="ico" type="button" id="btnAide" aria-label="Aide" onclick="ouvreAide()" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".5" fill="currentColor"/></svg></button><a class="ico" href="#cherche" aria-label="Rechercher" id="btnCherche"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></a><a class="ico" href="#compte" aria-label="Se connecter" id="btnCompte"></a><a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a></span>
@@ -6945,7 +6945,7 @@ function intro2(){
   const I=document.createElement("div");I.className="ix";I.setAttribute("aria-hidden","true");
   I.innerHTML=`<svg class="ix-motif" viewBox="0 0 640 640"><defs><pattern id="ixP" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#F3D27A" stroke-width="1">${etoile(40,40,30)}${etoile(0,0,30)}${etoile(80,0,30)}${etoile(0,80,30)}${etoile(80,80,30)}<circle cx="40" cy="40" r="9"/></g></pattern></defs><rect width="640" height="640" fill="url(#ixP)"/></svg><div class="ix-voile"></div>
    <div class="ix-c"><div class="ix-lg"><span class="ix-halo"></span><span class="ix-anneau"></span><div class="ix-logo"><img src="assets/icons/icon-512.png" alt=""></div></div>
-   <div class="ix-nom">${L(NOM)}<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">&nbsp;</span><b class="ix-d">${L(D)}</b></div><div class="ix-ville">TOUBA PIKINE</div></div>`;
+   <div class="ix-nom">${L(NOM)}<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">&nbsp;</span><b class="ix-d">${L(D)}</b></div></div>`;
   document.body.appendChild(I);document.body.classList.add("verrou");
   let fini=false;
   const fin=()=>{if(fini)return;fini=true;I.classList.add("sort");document.body.classList.remove("verrou");
