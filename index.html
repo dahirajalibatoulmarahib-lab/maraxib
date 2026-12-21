@@ -2372,7 +2372,7 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .cg-g .ligne .mid small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cg-ar{font-family:"Scheherazade New","Amiri",serif;font-size:1.15rem;direction:rtl}
 .cg-vide{padding:26px 10px;text-align:center;color:var(--doux)}
-@media (max-width:360px){.top-ico .ico{width:38px;height:38px}}
+@media (max-width:380px){.top-ico{gap:4px}.top-ico .ico{width:36px;height:36px}}
 </style>
 <style id="aide-2027">
 #btnAide[hidden]{display:none}
@@ -3049,6 +3049,8 @@ function blocDuJour(){const j=jourJ(),x=XA.semaine[j],[n,a]=JOUR[(jourAn()-1)%JO
  return `<section class="dj" aria-labelledby="djT"><div class="ac-h"><h2 id="djT">Aujourd'hui</h2><span class="dj-d">${JOURS_FR[d.getUTCDay()]} ${d.getUTCDate()===1?"1er":d.getUTCDate()} ${MOIS_L[d.getUTCMonth()]}</span></div><div class="dj-liste">
  ${nr?ligneJ("#nafila-"+nr,"assets/histoire/souhaibou.webp","Nafila de cette nuit",`Ramadan · ${ordN(nr)} nuit · ${NAFILA.nuits[nr-1].rk} rakas`,"50% 14%"):""}
  ${ligneJ("#nafila-jour-"+j,"assets/histoire/souhaibou.webp","Nafila du jour",`${JOURS_FR[j]} · ${x.jour.rk?x.jour.rk+" rakas · ":""}${esc(x.jour.q.toLowerCase())}`,"50% 14%")}
+ ${(()=>{let L=[];try{L=listeLs();if(!L.length)L=xasPdfTri().map((p,k)=>({...p,k}));}catch(e){}const X=L.length?L[jourAn()%L.length]:null;return X?ligneJ("#xpdf-"+X.k,"assets/kaggu/st_badge.jpg","Xassida du jour",`${esc(X.t)} · ${X.son?"PDF et son":"PDF"}`):"";})()}
+ ${ligneJ("#wird-mahfouz","assets/icones/main_chapelet.webp","Wird du jour","Wird Mahfouz")}
  ${ligneJ("#verset-du-jour","assets/icones/coran_chapelet.webp","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`)}
  ${r?ligneJ("#beuyit-du-jour","assets/kaggu/st_badge.jpg","Beuyit du jour",`${esc(r.x.t)} · beuyit ${r.b+1}`):""}
  ${w?ligneJ("#parole-du-jour","assets/histoire/cif_portrait.webp","Parole du jour","Mame Cheikh Ibrahima Fall","50% 18%"):""}
