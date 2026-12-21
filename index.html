@@ -3772,14 +3772,15 @@ function pageGDL(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k
   <p class="gd-src">Sources : ${l.src.map(([b,i])=>`<a href="#jang-${b}-${i}">${esc(GD.livres[b])}, leçon ${i}</a>`).join(" · ")}</p>
   <div class="gd-nav"><button type="button" class="${f?"on":""}" onclick="luGD('${k}',${n},this)">${f?"✓ Leçon lue":"Marquer comme lue"}</button></div>
   <div class="gd-nav">${n>1?`<a href="#lecons-${k}-${n-1}">← Leçon ${n-1}</a>`:`<a href="#lecons-${k}">Sommaire</a>`}${n<L.length?`<a class="gd-suiv" href="#lecons-${k}-${n+1}">Leçon ${n+1} →</a>`:`<a class="gd-suiv" href="#lecons-${k}">Sommaire</a>`}</div></div>${pied()}`;}
-/* Les farata : parcours pas à pas (la purification, puis la prière), à partir des Leçons (Tazawwud, Jawharu Nafis). Une leçon, puis un petit test ; la leçon suivante s'ouvre quand le test est réussi. */
+/* Les farata : parcours pas à pas (la purification, puis la prière), à partir des Leçons (Tazawwud, Jawharu Nafis). Une leçon, puis un petit test ; la leçon suivante s'ouvre quand le test est réussi (sauf pour l'administrateur, qui passe librement pour contrôler). */
 const FT_K=["purification","priere"];
 const FT=JSON.parse(localStorage.getItem("farata")||"{}");
 const ftSauve=()=>localStorage.setItem("farata",JSON.stringify(FT));
 const ftOk=(k,n)=>!!FT[k+"-"+n];
 const ftNb=k=>((GD&&GD.lecons[k])||[]).filter((_,i)=>ftOk(k,i+1)).length;
 const ftSuiv=k=>{const L=(GD&&GD.lecons[k])||[];for(let i=0;i<L.length;i++)if(!ftOk(k,i+1))return i+1;return 0;};
-const ftOuvert=(k,n)=>n>=1;
+const ftAdmin=()=>!!COMPTE&&COMPTE.r==="admin";
+const ftOuvert=(k,n)=>n===1||ftOk(k,n)||ftOk(k,n-1)||ftAdmin();
 PAGES.farata=()=>{if(!GD)return gdCharge();
  const tot=FT_K.reduce((a,k)=>a+(GD.lecons[k]||[]).length,0),fa=FT_K.reduce((a,k)=>a+ftNb(k),0);
  return `${entete("t-mos","Jàng · apprendre",`Farata<small class="ft-tr">Les obligations · ${fa} / ${tot} ✓</small>`,"","","#dahira")}
@@ -3801,7 +3802,7 @@ function ftFr(l){const plus=[];let h="";
  return h+(plus.length?`<details class="gc-plus"><summary>En savoir plus</summary><ul class="gd-pts">${plus.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:"");}
 function ftCorps(k,n,l){const w=FT_WO[k+"-"+n];if(FT_LG!=="wo")return ftFr(l);
  if(!w)return `<p class="ft-pas">Pas encore en wolof pour cette leçon.</p>`+ftFr(l);
- return `<div lang="wo">${(w.f||[]).map(([t,L])=>ftTuiles(t,L.map(x=>[x]))).join("")}${w.p?`<ol class="ft-ph">${w.p.map(x=>`<li>${ftMc(x)}</li>`).join("")}</ol>`:""}</div><p class="ft-src">Tasawudus Sixaar · wolof</p>`;}
+ return `<div lang="wo">${(w.f||[]).map(([t,L])=>ftTuiles(t,L.map(x=>[x]))).join("")}${w.p?`<ol class="ft-ph">${w.p.map(x=>`<li>${ftMc(x)}</li>`).join("")}</ol>`:""}</div><p class="ft-src">Tasawudus Sixaar · wolof</p><div class="ft-sous" lang="fr"><p class="ft-sl">Français</p><p class="ft-r1">${ftMc(l.r)}</p>${ftFr(l)}</div>`;}
 const ftChoix=()=>`<div class="ft-lg" role="group" aria-label="Langue">${[["fr","FR"],["wo","WO"]].map(([c,t])=>`<button type="button" class="${FT_LG===c?"on":""}" aria-pressed="${FT_LG===c}" onclick="ftLg('${c}')">${t}</button>`).join("")}</div>`;
 function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return PAGES.farata();
  if(!ftOuvert(k,n))n=ftSuiv(k)||1;const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;
@@ -3809,9 +3810,8 @@ function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k)
  <div class="wrap etroit"><div class="ft-haut"><div class="gd-prog" aria-label="Leçon ${n} sur ${L.length}"><i style="width:${Math.round(n*100/L.length)}%"></i></div>${ftChoix()}</div>
   <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
   ${ftCorps(k,n,l)}</article>
-  <a class="ft-go" href="#farata-${k}-${n}-test">${ftOk(k,n)?"✓ Refaire le test":"Faire le test"}</a>
-  ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null;
-   return `<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${sk?`<a class="sv" href="#farata-${sk[0]}-${sk[1]}">${sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"} →</a>`:`<a class="sv" href="#farata">Farata →</a>`}</nav>`;})()}
+  ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null,ok=ftOk(k,n),lib=ok||ftAdmin(),nom=sk?(sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"):"Farata";
+   return `${lib?`<a class="ft-go" href="#farata-${k}-${n}-test">${ok?"✓ Refaire le test":"Faire le test"}</a>`:""}<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${lib?`<a class="sv" href="${sk?`#farata-${sk[0]}-${sk[1]}`:"#farata"}">${nom} →</a>`:`<a class="sv" href="#farata-${k}-${n}-test">Test → ${sk?nom:"fin"}</a>`}</nav>`;})()}
  </div>${pied()}`;}
 let FTQ=null;
 function ftQuestions(k,n){const l=GD.lecons[k][n-1],autre=FT_K.find(x=>x!==k),nm=x=>sansAcc(x).replace(/[^a-z0-9]/g,"");
@@ -3840,8 +3840,8 @@ function ftRep(i,j,b){if(!FTQ||FTQ.r[i]!=null)return;const q=FTQ.Q[i];FTQ.r[i]=j
  if(FTQ.r.filter(x=>x!=null).length<FTQ.Q.length)return;
  const N=FTQ.Q.length,nb=FTQ.r.filter(Boolean).length,ok=N>=3?nb>=N-1:nb===N,{k,n}=FTQ,L=GD.lecons[k];
  if(ok){FT[k+"-"+n]={d:new Date().toISOString().slice(0,10)};ftSauve();}
- const h=n<L.length?`#farata-${k}-${n+1}`:"#farata";
- $("#ftRes").innerHTML=`<div class="lr-glass ft-res${ok?" ok":""}"><b>${ok?"✓ Réussi":"Encore un effort"}</b><small>${nb} / ${N}</small><a class="btn btn-or" href="${h}">${n<L.length?"Leçon suivante →":"Retour aux farata"}</a>${ok?"":`<a class="ft-go" href="#farata-${k}-${n}">Relire la leçon</a>`}</div>`;
+ const fj=FT_K.indexOf(k),sk=n<L.length?[k,n+1]:fj<FT_K.length-1?[FT_K[fj+1],1]:null,h=sk?`#farata-${sk[0]}-${sk[1]}`:"#farata",nom=sk?(sk[0]===k?"Leçon suivante":FT_WT[sk[0]]+" · leçon 1"):"Retour aux farata";
+ $("#ftRes").innerHTML=`<div class="lr-glass ft-res${ok?" ok":""}"><b>${ok?"✓ Réussi":"Encore un effort"}</b><small>${nb} / ${N}</small>${ok||ftAdmin()?`<a class="btn btn-or" href="${h}">${nom} →</a>`:""}${ok?"":`<a class="btn btn-or" href="#farata-${k}-${n}">Relire la leçon</a><a class="ft-go" href="#farata-${k}-${n}-test" onclick="setTimeout(ici,0)">Refaire le test</a>`}</div>`;
  $("#ftRes").scrollIntoView({behavior:"smooth",block:"center"});}
 const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 2">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}<span>Étape ${n} sur 2 · ${t}</span></div>`;
 PAGES.wird=()=>PAGES["mes-wirds"]();
@@ -6876,7 +6876,7 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 .ft-lg{display:flex;gap:4px;padding:4px;margin:4px 0 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(243,210,122,.35)}.ft-lg button{flex:1;padding:9px 0;border:0;border-radius:999px;background:none;color:inherit;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.ft-lg button.on{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38}
 .ft-r1{margin:16px 0 14px;font-size:1.18rem;line-height:1.45;font-weight:600;color:var(--perle,#fff)}
 .ft-bloc{margin:0 0 16px}.ft-bt{display:block;margin:0 0 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}.ft-ts{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ft-t{border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(243,210,122,.28)}.ft-t summary,.ft-s{display:flex;align-items:center;gap:12px;padding:12px 14px;list-style:none;cursor:pointer}.ft-s{cursor:default}.ft-t summary::-webkit-details-marker{display:none}.ft-t i{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-style:normal;font-weight:700;font-size:.85rem}.ft-t b{flex:1;font-size:1.02rem;line-height:1.3}.ft-t summary::after{content:"+";flex:none;color:var(--or);font-weight:700}.ft-t details[open] summary::after{content:"−"}.ft-t p{margin:0;padding:0 14px 12px 54px;font-size:.92rem;opacity:.85}
-.ft-gros li{font-size:1.08rem;line-height:1.5}.ft-pas{margin:0 0 12px;font-size:.85rem;opacity:.75}.ft-src{margin:6px 0 0;font-size:.75rem;opacity:.6}
+.ft-gros li{font-size:1.08rem;line-height:1.5}.ft-pas{margin:0 0 12px;font-size:.85rem;opacity:.75}.ft-src{margin:6px 0 0;font-size:.75rem;opacity:.6}.ft-sous{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem}.ft-sous .ft-r1{font-size:1rem}.ft-sl{margin:0 0 8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 .ft-haut{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.ft-haut .gd-prog{flex:1;margin:0}
 .ft-wt{display:flex;flex-direction:column;line-height:1.05}.ft-wt small{font-size:.5em;font-weight:500;opacity:.8;letter-spacing:.01em;margin-top:4px}
 .ft-tr{display:block;font-size:.5em;font-weight:500;opacity:.75;margin-top:4px;letter-spacing:0}
