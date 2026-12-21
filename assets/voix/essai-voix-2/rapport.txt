@@ -1,0 +1,3 @@
+cle: absente
+francais-multi: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Neither authorization header nor xi-api-key received, please provide one.","status":"needs_authorization","request_id":"2c30ab45f65bcb3abfb62cdd4fa3fcdd"}}
+wolof-v3: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Neither authorization header nor xi-api-key received, please provide one.","status":"needs_authorization","request_id":"d222477297ec41f2b07ab059138bc425"}}
