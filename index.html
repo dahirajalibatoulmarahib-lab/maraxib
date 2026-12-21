@@ -3950,7 +3950,7 @@ function versSuivi(p,d,ok){if(ok){if(SUIVI_P.includes(p)&&/^\d{4}-\d\d-\d\d$/.te
  const aff=()=>{const c=document.getElementById("suiviP");if(c){c.outerHTML=carteSuivi();const n=document.getElementById("suiviP");if(n)n.scrollIntoView({block:"center"});}if(!ok)demandeSuivi(p,d);};
  if(location.hash==="#horaires")aff();else{location.hash="#horaires";setTimeout(aff,500);}}
 /* réponse depuis la notification (Oui / Pas encore / toucher), même si l'application était fermée */
-if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(L&&L.addListener)L.addListener("localNotificationActionPerformed",ev=>{const n=ev&&ev.notification,x=n&&n.extra;if(!x||!x.p||!x.d)return;
+if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(L&&L.addListener)L.addListener("localNotificationActionPerformed",ev=>{const n=ev&&ev.notification,x=n&&n.extra;if(x&&typeof x.lien==="string"&&/^#[a-z-]+$/.test(x.lien)){location.hash=x.lien;return;}if(!x||!x.p||!x.d)return;
  if(ev.actionId==="non")return;setTimeout(()=>versSuivi(x.p,x.d,ev.actionId==="oui"),ev.actionId==="oui"?0:900);});}catch(e){}}
 /* site et iPhone : depuis la notification (lien ?prie=… ou message du service worker) */
 if(!estNatif()){try{const q=new URLSearchParams(location.search),p=q.get("prie"),d=q.get("j");if(p&&d){history.replaceState(null,"",location.pathname+(location.hash||"#horaires"));setTimeout(()=>versSuivi(p,d,q.get("ok")==="1"),1800);}}catch(e){}
@@ -5777,14 +5777,26 @@ function vueAd(r){const M=moisListe(),mo=BU.mois,A=BU.ad.filter(a=>a.mois===mo),
  <div class="bu-stats" style="margin-top:10px"><div class="bu-stat"><b>${A.filter(a=>a.statut==="valide").length}</b><small>validés</small></div><div class="bu-stat"><b>${A.filter(a=>a.statut==="declare").length}</b><small>à vérifier</small></div><div class="bu-stat"><b>${sans.length}</b><small>sans envoi</small></div></div>
  <div class="fine" style="margin-top:12px">${A.sort((a,b)=>(a.statut===b.statut?0:a.statut==="declare"?-1:1)).map(a=>`<div class="ligne bu-l"><span class="mid"><b>${esc(a.nom||"")}</b><small>${esc(a.moyen||"")} · ${a.le?dateFr(Date.parse(a.le)):""}</small></span>
   ${a.statut==="valide"?`<small class="bu-ok">✓ Validé</small>`:peut.adG(r)?`<button class="btn btn-or btn-p" type="button" onclick="valideAd('${a.id}')">Valider</button>`:`<small class="muted">À vérifier</small>`}</div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucun envoi déclaré pour ce mois.</p>`}</div>
- ${sans.length?`<details class="det" style="margin-top:12px"><summary>Pas encore d'envoi (${sans.length})</summary><div class="fine" style="margin-top:8px">${sans.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}</small></span>${r!=="moral"&&x.tel?`<a class="btn btn-ligne btn-p" href="${lienWa(x.tel)}" target="_blank" rel="noopener">Rappeler</a>`:""}</div>`).join("")}</div></details>`:""}`;}
-async function valideAd(id){try{await fsMaj("/adiya/"+id,{statut:"valide",valPar:COMPTE.uid,valLe:new Date().toISOString()});const a=BU.ad.find(x=>x.id===id);if(a)a.statut="valide";toast("Adiya validé");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+ ${sans.length?`<details class="det" style="margin-top:12px"><summary>Pas encore d'envoi (${sans.length})</summary>
+  ${r!=="moral"?`<button class="btn btn-doux btn-p" type="button" style="margin-top:8px" onclick="copierRappelAd('${mo}')">${ico("bulle",15)} Copier le rappel pour le groupe</button>`:""}
+  <div class="fine" style="margin-top:8px">${sans.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}</small></span>${r!=="moral"&&x.tel?`<a class="btn btn-ligne btn-p" href="${lienWa(x.tel)}?text=${encodeURIComponent(texteRappelAd(mo,x.nom))}" target="_blank" rel="noopener">Rappeler</a>`:""}${peut.adG(r)?`<button class="btn btn-doux btn-p" type="button" onclick="recuMainAd('${x.id}','${mo}')">Reçu</button>`:""}</div>`).join("")}</div></details>`:""}`;}
+const moisTxt=mo=>{const [a,m]=String(mo).split("-");return cap(MOIS_L[+m-1])+" "+a;};
+const texteRappelAd=(mo,nom)=>`Assalamou aleykoum${nom?" "+String(nom).split(" ")[0]:""}, petit rappel : l'adiya de ${moisTxt(mo)} (${ADIYA.montant}) est à envoyer à ${ADIYA.nom} par Wave ou Orange Money au ${ADIYA.tel}. Barakallahou fik.\nDahira Jalibatoul Marahib Touba Pikine`;
+function copierRappelAd(mo){const t=texteRappelAd(mo,"");try{navigator.clipboard.writeText(t).then(()=>toast("Rappel copié : collez-le dans le groupe WhatsApp"),()=>toast(t));}catch(e){toast(t);}}
+/* Adiya reçu en main (espèces) : la Finance l'enregistre directement comme validé */
+async function recuMainAd(uid,mo){const m=BU.m.find(x=>x.id===uid);if(!m||!confirm("Adiya de "+moisTxt(mo)+" reçu de "+m.nom+" ?"))return;
+ const o={uid,nom:m.nom||"",tel:m.tel||"",mois:mo,moyen:"Espèces",statut:"valide",le:new Date().toISOString(),valPar:COMPTE.uid,valNom:COMPTE.n||"",valLe:new Date().toISOString()};
+ try{await tokFb();await fsSet(`/adiya/${uid}_${mo}`,o);BU.ad.push({id:uid+"_"+mo,...o});toast("Adiya enregistré · reçu dans son compte");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+async function valideAd(id){try{await fsMaj("/adiya/"+id,{statut:"valide",valPar:COMPTE.uid,valNom:COMPTE.n||"",valLe:new Date().toISOString()});const a=BU.ad.find(x=>x.id===id);if(a)a.statut="valide";toast("Adiya validé");dessineBureau();}catch(e){toast(msgFs(e.message));}}
 
 /* Adiya du membre connecté : la déclaration part au bureau, la commission finance la valide */
 async function declareAdiya(mois,moyen,nom){if(!COMPTE||!COMPTE.rt)return false;try{await tokFb();
   await fsSet(`/adiya/${COMPTE.uid}_${mois}`,{uid:COMPTE.uid,nom:COMPTE.n||nom,tel:COMPTE.tel||"",mois,moyen,statut:"declare",le:new Date().toISOString()});return true;}catch(e){return false;}}
 async function chargeMesAdiyas(){const e=$("#mesAd");if(!e||!COMPTE)return;try{await tokFb();const L=await fsQuery("adiya","uid",COMPTE.uid),M=moisListe();
-  e.innerHTML=`<span class="eyebrow">Mes adiyas</span><div class="fine">${M.map(m=>{const a=L.find(x=>x.mois===m.c);return `<div class="ligne bu-l"><span class="mid"><b>${m.t}</b></span>${a?a.statut==="valide"?`<small class="bu-ok">✓ Reçu par la commission</small>`:`<small class="muted">Envoyé · en vérification</small>`:`<small class="muted">—</small>`}</div>`;}).join("")}</div>`;}catch(x){e.innerHTML="";}}
+  window.MES_AD=L;let nv=0;L.forEach(x=>{if(x.mois&&!AD[x.mois]){AD[x.mois]={moyen:x.moyen||"",le:String(x.le||"").slice(0,10)};nv=1;}});if(nv){sauveAD();if(location.hash==="#adiya")return ici();}e.innerHTML=`<span class="eyebrow">Mes adiyas</span><div class="fine">${M.map(m=>{const a=L.find(x=>x.mois===m.c);return a&&a.statut==="valide"?`<button type="button" class="ligne bu-l fi-recu" onclick="voirRecuAd('${a.id}')"><span class="mid"><b>${m.t}</b><small class="bu-ok">✓ Reçu par la commission</small></span><small class="bu-r">Reçu ›</small></button>`:`<div class="ligne bu-l"><span class="mid"><b>${m.t}</b></span>${a?`<small class="muted">Envoyé · en vérification</small>`:`<small class="muted">—</small>`}</div>`;}).join("")}</div>`;}catch(x){e.innerHTML="";}}
+function voirRecuAd(id){const a=(window.MES_AD||[]).find(x=>x.id===id);if(!a)return;const d=String(a.valLe||a.le||"");
+ modale("Reçu",`<div class="fi-recu-c"><img src="assets/logo_maraxib_blanc.png" alt="" width="60"><b>Dahira Jalibatoul Marahib</b><small>Reçu d'adiya n° ${esc(String(a.mois).replace("-",""))}-${esc(String(COMPTE.c||"").slice(-4))}</small><b class="fi-recu-m">${ADIYA.montant}</b><b>Adiya de ${moisTxt(a.mois)}</b>
+  <div class="fi-recu-l"><span>Membre</span><b>${esc(a.nom||COMPTE.n||"")}</b>${COMPTE.c?`<span>Carte</span><b>${esc(COMPTE.c)}</b>`:""}<span>Moyen</span><b>${esc(a.moyen||"")}</b><span>Validé le</span><b>${d?fmtJ(d.slice(0,10))+" "+d.slice(0,4):""}</b>${a.valNom?`<span>Par</span><b>${esc(a.valNom)}</b>`:""}</div></div>`);}
 
 /* Titres des rubriques de l'accueil : médaillon, titre, accès à la rubrique */
 const FOND_BADGE="";
@@ -6163,11 +6175,11 @@ function moisListe(){const n=new Date(),out=[];for(let k=0;k<6;k++){const d=new 
 function copierNum(){const t=ADIYA.tel.replace(/\s/g,"");try{navigator.clipboard.writeText(t).then(()=>toast("Numéro copié : "+ADIYA.tel),()=>toast("Numéro : "+ADIYA.tel));}catch(e){toast("Numéro : "+ADIYA.tel);}}
 function prevenirAD(ev){ev.preventDefault();const nm=$("#adNom").value.trim();if(!nm){toast("Écrivez votre prénom et nom");return;}
  const m=$("#adMois"),mo=$("#adMoyen").value,mt=m.options[m.selectedIndex].text;
- AD[m.value]={moyen:mo,le:cleJour(Date.now())};AD.nom=nm;sauveAD();declareAdiya(m.value,mo,nm).then(ok=>{if(ok)chargeMesAdiyas();});
+ AD[m.value]={moyen:mo,le:cleJour(Date.now())};AD.nom=nm;sauveAD();try{const P=plugLN();if(estNatif()&&P)P.cancel({notifications:[{id:idRappelAd(m.value,0)},{id:idRappelAd(m.value,1)}]}).catch(()=>{});}catch(e){}declareAdiya(m.value,mo,nm).then(ok=>{if(ok)chargeMesAdiyas();});
  const txt=`Assalamou aleykoum ${ADIYA.nom}, je viens d'envoyer mon adiya de ${mt} (${ADIYA.montant}) par ${mo}.\nPrénom et nom : ${nm}\nDahira Jalibatoul Marahib Touba Pikine`;
  window.open("https://wa.me/"+ADIYA.wa+"?text="+encodeURIComponent(txt),"_blank","noopener");route();}
 function blocAdiyaAccueil(){const c=moisListe()[0];
- return `<a class="card acc-prog" href="#adiya"><span class="pic">${ico("monnaie",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Adiya mensuel</small><b>${AD[c.c]?"✓ "+c.t+" : envoyé":ADIYA.montant+" pour "+c.t}</b></span><img src="assets/paiement/wave.png" alt="Wave" width="26" height="26" style="border-radius:7px"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="26" height="26" style="border-radius:7px">${chev()}</a>`;}
+ return `<a class="card acc-prog" href="#adiya"><span class="pic">${ico("monnaie",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Adiya mensuel</small><b>${AD[c.c]?"✓ "+c.t+" : envoyé":new Date().getUTCDate()>=25?"⏰ Fin du mois : adiya de "+c.t:ADIYA.montant+" pour "+c.t}</b></span><img src="assets/paiement/wave.png" alt="Wave" width="26" height="26" style="border-radius:7px"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="26" height="26" style="border-radius:7px">${chev()}</a>`;}
 PAGES.adiya=()=>{const L=moisListe(),c=L[0],an=new Date().getUTCFullYear();
  return `${entete("t-dim","Commission finance","Adiya mensuel","L'adiya mensuel est obligatoire pour chaque membre : 1 000 F par mois, envoyés à la commission finance par Wave ou Orange Money.")}
  <div class="wrap stack" style="gap:16px">
@@ -6783,7 +6795,11 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
    if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}
    if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}
   if(jr.length)await L.schedule({notifications:jr});
+  if(COMPTE||AD.nom){const ra=[],n0=new Date();for(let k=0;k<2;k++){const y=n0.getUTCFullYear(),m=n0.getUTCMonth()+k,d=new Date(Date.UTC(y,m,1)),cle=moisCle(d.getUTCFullYear(),d.getUTCMonth());if(AD[cle])continue;
+    const fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();[25,fin].forEach((j,i)=>{const at=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),j,19,0);if(at>now+3e4)ra.push({id:idRappelAd(cle,i),title:"Adiya de "+moisTxt(cle),body:ADIYA.montant+" à envoyer à "+ADIYA.nom+" (Wave ou Orange Money)",channelId:"rappels",...ic,extra:{lien:"#adiya"},schedule:{at:new Date(at),allowWhileIdle:true}});});}
+   if(ra.length)await L.schedule({notifications:ra});}
  }catch(e){if(demande)toast("Les rappels n'ont pas pu être programmés");}}
+const idRappelAd=(cle,i)=>5000+(+cle.slice(5,7))*10+i;
 /* au premier lancement de l'application : demander une seule fois l'autorisation des notifications */
 /* à chaque ouverture : si les notifications ne sont pas autorisées, le demander tout de suite ; sur Android hors appli, proposer l'appli (une fois par jour) */
 var APK_URL="https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk";

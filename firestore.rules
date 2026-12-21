@@ -133,7 +133,12 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'nom', 'tel', 'mois', 'moyen', 'statut', 'le'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.statut == 'declare'
-        && texte(request.resource.data.nom, 80) && texte(request.resource.data.moyen, 20);
+        && texte(request.resource.data.nom, 80) && texte(request.resource.data.moyen, 20)
+        // Adiya reçu en main (espèces) : la Finance l'enregistre déjà validé pour le membre.
+        || (a('adiyaV') && id == request.resource.data.uid + '_' + request.resource.data.mois
+          && request.resource.data.keys().hasOnly(['uid', 'nom', 'tel', 'mois', 'moyen', 'statut', 'le', 'valPar', 'valNom', 'valLe'])
+          && request.resource.data.statut == 'valide' && request.resource.data.valPar == request.auth.uid
+          && texte(request.resource.data.nom, 80) && texte(request.resource.data.moyen, 20));
       allow update: if a('adiyaV')
         || (estMembre() && resource.data.uid == request.auth.uid && resource.data.statut == 'declare'
             && request.resource.data.uid == request.auth.uid && request.resource.data.statut == 'declare'
