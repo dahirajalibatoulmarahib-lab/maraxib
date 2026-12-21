@@ -4695,8 +4695,7 @@ document.addEventListener("touchmove",e=>{if(e.touches.length!==2||!ztD0)return;
 document.addEventListener("touchend",e=>{if(e.touches.length<2)ztD0=0;});
 function zoomPdf(d){const Z=$("#rpZoom");if(Z)zoomZ(Z,d?(Z._s||1)*(d>0?1.3:1/1.3):1);}
 /* Barre de lecture des textes (Coran, xassidas, wird, livres, articles, farata) : Aa ouvre − / + et le fond clair ou sombre */
-const LEC_ESSAI=(()=>{try{return localStorage.getItem("djm-essai-lec")==="1";}catch(e){return false;}})();
-PAGES["essai-lecture"]=()=>{try{localStorage.setItem("djm-essai-lec","1");}catch(e){}location.replace("#sourate-36");setTimeout(()=>location.reload(),50);return "";};
+const LEC_ESSAI=true;
 ICONS.soleil='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>';
 let LEC_O=false;
 function ztVal(){return +(getComputedStyle(document.documentElement).getPropertyValue("--zt")||1)||1;}
