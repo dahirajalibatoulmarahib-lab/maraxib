@@ -2358,6 +2358,12 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .lec-clair .bk-lec{border-top-color:#E6E1D3}
 .lec-clair .bk-papier .bk-txt .lst-jn{background:#F2F7F5}
 .lec-clair .bk-papier .bk-txt .rg-jn{background:#FBF1D9;color:#3D3412}
+/* partager un verset ou un beuyit en image */
+.jb-v,#xasCorps .bayt-x{position:relative}
+.vx-p{position:absolute;top:14px;right:0;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(245,248,246,.8);display:grid;place-items:center;cursor:pointer;padding:0}
+.vx-p:active{transform:scale(.92)}
+.papier .vx-p,#xasCorps.ar-seul .vx-p{display:none}
+.lec-clair .vx-p{border-color:rgba(29,43,41,.15);background:none;color:#5A7672}
 /* le texte suit le zoom de lecture */
 #juzV,.jb,.bk-papier,.lire-c,.ft-carte{zoom:var(--zt,1)}
 </style>
@@ -4223,7 +4229,7 @@ async function afficheSourate(n){
   const V=CORAN.s[n-1],F=TRAD&&TRAD.s?TRAD.s[n-1]:null;
   setTimeout(()=>{if(cibleVerset){const v=blocDe(cibleVerset);cibleVerset=0;if(v){v.scrollIntoView({block:"center"});v.classList.add("actif");}}},50);
   const BW=blocsW(n,1,V.length,F,true);
-  el.innerHTML=teteM(n)+(n!==9?basmalaW():"")+(BW!==null?BW:V.map((t,i)=>`<div class="verset jb-v" id="a${i+1}" role="button" tabindex="0" aria-label="Écouter le verset ${i+1}" onclick="lireVerset(${n},${i+1})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i+1})"><span class="jb-n">${i+1}</span>${arV(n,i+1,t)}${F&&F[i]?`<p class="trad-c jb-fr"${arSeulC?" hidden":""}>${esc(F[i])}</p>`:""}</div>`).join(""));
+  el.innerHTML=teteM(n)+(n!==9?basmalaW():"")+(BW!==null?BW:V.map((t,i)=>`<div class="verset jb-v" id="a${i+1}" role="button" tabindex="0" aria-label="Écouter le verset ${i+1}" onclick="lireVerset(${n},${i+1})" onkeydown="if(event.key==='Enter')lireVerset(${n},${i+1})"><span class="jb-n">${i+1}</span><button type="button" class="vx-p" aria-label="Partager en image" onclick="event.stopPropagation();partageV(${n},${i+1})">${ico("partage",16)}</button>${arV(n,i+1,t)}${F&&F[i]?`<p class="trad-c jb-fr"${arSeulC?" hidden":""}>${esc(F[i])}</p>`:""}</div>`).join(""));
   if(BW!==null){const nb=nbW(n),eb=document.querySelector(".tete-sour .eyebrow");if(eb)eb.textContent=eb.textContent.replace(/\d+ versets/,nb+" versets");}
   el.classList.toggle("papier",arSeulC);
 }
@@ -4376,7 +4382,7 @@ function pageXassida(id,pi){const x=KHASSAIDES.find(k=>k.id===id);if(!x)return P
   <p class="note centre" style="margin-top:22px">Texte arabe, transcription et traduction : Khassida Dataset (licence MIT).</p></div>${pied()}`;}
 async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
  try{const d=XCACHE[n]||(XCACHE[n]=await (await fetch("assets/xassidas/"+n+".json")).json());if(!$("#xasCorps"))return;
-  e.innerHTML=(d.m?`<p class="note centre" style="margin:0 0 4px">Mètre : ${esc(d.m)}</p>`:"")+d.b.map((b,i)=>`<div class="card bayt-x" id="b${i+1}"><span class="bn">${i+1}</span>
+  e.innerHTML=(d.m?`<p class="note centre" style="margin:0 0 4px">Mètre : ${esc(d.m)}</p>`:"")+d.b.map((b,i)=>`<div class="card bayt-x" id="b${i+1}"><span class="bn">${i+1}</span><button type="button" class="vx-p" aria-label="Partager en image" onclick="event.stopPropagation();partageB(${n},${i})">${ico("partage",16)}</button>
    <div class="bayt-ar" lang="ar" dir="rtl">${b.a.map(h=>hemiX(h)).join("")}</div>
    <div class="bayt-tr">${b.tr.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${b.fr?`<p class="bayt-fr">${esc(b.fr)}</p>`:""}</div>`).join("");if(arSeul)setTimeout(ajusteBaytsX,30);
   if(cibleBayt){const v=document.getElementById("b"+cibleBayt);cibleBayt=0;if(v)setTimeout(()=>{v.scrollIntoView({block:"center"});v.classList.add("actif");},60);}}
