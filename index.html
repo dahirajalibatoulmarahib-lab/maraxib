@@ -6943,7 +6943,7 @@ function intro2(){
   const etoile=(x,y,r)=>{let d="";for(let k=0;k<16;k++){const a=Math.PI*k/8,rr=k%2?r*.62:r;d+=(k?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+" "+(y+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}Z"/>`;};
   const NOM="MaraXib",D="Digital";let k=0;const L=t=>[...t].map(c=>`<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">${c}</span>`).join("");
   const I=document.createElement("div");I.className="ix";I.setAttribute("aria-hidden","true");
-  I.innerHTML=`<svg class="ix-motif" viewBox="0 0 400 400"><defs><pattern id="ixP" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#F3D27A" stroke-width="1">${etoile(40,40,30)}${etoile(0,0,30)}${etoile(80,0,30)}${etoile(0,80,30)}${etoile(80,80,30)}<circle cx="40" cy="40" r="9"/></g></pattern></defs><rect width="400" height="400" fill="url(#ixP)"/></svg><div class="ix-voile"></div>
+  I.innerHTML=`<svg class="ix-motif" viewBox="0 0 640 640"><defs><pattern id="ixP" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#F3D27A" stroke-width="1">${etoile(40,40,30)}${etoile(0,0,30)}${etoile(80,0,30)}${etoile(0,80,30)}${etoile(80,80,30)}<circle cx="40" cy="40" r="9"/></g></pattern></defs><rect width="640" height="640" fill="url(#ixP)"/></svg><div class="ix-voile"></div>
    <div class="ix-c"><div class="ix-lg"><span class="ix-halo"></span><span class="ix-anneau"></span><div class="ix-logo"><img src="assets/icons/icon-512.png" alt=""></div></div>
    <div class="ix-nom">${L(NOM)}<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">&nbsp;</span><b class="ix-d">${L(D)}</b></div><div class="ix-ville">TOUBA PIKINE</div></div>`;
   document.body.appendChild(I);document.body.classList.add("verrou");
