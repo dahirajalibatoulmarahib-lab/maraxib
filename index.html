@@ -2860,7 +2860,7 @@ function motG(m){qG=m;const i=$("#qG");if(i)i.value=m;chercheG();}
 async function chercheG(){const box=$("#resG");if(!box)return;const q=qG.trim(),Q=nG(q),QA=sansHar(q.replace(/[^\u0600-\u06ff\s]/g,"")).trim();
  if(Q.length<2&&QA.length<2){box.innerHTML=`<div class="chips" style="margin-top:16px">${["Wird","Jalibatoul","Yâ-Sîn","Farata","Ziar","Prière","Ablution"].map(m=>`<button class="chip" type="button" onclick="motG('${m}')">${m}</button>`).join("")}</div>`;return;}
  const I=await idxG();if(qG.trim()!==q)return;const mots=Q.split(" ").filter(Boolean);
- const ok=it=>QA.length>=2&&it.ka?it.ka.includes(QA):mots.length&&mots.every(w=>it.k.includes(w)),sc=it=>(it.k.startsWith(mots[0]||"")?0:1)+it.t.length/200;
+ const Q2=Q.replace(/ /g,""),ok=it=>QA.length>=2&&it.ka?it.ka.includes(QA):mots.length&&(mots.every(w=>it.k.includes(w))||(Q2.length>2&&it.k.replace(/ /g,"").includes(Q2))),sc=it=>(it.k.startsWith(mots[0]||"")?0:1)+it.t.length/200;
  const G={};I.filter(ok).sort((a,b)=>sc(a)-sc(b)).forEach(it=>{(G[it.g]=G[it.g]||[]).push(it);});
  let h=Object.keys(G).map(g=>`<section class="cg-g"><h2>${g}</h2><div class="fine">${G[g].slice(0,8).map(it=>ligneP(it.i,esc(it.t),esc(it.s),`href="${it.h}"`)).join("")}</div></section>`).join("");
  const R=await regG();if(R.length&&qG.trim()===q){const m=R.filter(r=>nG((r.nom||"")+" "+(r.carte||"")).includes(Q)).slice(0,8);if(m.length)h+=`<section class="cg-g"><h2>Membres</h2><div class="fine">${m.map(r=>ligneP("compte",esc(r.nom||""),esc(r.carte||""),'href="#bureau"')).join("")}</div></section>`;}
