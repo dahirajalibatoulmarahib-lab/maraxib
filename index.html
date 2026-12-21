@@ -2364,6 +2364,11 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .vx-p:active{transform:scale(.92)}
 .papier .vx-p,#xasCorps.ar-seul .vx-p{display:none}
 .lec-clair .vx-p{border-color:rgba(29,43,41,.15);background:none;color:#5A7672}
+.pc-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc-c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;min-height:150px}
+.pc-c .st-ring{margin-bottom:auto}
+.pc-c b{font-size:1.6rem;line-height:1.1;color:#fff}.pc-c b small{font-size:.9rem;color:var(--doux);font-weight:500}
+.pc-c>small{font-size:.8rem;color:var(--doux);line-height:1.35}
 .hl-b.on{border-color:rgba(127,214,192,.6);color:#7FD6C0}
 /* le texte suit le zoom de lecture */
 #juzV,.jb,.bk-papier,.lire-c,.ft-carte{zoom:var(--zt,1)}
@@ -2840,6 +2845,42 @@ async function chargeFav(){const e=$("#favL");if(!e||!FAV.length)return;const ou
  }catch(err){}}
  if($("#favL"))$("#favL").innerHTML=out.join("")||`<p class="muted centre">Vos favoris n'ont pas pu être chargés.</p>`;}
 
+/* ===== Écouter le texte (lecture à voix haute du français par le téléphone) ===== */
+let LEC_VOIX=false;
+function lecVoixStop(){LEC_VOIX=false;try{speechSynthesis.cancel();}catch(e){}}
+function lecLit(){if(!("speechSynthesis" in window)){toast("La lecture à voix haute n'est pas possible ici");return;}
+ if(LEC_VOIX){lecVoixStop();majLecB();return;}
+ const z=$("#app").querySelector(ZT_SEL);if(!z)return;const c=z.cloneNode(true);
+ c.querySelectorAll('[lang="ar"],[dir="rtl"],.ar,.jb-ar,.bayt-ar,.jb-tr,.bayt-tr,.jb-n,.bn,button,.vx-p,script,style,figure,svg,audio').forEach(e=>e.remove());
+ const t=(c.innerText||c.textContent||"").replace(/\s+/g," ").trim();if(!t){toast("Rien à lire en français ici");return;}
+ const P=t.match(/[^.!?;:»]+[.!?;:»]*/g)||[t],V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)),vx=V.find(v=>/fr-FR/i.test(v.lang))||V[0];
+ lecVoixStop();LEC_VOIX=true;let i=0;const suite=()=>{if(!LEC_VOIX)return;if(i>=P.length){LEC_VOIX=false;majLecB();return;}const u=new SpeechSynthesisUtterance(P[i++].trim());u.lang="fr-FR";if(vx)u.voice=vx;u.rate=.95;u.onend=suite;u.onerror=()=>{LEC_VOIX=false;majLecB();};speechSynthesis.speak(u);};
+ suite();majLecB();}
+addEventListener("hashchange",lecVoixStop);
+/* ===== Xassidas apprises et Mon parcours ===== */
+let APPRIS=[];try{APPRIS=JSON.parse(localStorage.getItem("djm-appris")||"[]");}catch(e){}
+const appBtn=id=>`<button class="btn btn-ligne hl-b${APPRIS.includes(id)?" on":""}" type="button" onclick="appToggle('${id}',this)">${ico(APPRIS.includes(id)?"check":"etoile",16)} ${APPRIS.includes(id)?"Apprise":"Je l'ai apprise"}</button>`;
+function appToggle(id,b){const i=APPRIS.indexOf(id);if(i<0){APPRIS.unshift(id);toast("Bravo, qu'Allah l'accepte");}else APPRIS.splice(i,1);try{localStorage.setItem("djm-appris",JSON.stringify(APPRIS));}catch(e){}if(b)b.outerHTML=appBtn(id);}
+PAGES.parcours=()=>{if(!GD){fetch("assets/guide/guide.json").then(r=>r.json()).then(d=>{GD=d;if(location.hash==="#parcours")ici();}).catch(()=>{});}
+ const S=lireSuivi(),a=aujUTC();let pt=0,ph=0;for(let i=0;i<30;i++){const d=S.j[cleJour(a-i*864e5)]||{};Object.values(d).forEach(v=>{pt++;if(v&&v.a)ph++;});}
+ const E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).length,tl=nbLecons(),fk=["purification","priere"],fd=GD?fk.reduce((x,k)=>x+ftNb(k),0):0,ft=GD?fk.reduce((x,k)=>x+((GD.lecons[k]||[]).length),0):0,
+  gl=Object.keys(GD_LU).length,bk=Object.keys(JNF).filter(k=>JNF[k]).length,perles=Object.values(W.jours||{}).reduce((x,v)=>x+(+v||0),0),ax=APPRIS.length;
+ const T=(h,ic,v,lib,p)=>`<a class="pc-c" href="${h}">${anneau(p,ic)}<b>${v}</b><small>${lib}</small></a>`;
+ return `${entete("t-mos",COMPTE?esc(COMPTE.n||"Mon compte"):"Mon suivi","Mon parcours","","",COMPTE?"#compte":"#accueil")}
+ <div class="wrap etroit stack" style="gap:16px">
+  <div class="pc-g">
+   ${T("#horaires","horloge",`${pt}<small> / 150</small>`,`prières notées · 30 jours${pt?` · ${ph} à l'heure`:""}`,pt/150*100)}
+   ${T("#lire","livre",`${nl}<small>${tl?" / "+tl:""}</small>`,"Apprendre à lire",tl?nl/tl*100:0)}
+   ${T("#farata","livre",`${fd}<small>${ft?" / "+ft:""}</small>`,"Farata",ft?fd/ft*100:0)}
+   ${T("#lecons","livre",String(gl),"leçons lues",gl?100:0)}
+   ${T("#jang","livre",String(bk),"leçons des livres",bk?100:0)}
+   ${T("#les-xassidas","xassidas",String(ax),`xassida${ax>1?"s":""} apprise${ax>1?"s":""}`,ax?100:0)}
+   ${T("#chapelet","chapelet",perles.toLocaleString("fr-FR"),"perles au chapelet",perles?100:0)}
+   ${T("#hors-ligne","dl",String(Object.keys(HL).length),"gardés hors ligne",Object.keys(HL).length?100:0)}
+  </div>
+  ${ax?`<section class="cg-g"><h2>Xassidas apprises</h2><div class="fine">${APPRIS.map(id=>{const x=KHASSAIDES.find(y=>y.id===id);return x?ligneP("xassidas",esc(x.t),"",`href="#xassida-${id}"`):"";}).join("")}</div></section>`:""}
+  <p class="note centre">Gardé sur ce téléphone.</p>
+ </div>${pied()}`;};
 /* ===== Hors ligne : garder une xassida (PDF, son, texte), un podcast ou le Coran sur le téléphone ===== */
 const HL_C="maraxib-hl";let HL={};try{HL=JSON.parse(localStorage.getItem("djm-hl")||"{}");}catch(e){}
 function hlSauve(){try{localStorage.setItem("djm-hl",JSON.stringify(HL));}catch(e){}}
@@ -2870,7 +2911,7 @@ async function hlTout(){for(const k of Object.keys(HL))await hlRetire(k);}
 /* ===== Recherche partout : rubriques, xassidas, Coran, sons, leçons, livres, articles, beuyits ; membres pour le bureau ===== */
 let qG="",IDX_G=null,REG_G=null;
 const nG=t=>sansAcc(String(t||"")).replace(/kh/g,"x").replace(/ou/g,"u").replace(/dj/g,"j").replace(/q/g,"k").replace(/([aeiu])\1+/g,"$1").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
-const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#zikrs","Zikrs recommandés","chapelet","Zikr"],["#chapelet","Chapelet","chapelet","Kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#farata","Farata","livre","Laab · Julli · purification · prière"],["#lecons","Leçons","livre",""],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","L'histoire du mouridisme","minaret",""],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
+const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#zikrs","Zikrs recommandés","chapelet","Zikr"],["#chapelet","Chapelet","chapelet","Kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#farata","Farata","livre","Laab · Julli · purification · prière"],["#lecons","Leçons","livre",""],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","L'histoire du mouridisme","minaret",""],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#parcours","Mon parcours","stats","Progrès · leçons finies"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
 async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.push({g,t,s:s||"",h,i,ar:ar||"",k:nG(t+" "+(s||"")),ka:ar?sansHar(ar):""});
  RUBR_G.forEach(([h,t,i,s])=>add("Rubriques",t,s,h,i));
  KHASSAIDES.forEach(x=>add("Xassidas",x.t,"Texte · "+x.nb+" beuyits","#xassida-"+x.id,"xassidas",x.a));
@@ -4406,7 +4447,7 @@ function pageXassida(id,pi){const x=KHASSAIDES.find(k=>k.id===id);if(!x)return P
  <div class="wrap etroit">${nav}<div class="row" id="modeX" role="group" aria-label="Mode de lecture" style="gap:6px;justify-content:center;margin-top:10px"><button class="chip" type="button" aria-pressed="${!arSeul}" onclick="modeXas(false)">Avec traduction</button><button class="chip" type="button" aria-pressed="${arSeul}" onclick="modeXas(true)">Arabe seul</button></div>
  <p class="note centre" style="margin:8px 0 0"><a class="lien-or" href="#signes-warsh">Comment lire les signes : voyelles, chadda, hamza…</a></p>
  ${pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#xpdf-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} ${(XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t))||{}).son?"PDF et son":"PDF"}</a></div>`:""}
- <div class="row" style="justify-content:center;margin-top:10px">${hlBtn("t"+x.id)}</div><div id="xasCorps" class="stack ${arSeul?"ar-seul":""}" style="gap:12px;margin-top:14px"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${bas}
+ <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px">${hlBtn("t"+x.id)}${appBtn(x.id)}</div><div id="xasCorps" class="stack ${arSeul?"ar-seul":""}" style="gap:12px;margin-top:14px"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${bas}
   <p class="note centre" style="margin-top:22px">Texte arabe, transcription et traduction : Khassida Dataset (licence MIT).</p></div>${pied()}`;}
 async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
  try{const d=XCACHE[n]||(XCACHE[n]=await (await fetch("assets/xassidas/"+n+".json")).json());if(!$("#xasCorps"))return;
@@ -4800,7 +4841,7 @@ function majLecB(){let b=$("#lecB");const z=LEC_ESSAI&&$("#app")&&$("#app").quer
  if(!z){if(b)b.hidden=true;return;}
  if(!b){b=document.createElement("div");b.id="lecB";b.setAttribute("role","group");b.setAttribute("aria-label","Lecture");document.body.appendChild(b);}
  b.hidden=false;b.classList.toggle("ouvert",LEC_O);
- b.innerHTML=LEC_O?`<button type="button" onclick="ztPas(-1)" aria-label="Texte plus petit">−</button><button type="button" class="lb-v" onclick="ztMet(1);majLecB()" aria-label="Taille normale">${Math.round(ztVal()*100)} %</button><button type="button" onclick="ztPas(1)" aria-label="Texte plus grand">+</button><button type="button" onclick="lecClair()" aria-label="${PREFS.lc?"Fond sombre":"Fond clair"}">${ico(PREFS.lc?"lune":"soleil",22)}</button><button type="button" class="lb-x" onclick="lecOuvre(false)" aria-label="Fermer">✕</button>`
+ b.innerHTML=LEC_O?`<button type="button" onclick="ztPas(-1)" aria-label="Texte plus petit">−</button><button type="button" class="lb-v" onclick="ztMet(1);majLecB()" aria-label="Taille normale">${Math.round(ztVal()*100)} %</button><button type="button" onclick="ztPas(1)" aria-label="Texte plus grand">+</button><button type="button" onclick="lecLit()" aria-label="${LEC_VOIX?"Arrêter la lecture":"Écouter le texte en français"}">${ico(LEC_VOIX?"pause":"son",22)}</button><button type="button" onclick="lecClair()" aria-label="${PREFS.lc?"Fond sombre":"Fond clair"}">${ico(PREFS.lc?"lune":"soleil",22)}</button><button type="button" class="lb-x" onclick="lecOuvre(false)" aria-label="Fermer">✕</button>`
   :`<button type="button" class="lb-aa" onclick="lecOuvre(true)" aria-label="Taille du texte et fond de lecture">Aa</button>`;
  lecPos();}
 function lecPos(){const b=$("#lecB");if(!b||b.hidden)return;let t=innerHeight;
@@ -6087,6 +6128,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
   ${ligneP("cloche","Notifications","Du jour · prières",'href="#notifications"')}
   ${ligneP("minaret","Notifications et Adhan","Son · prières · essai",'href="#adhan"')}
   ${ligneP("globe","Langue","",'onclick="langueP()"',"Français")}
+  ${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}
   ${ligneP("dl","Hors ligne","Gardé sur ce téléphone",'href="#hors-ligne"',Object.keys(HL).length?String(Object.keys(HL).length):"")}
   ${ligneP("stock","Stockage","Données gardées sur ce téléphone",'onclick="stockageP()"',koFr(tailleDonnees()))}
   ${ligneP("partage","Partager l'application","Envoyer le lien à un proche",'onclick="partageApp()"')}
@@ -6443,7 +6485,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
+  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
 {KURELS.forEach(x=>{const f=PAGES[x.k];PAGES[x.k]=()=>{if(accesKurel(x.k)){setTimeout(chargeReps,0);return f();}return pageKurelFerme(x.k);};});
