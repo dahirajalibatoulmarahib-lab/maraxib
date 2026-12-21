@@ -2329,6 +2329,10 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .env-sobre .ban-ill{display:none!important}
 
 .tk-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.tk-h h1{margin:0}.tk-h .ico{flex:none}
+
+.pg-c{position:fixed;top:calc(82px + env(safe-area-inset-top));left:16px;z-index:35;padding:5px 14px;border-radius:99px;background:rgba(12,40,38,.88);border:1px solid rgba(243,210,122,.5);color:#F3D27A;font:600 .82rem/1.2 var(--f-ui,Poppins,sans-serif);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
+.pg-c[hidden]{display:none}
+.recit .av:not(:has(img)){background:linear-gradient(145deg,#0F6A6D,#123B39)}
 </style>
 
 <style id="design-2027">
@@ -2493,6 +2497,7 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 <audio id="pod" preload="none"></audio>
 <audio id="recit" preload="none"></audio>
 <div class="mini" id="mini" hidden></div>
+<div class="pg-c" id="pgCompte" hidden aria-live="polite"></div>
 
 <script>
 /* (ancien bayit du jour en images : remplacé par Beuytü Bess bi, tiré des xassidas) */
@@ -4220,7 +4225,7 @@ const corpsEcouterX=()=>`<div class="choix-kaggu">
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drous"],["ecouter","Écouter"],["rep","Répétition"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap">${titreMod("Xassidas")}${ongletsMod(T,ongletX,"vaX")}</div></section>
   <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></a><div style="margin-top:12px">${carteRepLibre()}</div>`:`<span class="ban-ill"><img src="assets/modules/xassidas.svg" alt="" width="800" height="440"></span><div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
-const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `<div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
+const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `${repEcoute(true)}<div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p>`;};
 PAGES["al-quran"]=()=>{const T=[["lire","Lire"],["ecouter","Écouter"]];
@@ -4515,11 +4520,14 @@ async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
   if(cibleBayt){const v=document.getElementById("b"+cibleBayt);cibleBayt=0;if(v)setTimeout(()=>{v.scrollIntoView({block:"center"});v.classList.add("actif");},60);}}
  catch(err){e.innerHTML=`<p class="muted centre" style="padding:30px 0">Impossible de charger cette xassida pour le moment.</p>`;}}
 const porte=(href,img,icone,titre,sous,extra="",clic="")=>`<a class="porte-m" href="${href}" ${clic?`onclick="${clic}"`:""}><span class="tj-badge" aria-hidden="true">${FOND_BADGE}${icone.startsWith("assets/")?`<img class="tj-img" src="${icone}" alt="">`:`<span class="ic">${ico(icone,20)}</span>`}</span><span class="mid"><b>${titre}</b><small>${sous}</small></span>${extra}${chev()}</a>`;
-PAGES.medias=()=>`${entete("t-mos","MaraXib Digital","Médias","Les podcasts du Daara.")}
- <div class="wrap"><span class="ban-ill"><img src="assets/modules/medias.svg" alt="" width="800" height="440"></span><div class="choix-kaggu">
+/* Revue 21/12 : « Reprendre » la dernière écoute, et numéro de page des PDF */
+function repEcoute(qr){try{const o=JSON.parse(localStorage.getItem("djm-encours")||"null");if(!o||!LISTES[o.k]||/^rm_/.test(o.k)||!!LISTES[o.k].qr!==qr)return "";const L=LISTES[o.k],p=L.pistes[o.i];if(!p)return "";return `<div style="margin-bottom:14px">${barreL("#ecoute-"+o.k,"Reprendre · "+esc(L.titre),esc(p.t))}</div>`;}catch(e){return "";}}
+PAGES.medias=()=>`<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Médias</h1></div></section>
+ <div class="wrap" style="padding-top:18px">${repEcoute(false)}<div class="choix-kaggu">
   ${porte("#podcast","assets/medias/podcast.jpg","micro","Podcast","Les livres de Serigne Touba en wolof")}
-  ${porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour")}
- </div></div>${pied()}`;
+  ${porte("https://www.youtube.com/@maraxibdigital","assets/medias/direct.jpg","yt","Vidéos","Khutba du vendredi · Le Coran intégral")}
+  ${SONS_RAMADAN.length?porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour"):""}
+ </div></div></div>${pied()}`;
 PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
  <div class="wrap stack" style="gap:12px">${["tazawoudou"].map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · audio</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))} · ${esc(L.voix)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}
  <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
@@ -6891,6 +6899,7 @@ function retourApp(){if(fermeDessus())return;
  addEventListener("touchend",e=>{if(!suivi)return;suivi=false;const t=e.changedTouches[0],dx=(t.clientX-x0)*bord;cache();if(dx>=SEUIL)retourApp();},{passive:true});
  addEventListener("touchcancel",()=>{suivi=false;cache();},{passive:true});})();
 window.addEventListener("hashchange",route);
+{let pgT=0;const pgM=()=>{pgT=0;const L=document.querySelectorAll("#app img.rp-p"),e=document.getElementById("pgCompte");if(!e)return;if(L.length<2){e.hidden=true;return;}const m=innerHeight/2;let k=-1;L.forEach((im,i)=>{const r=im.getBoundingClientRect();if(r.height>40&&r.top<=m&&r.bottom>m)k=i;});if(k<0)return;e.textContent=(k+1)+" / "+L.length;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800);};addEventListener("scroll",()=>{if(!pgT)pgT=requestAnimationFrame(pgM);},{passive:true,capture:true});addEventListener("hashchange",()=>{const e=document.getElementById("pgCompte");if(e)e.hidden=true;});}
 {let yN=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-yN)<8)return;document.body.classList.toggle("nav-cache",y>yN&&y>140);yN=y;},{passive:true});addEventListener("hashchange",()=>{document.body.classList.remove("nav-cache");yN=0;});}
 chargePrefs();route();
 majRetour();
