@@ -258,7 +258,7 @@ body.avec-mini main{padding-bottom:180px}
 .lp-pro{background:rgba(236,196,98,.08);box-shadow:inset 3px 0 0 var(--or)}.lp-pro .lp-j b{color:var(--or)}
 .lp-tag{flex:none;color:#06393D!important;background:var(--or);border-radius:999px;padding:2px 9px;font-weight:600;font-size:.7rem!important}
 .lp-passes summary{cursor:pointer;color:var(--doux);font-size:.85rem;padding:6px 2px;list-style-position:inside}
-.plus-h{font-size:1.02rem;font-weight:600;margin:22px 4px 10px;color:var(--or2,#F3D27A)}.plus-h:first-child{margin-top:4px}
+.plus-h{font-size:1.02rem;font-weight:600;margin:22px 4px 10px;color:var(--or2,#F3D27A)}.plus-h:first-child{margin-top:4px}.plus-g .ligne:last-child:nth-child(odd){grid-column:1/-1}
 .fine{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
 .ligne{display:flex;align-items:center;gap:14px;padding:13px 16px;text-decoration:none;color:var(--perle);border-top:1px solid var(--ligne);min-height:62px}
 .ligne:first-child{border-top:none}
@@ -2825,7 +2825,7 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("dahira","Rejoindre le Dahira","#rejoindre")} ${barreL("#rejoindre","Adhésion","Je m'inscris au Dahira")}</div></div>
 </div>${pied(true)}`;
 
-PAGES.plus=()=>{const G=[["Pratique",[["#wird","chapelet","Zikr","Chapelet · zikrs recommandés"],["#horaires","horloge","Horaires et Qibla","Heures de prière"],["#programme","reveil","Mon programme","Rappels"],["#favoris","etoile","Mes favoris","Beuyits et versets"],["#recherche","loupe","Rechercher","Partout dans l'appli"]]],
+PAGES.plus=()=>{const G=[["Pratique",[["#wird","chapelet","Zikr","Chapelet · zikrs recommandés"],["#horaires","horloge","Horaires et Qibla","Heures de prière"],["#programme","reveil","Mon programme","Rappels"],["#favoris","etoile","Mes favoris","Beuyits et versets"]]],
  ["Moi",[["#compte","compte","Mon compte","Carte de membre"],["#parcours","stats","Mon parcours","Prières · leçons · xassidas"],["#statistiques","stats","Mes statistiques","Jour après jour"],["#notifications","cloche","Notifications","Du jour · prières"],["#parametres","reglages","Paramètres","Texte · affichage"]]],
  ["Dahira",[["#ziar","minaret","Grande Ziar 2026","26 décembre · Touba"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","Appel à la prière"]].concat(estBureau()?[["#bureau","cadenas","Espace bureau","Selon votre fonction"]]:[])]];
  return `${entete("t-mos","Toutes les rubriques","Plus","")}
@@ -3767,7 +3767,7 @@ const ftSauve=()=>localStorage.setItem("farata",JSON.stringify(FT));
 const ftOk=(k,n)=>!!FT[k+"-"+n];
 const ftNb=k=>((GD&&GD.lecons[k])||[]).filter((_,i)=>ftOk(k,i+1)).length;
 const ftSuiv=k=>{const L=(GD&&GD.lecons[k])||[];for(let i=0;i<L.length;i++)if(!ftOk(k,i+1))return i+1;return 0;};
-const ftOuvert=(k,n)=>n===1||ftOk(k,n)||ftOk(k,n-1);
+const ftOuvert=(k,n)=>n>=1;
 PAGES.farata=()=>{if(!GD)return gdCharge();
  const tot=FT_K.reduce((a,k)=>a+(GD.lecons[k]||[]).length,0),fa=FT_K.reduce((a,k)=>a+ftNb(k),0);
  return `${entete("t-mos","Jàng · apprendre",`Farata<small class="ft-tr">Les obligations · ${fa} / ${tot} ✓</small>`,"","","#dahira")}
@@ -3797,7 +3797,9 @@ function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k)
  <div class="wrap etroit"><div class="ft-haut"><div class="gd-prog" aria-label="Leçon ${n} sur ${L.length}"><i style="width:${Math.round(n*100/L.length)}%"></i></div>${ftChoix()}</div>
   <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
   ${ftCorps(k,n,l)}</article>
-  <a class="ft-go" href="#farata-${k}-${n}-test">${ftOk(k,n)?"✓ Refaire le test":"Faire le test"} →</a>
+  <a class="ft-go" href="#farata-${k}-${n}-test">${ftOk(k,n)?"✓ Refaire le test":"Faire le test"}</a>
+  ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null;
+   return `<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${sk?`<a class="sv" href="#farata-${sk[0]}-${sk[1]}">${sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"} →</a>`:`<a class="sv" href="#farata">Farata →</a>`}</nav>`;})()}
  </div>${pied()}`;}
 let FTQ=null;
 function ftQuestions(k,n){const l=GD.lecons[k][n-1],autre=FT_K.find(x=>x!==k),nm=x=>sansAcc(x).replace(/[^a-z0-9]/g,"");
@@ -3826,8 +3828,8 @@ function ftRep(i,j,b){if(!FTQ||FTQ.r[i]!=null)return;const q=FTQ.Q[i];FTQ.r[i]=j
  if(FTQ.r.filter(x=>x!=null).length<FTQ.Q.length)return;
  const N=FTQ.Q.length,nb=FTQ.r.filter(Boolean).length,ok=N>=3?nb>=N-1:nb===N,{k,n}=FTQ,L=GD.lecons[k];
  if(ok){FT[k+"-"+n]={d:new Date().toISOString().slice(0,10)};ftSauve();}
- const h=ok?(n<L.length?`#farata-${k}-${n+1}`:"#farata"):`#farata-${k}-${n}`;
- $("#ftRes").innerHTML=`<div class="lr-glass ft-res${ok?" ok":""}"><b>${ok?"✓ Réussi":"Encore un effort"}</b><small>${nb} / ${N}</small><a class="btn btn-or" href="${h}">${ok?(n<L.length?"Leçon suivante →":"Retour au parcours"):"Relire la leçon"}</a></div>`;
+ const h=n<L.length?`#farata-${k}-${n+1}`:"#farata";
+ $("#ftRes").innerHTML=`<div class="lr-glass ft-res${ok?" ok":""}"><b>${ok?"✓ Réussi":"Encore un effort"}</b><small>${nb} / ${N}</small><a class="btn btn-or" href="${h}">${n<L.length?"Leçon suivante →":"Retour aux farata"}</a>${ok?"":`<a class="ft-go" href="#farata-${k}-${n}">Relire la leçon</a>`}</div>`;
  $("#ftRes").scrollIntoView({behavior:"smooth",block:"center"});}
 const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 2">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}<span>Étape ${n} sur 2 · ${t}</span></div>`;
 PAGES.wird=()=>PAGES["mes-wirds"]();
@@ -6770,6 +6772,7 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 .ft-k{font-style:normal;color:var(--or);font-weight:700}
 .ft-ph{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px;counter-reset:ph}.ft-ph li{position:relative;padding:14px 14px 14px 52px;border-radius:18px;background:rgba(3,40,38,.45);font-size:1.12rem;line-height:1.5;counter-increment:ph}.ft-ph li::before{content:counter(ph);position:absolute;left:14px;top:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-weight:700;font-size:.85rem}
 .ft-carte .zc-bf{margin-top:12px}
+.ft-nav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 10px}.ft-nav a{flex:1;text-align:center;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}.ft-nav a.sv{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
 .ft-go{display:block;width:max-content;margin:18px auto 8px;padding:10px 22px;border-radius:999px;border:1px solid rgba(243,210,122,.55);color:var(--or);font-weight:600;font-size:.92rem;text-decoration:none}
 .ft-q{padding:16px;display:flex;flex-direction:column;gap:12px}.ft-q>b{font-size:1rem;line-height:1.35}.ft-rs{display:flex;flex-direction:column;gap:8px}.ft-r{text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:.93rem;line-height:1.35;cursor:pointer}.ft-r.bon{border-color:#5FD08A;background:rgba(95,208,138,.18)}.ft-r.faux{border-color:#E86A6A;background:rgba(232,106,106,.16)}.ft-r:disabled{cursor:default}
 .ft-res{padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.ft-res b{font-size:1.2rem}.ft-res.ok b{color:var(--or)}

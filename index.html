@@ -258,6 +258,7 @@ body.avec-mini main{padding-bottom:180px}
 .lp-pro{background:rgba(236,196,98,.08);box-shadow:inset 3px 0 0 var(--or)}.lp-pro .lp-j b{color:var(--or)}
 .lp-tag{flex:none;color:#06393D!important;background:var(--or);border-radius:999px;padding:2px 9px;font-weight:600;font-size:.7rem!important}
 .lp-passes summary{cursor:pointer;color:var(--doux);font-size:.85rem;padding:6px 2px;list-style-position:inside}
+.plus-h{font-size:1.02rem;font-weight:600;margin:22px 4px 10px;color:var(--or2,#F3D27A)}.plus-h:first-child{margin-top:4px}.plus-g .ligne:last-child:nth-child(odd){grid-column:1/-1}
 .fine{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
 .ligne{display:flex;align-items:center;gap:14px;padding:13px 16px;text-decoration:none;color:var(--perle);border-top:1px solid var(--ligne);min-height:62px}
 .ligne:first-child{border-top:none}
@@ -2824,8 +2825,11 @@ PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap section" style="padding-top:34px"><div class="bloc-j">${titreJour("dahira","Rejoindre le Dahira","#rejoindre")} ${barreL("#rejoindre","Adhésion","Je m'inscris au Dahira")}</div></div>
 </div>${pied(true)}`;
 
-PAGES.plus=()=>`${entete("t-mos","Toutes les rubriques","Plus","")}
- <div class="wrap"><div class="fine plus-g">${[["#ziar","minaret","Grande Ziar 2026","26 décembre · Touba"],["#coran","coran","Le Coran","114 sourates · 30 juz"],["#ecouter","casque","Écouter","Coran · kurels · rajas"],["#xassidas","xassidas","Xassidas","Écrits de Serigne Touba"],["#lecons","livre","Leçons","Purification · prière"],["#jang","tablette","Apprendre","Jawharu · Tazawwud"],["#lettre","lettre","Jawâbu Soxna Penda Diop","13 recommandations"],["#wird-mahfouz","wirdm","Wird Mahfouz","Khafif · Kamil · Khaatim"],["#wird","chapelet","Wird","Chapelet"],["#nouveautes","nouveau","Nouveautés","Dernière mise à jour"],["#recherche","loupe","Rechercher un beuyit","Par mot ou à la voix"],["#favoris","etoile","Mes favoris","Beuyits et versets"],["#programme","reveil","Mon programme","Rappels"],["#statistiques","stats","Mes statistiques","Jour après jour"],["#notifications","cloche","Notifications","Du jour · prières"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","Appel à la prière"],["#horaires","horloge","Horaires et Qibla","Heures de prière"],["#podcast","micro","Podcast","Tazawoudou Sikhar en wolof"],["#ecouter-kurel","kurel","Kurels du Daara","Kurel 1 et Kurel 2"],["#repetition","repetition","Répétition","PDF et son"],["#dahira","dahira","Notre Dahira","Missions · commissions"],["#compte","compte","Mon compte","Carte de membre"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["#parametres","reglages","Paramètres","Texte · affichage"]].map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;
+PAGES.plus=()=>{const G=[["Pratique",[["#wird","chapelet","Zikr","Chapelet · zikrs recommandés"],["#horaires","horloge","Horaires et Qibla","Heures de prière"],["#programme","reveil","Mon programme","Rappels"],["#favoris","etoile","Mes favoris","Beuyits et versets"]]],
+ ["Moi",[["#compte","compte","Mon compte","Carte de membre"],["#parcours","stats","Mon parcours","Prières · leçons · xassidas"],["#statistiques","stats","Mes statistiques","Jour après jour"],["#notifications","cloche","Notifications","Du jour · prières"],["#parametres","reglages","Paramètres","Texte · affichage"]]],
+ ["Dahira",[["#ziar","minaret","Grande Ziar 2026","26 décembre · Touba"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","Appel à la prière"]].concat(estBureau()?[["#bureau","cadenas","Espace bureau","Selon votre fonction"]]:[])]];
+ return `${entete("t-mos","Toutes les rubriques","Plus","")}
+ <div class="wrap">${G.map(([g,L])=>`<h2 class="plus-h">${g}</h2><div class="fine plus-g">${L.map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div>`).join("")}</div>${pied()}`;};
 
 
 /* ===== Favoris (beuyits et versets) ===== */
@@ -3136,7 +3140,7 @@ function blocDuJour(){const j=jourJ(),x=XA.semaine[j],[n,a]=JOUR[(jourAn()-1)%JO
  ${ligneJ("#verset-du-jour","assets/icones/coran_chapelet.webp","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`)}
  ${r?ligneJ("#beuyit-du-jour","assets/kaggu/st_badge.jpg","Beuyit du jour",`${esc(r.x.t)} · beuyit ${r.b+1}`):""}
  ${w?ligneJ("#parole-du-jour","assets/histoire/cif_portrait.webp","Parole du jour","Mame Cheikh Ibrahima Fall","50% 18%"):""}
- ${ligneJ("#lettre","assets/icones/femme_priere.webp","Recommandation du jour",`Aux femmes · ${k+1} / 13 · Jawâbu Soxna Penda Diop`)}
+ ${(()=>{try{const {id,k:n}=leconDuJour(),T=livreLec(id);setTimeout(chargeJangu,0);return ligneJ("#lecon-du-jour","assets/pictos/lecon.svg","Leçon du jour",`${esc(T.fr)} · leçon ${n}`);}catch(e){return "";}})()}
  </div></section>`;}
 
 /* ===== Identité visuelle 2026 : tous les visuels reprennent la structure des visuels « Nafila du jour »
@@ -3999,11 +4003,7 @@ function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
 /* Accueil : « Nouveautés », une seule rangée de petits cadres qu'on fait glisser de côté.
    Chaque nouveauté de l'application s'ajoute ici (en tête de liste), jamais en grand sur l'accueil. */
 const NOUV_ACC=[
- {h:"#wird-mahfouz",img:"assets/wird/titre_or.png",wm:1,tag:"Chaque jour",t:"Wird Mahfouz",s:""},
- {h:"#lire",ar:"ا ب ت",t:"Apprendre à lire",s:"Pas à pas, avec tests"},
- {h:"#lecons",ic:"livre",t:"Leçons",s:""},
- {h:"#les-xassidas",ic:"xassidas",t:"Xassidas",s:"Drous en PDF, écouter"},
- {h:"#al-quran",ic:"coran",t:"Al-Qur'an",s:"Lire et écouter le Coran, au même endroit"},
+ {h:"#wird-mahfouz",img:"assets/wird/titre_or.png",wm:1,tag:"Chaque jour",t:"Wird Mahfouz",s:""},   
  {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"}];
 const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.wm?`<span class="wm-ar" lang="ar" dir="rtl">الْوِرْدُ</span>`:n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
 const blocApprendreLire=()=>`<a class="al-vedette" href="#lire"><span class="al-ar" lang="ar" dir="rtl">ا ب ت</span><span class="al-m"><span class="eyebrow">Nouveau · lecture Warsh</span><b>Apprendre à lire</b><small>Pas à pas, avec tests</small></span>${chev()}</a>`;
@@ -4031,7 +4031,7 @@ function choixXas(){const lu=LU&&LU.typ==="b"?LU:null;
 function choixTeere(){const L=TEERE.map((b,i)=>{const ar=b.ar&&b.ar[0]==="@"?(KHASSAIDES.find(x=>x.id===b.ar.slice(1))||{}).a||"":b.ar;
   return {h:b.h,t:esc(b.fr),s:esc(b.sous)+(b.h==="#jang-sighar"?" · à lire et à écouter":""),b:"Livre",
    couv:`<span class="couv-x couv-t ${TPL[i%3]}"><span class="zone">${b.img?`<img class="tt-img" src="${b.img}" alt="">`:ar?`<span class="ar-x ar-t" lang="ar" dir="rtl">${esc(ar)}</span>`:`<span class="orn-t">۞</span>`}<span class="arche"><img src="${b.ph}" alt="" loading="lazy" style="object-position:${b.pos};${b.f?`filter:${b.f}`:""}"></span></span></span>`};});
- return grilleLect("Téere Xam-xam yi","Choisissez votre livre",L)+`<div style="margin-top:12px">${barreL("#lecons","La purification et la prière, résumées","Leçons pas à pas")}</div>`;}
+ return grilleLect("Téere Xam-xam yi","Choisissez votre livre",L);}
 const cartouche=(href,haut,bas)=>`<a class="cartouche-k" href="${href}"><svg class="ck-g" aria-hidden="true"><use href="#ckEnd"/></svg><span class="ck-in"><b>${haut}</b>${bas?`<span class="ck-ar" lang="ar" dir="rtl">${bas}</span>`:""}</span><svg class="ck-d" aria-hidden="true"><use href="#ckEnd"/></svg></a>`;
 const chArab=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function listeKC(){const q=norm(fKC),t=fKC.trim();
@@ -4165,9 +4165,8 @@ const ongletsMod=(T,cur,fn)=>`<div class="onglets-k" role="tablist">${T.map(([k,
 const lienStats=(t)=>`<a class="barre-l" href="#statistiques" style="margin-top:22px"><span><b>📊 Mes statistiques</b></span>${chev()}</a>`;
 const carteRepLibre=()=>`<a class="rep-libre rep-grand" href="#rep-choix"><span class="rl-ic">${ico("son",30)}</span><b>Répétition libre</b><small>PDF + son · A ⇄ B</small><span class="rl-go">Commencer ${chev()}</span></a>`;
 const corpsEcouterX=()=>`<div class="choix-kaggu">
-  ${porte("#ecouter-kurel","assets/medias/kourels.jpg","mains","Kurel","Kurel 1 et Kurel 2 du Daara Jalibatoul Marahib")}
   ${porte("#ecouter-rajas","assets/kaggu/xassidas.jpg","xassidas","Rajas","Les xassidas en rajas")}
- </div><p class="note" style="margin-top:14px">D'autres sons de xassidas s'ajouteront ici.</p>`;
+ </div>`;
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drous"],["ecouter","Écouter"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Xassidas</h1>${ongletsMod(T,ongletX,"vaX")}</div></section>
   <div class="wrap" style="padding-top:18px"><span class="ban-ill"><img src="assets/modules/xassidas.svg" alt="" width="800" height="440"></span><div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
@@ -4519,9 +4518,8 @@ function pageRmAn(a){const J=joursRm(a);if(!J.length)return PAGES["ramadan-sons"
 /* Écouter : le Coran (récitateurs), les xassidas (Kurel 1 et 2 du Daara, Rajas) et les podcasts */
 const bientot=(t,d)=>`<div class="card stack centre" style="padding:30px 20px">${orn()}<b style="font-size:1.1rem">${t}</b><p class="muted" style="max-width:40ch;margin:0">${d}</p></div>`;
 PAGES.ecouter=()=>PAGES.medias();
-PAGES["ecouter-xassidas"]=()=>`${entete("t-mos","Xassidas · Écouter","Xassidas","Choisissez : Kurel ou Rajas.","","#les-xassidas")}
+PAGES["ecouter-xassidas"]=()=>`${entete("t-mos","Xassidas · Écouter","Xassidas","","","#les-xassidas")}
  <div class="wrap"><div class="choix-kaggu">
-  ${porte("#ecouter-kurel","assets/medias/kourels.jpg","mains","Kurel","Kurel 1 et Kurel 2 du Daara Jalibatoul Marahib")}
   ${porte("#ecouter-rajas","assets/kaggu/xassidas.jpg","xassidas","Rajas","Les xassidas en rajas")}
  </div></div>${pied()}`;
 /* Les sons de kurel : uniquement les deux kurels du Daara (enregistrements à recevoir) */
@@ -4947,7 +4945,6 @@ PAGES.dahira=()=>`<div class="mono">
  <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${barreL("#calendrier","Chaque dimanche","Voir tout le programme","","agenda")}${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div><a class="rep-ill" href="#repetition" aria-label="Répétition des kurels"><img src="assets/dahira/rep_kurel.svg" alt="" width="800" height="440" loading="lazy"></a>${repKurels()}<a class="lj-barre" href="#coran-semaine" style="--lc:#0B4A42;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
- <div class="section">${blocJangu()}<a class="lj-barre" href="#farata" style="--lc:#0B4A42;margin-top:10px"><span class="lj-livre"><img src="assets/hero_mosquee.jpg" alt="" style="object-position:50% 70%"></span><span class="lj-mid"><span class="lj-eb">Pas à pas · avec tests</span><b>Les farata</b></span>${chev()}</a><a class="lj-barre" href="#lecons" style="--lc:#0B4A42;margin-top:10px"><img class="pp" src="assets/pictos/livre.svg" alt="" width="52" height="52"><span class="lj-mid"><span class="lj-eb">Apprendre pas à pas</span><b>Leçons</b></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t,"",G.pic)).join("")}</div></div>
  <div class="section">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira","","userplus")}</div>
  </div></div>${pied()}`;
