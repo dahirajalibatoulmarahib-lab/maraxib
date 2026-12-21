@@ -4590,16 +4590,20 @@ const KURELS=[{k:"kurel-1",n:"Kurel 1",img:"assets/dahira/photos/kurel_chant.web
    Une entrée par kurel : { t:"titre", son:"assets/kurel-sons/…mp3", voix:"…" } */
 const KUREL_SONS={"kurel-1":[],"kurel-2":[]};
 PAGES["ecouter-kurel"]=()=>`${entete("t-mos","Xassidas · Écouter","Kurel","Écoutez les xassidas chantées par les deux kurels du Daara.","","#ecouter-xassidas")}
- <div class="wrap stack" style="gap:16px">${KURELS.map(x=>{const L=KUREL_SONS[x.k]||[];return `<div class="bloc-j"><div class="ek-h"><img src="${x.img}" alt="" loading="lazy"><span><span class="eyebrow">Daara Jalibatoul Marahib</span><b>${x.n}</b></span></div>
+ <div class="wrap stack" style="gap:16px">${KURELS.map(x=>{const L=SONS_XAS_ON?KUREL_SONS[x.k]||[]:[];return `<div class="bloc-j"><div class="ek-h"><img src="${x.img}" alt="" loading="lazy"><span><span class="eyebrow">Daara Jalibatoul Marahib</span><b>${x.n}</b></span></div>
   ${L.length?L.map(z=>`<div class="ek-l"><b>${esc(z.t)}</b>${z.voix?`<small>${esc(z.voix)}</small>`:""}<audio controls preload="none" src="${z.son}"></audio></div>`).join(""):`<p class="muted" style="margin:6px 0 0">Les enregistrements arrivent bientôt.</p>`}</div>`;}).join("")}</div>${pied()}`;
 
 /* Lecteur de répétition : le PDF (page par page) et le son ensemble.
    Boucle A → B pour répéter une partie, vitesse ralentie, recul / avance de 5 s.
    Une entrée : { t, son, pdf, pages:{dir:"assets/…/dossier", n:nombre de pages} } */
 /* Sons des xassidas (partie Médias) : {t:"Nom de la xassida", son:"chemin.mp3"}. Quand un PDF porte le même nom, son lecteur propose ce son. */
+/* Sons des xassidas retirés pour l'instant (21/12, demande d'Ousmane) : sons des répétitions des kurels, sons des xassidas en PDF,
+   sons envoyés depuis l'Espace bureau, écoute « Kurel » dans Médias. Les fichiers restent dans le dépôt et dans Firebase.
+   Pour les remettre : SONS_XAS_ON=true. Les sons des leçons, d'Apprendre à lire, du Coran et des podcasts ne sont pas touchés. */
+const SONS_XAS_ON=false;
 const SONS_XAS=[];
 const cleSon=t=>norm(String(t||"")).replace(/[^a-z]/g,"");
-const sonDe=t=>{const k=cleSon(t),x=k&&SONS_XAS.find(z=>cleSon(z.t)===k);return x?x.son:"";};
+const sonDe=t=>{if(!SONS_XAS_ON)return "";const k=cleSon(t),x=k&&SONS_XAS.find(z=>cleSon(z.t)===k);return x?x.son:"";};
 const avecSon=p=>p&&!p.son&&sonDe(p.t)?{...p,son:sonDe(p.t)}:p;
 const srcRep=(src,i)=>src==="moi"?srcMoi():src==="x"?avecSon([...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr"))[i]):progK(src).L[i];
 const RP={a:null,b:null,n:0};
@@ -4812,18 +4816,19 @@ const KUREL_PROG={
   {t:"Matlabou Chifai",du:"2026-10-10",son:"assets/kurel/kurel-1/matlabou_chifai.mp3",pages:{dir:"assets/kurel/kurel-1/matlabou_chifai",n:12},xas:"matlabushiffa"}]},
  "kurel-2":{annee:"2026 – 2027",items:[
   {t:"Jalibatoul Marahib · partie 1",du:"2026-12-10",son:"assets/kurel/kurel-2/jalibatoul_marahib.mp3",pages:{dir:"assets/kurel/kurel-2/jalibatoul_p1",n:7},xas:"jalibatul-maraghibi-p1",voix:"Serigne Moustapha Gningue"}]}};
+if(!SONS_XAS_ON){XAS_PDF.forEach(p=>delete p.son);Object.values(KUREL_PROG).forEach(P=>P.items.forEach(x=>delete x.son));}
 /* Répétitions envoyées depuis l'Espace bureau : fiche dans kurels/{k}/reps/{id}, son et PDF découpés en morceaux (fs/…, fp/…) */
 const REPS={"kurel-1":[],"kurel-2":[]},DYN={son:{},pdf:{}},DYN_EN={};let REPS_T=0;
 const libDe=t=>XAS_PDF.find(x=>x.t===t)||null;
 function repDyn(k,r){const L=libDe(r.lib),d=Math.max(1,+r.p1||1),f=L&&L.pages?Math.min(L.pages.n,+r.p2||L.pages.n):0,c=k+"/"+r.id;
- return {t:r.t,du:r.du,dyn:r.id,voix:r.voix||"",xas:L&&L.xas||"",nSon:r.nSon||0,nPdf:r.nPdf||0,son:DYN.son[c]||"",pdfDyn:DYN.pdf[c]||"",pages:L&&L.pages&&!r.nPdf&&f>=d?{dir:L.pages.dir,n:f-d+1,d}:null};}
+ return {t:r.t,du:r.du,dyn:r.id,voix:r.voix||"",xas:L&&L.xas||"",nSon:SONS_XAS_ON?r.nSon||0:0,nPdf:r.nPdf||0,son:SONS_XAS_ON?DYN.son[c]||"":"",pdfDyn:DYN.pdf[c]||"",pages:L&&L.pages&&!r.nPdf&&f>=d?{dir:L.pages.dir,n:f-d+1,d}:null};}
 async function chargeReps(force){if(!COMPTE||!COMPTE.rt||(!force&&Date.now()-REPS_T<60e3))return;REPS_T=Date.now();let ch=false;
  for(const z of KURELS){if(!accesKurel(z.k))continue;try{await tokFb();const L=await fsList(`kurels/${z.k}/reps`);if(JSON.stringify(L)!==JSON.stringify(REPS[z.k])){REPS[z.k]=L;ch=true;}}catch(e){}}
  if(ch&&/^#(repetition|kurel-[12]|bureau)$/.test(location.hash))ici();}
 function b64Blob(parts,type){const B=parts.map(x=>{const s=atob(x),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;});return new Blob(B,{type});}
 async function telDyn(k,id){const c=k+"/"+id;if(DYN_EN[c])return;DYN_EN[c]=1;
- try{const r=(REPS[k]||[]).find(x=>x.id===id);if(!r)return;const tot=(r.nSon||0)+(r.nPdf||0);let fait=0;
-  for(const [t,n,ty] of [["pdf",r.nPdf,"application/pdf"],["son",r.nSon,r.mime||"audio/mpeg"]]){if(!n||DYN[t][c])continue;
+ try{const r=(REPS[k]||[]).find(x=>x.id===id);if(!r)return;const tot=(SONS_XAS_ON?r.nSon||0:0)+(r.nPdf||0);let fait=0;
+  for(const [t,n,ty] of [["pdf",r.nPdf,"application/pdf"],["son",r.nSon,r.mime||"audio/mpeg"]]){if(!n||DYN[t][c]||(t==="son"&&!SONS_XAS_ON))continue;
    let b=await idbLit("rep:"+c+":"+t).catch(()=>null);
    if(!b){const P=[];let tk="";do{const j=await fsReq("GET",`/kurels/${k}/reps/${id}/${t==="son"?"fs":"fp"}?pageSize=2${tk?"&pageToken="+encodeURIComponent(tk):""}`);(j.documents||[]).map(fsDec).forEach(x=>P.push(x));tk=j.nextPageToken||"";
      const e=$("#dynPct");if(e)e.textContent=Math.min(99,Math.round((fait+P.length)/tot*100))+" %";}while(tk);
@@ -4837,14 +4842,14 @@ function progK(k){const P=KUREL_PROG[k]||{items:[]},t0=aujUTC(),L=P.items.concat
  LISTES["kp-"+k]={cat:"#"+k,genre:"Kurel",titre:(KURELS.find(z=>z.k===k)||{}).n,voix:"Daara Jalibatoul Marahib",photo:"assets/dahira/photos/kurel_chant.webp",eb:"Répétition",unite:"xassidas",pistes};
  return {annee:P.annee,L,c:L[c]||null,pistes};}
 const jouerK=(k,t)=>{const i=LISTES["kp-"+k].pistes.findIndex(p=>p.t===t);if(i>=0)basculePod("kp-"+k,i);};
-const actK=(k,x)=>(x.son||x.pdf||x.dyn)?`<a class="kp-b" href="#rep-${k}-${x.i2}">${ico("play",16)}<span>Répéter</span></a>`:"";
+const actK=(k,x)=>(x.son||x.pdf||x.pages||(x.dyn&&(x.nSon||x.nPdf)))?`<a class="kp-b" href="#rep-${k}-${x.i2}">${ico("play",16)}<span>Répéter</span></a>`:"";
 const actK0=(k,x)=>`${x.son?`<button class="kp-b" type="button" onclick="jouerK('${k}',${JSON.stringify(x.t).replace(/"/g,"&quot;")})" aria-label="Écouter ${esc(x.t)}">${ico("play",16)}<span>Écouter</span></button>`:""}${x.pdf?`<a class="kp-b" href="${x.pdf}" target="_blank" rel="noopener" aria-label="Ouvrir le PDF de ${esc(x.t)}">${ico("livre",16)}<span>PDF</span></a>`:""}`;
 KURELS.forEach(x=>{PAGES[x.k]=()=>{const P=progK(x.k),fmt=d=>new Date(d).getUTCDate()+" "+MOIS_C[new Date(d).getUTCMonth()]+" "+new Date(d).getUTCFullYear();
- return `${entete("t-mos","Répétition",x.n+" du Daara Jalibatoul Marahib","Le programme annuel de répétition, avec le son et le PDF de chaque xassida.","","#repetition")}
+ return `${entete("t-mos","Répétition",x.n+" du Daara Jalibatoul Marahib",`Le programme annuel de répétition, avec ${SONS_XAS_ON?"le son et ":""}le PDF de chaque xassida.`,"","#repetition")}
  <div class="wrap stack" style="gap:16px"><img class="photo-f" src="${x.img}" alt="${x.n} du Daara Jalibatoul Marahib">
   ${P.c?`<div class="kp-cours"><span class="eyebrow">En répétition en ce moment</span><b>${esc(P.c.t)}</b><small>Depuis le ${fmt(P.c.d)} · ${P.L.filter(z=>z.etat==="fait").length} xassida${P.L.filter(z=>z.etat==="fait").length>1?"s":""} déjà répétée${P.L.filter(z=>z.etat==="fait").length>1?"s":""} sur ${P.L.length}</small><div class="row" style="gap:8px">${actK(x.k,P.c)}</div></div>`:""}
   ${P.L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">Programme annuel · ${P.annee}</span><div class="sr-liste">${P.L.map((z,j)=>`<div class="sre kp-l ${z.etat}"><span class="sr-n">${j+1}</span><span class="sr-m"><b>${esc(z.t)}</b><small>${z.etat==="fait"?"✓ Répétée":z.etat==="cours"?"● En répétition":"À partir du "+fmt(z.d)}</small></span><span class="kp-a">${actK(x.k,z)}</span></div>`).join("")}</div></div>`
-   :bientot("Programme annuel "+P.annee,"Le programme de répétition du "+x.n+" sera publié ici : chaque xassida avec son son et son PDF.")}
+   :bientot("Programme annuel "+P.annee,"Le programme de répétition du "+x.n+" sera publié ici : chaque xassida avec "+(SONS_XAS_ON?"son son et ":"")+"son PDF.")}
  </div>${pied()}`;};});
 PAGES["ecouter-rajas"]=()=>`${entete("t-mos","Écouter · Xassidas","Rajas","Les xassidas en rajas.","","#ecouter-xassidas")}<div class="wrap">${bientot("La liste arrive","Les noms et les enregistrements seront ajoutés dès qu'ils seront reçus.")}</div>${pied()}`;
 PAGES["ecouter-zikr"]=()=>`${entete("t-mos","Écouter","Zikrs Baye Fall","Les zikrs des Baye Fall.","","#ecouter")}<div class="wrap">${bientot("Les zikrs arrivent","Les enregistrements seront ajoutés dès qu'ils seront reçus.")}</div>${pied()}`;
@@ -4983,7 +4988,7 @@ const ROLES_COM=["Prépare chaque Dahira du dimanche avec le membre qui reçoit 
  "Fait vivre la solidarité entre membres : présence et soutien dans les moments heureux comme dans les épreuves."];
 const ICO_COM=["organisation","secretariat","communication","monnaie","son","coeur"];
 function infoTuile(t,i){if(t==="A"){const [,ti,d,l]=ACTIVITES[i];modale(ti,`<p>${esc(d)}</p>${l?`<a class="btn btn-ligne" href="${l}" onclick="this.closest('.modale').querySelector('[data-fermer]').click()">En savoir plus</a>`:""}`);return;}
- if(t==="K"){modale("Les kurels du Daara",`<p>Le Kurel 1 et le Kurel 2 du Daara Jalibatoul Marahib chantent les xassidas de Serigne Touba à chaque Dahira du dimanche.</p><a class="btn btn-ligne" href="#ecouter-kurel" onclick="this.closest('.modale').querySelector('[data-fermer]').click()">Écouter les kurels</a>`);return;}
+ if(t==="K"){modale("Les kurels du Daara",`<p>Le Kurel 1 et le Kurel 2 du Daara Jalibatoul Marahib chantent les xassidas de Serigne Touba à chaque Dahira du dimanche.</p>${SONS_XAS_ON?`<a class="btn btn-ligne" href="#ecouter-kurel" onclick="this.closest('.modale').querySelector('[data-fermer]').click()">Écouter les kurels</a>`:""}`);return;}
  modale("Commission "+COMMISSIONS[i],`<p>${esc(ROLES_COM[i])}</p>`);}
 /* Notre Dahira : page légère (Ziar en cours, préparation, prochain Dahira) ; l'histoire du Daara et du mouridisme sont dans leurs pages */
 const PREP=[{"ar":"زُرْمَنْ تُحِبُّ وَإِنْ شَطَّتْ بِكَ الدَّارُ ... وَحَالُ مِنْ دُونِهِ سَهْلٌ وَأَوْعَارُ","fr":"« Visite celui que tu aimes, même si la demeure t'est lointaine, et que s'interposent devant lui plaines et lieux escarpés.","src":"Xassida Raa Iya, bayt 9","lien":"#xassida-raa-iya","k":"x"},{"ar":"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّـٰدِقِينَ","fr":"O vous qui croyez! Craignez Allah et soyez avec les véridiques.","src":"Coran, sourate At-Tawba (9:119)","lien":"#sourate-9","k":"q","a":119},{"ar":"لَا يَمْنَعَنَّكَ بُعْدٌ مِّنْ زِيَارَتِهِ ... إِنَّ الْمُحِبَّ لِمَنْ يَّهْوَاهُ زَوَّارُ","fr":"Que l'éloignement ne t'empêche pas de le visiter : celui qui aime visite assidûment celui qu'il désire ».","src":"Xassida Raa Iya, bayt 10","lien":"#xassida-raa-iya","k":"x"},{"ar":"","fr":"Abû Hurayrah (qu’Allah l’agrée) relate que le Prophète (sur lui la paix et le salut) a dit : « Un homme alla visiter l’un de ses frères dans un autre village. Allah, Exalté soit-Il, envoya alors un ange sur son chemin afin de l’observer. Lorsque ce dernier arriva à l’homme, il lui demanda : « Où vas-tu ? - Je souhaite rendre visite à un de mes frères dans ce village, répondit l’homme. - Lui as-tu fait une faveur pour laquelle tu espères une récompense ? demanda l’ange. – Non, répondit l’homme, c’est uniquement parce que je l’aime pour Allah, Exalté soit-Il. » L’ange dit : « Dans ce cas, [sache] que je suis un Messager qui t’a été envoyé par Allah, afin de t’annoncer qu’Il t’aime tout comme tu as aimé ce frère pour Lui ! »","src":"Hadith rapporté par Muslim · HadeethEnc.com","lien":"https://hadeethenc.com/fr/browse/hadith/3136","k":"h"},{"ar":"إِنَّ الَّذِينَ إِلَى صَرْصَارَا قَدْ قَصَدُواْ ... زِيَارَتِى فَارَقُواْ الدَّارَيْنِ أَوْزَارَا","fr":"En vérité ceux qui se sont dirigés vers Ṣarṣāra pour me visiter se sont séparés, dans les deux Demeures, des péchés.","src":"Xassida Hamdi Wa Shukri, bayt 4","lien":"#xassida-hamdi-wa-shukri","k":"x"},{"ar":"وَٱصْبِرْ نَفْسَكَ مَعَ ٱلَّذِينَ يَدْعُونَ رَبَّهُم بِٱلْغَدَوٰةِ وَٱلْعَشِىِّ يُرِيدُونَ وَجْهَهُۥ","fr":"Fais preuve de patience [en restant] avec ceux qui invoquent leur Seigneur matin et soir, désirant Sa Face.","src":"Coran, sourate Al-Kahf (18:28)","lien":"#sourate-18","k":"q","a":28},{"ar":"وَكُلُّ مَنْ خَدَمَنِى أَوْ زَارَا ... فَنَجِّهِ وَاغْفِرْ لَهُ أَوْ زَارَا","fr":"Et quiconque m'a servi ou visité, sauve-le et pardonne-lui ses péchés.","src":"Xassida Matlabul Fawzayni, partie 2, bayt 1","lien":"#xassida-matlabul-fawzayni-p2","k":"x"},{"ar":"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَٱبْتَغُوٓا۟ إِلَيْهِ ٱلْوَسِيلَةَ وَجَـٰهِدُوا۟ فِى سَبِيلِهِۦ لَعَلَّكُمْ تُفْلِحُونَ","fr":"O les croyants! Craignez Allah, cherchez le moyen de vous rapprocher de Lui et luttez pour Sa cause. Peut-être serez-vous de ceux qui réussissent!","src":"Coran, sourate Al-Mâ'ida (5:35)","lien":"#sourate-5","k":"q","a":35},{"ar":"يَانَافِعًا بِى كُلَّ مَنْ يَّزُورُ ... حَمَيْتَنِى مَاضَرَّنِى وَزِيرُ","fr":"Ô Toi qui par moi profites à quiconque visite : Tu m'as protégé, et ne m'a nui (aucun) ministre.","src":"Xassida Nuuru Daarayni, partie 23, bayt 4","lien":"#xassida-nuuru-daarayni-p23","k":"x"},{"ar":"وَهْوَ الَّذِى عِيقَ جِسْمِى عَنْ زِيَارَتِهِ ... لَاكِنْ لِّسَانِى لَهُ كَالْقَلْبِ زَوَّارُ","fr":"Et il est celui dont la visite a été empêchée à mon corps, mais ma langue, comme le cœur, en est visiteuse assidue.","src":"Xassida Raa Iya, bayt 22","lien":"#xassida-raa-iya","k":"x"}];
@@ -5071,7 +5076,7 @@ const SV_DAHIRA=()=>[
   img:{src:"assets/dahira/photos/ibrahima_diagne.jpg",alt:"Dieuwrine Ibrahima Diagne",pos:"50% 18%",r:"4/5"}},
  {lien:barreL("#lettre","Recommandations de Serigne Touba aux femmes","Jawâbu Soxna Penda Diop")},
  {h:"Les kurels",b:["<p>"+ACTIVITES[1][2]+"</p>"],img:{src:"assets/dahira/photos/kurel_chant.webp",alt:"Le kurel du Dahira chante les xassidas",pos:"50% 40%"}},
- {lien:barreL("#ecouter-kurel","Kurel 1 et Kurel 2","Écouter les kurels")},
+ ...(SONS_XAS_ON?[{lien:barreL("#ecouter-kurel","Kurel 1 et Kurel 2","Écouter les kurels")}]:[]),
  {h:"Talaatay",b:["<p>"+ACTIVITES[2][2]+"</p>"]},
  {h:"Grande Ziar",b:["<p>"+ACTIVITES[3][2]+"</p>"]}];
 PAGES["histoire-daara"]=()=>`<div class="mono">${entete("","Notre Dahira","L'histoire du Dahira","","","#dahira")}
@@ -6633,7 +6638,7 @@ P.addEventListener("timeupdate",()=>{const now=Date.now();if(now-dernierSave>500
 P.addEventListener("ended",()=>{const o=posLues();if(o[cur.k]){o[cur.k][cur.i]=0;try{localStorage.setItem("djm-ecoute",JSON.stringify(o));}catch(e){}}suivantAuto();majPod();});
 try{if("mediaSession" in navigator){const ms=navigator.mediaSession;ms.setActionHandler("play",()=>jouerPod());ms.setActionHandler("pause",()=>P.pause());ms.setActionHandler("seekbackward",()=>sautPod(-15));ms.setActionHandler("seekforward",()=>sautPod(15));ms.setActionHandler("previoustrack",()=>partiePod(-1));ms.setActionHandler("nexttrack",()=>partiePod(1));}}catch(e){}
 function pageListe(k){
- const L=LISTES[k];if(!L)return PAGES.medias();
+ const L=LISTES[k];if(!L||!L.pistes||!L.pistes.length)return PAGES.medias();
  const ici=cur.k===k,i=ici?cur.i:(posLues(k).der||0),p=L.pistes[i],pos=posLues(k),N=L.pistes.length;
  const visuel=L.photo?`<div class="pochette"><img class="rond" src="${L.photo}" alt="${esc(L.titre)}"><span class="eyebrow" style="font-size:.64rem">${L.eb||MAG}</span><b style="font-size:1.1rem">${esc(L.titre)}</b></div>`
    :`<img id="podImg" src="${p.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`;
