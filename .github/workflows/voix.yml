@@ -22,8 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      NOMS_SECRETS: ${{ toJSON(secrets) }}
-      NOMS_VARS: ${{ toJSON(vars) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,10 +31,6 @@ jobs:
           out="assets/voix/$lot"; mkdir -p "$out"
           rapport="$out/rapport.txt"; : > "$rapport"
           if [ -z "$ELEVENLABS_API_KEY" ]; then echo "cle: absente" >> "$rapport"; else echo "cle: presente" >> "$rapport"; fi
-          # Diagnostic : noms seulement (jamais les valeurs) des secrets et variables visibles par ce workflow.
-          echo "secrets visibles: $(echo "$NOMS_SECRETS" | jq -r 'keys|join(", ")')" >> "$rapport"
-          echo "variables visibles: $(echo "$NOMS_VARS" | jq -r 'keys|join(", ")')" >> "$rapport"
-          echo "declenche par: $GITHUB_EVENT_NAME ($GITHUB_ACTOR)" >> "$rapport"
           n=$(jq '.items|length' voix/demande.json)
           for i in $(seq 0 $((n-1))); do
             id=$(jq -r ".items[$i].id" voix/demande.json)
