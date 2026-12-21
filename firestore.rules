@@ -15,13 +15,16 @@ service cloud.firestore {
     // Droits donnés par l'administrateur à chaque membre (liste « droits » de sa fiche).
     // Sans liste, les droits viennent de sa fonction dans le bureau. L'administrateur a tous les droits.
     function droitsParDefaut() {
-      return {'finance': ['membres', 'adiya', 'adiyaV'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'inscriptions'],
-              'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2'], 'sociale': ['membres', 'presences'],
-              'organisation': ['membres'], 'culturelle': ['membres'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres']};
+      return {'finance': ['membres', 'adiya', 'adiyaV', 'fin'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'inscriptions'],
+              'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2', 'grpK1', 'grpK2'], 'sociale': ['membres', 'presences'],
+              'organisation': ['membres'], 'culturelle': ['membres'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres', 'grpF']};
     }
     function droits() { return !estMembre() ? [] : (('droits' in fiche()) && fiche().droits is list ? fiche().droits : droitsParDefaut().get(fiche().role, [])); }
     function a(d) { return admin() || (estMembre() && d in droits()); }
-    function voitListe() { return a('membres') || a('ajout') || a('kurels') || a('presences') || a('coran'); }
+    function voitListe() { return a('membres') || a('ajout') || a('kurels') || a('presences') || a('coran') || a('fin') || a('grpK1') || a('grpK2') || a('grpF'); }
+    // Responsable des cotisations d'un groupe : Kurel 1 (grpK1), Kurel 2 (grpK2), section féminine (grpF).
+    function gereGrp(g) { return (g == 'kurel-1' && a('grpK1')) || (g == 'kurel-2' && a('grpK2')) || (g == 'feminine' && a('grpF')); }
+    function montantOk(v) { return v is int && v > 0 && v <= 100000000; }
     function kurelOk(v) { return v in ['', 'kurel-1', 'kurel-2', 'kurel-1 kurel-2']; }
     // Membre du kurel k (sur sa fiche, ou sur le registre s'il a été placé avant d'activer son compte).
     function dansKurel(k) {
@@ -205,6 +208,51 @@ service cloud.firestore {
             && request.resource.data.fait == true);
         allow delete: if a('coran');
       }
+    }
+
+    // Finance : campagnes de cotisation. Tout membre voit les campagnes ; seule la Finance (droit « fin ») les gère.
+    match /campagnes/{c} {
+      allow read: if estMembre();
+      allow create, update: if a('fin')
+        && request.resource.data.keys().hasOnly(['titre', 'objectif', 'montant', 'mode', 'fin', 'ouvert', 'par', 'le'])
+        && texte(request.resource.data.titre, 80) && request.resource.data.mode in ['finance', 'groupes'];
+      allow delete: if a('fin');
+      // Versements : la Finance voit tout ; le responsable d'un groupe voit et enregistre ceux de son groupe ; chacun voit les siens.
+      match /versements/{v} {
+        allow read: if a('fin') || gereGrp(resource.data.groupe) || (estMembre() && resource.data.carte == fiche().carte);
+        allow create: if (a('fin') || gereGrp(request.resource.data.groupe))
+          && request.resource.data.keys().hasOnly(['carte', 'nom', 'montant', 'moyen', 'groupe', 'le', 'par', 'parNom', 'note'])
+          && montantOk(request.resource.data.montant) && request.resource.data.par == request.auth.uid
+          && request.resource.data.groupe in ['', 'kurel-1', 'kurel-2', 'feminine']
+          && request.resource.data.moyen in ['especes', 'wave', 'om', 'autre'];
+        allow update: if a('fin') && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['montant', 'moyen', 'note'])
+          && montantOk(request.resource.data.montant);
+        allow delete: if a('fin') || gereGrp(resource.data.groupe);
+      }
+      // Part d'un groupe : son responsable la déclare versée, la Finance confirme la réception.
+      match /parts/{g} {
+        allow read: if a('fin') || gereGrp(g);
+        allow create: if gereGrp(g) && request.resource.data.keys().hasOnly(['montant', 'statut', 'par', 'parNom', 'le'])
+          && montantOk(request.resource.data.montant) && request.resource.data.statut == 'envoye';
+        allow update: if (gereGrp(g) && resource.data.statut != 'recu'
+            && request.resource.data.keys().hasOnly(['montant', 'statut', 'par', 'parNom', 'le'])
+            && montantOk(request.resource.data.montant) && request.resource.data.statut == 'envoye')
+          || (a('fin') && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'recuPar', 'recuLe'])
+            && request.resource.data.statut in ['envoye', 'recu']);
+        allow delete: if a('fin');
+      }
+    }
+    // « Mes cotisations » : chaque membre retrouve ses versements dans toutes les campagnes.
+    match /{chemin=**}/versements/{v} {
+      allow read: if estMembre() && resource.data.carte == fiche().carte;
+    }
+    // Caisse du Dahira (entrées, dépenses, justificatif en photo) : Finance seulement.
+    match /caisse/{id} {
+      allow read, delete: if a('fin');
+      allow create, update: if a('fin')
+        && request.resource.data.keys().hasOnly(['type', 'libelle', 'montant', 'date', 'par', 'parNom', 'le', 'photo'])
+        && request.resource.data.type in ['entree', 'depense'] && montantOk(request.resource.data.montant)
+        && texte(request.resource.data.libelle, 120) && texte(request.resource.data.photo, 200000);
     }
 
     // Voix de l'oustaz (une par lettre) : tout le monde écoute ; seuls l'oustaz et l'administrateur enregistrent.

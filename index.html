@@ -2209,6 +2209,18 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .cs-gros{font-size:2.2rem;color:var(--or);line-height:1}.cs-fini{background:rgba(159,227,193,.16);color:#9FE3C1}
 .cs-grille{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cs-g{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--vb);min-width:0}
 .cs-g b{font-size:.9rem}.cs-g small{font-size:.62rem;color:var(--b2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs-g.ok{background:rgba(159,227,193,.14);border-color:rgba(159,227,193,.4)}.cs-g.ok b{color:#9FE3C1}.cs-g.moi{outline:2px solid var(--or)}
+.fi-camp{display:grid;grid-template-columns:1fr auto;gap:8px 12px;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}.fi-camp .bu-bv{grid-column:1/-1}.fi-ct b{display:block}.fi-ct small{color:var(--b2);font-size:.76rem}.fi-cm{text-align:right}.fi-cm b{display:block;color:var(--or)}.fi-cm small{color:var(--b2);font-size:.72rem}
+.fi-t{font-size:1.2rem}.fi-big b{font-size:1.7rem;color:var(--or)}.fi-big small{display:block;color:var(--b2);font-size:.8rem}
+.fi-r{cursor:pointer}.fi-r input{accent-color:#D4A23C;margin:0 6px 0 0}
+.fi-l{padding:4px 12px;display:flex;flex-direction:column}.fi-m{border-bottom:1px solid rgba(255,255,255,.06);padding:8px 0}.fi-m:last-child{border:0}.fi-mt{display:flex;align-items:center;gap:10px}.fi-mt .mid{flex:1;min-width:0}.fi-mt .mid b{display:block}.fi-mt .mid small{color:var(--b2);font-size:.76rem}
+.fi-m .bu-av{width:34px;height:34px}.fi-m.ok .mid small{color:#9FE3C1}
+.fi-vf{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-top:8px}.fi-vf input,.fi-vf select{min-height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--vb);padding:0 10px;font:500 .9rem var(--f-ui);min-width:0}.fi-vf select option{color:#000}
+.fi-solde{font-size:2rem;color:var(--or)}.fi-solde.neg,.fi-neg{color:#F6B4A0}.bu-add.fi-dep{border-color:rgba(246,180,160,.5);color:#F6B4A0;background:rgba(246,180,160,.06)}
+.fi-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;flex:none}.fi-ic.entree{background:rgba(159,227,193,.15);color:#9FE3C1}.fi-ic.depense{background:rgba(246,180,160,.15);color:#F6B4A0}
+.fi-pj{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none}
+.fi-mois{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;font-size:.84rem;align-items:center;padding:4px 0}
+.fi-recu{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fi-recu-c{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:linear-gradient(160deg,#173f3a,#0f2b28);border:1px solid rgba(212,162,60,.45);border-radius:22px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.fi-recu-c small{color:var(--b2)}.fi-recu-l{border-top:1px dashed rgba(212,162,60,.35);padding-top:12px}.fi-recu-c img{filter:none}.fi-recu-m{font-size:2rem;color:var(--or)}.fi-recu-l{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;width:100%;margin-top:8px;font-size:.9rem}.fi-recu-l span{color:var(--b2)}
 .qr-ecran{position:fixed;inset:0;z-index:900;background:rgba(2,30,28,.97);display:grid;place-items:center;padding:20px}
 .qr-c{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#fff}.qr-c b{font-size:1.3rem}.qr-c small{color:var(--b2)}
 .qr-svg{width:min(78vw,360px);background:#fff;border-radius:22px;padding:14px}.qr-svg svg{display:block;width:100%;height:auto}
@@ -5410,14 +5422,15 @@ async function chargeProfil(){if(!COMPTE)return null;try{await tokFb();const p=a
 /* Espace bureau : connexion avec le compte membre ; chaque fonction voit ses rubriques */
 /* Droits : l'administrateur choisit ce que chaque membre du bureau peut faire. Sans choix, la fonction donne des droits par défaut. */
 const DROITS=[["membres","Voir les membres","compte"],["ajout","Ajouter des membres","userplus"],["inscriptions","Demandes d'adhésion","lettre"],["adiya","Voir l'adiya","monnaie"],["adiyaV","Valider l'adiya","check"],
- ["kurels","Placer dans les kurels","kurel"],["envoi","Envoyer à répéter","son"],["sup1","Suivre le Kurel 1","repetition"],["sup2","Suivre le Kurel 2","repetition"],["presences","Cocher les présences","agenda"],["coran","Répartir le Coran","coran"]];
-const DROITS_DEF={finance:["membres","adiya","adiyaV"],moral:["membres","adiya"],communication:["membres","inscriptions"],kurel:["membres","kurels","envoi","sup1","sup2"],sociale:["membres","presences"],organisation:["membres"],culturelle:["membres"],comptabilite:["membres"],sonorisation:["membres"],feminine:["membres"]};
+ ["kurels","Placer dans les kurels","kurel"],["envoi","Envoyer à répéter","son"],["sup1","Suivre le Kurel 1","repetition"],["sup2","Suivre le Kurel 2","repetition"],["presences","Cocher les présences","agenda"],["coran","Répartir le Coran","coran"],
+ ["fin","Finance : cotisations et caisse","monnaie"],["grpK1","Cotisations du Kurel 1","monnaie"],["grpK2","Cotisations du Kurel 2","monnaie"],["grpF","Cotisations section féminine","monnaie"]];
+const DROITS_DEF={finance:["membres","adiya","adiyaV","fin"],moral:["membres","adiya"],communication:["membres","inscriptions"],kurel:["membres","kurels","envoi","sup1","sup2","grpK1","grpK2"],sociale:["membres","presences"],organisation:["membres"],culturelle:["membres"],comptabilite:["membres"],sonorisation:["membres"],feminine:["membres","grpF"]};
 const droitsDe=x=>!x?[]:x.role==="admin"?DROITS.map(d=>d[0]):Array.isArray(x.droits)?x.droits:(DROITS_DEF[x.role]||[]);
 const mesDroits=()=>COMPTE?droitsDe({role:COMPTE.r,droits:COMPTE.dr}):[];
 const dr=k=>mesDroits().includes(k);
 const estBureau=()=>!!COMPTE&&(ROLES_B.includes(COMPTE.r)||mesDroits().length>0);
 const BU={o:"resume",m:[],ins:[],ad:[],reg:[],mois:"",ok:false,err:"",q:""};
-const peut={ins:()=>dr("inscriptions"),insG:()=>dr("inscriptions")&&dr("ajout"),mem:()=>dr("membres"),memG:r=>r==="admin",ajout:()=>dr("ajout"),kurels:()=>dr("kurels"),ad:()=>dr("adiya")||dr("adiyaV"),adG:()=>dr("adiyaV"),droits:r=>r==="admin",liste:()=>["membres","ajout","kurels","presences","coran"].some(dr)};
+const peut={ins:()=>dr("inscriptions"),insG:()=>dr("inscriptions")&&dr("ajout"),mem:()=>dr("membres"),memG:r=>r==="admin",ajout:()=>dr("ajout"),kurels:()=>dr("kurels"),ad:()=>dr("adiya")||dr("adiyaV"),adG:()=>dr("adiyaV"),droits:r=>r==="admin",liste:()=>["membres","ajout","kurels","presences","coran","fin","grpK1","grpK2","grpF"].some(dr)};
 PAGES.bureau=()=>{if(!COMPTE)return `${entete("t-dim","Réservé au bureau","Espace bureau","Connectez-vous avec votre compte membre : l'espace s'ouvre selon votre fonction dans le bureau.")}
  <div class="wrap" style="max-width:520px"><div class="card stack centre" style="gap:12px"><span class="pic">${ico("cadenas",22)}</span><b>Connexion avec votre compte membre</b><a class="btn btn-or" href="#compte">Se connecter</a></div></div>${pied()}`;
  setTimeout(chargeBureau,0);
@@ -5430,15 +5443,15 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
   BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));
   if(r==="admin")reg.filter(g=>!g.uid).forEach(g=>{const c=m.filter(x=>x.carte===g.carte&&x.tel===g.tel).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)))[0];if(c){g.uid=c.id;fsMaj(`/registre/${g.id}`,{uid:c.id}).catch(()=>{});}});BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
-function ongletB(o){BU.o=o;BU.nouv=null;BU.repOk=0;PRS.ok=0;CS.ok=0;dessineBureau();}
+function ongletB(o){BU.o=o;BU.nouv=null;BU.repOk=0;PRS.ok=0;CS.ok=0;FI.ok=0;dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
- const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["rep","Répétition",dr("envoi")],["dr","Droits",peut.droits(r)]].filter(x=>x[2]);
+ const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["fin","Finance",dr("fin")],["grp","Cotisations",GRPS.some(g=>dr(g.d))],["rep","Répétition",dr("envoi")],["dr","Droits",peut.droits(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
  z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
  <div class="chips" role="tablist">${ong.map(([k,t])=>`<button type="button" class="chip" role="tab" aria-pressed="${BU.o===k}" onclick="ongletB('${k}')">${t}${k==="ins"&&nIns?` <b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</div>
  ${BU.nouv||(peut.ajout(r)&&(BU.o==="resume"||BU.o==="mem"))?blocAjout():""}
- <div id="bCorps">${BU.o==="cor"?vueCoranB():BU.o==="pres"?vuePres():BU.o==="rep"?vueRepB():BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
+ <div id="bCorps">${BU.o==="fin"?vueFin():BU.o==="grp"?vueGrp():BU.o==="cor"?vueCoranB():BU.o==="pres"?vuePres():BU.o==="rep"?vueRepB():BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
 const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
 /* Statistiques du bureau : effectifs, commissions, genre, comptes, adiya */
 const COMMS=["Culturelle","Kourel","Organisation","Finance","Secrétariat","Communication","Féminine","Sociale","Sonorisation","Comptabilité matière","Fondateurs"];
@@ -5604,6 +5617,111 @@ function corpsCoranSem(){if(!CS.J.length)return `<div class="card stack centre" 
  <div class="card stack" style="gap:8px"><div class="bu-pres-t"><div><span class="eyebrow">Tout le Dahira</span><b>${fait} / 30 juz lus</b></div><div class="bu-pres-n"><b>${Math.round(fait/30*100)} %</b></div></div><div class="bu-bv"><i style="width:${Math.round(fait/30*100)}%"></i></div>
  <div class="cs-grille">${Array.from({length:30},(_,i)=>{const j=CS.J.find(z=>z.n===i+1)||{};return `<span class="cs-g${j.fait?" ok":""}${j.carte===COMPTE.c?" moi":""}" title="${esc(j.nom||"")}"><b>${i+1}</b><small>${esc(String(j.nom||"").split(" ")[0])}</small></span>`;}).join("")}</div></div>`;}
 async function finiJuz(n){try{await tokFb();await fsMaj(`/coran/${CS.sem}/juz/${String(n).padStart(2,"0")}`,{fait:true,faitLe:new Date().toISOString()});toast("Barakallahou fik");CS.ok=0;await chargeCoranSem(CS.sem);const z=$("#csZ");if(z)z.innerHTML=corpsCoranSem();}catch(e){toast(msgFs(e.message));}}
+/* Finance : campagnes de cotisation (campagnes/{id}), versements (…/versements/{id}) avec reçu, parts des groupes (…/parts/{groupe}),
+   caisse du Dahira (caisse/{id}) avec justificatif. Mode « Finance seule » ou « par groupes » : Kurel 1, Kurel 2 et section féminine
+   collectent chez eux et versent leur part ; les autres membres cotisent directement à la Finance. */
+const GRPS=[{k:"kurel-1",n:"Kurel 1",d:"grpK1"},{k:"kurel-2",n:"Kurel 2",d:"grpK2"},{k:"feminine",n:"Section féminine",d:"grpF"}];
+const MOYENS=[["especes","Espèces"],["wave","Wave"],["om","Orange Money"],["autre","Autre"]];
+const fF=n=>(Math.round(+n||0)).toLocaleString("fr-FR")+" F";
+const grpDe=m=>dansKurel(m.kurel,"kurel-1")?"kurel-1":dansKurel(m.kurel,"kurel-2")?"kurel-2":/^f/i.test(m.genre||"")?"feminine":"";
+const FI={ok:0,en:0,o:"camp",C:[],V:{},P:{},K:[],sel:"",form:"",q:"",g:""};
+const totV=L=>L.reduce((a,x)=>a+(+x.montant||0),0);
+async function fsQueryIn(parent,col,champ,val){const j=await fsReq("POST",`/${parent}:runQuery`,{structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:champ},op:"EQUAL",value:fsV(val)}}}});return (j||[]).filter(x=>x.document).map(x=>fsDec(x.document));}
+async function chargeFin(){FI.en=1;try{await tokFb();FI.C=(await fsList("campagnes")).sort((a,b)=>String(b.le).localeCompare(String(a.le)));
+  const fin=dr("fin"),G=GRPS.filter(g=>dr(g.d)).map(g=>g.k);
+  await Promise.all(FI.C.map(async c=>{FI.V[c.id]=fin?await fsList(`campagnes/${c.id}/versements`).catch(()=>[]):[].concat(...await Promise.all(G.map(g=>fsQueryIn(`campagnes/${c.id}`,"versements","groupe",g).catch(()=>[]))));
+   FI.P[c.id]=fin?await fsList(`campagnes/${c.id}/parts`).catch(()=>[]):(await Promise.all(G.map(g=>fsGet(`/campagnes/${c.id}/parts/${g}`).catch(()=>null)))).filter(Boolean);}));
+  FI.K=fin?(await fsList("caisse").catch(()=>[])).sort((a,b)=>String(b.date).localeCompare(String(a.date))):[];FI.ok=1;}
+ catch(e){toast(msgFs(e.message));FI.ok=1;}FI.en=0;if(/^#bureau$/.test(location.hash))dessineBureau();}
+const chargeTxt=()=>`<p class="muted centre" style="padding:24px 0">Chargement…</p>`;
+/* Ce qu'une campagne a reçu : versements individuels + parts des groupes reçues */
+function bilanCamp(c){const V=FI.V[c.id]||[],P=FI.P[c.id]||[],ind=totV(V.filter(v=>!v.groupe)),grp=c.mode==="groupes"?totV(P.filter(x=>x.statut==="recu")):0,grpV=totV(V.filter(v=>v.groupe));
+ const recu=c.mode==="groupes"?ind+grp:totV(V);return {ind,grp,grpV,recu,pc:c.objectif?Math.min(100,Math.round(recu/c.objectif*100)):0};}
+function vueFin(){if(!FI.ok){if(!FI.en)chargeFin();return chargeTxt();}
+ const sous=[["camp","Campagnes"],["caisse","Caisse"],["bilan","Bilan"]];
+ return `<div class="stack" style="gap:12px"><div class="chips">${sous.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${FI.o===k}" onclick="FI.o='${k}';FI.sel='';FI.form='';dessineBureau()">${t}</button>`).join("")}</div>
+ ${FI.o==="caisse"?vueCaisse():FI.o==="bilan"?vueBilanFin():FI.sel?vueCamp(FI.C.find(c=>c.id===FI.sel)):vueCamps()}</div>`;}
+function vueCamps(){return `${FI.form==="camp"?formCamp():`<button class="bu-add" type="button" onclick="FI.form='camp';dessineBureau()">${ico("plus",18)} Nouvelle campagne</button>`}
+ ${FI.C.map(c=>{const b=bilanCamp(c);return `<button type="button" class="card fi-camp" onclick="FI.sel='${c.id}';dessineBureau()"><span class="fi-ct"><b>${esc(c.titre)}</b><small>${c.mode==="groupes"?"Par groupes":"Finance"}${c.montant?" · "+fF(c.montant)+" / membre":""}${c.ouvert===false?" · clôturée":""}</small></span>
+  <span class="fi-cm"><b>${fF(b.recu)}</b>${c.objectif?`<small>/ ${fF(c.objectif)}</small>`:""}</span><span class="bu-bv"><i style="width:${b.pc}%"></i></span></button>`;}).join("")||`<p class="muted centre">Aucune campagne.</p>`}`;}
+function formCamp(){return `<form class="card stack" style="gap:10px" onsubmit="creerCamp(event)" novalidate>
+ <div class="champ"><label>Campagne</label><input name="titre" placeholder="Magal, Ziar, Laylatoul Qadr…"></div>
+ <div class="bu-2"><div class="champ"><label>Objectif (F)</label><input name="objectif" inputmode="numeric"></div><div class="champ"><label>Par membre (F)</label><input name="montant" inputmode="numeric"></div></div>
+ <div class="chips" role="radiogroup"><label class="chip fi-r"><input type="radio" name="mode" value="finance" checked> Finance seule</label><label class="chip fi-r"><input type="radio" name="mode" value="groupes"> Par groupes</label></div>
+ <div class="bu-2"><div class="champ"><label>Fin</label><input type="date" name="fin"></div><div></div></div>
+ <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><div class="row" style="gap:8px"><button class="btn btn-or" type="submit" style="flex:1">Créer</button><button class="btn btn-ligne" type="button" onclick="FI.form='';dessineBureau()">Annuler</button></div></form>`;}
+const nbF=v=>Math.max(0,Math.round(+String(v||"").replace(/[^\d]/g,"")||0));
+async function creerCamp(ev){ev.preventDefault();const f=ev.target,m=f.querySelector(".note"),t=f.titre.value.trim();if(!t){m.textContent="Donnez un nom à la campagne.";return;}
+ const o={titre:t.slice(0,80),objectif:nbF(f.objectif.value),montant:nbF(f.montant.value),mode:f.mode.value,fin:f.fin.value||"",ouvert:true,par:COMPTE.uid,le:new Date().toISOString()};
+ try{await tokFb();await fsAdd("campagnes",o);FI.form="";FI.ok=0;toast("Campagne créée");await chargeFin();}catch(e){m.textContent=msgFs(e.message);}}
+/* Membres qui cotisent directement à la Finance pour cette campagne */
+const membresCamp=c=>membresPres().filter(m=>c.mode!=="groupes"||!grpDe(m));
+function vueCamp(c){if(!c)return "";const b=bilanCamp(c),V=FI.V[c.id]||[],P=FI.P[c.id]||[],q=FI.q.toLowerCase();
+ const L=membresCamp(c).filter(m=>!q||String(m.nom).toLowerCase().includes(q)).map(m=>({...m,v:totV(V.filter(v=>v.carte===m.carte&&!v.groupe))})).sort((a,b2)=>(a.v-b2.v)||String(a.nom).localeCompare(String(b2.nom),"fr"));
+ return `<button type="button" class="chip" onclick="FI.sel='';dessineBureau()">‹ Campagnes</button>
+ <div class="card stack" style="gap:8px"><span class="eyebrow">${c.mode==="groupes"?"Par groupes":"Finance seule"}${c.fin?" · jusqu'au "+fmtJ(c.fin):""}</span><b class="fi-t">${esc(c.titre)}</b>
+  <div class="fi-big"><b>${fF(b.recu)}</b>${c.objectif?`<small>sur ${fF(c.objectif)} · ${b.pc} %</small>`:""}</div><div class="bu-bv"><i style="width:${b.pc}%"></i></div>
+  ${c.mode==="groupes"?`<div class="bu-stats">${`<div class="bu-stat"><b>${fF(b.ind)}</b><small>individuels</small></div>`}${GRPS.map(g=>{const p=P.find(x=>x.id===g.k),col=totV(V.filter(v=>v.groupe===g.k));return `<div class="bu-stat"><b>${p?fF(p.montant):col?fF(col):"—"}</b><small>${g.n}${p?p.statut==="recu"?" · reçu ✓":" · versé, à confirmer":col?" · collecté":""}</small>${p&&p.statut!=="recu"?`<button class="btn btn-or btn-p" type="button" style="margin-top:6px" onclick="confirmerPart('${c.id}','${g.k}')">Reçu</button>`:""}</div>`;}).join("")}</div>`:""}
+  <div class="row" style="gap:8px">${c.ouvert!==false?`<button class="btn btn-ligne btn-p" type="button" onclick="fermerCamp('${c.id}',false)">Clôturer</button>`:`<button class="btn btn-ligne btn-p" type="button" onclick="fermerCamp('${c.id}',true)">Rouvrir</button>`}</div></div>
+ ${listeCotis(c,L,"")}`;}
+/* Liste des membres avec versé / reste, ajout d'un versement et relance */
+function listeCotis(c,L,g){const q=FI.q;
+ return `<div class="champ"><input type="search" placeholder="Rechercher" value="${esc(q)}" oninput="FI.q=this.value;clearTimeout(window._fq);window._fq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
+ <div class="card fi-l">${L.map(m=>{const reste=c.montant?Math.max(0,c.montant-m.v):0,ok=c.montant&&m.v>=c.montant,cle=c.id+"|"+m.carte;return `<div class="fi-m${ok?" ok":""}"><div class="fi-mt">${avatar(m)}<span class="mid"><b>${esc(m.nom)}</b><small>${m.v?fF(m.v)+" versé":"Rien versé"}${reste?" · reste "+fF(reste):""}</small></span>
+  ${ok?`<span class="bu-ok">✓</span>`:`${reste&&m.tel?`<a class="cs-c" href="${lienWa(m.tel)}?text=${encodeURIComponent("Salam "+String(m.nom).split(" ")[0]+", petit rappel pour la cotisation « "+c.titre+" » : il reste "+fF(reste)+". Barakallahou fik.")}" target="_blank" rel="noopener" aria-label="Relancer ${esc(m.nom)}">${ico("bulle",15)}</a>`:""}<button type="button" class="cs-c" aria-label="Versement de ${esc(m.nom)}" onclick="FI.form=FI.form==='${cle}'?'':'${cle}';dessineBureau()">${ico("plus",15)}</button>`}</div>
+  ${FI.form===cle?`<form class="fi-vf" onsubmit="ajouterVers(event,'${c.id}','${m.carte}','${g}')"><input name="montant" inputmode="numeric" placeholder="Montant" value="${reste||""}"><select name="moyen">${MOYENS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select><button class="btn btn-or btn-p" type="submit">OK</button></form>`:""}</div>`;}).join("")||`<p class="muted centre">Personne.</p>`}</div>`;}
+async function ajouterVers(ev,cid,carte,g){ev.preventDefault();const f=ev.target,mt=nbF(f.montant.value),m=membresPres().find(x=>x.carte===carte);if(!mt)return toast("Montant ?");const b=f.querySelector("button");b.disabled=true;
+ const o={carte,nom:m?m.nom:"",montant:mt,moyen:f.moyen.value,groupe:g,le:new Date().toISOString(),par:COMPTE.uid,parNom:COMPTE.n||""};
+ try{await tokFb();const j=await fsAdd(`campagnes/${cid}/versements`,o);(FI.V[cid]=FI.V[cid]||[]).push({id:String(j.name||"").split("/").pop(),...o});FI.form="";toast(fF(mt)+" enregistré · reçu dans son compte");dessineBureau();}catch(e){b.disabled=false;toast(msgFs(e.message));}}
+async function confirmerPart(cid,g){try{await tokFb();await fsMaj(`/campagnes/${cid}/parts/${g}`,{statut:"recu",recuPar:COMPTE.uid,recuLe:new Date().toISOString()});const p=(FI.P[cid]||[]).find(x=>x.id===g);if(p)p.statut="recu";toast("Part reçue");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+async function fermerCamp(cid,on){try{await tokFb();await fsMaj(`/campagnes/${cid}`,{ouvert:on});const c=FI.C.find(x=>x.id===cid);if(c)c.ouvert=on;dessineBureau();}catch(e){toast(msgFs(e.message));}}
+/* Caisse : entrées et dépenses, avec justificatif en photo */
+const cotisEnc=()=>FI.C.reduce((a,c)=>a+bilanCamp(c).recu,0);
+function vueCaisse(){const E=totV(FI.K.filter(x=>x.type==="entree")),D=totV(FI.K.filter(x=>x.type==="depense")),C=cotisEnc(),S=E+C-D;
+ return `<div class="card stack centre" style="gap:4px"><span class="eyebrow">Solde de la caisse</span><b class="fi-solde${S<0?" neg":""}">${fF(S)}</b><small class="muted">${fF(C)} cotisations · ${fF(E)} autres entrées · ${fF(D)} dépenses</small></div>
+ ${FI.form==="entree"||FI.form==="depense"?formCaisse(FI.form):`<div class="bu-2"><button class="bu-add" type="button" onclick="FI.form='entree';dessineBureau()">${ico("plus",18)} Entrée</button><button class="bu-add fi-dep" type="button" onclick="FI.form='depense';dessineBureau()">${ico("plus",18)} Dépense</button></div>`}
+ <div class="card fi-l">${FI.K.map(x=>`<div class="fi-m"><div class="fi-mt"><span class="fi-ic ${x.type}">${x.type==="entree"?"+":"−"}</span><span class="mid"><b>${esc(x.libelle)}</b><small>${fmtJ(x.date)}${x.parNom?" · "+esc(x.parNom):""}</small></span><b class="${x.type==="entree"?"bu-ok":"fi-neg"}">${x.type==="entree"?"+":"−"}${fF(x.montant)}</b>${photoSure(x.photo)?`<img class="fi-pj zoomable" src="${esc(x.photo)}" alt="Justificatif">`:""}</div></div>`).join("")||`<p class="muted centre">Aucune opération.</p>`}</div>`;}
+function formCaisse(t){return `<form class="card stack" style="gap:10px" onsubmit="ajouterCaisse(event,'${t}')" novalidate><span class="eyebrow">${t==="entree"?"Entrée":"Dépense"}</span>
+ <div class="champ"><label>Libellé</label><input name="libelle"></div><div class="bu-2"><div class="champ"><label>Montant (F)</label><input name="montant" inputmode="numeric"></div><div class="champ"><label>Date</label><input type="date" name="date" value="${isoJ()}"></div></div>
+ <label class="bu-fi">${ico("image",18)}<span>Justificatif (photo)</span><input type="file" name="pj" accept="image/*" onchange="this.previousElementSibling.textContent=this.files[0]?this.files[0].name:'Justificatif'"></label>
+ <p class="note" role="status" style="color:#F6B4A0;margin:0"></p><div class="row" style="gap:8px"><button class="btn btn-or" type="submit" style="flex:1">Enregistrer</button><button class="btn btn-ligne" type="button" onclick="FI.form='';dessineBureau()">Annuler</button></div></form>`;}
+function photoPj(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const t=900,k=Math.min(1,t/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.7,d=c.toDataURL("image/jpeg",q);while(d.length>190000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q);}ok(d);};im.onerror=ko;im.src=u;});}
+async function ajouterCaisse(ev,t){ev.preventDefault();const f=ev.target,m=f.querySelector(".note"),lib=f.libelle.value.trim(),mt=nbF(f.montant.value);if(!lib||!mt){m.textContent="Libellé et montant.";return;}
+ const b=f.querySelector("[type=submit]");b.disabled=true;try{const o={type:t,libelle:lib.slice(0,120),montant:mt,date:f.date.value||isoJ(),par:COMPTE.uid,parNom:COMPTE.n||"",le:new Date().toISOString(),photo:""};
+  if(f.pj.files[0])o.photo=await photoPj(f.pj.files[0]);await tokFb();const j=await fsAdd("caisse",o);FI.K.unshift({id:String(j.name||"").split("/").pop(),...o});FI.K.sort((a,b2)=>String(b2.date).localeCompare(String(a.date)));FI.form="";toast("Enregistré");dessineBureau();}
+ catch(e){b.disabled=false;m.textContent=msgFs(e.message);}}
+/* Bilan : par mois (caisse + versements) et par campagne, par moyen de paiement */
+function vueBilanFin(){const M={},add=(d,k,v)=>{const c=String(d||"").slice(0,7);if(!c)return;M[c]=M[c]||{e:0,d:0,c:0};M[c][k]+=v;};
+ FI.K.forEach(x=>add(x.date,x.type==="entree"?"e":"d",+x.montant||0));FI.C.forEach(c=>{(FI.V[c.id]||[]).filter(v=>!v.groupe||c.mode!=="groupes").forEach(v=>add(v.le,"c",+v.montant||0));if(c.mode==="groupes")(FI.P[c.id]||[]).filter(x=>x.statut==="recu").forEach(x=>add(x.recuLe||x.le,"c",+x.montant||0));});
+ const Mo=Object.keys(M).sort().reverse(),by={};FI.C.forEach(c=>(FI.V[c.id]||[]).forEach(v=>by[v.moyen]=(by[v.moyen]||0)+(+v.montant||0)));const mx=Math.max(1,...Object.values(by));
+ return `<div class="card stack" style="gap:8px"><span class="eyebrow">Par mois</span>${Mo.map(c=>{const x=M[c],[a,m2]=c.split("-");return `<div class="fi-mois"><b>${cap(MOIS_L[+m2-1])} ${a}</b><span class="bu-ok">+${fF(x.e+x.c)}</span><span class="fi-neg">${x.d?"−"+fF(x.d):""}</span><b>${fF(x.e+x.c-x.d)}</b></div>`;}).join("")||`<small class="muted">Rien pour l'instant.</small>`}</div>
+ <div class="card stack" style="gap:8px"><span class="eyebrow">Par campagne</span>${FI.C.map(c=>{const b=bilanCamp(c);return `<div class="bu-bar"><span class="bu-bl">${esc(c.titre)}</span><span class="bu-bv"><i style="width:${b.pc}%"></i></span><b>${fF(b.recu)}</b></div>`;}).join("")||`<small class="muted">Aucune campagne.</small>`}</div>
+ ${Object.keys(by).length?`<div class="card stack" style="gap:8px"><span class="eyebrow">Par moyen</span>${MOYENS.filter(([k])=>by[k]).map(([k,t])=>`<div class="bu-bar"><span class="bu-bl">${t}</span><span class="bu-bv"><i style="width:${Math.round(by[k]/mx*100)}%"></i></span><b>${fF(by[k])}</b></div>`).join("")}</div>`:""}`;}
+/* Cotisations d'un groupe (responsable du Kurel 1, du Kurel 2 ou de la section féminine) */
+function vueGrp(){if(!FI.ok){if(!FI.en)chargeFin();return chargeTxt();}const G=GRPS.filter(g=>dr(g.d));if(!FI.g||!G.find(g=>g.k===FI.g))FI.g=G[0].k;const g=GRPS.find(x=>x.k===FI.g);
+ const C=FI.C.filter(c=>c.mode==="groupes"&&c.ouvert!==false),c=FI.C.find(x=>x.id===FI.sel&&x.mode==="groupes")||C[0];
+ return `<div class="stack" style="gap:12px">${G.length>1?`<div class="chips">${G.map(x=>`<button type="button" class="chip" aria-pressed="${FI.g===x.k}" onclick="FI.g='${x.k}';dessineBureau()">${x.n}</button>`).join("")}</div>`:""}
+ ${C.length>1?`<div class="chips bu-dates">${C.map(x=>`<button type="button" class="chip" aria-pressed="${c&&c.id===x.id}" onclick="FI.sel='${x.id}';dessineBureau()">${esc(x.titre)}</button>`).join("")}</div>`:""}
+ ${c?(()=>{const V=(FI.V[c.id]||[]).filter(v=>v.groupe===g.k),tot=totV(V),p=(FI.P[c.id]||[]).find(x=>x.id===g.k),M=membresPres().filter(m=>grpDe(m)===g.k).map(m=>({...m,v:totV(V.filter(v=>v.carte===m.carte))})).filter(m=>!FI.q||String(m.nom).toLowerCase().includes(FI.q.toLowerCase())).sort((a,b)=>(a.v-b.v)||String(a.nom).localeCompare(String(b.nom),"fr"));
+  return `<div class="card stack" style="gap:8px"><span class="eyebrow">${g.n} · ${esc(c.titre)}</span><div class="fi-big"><b>${fF(tot)}</b><small>collectés${c.montant?" · "+fF(c.montant)+" / membre":""}</small></div>
+   ${p?`<small class="${p.statut==="recu"?"bu-ok":"muted"}">${fF(p.montant)} versés à la Finance · ${p.statut==="recu"?"reçu ✓":"à confirmer"}</small>`:""}
+   ${tot&&(!p||p.statut!=="recu")?`<button class="btn btn-or btn-p" type="button" onclick="envoyerPart('${c.id}','${g.k}',${tot})">${ico("monnaie",16)} Verser ${fF(tot)} à la Finance</button>`:""}</div>
+  ${listeCotis(c,M,g.k)}`;})():`<p class="muted centre">Aucune campagne par groupes en cours.</p>`}</div>`;}
+async function envoyerPart(cid,g,mt){if(!confirm("Déclarer "+fF(mt)+" versés à la Finance ?"))return;try{await tokFb();const o={montant:mt,statut:"envoye",par:COMPTE.uid,parNom:COMPTE.n||"",le:new Date().toISOString()};await fsSet(`/campagnes/${cid}/parts/${g}`,o);
+  const L=FI.P[cid]=(FI.P[cid]||[]).filter(x=>x.id!==g);L.push({id:g,...o});toast("Part déclarée · la Finance confirme");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+/* Mes cotisations : chaque membre voit ce qu'il a versé, ce qui reste, et ses reçus */
+PAGES["mes-cotisations"]=()=>{if(!COMPTE)return PAGES.compte();setTimeout(chargeMesCotis,0);
+ return `${entete("t-dim","Mon compte","Mes cotisations","","","#compte")}<div class="wrap stack" style="max-width:560px;gap:14px" id="mcZ">${chargeTxt()}</div>${pied()}`;};
+async function chargeMesCotis(){const z=$("#mcZ");if(!z)return;try{await tokFb();
+  const [C,j]=await Promise.all([fsList("campagnes"),fsReq("POST",":runQuery",{structuredQuery:{from:[{collectionId:"versements",allDescendants:true}],where:{fieldFilter:{field:{fieldPath:"carte"},op:"EQUAL",value:fsV(COMPTE.c)}}}})]);
+  const V=(j||[]).filter(x=>x.document).map(x=>({...fsDec(x.document),cid:x.document.name.split("/").slice(-3)[0]}));window.MES_V=V;window.MES_C=C;
+  z.innerHTML=C.filter(c=>c.ouvert!==false||V.some(v=>v.cid===c.id)).map(c=>{const mv=V.filter(v=>v.cid===c.id),t=totV(mv),reste=c.montant?Math.max(0,c.montant-t):0;
+   return `<div class="card stack" style="gap:8px"><span class="eyebrow">${esc(c.titre)}</span><div class="fi-big"><b>${fF(t)}</b><small>${c.montant?(reste?"reste "+fF(reste):"✓ complet"):"versé"}</small></div>${c.montant?`<div class="bu-bv"><i style="width:${Math.min(100,Math.round(t/c.montant*100))}%"></i></div>`:""}
+    ${mv.map(v=>`<button type="button" class="ligne bu-l fi-recu" onclick="voirRecu('${v.id}')"><span class="mid"><b>${fF(v.montant)}</b><small>${fmtJ(String(v.le).slice(0,10))} · ${(MOYENS.find(x=>x[0]===v.moyen)||["",""])[1]}</small></span><small class="bu-r">Reçu ›</small></button>`).join("")}</div>`;}).join("")||`<div class="card stack centre"><span class="pic">${ico("monnaie",22)}</span><b>Aucune cotisation en cours</b></div>`;}
+ catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
+function voirRecu(id){const v=(window.MES_V||[]).find(x=>x.id===id);if(!v)return;
+ modale("Reçu",`<div class="fi-recu-c"><img src="assets/logo_maraxib_blanc.png" alt="" width="60"><b>Dahira Jalibatoul Marahib</b><small>Reçu n° ${esc(String(id).slice(0,8).toUpperCase())}</small><b class="fi-recu-m">${fF(v.montant)}</b><b>${esc(((window.MES_C||[]).find(c=>c.id===v.cid)||{}).titre||"")}</b>
+  <div class="fi-recu-l"><span>Membre</span><b>${esc(v.nom||COMPTE.n||"")}</b><span>Carte</span><b>${esc(v.carte)}</b><span>Date</span><b>${fmtJ(String(v.le).slice(0,10))} ${String(v.le).slice(0,4)}</b><span>Moyen</span><b>${(MOYENS.find(x=>x[0]===v.moyen)||["",""])[1]}</b>${v.parNom?`<span>Reçu par</span><b>${esc(v.parNom)}</b>`:""}</div></div>`);}
 /* Onglet Répétition (droit « envoi ») : envoyer aux kurels une xassida à répéter, avec son son et ses pages */
 const RB={ouv:false,k:"kurel-1",lib:"",pr:""};
 const tailleF=n=>n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" Mo":Math.max(1,Math.round(n/1024))+" Ko";
@@ -6523,7 +6641,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
+  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${ligneP("monnaie","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
 {KURELS.forEach(x=>{const f=PAGES[x.k];PAGES[x.k]=()=>{if(accesKurel(x.k)){setTimeout(chargeReps,0);return f();}return pageKurelFerme(x.k);};});
