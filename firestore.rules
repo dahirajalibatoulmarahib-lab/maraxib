@@ -15,11 +15,15 @@ service cloud.firestore {
     // Droits donnés par l'administrateur à chaque membre (liste « droits » de sa fiche).
     // Sans liste, les droits viennent de sa fonction dans le bureau. L'administrateur a tous les droits.
     function droitsParDefaut() {
-      return {'finance': ['membres', 'adiya', 'adiyaV', 'fin'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'inscriptions'],
+      return {'finance': ['membres', 'adiya', 'adiyaV', 'fin'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'ajout', 'inscriptions'],
               'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2', 'grpK1', 'grpK2'], 'sociale': ['membres', 'presences'],
-              'organisation': ['membres'], 'culturelle': ['membres'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres', 'grpF']};
+              'organisation': ['membres'], 'culturelle': ['membres', 'coran'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres', 'grpF']};
     }
-    function droits() { return !estMembre() ? [] : (('droits' in fiche()) && fiche().droits is list ? fiche().droits : droitsParDefaut().get(fiche().role, [])); }
+    // Droits par rôle, cochés par l'administrateur dans l'application (document config/roles) ; sinon droits par défaut du rôle.
+    function cfgRoles() { return exists(/databases/$(database)/documents/config/roles) ? get(/databases/$(database)/documents/config/roles).data.get('droits', {}) : {}; }
+    function droits() { return !estMembre() ? [] : cfgRoles().get(fiche().role, droitsParDefaut().get(fiche().role, [])); }
+    // Rôles qu'on peut donner avec le droit « roles » (jamais administrateur).
+    function roleOk(r) { return r in ['membre', 'communication', 'finance', 'culturelle', 'organisation', 'sociale', 'kurel', 'sonorisation', 'moral', 'comptabilite', 'feminine', 'oustaz']; }
     function a(d) { return admin() || (estMembre() && d in droits()); }
     function voitListe() { return a('membres') || a('ajout') || a('kurels') || a('presences') || a('coran') || a('fin') || a('grpK1') || a('grpK2') || a('grpF'); }
     // Responsable des cotisations d'un groupe : Kurel 1 (grpK1), Kurel 2 (grpK2), section féminine (grpF).
@@ -52,6 +56,9 @@ service cloud.firestore {
       allow create: if admin() || activation(uid);
       // Le membre peut seulement changer sa photo et demander à rejoindre un kurel.
       allow update: if admin()
+        // Droit « roles » : donner un rôle à un membre (jamais toucher un administrateur ni soi-même).
+        || (a('roles') && uid != request.auth.uid && resource.data.get('role', 'membre') != 'admin'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']) && roleOk(request.resource.data.role))
         // Droit « kurels » : mettre un membre dans le kurel 1, le kurel 2 ou les deux.
         || (a('kurels')
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kurel', 'demandeKurel'])
@@ -81,6 +88,8 @@ service cloud.firestore {
             && kurelOk(request.resource.data.get('kurel', '')));
       allow delete: if admin();
       allow update: if admin()
+        || (a('roles') && resource.data.get('role', 'membre') != 'admin'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']) && roleOk(request.resource.data.role))
         || (a('kurels')
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kurel'])
             && kurelOk(request.resource.data.get('kurel', '')))
@@ -314,6 +323,11 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['d']) && texte(request.resource.data.d, 950000);
         allow delete: if gereCom(get(/databases/$(database)/documents/docs/$(id)).data.com);
       }
+    }
+    // Réglage des droits de chaque rôle : tout membre le lit, seul l'administrateur l'écrit.
+    match /config/roles {
+      allow read: if estMembre();
+      allow write: if admin() && request.resource.data.keys().hasOnly(['droits', 'le', 'par']) && request.resource.data.droits is map;
     }
     // Journal des actions : le bureau écrit, seul l'administrateur lit.
     match /journal/{id} {
