@@ -1,0 +1,62 @@
+# Essai automatique de l'Adhan natif sur un téléphone Android 14 simulé (sans publier d'APK).
+name: Essai Adhan Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android-app/natif/**"
+      - ".github/workflows/android-essai.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Projet Android (comme l'appli publiée)
+        run: |
+          npm install
+          npx cap add android
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cp -r res/* android/app/src/main/res/
+          cp natif/*.java android/app/src/main/java/sn/jalibatoulmarahib/app/
+          python3 natif/manifeste.py android/app/src/main/AndroidManifest.xml > /dev/null
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+      - name: Activer KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Essai sur Android 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: android-app
+          script: bash natif/test-emulateur.sh android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: essai-adhan
+          path: android-app/resultats
