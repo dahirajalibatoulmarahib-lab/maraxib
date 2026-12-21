@@ -2364,6 +2364,7 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .vx-p:active{transform:scale(.92)}
 .papier .vx-p,#xasCorps.ar-seul .vx-p{display:none}
 .lec-clair .vx-p{border-color:rgba(29,43,41,.15);background:none;color:#5A7672}
+.hl-b.on{border-color:rgba(127,214,192,.6);color:#7FD6C0}
 /* le texte suit le zoom de lecture */
 #juzV,.jb,.bk-papier,.lire-c,.ft-carte{zoom:var(--zt,1)}
 </style>
@@ -2839,10 +2840,37 @@ async function chargeFav(){const e=$("#favL");if(!e||!FAV.length)return;const ou
  }catch(err){}}
  if($("#favL"))$("#favL").innerHTML=out.join("")||`<p class="muted centre">Vos favoris n'ont pas pu être chargés.</p>`;}
 
+/* ===== Hors ligne : garder une xassida (PDF, son, texte), un podcast ou le Coran sur le téléphone ===== */
+const HL_C="maraxib-hl";let HL={};try{HL=JSON.parse(localStorage.getItem("djm-hl")||"{}");}catch(e){}
+function hlSauve(){try{localStorage.setItem("djm-hl",JSON.stringify(HL));}catch(e){}}
+const hlLocal=u=>u&&!/^(https?:)?\/\//.test(u);
+function hlListe(k){
+ if(k==="coran")return {t:"Le Coran",s:"Texte arabe et traduction",h:"#coran",u:["assets/coran/ar.json","assets/coran/fr.json"]};
+ if(k[0]==="x"){const i=+k.slice(1),o=avecSon(xasPdfTri()[i]);if(!o)return null;const u=[],d=(o.pages&&o.pages.d)||1;if(o.pages)for(let p=0;p<o.pages.n;p++)u.push(o.pages.dir+"/p"+String(p+d).padStart(2,"0")+".webp");if(hlLocal(o.son))u.push(o.son);return u.length?{t:o.t,s:o.son&&hlLocal(o.son)?"PDF et son":"PDF",h:"#xpdf-"+i,u}:null;}
+ if(k[0]==="t"){const id=k.slice(1),x=KHASSAIDES.find(y=>y.id===id);return x?{t:x.t,s:"Texte",h:"#xassida-"+id,u:x.p.map(n=>"assets/xassidas/"+n+".json")}:null;}
+ if(k[0]==="e"){const id=k.slice(1),L=LISTES[id];if(!L||!L.pistes||!L.pistes.every(p=>hlLocal(p.src)))return null;return {t:L.titre,s:L.genre||"Sons",h:"#ecoute-"+id,u:[...L.pistes.map(p=>p.src),...L.pistes.map(p=>p.img).filter(hlLocal)]};}
+ return null;}
+const hlBtn=k=>hlListe(k)?(HL[k]?`<button class="btn btn-ligne hl-b on" type="button" onclick="hlMenu('${k}')">${ico("check",16)} Sur ce téléphone</button>`:`<button class="btn btn-ligne hl-b" type="button" onclick="hlTelecharge('${k}',this)">${ico("dl",16)} Hors ligne</button>`):"";
+async function hlTelecharge(k,b){const L=hlListe(k);if(!L)return;if(!("caches" in window)){toast("Ce téléphone ne garde pas les fichiers");return;}
+ const t0=b?b.innerHTML:"";if(b)b.disabled=true;let tot=0;
+ try{const c=await caches.open(HL_C);for(let j=0;j<L.u.length;j++){if(b)b.textContent=`${j+1} / ${L.u.length}…`;const u=new URL(L.u[j],location.href).href;
+   let r=await c.match(u);if(!r){r=await fetch(u);if(!r.ok)throw new Error(u);await c.put(u,r.clone());}tot+=(await r.blob()).size;}
+  HL[k]={t:L.t,s:L.s,h:L.h,o:tot,d:Date.now()};hlSauve();toast("Gardé sur ce téléphone");if(b)b.outerHTML=hlBtn(k);}
+ catch(e){toast("Téléchargement interrompu, vérifiez la connexion");if(b){b.disabled=false;b.innerHTML=t0;}}}
+async function hlRetire(k){const L=hlListe(k);try{const c=await caches.open(HL_C);if(L)for(const u of L.u)await c.delete(new URL(u,location.href).href);}catch(e){}delete HL[k];hlSauve();document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");ici();}
+function hlMenu(k){const H=HL[k];if(!H)return;modale(esc(H.t),`<p style="margin:0">${ico("check",16)} Sur ce téléphone · ${koFr(H.o||0)}</p>`,`<button class="btn btn-ligne" type="button" onclick="hlRetire('${k}')">${ico("reset",16)} Retirer</button>`);}
+PAGES["hors-ligne"]=()=>{const K=Object.keys(HL),tot=K.reduce((a,k)=>a+(HL[k].o||0),0);
+ return `${entete("t-mos","Paramètres","Hors ligne",K.length?K.length+" · "+koFr(tot):"","","#parametres")}
+ <div class="wrap etroit stack" style="gap:14px">
+  ${K.length?`<div class="fine">${K.map(k=>ligneP(k==="coran"?"coran":k[0]==="e"?"casque":"xassidas",esc(HL[k].t),esc(HL[k].s)+" · "+koFr(HL[k].o||0),`href="${HL[k].h}"`)).join("")}</div>`:`<p class="cg-vide">${ico("dl",28)}<br>Touchez « Hors ligne » sur une xassida, un PDF ou un son.</p>`}
+  ${HL.coran?"":`<div class="row" style="justify-content:center">${hlBtn("coran").replace("Hors ligne","Le Coran hors ligne")}</div>`}
+  ${K.length?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="hlTout()">${ico("reset",16)} Tout retirer</button></div>`:""}
+ </div>${pied()}`;};
+async function hlTout(){for(const k of Object.keys(HL))await hlRetire(k);}
 /* ===== Recherche partout : rubriques, xassidas, Coran, sons, leçons, livres, articles, beuyits ; membres pour le bureau ===== */
 let qG="",IDX_G=null,REG_G=null;
 const nG=t=>sansAcc(String(t||"")).replace(/kh/g,"x").replace(/ou/g,"u").replace(/dj/g,"j").replace(/q/g,"k").replace(/([aeiu])\1+/g,"$1").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
-const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#zikrs","Zikrs recommandés","chapelet","Zikr"],["#chapelet","Chapelet","chapelet","Kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#farata","Farata","livre","Laab · Julli · purification · prière"],["#lecons","Leçons","livre",""],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","L'histoire du mouridisme","minaret",""],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
+const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#zikrs","Zikrs recommandés","chapelet","Zikr"],["#chapelet","Chapelet","chapelet","Kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#farata","Farata","livre","Laab · Julli · purification · prière"],["#lecons","Leçons","livre",""],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","L'histoire du mouridisme","minaret",""],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
 async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.push({g,t,s:s||"",h,i,ar:ar||"",k:nG(t+" "+(s||"")),ka:ar?sansHar(ar):""});
  RUBR_G.forEach(([h,t,i,s])=>add("Rubriques",t,s,h,i));
  KHASSAIDES.forEach(x=>add("Xassidas",x.t,"Texte · "+x.nb+" beuyits","#xassida-"+x.id,"xassidas",x.a));
@@ -4006,7 +4034,7 @@ function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-x
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
  if(o.son)setTimeout(()=>initLs(i),0);
- return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button></div>`:""}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
+ return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
 /* Lecteur simple (18/12) : pour écouter une xassida avec son PDF, sans les outils de répétition.
    Titre, temps, barre, précédent / lecture / stop / suivant. La barre du haut se glisse pour le réduire.
    Le lecteur de répétition (A, B, Key, vitesse…) reste dans Répétition libre et dans la répétition des kurels. */
@@ -4378,7 +4406,7 @@ function pageXassida(id,pi){const x=KHASSAIDES.find(k=>k.id===id);if(!x)return P
  <div class="wrap etroit">${nav}<div class="row" id="modeX" role="group" aria-label="Mode de lecture" style="gap:6px;justify-content:center;margin-top:10px"><button class="chip" type="button" aria-pressed="${!arSeul}" onclick="modeXas(false)">Avec traduction</button><button class="chip" type="button" aria-pressed="${arSeul}" onclick="modeXas(true)">Arabe seul</button></div>
  <p class="note centre" style="margin:8px 0 0"><a class="lien-or" href="#signes-warsh">Comment lire les signes : voyelles, chadda, hamza…</a></p>
  ${pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#xpdf-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} ${(XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t))||{}).son?"PDF et son":"PDF"}</a></div>`:""}
- <div id="xasCorps" class="stack ${arSeul?"ar-seul":""}" style="gap:12px;margin-top:14px"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${bas}
+ <div class="row" style="justify-content:center;margin-top:10px">${hlBtn("t"+x.id)}</div><div id="xasCorps" class="stack ${arSeul?"ar-seul":""}" style="gap:12px;margin-top:14px"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${bas}
   <p class="note centre" style="margin-top:22px">Texte arabe, transcription et traduction : Khassida Dataset (licence MIT).</p></div>${pied()}`;}
 async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
  try{const d=XCACHE[n]||(XCACHE[n]=await (await fetch("assets/xassidas/"+n+".json")).json());if(!$("#xasCorps"))return;
@@ -6059,6 +6087,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
   ${ligneP("cloche","Notifications","Du jour · prières",'href="#notifications"')}
   ${ligneP("minaret","Notifications et Adhan","Son · prières · essai",'href="#adhan"')}
   ${ligneP("globe","Langue","",'onclick="langueP()"',"Français")}
+  ${ligneP("dl","Hors ligne","Gardé sur ce téléphone",'href="#hors-ligne"',Object.keys(HL).length?String(Object.keys(HL).length):"")}
   ${ligneP("stock","Stockage","Données gardées sur ce téléphone",'onclick="stockageP()"',koFr(tailleDonnees()))}
   ${ligneP("partage","Partager l'application","Envoyer le lien à un proche",'onclick="partageApp()"')}
  </div>
@@ -6194,7 +6223,7 @@ function pageListe(k){
  const visuel=L.photo?`<div class="pochette"><img class="rond" src="${L.photo}" alt="${esc(L.titre)}"><span class="eyebrow" style="font-size:.64rem">${L.eb||MAG}</span><b style="font-size:1.1rem">${esc(L.titre)}</b></div>`
    :`<img id="podImg" src="${p.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`;
  return `${entete("t-mos",L.genre,esc(L.titre),(L.qr?`${L.desc} ${N} sourates.`:`${L.desc} ${N} ${L.photo?"xassidas":"parties"} · ${dureeTxt(dureeTot(k))}.`),L.ar?`<p class="ar" lang="ar" style="font-size:1.6rem;color:var(--or);line-height:1.6">${L.ar}</p>`:"",L.cat)}
- <div class="wrap"><div class="grille grille-2" style="align-items:start">
+ <div class="wrap">${hlListe("e"+k)?`<div class="row" style="justify-content:center;margin:0 0 12px">${hlBtn("e"+k)}</div>`:""}<div class="grille grille-2" style="align-items:start">
   <div class="card stack colle">${visuel}
    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div style="min-width:0"><span class="eyebrow" id="podEb">${L.photo?`Piste ${i+1} / ${N}`:p.t}</span><b style="display:block" id="podTitre">${esc(L.photo?p.t:L.titre)}</b><small class="muted">${esc(L.voix)}</small></div>
     <button class="chip" type="button" aria-label="Vitesse de lecture" onclick="vitessePod(this)">${vitesse.toString().replace(".",",")}×</button></div>
