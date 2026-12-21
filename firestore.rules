@@ -24,6 +24,13 @@ service cloud.firestore {
     function voitListe() { return a('membres') || a('ajout') || a('kurels') || a('presences') || a('coran') || a('fin') || a('grpK1') || a('grpK2') || a('grpF'); }
     // Responsable des cotisations d'un groupe : Kurel 1 (grpK1), Kurel 2 (grpK2), section féminine (grpF).
     function gereGrp(g) { return (g == 'kurel-1' && a('grpK1')) || (g == 'kurel-2' && a('grpK2')) || (g == 'feminine' && a('grpF')); }
+    // Membre du bureau : une fonction du bureau ou au moins un droit donné par l'administrateur.
+    function bureauR() {
+      return estMembre() && (role() in ['admin', 'finance', 'communication', 'moral', 'organisation', 'culturelle', 'kurel', 'sociale', 'comptabilite', 'sonorisation', 'feminine'] || droits().size() > 0);
+    }
+    function comOk(c) { return c in ['moral', 'finance', 'communication', 'organisation', 'culturelle', 'kurel', 'sociale', 'comptabilite', 'sonorisation', 'feminine']; }
+    // Gère une commission : son responsable (sa fonction) ou l'administrateur.
+    function gereCom(c) { return admin() || role() == c; }
     function montantOk(v) { return v is int && v > 0 && v <= 100000000; }
     function kurelOk(v) { return v in ['', 'kurel-1', 'kurel-2', 'kurel-1 kurel-2']; }
     // Membre du kurel k (sur sa fiche, ou sur le registre s'il a été placé avant d'activer son compte).
@@ -258,6 +265,61 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['type', 'libelle', 'montant', 'date', 'par', 'parNom', 'le', 'photo'])
         && request.resource.data.type in ['entree', 'depense'] && montantOk(request.resource.data.montant)
         && texte(request.resource.data.libelle, 120) && texte(request.resource.data.photo, 200000);
+    }
+
+    // Espaces des commissions. Fil : tout le bureau lit et écrit ; chacun retire ses messages, le responsable ceux de sa commission.
+    match /com/{c}/fil/{id} {
+      allow read: if bureauR() && comOk(c);
+      allow create: if bureauR() && comOk(c)
+        && request.resource.data.keys().hasOnly(['par', 'nom', 'de', 'txt', 'le'])
+        && request.resource.data.par == request.auth.uid && texte(request.resource.data.txt, 1000) && request.resource.data.txt.size() > 0;
+      allow delete: if gereCom(c) || (bureauR() && resource.data.par == request.auth.uid);
+    }
+    // Tâches d'une commission : son responsable les gère ; la personne chargée de la tâche la coche.
+    match /taches/{id} {
+      allow read: if bureauR();
+      allow create: if comOk(request.resource.data.com) && gereCom(request.resource.data.com)
+        && request.resource.data.keys().hasOnly(['com', 'titre', 'pour', 'pourNom', 'echeance', 'fait', 'faitLe', 'par', 'le'])
+        && texte(request.resource.data.titre, 160) && request.resource.data.fait is bool;
+      allow update: if (gereCom(resource.data.com) && request.resource.data.com == resource.data.com
+          && request.resource.data.keys().hasOnly(['com', 'titre', 'pour', 'pourNom', 'echeance', 'fait', 'faitLe', 'par', 'le']))
+        || (bureauR() && resource.data.pour == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fait', 'faitLe']));
+      allow delete: if gereCom(resource.data.com);
+    }
+    // Demandes entre commissions (ex. budget à la Finance) : la commission qui reçoit accepte ou refuse.
+    match /demandes/{id} {
+      allow read: if bureauR();
+      allow create: if bureauR() && comOk(request.resource.data.de) && comOk(request.resource.data.a)
+        && request.resource.data.de != request.resource.data.a && gereCom(request.resource.data.de)
+        && request.resource.data.keys().hasOnly(['de', 'a', 'objet', 'detail', 'montant', 'statut', 'par', 'parNom', 'le'])
+        && request.resource.data.statut == 'attente' && request.resource.data.montant is int && request.resource.data.montant >= 0
+        && texte(request.resource.data.objet, 120) && texte(request.resource.data.detail, 2000) && request.resource.data.par == request.auth.uid;
+      allow update: if gereCom(resource.data.a) && resource.data.statut == 'attente'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'reponse', 'repPar', 'repNom', 'repLe'])
+        && request.resource.data.statut in ['accepte', 'refuse'] && texte(request.resource.data.reponse, 500);
+      allow delete: if admin() || (resource.data.par == request.auth.uid && resource.data.statut == 'attente');
+    }
+    // Comptes rendus et documents : « bureau » (le bureau seul) ou « tous » (tous les membres). Le PDF est à part.
+    match /docs/{id} {
+      allow read: if bureauR() || (estMembre() && resource.data.vis == 'tous');
+      allow create, update: if comOk(request.resource.data.com) && gereCom(request.resource.data.com)
+        && request.resource.data.keys().hasOnly(['com', 'type', 'titre', 'texte', 'nomPdf', 'vis', 'par', 'parNom', 'le'])
+        && request.resource.data.type in ['pv', 'doc'] && request.resource.data.vis in ['bureau', 'tous']
+        && texte(request.resource.data.titre, 120) && texte(request.resource.data.texte, 20000);
+      allow delete: if gereCom(resource.data.com);
+      match /f/{x} {
+        allow read: if bureauR() || (estMembre() && get(/databases/$(database)/documents/docs/$(id)).data.vis == 'tous');
+        allow create, update: if x == 'pdf' && gereCom(get(/databases/$(database)/documents/docs/$(id)).data.com)
+          && request.resource.data.keys().hasOnly(['d']) && texte(request.resource.data.d, 950000);
+        allow delete: if gereCom(get(/databases/$(database)/documents/docs/$(id)).data.com);
+      }
+    }
+    // Journal des actions : le bureau écrit, seul l'administrateur lit.
+    match /journal/{id} {
+      allow read, delete: if admin();
+      allow create: if bureauR() && request.resource.data.keys().hasOnly(['t', 'txt', 'par', 'nom', 'le'])
+        && request.resource.data.par == request.auth.uid && texte(request.resource.data.txt, 200) && texte(request.resource.data.t, 20);
     }
 
     // Voix de l'oustaz (une par lettre) : tout le monde écoute ; seuls l'oustaz et l'administrateur enregistrent.
