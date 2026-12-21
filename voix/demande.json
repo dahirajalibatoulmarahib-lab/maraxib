@@ -1,4 +1,4 @@
-{"lot":"essai-voix-2","items":[
- {"id":"francais-multi","model":"eleven_multilingual_v2","text":"Se purifier est obligatoire : la prière n'est jamais valable sans purification."},
- {"id":"wolof-v3","model":"eleven_v3","text":"Maa ngi tàmblee ci turu Yàlla."}
+{"lot":"essai-cle-3","items":[
+ {"id":"francais-1","model":"eleven_multilingual_v2","text":"Bienvenue dans le cours Apprendre à lire."},
+ {"id":"francais-2","model":"eleven_multilingual_v2","text":"Écoute bien, puis répète la lettre."}
 ]}
