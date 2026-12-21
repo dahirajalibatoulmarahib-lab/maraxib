@@ -2337,6 +2337,32 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .sq{display:flex;flex-direction:column;gap:12px;padding-top:8px}.sq i{display:block;height:64px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.06) 75%);background-size:300% 100%;animation:sqA 1.3s ease-in-out infinite}.sq i:first-child{height:150px}
 @keyframes sqA{0%{background-position:100% 0}100%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.sq i{animation:none}}
+
+/* Ouverture 2026 (MaraXib Digital) : motif d'étoiles en or, icône qui sort du flou, anneau de lumière, reflet, nom lettre à lettre */
+.ix{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(120% 80% at 50% 42%,#0E4744 0%,#08302E 45%,#031A19 100%);-webkit-tap-highlight-color:transparent}
+.ix-motif{position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;transform:translate(-50%,-50%) scale(.55) rotate(-24deg);opacity:0;animation:ixMotif 2.8s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none}
+.ix-voile{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 44%,transparent 0,rgba(3,26,25,.55) 60%,#031A19 100%);pointer-events:none}
+.ix-c{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-6vh}
+.ix-lg{position:relative;width:124px;height:124px}
+.ix-halo{position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,210,122,.38),rgba(243,210,122,.08) 55%,transparent 72%);opacity:0;transform:scale(.6);animation:ixHalo 1.6s ease-out .55s forwards}
+.ix-anneau{position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(243,210,122,.35) 80%,#F3D27A 94%,#fff 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));opacity:0;animation:ixAnneau 1.4s cubic-bezier(.45,0,.2,1) .15s forwards}
+.ix-logo{position:absolute;inset:0;border-radius:32px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(243,210,122,.35);opacity:0;transform:scale(.5) translateY(18px);filter:blur(16px);animation:ixLogo 1s cubic-bezier(.16,1,.3,1) .2s forwards}
+.ix-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.ix-logo::after{content:"";position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);transform:translateX(-110%);animation:ixReflet .85s ease-in-out .95s forwards}
+.ix-nom{margin-top:34px;font:700 1.6rem/1.15 Poppins,system-ui,sans-serif;letter-spacing:.4px;color:#F5F8F6;white-space:nowrap}
+.ix-nom span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(8px);animation:ixL .65s cubic-bezier(.16,1,.3,1) forwards}
+.ix-nom .ix-d{color:#F3D27A}
+.ix-ville{margin-top:10px;font:600 .7rem/1 Poppins,system-ui,sans-serif;color:rgba(243,210,122,.9);letter-spacing:16px;padding-left:16px;opacity:0;animation:ixVille 1s cubic-bezier(.16,1,.3,1) 1.55s forwards}
+.ix.sort{animation:ixSort .6s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes ixMotif{to{opacity:.16;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes ixHalo{0%{opacity:0;transform:scale(.6)}45%{opacity:1;transform:scale(1.05)}100%{opacity:.7;transform:scale(1)}}
+@keyframes ixAnneau{0%{opacity:0;transform:rotate(-120deg) scale(.82)}18%{opacity:1}75%{opacity:1}100%{opacity:0;transform:rotate(240deg) scale(1.08)}}
+@keyframes ixLogo{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes ixReflet{to{transform:translateX(110%)}}
+@keyframes ixL{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes ixVille{to{opacity:1;letter-spacing:7px;padding-left:7px}}
+@keyframes ixSort{to{opacity:0;transform:scale(1.12);filter:blur(10px)}}
+@media (prefers-reduced-motion:reduce){.ix *,.ix{animation:none!important}.ix-logo,.ix-nom span,.ix-ville,.ix-halo{opacity:1!important;transform:none!important;filter:none!important}.ix-motif{opacity:.16!important;transform:translate(-50%,-50%)!important}}
 </style>
 
 <style id="design-2027">
@@ -6912,7 +6938,24 @@ window.addEventListener("hashchange",route);
 {let yN=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-yN)<8)return;document.body.classList.toggle("nav-cache",y>yN&&y>140);yN=y;},{passive:true});addEventListener("hashchange",()=>{document.body.classList.remove("nav-cache");yN=0;});}
 chargePrefs();route();
 majRetour();
+/* Ouverture 2026 : environ 2,6 s, un toucher passe. ?intro=nouveau la montre aussi sur le site (aperçu). */
+function intro2(){
+  const etoile=(x,y,r)=>{let d="";for(let k=0;k<16;k++){const a=Math.PI*k/8,rr=k%2?r*.62:r;d+=(k?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+" "+(y+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}Z"/>`;};
+  const NOM="MaraXib",D="Digital";let k=0;const L=t=>[...t].map(c=>`<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">${c}</span>`).join("");
+  const I=document.createElement("div");I.className="ix";I.setAttribute("aria-hidden","true");
+  I.innerHTML=`<svg class="ix-motif" viewBox="0 0 400 400"><defs><pattern id="ixP" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#F3D27A" stroke-width="1">${etoile(40,40,30)}${etoile(0,0,30)}${etoile(80,0,30)}${etoile(0,80,30)}${etoile(80,80,30)}<circle cx="40" cy="40" r="9"/></g></pattern></defs><rect width="400" height="400" fill="url(#ixP)"/></svg><div class="ix-voile"></div>
+   <div class="ix-c"><div class="ix-lg"><span class="ix-halo"></span><span class="ix-anneau"></span><div class="ix-logo"><img src="assets/icons/icon-512.png" alt=""></div></div>
+   <div class="ix-nom">${L(NOM)}<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">&nbsp;</span><b class="ix-d">${L(D)}</b></div><div class="ix-ville">TOUBA PIKINE</div></div>`;
+  document.body.appendChild(I);document.body.classList.add("verrou");
+  let fini=false;
+  const fin=()=>{if(fini)return;fini=true;I.classList.add("sort");document.body.classList.remove("verrou");
+    const a=$("#app"),h=$(".top"),n=$(".nav-bas");[a,h,n].forEach(e=>e&&e.classList.add("entree"));setTimeout(()=>[a,h,n].forEach(e=>e&&e.classList.remove("entree")),1200);
+    try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();entreeApp();},620);};
+  const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(fin,reduit?900:2600);I.addEventListener("click",fin);
+}
 (function generique(){
+  if(/[?&]intro=nouveau\b/.test(location.search)){const I0=$("#intro");if(I0)I0.remove();intro2();return;}
   /* Ouverture (≈3,4 s ; un toucher passe) : trait d'or → cercle → logo dévoilé → nom écrit lettre à lettre → l'application apparaît. Une fois par visite. */
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
