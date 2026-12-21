@@ -49,6 +49,13 @@ jobs:
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" $G
           grep -E "versionCode|versionName" $G
 
+      - name: Adhan natif (alarmes, lecture appli fermée, redémarrage)
+        run: |
+          D=android/app/src/main/java/sn/jalibatoulmarahib/app
+          ls $D
+          cp natif/*.java $D/
+          python3 natif/manifeste.py android/app/src/main/AndroidManifest.xml
+
       - name: Synchroniser
         run: npx cap sync android
 
