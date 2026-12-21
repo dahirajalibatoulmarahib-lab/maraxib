@@ -156,6 +156,36 @@ service cloud.firestore {
       }
     }
 
+    // Présences : une séance par dahira (identifiant = date). Les membres voient la liste des séances, jamais le code du QR.
+    match /seances/{d} {
+      allow read: if estMembre();
+      allow create, update: if a('presences')
+        && request.resource.data.keys().hasOnly(['date', 'titre', 'ouvert', 'par', 'le'])
+        && request.resource.data.date == d && request.resource.data.ouvert is bool && texte(request.resource.data.titre, 80);
+      allow delete: if a('presences');
+      // Code du QR d'entrée : seulement pour qui coche les présences.
+      match /secret/{x} {
+        allow read, write: if a('presences');
+      }
+      // Un présent par n° de carte : coché par la commission (droit « presences ») ou par le membre lui-même avec le QR.
+      match /presents/{carte} {
+        allow read: if a('presences') || (estMembre() && carte == fiche().carte);
+        allow create: if (a('presences')
+            && request.resource.data.keys().hasOnly(['carte', 'nom', 'le', 'mode', 'par'])
+            && request.resource.data.carte == carte && request.resource.data.mode == 'bureau' && request.resource.data.par == request.auth.uid)
+          || (estMembre() && carte == fiche().carte
+            && request.resource.data.keys().hasOnly(['carte', 'nom', 'le', 'mode', 'code', 'par'])
+            && request.resource.data.carte == carte && request.resource.data.mode == 'qr' && request.resource.data.par == request.auth.uid
+            && get(/databases/$(database)/documents/seances/$(d)).data.ouvert == true
+            && request.resource.data.code == get(/databases/$(database)/documents/seances/$(d)/secret/code).data.v);
+        allow delete: if a('presences');
+      }
+    }
+    // « Ma présence » : chaque membre retrouve ses propres présences dans toutes les séances.
+    match /{chemin=**}/presents/{carte} {
+      allow read: if estMembre() && resource.data.carte == fiche().carte;
+    }
+
     // Voix de l'oustaz (une par lettre) : tout le monde écoute ; seuls l'oustaz et l'administrateur enregistrent.
     match /voix/{id} {
       allow read: if true;
