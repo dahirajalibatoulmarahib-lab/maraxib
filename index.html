@@ -2333,6 +2333,10 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .pg-c{position:fixed;top:calc(82px + env(safe-area-inset-top));left:16px;z-index:35;padding:5px 14px;border-radius:99px;background:rgba(12,40,38,.88);border:1px solid rgba(243,210,122,.5);color:#F3D27A;font:600 .82rem/1.2 var(--f-ui,Poppins,sans-serif);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
 .pg-c[hidden]{display:none}
 .recit .av:not(:has(img)){background:linear-gradient(145deg,#0F6A6D,#123B39)}
+
+.sq{display:flex;flex-direction:column;gap:12px;padding-top:8px}.sq i{display:block;height:64px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.06) 75%);background-size:300% 100%;animation:sqA 1.3s ease-in-out infinite}.sq i:first-child{height:150px}
+@keyframes sqA{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sq i{animation:none}}
 </style>
 
 <style id="design-2027">
@@ -6078,7 +6082,7 @@ async function chargeBK(id){if(!BK[id])BK[id]=await (await fetch("assets/jang/"+
 const lecBK=id=>{const out=[];BK[id].modules.forEach((m,mi)=>m.l.forEach(l=>out.push({...l,m:mi,mt:m.t,col:m.col,ill:m.ill})));return out;};
 const cleBK=(id,k)=>(id==="jawhar"?"jn":id)+"-"+k;
 const faitBK=(id,k)=>!!JNF[cleBK(id,k)];
-const chargement=(retour)=>`${entete("t-coran","Xassidas","Apprendre","Chargement…","",retour||"#les-xassidas")}<div class="wrap"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${pied()}`;
+const chargement=(retour)=>`${entete("t-coran","Xassidas","Apprendre","Chargement…","",retour||"#les-xassidas")}<div class="wrap sq" aria-busy="true" aria-label="Chargement"><i></i><i></i><i></i><i></i></div>${pied()}`;
 const LEGENDE=`<div class="legende"><b class="k-ob">obligatoire</b><b class="k-tr">traditionnel</b><b class="k-me">méritoire · permis</b><b class="k-bl">blâmable</b><b class="k-in">interdit</b><b class="k-nu">nul</b></div>`;
 PAGES.jang=()=>{const manq=LIVRES.filter(([id])=>!BK[id]);if(manq.length){Promise.all(manq.map(([id])=>chargeBK(id))).then(route).catch(()=>toast("Chargement impossible"));return chargement();}
  return `${entete("t-coran","Xassidas","Apprendre","Apprendre les obligations du croyant, pas à pas, avec les écrits de Cheikh Ahmadou Bamba.","","#les-xassidas")}
