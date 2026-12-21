@@ -2290,6 +2290,24 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .alb-s{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.alb-s::-webkit-scrollbar{display:none}
 .alb-s figure{flex:none;width:100%;height:100%;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
 .alb-s img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+
+/* Revue 21/12 : en-tête léger, barre du bas en verre, onglets en puces, bandes d'illustration fines */
+.top-ret[hidden],#btnReglages{display:none!important}
+#btnCompte .ini{font:700 .8rem/1 var(--f-ui,Poppins,sans-serif);letter-spacing:.02em;color:var(--or)}
+@media (max-width:899px){
+ .nav-bas{transition:transform .28s ease}
+ .nav-bas a{background:transparent!important}
+ .nav-bas a[aria-current="page"]{background:rgba(243,210,122,.14)!important;color:#F3D27A!important;box-shadow:none!important}
+ .nav-bas a[aria-current="page"]::after{content:"";position:absolute;bottom:6px;left:42%;right:42%;height:3px;border-radius:2px;background:#D9A940}
+ body.nav-cache .nav-bas{transform:translateY(calc(100% + 24px))}
+ .mini,.rp{transition:bottom .28s ease}
+ body.nav-cache .mini{bottom:calc(12px + env(safe-area-inset-bottom))}
+ body.nav-cache .rp{bottom:env(safe-area-inset-bottom)}
+}
+.tete-k .onglets-k{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+.tete-k .onglets-k::-webkit-scrollbar{display:none}
+.tete-k .onglets-k button{flex:1 0 auto;padding:0 16px;white-space:nowrap}
+.ban-ill{aspect-ratio:5/1!important}
 </style>
 
 <style id="design-2027">
@@ -3807,7 +3825,7 @@ function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k)
   <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
   ${ftCorps(k,n,l)}</article>
   ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null,ok=ftOk(k,n),lib=ok||ftAdmin(),nom=sk?(sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"):"Farata";
-   return `${lib?`<a class="ft-go" href="#farata-${k}-${n}-test">${ok?"✓ Refaire le test":"Faire le test"}</a>`:""}<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${lib?`<a class="sv" href="${sk?`#farata-${sk[0]}-${sk[1]}`:"#farata"}">${nom} →</a>`:`<a class="sv" href="#farata-${k}-${n}-test">Test → ${sk?nom:"fin"}</a>`}</nav>`;})()}
+   return `${lib?`<a class="ft-go" href="#farata-${k}-${n}-test">${ok?"✓ Refaire le test":"Faire le test"}</a>`:""}<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${lib?`<a class="ft-sv" href="${sk?`#farata-${sk[0]}-${sk[1]}`:"#farata"}">${nom} →</a>`:`<a class="ft-sv" href="#farata-${k}-${n}-test">Test → ${sk?nom:"fin"}</a>`}</nav>`;})()}
  </div>${pied()}`;}
 let FTQ=null;
 function ftQuestions(k,n){const l=GD.lecons[k][n-1],autre=FT_K.find(x=>x!==k),nm=x=>sansAcc(x).replace(/[^a-z0-9]/g,"");
@@ -3950,7 +3968,7 @@ function versSuivi(p,d,ok){if(ok){if(SUIVI_P.includes(p)&&/^\d{4}-\d\d-\d\d$/.te
  const aff=()=>{const c=document.getElementById("suiviP");if(c){c.outerHTML=carteSuivi();const n=document.getElementById("suiviP");if(n)n.scrollIntoView({block:"center"});}if(!ok)demandeSuivi(p,d);};
  if(location.hash==="#horaires")aff();else{location.hash="#horaires";setTimeout(aff,500);}}
 /* réponse depuis la notification (Oui / Pas encore / toucher), même si l'application était fermée */
-if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(L&&L.addListener)L.addListener("localNotificationActionPerformed",ev=>{const n=ev&&ev.notification,x=n&&n.extra;if(!x||!x.p||!x.d)return;
+if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(L&&L.addListener)L.addListener("localNotificationActionPerformed",ev=>{const n=ev&&ev.notification,x=n&&n.extra;if(x&&typeof x.lien==="string"&&/^#[a-z-]+$/.test(x.lien)){location.hash=x.lien;return;}if(!x||!x.p||!x.d)return;
  if(ev.actionId==="non")return;setTimeout(()=>versSuivi(x.p,x.d,ev.actionId==="oui"),ev.actionId==="oui"?0:900);});}catch(e){}}
 /* site et iPhone : depuis la notification (lien ?prie=… ou message du service worker) */
 if(!estNatif()){try{const q=new URLSearchParams(location.search),p=q.get("prie"),d=q.get("j");if(p&&d){history.replaceState(null,"",location.pathname+(location.hash||"#horaires"));setTimeout(()=>versSuivi(p,d,q.get("ok")==="1"),1800);}}catch(e){}
@@ -5777,14 +5795,26 @@ function vueAd(r){const M=moisListe(),mo=BU.mois,A=BU.ad.filter(a=>a.mois===mo),
  <div class="bu-stats" style="margin-top:10px"><div class="bu-stat"><b>${A.filter(a=>a.statut==="valide").length}</b><small>validés</small></div><div class="bu-stat"><b>${A.filter(a=>a.statut==="declare").length}</b><small>à vérifier</small></div><div class="bu-stat"><b>${sans.length}</b><small>sans envoi</small></div></div>
  <div class="fine" style="margin-top:12px">${A.sort((a,b)=>(a.statut===b.statut?0:a.statut==="declare"?-1:1)).map(a=>`<div class="ligne bu-l"><span class="mid"><b>${esc(a.nom||"")}</b><small>${esc(a.moyen||"")} · ${a.le?dateFr(Date.parse(a.le)):""}</small></span>
   ${a.statut==="valide"?`<small class="bu-ok">✓ Validé</small>`:peut.adG(r)?`<button class="btn btn-or btn-p" type="button" onclick="valideAd('${a.id}')">Valider</button>`:`<small class="muted">À vérifier</small>`}</div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucun envoi déclaré pour ce mois.</p>`}</div>
- ${sans.length?`<details class="det" style="margin-top:12px"><summary>Pas encore d'envoi (${sans.length})</summary><div class="fine" style="margin-top:8px">${sans.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}</small></span>${r!=="moral"&&x.tel?`<a class="btn btn-ligne btn-p" href="${lienWa(x.tel)}" target="_blank" rel="noopener">Rappeler</a>`:""}</div>`).join("")}</div></details>`:""}`;}
-async function valideAd(id){try{await fsMaj("/adiya/"+id,{statut:"valide",valPar:COMPTE.uid,valLe:new Date().toISOString()});const a=BU.ad.find(x=>x.id===id);if(a)a.statut="valide";toast("Adiya validé");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+ ${sans.length?`<details class="det" style="margin-top:12px"><summary>Pas encore d'envoi (${sans.length})</summary>
+  ${r!=="moral"?`<button class="btn btn-doux btn-p" type="button" style="margin-top:8px" onclick="copierRappelAd('${mo}')">${ico("bulle",15)} Copier le rappel pour le groupe</button>`:""}
+  <div class="fine" style="margin-top:8px">${sans.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${esc(x.nom)}</b><small>${esc(x.carte||"")}</small></span>${r!=="moral"&&x.tel?`<a class="btn btn-ligne btn-p" href="${lienWa(x.tel)}?text=${encodeURIComponent(texteRappelAd(mo,x.nom))}" target="_blank" rel="noopener">Rappeler</a>`:""}${peut.adG(r)?`<button class="btn btn-doux btn-p" type="button" onclick="recuMainAd('${x.id}','${mo}')">Reçu</button>`:""}</div>`).join("")}</div></details>`:""}`;}
+const moisTxt=mo=>{const [a,m]=String(mo).split("-");return cap(MOIS_L[+m-1])+" "+a;};
+const texteRappelAd=(mo,nom)=>`Assalamou aleykoum${nom?" "+String(nom).split(" ")[0]:""}, petit rappel : l'adiya de ${moisTxt(mo)} (${ADIYA.montant}) est à envoyer à ${ADIYA.nom} par Wave ou Orange Money au ${ADIYA.tel}. Barakallahou fik.\nDahira Jalibatoul Marahib Touba Pikine`;
+function copierRappelAd(mo){const t=texteRappelAd(mo,"");try{navigator.clipboard.writeText(t).then(()=>toast("Rappel copié : collez-le dans le groupe WhatsApp"),()=>toast(t));}catch(e){toast(t);}}
+/* Adiya reçu en main (espèces) : la Finance l'enregistre directement comme validé */
+async function recuMainAd(uid,mo){const m=BU.m.find(x=>x.id===uid);if(!m||!confirm("Adiya de "+moisTxt(mo)+" reçu de "+m.nom+" ?"))return;
+ const o={uid,nom:m.nom||"",tel:m.tel||"",mois:mo,moyen:"Espèces",statut:"valide",le:new Date().toISOString(),valPar:COMPTE.uid,valNom:COMPTE.n||"",valLe:new Date().toISOString()};
+ try{await tokFb();await fsSet(`/adiya/${uid}_${mo}`,o);BU.ad.push({id:uid+"_"+mo,...o});toast("Adiya enregistré · reçu dans son compte");dessineBureau();}catch(e){toast(msgFs(e.message));}}
+async function valideAd(id){try{await fsMaj("/adiya/"+id,{statut:"valide",valPar:COMPTE.uid,valNom:COMPTE.n||"",valLe:new Date().toISOString()});const a=BU.ad.find(x=>x.id===id);if(a)a.statut="valide";toast("Adiya validé");dessineBureau();}catch(e){toast(msgFs(e.message));}}
 
 /* Adiya du membre connecté : la déclaration part au bureau, la commission finance la valide */
 async function declareAdiya(mois,moyen,nom){if(!COMPTE||!COMPTE.rt)return false;try{await tokFb();
   await fsSet(`/adiya/${COMPTE.uid}_${mois}`,{uid:COMPTE.uid,nom:COMPTE.n||nom,tel:COMPTE.tel||"",mois,moyen,statut:"declare",le:new Date().toISOString()});return true;}catch(e){return false;}}
 async function chargeMesAdiyas(){const e=$("#mesAd");if(!e||!COMPTE)return;try{await tokFb();const L=await fsQuery("adiya","uid",COMPTE.uid),M=moisListe();
-  e.innerHTML=`<span class="eyebrow">Mes adiyas</span><div class="fine">${M.map(m=>{const a=L.find(x=>x.mois===m.c);return `<div class="ligne bu-l"><span class="mid"><b>${m.t}</b></span>${a?a.statut==="valide"?`<small class="bu-ok">✓ Reçu par la commission</small>`:`<small class="muted">Envoyé · en vérification</small>`:`<small class="muted">—</small>`}</div>`;}).join("")}</div>`;}catch(x){e.innerHTML="";}}
+  window.MES_AD=L;let nv=0;L.forEach(x=>{if(x.mois&&!AD[x.mois]){AD[x.mois]={moyen:x.moyen||"",le:String(x.le||"").slice(0,10)};nv=1;}});if(nv){sauveAD();if(location.hash==="#adiya")return ici();}e.innerHTML=`<span class="eyebrow">Mes adiyas</span><div class="fine">${M.map(m=>{const a=L.find(x=>x.mois===m.c);return a&&a.statut==="valide"?`<button type="button" class="ligne bu-l fi-recu" onclick="voirRecuAd('${a.id}')"><span class="mid"><b>${m.t}</b><small class="bu-ok">✓ Reçu par la commission</small></span><small class="bu-r">Reçu ›</small></button>`:`<div class="ligne bu-l"><span class="mid"><b>${m.t}</b></span>${a?`<small class="muted">Envoyé · en vérification</small>`:`<small class="muted">—</small>`}</div>`;}).join("")}</div>`;}catch(x){e.innerHTML="";}}
+function voirRecuAd(id){const a=(window.MES_AD||[]).find(x=>x.id===id);if(!a)return;const d=String(a.valLe||a.le||"");
+ modale("Reçu",`<div class="fi-recu-c"><img src="assets/logo_maraxib_blanc.png" alt="" width="60"><b>Dahira Jalibatoul Marahib</b><small>Reçu d'adiya n° ${esc(String(a.mois).replace("-",""))}-${esc(String(COMPTE.c||"").slice(-4))}</small><b class="fi-recu-m">${ADIYA.montant}</b><b>Adiya de ${moisTxt(a.mois)}</b>
+  <div class="fi-recu-l"><span>Membre</span><b>${esc(a.nom||COMPTE.n||"")}</b>${COMPTE.c?`<span>Carte</span><b>${esc(COMPTE.c)}</b>`:""}<span>Moyen</span><b>${esc(a.moyen||"")}</b><span>Validé le</span><b>${d?fmtJ(d.slice(0,10))+" "+d.slice(0,4):""}</b>${a.valNom?`<span>Par</span><b>${esc(a.valNom)}</b>`:""}</div></div>`);}
 
 /* Titres des rubriques de l'accueil : médaillon, titre, accès à la rubrique */
 const FOND_BADGE="";
@@ -6163,11 +6193,11 @@ function moisListe(){const n=new Date(),out=[];for(let k=0;k<6;k++){const d=new 
 function copierNum(){const t=ADIYA.tel.replace(/\s/g,"");try{navigator.clipboard.writeText(t).then(()=>toast("Numéro copié : "+ADIYA.tel),()=>toast("Numéro : "+ADIYA.tel));}catch(e){toast("Numéro : "+ADIYA.tel);}}
 function prevenirAD(ev){ev.preventDefault();const nm=$("#adNom").value.trim();if(!nm){toast("Écrivez votre prénom et nom");return;}
  const m=$("#adMois"),mo=$("#adMoyen").value,mt=m.options[m.selectedIndex].text;
- AD[m.value]={moyen:mo,le:cleJour(Date.now())};AD.nom=nm;sauveAD();declareAdiya(m.value,mo,nm).then(ok=>{if(ok)chargeMesAdiyas();});
+ AD[m.value]={moyen:mo,le:cleJour(Date.now())};AD.nom=nm;sauveAD();try{const P=plugLN();if(estNatif()&&P)P.cancel({notifications:[{id:idRappelAd(m.value,0)},{id:idRappelAd(m.value,1)}]}).catch(()=>{});}catch(e){}declareAdiya(m.value,mo,nm).then(ok=>{if(ok)chargeMesAdiyas();});
  const txt=`Assalamou aleykoum ${ADIYA.nom}, je viens d'envoyer mon adiya de ${mt} (${ADIYA.montant}) par ${mo}.\nPrénom et nom : ${nm}\nDahira Jalibatoul Marahib Touba Pikine`;
  window.open("https://wa.me/"+ADIYA.wa+"?text="+encodeURIComponent(txt),"_blank","noopener");route();}
 function blocAdiyaAccueil(){const c=moisListe()[0];
- return `<a class="card acc-prog" href="#adiya"><span class="pic">${ico("monnaie",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Adiya mensuel</small><b>${AD[c.c]?"✓ "+c.t+" : envoyé":ADIYA.montant+" pour "+c.t}</b></span><img src="assets/paiement/wave.png" alt="Wave" width="26" height="26" style="border-radius:7px"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="26" height="26" style="border-radius:7px">${chev()}</a>`;}
+ return `<a class="card acc-prog" href="#adiya"><span class="pic">${ico("monnaie",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Adiya mensuel</small><b>${AD[c.c]?"✓ "+c.t+" : envoyé":new Date().getUTCDate()>=25?"⏰ Fin du mois : adiya de "+c.t:ADIYA.montant+" pour "+c.t}</b></span><img src="assets/paiement/wave.png" alt="Wave" width="26" height="26" style="border-radius:7px"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="26" height="26" style="border-radius:7px">${chev()}</a>`;}
 PAGES.adiya=()=>{const L=moisListe(),c=L[0],an=new Date().getUTCFullYear();
  return `${entete("t-dim","Commission finance","Adiya mensuel","L'adiya mensuel est obligatoire pour chaque membre : 1 000 F par mois, envoyés à la commission finance par Wave ou Orange Money.")}
  <div class="wrap stack" style="gap:16px">
@@ -6539,7 +6569,7 @@ const fbAuth=(act,c)=>fbAppel("https://identitytoolkit.googleapis.com/v1/account
 const MAUVAIS=/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/;
 function msgFb(m){m=String(m||"");if(/CARTE_DEJA_ACTIVEE/.test(m))return "Cette carte a déjà un compte. Connectez-vous avec votre code personnel, ou contactez le bureau du Dahira.";if(/TOO_MANY/.test(m))return "Trop d'essais. Patientez quelques minutes, puis réessayez.";if(/USER_DISABLED/.test(m))return "Ce compte est suspendu. Contactez le bureau du Dahira.";if(/WEAK_PASSWORD/.test(m))return "Le code doit contenir au moins 6 caractères.";if(/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|INVALID_ID_TOKEN/.test(m))return "Pour votre sécurité, déconnectez-vous puis reconnectez-vous.";if(MAUVAIS.test(m))return "Numéro ou code incorrect.";return "Pas de connexion internet. Vérifiez votre réseau et réessayez.";}
 function garderCompte(c){COMPTE=c;try{c?localStorage.setItem("djm-compte",JSON.stringify(c)):localStorage.removeItem("djm-compte");}catch(e){}majCompte();}
-function majCompte(){const b=$("#btnCompte");if(b){b.classList.toggle("on",!!COMPTE);b.setAttribute("aria-label",COMPTE?"Mon compte":"Se connecter");}}
+function majCompte(){const b=$("#btnCompte");if(b){b.classList.toggle("on",!!COMPTE);try{const n=COMPTE&&COMPTE.n?String(COMPTE.n).trim().split(/\s+/):[];b.innerHTML=n.length?`<span class="ini">${esc((n[0][0]+(n.length>1?n[n.length-1][0]:"")).toUpperCase())}</span>`:ico("compte",20);}catch(e){}b.setAttribute("aria-label",COMPTE?"Mon compte":"Se connecter");}}
 const prenomC=()=>COMPTE?String(COMPTE.n||"").trim().split(/\s+/)[0]:"";
 const initialesC=()=>{const m=String(COMPTE&&COMPTE.n||"").trim().split(/\s+/);return (((m[0]||"")[0]||"")+(m.length>1?(m[m.length-1][0]||""):"")).toUpperCase()||"M";};
 const telAff=d=>{d=String(d||"");if(d.length===12&&d.startsWith("221")){const x=d.slice(3);return `+221 ${x.slice(0,2)} ${x.slice(2,5)} ${x.slice(5,7)} ${x.slice(7)}`;}return d?"+"+d:"";};
@@ -6638,7 +6668,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <div class="fine">${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${ligneP("monnaie","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
+  <div class="fine">${ligneP("reglages","Paramètres","Texte · affichage",'href="#parametres"')}${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${ligneP("monnaie","Adiya mensuel","Payer ma cotisation",'href="#adiya"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${ligneP("monnaie","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
 {KURELS.forEach(x=>{const f=PAGES[x.k];PAGES[x.k]=()=>{if(accesKurel(x.k)){setTimeout(chargeReps,0);return f();}return pageKurelFerme(x.k);};});
@@ -6683,6 +6713,7 @@ function retourApp(){if(fermeDessus())return;
  addEventListener("touchend",e=>{if(!suivi)return;suivi=false;const t=e.changedTouches[0],dx=(t.clientX-x0)*bord;cache();if(dx>=SEUIL)retourApp();},{passive:true});
  addEventListener("touchcancel",()=>{suivi=false;cache();},{passive:true});})();
 window.addEventListener("hashchange",route);
+{let yN=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-yN)<8)return;document.body.classList.toggle("nav-cache",y>yN&&y>140);yN=y;},{passive:true});addEventListener("hashchange",()=>{document.body.classList.remove("nav-cache");yN=0;});}
 chargePrefs();route();
 majRetour();
 (function generique(){
@@ -6783,7 +6814,11 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
    if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}
    if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}
   if(jr.length)await L.schedule({notifications:jr});
+  if(COMPTE||AD.nom){const ra=[],n0=new Date();for(let k=0;k<2;k++){const y=n0.getUTCFullYear(),m=n0.getUTCMonth()+k,d=new Date(Date.UTC(y,m,1)),cle=moisCle(d.getUTCFullYear(),d.getUTCMonth());if(AD[cle])continue;
+    const fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();[25,fin].forEach((j,i)=>{const at=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),j,19,0);if(at>now+3e4)ra.push({id:idRappelAd(cle,i),title:"Adiya de "+moisTxt(cle),body:ADIYA.montant+" à envoyer à "+ADIYA.nom+" (Wave ou Orange Money)",channelId:"rappels",...ic,extra:{lien:"#adiya"},schedule:{at:new Date(at),allowWhileIdle:true}});});}
+   if(ra.length)await L.schedule({notifications:ra});}
  }catch(e){if(demande)toast("Les rappels n'ont pas pu être programmés");}}
+const idRappelAd=(cle,i)=>5000+(+cle.slice(5,7))*10+i;
 /* au premier lancement de l'application : demander une seule fois l'autorisation des notifications */
 /* à chaque ouverture : si les notifications ne sont pas autorisées, le demander tout de suite ; sur Android hors appli, proposer l'appli (une fois par jour) */
 var APK_URL="https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk";
@@ -6887,7 +6922,7 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 .ft-k{font-style:normal;color:var(--or);font-weight:700}
 .ft-ph{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px;counter-reset:ph}.ft-ph li{position:relative;padding:14px 14px 14px 52px;border-radius:18px;background:rgba(3,40,38,.45);font-size:1.12rem;line-height:1.5;counter-increment:ph}.ft-ph li::before{content:counter(ph);position:absolute;left:14px;top:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-weight:700;font-size:.85rem}
 .ft-carte .zc-bf{margin-top:12px}
-.ft-nav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 10px}.ft-nav a{flex:1;text-align:center;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}.ft-nav a.sv{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
+.ft-nav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 10px}.ft-nav a{flex:1;text-align:center;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}.ft-nav a.ft-sv{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
 .ft-go{display:block;width:max-content;margin:18px auto 8px;padding:10px 22px;border-radius:999px;border:1px solid rgba(243,210,122,.55);color:var(--or);font-weight:600;font-size:.92rem;text-decoration:none}
 .ft-q{padding:16px;display:flex;flex-direction:column;gap:12px}.ft-q>b{font-size:1rem;line-height:1.35}.ft-rs{display:flex;flex-direction:column;gap:8px}.ft-r{text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:.93rem;line-height:1.35;cursor:pointer}.ft-r.bon{border-color:#5FD08A;background:rgba(95,208,138,.18)}.ft-r.faux{border-color:#E86A6A;background:rgba(232,106,106,.16)}.ft-r:disabled{cursor:default}
 .ft-res{padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.ft-res b{font-size:1.2rem}.ft-res.ok b{color:var(--or)}
