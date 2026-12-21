@@ -186,6 +186,27 @@ service cloud.firestore {
       allow read: if estMembre() && resource.data.carte == fiche().carte;
     }
 
+    // Coran de la semaine (identifiant = lundi de la semaine) : 30 juz, un par membre ; tout membre voit l'avancement.
+    match /coran/{sem} {
+      allow read: if estMembre();
+      allow create, update: if a('coran') && request.resource.data.keys().hasOnly(['debut', 'par', 'le']);
+      allow delete: if a('coran');
+      match /juz/{n} {
+        allow read: if estMembre();
+        allow create: if a('coran')
+          && request.resource.data.keys().hasOnly(['n', 'carte', 'nom', 'fait', 'faitLe', 'par'])
+          && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 30;
+        // Le responsable modifie tout ; le membre coche seulement son propre juz comme lu.
+        allow update: if (a('coran')
+            && request.resource.data.keys().hasOnly(['n', 'carte', 'nom', 'fait', 'faitLe', 'par'])
+            && request.resource.data.n == resource.data.n)
+          || (estMembre() && resource.data.carte == fiche().carte
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fait', 'faitLe'])
+            && request.resource.data.fait == true);
+        allow delete: if a('coran');
+      }
+    }
+
     // Voix de l'oustaz (une par lettre) : tout le monde écoute ; seuls l'oustaz et l'administrateur enregistrent.
     match /voix/{id} {
       allow read: if true;
