@@ -171,3 +171,4 @@ Mis à jour le 21/12/2026 22 h 05 (Dakar). **En pause sur demande d'Ousmane (21/
 - En ligne : « Objectif du jour » sur l'Accueil sous le Wird (Wird Ma'houz + Xassida du jour à cocher, série de jours complets). Clé locale nouvelle : `djm-obj` (60 derniers jours gardés).
 - Hors ligne et recherche unique : déjà faits par le fil KM9a (#cherche, téléchargements).
 - Tableau du bureau : couvert par l'onglet « Résumé » de l'Espace bureau (fil Wmok). Ne pas doubler.
+- 22/12 : « Feuilles du bas » en ligne : sur téléphone, `modale()` s'ouvre en feuille qui monte du bas (classe `mod-f`), on la ferme en glissant ; `feuille(html)` et `choixVitesse(v,cb)` disponibles pour les petits choix.
