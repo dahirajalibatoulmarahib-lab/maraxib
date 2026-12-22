@@ -2982,7 +2982,7 @@ addEventListener("hashchange",lecVoixStop);
 let APPRIS=[];try{APPRIS=JSON.parse(localStorage.getItem("djm-appris")||"[]");}catch(e){}
 const appBtn=id=>`<button class="btn btn-ligne hl-b${APPRIS.includes(id)?" on":""}" type="button" onclick="appToggle('${id}',this)">${ico(APPRIS.includes(id)?"check":"etoile",16)} ${APPRIS.includes(id)?"Apprise":"Je l'ai apprise"}</button>`;
 function appToggle(id,b){const i=APPRIS.indexOf(id);if(i<0){APPRIS.unshift(id);toast("Bravo, qu'Allah l'accepte");}else APPRIS.splice(i,1);try{localStorage.setItem("djm-appris",JSON.stringify(APPRIS));}catch(e){}if(b)b.outerHTML=appBtn(id);}
-PAGES.parcours=()=>{if(!GD){fetch("assets/guide/guide.json").then(r=>r.json()).then(d=>{GD=d;if(location.hash==="#parcours")ici();}).catch(()=>{});}
+PAGES.parcours=()=>{if(!GD){fetch("assets/guide/guide.json?v=2212").then(r=>r.json()).then(d=>{GD=d;if(location.hash==="#parcours")ici();}).catch(()=>{});}
  const S=lireSuivi(),a=aujUTC();let pt=0,ph=0;for(let i=0;i<30;i++){const d=S.j[cleJour(a-i*864e5)]||{};Object.values(d).forEach(v=>{pt++;if(v&&v.a)ph++;});}
  const E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).length,tl=nbLecons(),fk=["purification","priere"],fd=GD?fk.reduce((x,k)=>x+ftNb(k),0):0,ft=GD?fk.reduce((x,k)=>x+((GD.lecons[k]||[]).length),0):0,
   gl=Object.keys(GD_LU).length,bk=Object.keys(JNF).filter(k=>JNF[k]).length,perles=Object.values(W.jours||{}).reduce((x,v)=>x+(+v||0),0),ax=APPRIS.length;
@@ -3040,7 +3040,7 @@ async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.pus
  SOURATES.forEach(S=>add("Coran","Sourate "+S.nom,S.n+" · "+S.fr,"#sourate-"+S.n,"coran",S.ar));
  for(let j=1;j<=30;j++)add("Coran","Juz "+j,"","#juz-"+j,"coran");
  Object.keys(LISTES).forEach(k=>{const o=LISTES[k];if(!o||!o.titre)return;add("Écouter",o.titre,o.genre||"","#ecoute-"+k,"casque",o.ar);(o.pistes||[]).forEach(p=>{if(p.t&&!/^Partie \d/.test(p.t)&&!/^\d+$/.test(p.t))add("Écouter",p.t,o.titre,"#ecoute-"+k,"son");});});
- try{if(!GD)GD=await (await fetch("assets/guide/guide.json")).json();GD.themes.forEach(t=>(GD.lecons[t.k]||[]).forEach((l,n)=>add("Leçons",l.t,t.t+" · leçon "+(n+1),"#lecons-"+t.k+"-"+(n+1),"livre")));}catch(e){}
+ try{if(!GD)GD=await (await fetch("assets/guide/guide.json?v=2212")).json();GD.themes.forEach(t=>(GD.lecons[t.k]||[]).forEach((l,n)=>add("Leçons",l.t,t.t+" · leçon "+(n+1),"#lecons-"+t.k+"-"+(n+1),"livre")));}catch(e){}
  if(window.LIRE_LECONS)Object.keys(LIRE_LECONS).forEach(id=>{const l=LIRE_LECONS[id];if(l&&l.t)add("Leçons",l.t,"Apprendre à lire · niveau "+l.niv,"#lire-"+id,"livre");});
  LIVRES.forEach(([id,t,s])=>add("Livres",t,s,"#jang-"+id,"livre"));
  GROUPES_A.forEach(G=>{try{artsDe(G.k).forEach((a,i)=>add("Articles",a.t,G.t,"#lire-"+G.k+"-"+i,G.pic||"livre"));}catch(e){}});
@@ -3833,7 +3833,7 @@ const gdIll=k=>`<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" str
 const gdCouv=(t,cls,inner)=>t.ph?`<span class="${cls}" style="background-image:url('${t.ph}');background-position:${t.pos||"center"}">${inner}</span>`:`<span class="${cls} gd-ill">${gdIll(t.ill)}${inner}</span>`;
 const gdSauve=()=>localStorage.setItem("gdLu",JSON.stringify(GD_LU));
 const gdNbLu=k=>((GD&&GD.lecons[k])||[]).filter((_,i)=>GD_LU[k+"-"+(i+1)]).length;
-function gdCharge(){if(!GD)fetch("assets/guide/guide.json").then(r=>r.json()).then(d=>{GD=d;route();}).catch(()=>toast("Chargement impossible"));return chargement("#lecons");}
+function gdCharge(){if(!GD)fetch("assets/guide/guide.json?v=2212").then(r=>r.json()).then(d=>{GD=d;route();}).catch(()=>toast("Chargement impossible"));return chargement("#lecons");}
 const GD_TAG={o:["Obligatoire","k-ob"],s:["Sunna","k-tr"],m:["Méritoire","k-me"]};
 const gdTag=c=>GD_TAG[c]?`<span class="gd-tag ${GD_TAG[c][1]}">${GD_TAG[c][0]}</span>`:"";
 /* Leçon courte : les listes ne montrent que l'essentiel (le détail s'ouvre en touchant), les explications vont dans « En savoir plus » */
