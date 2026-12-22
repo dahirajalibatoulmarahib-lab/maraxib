@@ -8,6 +8,13 @@ Source de chaque point entre crochets :
 
 ---
 
+## 0. Règle pour les leçons (Ousmane, 21/12/2026 23 h 06)
+
+- **Leçons à apprendre (Farata, Laab et Julli, et toute leçon future) : ne jamais créer de mots ni de phrases.** Reprendre les phrases des ressources, telles quelles. On peut couper une phrase ou en retirer un morceau (marqué « … ») et corriger une faute de frappe évidente, rien de plus. [Ousmane]
+- **Les PDF de farata ne s'ajoutent pas à lire dans l'appli** : ce sont des ressources pour écrire les leçons. [Ousmane, 21/12 23 h 04]
+- Ressources : français = livres `assets/jang/jawhar.json`, `sighar.json`, `shubban.json` ; wolof = Tasawudus Sixaar wolof, Xam say farata, 5 Fardu hayni (textes dans le dossier du projet, `maraxib/wolof-sources/`).
+- Leçons Farata refaites le 22/12 avec cette règle : `assets/guide/guide.json` (purification 13, prière 14) et `FT_WO` dans `index.html`. Contrôle automatique : chaque phrase doit se retrouver dans une ressource (script `ft_src.py`, sessions Claude).
+
 ## 1. Hébergement
 
 - **Le site est sur GitHub Pages, pas sur OVH.** Dépôt `dahirajalibatoulmarahib-lab/maraxib`, branche `main`, racine du dépôt. [dépôt + notes]
