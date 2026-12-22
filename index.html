@@ -4263,7 +4263,7 @@ setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.ft-anim[d
 const ftChoix=()=>`<div class="ft-lg" role="group" aria-label="Langue">${[["fr","FR"],["wo","WO"]].map(([c,t])=>`<button type="button" class="${FT_LG===c?"on":""}" aria-pressed="${FT_LG===c}" onclick="ftLg('${c}')">${t}</button>`).join("")}</div>`;
 function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return PAGES.farata();
  if(!ftOuvert(k,n))n=ftSuiv(k)||1;const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;
- return `${entete("t-mos",FT_WT[k]+" · "+n+" / "+L.length,w&&w.f&&w.f.length?`${esc(w.f[0][0])}<small class="ft-tr">${esc(l.t)}</small>`:esc(l.t),"","","#farata")}
+ return `${entete("t-mos",FT_WT[k]+" · "+n+" / "+L.length,(()=>{const h=w&&((w.f&&w.f.length&&w.f[0][0])||(w.g&&w.g.length&&w.g[0][0]));return h?`${esc(h.charAt(0).toUpperCase()+h.slice(1))}<small class="ft-tr">${esc(l.t)}</small>`:esc(l.t);})(),"","","#farata")}
  <div class="wrap etroit"><div class="ft-haut"><div class="gd-prog" aria-label="Leçon ${n} sur ${L.length}"><i style="width:${Math.round(n*100/L.length)}%"></i></div>${ftChoix()}</div>
   <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
   ${FT_ILL[k+"-"+n]?ftPos(FT_ILL[k+"-"+n]):""}${ftCorps(k,n,l)}</article>
