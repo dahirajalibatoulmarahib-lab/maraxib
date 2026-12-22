@@ -2817,6 +2817,7 @@ const DAHIRAS = [
    affiche:"assets/dahira/reunion_generale_2026-12-06.jpg"},
   {date:"2026-12-13", hote:"Dieuwrine Abdou Niane", lieu:"Chez Dieuwrine Abdou Niane"},
   {date:"2026-12-20", titre:"Réunion de préparation de la Ziar", lieu:""},
+  {date:"2026-12-25", titre:"Départ pour la Grande Ziar", lieu:"Pikine Icotaf", heure:"20h00", lien:"#ziar-itineraire"},
   {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"},
   {date:"2027-01-03", titre:"Réunion générale · Kazzu Rajab", lieu:""},
   {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba"},
@@ -5706,6 +5707,8 @@ PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
  </div>${pied()}`;};
 function grandsRdv(){const t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),L=[];
  const jz=ziarJ();if(jz>=0)L.push({j:jz,h:"#ziar",ph:"assets/histoire/touba_mosquee2.webp",eb:"Grande Ziar 2026",t:"Auprès du Khalife Général des Mourides",s:ZIAR.jourTxt+" · "+ZIAR.lieu});
+ if(ZIAR.depart>Date.now()){const jdp=jd(Date.UTC(2026,11,25));L.push({j:jdp,h:"#ziar-itineraire",ph:"assets/ziar/itineraire_bus.jpg",eb:"Départ pour la Ziar",t:"Pikine Icotaf → Touba",s:ZIAR.departTxt});}
+ DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>{const jm2=jd(Date.parse(x.date+"T00:00:00Z"));if(jm2>=0)L.push({j:jm2,h:"#grands-jours",ph:/kazu/i.test(x.titre)?"assets/khalifes/fallou_1.webp":"assets/histoire/touba_mosquee.webp",eb:x.titre.replace(/\s*\d{4}h$/,""),t:x.lieu?"À "+x.lieu:"",s:cap(dateGJ(Date.parse(x.date+"T00:00:00Z")))});});
  const jq=jd(LQ());if(jq>=0)L.push({j:jq,h:"#laylatoul-qadr",ph:"assets/dahira/femmes/f6.webp",eb:"Événement phare",t:"Laylatoul Qadr à Pikine",s:"Nuit du 27e Ramadan"+(RAMADAN.confirme?"":" · date à confirmer")});
  const jm=jd(MAGAL.date);if(jm>=0)L.push({j:jm,h:"",ph:"assets/histoire/touba_mosquee.webp",eb:"Grand Magal de Touba",t:"Le 18 Safar à Touba",s:MAGAL.txt+(MAGAL.conf?"":" (à confirmer)")});
  return L.sort((a,b)=>a.j-b.j);}
@@ -5974,7 +5977,7 @@ const DAHIRA_COUV=["2026-12-13","2026-12-20"];
 function annonces(){const L=[],t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5);
  const jz=ziarJ();if(jz>=0)L.push({c:"assets/annonces/ziar.webp?v=2",alt:"Grande Ziar 2026, samedi 26 décembre à Touba Darou Minam, auprès du Khalife Général des Mourides",chip:jz?"J-"+jz:"Jour J",cp:"h",h:"#ziar"});
  const n=nuitNafila();if(n)L.push({c:"assets/annonces/nafila_ramadan.webp?v=2",alt:"Nafila du Ramadan, "+ordN(n)+" nuit",chip:ordN(n)+" nuit",h:"#nafila-"+n});
- const r=rdv();if(r&&r.iso&&!(r.lien==="#ziar"&&jz>=0)){const pret=DAHIRA_COUV.includes(r.iso),d=new Date(r.iso+"T00:00:00Z");
+ const r=rdv();if(r&&r.iso&&!(/^#ziar/.test(r.lien)&&jz>=0)){const pret=DAHIRA_COUV.includes(r.iso),d=new Date(r.iso+"T00:00:00Z");
   L.push({c:pret?`assets/annonces/dahira_${r.iso}.webp?v=2`:"assets/annonces/dahira.webp?v=2",alt:(r.titre||"Dahira du dimanche")+", "+r.date+(r.lieu?", "+r.lieu:""),chip:pret?r.quand:r.quand+" · "+d.getUTCDate()+" "+MOIS_C[d.getUTCMonth()],h:r.lien||"#calendrier"});}
  const tq=LQ(),jq=jd(tq);if(jq>=0)L.push({c:"assets/annonces/laylatoul_qadr.webp?v=2",alt:"Laylatoul Qadr 1448, la nuit du destin, à Pikine",chip:jq===0?"Ce soir":jq<=60?"J-"+jq:MOIS_L[new Date(tq).getUTCMonth()]+" "+new Date(tq).getUTCFullYear()+(RAMADAN.confirme?"":" (à confirmer)"),h:"#laylatoul-qadr"});
  const x=ephem()[0];L.push({c:`assets/annonces/hist_${EPH.indexOf(x.e)}.webp?v=2`,alt:(x.e[1]===1?"1er":x.e[1])+" "+MOIS_L[x.e[0]-1]+" "+x.e[2]+" : "+x.e[3],chip:x.j===0?"Aujourd'hui":x.j===1?"Demain":"Dans "+x.j+" jours",h:x.e[5]});
@@ -6734,7 +6737,9 @@ async function voter(id,i,b){b.disabled=true;try{await tokFb();if(i<0)await fsRe
 PAGES.evenements=()=>{if(!COMPTE)return PAGES.compte();setTimeout(chargeMesEvts,0);return `${entete("t-dim","Mon compte","Événements","","","#compte")}<div class="wrap stack" style="max-width:560px;gap:12px" id="evZ">${chargeTxt()}</div>${pied()}`;};
 async function chargeMesEvts(){const z=$("#evZ");if(!z)return;try{await tokFb();const auj=isoJ(),E=(await fsList("evenements")).filter(x=>x.date>=auj).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const R={};await Promise.all(E.map(async x=>{R[x.id]=await fsGet(`/evenements/${x.id}/rsvp/${COMPTE.uid}`).catch(()=>null);}));window.EV={E,R};
-  z.innerHTML=E.map(x=>{const r=R[x.id]&&R[x.id].rep;return `<div class="card stack" style="gap:8px"><small class="eyebrow">${fmtEvt(x)}</small><b style="font-size:1.05rem">${esc(x.titre)}</b>${x.details?`<p class="muted" style="margin:0;font-size:.9rem;white-space:pre-wrap">${esc(x.details)}</p>`:""}
+  const GJ=grandsJours().filter(g=>!E.some(x=>x.date===new Date(g.d).toISOString().slice(0,10)&&String(x.titre).toLowerCase()===g.t.toLowerCase()));
+  const gjH=GJ.length?`<span class="eyebrow">Les grands jours</span>${GJ.map(g=>`<${g.h?`a href="${g.h}"`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
+  z.innerHTML=gjH+E.map(x=>{const r=R[x.id]&&R[x.id].rep;return `<div class="card stack" style="gap:8px"><small class="eyebrow">${fmtEvt(x)}</small><b style="font-size:1.05rem">${esc(x.titre)}</b>${x.details?`<p class="muted" style="margin:0;font-size:.9rem;white-space:pre-wrap">${esc(x.details)}</p>`:""}
    <div class="bu-2"><button class="btn ${r==="oui"?"btn-or":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','oui',this)">${r==="oui"?"✓ ":""}Je viens</button><button class="btn ${r==="non"?"btn-doux":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','non',this)">${r==="non"?"✓ ":""}Je ne peux pas</button></div></div>`;}).join("")||`<div class="card stack centre"><span class="pic">${ico("agenda",22)}</span><b>Aucun événement à venir</b></div>`;}
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 const idEvtNotif=id=>7000+[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))%900,0);
