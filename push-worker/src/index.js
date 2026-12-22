@@ -147,10 +147,10 @@ export function texteMaintenant(semaines, maintenant) {
 }
 
 /* ---------- rappels choisis par chaque membre (Wird, Kourel) ---------- */
-const TXT_R = { w: { titre: "📿 Wird", corps: "C'est l'heure de votre wird" }, k: { titre: "🎙 Kourel", corps: "C'est l'heure de la répétition du kourel" } };
+const TXT_R = { w: { titre: "📿 Wird", corps: "C'est l'heure de votre wird" }, k: { titre: "🎙 Kourel", corps: "C'est l'heure de la répétition du kourel" }, p: { titre: "⏰ Mon programme", corps: "C'est l'heure de votre rendez-vous" } };
 export function rappelsValides(r) {
   if (!Array.isArray(r)) return [];
-  return r.slice(0, 4).filter((x) => Array.isArray(x) && TXT_R[x[0]] && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < 1440 && Number.isInteger(x[2]) && x[2] > 0 && x[2] < 128).map((x) => [x[0], x[1], x[2]]);
+  return r.slice(0, 12).filter((x) => Array.isArray(x) && TXT_R[x[0]] && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < 1440 && Number.isInteger(x[2]) && x[2] > 0 && x[2] < 128).map((x) => [x[0], x[1], x[2]]);
 }
 /* rappel dû maintenant (décalage k minutes après l'heure choisie, jour de l'heure choisie dans le masque) */
 export function rappelDu(x, maintenant, fenetre) {

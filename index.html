@@ -1088,6 +1088,21 @@ input[type=time]{color-scheme:dark}
 .ziar-hero{border-radius:var(--r);overflow:hidden;border:1px solid rgba(236,196,98,.45)}
 .ziar-hero img{display:block;width:100%;height:auto}
 .rebours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rep-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rep-fi{position:relative;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:14px;border:1px dashed rgba(236,196,98,.6);color:var(--or);font-size:.85rem;overflow:hidden;cursor:pointer}
+.rep-fi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--perle)}.rep-fi input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#btnBoite{position:relative}#btnBoite.on{color:var(--or);border-color:rgba(243,210,122,.55)}
+.bx-n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39;font:800 .66rem/19px Poppins,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #06383B}
+.bx-n[hidden]{display:none}
+.bx-tl{background:none;border:none;color:var(--or);font:600 .82rem var(--f-ui);cursor:pointer;padding:8px 4px;white-space:nowrap}
+.bx-l{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.bx-r{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--ligne);cursor:pointer;touch-action:pan-y;transition:transform .2s,opacity .2s;user-select:none}
+.bx-r.glisse{transition:none}
+.bx-r.nl{background:rgba(236,196,98,.09);border-color:rgba(236,196,98,.45)}
+.bx-i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--perle)}
+.bx-r.nl .bx-i{background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39}
+.bx-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.bx-m b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx-m small{color:var(--doux);font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bx-t{flex:none;align-self:flex-start;font-size:.7rem;color:var(--doux)}.bx-r.nl .bx-t{color:var(--or)}
 .zc{margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;border:1px solid rgba(236,196,98,.5);background:linear-gradient(100deg,#0B5157,#05343A)}
 .zc-l{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--perle)}
 .zc-j{flex:none;min-width:56px;height:44px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39}.zc-j b{font-size:1.15rem;font-weight:800}
@@ -2691,7 +2706,7 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
       <span><b>Jalibatoul Marahib</b><small>TOUBA PIKINE</small></span>
     </a></span>
     <nav class="nav-haut" aria-label="Navigation principale" id="navHaut"></nav>
-    <span class="top-ico"><button class="ico" type="button" id="btnAide" aria-label="Aide" onclick="ouvreAide()" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".5" fill="currentColor"/></svg></button><a class="ico" href="#cherche" aria-label="Rechercher" id="btnCherche"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></a><a class="ico" href="#compte" aria-label="Se connecter" id="btnCompte"></a><a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a></span>
+    <span class="top-ico"><button class="ico" type="button" id="btnAide" aria-label="Aide" onclick="ouvreAide()" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".5" fill="currentColor"/></svg></button><a class="ico" href="#cherche" aria-label="Rechercher" id="btnCherche"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></a><a class="ico" href="#boite" aria-label="Notifications" id="btnBoite"></a><a class="ico" href="#compte" aria-label="Se connecter" id="btnCompte"></a><a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a></span>
   </div>
 </header>
 <main id="app"></main>
@@ -3898,7 +3913,7 @@ function prepaZHTML(){const n=PREPA_Z.filter(([k])=>PZ[k]).length;
   <p class="note">${n===PREPA_Z.length?"Tout est prêt, qu'Allah accepte votre ziar.":""}</p></div>`;}
 
 /* Mon programme : cycles de zikr, apprentissage et lecture du Coran, lecture des xassidas, avec rappels */
-const TYPES_P={wird:{t:"Wird · zikr",i:"chapelet",lien:"#wird"},apprendre:{t:"Apprendre le Coran",i:"coran",lien:"#coran"},coran:{t:"Lire le Coran",i:"livre",lien:"#coran"},xassida:{t:"Lire les xassidas",i:"xassidas",lien:"#xassidas"}};
+const TYPES_P={wird:{t:"Wird · zikr",i:"chapelet",lien:"#wird"},apprendre:{t:"Apprendre le Coran",i:"coran",lien:"#coran"},coran:{t:"Lire le Coran",i:"livre",lien:"#coran"},xassida:{t:"Lire les xassidas",i:"xassidas",lien:"#xassidas"},repetition:{t:"Répétition",i:"repetition",lien:"#rep-choix"}};
 const JOURS_C=["D","L","M","M","J","V","S"],JOURS_L=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 let PR={items:[],faits:{},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-prog")||"null");if(x)PR={...PR,...x};}catch(e){}
@@ -3908,6 +3923,7 @@ const joursTxt=j=>j.length===7?"Tous les jours":j.length===0?"Aucun jour":j.slic
 const XAS_CHOIX=()=>KHASSAIDES.map(x=>x.t);
 const versetsTxt=it=>it.vd?` (v. ${it.vd}${it.vf&&it.vf!==it.vd?"–"+it.vf:""})`:"";
 const titreP=it=>{const S=it.sourate?SOURATES[it.sourate-1]:null;
+ if(it.type==="repetition"){const r=it.rep||{};return "Répétition : "+(r.s==="c"&&S?S.nom:(r.t||""));}
  if(it.type==="wird")return "Wird : "+((listeZ().find(z=>z.id===it.zikr)||{}).tl||"zikr");
  if(it.type==="apprendre")return S?`Apprendre : sourate ${S.nom}${versetsTxt(it)}`:TYPES_P.apprendre.t;
  if(it.type==="coran")return S?`Lire : sourate ${S.nom}${versetsTxt(it)}`:TYPES_P.coran.t;
@@ -3924,10 +3940,19 @@ function formP(){return `<form class="card stack" id="pForm" onsubmit="ajouteP(e
   <div class="champ"><label>Jours</label><div class="jours" id="pJ">${JOURS_C.map((c,i)=>`<button type="button" class="chip" aria-pressed="${joursF.includes(i)}" aria-label="${JOURS_L[i]}" onclick="jourP(${i})">${c}</button>`).join("")}</div></div>
   <div class="champ"><label for="pN">Objectif ou note (facultatif)</label><input id="pN" placeholder="Ex. : 1 000 fois, réviser avec un maître…"></div>
   <button class="btn btn-or" type="submit">Enregistrer</button></form>`;}
+let repS="x";
+const nomF=f=>f?f.name.replace(/\.[a-z0-9]+$/i,""):"";
+function repZone(){
+ if(repS==="x")return `<div class="champ"><label for="pRx">Quelle xassida ?</label><select id="pRx">${libXas().map(x=>`<option>${esc(x.t)}</option>`).join("")}</select></div>`;
+ if(repS==="c")return `<div class="champ"><label for="pRc">Quelle sourate ?</label><select id="pRc">${SOURATES.map(x=>`<option value="${x.n}">${x.n}. ${esc(x.nom)}</option>`).join("")}</select></div>`;
+ return `<div class="rep-f"><label class="rep-fi">${ico("livre",18)}<span id="pRpN">PDF</span><input type="file" id="pRp" accept="application/pdf,image/*" onchange="$('#pRpN').textContent=nomF(this.files[0])||'PDF'"></label>
+  <label class="rep-fi">${ico("casque",18)}<span id="pRsN">Son</span><input type="file" id="pRs2" accept="audio/*" onchange="$('#pRsN').textContent=nomF(this.files[0])||'Son'"></label></div>`;}
+function repSrc(k){repS=k;$("#pRsrc").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("#pRz").innerHTML=repZone();}
 function choixP(){
+ if(typeF==="repetition")return `<div class="row" style="gap:6px" id="pRsrc">${[["x","Xassida"],["c","Sourate"],["m","Mes fichiers"]].map(([k,t])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===repS}" onclick="repSrc('${k}')">${t}</button>`).join("")}</div><div id="pRz" class="stack" style="gap:12px">${repZone()}</div>`;
  if(typeF==="wird")return `<div class="champ"><label for="pZikr">Quel wird ?</label><select id="pZikr">${listeZ().map(z=>`<option value="${z.id}">${esc(z.tl)}</option>`).join("")}</select></div>`;
- if(typeF==="xassida")return `<div class="champ"><label for="pX">Quelle xassida ?</label><select id="pX" onchange="$('#pXa').hidden=this.value!=='autre'">${XAS_CHOIX().map(t=>`<option>${esc(t)}</option>`).join("")}<option value="autre">Autre xassida…</option></select></div>
-  <div class="champ" id="pXa" hidden><label for="pXt">Nom de la xassida</label><input id="pXt" placeholder="Ex. : Jazboul Qouloub"></div>`;
+ if(typeF==="xassida")return `<div class="champ"><label for="pX">Quelle xassida ?</label><select id="pX" onchange="$('#pXa').style.display=this.value==='autre'?'':'none'">${XAS_CHOIX().map(t=>`<option>${esc(t)}</option>`).join("")}<option value="autre">Autre xassida…</option></select></div>
+  <div class="champ" id="pXa" style="display:none"><label for="pXt">Nom de la xassida</label><input id="pXt" placeholder="Ex. : Jazboul Qouloub"></div>`;
  return `<div class="champ"><label for="pS">Quelle sourate ?</label><select id="pS" onchange="majVersetsP()">${SOURATES.map(x=>`<option value="${x.n}">${x.n}. ${esc(x.nom)} (${x.v} versets)</option>`).join("")}</select></div>
   <div class="row" style="gap:12px"><div class="champ" style="flex:1"><label for="pVd">Du verset</label><input id="pVd" type="number" inputmode="numeric" min="1" max="7" placeholder="1"></div>
    <div class="champ" style="flex:1"><label for="pVf">Au verset</label><input id="pVf" type="number" inputmode="numeric" min="1" max="7" placeholder="7"></div></div>
@@ -3936,9 +3961,15 @@ function majVersetsP(){const S=SOURATES[(+$("#pS").value||1)-1];["#pVd","#pVf"].
 function ouvreFormP(){const f=$("#pForm");f.style.display=f.style.display==="none"?"flex":"none";}
 function typeP(k){typeF=k;$("#pTypes").querySelectorAll(".chip").forEach((b,i)=>b.setAttribute("aria-pressed",Object.keys(TYPES_P)[i]===k));$("#pSel").innerHTML=choixP();}
 function jourP(i){joursF=joursF.includes(i)?joursF.filter(x=>x!==i):[...joursF,i];$("#pJ").querySelectorAll(".chip").forEach((b,j)=>b.setAttribute("aria-pressed",joursF.includes(j)));}
-function ajouteP(ev){ev.preventDefault();const h=$("#pH").value;if(!h){toast("Choisissez une heure");return;}if(!joursF.length){toast("Choisissez au moins un jour");return;}
+async function ajouteP(ev){ev.preventDefault();const h=$("#pH").value;if(!h){toast("Choisissez une heure");return;}if(!joursF.length){toast("Choisissez au moins un jour");return;}
  const it={id:"r"+Date.now(),type:typeF,h,d:parseInt($("#pD").value)||30,jours:joursF.slice(),note:$("#pN").value.trim(),actif:true};
  if(typeF==="wird")it.zikr=$("#pZikr").value;
+ else if(typeF==="repetition"){it.rep={s:repS};
+  if(repS==="x")it.rep.t=$("#pRx").value;
+  else if(repS==="c")it.sourate=+$("#pRc").value;
+  else{const fp=$("#pRp").files[0],fs=$("#pRs2").files[0];if(!fp&&!fs){toast("Choisissez un PDF ou un son");return;}
+   try{if(fp)await idbMet("pg-"+it.id+"-pdf",fp);if(fs)await idbMet("pg-"+it.id+"-son",fs);}catch(e){toast("Fichier non enregistré sur ce téléphone");return;}
+   it.rep.t=nomF(fp)||nomF(fs);it.rep.pdf=!!fp;it.rep.son=!!fs;}}
  else if(typeF==="xassida"){it.xassida=$("#pX").value==="autre"?$("#pXt").value.trim():$("#pX").value;if(!it.xassida){toast("Indiquez le nom de la xassida");return;}}
  else{it.sourate=+$("#pS").value;const S=SOURATES[it.sourate-1],vd=parseInt($("#pVd").value)||0,vf=parseInt($("#pVf").value)||0;
   if(vd||vf){const a=Math.max(1,Math.min(vd||1,S.v)),b=Math.max(a,Math.min(vf||S.v,S.v));it.vd=a;it.vf=b;}}
@@ -3946,9 +3977,15 @@ function ajouteP(ev){ev.preventDefault();const h=$("#pH").value;if(!h){toast("Ch
  sauveP();route();toast("Rendez-vous enregistré");}
 function basculeP(id){const it=PR.items.find(x=>x.id===id);if(it){it.actif=!it.actif;sauveP();ici();}}
 let supArme={};
-function supprimeP(id,b){if(!supArme[id]||Date.now()-supArme[id]>3000){supArme[id]=Date.now();b.textContent="Confirmer";return;}PR.items=PR.items.filter(x=>x.id!==id);sauveP();ici();}
+function supprimeP(id,b){if(!supArme[id]||Date.now()-supArme[id]>3000){supArme[id]=Date.now();b.textContent="Confirmer";return;}PR.items=PR.items.filter(x=>x.id!==id);sauveP();ici();["pdf","son"].forEach(k=>idbMet("pg-"+id+"-"+k,null).catch(()=>{}));majPush();planifieNatif();}
 function faitP(id){const k=id+"|"+cleJour(Date.now());if(PR.faits[k])delete PR.faits[k];else PR.faits[k]=1;sauveP();ici();}
-function commencerP(id){const it=PR.items.find(x=>x.id===id);if(!it)return;
+async function commencerP(id){const it=PR.items.find(x=>x.id===id);if(!it)return;
+ if(it.type==="repetition"){const r=it.rep||{};
+  if(r.s==="c"){location.hash="#sourate-"+it.sourate;return;}
+  ["pdf","son"].forEach(k=>{if(MOI[k]){URL.revokeObjectURL(MOI[k]);MOI[k]="";}});
+  if(r.s==="x"){MOI.lib=libXas().findIndex(x=>x.t===r.t);location.hash=MOI.lib>=0?"#rep-moi-0":"#rep-choix";return;}
+  MOI.lib=-1;for(const k of ["pdf","son"]){const f=await idbLit("pg-"+it.id+"-"+k).catch(()=>null);if(f)MOI[k]=URL.createObjectURL(f);}MOI.t=r.t||"Ma répétition";
+  if(location.hash==="#rep-moi-0")ici();else location.hash="#rep-moi-0";return;}
  if(it.type==="wird"){if(it.zikr){W.cur=it.zikr;sauveW();}location.hash="#wird";return;}
  if(it.type!=="xassida"){location.hash=it.sourate?"#sourate-"+it.sourate:"#coran";return;}
  const n=norm(it.xassida||""),K=KHASSAIDES.find(x=>norm(x.t)===n);if(K){location.hash="#xassida-"+K.id;return;}
@@ -6835,7 +6872,7 @@ async function chargeHadith(){const e=$("#hadithCarte");if(!e)return;
  catch(err){e.innerHTML=`<p class="muted" style="margin:0">Le hadith du jour n'a pas pu être chargé.</p>`;}}
 
 /* Notifications : Beuytü Bess bi, verset du jour, heures de prière (site ouvert) + agenda du téléphone (site fermé) */
-let NT={wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
+let NT={boite:{rappel:true,priere:true,dahira:true,nouv:true},wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
 NT.adhan=Object.assign({mode:"complet",son:"adhan",avant:true,silencieux:true},NT.adhan||{});
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
@@ -6856,10 +6893,64 @@ async function activePush(btn){if(btn)btn.disabled=true;
  catch(e){toast("L'activation n'a pas pu se faire, réessayez");}finally{if(btn)btn.disabled=false;ici();}}
 async function majPush(){if(!NT.push||!pushPossible())return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub){NT.push=false;sauveNT();return;}
  await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[],rappels:rappelsPush()})});}catch(e){}}
+/* ===== Boîte de notifications personnelle (gardée sur le téléphone) =====
+   Catégories : rappel (Wird, kourel, programme), priere, dahira (annonces, sondages, événements), nouv (nouveautés de l'appli).
+   Les notifications du téléphone (Android, iPhone) sont programmées aux mêmes heures : elles arrivent aussi ici. */
+const BX_CAT={rappel:["Mes rappels","reveil"],priere:["Prière","minaret"],dahira:["Dahira","dahira"],nouv:["Nouveautés","etoile"]};
+let BX={L:[],sync:0,vus:{},dz:0};try{const x=JSON.parse(localStorage.getItem("djm-boite")||"null");if(x)BX={...BX,...x};}catch(e){}
+const sauveBX=()=>{try{localStorage.setItem("djm-boite",JSON.stringify(BX));}catch(e){}};
+let BXF="tout";
+function boiteAjoute(id,c,t,b,h,at){if(BX.L.some(x=>x.id===id))return false;if(NT.boite&&NT.boite[c]===false)return false;
+ BX.L.unshift({id,c,t,b:b||"",h:h||"",at:at||Date.now(),lu:false});BX.L.sort((a,z)=>z.at-a.at);BX.L=BX.L.slice(0,120);return true;}
+function majCloche(){const n=BX.L.filter(x=>!x.lu).length,e=$("#bxN");if(e){e.hidden=!n;e.textContent=n>9?"9+":n;}const b=$("#btnBoite");if(b)b.classList.toggle("on",n>0);}
+async function boiteSync(){const now=Date.now(),prem=!BX.sync;
+ const since=prem?now:Math.max(BX.sync,now-2*864e5);
+ for(let d=Math.floor(since/864e5)*864e5;d<=now;d+=864e5){const iso=cleJour(d),dow=new Date(d).getUTCDay(),T=h=>d+minutes(h)*6e4,dans=t=>t>since&&t<=now;
+  if(NT.wird&&NT.wird.on&&dans(T(NT.wird.h)))boiteAjoute("w|"+iso,"rappel",RAPP_T.wird[0],RAPP_T.wird[1],"#wird-mahfouz",T(NT.wird.h));
+  if(NT.kurel&&NT.kurel.on&&NT.kurel.jours.includes(dow)&&dans(T(NT.kurel.h)))boiteAjoute("k|"+iso,"rappel",RAPP_T.kurel[0],RAPP_T.kurel[1],"#repetition",T(NT.kurel.h));
+  PR.items.filter(it=>it.actif&&it.jours.includes(dow)&&dans(T(it.h))).forEach(it=>boiteAjoute("p|"+it.id+"|"+iso,"rappel","⏰ "+titreP(it),"C'est l'heure","#programme",T(it.h)));
+  if(NT.prieres&&NT.prieres.on)horairesPour(d).liste.forEach(([pr,h])=>{if(NT.prieres.quelles.includes(pr)&&dans(T(h)))boiteAjoute("a|"+pr+"|"+iso,"priere","🕌 "+pr+" · "+hFr(h),"C'est l'heure de la prière","#horaires",T(h));});}
+ BX.sync=now;
+ NOUV_ACC.forEach(n=>{const k="n|"+n.h;if(!BX.vus[k]){BX.vus[k]=1;if(!prem)boiteAjoute(k,"nouv","✨ "+n.t,"Nouveau dans l'appli",n.h);}});
+ sauveBX();majCloche();
+ if(typeof COMPTE!=="undefined"&&COMPTE&&now-(BX.dz||0)>15*6e4&&!(NT.boite&&NT.boite.dahira===false)){BX.dz=now;sauveBX();
+  try{await tokFb();const lim=now-14*864e5;
+   const [A,S,E]=await Promise.all([chargeAnnonces().catch(()=>[]),fsQuery("sondages","cible","tous").catch(()=>[]),fsList("evenements").catch(()=>[])]);
+   A.filter(pourMoi).forEach(a=>{const t=Date.parse(a.le)||now;if(t>lim)boiteAjoute("an|"+a.id,"dahira","📣 "+a.titre,a.texte||"","#annonces",t);});
+   S.filter(x=>x.ouvert!==false).forEach(x=>{const t=Date.parse(x.le)||now;if(t>lim)boiteAjoute("so|"+x.id,"dahira","🗳 Sondage",x.question||"","#sondages",t);});
+   E.forEach(x=>{const d0=Date.parse(x.date+"T00:00:00Z");if(!(d0>=aujUTC()))return;const t=Date.parse(x.le)||now;
+    if(t>lim||isNaN(Date.parse(x.le)))boiteAjoute("ev|"+x.id,"dahira","📅 "+x.titre,fmtEvt(x),"#evenements",isNaN(Date.parse(x.le))?now:t);
+    const veille=d0-864e5+18*36e5;if(now>=veille&&now<d0+864e5)boiteAjoute("evd|"+x.id,"dahira","📅 Demain : "+x.titre,fmtEvt(x),"#evenements",veille);});
+   sauveBX();majCloche();if(location.hash==="#boite")ici();}catch(e){}}
+ if(location.hash==="#boite"&&!document.querySelector(".bx-r.glisse"))ici();}
+const ilYa=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return "à l'instant";if(m<60)return m+" min";const h=Math.round(m/60);if(h<24)return h+" h";const j=Math.round(h/24);return j===1?"hier":j+" j";};
+function bxOuvre(id){const x=BX.L.find(y=>y.id===id);if(!x)return;x.lu=true;sauveBX();majCloche();if(x.h)location.hash=x.h;else ici();}
+function bxToutLu(){BX.L.forEach(x=>x.lu=true);sauveBX();majCloche();ici();}
+function bxEfface(id){BX.L=BX.L.filter(x=>x.id!==id);sauveBX();majCloche();}
+function bxFiltre(f){BXF=f;ici();}
+function bxGlisse(el){let x0=null,dx=0,id=el.dataset.id;
+ el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;el.setPointerCapture&&el.setPointerCapture(e.pointerId);});
+ el.addEventListener("pointermove",e=>{if(x0==null)return;dx=Math.min(0,e.clientX-x0);if(dx<-8){el.classList.add("glisse");el.style.transform=`translateX(${dx}px)`;el.style.opacity=1+dx/300;}});
+ const fin=()=>{if(x0==null)return;x0=null;if(dx<-90){el.style.transform="translateX(-110%)";el.style.opacity=0;setTimeout(()=>{bxEfface(id);el.remove();if(!$(".bx-r"))ici();},200);}
+  else{el.style.transform="";el.style.opacity="";setTimeout(()=>el.classList.remove("glisse"),50);}
+  if(Math.abs(dx)<8)bxOuvre(id);};
+ el.addEventListener("pointerup",fin);el.addEventListener("pointercancel",()=>{x0=null;el.style.transform="";el.style.opacity="";});}
+PAGES.boite=()=>{const L=BX.L.filter(x=>BXF==="tout"||(BXF==="dahira"?x.c==="dahira":x.c!=="dahira"&&x.c!=="nouv")),nl=BX.L.filter(x=>!x.lu).length;
+ setTimeout(()=>document.querySelectorAll(".bx-r").forEach(bxGlisse),0);
+ return `${entete("t-mos","Moi","Notifications","")}
+ <div class="wrap stack" style="gap:14px">
+  <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><div class="row" style="gap:6px">${[["tout","Tout"],["dahira","Dahira"],["moi","Moi"]].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${BXF===k}" onclick="bxFiltre('${k}')">${t}</button>`).join("")}</div>
+   ${nl?`<button type="button" class="bx-tl" onclick="bxToutLu()">Tout lu</button>`:""}</div>
+  ${L.length?`<div class="bx-l">${L.map(x=>`<div class="bx-r${x.lu?"":" nl"}" data-id="${esc(x.id)}" role="button" tabindex="0" onkeydown="if(event.key==='Enter')bxOuvre('${esc(x.id)}')"><span class="bx-i c-${x.c}">${ico((BX_CAT[x.c]||["","cloche"])[1],18)}</span><span class="bx-m"><b>${esc(x.t)}</b>${x.b?`<small>${esc(x.b)}</small>`:""}</span><span class="bx-t">${ilYa(x.at)}</span></div>`).join("")}</div>`
+   :`<div class="card stack centre" style="gap:8px;padding:34px 16px"><span class="pic">${ico("cloche",24)}</span><b>Rien pour l'instant</b></div>`}
+  <a class="lien-or centre" href="#notifications">${ico("reglages",14)} Réglages</a>
+ </div>${pied()}`;};
+const carteBoite=()=>`<div class="card stack" style="gap:12px"><span class="eyebrow">Boîte de notifications</span>${Object.entries(BX_CAT).map(([k,[t,i]])=>`<div class="prog-item" style="align-items:center"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b></span><button class="bascule" aria-pressed="${NT.boite[k]!==false}" aria-label="${t}" onclick="NT.boite.${k}=!(NT.boite.${k}!==false);sauveNT();ici()"></button></div>`).join("")}</div>`;
 /* Rappels choisis : Wird (chaque jour) et Kourel (jours choisis), à l'heure que chacun règle */
 const RAPP_T={wird:["📿 Wird","C'est l'heure de votre wird"],kurel:["🎙 Kourel","C'est l'heure de la répétition du kourel"]};
 const masqueJ=L=>L.reduce((m,d)=>m|(1<<d),0);
-function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);return o;}
+function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);
+ PR.items.filter(it=>it.actif&&it.jours.length).slice(0,10).forEach(it=>o.push(["p",minutes(it.h),masqueJ(it.jours)]));return o;}
 function kurelJourNT(d){const j=NT.kurel.jours;NT.kurel.jours=j.includes(d)?j.filter(x=>x!==d):[...j,d];sauveNT();ici();planifieNatif();majPush();}
 const carteRappels=()=>`<div class="card stack" style="gap:16px"><span class="eyebrow">Mes rappels</span>${ligneNT("wird","chapelet","Wird","Chaque jour")}${ligneNT("kurel","kurel","Kourel",NT.kurel.jours.length?joursTxt(NT.kurel.jours):"Choisissez le jour")}
  ${NT.kurel.on?`<div class="jours" style="padding-left:58px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" aria-pressed="${NT.kurel.jours.includes(d)}" aria-label="${JOURS_L[d]}" onclick="kurelJourNT(${d})">${JOURS_C[d]}</button>`).join("")}</div>`:""}</div>`;
@@ -6987,6 +7078,7 @@ PAGES.notifications=()=>`${entete("t-mos","Rappels","Notifications","Recevez cha
   <div class="card stack" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Sur ce téléphone</span><span class="note">${permTxt()}</span></div>
    <button class="btn btn-or" type="button" onclick="activeRappels().then(()=>setTimeout(route,600))">${ico("cloche",16)} Activer les notifications yi</button></div>
   ${carteRappels()}
+  ${carteBoite()}
   <div class="card stack" style="gap:16px">${ligneNT("bayit","xassidas","Beuyit du jour","Un bayt des xassidas, chaque jour")}${ligneNT("verset","coran","Verset du jour","Un verset du Coran, chaque jour")}${ligneNT("hadith","livre","Hadith du jour","Une parole prophétique traduite, chaque jour")}
    ${ligneNT("prieres","minaret","Heures de prière",HORAIRES.periode+" · "+HORAIRES.lieu)}
    ${NT.prieres.on?`<div class="jours" style="padding-left:58px">${HORAIRES.liste.map(([p,h])=>`<button type="button" class="chip" aria-pressed="${NT.prieres.quelles.includes(p)}" onclick="priereNT('${p}')">${p} ${hFr(h)}</button>`).join("")}</div>
@@ -7500,7 +7592,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  const pr=PAGES.repetition;PAGES.repetition=()=>{setTimeout(chargeReps,0);return pr();};
  const prp=pageRep;pageRep=(src,i)=>src!=="x"&&src!=="moi"&&!accesKurel(src)?pageKurelFerme(src):prp(src,i);}
 {const pc=PAGES.compte,pb=PAGES.bureau;PAGES.compte=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#compte"):pc();PAGES.bureau=()=>COMPTE&&bioActif()&&!BIO_OK?ecranVerrou("#bureau"):pb();}
-$("#btnReglages").innerHTML=ico("reglages",20);$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
+$("#btnReglages").innerHTML=ico("reglages",20);$("#btnBoite").innerHTML=ico("cloche",20)+`<i class="bx-n" id="bxN" hidden></i>`;setTimeout(boiteSync,1500);setInterval(boiteSync,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)boiteSync();});$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
 /* Retour : bouton fixe dans l'en-tête + geste retour du téléphone (un écran en arrière, jamais une sortie) */
 const RACINES=["accueil","les-xassidas","dahira","al-quran","medias"];
 const hAct=()=>(location.hash||"#accueil").slice(1)||"accueil";
@@ -7676,6 +7768,8 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
    if(NT.verset.on&&quand(NT.verset.h)>now+3e4){const v=versetJour(t);jr.push({id:1000+j*10+1,title:"Verset du jour",body:v.fr+" (sourate "+v.nom+", verset "+v.a+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.verset.h)),allowWhileIdle:true}});}
    if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}
    if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}
+  PR.items.filter(it=>it.actif).slice(0,40).forEach((it,ix)=>{for(let j=0;j<7;j++){const t=a0+j*864e5;if(!it.jours.includes(new Date(t).getUTCDay()))continue;const [H,M]=it.h.split(":").map(Number),at=t+(H*60+M)*6e4;
+   if(at>now+3e4)jr.push({id:8000+ix*10+j,title:"⏰ "+titreP(it),body:"C'est l'heure",channelId:"rappels",...ic,extra:{lien:"#programme"},schedule:{at:new Date(at),allowWhileIdle:true}});}});
   if(jr.length)await L.schedule({notifications:jr});
   if(COMPTE||AD.nom){const ra=[],n0=new Date();for(let k=0;k<2;k++){const y=n0.getUTCFullYear(),m=n0.getUTCMonth()+k,d=new Date(Date.UTC(y,m,1)),cle=moisCle(d.getUTCFullYear(),d.getUTCMonth());if(AD[cle])continue;
     const fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();[25,fin].forEach((j,i)=>{const at=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),j,19,0);if(at>now+3e4)ra.push({id:idRappelAd(cle,i),title:"Adiya de "+moisTxt(cle),body:ADIYA.montant+" à envoyer à "+ADIYA.nom+" (Wave ou Orange Money)",channelId:"rappels",...ic,extra:{lien:"#adiya"},schedule:{at:new Date(at),allowWhileIdle:true}});});}
