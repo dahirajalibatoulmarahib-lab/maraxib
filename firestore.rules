@@ -394,7 +394,8 @@ service cloud.firestore {
     // Le créateur (a) attend un 2e membre (b). Chacun ajoute ses réponses une par une : jamais modifier ni retirer une réponse déjà donnée.
     function repOk(champ, pts) {
       return request.resource.data[champ] is list && request.resource.data[champ].size() == resource.data[champ].size() + 1
-        && request.resource.data[champ].size() <= 10 && request.resource.data[champ][0:resource.data[champ].size()] == resource.data[champ]
+        && request.resource.data[champ].size() <= 10
+        && (resource.data[champ].size() == 0 || request.resource.data[champ][0:resource.data[champ].size()] == resource.data[champ])
         && request.resource.data[champ][resource.data[champ].size()] is int
         && request.resource.data[champ][resource.data[champ].size()] >= -1 && request.resource.data[champ][resource.data[champ].size()] <= 3
         && request.resource.data[pts] is int && request.resource.data[pts] >= 0 && request.resource.data[pts] <= 200;
