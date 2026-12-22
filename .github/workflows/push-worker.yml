@@ -49,3 +49,5 @@ jobs:
           npx --yes wrangler@3 deploy 2>&1 | tee deploy.log
           grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1 > adresse.txt || true
           echo "Adresse du service : $(cat adresse.txt)"
+          A="$(cat adresse.txt)"; [ -n "$A" ] || A="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev"
+          sleep 8; echo "Essai En direct :"; curl -s -m 60 "$A/yt" | head -c 4000 || true; echo
