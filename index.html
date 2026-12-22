@@ -3821,6 +3821,8 @@ function regChapHTML(){return `<div class="reg-chap" id="regChap">
  <button class="btn btn-ligne" type="button" style="margin-top:6px" onclick="sonPerle(false)">${ico("son",16)} Écouter un essai</button></div>`;}
 /* Grande Ziar 2026 : 26 décembre 2026, Touba Darou Minam, compte à rebours J- */
 const ZIAR={date:Date.UTC(2026,11,26),jourTxt:"Samedi 26 décembre 2026",lieu:"Touba Darou Minam",
+ /* Départ de Pikine : vendredi 25/12 à 20 h (Ousmane, 22/12) ; heure de Dakar = UTC */
+ depart:Date.UTC(2026,11,25,20,0),departTxt:"Vendredi 25 décembre · 20 h",
  tels:["+221 77 147 79 98","+221 78 824 51 97"],
  fr:"Rends-toi auprès de celui à qui tu voues ton amour, quelle que soit la distance qui te sépare de ses demeures et les obstacles.",
  videos:{} /* vidéos quotidiennes du compte à rebours : { 20:"assets/ziar/j-20.mp4", … } */,
@@ -3845,15 +3847,15 @@ function joursZiarHTML(){const j0=ziarJ(),deb=Math.max(30,j0),out=[];
   const af=ZIAR.affiches[k]&&k>=j0;
   out.push(`<span class="${cls}${af?" a-aff":""}" ${k===j0?'id="zAuj"':""} ${af?`role="button" tabindex="0" onclick="montreAffZ(${k})"`:""}><b>${k?"J-"+k:"J"}</b>${t.getUTCDate()} ${MOIS_C[t.getUTCMonth()]}${ZIAR.videos[k]?ico("play",12):""}</span>`);}
  return out.join("");}
-function majZiar(){const E=document.querySelectorAll("#zReb,#zReb2");if(!E.length)return;let r=Math.max(0,ZIAR.date-Date.now());const d=Math.floor(r/864e5);r%=864e5;
+function majZiar(){const E=document.querySelectorAll("#zReb,#zReb2");if(!E.length)return;const cib=ZIAR.depart>Date.now()?ZIAR.depart:ZIAR.date;let r=Math.max(0,cib-Date.now());const d=Math.floor(r/864e5);r%=864e5;
  const v=[d,Math.floor(r/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];E.forEach(e=>e.querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0")));}
 setInterval(majZiar,1000);
 /* Accueil : mode Grande Ziar, affiché jusqu'au jour J (26/12/2026), disparaît ensuite.
    Programme du jour : ZIAR.programme (horaires donnés par le Dahira) + événements du 26/12 ajoutés par le bureau (Événements). */
 ZIAR.programme=[] /* [["07:00","Départ"], …] : rien d'inventé, à remplir avec les horaires du Dahira */;
 /* Itinéraire : Pikine Icotaf -> Touba, quartier Darou Minam (Ousmane, 22/12 : « c'est à Touba »).
-   Lien Maps vers la ville de Touba ; à remplacer par le lien exact de Darou Minam quand il l'enverra. */
-ZIAR.maps="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("Pikine Icotaf, Pikine, Sénégal")+"&destination="+encodeURIComponent("Touba, Sénégal")+"&travelmode=driving";
+   Arrivée : Grande Mosquée de Touba (Ousmane, 22/12). */
+ZIAR.maps="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("Pikine Icotaf, Pikine, Sénégal")+"&destination="+encodeURIComponent("Grande Mosquée de Touba, Touba, Sénégal")+"&travelmode=driving";
 const itinZ=()=>ZIAR.maps;
 let PROG_Z=null;
 async function chargeProgZ(){if(PROG_Z||typeof COMPTE==="undefined"||!COMPTE)return;PROG_Z=[];
@@ -3863,10 +3865,10 @@ function progZHTML(){const L=ZIAR.programme.map(([h,t,d])=>({heure:h,titre:t,det
  return `<div class="zm-prog">${L.length?L.map(x=>`<div class="zm-l"><b>${x.heure?hFr(x.heure):"·"}</b><span>${esc(x.titre)}${x.details?`<small>${esc(x.details)}</small>`:""}</span></div>`).join(""):`<p class="zm-vide">${ico("horloge",16)}<span>Programme bientôt</span></p>`}</div>`;}
 /* Page Itinéraire : carte dessinée (côtes GSHHS, schéma du trajet relevé sur le lien Maps), trajet animé, étapes */
 const ITIN={land:"M1075 -98 L1075 818 L527 818 L529 804 L526 808 L522 810 L517 811 L516 809 L518 809 L516 808 L516 812 L511 812 L510 809 L514 805 L515 801 L512 797 L511 803 L505 809 L504 813 L502 814 L502 816 L500 818 L424 818 L423 814 L425 812 L426 813 L425 817 L427 815 L426 810 L429 810 L423 805 L424 801 L422 792 L431 790 L419 788 L423 780 L422 779 L422 774 L419 767 L431 754 L432 756 L432 753 L440 742 L443 741 L448 743 L450 741 L451 738 L449 735 L441 736 L435 739 L431 740 L430 738 L431 735 L442 728 L445 723 L435 729 L434 728 L431 732 L428 734 L429 747 L421 753 L418 753 L415 755 L410 765 L411 776 L409 790 L413 799 L413 810 L412 814 L412 818 L410 818 L409 809 L407 752 L404 733 L404 720 L402 713 L399 708 L398 697 L390 679 L383 674 L386 671 L381 670 L380 668 L382 667 L381 666 L378 669 L373 667 L368 662 L366 657 L359 654 L360 649 L358 645 L359 638 L357 629 L357 633 L351 622 L345 617 L340 609 L334 604 L330 604 L328 596 L330 577 L326 569 L322 565 L320 557 L316 554 L313 548 L309 546 L305 541 L303 541 L301 539 L293 530 L289 530 L287 528 L285 528 L282 525 L279 526 L276 524 L273 525 L269 522 L267 514 L261 512 L259 506 L255 503 L252 492 L244 474 L233 466 L226 454 L224 447 L220 440 L201 418 L180 401 L164 394 L159 396 L132 382 L113 380 L99 383 L93 388 L91 392 L94 397 L95 396 L98 397 L98 399 L94 403 L97 408 L96 410 L93 405 L90 406 L91 411 L97 411 L97 413 L96 416 L91 418 L92 425 L90 426 L85 420 L85 418 L82 414 L79 414 L77 412 L75 413 L71 412 L72 407 L69 406 L68 404 L70 402 L64 397 L61 392 L59 393 L56 391 L55 386 L50 381 L43 380 L45 375 L49 376 L58 371 L61 372 L67 367 L76 369 L115 355 L121 351 L182 325 L193 318 L213 309 L235 296 L237 293 L240 283 L252 266 L300 212 L325 180 L340 159 L348 151 L364 127 L428 20 L438 8 L477 -52 L502 -98 L1075 -98Z M420 818 L420 816 L422 816 L422 818 L420 818Z M105 415 L105 414 L108 416 L107 418 L105 418 L105 415Z M416 786 L417 782 L418 784 L416 786Z M50 372 L53 372 L52 373 L50 372Z M70 421 L73 422 L71 423 L70 421Z M69 366 L69 365 L70 366 L69 366Z M419 791 L420 791 L419 791Z",route:"M115 369 L132 371 L142 373 L188 384 L214 389 L233 392 L247 393 L260 391 L273 386 L286 381 L309 370 L326 362 L357 351 L389 343 L407 340 L436 336 L487 331 L565 326 L706 322 L832 320",sl:"M314 -14 L314 239 L99 239 L104 237 L105 235 L108 237 L115 236 L119 232 L122 234 L125 230 L124 232 L121 230 L117 231 L114 234 L104 231 L97 235 L92 239 L78 239 L83 230 L80 232 L82 230 L80 231 L78 230 L79 232 L78 233 L73 233 L71 236 L65 233 L63 230 L64 229 L61 229 L60 225 L61 222 L64 222 L65 218 L75 213 L72 213 L70 215 L69 214 L70 216 L65 214 L66 216 L63 219 L60 219 L62 217 L61 216 L60 220 L56 219 L57 221 L55 221 L45 212 L45 214 L43 214 L39 207 L41 204 L45 208 L44 203 L49 199 L51 201 L52 204 L52 201 L59 204 L62 201 L66 201 L60 201 L59 203 L56 202 L53 200 L55 198 L54 195 L53 200 L50 197 L50 196 L48 198 L46 196 L47 200 L41 202 L41 196 L43 195 L41 194 L40 196 L40 192 L42 191 L40 192 L40 190 L40 193 L42 179 L39 174 L39 164 L45 158 L47 159 L49 161 L47 162 L49 165 L48 167 L59 170 L60 168 L66 167 L66 164 L69 161 L79 163 L82 160 L88 160 L91 159 L94 160 L96 157 L94 159 L91 158 L87 160 L77 161 L70 160 L70 158 L61 166 L52 165 L54 161 L50 158 L51 156 L49 152 L50 150 L47 151 L46 148 L47 145 L51 143 L52 140 L46 142 L44 145 L41 136 L44 134 L42 133 L44 132 L41 136 L41 142 L39 129 L33 120 L31 115 L27 112 L18 101 L10 99 L9 103 L5 99 L24 90 L49 53 L52 45 L53 39 L53 43 L54 39 L53 39 L53 37 L55 35 L53 35 L52 44 L52 25 L55 9 L65 -14 L314 -14Z M76 237 L75 239 L69 239 L69 236 L76 235 L76 237Z M60 237 L62 231 L64 234 L68 236 L65 237 L60 237Z M42 204 L43 203 L44 205 L42 204Z M46 144 L49 143 L46 144Z M101 237 L103 236 L103 237 L101 237Z M76 238 L76 239 L76 238Z M76 235 L74 234 L76 235Z M71 160 L73 161 L71 160Z M51 48 L52 45 L51 48Z M103 236 L104 235 L103 236Z M49 167 L49 166 L49 167Z M53 36 L54 35 L53 36Z M45 151 L46 151 L45 151Z M46 150 L46 149 L46 150Z M45 144 L46 143 L45 144Z M78 236 L79 235 L78 236Z M53 41 L53 40 L53 41Z M44 201 L43 201 L44 201Z M53 38 L53 39 L53 38Z M45 145 L45 144 L45 145Z M45 145 L46 144 L45 145Z M79 237 L79 237 L79 237Z M46 143 L46 143 L46 143Z M42 141 L42 142 L42 141Z M48 162 L48 162 L48 162Z M80 234 L81 234 L80 234Z M50 154 L50 154 L50 154Z",sb:"M258 99 L255 97 L250 97 L243 93 L239 85 L232 81 L229 82 L225 79 L225 76 L222 76 L220 74 L222 72 L218 69 L217 62 L212 63 L210 61 L211 58 L204 56 L205 53 L202 50 L200 42 L196 35 L193 33 L191 34 L192 31 L184 34 L182 29 L176 33 L174 29 L170 27 L170 23 L158 12 L153 11 L153 8 L127 8 L123 5 L120 8 L117 6 L117 10 L103 12 L101 10 L98 13 L93 13 L91 15 L81 14 L73 15 L70 12 L63 13 L58 27 L54 30 L53 36 L52 34 L51 35 M257 148 L263 157 L267 160 L266 164 L270 167 L273 162 L280 164 L284 176 L287 178 L288 184 L290 182 L288 190 L290 195 L287 197 L288 202 L287 203 L290 206 L290 210 L285 209 L273 212 L265 209 L263 211 L257 210 L245 215 L240 211 L234 213 L232 209 L226 209 L219 204 L217 207 L213 207 L212 199 L186 197 L112 197 L90 209 L66 208 L57 213 L44 213 L43 214 M50 154 L100 154 L101 148 L105 145 L108 144 L111 146 L119 142 L129 144 L132 151 L135 153 L139 150 L144 151 L147 156 L153 160 L170 154 L174 156 L178 162 L175 166 L163 168 L160 171 L152 171 L142 165 L137 165 L133 161 L124 159 L117 153 L113 156 L112 161 L109 164 L99 163 L96 165 L85 165 L85 174 L44 174 L41 179 M314 77 L312 81 L308 75 L294 64 L288 56 L284 55 L284 57 L278 61 L275 60 L268 82 L269 84 L270 85 L270 91 L262 97 L259 97 L258 99 M181 234 L182 229 L174 223 L170 222 M290 210 L287 212 L287 216 L285 221 L290 225 L293 229 L296 230 L299 229 L306 220 L311 219 L313 222 M250 97 L254 103 L251 108 L252 115 L257 117 L256 118 L260 121 L262 126 L260 133 L264 139 L264 142 L257 148 M183 216 L181 218 L175 216 L175 218 L170 220 L170 222 M183 216 L185 208 L182 202 L182 197",srt:"M12 98 L25 100 L37 95 L44 94 L82 93",
- etapes:[["Départ","Pikine Icotaf"],["Autoroute à péage","Diamniadio"],["Thiès","Entrée de l'autoroute Ila Touba"],["Ila Touba","Vers Touba"],["Arrivée","Touba · Darou Minam"]],depart:""};
+ etapes:[["Départ","Pikine Icotaf"],["Autoroute à péage","Diamniadio"],["Thiès","Entrée de l'autoroute Ila Touba"],["Ila Touba","Vers Touba"],["Arrivée","Grande Mosquée de Touba"]],depart:ZIAR.departTxt};
 /* Carte : côtes GSHHS ; trajet = schéma par les grandes étapes (Diamniadio, Thiès, Ila Touba), pas un tracé GPS */
 function carteItin(){const I=ITIN;
- return `<svg class="it-svg" viewBox="0 0 980 720" role="img" aria-label="Carte du trajet de Pikine Icotaf à Touba, Darou Minam">
+ return `<svg class="it-svg" viewBox="0 0 980 720" role="img" aria-label="Carte du trajet de Pikine Icotaf à la Grande Mosquée de Touba">
  <defs><filter id="itG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="itC"><rect width="980" height="720" rx="34"/></clipPath><clipPath id="itC2"><rect width="300" height="225" rx="18"/></clipPath></defs>
  <g clip-path="url(#itC)"><rect width="980" height="720" fill="#05282D"/>
  <path d="${I.land}" fill="#116056" stroke="rgba(236,196,98,.6)" stroke-width="2" stroke-linejoin="round"/>
@@ -3883,7 +3885,7 @@ function carteItin(){const I=ITIN;
  <g transform="translate(24 470)"><rect width="206" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Pikine Icotaf</text><text x="14" y="62" font-size="20" fill="#F3D27A">Départ</text></g>
  <g class="it-fin"><circle class="it-onde" cx="832" cy="320" r="22" fill="none" stroke="#F3D27A" stroke-width="3"/><circle cx="832" cy="320" r="20" fill="#F3D27A"/><circle cx="832" cy="320" r="7" fill="#0B5157"/>
   <path d="M832 320 V485" stroke="rgba(236,196,98,.8)" stroke-width="2"/>
-  <g transform="translate(722 485)"><rect width="236" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Touba</text><text x="14" y="62" font-size="20" fill="#F3D27A">Darou Minam · Arrivée</text></g></g>
+  <g transform="translate(722 485)"><rect width="236" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Touba</text><text x="14" y="62" font-size="20" fill="#F3D27A">Grande Mosquée · Arrivée</text></g></g>
  <g transform="translate(22 22)"><rect width="300" height="225" rx="18" fill="rgba(3,30,34,.92)"/><g clip-path="url(#itC2)"><path d="${I.sl}" fill="#106056"/><path d="${I.sb}" fill="none" stroke="rgba(236,196,98,.8)" stroke-width="1.6"/><path d="${I.srt}" fill="none" stroke="#F3D27A" stroke-width="5" stroke-linecap="round"/></g>
   <rect width="300" height="225" rx="18" fill="none" stroke="rgba(236,196,98,.6)" stroke-width="2"/><text x="205" y="118" text-anchor="middle" font-weight="800" font-size="22" fill="#F5F8F6">SÉNÉGAL</text></g></g>
  <rect x="1.5" y="1.5" width="977" height="717" rx="33" fill="none" stroke="rgba(236,196,98,.75)" stroke-width="3"/></svg>`;}
@@ -3895,22 +3897,24 @@ PAGES["ziar-itineraire"]=()=>{const I=ITIN;
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
  </div>${pied()}`;};
-function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4" poster="assets/ziar/itineraire_bus.jpg" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
+function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=2" poster="assets/ziar/itineraire_bus.jpg?v=2" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
  `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
 function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
- return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Samedi 26 décembre":"C'est aujourd'hui"}</small></span></a>
+ return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Départ · "+ZIAR.departTxt:"C'est aujourd'hui"}</small></span></a>
   <a class="zc-it" href="#ziar-itineraire" aria-label="Itinéraire de la Grande Ziar">${ico("lieu",15)}<span>Itinéraire</span></a></div>`;}
-function majZiarC(){const e=$("#zcReb");if(!e||ziarJ()<=0)return;let r=Math.max(0,ZIAR.date-Date.now());const d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3);
- e.textContent=`${d} j ${String(h).padStart(2,"0")} h ${String(m).padStart(2,"0")} min ${String(sc).padStart(2,"0")} s`;}
+function majZiarC(){const e=$("#zcReb");if(!e||ziarJ()<=0)return;if(ZIAR.depart<=Date.now()){e.textContent="En route vers Touba";return;}let r=Math.max(0,ZIAR.depart-Date.now());const d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3);
+ e.textContent=`Départ dans ${d} j ${String(h).padStart(2,"0")} h ${String(m).padStart(2,"0")} min ${String(sc).padStart(2,"0")} s`;}
 setInterval(majZiarC,1000);
 async function agendaZiar(b){const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Ziar 2026//FR","BEGIN:VEVENT","UID:ziar2026@dahirajalibatoulmarahib","DTSTAMP:"+st,"DTSTART;VALUE=DATE:20261226","DTEND;VALUE=DATE:20261227",
   "SUMMARY:Grande Ziar 2026 · Daara Jalibatoul Marahib Touba Pikine","LOCATION:Touba Darou Minam","DESCRIPTION:Auprès du Khalife Général des Mourides\\, édition 2026.",
-  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Demain : Grande Ziar 2026 à Touba Darou Minam","TRIGGER:-PT6H","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Demain : Grande Ziar 2026 à Touba Darou Minam","TRIGGER:-PT6H","END:VALARM","END:VEVENT",
+  "BEGIN:VEVENT","UID:ziar2026-depart@dahirajalibatoulmarahib","DTSTAMP:"+st,"DTSTART:20261225T200000Z","DTEND:20261225T230000Z","SUMMARY:Départ pour la Grande Ziar","LOCATION:Pikine Icotaf → Grande Mosquée de Touba",
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Départ pour la Ziar à 20 h","TRIGGER:-PT2H","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
  const bl=new Blob([ics],{type:"text/calendar"});let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads");}catch(e){}
  if(dl){b.disabled=true;try{await dl.save({filename:"grande_ziar_2026.ics",data:bl});toast("Fichier enregistré : ouvrez-le pour l'ajouter à votre agenda");}catch(e){if(!(e&&e.code==="declined"))toast("Téléchargement impossible ici");}finally{b.disabled=false;}return;}
  const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download="grande_ziar_2026.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
-async function partageZiar(){const j=ziarJ(),t=`Grande Ziar 2026 du Daara Jalibatoul Marahib Touba Pikine${j>0?" · J-"+j:""}\n${ZIAR.jourTxt} · ${ZIAR.lieu}\nAuprès du Khalife Général des Mourides`;
+async function partageZiar(){const j=ziarJ(),t=`Grande Ziar 2026 du Daara Jalibatoul Marahib Touba Pikine${j>0?" · J-"+j:""}\n${ZIAR.jourTxt} · ${ZIAR.lieu}\nDépart de Pikine : ${ZIAR.departTxt}\nAuprès du Khalife Général des Mourides`;
  try{if(navigator.share){await navigator.share({title:"Grande Ziar 2026",text:t});return;}}catch(e){return;}
  try{await navigator.clipboard.writeText(t);toast("Texte copié, collez-le dans WhatsApp");}catch(e){toast("Partage indisponible ici");}}
 PAGES.ziar=()=>{const j=ziarJ();setTimeout(chargeProgZ,0);
@@ -3918,13 +3922,13 @@ PAGES.ziar=()=>{const j=ziarJ();setTimeout(chargeProgZ,0);
  <div class="wrap stack" style="gap:16px">
   <div class="ziar-hero"><img src="assets/ziar/entete.jpg" alt="Grande Ziar, Daara Jalibatoul Marahib Touba Pikine, auprès du Khalife Général des Mourides, édition 2026" width="900" height="600"></div>
   <div class="card stack centre" style="gap:14px">
-   <span class="eyebrow">${j>0?"Compte à rebours":j===0?"C'est aujourd'hui":"Ziar accomplie"}</span>
+   <span class="eyebrow">${j>0?(ZIAR.depart>Date.now()?"Départ dans":"En route"):j===0?"C'est aujourd'hui":"Ziar accomplie"}</span>
    <div class="jm" style="min-width:140px;padding:14px 18px"><b style="font-size:3rem">${j>0?"J-"+j:j===0?"Jour J":"✓"}</b><small>${j>0?ZIAR.jourTxt:"Qu'Allah l'accepte"}</small></div>
    ${j>0?`<div class="rebours" id="zReb" style="width:100%"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
   </div>
   ${affZHTML(affZJ())}
   <div class="card stack" style="gap:12px">
-   <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("agenda",20)}</span><span><b>${ZIAR.jourTxt}</b><br><small class="muted">Grande Ziar, édition 2026</small></span></div>
+   <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("agenda",20)}</span><span><b>${ZIAR.jourTxt}</b><br><small class="muted">Départ de Pikine : ${ZIAR.departTxt}</small></span></div>
    <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("lieu",20)}</span><span style="flex:1"><b>${ZIAR.lieu}</b><br><small class="muted">Auprès du Khalife Général des Mourides</small></span><a class="btn btn-ligne zm-mini" href="#ziar-itineraire">Itinéraire</a></div>
    <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("horloge",20)}</span><span style="flex:1;min-width:0"><b>Programme</b>${progZHTML()}</span></div>
    <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:nowrap"><span class="pic">${ico("monnaie",20)}</span><span><b>Cotisation</b><br>Adultes : 15&nbsp;000&nbsp;F<br>Enfants : 10&nbsp;000&nbsp;F<br><small class="muted">À envoyer à ${ADIYA.nom}, commission finance, par Wave ou Orange Money au ${ADIYA.tel}.</small></span></div>
@@ -5587,6 +5591,7 @@ const MAGAL={date:Date.UTC(2027,6,23),txt:"Vendredi 23 juillet 2027 · 18 Safar 
    Les dates passées disparaissent. Pas de date inventée : à ajouter ici quand le Dahira les donne. */
 function grandsJours(){const t0=aujUTC(),L=[];
  L.push({t:"Grande Ziar 2026",d:ZIAR.date,lieu:ZIAR.lieu,h:"#ziar",ic:"minaret"});
+ L.push({t:"Départ pour la Ziar",d:Date.UTC(2026,11,25),reb:ZIAR.depart,lieu:"Pikine Icotaf · 20 h",h:"#ziar-itineraire",ic:"lieu"});
  DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:"",ic:"magal"}));
  L.push({t:"Laylatoul Qadr",d:LQ(),lieu:"Pikine",h:"#laylatoul-qadr",ic:"lune",nuit:"Nuit du 27e Ramadan",conf:RAMADAN.confirme});
  L.push({t:"Grand Magal de Touba",d:MAGAL.date,lieu:"Touba",h:"",ic:"magal",nuit:"18 Safar",conf:MAGAL.conf});
@@ -5601,7 +5606,7 @@ PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
  <div class="wrap stack" style="gap:14px">
  ${a?`<${a.h?`a href="${a.h}"`:"div"} class="zm gj-h"><div class="zm-hd"><span class="zm-eb">${ico(a.ic,15)} Prochain grand jour</span>${a.h?chev():""}</div>
   <div class="zm-tt"><h2 class="zm-j">${a.j?"J-"+a.j:"Jour J"}</h2><span class="zm-q"><b>${esc(a.t)}</b><small>${a.nuit?a.nuit+" · ":""}${cap(dateGJ(a.d))}</small><small>${esc(a.lieu)} ${conf(a)}</small></span></div>
-  ${a.j>0?`<div class="rebours zm-reb" data-reb="${a.d}"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
+  ${a.j>0?`<div class="rebours zm-reb" data-reb="${a.reb||a.d}"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
  </${a.h?"a":"div"}>`:""}
  <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
  </div>${pied()}`;};
@@ -6980,6 +6985,7 @@ function majCloche(){const n=BX.L.filter(x=>!x.lu).length,e=$("#bxN");if(e){e.hi
 async function boiteSync(){const now=Date.now(),prem=!BX.sync;
  const since=prem?now:Math.max(BX.sync,now-2*864e5);
  for(let d=Math.floor(since/864e5)*864e5;d<=now;d+=864e5){const iso=cleJour(d),dow=new Date(d).getUTCDay(),T=h=>d+minutes(h)*6e4,dans=t=>t>since&&t<=now;
+  if(iso==="2026-12-25"){[["09:00","🚌 Ziar : départ ce soir à 20 h"],["18:00","🚌 Ziar : départ dans 2 h"]].forEach(([h,t],i)=>{if(dans(T(h)))boiteAjoute("zd"+i,"dahira",t,"Pikine Icotaf → Grande Mosquée de Touba","#ziar-itineraire",T(h));});}
   if(NT.wird&&NT.wird.on&&dans(T(NT.wird.h)))boiteAjoute("w|"+iso,"rappel",RAPP_T.wird[0],RAPP_T.wird[1],"#wird-mahfouz",T(NT.wird.h));
   if(NT.kurel&&NT.kurel.on&&NT.kurel.jours.includes(dow)&&dans(T(NT.kurel.h)))boiteAjoute("k|"+iso,"rappel",RAPP_T.kurel[0],RAPP_T.kurel[1],"#repetition",T(NT.kurel.h));
   PR.items.filter(it=>it.actif&&it.jours.includes(dow)&&dans(T(it.h))).forEach(it=>boiteAjoute("p|"+it.id+"|"+iso,"rappel","⏰ "+titreP(it),"C'est l'heure","#programme",T(it.h)));
@@ -7865,6 +7871,7 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
    if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}
   PR.items.filter(it=>it.actif).slice(0,40).forEach((it,ix)=>{for(let j=0;j<7;j++){const t=a0+j*864e5;if(!it.jours.includes(new Date(t).getUTCDay()))continue;const [H,M]=it.h.split(":").map(Number),at=t+(H*60+M)*6e4;
    if(at>now+3e4)jr.push({id:8000+ix*10+j,title:"⏰ Mara · "+titreP(it),body:"C'est l'heure",channelId:"rappels",...ic,extra:{lien:"#programme"},schedule:{at:new Date(at),allowWhileIdle:true}});}});
+  [["09:00","🚌 Ziar : départ ce soir à 20 h"],["18:00","🚌 Ziar : départ dans 2 h"]].forEach(([h,t],i)=>{const at=Date.UTC(2026,11,25)+minutes(h)*6e4;if(at>now+3e4)jr.push({id:7990+i,title:t,body:"Pikine Icotaf → Grande Mosquée de Touba",channelId:"rappels",...ic,extra:{lien:"#ziar-itineraire"},schedule:{at:new Date(at),allowWhileIdle:true}});});
   if(jr.length)await L.schedule({notifications:jr});
   if(COMPTE||AD.nom){const ra=[],n0=new Date();for(let k=0;k<2;k++){const y=n0.getUTCFullYear(),m=n0.getUTCMonth()+k,d=new Date(Date.UTC(y,m,1)),cle=moisCle(d.getUTCFullYear(),d.getUTCMonth());if(AD[cle])continue;
     const fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();[25,fin].forEach((j,i)=>{const at=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),j,19,0);if(at>now+3e4)ra.push({id:idRappelAd(cle,i),title:"Adiya de "+moisTxt(cle),body:ADIYA.montant+" à envoyer à "+ADIYA.nom+" (Wave ou Orange Money)",channelId:"rappels",...ic,extra:{lien:"#adiya"},schedule:{at:new Date(at),allowWhileIdle:true}});});}
