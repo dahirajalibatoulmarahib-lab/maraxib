@@ -6885,7 +6885,7 @@ async function chargeHadith(){const e=$("#hadithCarte");if(!e)return;
  catch(err){e.innerHTML=`<p class="muted" style="margin:0">Le hadith du jour n'a pas pu être chargé.</p>`;}}
 
 /* Notifications : Beuytü Bess bi, verset du jour, heures de prière (site ouvert) + agenda du téléphone (site fermé) */
-let NT={boite:{rappel:true,priere:true,dahira:true,nouv:true},wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
+let NT={boite:{rappel:true,priere:true,dahira:true,direct:true,nouv:true,compte:true},wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
 NT.adhan=Object.assign({mode:"complet",son:"adhan",avant:true,silencieux:true},NT.adhan||{});
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
@@ -6909,7 +6909,7 @@ async function majPush(){if(!NT.push||!pushPossible())return;try{const reg=await
 /* ===== Boîte de notifications personnelle (gardée sur le téléphone) =====
    Catégories : rappel (Wird, kourel, programme), priere, dahira (annonces, sondages, événements), nouv (nouveautés de l'appli).
    Les notifications du téléphone (Android, iPhone) sont programmées aux mêmes heures : elles arrivent aussi ici. */
-const BX_CAT={rappel:["Mes rappels","reveil"],priere:["Prière","minaret"],dahira:["Dahira","dahira"],nouv:["Nouveautés","etoile"]};
+const BX_CAT={rappel:["Mes rappels","reveil"],priere:["Prière","minaret"],dahira:["Dahira","dahira"],direct:["En direct","direct"],nouv:["Nouveautés","etoile"],compte:["Mon compte","compte"]};
 let BX={L:[],sync:0,vus:{},dz:0};try{const x=JSON.parse(localStorage.getItem("djm-boite")||"null");if(x)BX={...BX,...x};}catch(e){}
 const sauveBX=()=>{try{localStorage.setItem("djm-boite",JSON.stringify(BX));}catch(e){}};
 let BXF="tout";
@@ -6926,6 +6926,7 @@ async function boiteSync(){const now=Date.now(),prem=!BX.sync;
  BX.sync=now;
  NOUV_ACC.forEach(n=>{const k="n|"+n.h;if(!BX.vus[k]){BX.vus[k]=1;if(!prem)boiteAjoute(k,"nouv","✨ "+n.t,"Nouveau dans l'appli",n.h);}});
  sauveBX();majCloche();
+ if(!(NT.boite&&NT.boite.direct===false)&&typeof chargeDirect==="function"){try{const dd=await chargeDirect();chainesDirect(dd).filter(c=>c.live&&c.live.id).forEach(c=>boiteAjoute("dl|"+c.h+"|"+c.live.id,"direct","🔴 "+c.nom+" en direct",c.live.t||"","#direct"));sauveBX();majCloche();}catch(e){}}
  if(typeof COMPTE!=="undefined"&&COMPTE&&now-(BX.dz||0)>15*6e4&&!(NT.boite&&NT.boite.dahira===false)){BX.dz=now;sauveBX();
   try{await tokFb();const lim=now-14*864e5;
    const [A,S,E]=await Promise.all([chargeAnnonces().catch(()=>[]),fsQuery("sondages","cible","tous").catch(()=>[]),fsList("evenements").catch(()=>[])]);
@@ -6934,6 +6935,12 @@ async function boiteSync(){const now=Date.now(),prem=!BX.sync;
    E.forEach(x=>{const d0=Date.parse(x.date+"T00:00:00Z");if(!(d0>=aujUTC()))return;const t=Date.parse(x.le)||now;
     if(t>lim||isNaN(Date.parse(x.le)))boiteAjoute("ev|"+x.id,"dahira","📅 "+x.titre,fmtEvt(x),"#evenements",isNaN(Date.parse(x.le))?now:t);
     const veille=d0-864e5+18*36e5;if(now>=veille&&now<d0+864e5)boiteAjoute("evd|"+x.id,"dahira","📅 Demain : "+x.titre,fmtEvt(x),"#evenements",veille);});
+   if(!(NT.boite&&NT.boite.compte===false)){
+    const AdL=await fsQuery("adiya","uid",COMPTE.uid).catch(()=>[]);
+    AdL.filter(x=>x.statut==="valide").forEach(x=>{const t=Date.parse(x.valLe||x.le)||now;if(t>lim)boiteAjoute("am|"+x.id,"compte","✅ Adiya de "+moisTxt(x.mois),"Reçue par la commission finance","#adiya",t);});
+    if(COMPTE.c){const Se=(await fsList("seances").catch(()=>[])).filter(x=>x.date&&Date.parse(x.date+"T00:00:00Z")>lim).slice(-4);
+     for(const x of Se){const pr=await fsGet(`/seances/${x.id}/presents/${COMPTE.c}`).catch(()=>null);if(pr)boiteAjoute("pr|"+x.id,"compte","✅ Présence enregistrée",(x.titre||"Dahira")+" · "+fmtJ(x.date),"#compte",Date.parse(pr.le)||Date.parse(x.date+"T18:00:00Z"));}}
+    const r=COMPTE.r||"";if(BX.role!==undefined&&r&&r!==BX.role&&r!=="membre")boiteAjoute("ro|"+r+"|"+cleJour(now),"compte","🎖 Nouveau rôle",ROLES[r]||r,"#bureau");BX.role=r;}
    sauveBX();majCloche();if(location.hash==="#boite")ici();}catch(e){}}
  if(location.hash==="#boite"&&!document.querySelector(".bx-r.glisse"))ici();}
 const ilYa=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return "à l'instant";if(m<60)return m+" min";const h=Math.round(m/60);if(h<24)return h+" h";const j=Math.round(h/24);return j===1?"hier":j+" j";};
@@ -6948,7 +6955,7 @@ function bxGlisse(el){let x0=null,dx=0,id=el.dataset.id;
   else{el.style.transform="";el.style.opacity="";setTimeout(()=>el.classList.remove("glisse"),50);}
   if(Math.abs(dx)<8)bxOuvre(id);};
  el.addEventListener("pointerup",fin);el.addEventListener("pointercancel",()=>{x0=null;el.style.transform="";el.style.opacity="";});}
-PAGES.boite=()=>{const L=BX.L.filter(x=>BXF==="tout"||(BXF==="dahira"?x.c==="dahira":x.c!=="dahira"&&x.c!=="nouv")),nl=BX.L.filter(x=>!x.lu).length;
+PAGES.boite=()=>{const L=BX.L.filter(x=>BXF==="tout"||(BXF==="dahira"?x.c==="dahira":["rappel","priere","compte"].includes(x.c))),nl=BX.L.filter(x=>!x.lu).length;
  setTimeout(()=>document.querySelectorAll(".bx-r").forEach(bxGlisse),0);
  return `${entete("t-mos","Moi","Notifications","")}
  <div class="wrap stack" style="gap:14px">
