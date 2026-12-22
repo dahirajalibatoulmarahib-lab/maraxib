@@ -1141,6 +1141,7 @@ input[type=time]{color-scheme:dark}
 .it-e{display:flex;gap:14px;align-items:center;position:relative}.it-e i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(236,196,98,.18)}
 .it-e.or i{background:#F3D27A;width:20px;height:20px}
 .it-e span{display:flex;flex-direction:column;min-width:0}.it-e small{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}.it-e b{font-size:.98rem}
+.it-ph{margin-left:auto;flex:none;width:74px;height:59px;border-radius:12px;object-fit:cover;border:2px solid rgba(236,196,98,.7)}
 .it-ch{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(236,196,98,.5);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.it-tr,.it-glow{animation:none;stroke-dashoffset:0}.it-n1,.it-lb,.it-fin{animation:none;opacity:1}}
 .gj-h{text-decoration:none}.gj-h .zm-q small+small{margin-top:1px}
@@ -3876,7 +3877,7 @@ const ITIN={land:"M1075 -98 L1075 818 L527 818 L529 804 L526 808 L522 810 L517 8
 /* Carte : côtes GSHHS ; trajet = schéma par les grandes étapes (Diamniadio, Thiès, Ila Touba), pas un tracé GPS */
 function carteItin(){const I=ITIN;
  return `<svg class="it-svg" viewBox="0 0 980 720" role="img" aria-label="Carte du trajet de Pikine Icotaf à la Grande Mosquée de Touba">
- <defs><filter id="itG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="itC"><rect width="980" height="720" rx="34"/></clipPath><clipPath id="itC2"><rect width="300" height="225" rx="18"/></clipPath></defs>
+ <defs><filter id="itG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="itC"><rect width="980" height="720" rx="34"/></clipPath><clipPath id="itC2"><rect width="300" height="225" rx="18"/></clipPath><clipPath id="itPh"><rect x="707" y="70" width="250" height="200" rx="16"/></clipPath></defs>
  <g clip-path="url(#itC)"><rect width="980" height="720" fill="#05282D"/>
  <path d="${I.land}" fill="#116056" stroke="rgba(236,196,98,.6)" stroke-width="2" stroke-linejoin="round"/>
  <circle cx="88" cy="405" r="6" fill="#fff" opacity=".9"/><text x="76" y="429" text-anchor="end" font-size="22" fill="#F5F8F6" opacity=".85">Dakar</text><circle cx="331" cy="356" r="6" fill="#fff" opacity=".9"/><text x="337" y="390" font-size="22" fill="#F5F8F6" opacity=".85">Thiès</text><circle cx="664" cy="420" r="6" fill="#fff" opacity=".9"/><text x="677" y="428" font-size="22" fill="#F5F8F6" opacity=".85">Diourbel</text><circle cx="816" cy="356" r="6" fill="#fff" opacity=".9"/><text x="829" y="364" font-size="22" fill="#F5F8F6" opacity=".85">Mbacké</text>
@@ -3890,7 +3891,7 @@ function carteItin(){const I=ITIN;
  <circle cx="115" cy="369" r="16" fill="#fff"/><circle cx="115" cy="369" r="8" fill="#0B5157"/>
  <path d="M115 369 V470" stroke="rgba(236,196,98,.8)" stroke-width="2"/>
  <g transform="translate(24 470)"><rect width="206" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Pikine Icotaf</text><text x="14" y="62" font-size="20" fill="#F3D27A">Départ</text></g>
- <g class="it-fin"><circle class="it-onde" cx="832" cy="320" r="22" fill="none" stroke="#F3D27A" stroke-width="3"/><circle cx="832" cy="320" r="20" fill="#F3D27A"/><circle cx="832" cy="320" r="7" fill="#0B5157"/>
+ <g class="it-fin"><path d="M832 270 V298" stroke="rgba(236,196,98,.8)" stroke-width="2"/><image href="assets/ziar/mosquee_touba.webp" x="707" y="70" width="250" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#itPh)"/><rect x="707" y="70" width="250" height="200" rx="16" fill="none" stroke="#F3D27A" stroke-width="3"/><circle class="it-onde" cx="832" cy="320" r="22" fill="none" stroke="#F3D27A" stroke-width="3"/><circle cx="832" cy="320" r="20" fill="#F3D27A"/><circle cx="832" cy="320" r="7" fill="#0B5157"/>
   <path d="M832 320 V485" stroke="rgba(236,196,98,.8)" stroke-width="2"/>
   <g transform="translate(722 485)"><rect width="236" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Touba</text><text x="14" y="62" font-size="20" fill="#F3D27A">Grande Mosquée · Arrivée</text></g></g>
  <g transform="translate(22 22)"><rect width="300" height="225" rx="18" fill="rgba(3,30,34,.92)"/><g clip-path="url(#itC2)"><path d="${I.sl}" fill="#106056"/><path d="${I.sb}" fill="none" stroke="rgba(236,196,98,.8)" stroke-width="1.6"/><path d="${I.srt}" fill="none" stroke="#F3D27A" stroke-width="5" stroke-linecap="round"/></g>
@@ -3900,11 +3901,11 @@ PAGES["ziar-itineraire"]=()=>{const I=ITIN;
  return `${entete("t-mos","Grande Ziar 2026","L'itinéraire","")}
  <div class="wrap stack" style="gap:16px">
   <div class="it-carte">${carteItin()}</div>
-  <div class="it-et">${I.etapes.map(([k,v],i)=>`<div class="it-e${i===0||i===I.etapes.length-1?" or":""}"><i></i><span><small>${k}</small><b>${esc(v)}</b></span></div>`).join("")}</div>
+  <div class="it-et">${I.etapes.map(([k,v],i)=>`<div class="it-e${i===0||i===I.etapes.length-1?" or":""}"><i></i><span><small>${k}</small><b>${esc(v)}</b></span>${i===I.etapes.length-1?`<img class="it-ph" src="assets/ziar/mosquee_touba.webp" alt="La Grande Mosquée de Touba" loading="lazy">`:""}</div>`).join("")}</div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
  </div>${pied()}`;};
-function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=2" poster="assets/ziar/itineraire_bus.jpg?v=2" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
+function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=3" poster="assets/ziar/itineraire_bus.jpg?v=3" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
  `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
 function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
  return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Départ · "+ZIAR.departTxt:"C'est aujourd'hui"}</small></span></a>
