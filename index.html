@@ -3933,8 +3933,19 @@ function ftSx(x){FT_SX=x;localStorage.setItem("ftSx",x);route();}
 const FT_POS=[["Allâhu akbar","Takbîr"],["Debout","Qiyâm"],["Inclinaison","Rukû'"],["Prosternation","Sujûd"],["Assis","Julûs"]];
 const FT_ABL=[["Les mains","Jusqu'aux poignets"],["La bouche",""],["Le nez",""],["Le visage",""],["Les avant-bras","Jusqu'aux coudes"],["La tête",""],["Les oreilles",""],["Les pieds","Jusqu'aux chevilles"]];
 const FT_ILL={"priere-5":["Les positions","priere",FT_POS,"hf"],"priere-8":["Les positions","priere",FT_POS,"hf"],"purification-6":["Les gestes","ablution",FT_ABL,"h"]};
-const ftPos=([titre,dos,L,sx])=>{const s=sx.includes(FT_SX)?FT_SX:sx[0];return `<section class="ft-pos" aria-label="${esc(titre)}"><div class="ft-pos-h"><b>${esc(titre)}</b>${sx.length>1?`<div class="ft-lg" role="group" aria-label="Homme ou femme">${[["h","Homme"],["f","Femme"]].map(([c,t])=>`<button type="button" class="${s===c?"on":""}" aria-pressed="${s===c}" onclick="ftSx('${c}')">${t}</button>`).join("")}</div>`:""}</div>
- <div class="ft-pos-l">${L.map(([t,a],i)=>`<figure><img src="assets/farata/${dos}/${s}-${i+1}.webp?v=2" width="400" height="500" alt="${esc(t)}" loading="lazy" decoding="async"><figcaption><i>${i+1}</i><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:""}</figcaption></figure>`).join("")}</div></section>`;};
+/* Lecteur animé : les cartes s'enchaînent (fondu, léger zoom), l'eau scintille pour les ablutions, vignettes pour aller à un geste, lecture / pause.
+   Une carte peut devenir une courte vidéo en boucle : mettre le numéro du geste dans le 5e champ de FT_ILL (ex. [1,4]) et déposer assets/farata/<dossier>/<h|f>-<n>.mp4. */
+const FT_RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ftPos=([titre,dos,L,sx,vid=[]])=>{const s=sx.includes(FT_SX)?FT_SX:sx[0],src=(i,e)=>`assets/farata/${dos}/${s}-${i+1}.${e}?v=2`;
+ const media=(t,i)=>vid.includes(i+1)?`<video src="${src(i,"mp4")}" poster="${src(i,"webp")}" muted loop playsinline preload="none" aria-label="${esc(t)}"></video>`:`<img src="${src(i,"webp")}" width="400" height="500" alt="${esc(t)}" ${i?'loading="lazy" ':""}decoding="async">`;
+ return `<section class="ft-pos ft-anim${dos==="ablution"?" ft-eaux":""}" aria-label="${esc(titre)}" data-n="${L.length}" data-i="0" data-play="${FT_RM?0:1}"><div class="ft-pos-h"><b>${esc(titre)}</b>${sx.length>1?`<div class="ft-lg" role="group" aria-label="Homme ou femme">${[["h","Homme"],["f","Femme"]].map(([c,t])=>`<button type="button" class="${s===c?"on":""}" aria-pressed="${s===c}" onclick="ftSx('${c}')">${t}</button>`).join("")}</div>`:""}</div>
+ <div class="ft-st" onclick="ftAnTog(this.parentNode)">${L.map(([t,a],i)=>`<figure class="ft-fr${i?"":" on"}">${media(t,i)}<figcaption><i>${i+1}</i><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:""}</figcaption></figure>`).join("")}${dos==="ablution"?`<span class="ft-sc" aria-hidden="true">${"<i></i>".repeat(7)}</span>`:""}<button type="button" class="ft-pp" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16"><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button><span class="ft-bar"><i></i></span></div>
+ <div class="ft-th">${L.map(([t],i)=>`<button type="button" class="${i?"":"on"}" aria-label="${i+1}. ${esc(t)}" onclick="ftAnVa(this.closest('.ft-anim'),${i},1)"><img src="${src(i,"webp")}" alt="" loading="lazy"></button>`).join("")}</div></section>`;};
+function ftAnVa(el,i,main){if(!el)return;el.dataset.i=i;el.querySelectorAll(".ft-fr").forEach((f,k)=>{f.classList.toggle("on",k===i);const v=f.querySelector("video");if(v){if(k===i&&!FT_RM)v.play().catch(()=>{});else v.pause();}});
+ el.querySelectorAll(".ft-th button").forEach((b,k)=>b.classList.toggle("on",k===i));const b=el.querySelector(".ft-bar i");if(b){b.style.animation="none";void b.offsetWidth;b.style.animation="";}
+ if(main){const t=el.querySelectorAll(".ft-th button")[i];t&&t.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});}}
+function ftAnTog(el){const p=el.dataset.play==="1"?"0":"1";el.dataset.play=p;const b=el.querySelector(".ft-pp");b&&b.setAttribute("aria-label",p==="1"?"Pause":"Lecture");}
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.ft-anim[data-play="1"]').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)return;ftAnVa(el,(+el.dataset.i+1)%(+el.dataset.n));});},3600);
 const ftChoix=()=>`<div class="ft-lg" role="group" aria-label="Langue">${[["fr","FR"],["wo","WO"]].map(([c,t])=>`<button type="button" class="${FT_LG===c?"on":""}" aria-pressed="${FT_LG===c}" onclick="ftLg('${c}')">${t}</button>`).join("")}</div>`;
 function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return PAGES.farata();
  if(!ftOuvert(k,n))n=ftSuiv(k)||1;const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;
@@ -7401,6 +7412,28 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 .ft-pos figcaption{display:flex;align-items:center;gap:6px;padding:7px 9px 8px;background:#063B38;color:#fff;font-size:.78rem;line-height:1.15}
 .ft-pos figcaption i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-style:normal;font-weight:700;font-size:.7rem}
 .ft-pos figcaption b{font-weight:600}.ft-pos figcaption small{margin-left:auto;opacity:.6;font-size:.68rem}
+.ft-st{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(243,210,122,.6);box-shadow:0 14px 30px rgba(0,0,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ft-anim .ft-fr{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease;border:0;border-radius:0;box-shadow:none;max-width:none;background:#fff}
+.ft-anim .ft-fr.on{opacity:1}
+.ft-anim .ft-fr img,.ft-anim .ft-fr video{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;transform-origin:50% 40%}
+.ft-anim .ft-fr.on img{animation:ftZoom 3.8s ease-out both}
+@keyframes ftZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.ft-anim .ft-fr figcaption{position:absolute;left:10px;right:10px;bottom:10px;border-radius:14px;padding:8px 10px;background:rgba(6,59,56,.92);backdrop-filter:blur(4px);font-size:.85rem;transform:translateY(8px);opacity:0;transition:transform .6s .25s ease,opacity .6s .25s ease}
+.ft-anim .ft-fr.on figcaption{transform:none;opacity:1}
+.ft-pp{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(6,59,56,.75);color:#F6DC8E;cursor:pointer}
+.ft-pp svg{fill:currentColor}.ft-pp .pl{display:none}.ft-anim[data-play="0"] .ft-pp .pa{display:none}.ft-anim[data-play="0"] .ft-pp .pl{display:block}
+.ft-bar{position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:rgba(6,59,56,.15)}.ft-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F6DC8E,#D4A23C)}
+.ft-anim[data-play="1"] .ft-bar i{animation:ftBar 3.6s linear}
+@keyframes ftBar{from{width:0}to{width:100%}}
+.ft-sc{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ft-sc i{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(190,232,255,.9) 35%,transparent 70%);opacity:0;animation:ftSc 1.8s ease-in-out infinite}
+.ft-sc i:nth-child(1){left:17%;top:46%}.ft-sc i:nth-child(2){left:21%;top:58%;animation-delay:.3s}.ft-sc i:nth-child(3){left:15%;top:67%;animation-delay:.7s}.ft-sc i:nth-child(4){left:20%;top:76%;animation-delay:1s}.ft-sc i:nth-child(5){left:24%;top:84%;animation-delay:.45s}.ft-sc i:nth-child(6){left:16%;top:89%;animation-delay:1.3s}.ft-sc i:nth-child(7){left:22%;top:52%;animation-delay:1.55s}
+@keyframes ftSc{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.95;transform:scale(1.15)}}
+.ft-th{display:flex;gap:6px;justify-content:center;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}.ft-th::-webkit-scrollbar{display:none}
+.ft-th button{flex:none;width:40px;height:50px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#fff;opacity:.55;cursor:pointer;transition:opacity .3s,border-color .3s,transform .3s}
+.ft-th button.on{opacity:1;border-color:#E9B949;transform:translateY(-2px)}
+.ft-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media (prefers-reduced-motion:reduce){.ft-anim .ft-fr.on img,.ft-sc i{animation:none}}
 .ft-wt{display:flex;flex-direction:column;line-height:1.05}.ft-wt small{font-size:.5em;font-weight:500;opacity:.8;letter-spacing:.01em;margin-top:4px}
 .ft-tr{display:block;font-size:.5em;font-weight:500;opacity:.75;margin-top:4px;letter-spacing:0}
 .jg-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jg-c{position:relative;display:flex;flex-direction:column;gap:3px;padding:16px 14px 14px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(243,210,122,.20),rgba(255,255,255,.04) 60%);border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.25);overflow:hidden}
