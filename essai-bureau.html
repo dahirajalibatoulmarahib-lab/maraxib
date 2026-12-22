@@ -4093,10 +4093,7 @@ PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"H
   <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)">Télécharger la vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)">Télécharger l'affiche</button></div>
   </div></div>
  <div class="section">${carteSuivi()}</div>
- <div class="section">${/[?&]qibla=nouveau\b/.test(location.search)?carteQibla(q):`<div class="card stack centre"><span class="eyebrow">Qibla</span>
-  <div class="qibla" role="img" aria-label="La Qibla est à ${Math.round(q)} degrés du nord"><span class="n">N</span><span class="aig" style="transform:rotate(${q}deg)"></span></div>
-  <p style="font-size:1.5rem;font-weight:700">${Math.round(q)}° <span class="muted" style="font-size:.9rem;font-weight:400">depuis le nord</span></p>
-  <p class="note" style="max-width:40ch">Depuis Pikine : est-nord-est.</p></div>`}</div>
+ <div class="section">${carteQibla(q)}</div>
  </div>${pied()}`;};
 
 /* Téere Xam-xam yi : les livres de science, en bibliothèque. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
@@ -4615,7 +4612,7 @@ PAGES.medias=()=>`<div class="env-sobre"><section class="tete-k"><div class="wra
   ${SONS_RAMADAN.length?porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour"):""}
  </div></div></div>${pied()}`;
 PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
- <div class="wrap stack" style="gap:12px">${["tazawoudou"].map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · audio</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))} · ${esc(L.voix)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}
+ <div class="wrap stack" style="gap:12px">${["choubane","tazawoudou"].map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · audio</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))} · ${esc(L.voix)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}
  <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
  <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div></div>${pied()}`;
 /* Waxtaan Daara : les intervenants (audios à recevoir) */
@@ -5609,17 +5606,17 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
   BU.m=m.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr"));
   if(r==="admin")reg.filter(g=>!g.uid).forEach(g=>{const c=m.filter(x=>x.carte===g.carte&&x.tel===g.tel).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)))[0];if(c){g.uid=c.id;fsMaj(`/registre/${g.id}`,{uid:c.id}).catch(()=>{});}});BU.ins=ins.sort((a,b)=>String(b.le).localeCompare(String(a.le)));BU.ad=ad;BU.mois=BU.mois||moisListe()[0].c;BU.ok=true;
   dessineBureau();}catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
-const ICO_B={ann:"cloche",ins:"lettre",mem:"compte",ad:"monnaie",pres:"agenda",cor:"coran",fin:"stock",grp:"kurel",com:"bulle",rep:"repetition",dr:"cadenas"};
+const ICO_B={ann:"cloche",exp:"dl",ins:"lettre",mem:"compte",ad:"monnaie",pres:"agenda",cor:"coran",fin:"stock",grp:"kurel",com:"bulle",rep:"repetition",dr:"cadenas"};
 function ongletB(o){if(o!==BU.o)try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}BU.o=o;BU.nouv=null;BU.repOk=0;PRS.ok=0;CS.ok=0;FI.ok=0;CO.ok=0;CO.c="";dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
- const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["fin","Finance",dr("fin")],["grp","Cotisations",GRPS.some(g=>dr(g.d))],["com","Commissions",estBureau()],["ann","Annonces",dr("annonces")],["rep","Répétition",dr("envoi")],["dr","Rôles",peut.droits(r)]].filter(x=>x[2]);
+ const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["fin","Finance",dr("fin")],["grp","Cotisations",GRPS.some(g=>dr(g.d))],["com","Commissions",estBureau()],["ann","Annonces",dr("annonces")],["exp","Exports",["membres","adiya","adiyaV","presences","fin"].some(dr)],["rep","Répétition",dr("envoi")],["dr","Rôles",peut.droits(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
  z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
  ${BU.o==="resume"?`<nav class="bu-grille" aria-label="Rubriques du bureau">${ong.filter(x=>x[0]!=="resume").map(([k,t])=>`<button type="button" class="bu-tu" onclick="ongletB('${k}')"><span class="bu-tui">${ico(ICO_B[k]||"grille",22)}</span><span>${t}</span>${k==="ins"&&nIns?`<b class="bu-n">${nIns}</b>`:""}</button>`).join("")}</nav>`
   :`<div class="row bu-sec"><button type="button" class="chip" onclick="ongletB('resume')">‹ Bureau</button><b>${(ong.find(x=>x[0]===BU.o)||["",""])[1]}</b></div>`}
  ${BU.nouv||(peut.ajout(r)&&(BU.o==="resume"||BU.o==="mem"))?blocAjout():""}
- <div id="bCorps">${BU.o==="ann"?vueAnnB():BU.o==="com"?vueComs():BU.o==="fin"?vueFin():BU.o==="grp"?vueGrp():BU.o==="cor"?vueCoranB():BU.o==="pres"?vuePres():BU.o==="rep"?vueRepB():BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
+ <div id="bCorps">${BU.o==="exp"?vueExp():BU.o==="ann"?vueAnnB():BU.o==="com"?vueComs():BU.o==="fin"?vueFin():BU.o==="grp"?vueGrp():BU.o==="cor"?vueCoranB():BU.o==="pres"?vuePres():BU.o==="rep"?vueRepB():BU.o==="dr"?vueDroits():BU.o==="ins"?vueIns(r):BU.o==="mem"?vueMem(r):BU.o==="ad"?vueAd(r):vueResume(r)}</div>`;}
 const montantF=n=>(n*1000).toLocaleString("fr-FR")+" F";
 /* Statistiques du bureau : effectifs, commissions, genre, comptes, adiya */
 const COMMS=["Culturelle","Kourel","Organisation","Finance","Secrétariat","Communication","Féminine","Sociale","Sonorisation","Comptabilité matière","Fondateurs"];
@@ -6011,6 +6008,32 @@ async function chargeDocsTous(){const z=$("#dcZ");if(!z)return;try{await tokFb()
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 /* Journal des actions (lu par l'administrateur) : qui a fait quoi et quand */
 function journal(t,txt){if(!COMPTE)return;tokFb().then(()=>fsAdd("journal",{t,txt:String(txt||"").slice(0,200),par:COMPTE.uid,nom:COMPTE.n||"",le:new Date().toISOString()})).catch(()=>{});}
+/* Exports : chaque liste en Excel (fichier .csv) ou en PDF (page à imprimer) */
+const EXP=[["mem","Membres",()=>dr("membres")],["ad","Adiya du mois",()=>dr("adiya")||dr("adiyaV")],["pres","Présences",()=>dr("presences")],["cot","Cotisations",()=>dr("fin")],["caisse","Caisse",()=>dr("fin")]];
+function vueExp(){return `<div class="card fi-l">${EXP.filter(x=>x[2]()).map(([k,t])=>`<div class="fi-m"><div class="fi-mt"><span class="fi-ic co-d">${ico("dl",16)}</span><span class="mid"><b>${t}</b>${k==="ad"?`<small>${moisTxt(BU.mois||moisListe()[0].c)}</small>`:""}</span>
+  <button class="btn btn-doux btn-p" type="button" onclick="exporter('${k}','csv',this)">Excel</button><button class="btn btn-ligne btn-p" type="button" onclick="exporter('${k}','pdf',this)">PDF</button></div></div>`).join("")}</div>
+ <small class="muted centre">Excel : le fichier s'ouvre dans Excel ou Google Sheets.</small>`;}
+async function donneesExp(k){const ok=v=>v==null?"":String(v);
+ if(k==="mem")return {t:"Membres",h:["Nom","Carte","Téléphone","Genre","Kurel","Commission","Rôle","Compte"],r:membresPres().slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(m=>{const u=BU.m.find(x=>x.carte===m.carte);return [m.nom,m.carte,m.tel,m.genre,nomsKurel(m.kurel||""),m.commission,ROLES[(u&&u.role)||m.role||"membre"],u?"activé":"—"];})};
+ if(k==="ad"){const mo=BU.mois||moisListe()[0].c,A=BU.ad.filter(a=>a.mois===mo);return {t:"Adiya · "+moisTxt(mo),h:["Nom","Statut","Moyen","Date"],r:BU.m.filter(x=>x.actif!==false).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(m=>{const a=A.find(z=>z.uid===m.id);return [m.nom,a?a.statut==="valide"?"reçu":"à vérifier":"pas envoyé",a?a.moyen:"",a?String(a.valLe||a.le).slice(0,10):""];})};}
+ if(k==="pres"){if(!PRS.ok)await chargePres();const T=tauxPres();return {t:"Présences",h:["Nom","Carte","Présent","Dahiras","Taux","Absences de suite"],r:membresPres().map(m=>{const x=T[m.carte]||{n:0,tot:0,suite:0};return [m.nom,m.carte,x.n,x.tot,x.tot?Math.round(x.n/x.tot*100)+" %":"",x.suite];}).sort((a,b)=>String(a[0]).localeCompare(String(b[0]),"fr"))};}
+ if(k==="cot"||k==="caisse"){if(!FI.ok)await chargeFin();
+  if(k==="caisse")return {t:"Caisse",h:["Date","Type","Libellé","Montant (F)","Par"],r:FI.K.map(x=>[x.date,x.type==="entree"?"Entrée":"Dépense",x.libelle,(x.type==="entree"?1:-1)*(+x.montant||0),x.parNom])};
+  const R=[];FI.C.forEach(c=>(FI.V[c.id]||[]).forEach(v=>R.push([c.titre,v.nom,v.carte,+v.montant||0,(MOYENS.find(z=>z[0]===v.moyen)||["",""])[1],v.groupe?(GRPS.find(g=>g.k===v.groupe)||{}).n:"Finance",String(v.le).slice(0,10),v.parNom])));
+  return {t:"Cotisations",h:["Campagne","Nom","Carte","Montant (F)","Moyen","Par le","Date","Reçu par"],r:R};}
+ return {t:"",h:[],r:[]};}
+async function exporter(k,f,b){b.disabled=true;try{await tokFb();const D=await donneesExp(k),nom=(D.t||"export").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_")+"_"+isoJ();
+  if(f==="csv"){const q=v=>{const t=String(v==null?"":v);return /[;"\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;},txt="\ufeff"+[D.h].concat(D.r).map(r=>r.map(q).join(";")).join("\r\n");
+   await fichierExp(new Blob([txt],{type:"text/csv;charset=utf-8"}),nom+".csv");}
+  else{const w=window.open("","_blank");if(!w){toast("Autorisez l'ouverture de fenêtre pour le PDF");return;}
+   w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(D.t)}</title><style>body{font:13px/1.4 system-ui,sans-serif;color:#111;margin:24px}h1{font-size:18px;margin:0 0 4px}p{color:#555;margin:0 0 14px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left}th{background:#0C3B36;color:#fff}tr:nth-child(even) td{background:#f4f4f4}</style></head><body>
+    <h1>Dahira Jalibatoul Marahib · ${esc(D.t)}</h1><p>${fmtJ(isoJ())} ${isoJ().slice(0,4)} · ${D.r.length} lignes</p><table><thead><tr>${D.h.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${D.r.map(r=>`<tr>${r.map(c=>`<td>${esc(typeof c==="number"?c.toLocaleString("fr-FR"):c==null?"":c)}</td>`).join("")}</tr>`).join("")}</tbody></table><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close();}
+  journal("export",D.t+" ("+(f==="csv"?"Excel":"PDF")+")");}
+ catch(e){toast(msgFs(e.message));}finally{b.disabled=false;}}
+async function fichierExp(bl,nom){try{const F=new File([bl],nom,{type:bl.type});if(navigator.canShare&&navigator.canShare({files:[F]})){await navigator.share({files:[F],title:nom});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads");}catch(e){}
+ if(dl){try{await dl.save({filename:nom,data:bl});toast("Fichier enregistré");}catch(e){}return;}
+ const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Fichier téléchargé");}
 /* Annonces aux membres (droit « annonces ») : à tous, à un kurel ou à la section féminine ; chacun les lit dans Mon compte */
 const CIBLES=[["tous","Tous les membres"],["kurel-1","Kurel 1"],["kurel-2","Kurel 2"],["feminine","Section féminine"]];
 const AN={ok:0,en:0,L:[],form:0,o:"ann",S:[],E:[],V:{},R:{}};
@@ -6708,6 +6731,9 @@ PAGES["a-propos"]=()=>`${entete("t-mos","Infos","À propos de l'application","",
 
 const MAG="Écoute";
 const LISTES={
+ choubane:{cat:"#podcast",genre:"Podcast · en wolof",titre:"Tazawoudou Choubane",ar:"تزود الشبان",voix:"Serigne Abdou Rahman Mbacké",
+  desc:"Le livre de Cheikh Ahmadou Bamba pour les jeunes. Traduction et lecture en wolof : Serigne Abdou Rahman Mbacké.",
+  pistes:[[1,1866],[2,1867],[3,1859],[4,1860],[6,1864],[7,1862],[8,1851],[9,1861],[10,1861],[11,1862],[12,1862],[13,1861],[14,1854],[15,1540]].map(([n,d])=>({t:`Partie ${n} / 15`,d,src:`assets/podcast/tazawoudou_choubane_partie${n}.mp3`,img:"assets/img/h_tazawoudou_choubane.jpg"}))},
  tazawoudou:{cat:"#podcast",genre:"Podcast · en wolof",titre:"Tazawoudou Sikhar",ar:"تزود الصغار",voix:"Serigne Abdou Rahman Mbacké",
   desc:"Le Viatique des Jeunes, écrit par Cheikh Ahmadou Bamba. Traduction et lecture en wolof : Serigne Abdou Rahman Mbacké.",
   pistes:[1869,1857,1862,1854,1857,1854,1860,1856,1848,1851,1852,1839].map((d,i)=>({t:`Partie ${i+1} / 12`,d,src:`assets/podcast/tazawoudou_sikhar_partie${i+1}.mp3`,img:`assets/img/h_tazawoudou_sikhar_partie${i+1}.jpg`}))}
@@ -7097,6 +7123,7 @@ function intro2(){
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
   if(deja||!I||!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
+  I.remove();intro2();return; /* ouverture 2026, mise en ligne le 22/12 (accord d'Ousmane) */
   const g=s=>I.querySelector(s),T=g(".i-trait"),C=g(".i-cercle rect"),L=g(".i-logo"),N=g("#iNom"),V=g("#iVille");
   const NOM="MaraXib Digital",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
   const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
