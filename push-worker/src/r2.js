@@ -3,14 +3,14 @@
                       Si le son n'est pas encore copié, renvoie vers sa source (Drive ou le site).
    - GET /son-etat    avancement de la copie vers R2.
    - copie : toutes les 2 minutes (cron à part, pour ne pas gêner les notifications), quelques sons de plus sont copiés vers R2,
-             jusqu'à ce que tous y soient. Rien n'est jamais effacé de R2.
+             jusqu'à ce que tous y soient. Seuls les sons de RETIRES (telegram.js) sont effacés de R2, à la demande d'Ousmane (22/12).
    Clés : khutbas-rafahi/<id Drive>.<ext> (khutbas de Serigne Ahmadou Rafahi, source Drive)
           podcast/<fichier>.mp3            (anciens assets/podcast du site)
           videos/<chemin>.mp4              (anciennes vidéos de assets/)
           telegram/<auteur>/<son>.mp3      (drouss, raajas, wolofal des chaînes Telegram ; source : branche sons-telegram du dépôt) */
 import { KHUTBAS_RAF } from "./khutbas.js";
 import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
-import { SONS_TELEGRAM } from "./telegram.js";
+import { SONS_TELEGRAM, RETIRES } from "./telegram.js";
 
 const SITE = "https://maraxibdigital.com/";
 const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4" };
@@ -69,7 +69,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length] };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
@@ -101,6 +101,8 @@ export async function copieUne(env, k) {
 export async function copieSuivante(env, quand) {
   if (!env.R2) return;
   const f = await dejaCopies(env);
+  const aEffacer = RETIRES.filter((k) => f.has(k));
+  if (aEffacer.length) await env.R2.delete(aEffacer);
   const reste = TOUS.filter((x) => !f.has(x.k));
   if (!reste.length) return;
   const depart = Math.floor(quand / 60000) % reste.length;
