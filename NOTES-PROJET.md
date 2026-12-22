@@ -115,6 +115,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 22/12 2 h 40 | Claude (fil « Podcasts Telegram ») | Podcast : `LISTES.choubane`, `assets/podcast/tazawoudou_choubane_partie*.mp3` (14 parties, la 5 manque), `assets/img/h_tazawoudou_choubane.jpg` | fini (e55c389) |
 | 18/12 11 h 20 | Claude (fil « Notifications des heures de prière ») | iPhone : service Cloudflare en ligne (maraxib-prieres.dahirajalibatoulmarahib.workers.dev), `PUSH_API` rempli dans `index.html` et `sw.js`, proposition une fois par jour sur iPhone écran d'accueil (`conseilIOS`) | fini |
 | 18/12 9 h 20 | Claude (fil « Notifications des heures de prière ») | demande d'autorisation à chaque ouverture tant que refusée (`verifNatif`), conseils batterie + essai dans 1 min (`conseilBatterie`, `essaiNotif`, id 9999 jamais annulé), Android hors appli : proposer l'APK une fois par jour (`conseilApk`, `carteApk`) | fini |
 | 18/12 9 h | Claude (fil « Notifications des heures de prière ») | suivi des prières : `carteSuivi` sur `PAGES.horaires`, `spFen` (fenêtres), `localStorage` « djm-prieres », notifications natives « As-tu prié ? » (ids 2000+ et 3000+, canal « suivi », actions PRIERE) dans `planifieNatif2` | fini |
