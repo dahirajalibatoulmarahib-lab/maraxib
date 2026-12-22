@@ -2450,6 +2450,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .qb-ok{margin:6px 0 0;padding:6px 14px;border-radius:99px;background:rgba(243,210,122,.16);color:#F3D27A;font-weight:600;font-size:.85rem}
 .qb-face .qb-kb circle{animation:qbPouls 1.2s ease-in-out infinite}
 @keyframes qbPouls{50%{r:30}}
+.rond-pod{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--or),0 0 0 9px rgba(236,196,98,.14),0 12px 28px rgba(0,0,0,.35);margin:8px 0 4px}
 </style>
 
 <style id="design-2027">
@@ -4806,12 +4807,12 @@ PAGES.medias=()=>`<div class="env-sobre"><section class="tete-k"><div class="wra
   ${SONS_RAMADAN.length?porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour"):""}
  </div></div></div>${pied()}`;
 PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
- <div class="wrap stack" style="gap:12px">${(()=>{const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0),d=K.reduce((a,k)=>a+dureeTot(k),0);return `<a class="carte-ecoute" href="#podcast-abdourahmane"><img src="${LISTES[K[0]].pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(POD_SAM.titre)}</b><small>${K.length} livres · ${n} parties · ${dureeTxt(d)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("droite",20)}</span></a>`;})()}
+ <div class="wrap stack" style="gap:12px">${(()=>{const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0),d=K.reduce((a,k)=>a+dureeTot(k),0);return `<a class="carte-ecoute" href="#podcast-abdourahmane"><img src="${POD_SAM.photo}" alt="${esc(POD_SAM.titre)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(POD_SAM.titre)}</b><small>${K.length} livres · ${n} parties · ${dureeTxt(d)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("droite",20)}</span></a>`;})()}
  <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
  <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div></div>${pied()}`;
 /* Podcast de Serigne Abdourahmane Mbacké : un seul podcast, une sous-partie par livre (clés de LISTES) */
-const POD_SAM={titre:"Serigne Abdourahmane Mbacké",livres:["tazawoudou","choubane","nahjou"]};
-PAGES["podcast-abdourahmane"]=()=>`${entete("t-mos","Podcast · en wolof",esc(POD_SAM.titre),"Les livres de Serigne Touba, lus et expliqués en wolof.","","#podcast")}
+const POD_SAM={titre:"Serigne Abdourahmane Mbacké",photo:"assets/img/serigne_abdourahmane_carte.jpg",rond:"assets/img/serigne_abdourahmane_rond.jpg",livres:["tazawoudou","choubane","nahjou"]};
+PAGES["podcast-abdourahmane"]=()=>`${entete("t-mos","Podcast · en wolof",esc(POD_SAM.titre),"Les livres de Serigne Touba, lus et expliqués en wolof.",`<img class="rond-pod" src="${POD_SAM.rond}" alt="${esc(POD_SAM.titre)}">`,"#podcast")}
  <div class="wrap stack" style="gap:12px">${POD_SAM.livres.map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">${L.ar?`<span lang="ar" dir="rtl">${L.ar}</span>`:"Livre"}</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}</div>${pied()}`;
 /* Waxtaan Daara : les intervenants (audios à recevoir) */
 const WAXTAAN=["Djawrin Ibrahima Diagne","Khadim Thiam","Seydina Alioune Gueye"];
