@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>MaraXib Digital</title>
+<title>Dahira Jalibatoul Marahib</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#04262A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MaraXib Digital">
+<meta name="apple-mobile-web-app-title" content="Jalibatoul Marahib">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2">
 <meta name="description" content="Application du Dahira Jalibatoul Marahib Touba Pikine">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MaraXib Digital">
-<meta property="og:title" content="MaraXib Digital">
+<meta property="og:site_name" content="Dahira Jalibatoul Marahib">
+<meta property="og:title" content="Dahira Jalibatoul Marahib">
 <meta property="og:description" content="Application du Dahira Jalibatoul Marahib Touba Pikine">
 <meta property="og:url" content="https://maraxibdigital.com/">
 <meta property="og:image" content="https://maraxibdigital.com/assets/icons/icon-512.png">
@@ -2682,13 +2682,13 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
  <span class="i-trait"></span>
  <svg class="i-cercle" viewBox="0 0 200 200"><rect x="3" y="3" width="194" height="194" rx="54"/></svg>
  <div class="i-logo"><img src="assets/icons/icon-512.png" alt=""></div>
- <div class="i-nom"><b id="iNom" aria-label="MaraXib Digital"></b><small id="iVille"></small></div>
+ <div class="i-nom"><b id="iNom" aria-label="Dahira Jalibatoul Marahib"></b><small id="iVille">TOUBA PIKINE</small></div>
 </div></div>
 <header class="top">
   <div class="wrap">
-    <span class="top-g"><button class="ico top-ret" type="button" id="btnRetour" aria-label="Retour" onclick="retourApp()" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><a class="brand" href="#accueil" aria-label="Accueil MaraXib Digital">
+    <span class="top-g"><button class="ico top-ret" type="button" id="btnRetour" aria-label="Retour" onclick="retourApp()" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><a class="brand" href="#accueil" aria-label="Accueil Dahira Jalibatoul Marahib">
       <span class="pastille"><img src="assets/logo_dahira.png" alt=""></span>
-      <span><b>MaraXib Digital</b></span>
+      <span><b>Jalibatoul Marahib</b><small>TOUBA PIKINE</small></span>
     </a></span>
     <nav class="nav-haut" aria-label="Navigation principale" id="navHaut"></nav>
     <span class="top-ico"><button class="ico" type="button" id="btnAide" aria-label="Aide" onclick="ouvreAide()" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".5" fill="currentColor"/></svg></button><a class="ico" href="#cherche" aria-label="Rechercher" id="btnCherche"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></a><a class="ico" href="#compte" aria-label="Se connecter" id="btnCompte"></a><a class="ico" href="#parametres" aria-label="Paramètres d'affichage" id="btnReglages"></a></span>
@@ -3025,7 +3025,7 @@ addEventListener("hashchange",()=>setTimeout(majAide,0));setTimeout(majAide,0);
 let SOUS_AIDE=null;
 const sousLong=s=>typeof s==="string"&&s.length>20&&!/</.test(s)&&/\.\s*$/.test(s);
 const entete=(cls,eb,t,sous,extra="",retour="")=>{const lg=sousLong(sous);if(lg)SOUS_AIDE={h:(location.hash||"#accueil").slice(1),t,d:sous};return `<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or" aria-label="Retour" style="display:inline-flex;align-items:center;gap:6px"${/^#lire-\d/.test(retour)?"":' onclick="if(history.length>1){history.back();return false}"'}>${ico("gauche",18)} ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Médias","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Retour","#les-xassidas":"Xassidas","#al-quran":"Al-Qur'an","#rep-choix":"Répétition libre","#medias":"Médias","#podcast":"Podcast","#podcast-abdourahmane":"Serigne Abdourahmane","#ramadan-sons":"Sons du Ramadan","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#farata":"Les farata","#repetition":"Répétition","#wird":"Wird","#mes-wirds":"Wird","#wird-mahfouz":"Wird Mahfouz","#nafila":"Nafila du Ramadan","#xurratul-ayni":"Xurratul Ayni","#xassidas":"Xassidas","#jang":"Apprendre","#lire":"Apprendre à lire","#coran-audio":"Écouter le Coran"})[retour]||(/^#ramadan-sons-\d{4}$/.test(retour)?"Ramadan "+retour.slice(-4):"Retour")}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1><span class="orn-sep" aria-hidden="true"></span>${sous&&!lg?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;};
-const pied=(acc)=>`<footer class="pied-s"><div class="wrap"><div class="ps-l"><img src="assets/logo_maraxib_blanc.png" alt="MaraXib Digital"><b>MaraXib Digital</b><div class="reseaux"><a href="https://www.instagram.com/maraxib_digital" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>  <a href="https://www.tiktok.com/@maraxibdigital" aria-label="TikTok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>  <a href="https://www.facebook.com/share/1H6VvUvEx9/" aria-label="Facebook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.2h2V21h3.4v-8.8h2.6l.5-3.2h-3.1V7a1 1 0 0 1 1-1H15z"/></svg></a>  <a href="${YT}" aria-label="YouTube"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div></div>
+const pied=(acc)=>`<footer class="pied-s"><div class="wrap"><div class="ps-l"><img src="assets/logo_maraxib_blanc.png" alt="Dahira Jalibatoul Marahib"><b>Dahira Jalibatoul Marahib</b><div class="reseaux"><a href="https://www.instagram.com/maraxib_digital" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>  <a href="https://www.tiktok.com/@maraxibdigital" aria-label="TikTok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>  <a href="https://www.facebook.com/share/1H6VvUvEx9/" aria-label="Facebook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.2h2V21h3.4v-8.8h2.6l.5-3.2h-3.1V7a1 1 0 0 1 1-1H15z"/></svg></a>  <a href="${YT}" aria-label="YouTube"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div></div>
  ${appInstallee()?"":`<button class="ps-inst" type="button" onclick="proposeInstall(true)">${ico("dl",14)} Installer l'application</button>`}<p>Commission Digitale · Touba Pikine · © 2026${acc?` <a href="#bureau" aria-label="Espace bureau" style="opacity:.3;color:inherit;line-height:0">${ico("cadenas",10)}</a>`:""}</p></div></footer>`;
 const RUBRIQUES=[["#les-xassidas","xassidas","Xassidas","Drous, écouter"],["#al-quran","coran","Al-Qur'an","Lire et écouter le Coran"],["#medias","micro","Médias","Podcast et écoute"],["#dahira","minaret","Notre Dahira","Dahira du dimanche, Ziar, histoire"]];
 
@@ -3940,7 +3940,7 @@ function sonRappel(){try{if(!AC){const C=window.AudioContext||window.webkitAudio
  [[523.25,0],[659.25,.18],[783.99,.36]].forEach(([f,d])=>{const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.value=f;k.gain.setValueAtTime(.0001,t+d);k.gain.exponentialRampToValueAtTime(.2,t+d+.02);k.gain.exponentialRampToValueAtTime(.0001,t+d+.9);o.connect(k);k.connect(c.destination);o.start(t+d);o.stop(t+d+1);});}catch(e){}}
 function verifRappels(){const d=new Date(),hh=String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0"),k=cleJour(Date.now());
  duJour().forEach(it=>{const v=it.id+"|"+k;if(it.h===hh&&!PR.vus[v]&&!it.fait){PR.vus[v]=1;sauveP();const t=titreP(it);toast("C'est l'heure : "+t);sonRappel();
-  montreNotif("MaraXib Digital","C'est l'heure : "+t+(it.note?" · "+it.note:""));}});}
+  montreNotif("Dahira Jalibatoul Marahib","C'est l'heure : "+t+(it.note?" · "+it.note:""));}});}
 setInterval(verifRappels,20000);
 async function activeRappels(){if(estNatif()){await planifieNatif(true);return;}try{if(!("Notification" in window)){toast("Rappels indisponibles sur ce navigateur");return;}const r=await Notification.requestPermission();toast(r==="granted"?"Rappels activés":"Rappels refusés par le navigateur");}catch(e){toast("Rappels indisponibles ici");}}
 function icsP(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Mon programme//FR","CALSCALE:GREGORIAN","X-WR-CALNAME:Mon programme · Dahira Jalibatoul Marahib"];
@@ -6900,7 +6900,7 @@ const ligneNT=(k,ic,t,st)=>`<div class="prog-item" style="align-items:center"><s
 const GI_IC="assets/icons/apple-touch-icon.png?v=2";
 function giTel(inner,fond){return `<svg class="gi-tel" viewBox="0 0 200 360" role="img" aria-hidden="true"><rect x="3" y="3" width="194" height="354" rx="30" fill="#0b1f22" stroke="rgba(243,210,122,.55)" stroke-width="2"/><rect x="11" y="11" width="178" height="338" rx="22" fill="${fond||"#f2f2f7"}"/><clipPath id="gic"><rect x="11" y="11" width="178" height="338" rx="22"/></clipPath><g clip-path="url(#gic)">${inner}</g><rect x="78" y="18" width="44" height="13" rx="6.5" fill="#000"/></svg>`;}
 const giCible=(x,y,r)=>`<circle class="gi-cible" cx="${x}" cy="${y}" r="${r}"/><circle class="gi-onde" cx="${x}" cy="${y}" r="${r}"/>`;
-const giPage=`<rect x="11" y="11" width="178" height="96" fill="#06393D"/><text x="100" y="66" text-anchor="middle" fill="#F3D27A" font-size="13" font-weight="700">MaraXib Digital</text><text x="100" y="82" text-anchor="middle" fill="#fff" font-size="8" opacity=".7">TOUBA PIKINE</text>${[124,142,160,190,208,226].map((y,i)=>`<rect x="26" y="${y}" width="${i%3===2?90:148}" height="8" rx="4" fill="#d9dde2"/>`).join("")}`;
+const giPage=`<rect x="11" y="11" width="178" height="96" fill="#06393D"/><text x="100" y="66" text-anchor="middle" fill="#F3D27A" font-size="13" font-weight="700">Jalibatoul Marahib</text><text x="100" y="82" text-anchor="middle" fill="#fff" font-size="8" opacity=".7">TOUBA PIKINE</text>${[124,142,160,190,208,226].map((y,i)=>`<rect x="26" y="${y}" width="${i%3===2?90:148}" height="8" rx="4" fill="#d9dde2"/>`).join("")}`;
 const giSafari=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r-2}" fill="#1a8cff"/><path d="M${x+r*.5} ${y-r*.5}L${x+r*.12} ${y+r*.12}L${x-r*.5} ${y+r*.5}L${x-r*.12} ${y-r*.12}Z" fill="#ff3b30"/><path d="M${x-r*.5} ${y+r*.5}L${x+r*.12} ${y+r*.12}L${x-r*.12} ${y-r*.12}Z" fill="#fff"/>`;
 const giPart=(x,y,c)=>`<g fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M${x} ${y-9}v12M${x-4} ${y-5}l4-4 4 4"/><path d="M${x-4} ${y-2}h-3v11h14v-11h-3"/></g>`;
 const giApps=(sauf)=>{let o="";const c=["#34c759","#ff9500","#5856d6","#ff2d55","#8e8e93","#007aff","#ffcc00","#af52de","#30b0c7","#ff3b30","#a2845e","#64d2ff"];for(let i=0;i<16;i++){const x=34+(i%4)*44,y=64+Math.floor(i/4)*56;if(i===sauf)continue;o+=`<rect x="${x-15}" y="${y-15}" width="30" height="30" rx="8" fill="${c[i%12]}" opacity=".85"/>`;}return o;};
@@ -7362,7 +7362,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   majZiar();{const jz=$("#joursZ"),za=$("#zAuj");if(jz&&za)jz.scrollLeft=za.offsetLeft-jz.clientWidth/2+za.clientWidth/2;}
   majPod();LEC_O=false;majLecB();
   const titres={mushaf:"Coran Kamil Darou Minam",lire:"Apprendre à lire","programme-lire":"Apprendre à lire","signes-warsh":"Apprendre à lire","signes-a":"Apprendre à lire","signes-b":"Apprendre à lire","signes-c":"Apprendre à lire","signes-d":"Apprendre à lire",mushafw:"Mushaf de Médine · Warsh",nouveautes:"Nouveautés",recherche:"Rechercher un beuyit",favoris:"Mes favoris",ecouter:"Écouter","ramadan-sons":"Sons du Ramadan","ecouter-xassidas":"Xassidas","ecouter-kurel":"Kurel","ecouter-rajas":"Rajas","ecouter-zikr":"Zikrs Baye Fall","coran-audio":"Écouter le Coran","kurel-1":"Kurel 1","kurel-2":"Kurel 2","lecon-du-jour":"Leçon du jour",farata:"Les farata","histoire-daara":"Histoire du Dahira",album:"Album photos",confidentialite:"Politique de confidentialité","a-propos":"À propos","wird-mahfouz":"Wird Mahfouz","wird-choix":"Al Wirdoul Ma'houz","wird-khafif":"Al Khafif","wird-khatim":"Al Khaatim","wird-kamil":"Al Kamil",horaires:"Horaires",rejoindre:"Rejoindre",compte:"Mon compte",parametres:"Paramètres",coran:"Coran",xassidas:"Xassidas",podcast:"Podcast",direct:"En direct","podcast-abdourahmane":"Podcast",kourels:"Kourels","laylatoul-qadr":"Laylatoul Qadr",wird:"Chapelet","mes-wirds":"Mes zikrs",chapelet:"Mon chapelet",plus:"Rubriques",programme:"Mon programme",ziar:"Grande Ziar 2026",calendrier:"Programme des activités",adiya:"Adiya mensuel",bureau:"Espace bureau",notifications:"Notifications",jang:"Apprendre",lettre:"Jawâbu Soxna Penda Diop"};
-  document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page]||"MaraXib")+" · ")+"MaraXib Digital";
+  document.title=(page==="accueil"?"":((NAV.find(n=>n[0]===page)||[])[1]||titres[page]||"Jalibatoul Marahib")+" · ")+"Dahira Jalibatoul Marahib";
 }
 /* Compte membre : connexion avec le numéro de téléphone et le n° de carte (Firebase Authentication).
    Les comptes sont créés par le bureau à partir du registre ; le membre peut ensuite choisir son code personnel. */
@@ -7545,7 +7545,7 @@ majRetour();
 /* Ouverture 2026 : environ 2,6 s, un toucher passe. ?intro=nouveau la montre aussi sur le site (aperçu). */
 function intro2(){
   const etoile=(x,y,r)=>{let d="";for(let k=0;k<16;k++){const a=Math.PI*k/8,rr=k%2?r*.62:r;d+=(k?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+" "+(y+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}Z"/>`;};
-  const NOM="MaraXib",D="Digital";let k=0;const L=t=>[...t].map(c=>`<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">${c}</span>`).join("");
+  const NOM="Jalibatoul",D="Marahib";let k=0;const L=t=>[...t].map(c=>`<span style="animation-delay:${(.78+.045*k++).toFixed(3)}s">${c}</span>`).join("");
   const I=document.createElement("div");I.className="ix";I.setAttribute("aria-hidden","true");
   I.innerHTML=`<svg class="ix-motif" viewBox="0 0 640 640"><defs><pattern id="ixP" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#F3D27A" stroke-width="1">${etoile(40,40,30)}${etoile(0,0,30)}${etoile(80,0,30)}${etoile(0,80,30)}${etoile(80,80,30)}<circle cx="40" cy="40" r="9"/></g></pattern></defs><rect width="640" height="640" fill="url(#ixP)"/></svg><div class="ix-voile"></div>
    <div class="ix-c"><div class="ix-lg"><span class="ix-halo"></span><span class="ix-anneau"></span><div class="ix-logo"><img src="assets/icons/icon-512.png" alt=""></div></div>
@@ -7566,7 +7566,7 @@ function intro2(){
   if(deja||!I||!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
   I.remove();intro2();return; /* ouverture 2026, mise en ligne le 22/12 (accord d'Ousmane) */
   const g=s=>I.querySelector(s),T=g(".i-trait"),C=g(".i-cercle rect"),L=g(".i-logo"),N=g("#iNom"),V=g("#iVille");
-  const NOM="MaraXib Digital",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+  const NOM="Daara Jalibatoul Marahib",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
   const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let t0=0,fini=false,sortie=false,ecrit=0;
   const entre=()=>{const a=$("#app"),h=$(".top"),n=$(".nav-bas");[a,h,n].forEach(e=>e&&e.classList.add("entree"));setTimeout(()=>[a,h,n].forEach(e=>e&&e.classList.remove("entree")),1200);};
