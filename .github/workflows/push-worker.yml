@@ -52,5 +52,8 @@ jobs:
           A="$(cat adresse.txt)"; [ -n "$A" ] || A="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev"
           sleep 8; echo "Essai En direct :"; curl -s -m 60 "$A/yt" | node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{try{for(const c of JSON.parse(t).ch)console.log(c.h,"|",c.nom,"| id",c.id?"ok":"absent","| lecteur",c.embed?"oui":"bloqué","| direct",c.live?c.live.id:"non","|",c.v.length,"vidéos")}catch(e){console.log(t.slice(0,500))}})' || true
           echo "Sons R2 :"; curl -s -m 30 "$A/son-etat" || true; echo
-          for k in podcast/tazawoudou_sikhar_partie1.mp3 khutbas-rafahi/1GGTQrgjypPh331GV8iJwmxf6uMrli5Ju.mp3; do curl -s -m 90 "$A/son-copie?k=$k" || true; echo; done
+          # Copie vers R2 des sons pas encore copiés (podcasts du site, khutbas depuis Drive) ; rien n'est effacé
+          node --input-type=module -e 'import("./src/r2.js").then(m=>console.log(m.CLES().join("\n")))' > cles.txt
+          ok=0; ko=0; for k in $(cat cles.txt); do r=$(curl -s -m 120 "$A/son-copie?k=$k"); case "$r" in *'"copie"'*|*'"deja"'*) ok=$((ok+1));; *) ko=$((ko+1)); echo "échec $k $r";; esac; done
+          echo "Copie R2 : $ok faits ou déjà là, $ko en échec"; curl -s -m 30 "$A/son-etat"; echo
           curl -s -m 30 -o /dev/null -r 0-1023 -w "son podcast : %{http_code} %{content_type} redirections %{num_redirects}\n" -L "$A/son/podcast/tazawoudou_sikhar_partie1.mp3" || true

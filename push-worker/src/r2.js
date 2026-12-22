@@ -82,24 +82,16 @@ export async function copieUne(env, k) {
   } catch (e) { return { k, erreur: String(e).slice(0, 200), ms: Date.now() - t0 }; }
 }
 
-/* Copie quelques sons manquants ; l'ordre tourne avec la minute pour ne pas bloquer sur un fichier en échec. */
+/* Copie quelques sons manquants (filet de sécurité : la copie principale se fait par /son-copie depuis le déploiement) ;
+   l'ordre tourne avec la minute pour ne pas bloquer sur un fichier en échec. */
 export async function copieSuivante(env, quand) {
   if (!env.R2) return;
   const f = await dejaCopies(env);
   const reste = TOUS.filter((x) => !f.has(x.k));
   if (!reste.length) return;
   const depart = Math.floor(quand / 60000) % reste.length;
-  for (let n = 0; n < Math.min(PAR_MINUTE, reste.length); n++) {
-    const x = reste[(depart + n) % reste.length];
-    try {
-      const r = await fetch(x.src, { redirect: "follow" });
-      const t = r.headers.get("content-type") || "";
-      if (!r.ok || /text\/html/.test(t)) continue;
-      const len = +(r.headers.get("content-length") || 0);
-      let corps;
-      if (len > 20000) { const { readable, writable } = new FixedLengthStream(len); r.body.pipeTo(writable); corps = readable; }
-      else { corps = await r.arrayBuffer(); if (corps.byteLength < 20000) continue; }
-      await env.R2.put(x.k, corps, { httpMetadata: { contentType: typeDe(x.k) } });
-    } catch (e) { /* on réessaie plus tard */ }
-  }
+  for (let n = 0; n < Math.min(2, reste.length); n++) await copieUne(env, reste[(depart + n) % reste.length].k);
 }
+
+/* Liste des clés (pour la copie depuis le déploiement) */
+export const CLES = () => TOUS.map((x) => x.k);
