@@ -5616,7 +5616,7 @@ const fsSet=(p,o)=>fsReq("PATCH",p,fsEnc(o));
 const fsMaj=(p,o)=>fsReq("PATCH",p+"?"+Object.keys(o).map(k=>"updateMask.fieldPaths="+k).join("&")+"&currentDocument.exists=true",fsEnc(o));
 const fsAdd=(col,o,anon)=>fsReq("POST","/"+col,fsEnc(o),anon);
 async function fsQuery(col,champ,val){const j=await fsReq("POST",":runQuery",{structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:champ},op:"EQUAL",value:fsV(val)}}}});return (j||[]).filter(x=>x.document).map(x=>fsDec(x.document));}
-const msgFs=e=>/PERMISSION_DENIED/.test(e)?"Accès refusé : cette action est réservée à une autre fonction du bureau.":/NON_CONNECTE|TOKEN|INVALID_REFRESH/.test(e)?"Reconnectez-vous à votre compte, puis réessayez.":"Pas de connexion internet. Vérifiez votre réseau et réessayez.";
+const msgFs=e=>/PERMISSION_DENIED/.test(e)?(typeof COMPTE!=="undefined"&&COMPTE&&COMPTE.r==="admin"?"La base refuse encore cette action : publiez les nouvelles règles Firebase (console Firebase > Firestore > Règles).":"Accès refusé : cette action est réservée à une autre fonction du bureau."):/NON_CONNECTE|TOKEN|INVALID_REFRESH/.test(e)?"Reconnectez-vous à votre compte, puis réessayez.":"Pas de connexion internet. Vérifiez votre réseau et réessayez.";
 
 /* Profil du membre connecté (nom, carte, fonction dans le bureau) */
 const ROLES={admin:"Administrateur",moral:"Responsable moral",finance:"Gestionnaire des finances",communication:"Secrétaire général",organisation:"Commission organisation",culturelle:"Commission culturelle",kurel:"Gestionnaire des kourels",sociale:"Commission sociale",comptabilite:"Resp. Comptabilité matière (logistique)",sonorisation:"Sonorisation",feminine:"Resp. Commission féminine",oustaz:"Oustaz",membre:"Membre simple"};
