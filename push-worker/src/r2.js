@@ -5,17 +5,19 @@
    - copie : toutes les 2 minutes (cron à part, pour ne pas gêner les notifications), quelques sons de plus sont copiés vers R2,
              jusqu'à ce que tous y soient. Rien n'est jamais effacé de R2.
    Clés : khutbas-rafahi/<id Drive>.<ext> (khutbas de Serigne Ahmadou Rafahi, source Drive)
-          podcast/<fichier>.mp3            (anciens assets/podcast du site) */
+          podcast/<fichier>.mp3            (anciens assets/podcast du site)
+          videos/<chemin>.mp4              (anciennes vidéos de assets/) */
 import { KHUTBAS_RAF } from "./khutbas.js";
-import { SONS_SITE } from "./site_sons.js";
+import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
 
 const SITE = "https://maraxibdigital.com/";
-const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4" };
+const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4" };
 const PAR_MINUTE = 5; // par passage (toutes les 2 minutes)
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 /* Liste complète : { k: clé R2, src: adresse d'origine } */
 const TOUS = [
   ...SONS_SITE.map((f) => ({ k: "podcast/" + f, src: SITE + "assets/podcast/" + f })),
+  ...VIDEOS_SITE.map((f) => ({ k: "videos/" + f, src: SITE + "assets/" + f })),
   ...KHUTBAS_RAF.map(([id, ext]) => ({ k: `khutbas-rafahi/${id}.${ext}`, src: drive(id) })),
 ];
 const SOURCE = new Map(TOUS.map((x) => [x.k, x.src]));
@@ -47,7 +49,7 @@ export async function lireSon(req, env, chemin) {
 
 async function dejaCopies(env) {
   const faits = new Set();
-  for (const prefix of ["podcast/", "khutbas-rafahi/"]) {
+  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/"]) {
     let curseur;
     do {
       const l = await env.R2.list({ prefix, cursor: curseur, limit: 1000 });
@@ -63,7 +65,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length] };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length] };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
