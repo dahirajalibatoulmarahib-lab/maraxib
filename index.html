@@ -3038,8 +3038,8 @@ function blocPriereApp(){if(CARTE_NV)return blocPriereApp3();
   </div></section>`;
 }
 /* Aperçu de la nouvelle carte des prières : ?carte=nouveau (et &h=0530 pour voir une autre heure) */
-const CARTE_NV=/[?&]carte=nouveau\b/.test(location.search);
-const CARTE_SIM=(()=>{const x=(location.search.match(/[?&]h=(\d{2})(\d{2})\b/)||[]);return CARTE_NV&&x[1]?{m:+x[1]*60+ +x[2],t0:Date.now()}:null;})();
+const CARTE_NV=true;/* en ligne pour tous le 22/12 ; ?carte=nouveau&h=HHMM simule une heure */
+const CARTE_SIM=(()=>{const x=(location.search.match(/[?&]h=(\d{2})(\d{2})\b/)||[]);return /[?&]carte=nouveau\b/.test(location.search)&&x[1]?{m:+x[1]*60+ +x[2],t0:Date.now()}:null;})();
 function mCarte(){if(CARTE_SIM)return (CARTE_SIM.m+(Date.now()-CARTE_SIM.t0)/60000)%1440;const d=new Date();return d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;}
 function prochaine3(m){for(const [n,h] of HORAIRES.liste){const x=minutes(h);if(x>m)return {n,h,reste:x-m};}const [n,h]=HORAIRES.liste[0];return {n,h,reste:minutes(h)+1440-m};}
 const ETOILES3=(()=>{let c="",r=7;const a=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<46;i++)c+=`<circle cx="${(a()*400).toFixed(1)}" cy="${(a()*260).toFixed(1)}" r="${(a()*1.1+.35).toFixed(2)}"/>`;return `<svg class="pq3-et" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${c}</svg>`;})();
