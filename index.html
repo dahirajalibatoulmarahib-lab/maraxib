@@ -7508,6 +7508,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^nafila-jour-[0-6]$/.test(h)){html=pageNafSem(+h.split("-")[2]);page="les-xassidas";}
   else if(/^nafila-\d+$/.test(h)){html=pageNafila(+h.split("-")[1]);page="les-xassidas";}
   else if(/^lire-[a-z-]+-\d+$/.test(h)){const m=h.match(/^lire-([a-z-]+)-(\d+)$/);html=pageArticle(m[1],+m[2]);page="dahira";}
+  else if(/^genie-duel-\d{6}$/.test(h)){html=PAGES.genie();page="dahira";}
   else if(/^mouridisme(-[a-z-]+)?$/.test(h)){html=pageMouridisme(h.slice(11));page="dahira";}
   else if(/^(essai-)?zikrs-[a-z]+$/.test(h)){html=pageZC(h.replace(/^(essai-)?zikrs-/,""));page="accueil";}
   else if(/^farata-[a-z]+-\d+-test$/.test(h)){const m=h.split("-");html=pageFTT(m[1],+m[2]);page="dahira";}
@@ -8736,6 +8737,181 @@ document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-t�
 #gesteR{position:fixed;top:0;left:0;z-index:500;width:44px;height:44px;border-radius:50%;background:rgba(3,40,38,.94);border:1px solid rgba(243,210,122,.55);color:var(--or);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s,background .12s;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #gesteR.pret{background:var(--or);color:#06393D}</style>`);
 </script>
-<script src="assets/assistant/assistant.js?v=1" defer></script>
+<script src="assets/assistant/assistant.js?v=1" defer>
+/* ===== Génie en herbe du Dahira (ESSAI CACHÉ : page #genie, aucun lien pour les membres tant qu'Ousmane n'a pas validé la banque) =====
+   Banque : assets/jeu/banque.json (322 questions sourcées). Les bonnes réponses n'y sont pas en clair : hachage SHA-256 (k),
+   source chiffrée avec la bonne réponse (s), son de lecture chiffré (son). Rubriques : his, xas, lec, lir ; niveaux 1, 2, 3.
+   Duel : collection duels/{code à 6 chiffres} ; classement : jeuScores/{uid} (règles à publier dans la console Firebase). */
+const GN_R={his:["Histoire","minaret","Histoire du mouridisme"],xas:["Xassidas","xassidas","Dans quelle xassida ?"],lec:["Leçons","mains","Les farata"],lir:["Lecture","lettre","Apprendre à lire"]};
+const GN_N={1:"Facile",2:"Intermédiaire",3:"Difficile"},GN_T={1:25,2:20,3:20},GN_NB=10;
+let GNB=null,GN={r:"his",n:1,mode:"",Q:[],i:0,pts:0,ok:0,serie:0,best:0,t0:0,tm:0,fini:false,duel:null,rep:[],att:null};
+const gnEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-genie")||"{}");}catch(e){return {};}};
+const gnSauve=o=>{try{localStorage.setItem("djm-genie",JSON.stringify(o));}catch(e){}};
+const gnMois=()=>new Date().toISOString().slice(0,7);
+async function gnCharge(){if(GNB)return GNB;const r=await fetch("assets/jeu/banque.json?v=1");GNB=await r.json();GNB.par={};GNB.q.forEach(q=>GNB.par[q.id]=q);return GNB;}
+async function gnHash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function gnXor(b64,cle){const k=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(cle))),s=atob(b64),o=new Uint8Array(s.length);for(let i=0;i<s.length;i++)o[i]=s.charCodeAt(i)^k[i%32];return new TextDecoder().decode(o);}
+/* Trouve la bonne réponse seulement au moment de corriger */
+async function gnBon(q){for(let j=0;j<q.ch.length;j++)if((await gnHash(q.id+"|"+q.ch[j]+"|"+GNB.sel)).slice(0,12)===q.k)return j;return -1;}
+async function gnSource(q,j){try{return await gnXor(q.s,q.id+"|"+q.ch[j]+"|"+GNB.sel);}catch(e){return "";}}
+function gnMel(a,g){a=a.slice();let s=g||Date.now();const r=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function gnTirage(r,n,graine){const E=gnEtat(),vu=(E.vu&&E.vu[r+n])||[],P=GNB.q.filter(q=>q.r===r&&q.n===n);
+ const neufs=P.filter(q=>vu.indexOf(q.id)<0),pris=gnMel(neufs.length>=GN_NB?neufs:P,graine||Date.now()%233280).slice(0,GN_NB);return pris.map(q=>q.id);}
+function gnNoteVu(r,n,ids){const E=gnEtat();E.vu=E.vu||{};E.vu[r+n]=(E.vu[r+n]||[]).concat(ids).slice(-40);gnSauve(E);}
+const gnJour=()=>Math.floor((Date.now()+0*3600e3)/864e5);
+function gnQJ(){const P=GNB.q.filter(q=>q.r==="his");return P[(gnJour()*7)%P.length];}
+const gnNiv=r=>(gnEtat().niv||{})[r]||0;
+const gnEtoiles=v=>`<span class="gn-et" aria-label="Niveau ${v} sur 3">${[1,2,3].map(k=>`<i class="${k<=v?"on":""}">★</i>`).join("")}</span>`;
+
+PAGES.genie=()=>{const E=gnEtat(),qj=E.qj&&E.qj.j===gnJour();
+ setTimeout(gnAccueil,0);
+ return `<div class="mono">${entete("","Jeu du Dahira · essai","Génie en herbe","","","#dahira")}
+ <div class="wrap etroit stack gn" id="gnZ"><div class="gn-ch">Chargement…</div></div></div>${pied()}`;};
+async function gnAccueil(){const z=$("#gnZ");if(!z)return;try{await gnCharge();}catch(e){z.innerHTML=`<p class="muted">Pas de connexion. Réessayez.</p>`;return;}
+ const E=gnEtat(),q=gnQJ(),fait=E.qj&&E.qj.j===gnJour();
+ const code=(location.hash.match(/^#genie-duel-(\d{6})$/)||[])[1];
+ const enCours=(E.duels||[]).filter(d=>!d.fin).slice(-3);
+ z.innerHTML=`
+ <section class="lr-glass gn-qj"><p class="gn-k">Question du jour${E.sj?` · 🔥 ${E.sj} jour${E.sj>1?"s":""}`:""}</p><b>${esc(q.q)}</b>
+  <div class="gn-rs" id="gnQJ">${q.ch.map((c,j)=>`<button type="button" class="ft-r" ${fait?"disabled":""} onclick="gnRepQJ(${j},this)">${esc(c)}</button>`).join("")}</div><p class="gn-src" id="gnQJs"></p></section>
+ ${code?`<section class="lr-glass gn-bloc"><b>Défi reçu · code ${code}</b><button type="button" class="btn btn-or" onclick="gnRejoindre('${code}')">Accepter le défi</button></section>`:""}
+ ${enCours.length?`<section class="lr-glass gn-bloc"><b>Duels en cours</b>${enCours.map(d=>`<button type="button" class="ft-r" onclick="gnOuvreDuel('${d.c}')">${GN_R[d.r][0]} · ${GN_N[d.n]} · code ${d.c}</button>`).join("")}</section>`:""}
+ <div class="gn-rub" role="group" aria-label="Rubrique">${Object.entries(GN_R).map(([k,[t,i]])=>`<button type="button" class="gn-tu${GN.r===k?" on":""}" aria-pressed="${GN.r===k}" onclick="GN.r='${k}';gnAccueil()"><span class="ic">${ico(i,26)}</span><b>${t}</b>${gnEtoiles(gnNiv(k))}</button>`).join("")}</div>
+ <div class="chips gn-niv" role="group" aria-label="Niveau">${[1,2,3].map(n=>`<button type="button" class="chip" aria-pressed="${GN.n===n}" onclick="GN.n=${n};gnAccueil()">${GN_N[n]}</button>`).join("")}</div>
+ <button type="button" class="btn btn-or gn-go" onclick="gnSolo()">Jouer · ${GN_NB} questions</button>
+ <div class="gn-duo"><button type="button" class="btn" onclick="gnDefi()">⚔ Défier un membre</button><button type="button" class="btn" onclick="gnCodeSaisie()">Entrer un code</button></div>
+ <button type="button" class="btn gn-cl" onclick="gnClassement()">🏆 Classement du Dahira</button>`;
+ if(fait)gnMontreQJ(E.qj.c);}
+async function gnRepQJ(j,b){const q=gnQJ(),E=gnEtat(),bon=await gnBon(q),ok=j===bon,hier=E.qj&&E.qj.j===gnJour()-1;
+ E.sj=ok?((hier&&E.qj.ok)?(E.sj||0)+1:1):0;E.qj={j:gnJour(),c:j,ok};gnSauve(E);gnMontreQJ(j);}
+async function gnMontreQJ(j){const q=gnQJ(),bon=await gnBon(q),L=document.querySelectorAll("#gnQJ button");
+ L.forEach((x,m)=>{x.disabled=true;if(m===bon)x.classList.add("bon");else if(m===j)x.classList.add("faux");});
+ const s=$("#gnQJs");if(s)s.textContent="Source : "+await gnSource(q,bon);}
+
+/* ---------- Partie (solo ou duel) ---------- */
+function gnSolo(){GN.mode="solo";GN.duel=null;gnDepart(gnTirage(GN.r,GN.n));}
+function gnDepart(ids,deja){Object.assign(GN,{Q:ids.map(id=>GNB.par[id]).filter(Boolean),i:0,pts:0,ok:0,serie:0,best:0,fini:false,rep:[]});
+ (deja||[]).forEach(r=>{GN.rep.push(r);GN.i++;});gnPose();}
+function gnCadre(h){const z=$("#gnZ");if(z){z.innerHTML=h;window.scrollTo(0,0);}}
+async function gnPose(){clearInterval(GN.tm);if(GN.i>=GN.Q.length)return gnFin();
+ const q=GN.Q[GN.i],T=GN_T[q.n];let ext="";
+ if(q.ar)ext+=`<div class="gn-vers" lang="ar" dir="rtl">${q.ar.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`;
+ if(q.tr)ext+=`<p class="gn-tr">${q.tr.map(esc).join(" / ")}</p>`;
+ if(q.fr)ext+=`<p class="gn-fr">${esc(q.fr)}</p>`;
+ if(q.g)ext+=`<div class="gn-gl" lang="ar">${esc(q.g)}</div>`;
+ if(q.son)ext+=`<button type="button" class="lr-ecoute gn-son" onclick="gnJoue()">${ico("son",22)} Écouter</button>`;
+ const adv=GN.duel?`<span class="gn-adv" id="gnAdv">${esc(GN.duel.autreNom||"…")} : ${GN.duel.autreN||0}/${GN_NB}</span>`:"";
+ gnCadre(`<div class="gn-haut"><span>${GN.i+1} / ${GN.Q.length}</span><span class="gn-pts">${GN.pts} pts</span>${GN.serie>1?`<span class="gn-se">🔥 ${GN.serie}</span>`:""}${adv}</div>
+  <div class="gn-tps"><i id="gnTps" style="animation-duration:${T}s"></i></div>
+  <section class="lr-glass gn-q"><p class="gn-k">${GN_R[q.r][0]} · ${GN_N[q.n]}</p><b>${esc(q.q)}</b>${ext}
+  <div class="gn-rs">${q.ch.map((c,j)=>`<button type="button" class="ft-r${q.r==="lir"&&/[\u0600-\u06FF]/.test(c)?" gn-l":""}" onclick="gnRep(${j})"${/[\u0600-\u06FF]/.test(c)?' lang="ar"':""}>${esc(c)}</button>`).join("")}</div>
+  <p class="gn-src" id="gnSrc"></p><div id="gnSuite"></div></section>
+  <button type="button" class="btn gn-q2" onclick="gnQuitte()">Quitter</button>`);
+ GN.t0=Date.now();GN.bon=gnBon(q);
+ if(q.son)setTimeout(gnJoue,250);
+ GN.tm=setInterval(()=>{if(Date.now()-GN.t0>=T*1000){clearInterval(GN.tm);gnRep(-1);}},250);}
+async function gnJoue(){const q=GN.Q[GN.i];if(!q||!q.son)return;const k=await gnXor(q.son,q.id+"|"+GNB.sel);if(typeof lrsPlay==="function")lrsPlay("lettres",k);}
+async function gnRep(j){if(GN.fini||GN.rep.length>GN.i)return;clearInterval(GN.tm);const q=GN.Q[GN.i],T=GN_T[q.n],dt=(Date.now()-GN.t0)/1000;
+ GN.rep.push(j);const t=$("#gnTps");if(t)t.style.animationPlayState="paused";
+ const bon=await GN.bon,ok=j===bon;
+ if(ok){GN.ok++;GN.serie++;GN.best=Math.max(GN.best,GN.serie);GN.pts+=10+Math.max(0,Math.round(5*(1-dt/T)))+Math.min(5,GN.serie-1);}else GN.serie=0;
+ document.querySelectorAll(".gn-q .gn-rs button").forEach((x,m)=>{x.disabled=true;if(m===bon)x.classList.add("bon");else if(m===j)x.classList.add("faux");});
+ const s=$("#gnSrc");if(s){s.textContent=(j<0?"Temps écoulé. ":"")+"Source : "+await gnSource(q,bon);}
+ if(GN.duel)gnDuelEnvoie();
+ const z=$("#gnSuite");if(z)z.innerHTML=`<button type="button" class="btn btn-or" onclick="GN.i++;gnPose()">${GN.i+1<GN.Q.length?"Suivant":"Résultat"}</button>`;}
+function gnQuitte(){clearInterval(GN.tm);clearInterval(GN.att);GN.fini=true;location.hash="#genie";gnAccueil();}
+async function gnFin(){clearInterval(GN.tm);GN.fini=true;const q0=GN.Q[0],r=q0.r,n=q0.n,E=gnEtat();
+ if(GN.mode==="solo"){gnNoteVu(r,n,GN.Q.map(q=>q.id));E.niv=E.niv||{};if(GN.ok>=7&&(E.niv[r]||0)<n)E.niv[r]=n;
+  const m=gnMois();if(!E.m||E.m.mois!==m)E.m={mois:m};const k=r+n;if(GN.pts>(E.m[k]||0))E.m[k]=GN.pts;gnSauve(E);gnScoreEnvoie();}
+ const nouveau=GN.mode==="solo"&&GN.ok>=7&&E.niv[r]===n;
+ gnCadre(`<section class="lr-glass gn-fin"><p class="gn-k">${GN_R[r][0]} · ${GN_N[n]}</p><b class="gn-big">${GN.pts} pts</b>
+  <div class="gn-ch3"><div><b>${GN.ok}/${GN.Q.length}</b><small>Bonnes</small></div><div><b>🔥 ${GN.best}</b><small>Série</small></div><div>${gnEtoiles(gnNiv(r))}<small>Niveau</small></div></div>
+  ${nouveau?`<p class="gn-ok">Niveau ${GN_N[n]} validé</p>`:GN.mode==="solo"&&GN.ok<7?`<p class="muted">7 bonnes réponses pour valider ce niveau.</p>`:""}
+  <div id="gnDuelFin"></div>
+  <div class="gn-duo">${GN.mode==="solo"?`<button type="button" class="btn btn-or" onclick="gnSolo()">Rejouer</button>`:""}<button type="button" class="btn" onclick="gnQuitte()">Accueil du jeu</button></div></section>`);
+ if(GN.duel)gnDuelSuivi();}
+
+/* ---------- Duel en ligne : même série de 10 questions, chacun sur son téléphone ---------- */
+const gnConnecte=()=>{if(typeof COMPTE!=="undefined"&&COMPTE&&COMPTE.rt)return true;toast("Connectez-vous à votre compte pour jouer en ligne");return false;};
+function gnDuels(f){const E=gnEtat();E.duels=E.duels||[];f(E.duels);E.duels=E.duels.slice(-10);gnSauve(E);}
+async function gnDefi(){if(!gnConnecte())return;await gnCharge();
+ const ids=gnTirage(GN.r,GN.n,Date.now()%233280),code=String(100000+Math.floor(Math.random()*900000));
+ const o={a:COMPTE.uid,an:(COMPTE.n||"Membre").slice(0,60),b:"",bn:"",r:GN.r,n:GN.n,qs:ids,ra:[],rb:[],ta:0,tb:0,etat:"attente",le:new Date().toISOString()};
+ try{await fsReq("PATCH","/duels/"+code+"?currentDocument.exists=false",fsEnc(o));}catch(e){toast(msgFs(e.message));return;}
+ gnDuels(L=>L.push({c:code,r:GN.r,n:GN.n,moi:"a"}));gnPartage(code);}
+function gnPartage(code){const lien=SITE_URL.replace(/\/?$/,"/")+"#genie-duel-"+code,txt=`⚔ Je te défie au Génie en herbe du Dahira (${GN_R[GN.r][0]}, ${GN_N[GN.n]}) ! Code : ${code}\n${lien}`;
+ gnCadre(`<section class="lr-glass gn-bloc"><p class="gn-k">Défi créé</p><b class="gn-code">${code}</b><p class="muted">Envoyez ce code. Jouez dès maintenant : l'autre joue la même série quand il veut.</p>
+  <a class="btn btn-or" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  <button type="button" class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>toast('Copié'))">Copier</button>
+  <button type="button" class="btn btn-or" onclick="gnOuvreDuel('${code}')">Commencer</button></section>`);}
+function gnCodeSaisie(){gnCadre(`<section class="lr-glass gn-bloc"><p class="gn-k">Rejoindre un duel</p><input id="gnCode" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" class="gn-in" autocomplete="off">
+ <button type="button" class="btn btn-or" onclick="gnRejoindre(($('#gnCode').value||'').trim())">Rejoindre</button><button type="button" class="btn" onclick="gnQuitte()">Retour</button></section>`);}
+async function gnRejoindre(code){if(!/^\d{6}$/.test(code)){toast("Code à 6 chiffres");return;}if(!gnConnecte())return;await gnCharge();
+ let d;try{d=await fsGet("/duels/"+code);}catch(e){toast(msgFs(e.message));return;}if(!d){toast("Ce duel n'existe pas");return;}
+ if(d.a===COMPTE.uid||d.b===COMPTE.uid)return gnOuvreDuel(code);
+ if(d.b){toast("Ce duel a déjà deux joueurs");return;}
+ try{await fsMaj("/duels/"+code,{b:COMPTE.uid,bn:(COMPTE.n||"Membre").slice(0,60),etat:"jeu"});}catch(e){toast(msgFs(e.message));return;}
+ gnDuels(L=>{if(!L.some(x=>x.c===code))L.push({c:code,r:d.r,n:d.n,moi:"b"});});gnOuvreDuel(code);}
+async function gnOuvreDuel(code){if(!gnConnecte())return;await gnCharge();let d;try{d=await fsGet("/duels/"+code);}catch(e){
+  const loc=(gnEtat().duels||[]).find(x=>x.c===code);if(loc&&loc.qs){GN.duel={c:code,moi:loc.moi,file:loc.file||[]};GN.mode="duel";return gnDepart(loc.qs,loc.rep||[]);}toast(msgFs(e.message));return;}
+ if(!d){toast("Ce duel n'existe plus");return;}const moi=d.a===COMPTE.uid?"a":d.b===COMPTE.uid?"b":"";if(!moi){toast("Ce duel n'est pas le vôtre");return;}
+ const mes=d["r"+moi]||[],loc=(gnEtat().duels||[]).find(x=>x.c===code)||{},rep=(loc.rep&&loc.rep.length>mes.length)?loc.rep:mes;
+ GN.duel={c:code,moi,autreNom:moi==="a"?d.bn:d.an,autreN:(d[moi==="a"?"rb":"ra"]||[]).length};GN.mode="duel";GN.r=d.r;GN.n=d.n;
+ gnDuels(L=>{const x=L.find(y=>y.c===code);if(x){x.qs=d.qs;x.rep=rep;}else L.push({c:code,r:d.r,n:d.n,moi,qs:d.qs,rep});});
+ gnDepart(d.qs,rep);gnDuelSuivi();}
+/* Envoi des réponses : réessaie tout seul si la connexion coupe (les réponses restent sur le téléphone) */
+let GN_ENV=false;
+async function gnDuelEnvoie(){if(!GN.duel)return;const c=GN.duel.c,moi=GN.duel.moi;gnDuels(L=>{const x=L.find(y=>y.c===c);if(x)x.rep=GN.rep.slice();});
+ if(GN_ENV)return;GN_ENV=true;
+ try{for(let essai=0;essai<6;essai++){try{const d=await fsGet("/duels/"+c),deja=(d["r"+moi]||[]).length,loc=((gnEtat().duels||[]).find(y=>y.c===c)||{}).rep||[];
+   if(deja>=loc.length)break;const nv=loc.slice(0,deja+1),o={};o["r"+moi]=nv;o["t"+moi]=await gnPoints(d.qs,nv);await fsMaj("/duels/"+c,o);if(nv.length>=loc.length)break;essai=-1;}
+  catch(e){await new Promise(r=>setTimeout(r,2500*(essai+1)));}}}finally{GN_ENV=false;}}
+async function gnPoints(ids,rep){let p=0,s=0;for(let i=0;i<rep.length;i++){const q=GNB.par[ids[i]];if(q&&rep[i]===await gnBon(q)){s++;p+=10+Math.min(5,s-1);}else s=0;}return p;}
+function gnDuelSuivi(){clearInterval(GN.att);if(!GN.duel)return;const c=GN.duel.c;
+ const maj=async()=>{if(document.hidden||!/^#genie/.test(location.hash||"#genie"))return;try{const d=await fsGet("/duels/"+c);if(!d)return;const moi=GN.duel.moi,au=moi==="a"?"b":"a",ra=d["r"+moi]||[],rb=d["r"+au]||[];
+  GN.duel.autreNom=d[au+"n"]||"En attente";GN.duel.autreN=rb.length;const e=$("#gnAdv");if(e)e.textContent=`${GN.duel.autreNom} : ${rb.length}/${GN_NB}`;
+  if(ra.length<GN_NB&&GN.rep.length>ra.length)gnDuelEnvoie();
+  const f=$("#gnDuelFin");if(f){const pa=await gnPoints(d.qs,ra),pb=await gnPoints(d.qs,rb),fin=ra.length>=GN_NB&&rb.length>=GN_NB;
+   f.innerHTML=`<div class="gn-vs"><div><small>Moi</small><b>${pa}</b></div><span>⚔</span><div><small>${esc(GN.duel.autreNom)}</small><b>${pb}</b></div></div><p class="gn-ok">${fin?(pa>pb?"Victoire !":pa<pb?"Défaite… revanche ?":"Égalité"):rb.length?`${esc(GN.duel.autreNom)} joue : ${rb.length}/${GN_NB}`:"En attente de l'autre joueur"}</p>`;
+   if(fin){clearInterval(GN.att);gnDuels(L=>{const x=L.find(y=>y.c===c);if(x)x.fin=1;});}}}catch(e){}};
+ maj();GN.att=setInterval(maj,3000);}
+
+/* ---------- Classement du Dahira (points du mois : meilleur score Facile + 2 × Intermédiaire + 3 × Difficile) ---------- */
+const gnPtsR=(o,r)=>(o["b_"+r+"1"]||0)+2*(o["b_"+r+"2"]||0)+3*(o["b_"+r+"3"]||0);
+async function gnScoreEnvoie(){if(typeof COMPTE==="undefined"||!COMPTE||!COMPTE.rt)return;const E=gnEtat(),m=E.m||{},o={nom:(COMPTE.n||"Membre").slice(0,60),mois:m.mois||gnMois(),le:new Date().toISOString()};
+ Object.keys(GN_R).forEach(r=>{[1,2,3].forEach(n=>o["b_"+r+n]=Math.min(200,m[r+n]||0));o["v_"+r]=(E.niv||{})[r]||0;});
+ try{await fsSet("/jeuScores/"+COMPTE.uid,o);}catch(e){}}
+async function gnClassement(r){if(!gnConnecte())return;r=r||GN.r;gnCadre(`<p class="muted">Chargement…</p>`);let L=[];
+ try{L=(await fsList("jeuScores")).filter(o=>o.mois===gnMois());}catch(e){gnCadre(`<section class="lr-glass gn-bloc"><p>${esc(msgFs(e.message))}</p><button class="btn" onclick="gnQuitte()">Retour</button></section>`);return;}
+ L=L.map(o=>({o,p:gnPtsR(o,r)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,30);
+ const mois=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(new Date());
+ gnCadre(`<div class="chips" role="group" aria-label="Rubrique">${Object.entries(GN_R).map(([k,[t]])=>`<button type="button" class="chip" aria-pressed="${k===r}" onclick="gnClassement('${k}')">${t}</button>`).join("")}</div>
+ <section class="lr-glass gn-bloc"><p class="gn-k">Classement · ${mois}</p>${L.length?`<ol class="gn-cla">${L.map((x,i)=>`<li class="${x.o.id===COMPTE.uid?"moi":""}"><span>${i===0?"👑":i+1}</span><b>${esc(x.o.nom||"Membre")}</b>${gnEtoiles(x.o["v_"+r]||0)}<em>${x.p}</em></li>`).join("")}</ol>`:`<p class="muted">Personne encore ce mois-ci. Soyez le premier !</p>`}
+ <p class="muted gn-pt">Points : meilleur score du mois en Facile + 2 × Intermédiaire + 3 × Difficile. Le 1er à la fin du mois est le vainqueur de la rubrique.</p></section>
+ <button type="button" class="btn" onclick="gnQuitte()">Retour</button>`);}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.gn{gap:14px}.gn-k{margin:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.gn-qj,.gn-q,.gn-bloc,.gn-fin{padding:16px;display:flex;flex-direction:column;gap:12px}.gn-qj>b,.gn-q>b{font-size:1.02rem;line-height:1.38}
+.gn-rs{display:flex;flex-direction:column;gap:8px}.gn-rs .gn-l,.gn-rs [lang=ar]{font-family:var(--f-ar);font-size:1.9rem;text-align:center;padding:6px}
+.gn-src{margin:0;font-size:.76rem;color:var(--doux);line-height:1.4}.gn-src:empty{display:none}
+.gn-rub{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gn-tu{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:18px;border:1px solid var(--ligne);background:var(--verre);color:inherit;font:inherit;cursor:pointer}
+.gn-tu .ic{color:var(--or)}.gn-tu b{font-size:.95rem}.gn-tu.on{border-color:var(--or);background:rgba(236,196,98,.12)}
+.gn-et{display:inline-flex;gap:1px;font-size:.8rem;color:rgba(255,255,255,.22)}.gn-et i{font-style:normal}.gn-et i.on{color:var(--or)}
+.gn-niv{justify-content:center}.gn-go{width:100%;padding:14px;font-size:1.02rem}.gn-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gn-cl,.gn-q2{width:100%}
+.gn-haut{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--doux)}.gn-pts{color:var(--or);font-weight:600}.gn-se{color:#F3A54A}.gn-adv{margin-left:auto;font-size:.78rem}
+.gn-tps{height:4px;border-radius:4px;background:var(--ligne);overflow:hidden}.gn-tps i{display:block;height:100%;background:var(--or);transform-origin:left;animation:gnT linear forwards}
+@keyframes gnT{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.gn-vers{display:flex;flex-direction:column;gap:2px;text-align:center;font-family:var(--f-ar);font-size:1.45rem;line-height:1.9;padding:6px 0}
+.gn-tr{margin:0;text-align:center;font-style:italic;color:var(--doux);font-size:.88rem}.gn-fr{margin:0;text-align:center;font-size:.85rem;color:var(--pale)}
+.gn-gl{font-family:var(--f-ar);font-size:4.2rem;text-align:center;line-height:1.3;color:var(--or)}.gn-son{align-self:center}
+.gn-big{font-size:2.4rem;color:var(--or);text-align:center}.gn-ch3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.gn-ch3 small{display:block;font-size:.72rem;color:var(--doux)}
+.gn-ok{margin:0;text-align:center;color:#5FD08A;font-weight:600}.gn-code{font-size:2.2rem;letter-spacing:.25em;text-align:center;color:var(--or)}
+.gn-in{width:100%;padding:12px;border-radius:14px;border:1px solid var(--trait);background:var(--verre);color:inherit;font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.2em}
+.gn-vs{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center}.gn-vs b{display:block;font-size:1.6rem;color:var(--or)}.gn-vs small{color:var(--doux)}
+.gn-cla{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.gn-cla li{display:grid;grid-template-columns:28px 1fr auto 44px;gap:8px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--ligne)}
+.gn-cla li.moi{color:var(--or)}.gn-cla em{font-style:normal;text-align:right;color:var(--or);font-weight:600}.gn-pt{font-size:.74rem}
+</style>`);
+addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInterval(GN.tm);clearInterval(GN.att);}});
+</script>
 </body>
 </html>
