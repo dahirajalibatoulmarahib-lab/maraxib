@@ -188,6 +188,21 @@ main{padding-bottom:100px;min-height:70vh}
 .ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ecran .attente-direct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;background:linear-gradient(180deg,rgba(26,52,50,.6),rgba(26,52,50,.92)),url(assets/fond_coran.jpg) center/cover}
 /* Podcast */
+/* Bouton + : accès rapide à toutes les rubriques, les plus visitées en premier */
+.fab-plus{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:28;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#04262A;border:1px solid rgba(255,255,255,.35);background:linear-gradient(145deg,#F3D27A,#C9A24B);box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 0 4px rgba(243,210,122,.14);transition:bottom .28s ease,transform .2s}
+.fab-plus:active{transform:scale(.92)}.fab-plus svg{width:26px;height:26px;stroke-width:2.4}
+body.nav-cache .fab-plus{bottom:calc(16px + env(safe-area-inset-bottom))}
+body.avec-mini .fab-plus{bottom:calc(166px + env(safe-area-inset-bottom))}body.avec-mini.nav-cache .fab-plus{bottom:calc(96px + env(safe-area-inset-bottom))}
+body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.livre-ov.ouvert) .fab-plus,body:has(.zv) .fab-plus{display:none}
+@media (min-width:900px){.fab-plus{bottom:24px!important;right:24px}}
+.rq-h{margin:6px 2px 8px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or2,#F3D27A)}
+.rq-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.rq-v a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(243,210,122,.16),rgba(243,210,122,.05));border:1px solid rgba(243,210,122,.3);text-align:center}
+.rq-v a span{color:#F3D27A}.rq-v small,.rq-g small{font-size:.7rem;line-height:1.2}
+.rq-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 6px}
+.rq-g a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;text-decoration:none;color:rgba(255,255,255,.9);text-align:center}
+.rq-g a span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#F3D27A}
+.rq-g a:active span,.rq-v a:active{transform:scale(.94)}
 .mini{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:center;gap:12px;padding:8px 8px 10px;border-radius:16px;background:rgba(12,92,95,.97);border:1px solid var(--trait);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .mini[hidden]{display:none}
 .mini img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
@@ -7479,6 +7494,23 @@ function retourApp(){if(fermeDessus())return;
  addEventListener("touchcancel",()=>{suivi=false;cache();},{passive:true});})();
 window.addEventListener("hashchange",route);
 {let pgT=0;const pgM=()=>{pgT=0;const L=document.querySelectorAll("#app img.rp-p"),e=document.getElementById("pgCompte");if(!e)return;if(L.length<2){e.hidden=true;return;}const m=innerHeight/2;let k=-1;L.forEach((im,i)=>{const r=im.getBoundingClientRect();if(r.height>40&&r.top<=m&&r.bottom>m)k=i;});if(k<0)return;e.textContent=(k+1)+" / "+L.length;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800);};addEventListener("scroll",()=>{if(!pgT)pgT=requestAnimationFrame(pgM);},{passive:true,capture:true});addEventListener("hashchange",()=>{const e=document.getElementById("pgCompte");if(e)e.hidden=true;});}
+/* ===== Bouton + (accès rapide) : toutes les rubriques, et les plus visitées par ce téléphone (djm-visites) ===== */
+const RQ=[["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
+ ["#zikrs","etoile","Zikrs"],["#wird","chapelet","Chapelet"],["#dahira","dahira","Dahira"],["#medias","medias","Médias"],
+ ["#lire","lettre","Apprendre à lire"],["#farata","mains","Farata"],["#ziar","minaret","Grande Ziar"],["#grands-jours","agenda","Grands jours"],
+ ["#programme","reveil","Mon programme"],["#favoris","coeur","Favoris"],["#parcours","stats","Mon parcours"],["#hors-ligne","dl","Hors ligne"],
+ ["#compte","compte","Mon compte"],["#cherche","loupe","Rechercher"],["#parametres","reglages","Paramètres"],["#accueil","accueil","Accueil"]];
+function rqCle(h){if(!h||h==="#")return "#accueil";if(/^#(xpdf|xassida|ecouter?-|kaggu|rep)/.test(h))return "#les-xassidas";if(/^#(sourate|juz|coran)/.test(h))return "#al-quran";if(/^#(ecoute-|podcast)/.test(h))return "#medias";
+ const e=RQ.find(([r])=>h===r||h.startsWith(r+"-"));return e?e[0]:null;}
+function rqCompte(){const k=rqCle(location.hash);if(!k||k==="#accueil")return;try{const V=JSON.parse(localStorage.getItem("djm-visites")||"{}");V[k]=(V[k]||0)+1;localStorage.setItem("djm-visites",JSON.stringify(V));}catch(e){}}
+function rqTop(){let V={};try{V=JSON.parse(localStorage.getItem("djm-visites")||"{}");}catch(e){}
+ const T=Object.keys(V).filter(k=>V[k]>=2&&RQ.some(([r])=>r===k)).sort((a,b)=>V[b]-V[a]).slice(0,4);
+ for(const d of ["#wird-mahfouz","#horaires","#les-xassidas","#al-quran"])if(T.length<4&&!T.includes(d))T.push(d);return T.map(k=>RQ.find(([r])=>r===k));}
+function ouvrirRapide(){const f="onclick=\"this.closest('.modale').remove()\"",ici_=rqCle(location.hash);
+ feuille(`<div class="rq-h">Les plus visitées</div><div class="rq-v">${rqTop().map(([h,i,t])=>`<a href="${h}" ${f}><span>${ico(i,24)}</span><small>${t}</small></a>`).join("")}</div>
+ <div class="rq-h">Toutes les rubriques</div><div class="rq-g">${RQ.filter(([h])=>h!==ici_).map(([h,i,t])=>`<a href="${h}" ${f}><span>${ico(i,22)}</span><small>${t}</small></a>`).join("")}</div>`,"rq-f");}
+addEventListener("hashchange",rqCompte);
+document.body.insertAdjacentHTML("beforeend",`<button type="button" class="fab-plus" aria-label="Toutes les rubriques" onclick="ouvrirRapide()">${ico("plus",26)}</button>`);
 {let yN=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-yN)<8)return;document.body.classList.toggle("nav-cache",y>yN&&y>140);yN=y;},{passive:true});addEventListener("hashchange",()=>{document.body.classList.remove("nav-cache");yN=0;});}
 chargePrefs();route();
 majRetour();
