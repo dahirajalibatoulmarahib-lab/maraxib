@@ -1605,6 +1605,8 @@ button.tuile{font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;min-he
 .fav.on svg{fill:currentColor}
 .bayt-x.actif{outline:2px solid var(--or);outline-offset:3px}
 .img-p{display:block;width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.img-p.img-st{width:auto;max-width:100%;max-height:58vh;margin:0 auto}
+.fmt-p{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
 
 .coche-z{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--ligne);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:.92rem;cursor:pointer}
 .coche-z span{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(236,196,98,.7);display:grid;place-items:center;color:#073E42;font-weight:800;font-size:.85rem}
@@ -3438,8 +3440,24 @@ async function imageParoleN(i){const w=waxDe(i);if(!w)return null;const duJ=waxD
  const d=new Date(aujUTC()),o={titre:"Mame Cheikh",eb:"Ibrahima Fall"+(duJ?" · "+(d.getUTCDate()===1?"1er":d.getUTCDate())+" "+MOIS_L[d.getUTCMonth()]+" "+d.getUTCFullYear():""),grand:"Ah doom,",type:"wo",lbl:"En wolof, telle qu'elle est rapportée",txt:w.t,portrait:"assets/histoire/cif_portrait.webp",nom:"Mame Cheikh Ibrahima Fall",qual:"Disciple de Serigne Touba",
   src:[["Source","Wakhi Mame Cheikh Ibrahima Fall"],["Auteur","Mame Cheikh Ibrahima Fall"]]};
  return visuelN(o);}
-function montreCv(cv,nom,titre){IMGP={nom,blob:null};cv.toBlob(b=>{IMGP.blob=b;},"image/png");
- modale(titre,`<img class="img-p" src="${cv.toDataURL("image/jpeg",.9)}" alt="Aperçu du visuel">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);}
+/* Partager en image : deux formats, « Statut » 9:16 (statut WhatsApp, par défaut) et « Publication » 4:5 */
+async function statutCv(cv){const W=1080,H=1920,S=document.createElement("canvas");S.width=W;S.height=H;const c=S.getContext("2d");
+ try{await document.fonts.load('600 30px Poppins');}catch(e){}
+ await fondSimple(c,W,H,{lw:240,mh:.5});c.fillStyle="rgba(2,24,26,.28)";c.fillRect(0,0,W,H);
+ const w=944,h=Math.round(w*cv.height/cv.width),x=(W-w)/2,y=Math.round((H-h)/2)+30,r=30;
+ const rr=()=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+ c.save();c.shadowColor="rgba(0,0,0,.55)";c.shadowBlur=70;c.shadowOffsetY=26;rr();c.fillStyle="#04302F";c.fill();c.restore();
+ c.save();rr();c.clip();c.drawImage(cv,x,y,w,h);c.restore();rr();c.strokeStyle="rgba(236,196,98,.75)";c.lineWidth=3;c.stroke();
+ try{const lg=await chargeImg("assets/logo_maraxib_blanc.png"),lh=96,lw=lh*lg.width/lg.height;c.drawImage(lg,(W-lw)/2,y-lh-70,lw,lh);}catch(e){}
+ c.textAlign="center";c.fillStyle="#E9C46A";c.font='600 30px Poppins,system-ui,sans-serif';try{c.letterSpacing="6px";}catch(e){}c.fillText("MARAXIBDIGITAL.COM",W/2,y+h+110);
+ return S;}
+let CVP=null;
+async function montreCv(cv,nom,titre){CVP={a:cv,s:null,nom,f:"a"};try{CVP.s=await statutCv(cv);CVP.f="s";}catch(e){}
+ modale(titre,`${CVP.s?`<div class="fmt-p" role="group" aria-label="Format"><button type="button" class="chip" data-f="s" onclick="fmtCv('s')">Statut</button><button type="button" class="chip" data-f="a" onclick="fmtCv('a')">Publication</button></div>`:""}<img class="img-p" id="imgP" alt="Aperçu du visuel">`,`<button class="btn btn-or" type="button" onclick="enregImg(this)">${ico("dl",16)} Télécharger</button><button class="btn btn-ligne" type="button" onclick="envoieImg(this)">${ico("partage",16)} Partager</button>`);
+ fmtCv(CVP.f);}
+function fmtCv(f){if(!CVP||!CVP[f])return;CVP.f=f;const cv=CVP[f];IMGP={nom:f==="s"?CVP.nom.replace(/\.png$/,"_statut.png"):CVP.nom,blob:null};cv.toBlob(b=>{IMGP.blob=b;},"image/png");
+ const im=$("#imgP");if(im){im.src=cv.toDataURL("image/jpeg",.9);im.classList.toggle("img-st",f==="s");}
+ document.querySelectorAll(".fmt-p .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));}
 /* pages du jour : le visuel en premier, puis le texte */
 let VISJ=null;
 async function visJ(gen,nom,alt){try{const cv=await gen();const e=$("#visJ");if(!e||!cv)return;VISJ={nom,cv};IMGP={nom,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
