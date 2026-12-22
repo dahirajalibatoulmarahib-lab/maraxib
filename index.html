@@ -456,6 +456,16 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .wm-une{position:relative;display:flex;flex-direction:column;gap:14px;margin-top:16px;padding:18px 18px 16px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;
  background:radial-gradient(120% 90% at 85% 0,rgba(236,196,98,.22),rgba(236,196,98,0) 55%),linear-gradient(160deg,#0f7a6c,#06393D 60%,#04262A);border:1px solid rgba(236,196,98,.45);box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .wm-une::after{content:"";position:absolute;right:-30px;bottom:-30px;width:170px;height:170px;background:url(assets/wird/c21.webp) center/cover;opacity:.12;border-radius:50%}
+.obj{margin-top:12px;padding:14px 14px 12px;border-radius:20px;background:linear-gradient(160deg,rgba(15,122,108,.18),rgba(4,38,42,.35));border:1px solid rgba(236,196,98,.28)}
+.obj-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}.obj-h b{font-size:.98rem;font-weight:600}
+.obj-s{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--or2,#F3D27A);background:rgba(236,196,98,.12);border:1px solid rgba(236,196,98,.3);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.obj-r{display:flex;align-items:center;gap:12px;padding:8px 2px}.obj-r+.obj-r{border-top:1px solid rgba(255,255,255,.07)}
+.obj-c{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid rgba(236,196,98,.55);background:none;display:grid;place-items:center;cursor:pointer;color:#04262A;transition:background .25s,transform .2s}
+.obj-c svg{width:16px;height:16px;opacity:0;transform:scale(.5);transition:.25s}
+.obj-r.ok .obj-c{background:linear-gradient(145deg,#F3D27A,#C9A24B);border-color:transparent}.obj-r.ok .obj-c svg{opacity:1;transform:none}.obj-c:active{transform:scale(.9)}
+.obj-l{flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:inherit}.obj-l b{font-size:.93rem;font-weight:600}.obj-l small{opacity:.7;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obj-r.ok .obj-l b{opacity:.75}
+.obj-p{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 2px 0;overflow:hidden}.obj-p i{display:block;height:100%;background:linear-gradient(90deg,#C9A24B,#F3D27A);transition:width .4s}
 .wm-une-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .wm-une-t img{width:min(62%,250px);height:auto;margin:4px 0 2px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
 .wm-une-t b{font-size:1.3rem} .wm-une-t small{color:var(--doux);font-size:.86rem}
@@ -2916,6 +2926,7 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
 PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
+ ${blocObjectif()}
  ${blocAnnonces()}
  ${blocJang()}
 </div>
@@ -5394,6 +5405,23 @@ function recAcc(i){recChoisi=i;try{localStorage.setItem("djm-recit",i)}catch(e){
 /* Titre arabe du Wird, en écriture maghribi dorée (même rendu partout) */
 const WM_AR=`<span class="wm-ar" lang="ar" dir="rtl">الْوِرْدُ الْمَأْخُوذْ</span>`;
 /* Accueil : Wird Mahfouz mis en avant */
+/* Objectif du jour : Wird Ma'houz + Xassida du jour à cocher, série de jours complets (djm-obj) */
+const objCle=t=>new Date(t).toISOString().slice(0,10);
+function objLire(){try{return JSON.parse(localStorage.getItem("djm-obj")||"{}");}catch(e){return {};}}
+function objXas(){let L=[];try{L=listeLs();if(!L.length)L=xasPdfTri().map((p,k)=>({...p,k}));}catch(e){}return L.length?L[jourAn()%L.length]:null;}
+function objSerie(O){const a=aujUTC();let n=0,t=a;const plein=k=>O[k]&&O[k].w&&O[k].x;if(!plein(objCle(t)))t-=864e5;while(plein(objCle(t))){n++;t-=864e5;}return n;}
+function blocObjectif(){const O=objLire(),k=objCle(aujUTC()),J=O[k]||{},X=objXas(),n=objSerie(O),f=(J.w?1:0)+(J.x&&X?1:0),tot=X?2:1;
+ const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ const r=(c,h,t,st)=>`<div class="obj-r${J[c]?" ok":""}"><button class="obj-c" onclick="objCoche('${c}')" aria-pressed="${J[c]?"true":"false"}" aria-label="${t}">${chk}</button><a class="obj-l" href="${h}"><b>${t}</b><small>${st}</small></a></div>`;
+ return `<section class="obj" id="objZ" aria-label="Objectif du jour"><div class="obj-h"><b>Objectif du jour</b><span class="obj-s">🔥 ${n} ${n>1?"jours":"jour"}</span></div>
+ ${r("w","#wird-mahfouz","Wird Ma'houz","Al Khafif · Al Kamil · Al Khaatim")}
+ ${X?r("x","#xpdf-"+X.k,"Xassida du jour",esc(X.t)):""}
+ <div class="obj-p"><i style="width:${Math.round(f/tot*100)}%"></i></div></section>`;}
+function objCoche(c){const O=objLire(),k=objCle(aujUTC());O[k]=O[k]||{};O[k][c]=O[k][c]?0:1;
+ const lim=objCle(aujUTC()-60*864e5);for(const d in O)if(d<lim)delete O[d];
+ try{localStorage.setItem("djm-obj",JSON.stringify(O));}catch(e){}
+ const z=document.getElementById("objZ");if(z)z.outerHTML=blocObjectif();
+ if(O[k].w&&(O[k].x||!objXas())&&O[k][c]){try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}toast("Objectif du jour atteint ✓");}}
 const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
  <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span>${WM_AR}<b>Wird Ma'houz</b></span>
  <span class="wm-une-b"><span>Al Khafif</span><span>Al Kamil</span><span>Al Khaatim</span></span></a>`;
