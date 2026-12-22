@@ -2467,6 +2467,19 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 @media (prefers-reduced-motion:reduce){.sq i{animation:none}}
 
 /* Ouverture 2026 (MaraXib Digital) : motif d'étoiles en or, icône qui sort du flou, anneau de lumière, reflet, nom lettre à lettre */
+/* Ouverture sobre (aperçu ?intro=sobre) : fond vert uni, logo net, trait d'or qui se dessine autour, nom complet en fondu */
+.iy{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;background:radial-gradient(90% 60% at 50% 42%,#0A4A4C 0%,#06393D 55%,#042A2D 100%);-webkit-tap-highlight-color:transparent}
+.iy-c{display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;text-align:center}
+.iy-lg{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.iy-lg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.iy-lg circle{fill:none;stroke:#E2BE67;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:409;stroke-dashoffset:409;animation:iyTrait .9s cubic-bezier(.65,0,.35,1) .15s forwards}
+.iy-lg img{width:108px;height:108px;border-radius:50%;background:#fff;padding:5px;opacity:0;transform:scale(.94);animation:iyLogo .55s ease-out .05s forwards}
+.iy-n{opacity:0;transform:translateY(6px);animation:iyNom .5s ease-out .85s forwards}
+.iy-n b{display:block;font:600 1.28rem/1.25 var(--f-ui,Poppins,sans-serif);color:#fff;letter-spacing:.2px}
+.iy-n small{display:block;margin-top:8px;font:500 .72rem var(--f-ui,Poppins,sans-serif);letter-spacing:.32em;color:#E2BE67}
+@keyframes iyTrait{to{stroke-dashoffset:0}}@keyframes iyLogo{to{opacity:1;transform:none}}@keyframes iyNom{to{opacity:1;transform:none}}
+.iy.sort{animation:iySort .42s ease-in forwards}@keyframes iySort{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.iy-lg circle,.iy-lg img,.iy-n{animation-duration:.01s;animation-delay:0s}}
 .ix{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(120% 80% at 50% 42%,#0E4744 0%,#08302E 45%,#031A19 100%);-webkit-tap-highlight-color:transparent}
 .ix-motif{position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;transform:translate(-50%,-50%) scale(.55) rotate(-24deg);opacity:0;animation:ixMotif 2.8s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none}
 .ix-voile{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 44%,transparent 0,rgba(3,26,25,.55) 60%,#031A19 100%);pointer-events:none}
@@ -7651,6 +7664,17 @@ document.body.insertAdjacentHTML("beforeend",`<button type="button" class="fab-p
 {let yN=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-yN)<8)return;document.body.classList.toggle("nav-cache",y>yN&&y>140);yN=y;},{passive:true});addEventListener("hashchange",()=>{document.body.classList.remove("nav-cache");yN=0;});}
 chargePrefs();route();
 majRetour();
+/* Ouverture sobre : environ 1,8 s, un toucher passe. Aperçu sur le site : ?intro=sobre */
+function intro3(){
+  const I=document.createElement("div");I.className="iy";I.setAttribute("aria-hidden","true");
+  I.innerHTML=`<div class="iy-c"><div class="iy-lg"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="65"/></svg><img src="assets/logo_dahira.png" alt=""></div>
+   <div class="iy-n"><b>Dahira Jalibatoul Marahib</b><small>TOUBA PIKINE</small></div></div>`;
+  document.body.appendChild(I);document.body.classList.add("verrou");
+  let fini=false;
+  const fin=()=>{if(fini)return;fini=true;I.classList.add("sort");document.body.classList.remove("verrou");
+    try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();entreeApp();},430);};
+  setTimeout(fin,matchMedia("(prefers-reduced-motion: reduce)").matches?700:1850);I.addEventListener("click",fin);
+}
 /* Ouverture 2026 : environ 2,6 s, un toucher passe. ?intro=nouveau la montre aussi sur le site (aperçu). */
 function intro2(){
   const etoile=(x,y,r)=>{let d="";for(let k=0;k<16;k++){const a=Math.PI*k/8,rr=k%2?r*.62:r;d+=(k?"L":"M")+(x+rr*Math.cos(a)).toFixed(1)+" "+(y+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}Z"/>`;};
@@ -7668,6 +7692,7 @@ function intro2(){
   setTimeout(fin,reduit?900:2600);I.addEventListener("click",fin);
 }
 (function generique(){
+  if(/[?&]intro=sobre\b/.test(location.search)){const I0=$("#intro");if(I0)I0.remove();intro3();return;}
   if(/[?&]intro=nouveau\b/.test(location.search)){const I0=$("#intro");if(I0)I0.remove();intro2();return;}
   /* Ouverture (≈3,4 s ; un toucher passe) : trait d'or → cercle → logo dévoilé → nom écrit lettre à lettre → l'application apparaît. Une fois par visite. */
   const I=$("#intro");let deja=false;
