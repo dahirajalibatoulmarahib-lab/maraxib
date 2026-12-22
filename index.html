@@ -7673,7 +7673,7 @@ function intro3(){
   let fini=false;
   const fin=()=>{if(fini)return;fini=true;I.classList.add("sort");document.body.classList.remove("verrou");
     try{sessionStorage.setItem("djm-intro","1");}catch(e){}setTimeout(()=>{I.remove();entreeApp();},430);};
-  setTimeout(fin,matchMedia("(prefers-reduced-motion: reduce)").matches?700:1850);I.addEventListener("click",fin);
+  if(!/[?&]fige\b/.test(location.search))setTimeout(fin,matchMedia("(prefers-reduced-motion: reduce)").matches?700:1850);I.addEventListener("click",fin);
 }
 /* Ouverture 2026 : environ 2,6 s, un toucher passe. ?intro=nouveau la montre aussi sur le site (aperçu). */
 function intro2(){
