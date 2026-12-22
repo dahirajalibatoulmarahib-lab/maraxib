@@ -4192,7 +4192,7 @@ const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class
  <a class="zc-carte zk" href="#zikrs"><span class="zc-bas"><span><strong>Zikrs recommandés</strong><small>${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
 PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
  <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte zk" href="#zikrs-${c.k}"><span class="zc-bas"><span><strong>${esc(c.t)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
-/* Essai caché (#essai-niveau) : questionnaire de niveau puis programme personnalisé (lire, connaître l'islam, obligations, conduite, Serigne Touba, approfondir) */
+/* Mon niveau (#niveau, ouvert une fois à la 1re connexion) : questionnaire de niveau puis programme personnalisé (lire, connaître l'islam, obligations, conduite, Serigne Touba, approfondir) */
 const NV_Q=[["Sais-tu reconnaître les lettres arabes ?",["Non","Un peu","Oui"]],["Sais-tu lire une ligne du Coran avec ses voyelles ?",["Non","Avec difficulté","Oui"]],["Connais-tu les piliers de la foi et de l'islam ?",["Non","Une partie","Oui"]],["Sais-tu faire tes ablutions et ta prière, avec leurs obligations ?",["Non","Je les fais sans connaître les règles","Oui"]],["Connais-tu la vie de Serigne Touba ?",["Non","Un peu","Oui"]],["As-tu déjà étudié un livre de Serigne Touba avec un maître ?",["Non","Oui"]]];
 let NV=(()=>{try{return JSON.parse(localStorage.getItem("djm-niveau")||"null")||{r:[],v:{}};}catch(e){return {r:[],v:{}};}})();
 const nvSauve=()=>{try{localStorage.setItem("djm-niveau",JSON.stringify(NV));}catch(e){}};
@@ -4210,21 +4210,22 @@ const NV_NIV=["Débutant","Lecteur","Lecteur","Pratiquant","Pratiquant","Avancé
 function nvRep(j,v){NV.r[j]=v;if(j===NV_Q.length-1){NV.d=new Date().toISOString().slice(0,10);NV.dep=nvDepart();}nvSauve();ici();}
 function nvRefaire(){NV={r:[],v:NV.v||{}};nvSauve();ici();}
 function nvMarque(k){NV.v[k]=!NV.v[k];nvSauve();ici();}
-PAGES["essai-niveau"]=()=>{if(!GD){fetch("assets/guide/guide.json?v=2212").then(r=>r.json()).then(d=>{GD=d;if(location.hash==="#essai-niveau")ici();}).catch(()=>{});}
+PAGES.niveau=()=>{if(!GD){fetch("assets/guide/guide.json?v=2212").then(r=>r.json()).then(d=>{GD=d;if(location.hash==="#niveau")ici();}).catch(()=>{});}
  const j=NV.r.length;
  if(j<NV_Q.length){const [q,o]=NV_Q[j];
-  return `${entete("t-mos","Essai · mon niveau","Ton programme","","","#accueil")}<div class="wrap etroit stack" style="gap:16px">
+  return `${entete("t-mos","Mon niveau","Ton programme","","",COMPTE?"#compte":"#accueil")}<div class="wrap etroit stack" style="gap:16px">
    <div class="nv-pts">${NV_Q.map((_,i)=>`<i class="${i<j?"ok":i===j?"on":""}"></i>`).join("")}</div>
    <div class="nv-q"><small>Question ${j+1} sur ${NV_Q.length}</small><h2>${esc(q)}</h2>
    <div class="nv-o">${o.map((x,v)=>`<button type="button" onclick="nvRep(${j},${v})">${esc(x)}</button>`).join("")}</div></div>
-   ${j?`<button type="button" class="lien-or" style="background:none;border:0;align-self:flex-start" onclick="NV.r.pop();nvSauve();ici()">${ico("gauche",16)} Question précédente</button>`:""}</div>${pied()}`;}
+   <div style="display:flex;justify-content:space-between;gap:12px">${j?`<button type="button" class="lien-or" style="background:none;border:0" onclick="NV.r.pop();nvSauve();ici()">${ico("gauche",16)} Question précédente</button>`:"<span></span>"}<a class="lien-or" href="${COMPTE?"#compte":"#accueil"}">Plus tard</a></div></div>${pied()}`;}
  const E=nvEtapes(),dep=NV.dep??nvDepart(),pc=e=>e.f[1]?e.f[0]/e.f[1]*100:0;
  let cur=E.findIndex((e,i)=>i>=dep&&pc(e)<100);if(cur<0)cur=E.length-1;
- return `${entete("t-mos","Essai · mon niveau","Ton programme","","","#accueil")}<div class="wrap etroit stack" style="gap:12px">
+ return `${entete("t-mos","Mon niveau","Ton programme","","",COMPTE?"#compte":"#accueil")}<div class="wrap etroit stack" style="gap:12px">
   <div class="nv-niv"><small>Ton niveau</small><b>${NV_NIV[dep]}</b><span>Étape ${cur+1} sur ${E.length} · ${esc(E[cur].t)}</span></div>
   ${E.map((e,i)=>{const p=pc(e),acq=i<dep&&p<100,on=i===cur;
    return `<a class="nv-e${on?" on":""}${p>=100||acq?" fini":""}" href="${e.h}">${anneau(acq?100:p,e.ic)}<span class="nv-t"><small>Étape ${i+1}${acq?" · déjà acquise":p>=100?" · terminée":on?" · en cours":""}</small><b>${esc(e.t)}</b><em>${esc(e.s)}</em>${e.f[1]>1&&!acq?`<span class="lr-bar"><i style="width:${Math.round(p)}%"></i></span>`:""}</span>${chev()}</a>${e.m&&on?`<button type="button" class="nv-m" onclick="nvMarque('${e.m}')">${NV.v[e.m]?"✓ Étape terminée":"J'ai fini cette étape"}</button>`:""}`;}).join("")}
   <button type="button" class="lien-or nv-re" onclick="nvRefaire()">${ico("reset",16)} Refaire le questionnaire</button></div>${pied()}`;};
+PAGES["essai-niveau"]=()=>{setTimeout(()=>{if(location.hash==="#essai-niveau")location.replace("#niveau");},0);return PAGES.niveau();};
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
@@ -7578,6 +7579,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
+  if(h==="accueil"&&COMPTE&&!NV.d&&!NV.vu){NV.vu=1;nvSauve();location.replace("#niveau");return;}
   if(/^(mushafw?|diouki)(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
   if(h==="attestation-general"){html=pageAttestationG();page="al-quran";}
   else if(/^attestation-\d$/.test(h)){html=pageAttestation(+h.slice(12));page="al-quran";}
@@ -7731,7 +7733,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <h2 class="plus-h">Mon espace</h2><div class="fine plus-g">${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${(()=>{const c=moisListe()[0],ok=AD[c.c];return ligneP("monnaie","Adiya mensuel",ok?`✓ ${c.t} envoyé`:`${c.t} : à envoyer`,'href="#adiya"');})()}${ligneP("monnaie","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${(setTimeout(compteAnnonces,0),ligneP("cloche","Annonces",ANN_N?ANN_N+" nouvelle"+(ANN_N>1?"s":""):"Messages du bureau",'href="#annonces"',ANN_N?`<b class="bu-n">${ANN_N}</b>`:""))}${ligneP("agenda","Événements","Confirmer ma venue",'href="#evenements"')}${ligneP("stats","Sondages","Donner mon avis",'href="#sondages"')}${ligneP("doc","Documents du Dahira","Comptes rendus et documents",'href="#documents"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}</div>
+  <h2 class="plus-h">Mon espace</h2><div class="fine plus-g">${ligneP("stats","Mon niveau",NV.d?"Mon programme · "+NV_NIV[NV.dep??nvDepart()]:"Répondre au questionnaire",'href="#niveau"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${(()=>{const c=moisListe()[0],ok=AD[c.c];return ligneP("monnaie","Adiya mensuel",ok?`✓ ${c.t} envoyé`:`${c.t} : à envoyer`,'href="#adiya"');})()}${ligneP("monnaie","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${(setTimeout(compteAnnonces,0),ligneP("cloche","Annonces",ANN_N?ANN_N+" nouvelle"+(ANN_N>1?"s":""):"Messages du bureau",'href="#annonces"',ANN_N?`<b class="bu-n">${ANN_N}</b>`:""))}${ligneP("agenda","Événements","Confirmer ma venue",'href="#evenements"')}${ligneP("stats","Sondages","Donner mon avis",'href="#sondages"')}${ligneP("doc","Documents du Dahira","Comptes rendus et documents",'href="#documents"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}</div>
   <h2 class="plus-h">Réglages</h2><div class="fine">${ligneP("reglages","Paramètres","Texte · affichage",'href="#parametres"')}${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
