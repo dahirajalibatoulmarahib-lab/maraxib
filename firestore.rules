@@ -405,7 +405,7 @@ service cloud.firestore {
       allow create: if estMembre() && id.matches('^[0-9]{6}$')
         && request.resource.data.keys().hasOnly(['a', 'an', 'b', 'bn', 'r', 'n', 'qs', 'ra', 'rb', 'ta', 'tb', 'etat', 'le'])
         && request.resource.data.a == request.auth.uid && request.resource.data.b == '' && request.resource.data.bn == ''
-        && texte(request.resource.data.an, 60) && request.resource.data.r in ['his', 'xas', 'lec', 'lir'] && request.resource.data.n in [1, 2, 3]
+        && texte(request.resource.data.an, 60) && request.resource.data.r in ['his', 'xas', 'lec', 'lir', 'isl'] && request.resource.data.n in [1, 2, 3]
         && request.resource.data.qs is list && request.resource.data.qs.size() == 10
         && request.resource.data.ra.size() == 0 && request.resource.data.rb.size() == 0
         && request.resource.data.ta == 0 && request.resource.data.tb == 0 && request.resource.data.etat == 'attente';
@@ -424,9 +424,9 @@ service cloud.firestore {
     match /jeuScores/{uid} {
       allow read: if estMembre();
       allow write: if estMembre() && uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['nom', 'mois', 'le', 'b_his1', 'b_his2', 'b_his3', 'b_xas1', 'b_xas2', 'b_xas3', 'b_lec1', 'b_lec2', 'b_lec3', 'b_lir1', 'b_lir2', 'b_lir3', 'v_his', 'v_xas', 'v_lec', 'v_lir'])
+        && request.resource.data.keys().hasOnly(['nom', 'mois', 'le', 'b_his1', 'b_his2', 'b_his3', 'b_xas1', 'b_xas2', 'b_xas3', 'b_lec1', 'b_lec2', 'b_lec3', 'b_lir1', 'b_lir2', 'b_lir3', 'v_his', 'v_xas', 'v_lec', 'v_lir', 'b_isl1', 'b_isl2', 'b_isl3', 'v_isl'])
         && texte(request.resource.data.nom, 60) && request.resource.data.mois is string && request.resource.data.mois.matches('^20[0-9]{2}-[01][0-9]$')
-        && scR('his') && scR('xas') && scR('lec') && scR('lir');
+        && scR('his') && scR('xas') && scR('lec') && scR('lir') && scR('isl');
       allow delete: if admin();
     }
 

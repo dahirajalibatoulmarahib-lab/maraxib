@@ -8743,13 +8743,13 @@ document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-t�
    Banque : assets/jeu/banque.json (322 questions sourcées). Les bonnes réponses n'y sont pas en clair : hachage SHA-256 (k),
    source chiffrée avec la bonne réponse (s), son de lecture chiffré (son). Rubriques : his, xas, lec, lir ; niveaux 1, 2, 3.
    Duel : collection duels/{code à 6 chiffres} ; classement : jeuScores/{uid} (règles à publier dans la console Firebase). */
-const GN_R={his:["Histoire","minaret","Histoire du mouridisme"],xas:["Xassidas","xassidas","Dans quelle xassida ?"],lec:["Leçons","mains","Les farata"],lir:["Lecture","lettre","Apprendre à lire"]};
+const GN_R={his:["Histoire","minaret","Histoire du mouridisme"],xas:["Xassidas","xassidas","Dans quelle xassida ?"],lec:["Leçons","mains","Les farata"],lir:["Lecture","lettre","Apprendre à lire"],isl:["Culture islamique","coran","Culture islamique"]};
 const GN_N={1:"Facile",2:"Intermédiaire",3:"Difficile"},GN_T={1:25,2:20,3:20},GN_NB=10;
 let GNB=null,GN={r:"his",n:1,mode:"",Q:[],i:0,pts:0,ok:0,serie:0,best:0,t0:0,tm:0,fini:false,duel:null,rep:[],att:null};
 const gnEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-genie")||"{}");}catch(e){return {};}};
 const gnSauve=o=>{try{localStorage.setItem("djm-genie",JSON.stringify(o));}catch(e){}};
 const gnMois=()=>new Date().toISOString().slice(0,7);
-async function gnCharge(){if(GNB)return GNB;const r=await fetch("assets/jeu/banque.json?v=3");GNB=await r.json();GNB.par={};GNB.q.forEach(q=>GNB.par[q.id]=q);return GNB;}
+async function gnCharge(){if(GNB)return GNB;const r=await fetch("assets/jeu/banque.json?v=4");GNB=await r.json();GNB.par={};GNB.q.forEach(q=>GNB.par[q.id]=q);return GNB;}
 async function gnHash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 async function gnXor(b64,cle){const k=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(cle))),s=atob(b64),o=new Uint8Array(s.length);for(let i=0;i<s.length;i++)o[i]=s.charCodeAt(i)^k[i%32];return new TextDecoder().decode(o);}
 /* Trouve la bonne réponse seulement au moment de corriger */
@@ -8762,6 +8762,7 @@ function gnNoteVu(r,n,ids){const E=gnEtat();E.vu=E.vu||{};E.vu[r+n]=(E.vu[r+n]||
 const gnJour=()=>Math.floor((Date.now()+0*3600e3)/864e5);
 function gnQJ(){const P=GNB.q.filter(q=>q.r==="his");return P[(gnJour()*7)%P.length];}
 const gnNiv=r=>(gnEtat().niv||{})[r]||0;
+const gnNivs=r=>[1,2,3].filter(n=>GNB&&GNB.q.some(q=>q.r===r&&q.n===n));
 const gnEtoiles=v=>`<span class="gn-et" aria-label="Niveau ${v} sur 3">${[1,2,3].map(k=>`<i class="${k<=v?"on":""}">★</i>`).join("")}</span>`;
 
 PAGES.genie=()=>{const E=gnEtat(),qj=E.qj&&E.qj.j===gnJour();
@@ -8777,8 +8778,8 @@ async function gnAccueil(){const z=$("#gnZ");if(!z)return;try{await gnCharge();}
   <div class="gn-rs" id="gnQJ">${q.ch.map((c,j)=>`<button type="button" class="ft-r" ${fait?"disabled":""} onclick="gnRepQJ(${j},this)">${esc(c)}</button>`).join("")}</div><p class="gn-src" id="gnQJs"></p></section>
  ${code?`<section class="lr-glass gn-bloc"><b>Défi reçu · code ${code}</b><button type="button" class="btn btn-or" onclick="gnRejoindre('${code}')">Accepter le défi</button></section>`:""}
  ${enCours.length?`<section class="lr-glass gn-bloc"><b>Duels en cours</b>${enCours.map(d=>`<button type="button" class="ft-r" onclick="gnOuvreDuel('${d.c}')">${GN_R[d.r][0]} · ${GN_N[d.n]} · code ${d.c}</button>`).join("")}</section>`:""}
- <div class="gn-rub" role="group" aria-label="Rubrique">${Object.entries(GN_R).map(([k,[t,i]])=>`<button type="button" class="gn-tu${GN.r===k?" on":""}" aria-pressed="${GN.r===k}" onclick="GN.r='${k}';gnAccueil()"><span class="ic">${k==="lir"?'<span class="gn-abt" lang="ar">ا ب ت</span>':ico(i,26)}</span><b>${t}</b>${gnEtoiles(gnNiv(k))}</button>`).join("")}</div>
- <div class="chips gn-niv" role="group" aria-label="Niveau">${[1,2,3].map(n=>`<button type="button" class="chip" aria-pressed="${GN.n===n}" onclick="GN.n=${n};gnAccueil()">${GN_N[n]}</button>`).join("")}</div>
+ <div class="gn-rub" role="group" aria-label="Rubrique">${Object.entries(GN_R).map(([k,[t,i]])=>`<button type="button" class="gn-tu${GN.r===k?" on":""}" aria-pressed="${GN.r===k}" onclick="GN.r='${k}';if(gnNivs('${k}').indexOf(GN.n)<0)GN.n=gnNivs('${k}')[0]||1;gnAccueil()"><span class="ic">${k==="lir"?'<span class="gn-abt" lang="ar">ا ب ت</span>':ico(i,26)}</span><b>${t}</b>${gnNivs(k).length>1?gnEtoiles(gnNiv(k)):`<span class="gn-et"><i class="${gnNiv(k)?"on":""}">★</i></span>`}</button>`).join("")}</div>
+ <div class="chips gn-niv" role="group" aria-label="Niveau">${gnNivs(GN.r).map(n=>`<button type="button" class="chip" aria-pressed="${GN.n===n}" onclick="GN.n=${n};gnAccueil()">${GN_N[n]}</button>`).join("")}</div>
  <button type="button" class="btn btn-or gn-go" onclick="gnSolo()">Jouer · ${GN_NB} questions</button>
  ${GN_EN_LIGNE===false?`<p class="gn-bient">⚔ Duels et 🏆 classement du Dahira : bientôt</p>`:`<div class="gn-duo"><button type="button" class="btn" onclick="gnDefi()">⚔ Défier un membre</button><button type="button" class="btn" onclick="gnCodeSaisie()">Entrer un code</button></div>
  <button type="button" class="btn gn-cl" onclick="gnClassement()">🏆 Classement du Dahira</button>`}`;
@@ -8791,7 +8792,7 @@ async function gnMontreQJ(j){const q=gnQJ(),bon=await gnBon(q),L=document.queryS
  const s=$("#gnQJs");if(s)s.textContent="Source : "+await gnSource(q,bon);}
 
 /* ---------- Partie (solo ou duel) ---------- */
-function gnSolo(){GN.mode="solo";GN.duel=null;gnDepart(gnTirage(GN.r,GN.n));}
+function gnSolo(){if(gnNivs(GN.r).indexOf(GN.n)<0)GN.n=gnNivs(GN.r)[0]||1;GN.mode="solo";GN.duel=null;gnDepart(gnTirage(GN.r,GN.n));}
 function gnDepart(ids,deja){Object.assign(GN,{Q:ids.map(id=>GNB.par[id]).filter(Boolean),i:0,pts:0,ok:0,serie:0,best:0,fini:false,rep:[]});
  (deja||[]).forEach(r=>{GN.rep.push(r);GN.i++;});gnPose();}
 function gnCadre(h){const z=$("#gnZ");if(z){z.innerHTML=h;window.scrollTo(0,0);}}
@@ -8901,7 +8902,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .gn-qj,.gn-q,.gn-bloc,.gn-fin{padding:16px;display:flex;flex-direction:column;gap:12px}.gn-qj>b,.gn-q>b{font-size:1.02rem;line-height:1.38}
 .gn-rs{display:flex;flex-direction:column;gap:8px}.gn-rs .gn-l,.gn-rs [lang=ar]{font-family:var(--f-ar);font-size:1.9rem;text-align:center;padding:6px}
 .gn-src{margin:0;font-size:.76rem;color:var(--doux);line-height:1.4}.gn-src:empty{display:none}
-.gn-rub{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gn-tu{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:18px;border:1px solid var(--ligne);background:var(--verre);color:inherit;font:inherit;cursor:pointer}
+.gn-rub{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gn-rub .gn-tu:last-child:nth-child(odd){grid-column:1/-1}.gn-tu{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:18px;border:1px solid var(--ligne);background:var(--verre);color:inherit;font:inherit;cursor:pointer}
 .gn-tu .ic{color:var(--or)}.gn-abt{font-family:var(--f-ar);font-size:1.25rem;line-height:26px}.gn-tu b{font-size:.95rem}.gn-tu.on{border-color:var(--or);background:rgba(236,196,98,.12)}
 .gn-et{display:inline-flex;gap:1px;font-size:.8rem;color:rgba(255,255,255,.22)}.gn-et i{font-style:normal}.gn-et i.on{color:var(--or)}
 .gn-niv{justify-content:center}.gn-go{width:100%;padding:14px;font-size:1.02rem}.gn-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gn-cl,.gn-q2{width:100%}
