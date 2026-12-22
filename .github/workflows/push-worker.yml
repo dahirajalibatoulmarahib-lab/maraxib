@@ -57,3 +57,4 @@ jobs:
           ok=0; ko=0; for k in $(cat cles.txt); do r=$(curl -s -m 120 "$A/son-copie?k=$k"); case "$r" in *'"copie"'*|*'"deja"'*) ok=$((ok+1));; *) ko=$((ko+1)); echo "échec $k $r";; esac; done
           echo "Copie R2 : $ok faits ou déjà là, $ko en échec"; curl -s -m 30 "$A/son-etat"; echo
           curl -s -m 30 -o /dev/null -r 0-1023 -w "son podcast : %{http_code} %{content_type} redirections %{num_redirects}\n" -L "$A/son/podcast/tazawoudou_sikhar_partie1.mp3" || true
+          curl -s -m 30 -o /dev/null -r 0-1023 -w "son khutba m4a : %{http_code} %{content_type} redirections %{num_redirects}\n" -L "$A/son/khutbas-rafahi/168g7ZcWgSbMmZiSKxcV-TwgZ1F3haEmc.m4a" || true

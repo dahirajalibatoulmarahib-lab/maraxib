@@ -123,6 +123,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 22/12 14 h 40 | Claude (fil « Podcasts Telegram ») | Sons sur Cloudflare R2 (bucket `maraxib-medias`) : service `push-worker` route `GET /son/<clé>` (src/r2.js, Range, lecture seule), `/son-etat`, copie au déploiement (`/son-copie`) ; 399 sons copiés : 35 podcasts (clé `podcast/<fichier>`, liste dans push-worker/src/site_sons.js, **retirés du dépôt** : `assets/podcast/*.mp3`, 180 Mo) et 364 khutbas de Serigne Ahmadou Rafahi (clé `khutbas-rafahi/<id Drive>.<ext>`, liste push-worker/src/khutbas.js). Site : `sonR2(k)`. Pas déplacés : `assets/audio` (adhan, Apprendre à lire), `assets/kurel` (réservés aux membres), vidéos mp4 | fini |
 | 22/12 13 h 45 | Claude (fil « Podcasts Telegram ») | Podcast : `RAFAHI_ON=true`, khutbas de Serigne Ahmadou Rafahi affichées (lecture Drive confirmée par Ousmane) ; dossier Drive encore en Éditeur par lien | fini (8f8b467) |
 | 22/12 13 h 45 | Claude (fil « Podcasts Telegram ») | Podcast : `KH_RAF` (364 khutbas de Serigne Ahmadou Rafahi, sons sur le Drive d'Ousmane), `PAGES["podcast-rafahi"]`, listes `raf_<année>` ; `RAFAHI_ON=false` tant que le dossier Drive n'est pas partagé par lien | en attente (70eb597) |
 | 22/12 9 h 30 | Claude (fil « Guide animé ») | `assets/assistant/` (assistant.js, images du personnage), bouton `#btnAide` devient le guide ; une seule ligne `<script>` en bas d'`index.html` | fini, en ligne pour tous (22/12 9 h 45) |
