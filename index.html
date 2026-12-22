@@ -3174,7 +3174,7 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
  return `<section class="section jg" style="padding-top:24px" aria-labelledby="jgT"><div class="ac-h"><h2 id="jgT">Jàng <small class="ft-tr" style="display:inline">· apprendre</small></h2></div><div class="jg-g">
   ${c("#lire",`<span lang="ar" dir="rtl" class="jg-ar">ا ب ت</span>`,"Apprendre à lire","Lettres · voyelles · Coran",fL,nL)}
   ${c("#farata",`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z"/><path d="M8 40c5 3 9 3 13 0s9-3 13 0 7 3 8 1"/></svg>`,"Farata","Laab · Julli",fF,nF)}
- </div></section>`;}
+ </div><a class="jg-gn" href="#genie"><span aria-hidden="true">🏆</span><span><b>Génie en herbe</b><small>Le jeu du Dahira · histoire, xassidas, leçons, lecture</small></span>${ico("droite",18)}</a></section>`;}
 /* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
 const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
@@ -7691,7 +7691,7 @@ function retourApp(){if(fermeDessus())return;
 window.addEventListener("hashchange",route);
 {let pgT=0;const pgM=()=>{pgT=0;const L=document.querySelectorAll("#app img.rp-p"),e=document.getElementById("pgCompte");if(!e)return;if(L.length<2){e.hidden=true;return;}const m=innerHeight/2;let k=-1;L.forEach((im,i)=>{const r=im.getBoundingClientRect();if(r.height>40&&r.top<=m&&r.bottom>m)k=i;});if(k<0)return;e.textContent=(k+1)+" / "+L.length;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800);};addEventListener("scroll",()=>{if(!pgT)pgT=requestAnimationFrame(pgM);},{passive:true,capture:true});addEventListener("hashchange",()=>{const e=document.getElementById("pgCompte");if(e)e.hidden=true;});}
 /* ===== Bouton + (accès rapide) : toutes les rubriques, et les plus visitées par ce téléphone (djm-visites) ===== */
-const RQ=[["#lire","lettre","Apprendre à lire"],["#lecons","livre","Leçons"],["#farata","mains","Farata"],["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
+const RQ=[["#lire","lettre","Apprendre à lire"],["#genie","etoile","Génie en herbe"],["#lecons","livre","Leçons"],["#farata","mains","Farata"],["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
  ["#zikrs","etoile","Zikrs"],["#wird","chapelet","Chapelet"],["#dahira","dahira","Dahira"],["#medias","medias","Médias"],
  ["#ziar","minaret","Grande Ziar"],["#grands-jours","agenda","Grands jours"],
  ["#programme","reveil","Mon programme"],["#favoris","coeur","Favoris"],["#parcours","stats","Mon parcours"],["#hors-ligne","dl","Hors ligne"],
@@ -7970,7 +7970,7 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 @media (prefers-reduced-motion:reduce){.ft-anim .ft-fr.on img,.ft-sc i{animation:none}}
 .ft-wt{display:flex;flex-direction:column;line-height:1.05}.ft-wt small{font-size:.5em;font-weight:500;opacity:.8;letter-spacing:.01em;margin-top:4px}
 .ft-tr{display:block;font-size:.5em;font-weight:500;opacity:.75;margin-top:4px;letter-spacing:0}
-.jg-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jg-c{position:relative;display:flex;flex-direction:column;gap:3px;padding:16px 14px 14px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(243,210,122,.20),rgba(255,255,255,.04) 60%);border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.25);overflow:hidden}
+.jg-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jg-gn{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:18px;text-decoration:none;color:inherit;border:1px solid rgba(243,210,122,.45);background:rgba(243,210,122,.08)}.jg-gn>span:first-child{font-size:1.5rem}.jg-gn b{display:block;font-size:.98rem}.jg-gn small{display:block;font-size:.76rem;color:var(--doux)}.jg-gn svg{margin-left:auto;color:var(--or)}.jg-c{position:relative;display:flex;flex-direction:column;gap:3px;padding:16px 14px 14px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(243,210,122,.20),rgba(255,255,255,.04) 60%);border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.25);overflow:hidden}
 .jg-ill{height:52px;display:flex;align-items:center;color:var(--or);margin-bottom:6px}.jg-ar{font:700 2rem/1 var(--f-ar);color:var(--or);letter-spacing:.06em}
 .jg-c b{font-size:1.12rem;line-height:1.2}.jg-c small{font-size:.76rem;opacity:.8}.jg-c .lr-bar{margin-top:10px}.jg-c em{font-style:normal;font-size:.72rem;color:var(--or);margin-top:4px}
 .ft-lg{flex:none;display:flex;gap:2px;padding:2px;margin:0;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}.ft-lg button{flex:none;padding:4px 10px;border:0;border-radius:999px;background:none;color:inherit;opacity:.6;font:inherit;font-weight:600;font-size:.72rem;letter-spacing:.06em;cursor:pointer}.ft-lg button.on{background:rgba(243,210,122,.16);color:var(--or);opacity:1}
@@ -8737,9 +8737,9 @@ document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-t�
 #gesteR{position:fixed;top:0;left:0;z-index:500;width:44px;height:44px;border-radius:50%;background:rgba(3,40,38,.94);border:1px solid rgba(243,210,122,.55);color:var(--or);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s,background .12s;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #gesteR.pret{background:var(--or);color:#06393D}</style>`);
 </script>
-<script src="assets/assistant/assistant.js?v=2" defer></script>
+<script src="assets/assistant/assistant.js?v=3" defer></script>
 <script>
-/* ===== Génie en herbe du Dahira (ESSAI CACHÉ : page #genie, aucun lien pour les membres tant qu'Ousmane n'a pas validé la banque) =====
+/* ===== Génie en herbe du Dahira (en ligne pour tous depuis le 22/12/2026, banque publiée avec l'accord d'Ousmane) =====
    Banque : assets/jeu/banque.json (322 questions sourcées). Les bonnes réponses n'y sont pas en clair : hachage SHA-256 (k),
    source chiffrée avec la bonne réponse (s), son de lecture chiffré (son). Rubriques : his, xas, lec, lir ; niveaux 1, 2, 3.
    Duel : collection duels/{code à 6 chiffres} ; classement : jeuScores/{uid} (règles à publier dans la console Firebase). */
@@ -8766,7 +8766,7 @@ const gnEtoiles=v=>`<span class="gn-et" aria-label="Niveau ${v} sur 3">${[1,2,3]
 
 PAGES.genie=()=>{const E=gnEtat(),qj=E.qj&&E.qj.j===gnJour();
  setTimeout(gnAccueil,0);
- return `<div class="mono">${entete("","Jeu du Dahira · essai","Génie en herbe","","","#dahira")}
+ return `<div class="mono">${entete("","Jeu du Dahira","Génie en herbe","","","#dahira")}
  <div class="wrap etroit stack gn" id="gnZ"><div class="gn-ch">Chargement…</div></div></div>${pied()}`;};
 async function gnAccueil(){const z=$("#gnZ");if(!z)return;try{await gnCharge();}catch(e){z.innerHTML=`<p class="muted">Pas de connexion. Réessayez.</p>`;return;}
  const E=gnEtat(),q=gnQJ(),fait=E.qj&&E.qj.j===gnJour();
@@ -8780,8 +8780,9 @@ async function gnAccueil(){const z=$("#gnZ");if(!z)return;try{await gnCharge();}
  <div class="gn-rub" role="group" aria-label="Rubrique">${Object.entries(GN_R).map(([k,[t,i]])=>`<button type="button" class="gn-tu${GN.r===k?" on":""}" aria-pressed="${GN.r===k}" onclick="GN.r='${k}';gnAccueil()"><span class="ic">${k==="lir"?'<span class="gn-abt" lang="ar">ا ب ت</span>':ico(i,26)}</span><b>${t}</b>${gnEtoiles(gnNiv(k))}</button>`).join("")}</div>
  <div class="chips gn-niv" role="group" aria-label="Niveau">${[1,2,3].map(n=>`<button type="button" class="chip" aria-pressed="${GN.n===n}" onclick="GN.n=${n};gnAccueil()">${GN_N[n]}</button>`).join("")}</div>
  <button type="button" class="btn btn-or gn-go" onclick="gnSolo()">Jouer · ${GN_NB} questions</button>
- <div class="gn-duo"><button type="button" class="btn" onclick="gnDefi()">⚔ Défier un membre</button><button type="button" class="btn" onclick="gnCodeSaisie()">Entrer un code</button></div>
- <button type="button" class="btn gn-cl" onclick="gnClassement()">🏆 Classement du Dahira</button>`;
+ ${GN_EN_LIGNE===false?`<p class="gn-bient">⚔ Duels et 🏆 classement du Dahira : bientôt</p>`:`<div class="gn-duo"><button type="button" class="btn" onclick="gnDefi()">⚔ Défier un membre</button><button type="button" class="btn" onclick="gnCodeSaisie()">Entrer un code</button></div>
+ <button type="button" class="btn gn-cl" onclick="gnClassement()">🏆 Classement du Dahira</button>`}`;
+ if(GN_EN_LIGNE===null&&typeof COMPTE!=="undefined"&&COMPTE&&COMPTE.rt)gnSonde().then(v=>{if(v===false&&/^#genie/.test(location.hash)&&!GN.Q.length)gnAccueil();});
  if(fait)gnMontreQJ(E.qj.c);}
 async function gnRepQJ(j,b){const q=gnQJ(),E=gnEtat(),bon=await gnBon(q),ok=j===bon,hier=E.qj&&E.qj.j===gnJour()-1;
  E.sj=ok?((hier&&E.qj.ok)?(E.sj||0)+1:1):0;E.qj={j:gnJour(),c:j,ok};gnSauve(E);gnMontreQJ(j);}
@@ -8833,9 +8834,14 @@ async function gnFin(){clearInterval(GN.tm);GN.fini=true;const q0=GN.Q[0],r=q0.r
  if(GN.duel)gnDuelSuivi();}
 
 /* ---------- Duel en ligne : même série de 10 questions, chacun sur son téléphone ---------- */
+/* Règles Firebase du jeu publiées ? (lecture de sa propre fiche jeuScores : refus = pas encore publiées) */
+let GN_EN_LIGNE=null;
+async function gnSonde(){if(GN_EN_LIGNE!==null)return GN_EN_LIGNE;if(typeof COMPTE==="undefined"||!COMPTE||!COMPTE.rt)return null;
+ try{await fsReq("GET","/jeuScores/"+COMPTE.uid);GN_EN_LIGNE=true;}catch(e){if(e.message==="NOT_FOUND")GN_EN_LIGNE=true;else if(/PERMISSION_DENIED/.test(e.message))GN_EN_LIGNE=false;}return GN_EN_LIGNE;}
+async function gnPret(){const v=await gnSonde();if(v===false){toast("Duels et classement : bientôt");return false;}return true;}
 const gnConnecte=()=>{if(typeof COMPTE!=="undefined"&&COMPTE&&COMPTE.rt)return true;toast("Connectez-vous à votre compte pour jouer en ligne");return false;};
 function gnDuels(f){const E=gnEtat();E.duels=E.duels||[];f(E.duels);E.duels=E.duels.slice(-10);gnSauve(E);}
-async function gnDefi(){if(!gnConnecte())return;await gnCharge();
+async function gnDefi(){if(!gnConnecte()||!await gnPret())return;await gnCharge();
  const ids=gnTirage(GN.r,GN.n,Date.now()%233280),code=String(100000+Math.floor(Math.random()*900000));
  const o={a:COMPTE.uid,an:(COMPTE.n||"Membre").slice(0,60),b:"",bn:"",r:GN.r,n:GN.n,qs:ids,ra:[],rb:[],ta:0,tb:0,etat:"attente",le:new Date().toISOString()};
  try{await fsReq("PATCH","/duels/"+code+"?currentDocument.exists=false",fsEnc(o));}catch(e){toast(msgFs(e.message));return;}
@@ -8847,7 +8853,7 @@ function gnPartage(code){const lien=SITE_URL.replace(/\/?$/,"/")+"#genie-duel-"+
   <button type="button" class="btn btn-or" onclick="gnOuvreDuel('${code}')">Commencer</button></section>`);}
 function gnCodeSaisie(){gnCadre(`<section class="lr-glass gn-bloc"><p class="gn-k">Rejoindre un duel</p><input id="gnCode" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" class="gn-in" autocomplete="off">
  <button type="button" class="btn btn-or" onclick="gnRejoindre(($('#gnCode').value||'').trim())">Rejoindre</button><button type="button" class="btn" onclick="gnQuitte()">Retour</button></section>`);}
-async function gnRejoindre(code){if(!/^\d{6}$/.test(code)){toast("Code à 6 chiffres");return;}if(!gnConnecte())return;await gnCharge();
+async function gnRejoindre(code){if(!/^\d{6}$/.test(code)){toast("Code à 6 chiffres");return;}if(!gnConnecte()||!await gnPret())return;await gnCharge();
  let d;try{d=await fsGet("/duels/"+code);}catch(e){toast(msgFs(e.message));return;}if(!d){toast("Ce duel n'existe pas");return;}
  if(d.a===COMPTE.uid||d.b===COMPTE.uid)return gnOuvreDuel(code);
  if(d.b){toast("Ce duel a déjà deux joueurs");return;}
@@ -8882,7 +8888,7 @@ const gnPtsR=(o,r)=>(o["b_"+r+"1"]||0)+2*(o["b_"+r+"2"]||0)+3*(o["b_"+r+"3"]||0)
 async function gnScoreEnvoie(){if(typeof COMPTE==="undefined"||!COMPTE||!COMPTE.rt)return;const E=gnEtat(),m=E.m||{},o={nom:(COMPTE.n||"Membre").slice(0,60),mois:m.mois||gnMois(),le:new Date().toISOString()};
  Object.keys(GN_R).forEach(r=>{[1,2,3].forEach(n=>o["b_"+r+n]=Math.min(200,m[r+n]||0));o["v_"+r]=(E.niv||{})[r]||0;});
  try{await fsSet("/jeuScores/"+COMPTE.uid,o);}catch(e){}}
-async function gnClassement(r){if(!gnConnecte())return;r=r||GN.r;gnCadre(`<p class="muted">Chargement…</p>`);let L=[];
+async function gnClassement(r){if(!gnConnecte()||!await gnPret())return;r=r||GN.r;gnCadre(`<p class="muted">Chargement…</p>`);let L=[];
  try{L=(await fsList("jeuScores")).filter(o=>o.mois===gnMois());}catch(e){gnCadre(`<section class="lr-glass gn-bloc"><p>${esc(msgFs(e.message))}</p><button class="btn" onclick="gnQuitte()">Retour</button></section>`);return;}
  L=L.map(o=>({o,p:gnPtsR(o,r)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,30);
  const mois=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(new Date());
@@ -8910,7 +8916,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .gn-in{width:100%;padding:12px;border-radius:14px;border:1px solid var(--trait);background:var(--verre);color:inherit;font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.2em}
 .gn-vs{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center}.gn-vs b{display:block;font-size:1.6rem;color:var(--or)}.gn-vs small{color:var(--doux)}
 .gn-cla{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.gn-cla li{display:grid;grid-template-columns:28px 1fr auto 44px;gap:8px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--ligne)}
-.gn-cla li.moi{color:var(--or)}.gn-cla em{font-style:normal;text-align:right;color:var(--or);font-weight:600}.gn-pt{font-size:.74rem}
+.gn-bient{margin:0;text-align:center;font-size:.85rem;color:var(--doux);padding:10px;border:1px dashed var(--trait);border-radius:16px}.gn-cla li.moi{color:var(--or)}.gn-cla em{font-style:normal;text-align:right;color:var(--or);font-weight:600}.gn-pt{font-size:.74rem}
 </style>`);
 addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInterval(GN.tm);clearInterval(GN.att);}});
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */

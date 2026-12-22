@@ -250,6 +250,7 @@ function aujourdHui(){const L=[];const auj=typeof aujUTC==="function"?aujUTC():D
  try{const j=Math.round((ZIAR.date-auj)/864e5);if(j>=0&&j<=30)L.push({t:j===0?"Grande Ziar aujourd'hui":j===1?"Grande Ziar demain":`Grande Ziar dans ${j} jours`,s:ZIAR.lieu+(j<=7?" · itinéraire du bus":""),ic:"minaret",h:j<=7?"#ziar-itineraire":"#ziar"});}catch(e){}
  try{const r=rdv();if(r&&!/ziar/i.test(r.titre||"")&&(r.quand==="Aujourd'hui"||r.quand==="Demain"||/^Dans [2-6] jours$/.test(r.quand)))L.push({t:`${r.titre||"Dahira"} · ${r.quand.toLowerCase()}`,s:[r.lieu,r.heure].filter(Boolean).join(" · "),ic:"dahira",h:"#calendrier"});}catch(e){}
  try{grandsJours().filter(x=>x.j>0&&x.j<=30&&!/Ziar/.test(x.t)).slice(0,2).forEach(x=>L.push({t:`${x.t} dans ${x.j} jours`,s:x.lieu||"",ic:"agenda",h:x.h||"#grands-jours"}));}catch(e){}
+ try{const g=JSON.parse(localStorage.getItem("djm-genie")||"{}"),jr=Math.floor(Date.now()/864e5);if(!g.qj||g.qj.j!==jr)L.push({t:"Joue au Génie en herbe",s:"La question du jour t'attend",ic:"livre",h:"#genie"});}catch(e){}
  try{duJour().filter(it=>!it.fait).slice(0,3).forEach(it=>L.push({t:titreP(it),s:"À "+hTxt(it.h)+" · Mon programme",ic:"reveil",h:"#programme"}));}catch(e){}
  return L;}
 
@@ -292,6 +293,7 @@ const FAQ=[
  [/rejoindre|adhesion|inscri|devenir membre/,"Rejoindre le Dahira","Le formulaire d'adhésion est ici.",[["Rejoindre","#rejoindre"]]],
  [/direct|live|youtube|tele/,"Le direct","Les chaînes en direct sont dans Médias.",[["En direct","#direct"]]],
  [/beuyit|vers|cherch.*xassida/,"Chercher un beuyit","Tapez un mot en français, en transcription ou en arabe.",[["Chercher un beuyit","#recherche"]]],
+ [/genie|jeu|quiz|competition|defi|duel|classement/,"Génie en herbe","Le jeu du Dahira : histoire du mouridisme, xassidas, leçons et lecture, en 3 niveaux.",[["Jouer","#genie"]]],
  [/apprendre a lire|alphabet|lettre arabe|lire l arabe/,"Apprendre à lire","Un parcours par étapes, avec un test à chaque leçon.",[["Apprendre à lire","#lire"]]],
  [/ziar|bus|itineraire|trajet|darou minam/,"La Grande Ziar","Affiches, préparation et itinéraire du bus.",[["Grande Ziar","#ziar"],["Itinéraire","#ziar-itineraire"]]],
  [/zoom|agrandir|plein ecran/,"Agrandir un texte","Écartez deux doigts sur un texte ou un PDF. Le reste de l'appli ne se zoome pas.",[]],
@@ -309,7 +311,7 @@ const SYN=[
  [/^(calendrier|programme du dahira|activites)$/,"#calendrier"],[/^(grands jours|magal|kazu rajab)$/,"#grands-jours"],[/^(parametres|reglages|taille du texte)$/,"#parametres"],[/^hors ligne$/,"#hors-ligne"],
  [/^(mes )?favoris$/,"#favoris"],[/^repetition( libre)?$/,"#rep-choix"],[/^(kurels?|kourels?|repetition des kurels)$/,"#repetition"],[/^(apprendre a lire|alphabet|lire l arabe)$/,"#lire"],[/^farata$/,"#farata"],
  [/^lecons?$/,"#lecons"],[/^(livres?|jang|teere|tazawwud|jawharu nafis)$/,"#jang"],[/^nafila$/,"#nafila"],[/^(laylatoul qadr|laylatul qadr)$/,"#laylatoul-qadr"],[/^(histoire( du dahira)?)$/,"#histoire-daara"],
- [/^mouridisme$/,"#mouridisme"],[/^(statistiques|mes stats)$/,"#statistiques"],[/^(mon )?parcours$/,"#parcours"],[/^(rejoindre|adhesion|inscription)$/,"#rejoindre"],[/^(espace )?bureau$/,"#bureau"],
+ [/^mouridisme$/,"#mouridisme"],[/^(genie en herbe|genie|le jeu|jeu|jouer)$/,"#genie"],[/^(statistiques|mes stats)$/,"#statistiques"],[/^(mon )?parcours$/,"#parcours"],[/^(rejoindre|adhesion|inscription)$/,"#rejoindre"],[/^(espace )?bureau$/,"#bureau"],
  [/^(verset du jour)$/,"#verset-du-jour"],[/^(beuyit du jour|bayit du jour)$/,"#beuyit-du-jour"],[/^(parole du jour|wax mame cheikh)$/,"#parole-du-jour"],[/^(chercher un beuyit|recherche)$/,"#recherche"]];
 const STOP=new Set("le la les l de du des d un une et en a au aux dans sur pour avec que qui quoi comment ou est ce c je j tu il elle on nous vous mon ma mes ton ta tes son sa ses leur moi me te se y s il lui page svp stp plait s merci peux peut pouvez veux voudrais aimerais faire fais dit dire parle parler sont etre avoir a t ca cela cette cet the".split(" "));
 const motsCles=t=>gN(t).split(" ").filter(w=>w.length>1&&!STOP.has(w));
