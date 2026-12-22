@@ -164,3 +164,9 @@ Mis à jour le 21/12/2026 22 h 05 (Dakar). **En pause sur demande d'Ousmane (21/
 - En ligne : nouveau rangement (Accueil 6 blocs, Plus en 3 groupes, barre du bas en verre, onglets en puces, Médias), nom unique « MaraXib Digital » seul (sans Touba Pikine sous le nom de l'appli).
 - En aperçu seulement, attend le oui d'Ousmane : nouvelle ouverture (`?intro=nouveau`, fonction `intro2`) et carte Qibla premium (`?qibla=nouveau#horaires`, fonction `carteQibla`).
 - Son d'ouverture : EN PAUSE (Ousmane, 21/12 22:47). Ne rien faire sur ce son (Android ou iPhone) avant sa demande. Info : l'APK actuelle (Capacitor 6) peut jouer un son sans toucher l'écran, pas besoin de nouvelle APK.
+
+### Idées premium (22/12, fil revue générale)
+- En ligne : « Mon espace » (page compte connectée en tuiles : parcours, présence, adiya du mois avec son état, cotisations, Coran, documents, Espace bureau ; « Réglages » à part : paramètres, code, empreinte, déconnexion).
+- En ligne : « Objectif du jour » sur l'Accueil sous le Wird (Wird Ma'houz + Xassida du jour à cocher, série de jours complets). Clé locale nouvelle : `djm-obj` (60 derniers jours gardés).
+- Hors ligne et recherche unique : déjà faits par le fil KM9a (#cherche, téléchargements).
+- Tableau du bureau : couvert par l'onglet « Résumé » de l'Espace bureau (fil Wmok). Ne pas doubler.
