@@ -1,16 +1,24 @@
 // Service worker MaraXib : hors ligne + mises à jour automatiques
 const CACHE='maraxib-v5';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json','./assets/icons/icon-192.png?v=2'])));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='maraxib-hl').map(x=>caches.delete(x)))));self.clients.claim();});
+// Seules les anciennes copies du site sont effacées : sons et mushafs téléchargés restent
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^maraxib-v\d+$/.test(x)&&x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
+// Textes (json, js, css, txt) : version en ligne d'abord (même que la page), copie locale si pas de réseau ou réseau trop lent
+const TXT=/\.(json|js|css|txt|html)$/i;
+function enLigne(r){return new Promise(ok=>{let fini=false;const t=setTimeout(()=>{if(!fini)caches.match(r).then(m=>{if(m&&!fini){fini=true;ok(m);}});},4000);
+ fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}if(!fini){fini=true;clearTimeout(t);ok(res);}})
+ .catch(()=>caches.match(r).then(m=>{if(!fini){fini=true;clearTimeout(t);ok(m||Response.error());}}));});}
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET'||!r.url.startsWith(self.location.origin))return;
   // Page : toujours la version en ligne d'abord (mises à jour immédiates), sinon copie hors ligne
-  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return res;}).catch(()=>caches.match('./index.html')));return;}
-  // Fichiers (images, textes) : copie locale d'abord, puis en ligne
+  // (cache:'no-cache' : le téléphone redemande toujours au serveur si la page a changé, sans garder une vieille copie 10 minutes)
+  if(r.mode==='navigate'){e.respondWith(fetch(r.url,{cache:'no-cache',credentials:'include'}).then(res=>res.redirected?fetch(r):res).catch(()=>fetch(r)).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));}return res;}).catch(()=>caches.match('./index.html')));return;}
+  // Images, PDF : copie locale d'abord, puis en ligne
   // Sons gardés hors ligne : répondre aussi aux demandes par morceaux (Range) des lecteurs audio
   const rg=r.headers.get('range');
   if(rg){e.respondWith(caches.match(r.url).then(async m=>{if(!m)return fetch(r);const b=await m.blob(),x=/bytes=(\d*)-(\d*)/.exec(rg)||[],t=b.size,d=x[1]?+x[1]:Math.max(0,t-(+x[2]||0)),f=x[1]&&x[2]?Math.min(+x[2],t-1):t-1;
    return new Response(b.slice(d,f+1),{status:206,headers:{'Content-Type':m.headers.get('Content-Type')||'audio/mpeg','Content-Range':'bytes '+d+'-'+f+'/'+t,'Content-Length':String(f-d+1),'Accept-Ranges':'bytes'}});}));return;}
+  if(TXT.test(new URL(r.url).pathname)){e.respondWith(enLigne(r));return;}
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&!/\.(mp4|mp3|bin)$/i.test(r.url)){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})));
 });
 // Toucher une notification : ouvrir l'application ; « as-tu prié ? » : cocher (bouton Oui) ou demander dans l'application

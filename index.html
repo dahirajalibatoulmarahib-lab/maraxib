@@ -7881,6 +7881,28 @@ function proposeInstall(force){if(!force){if(appInstallee())return;try{if(sessio
   <div class="ins-pied"><button class="btn btn-ligne" type="button" onclick="fermeInstall()">Plus tard</button><button class="btn btn-doux" type="button" onclick="fermeInstall(true)">Déjà installée</button></div></div>`;
  document.body.appendChild(m);document.body.classList.add("verrou");m.addEventListener("click",e=>{if(e.target===m)fermeInstall();});}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
+/* Mises à jour : chaque téléphone prend la nouvelle version tout seul (même appli restée ouverte en arrière-plan) */
+(function(){try{if(!("serviceWorker" in navigator)||!window.caches||location.protocol!=="https:"||/claude|claudeusercontent/.test(location.hostname))return;}catch(e){return;}
+ const IDX=location.origin+"/index.html",K="mx-maj";let occ=false,att=null;
+ const vers=h=>h?(h.get("etag")||h.get("last-modified")||""):"";
+ const joue=()=>[...document.querySelectorAll("audio,video")].some(m=>!m.paused&&!m.ended);
+ async function verif(){if(occ||navigator.onLine===false||document.visibilityState!=="visible")return;occ=true;try{
+  const c=await caches.match(IDX),cur=vers(c&&c.headers);if(!cur)return;
+  const r=await fetch(IDX,{method:"HEAD",cache:"no-store"});if(!r.ok)return;const v=vers(r.headers);if(!v||v===cur)return;
+  let g={};try{g=JSON.parse(localStorage.getItem(K)||"{}");}catch(_){}
+  if(g.v===v&&Date.now()-g.t<6e5)return; /* déjà rechargé pour cette version : le serveur n'est pas encore à jour partout */
+  try{const reg=await navigator.serviceWorker.getRegistration();if(reg)reg.update();}catch(_){}
+  att=v;if(joue())bandeau();else maj();}catch(_){}finally{occ=false;}}
+ function maj(){try{localStorage.setItem(K,JSON.stringify({v:att,t:Date.now()}));sessionStorage.setItem("mx-maj-ok","1");}catch(_){}
+  const b=document.getElementById("maj-bandeau");if(b)b.remove();toast("Nouvelle version");setTimeout(()=>location.reload(),1200);}
+ function bandeau(){if(document.getElementById("maj-bandeau"))return;const b=document.createElement("button");b.id="maj-bandeau";b.type="button";b.className="toast";
+  b.style.cssText="border:0;cursor:pointer;font-family:inherit";b.textContent="Nouvelle version · Mettre à jour";b.onclick=maj;document.body.appendChild(b);}
+ window.majVerif=verif;
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(verif,800);});
+ window.addEventListener("online",()=>setTimeout(verif,1500));
+ setTimeout(verif,5000);setInterval(verif,15*60*1000);
+ setTimeout(()=>{try{if(sessionStorage.getItem("mx-maj-ok")){sessionStorage.removeItem("mx-maj-ok");toast("✓ Application à jour");}}catch(_){}},1500);
+})();
 /* Nouveautés : présentées une fois après chaque mise à jour */
 const VERSION_APP="2026.12.18i",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas","52 PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.slice(0,6).map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
