@@ -20,8 +20,8 @@ const gN=t=>sA(t).replace(/[’'`]/g," ").replace(/[^a-z0-9\u0600-\u06ff ]+/g," 
 const nN=t=>typeof nG==="function"?nG(t):gN(t);
 const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
 const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-/* GX_ACTIF=false : guide visible seulement avec ?guide=essai (vérification avant la mise en ligne pour tous) */
-const GX_ACTIF=false;
+/* GX_ACTIF : true = guide pour tous ; false = seulement avec ?guide=essai */
+const GX_ACTIF=true;
 if(/[?&]guide=essai/.test(location.search))lsS("gx-essai",1);
 if(!GX_ACTIF&&!lsG("gx-essai",0))return;
 const icoG=(k,s)=>typeof ico==="function"?ico(k,s||20):"";
@@ -206,12 +206,13 @@ G.gxOuvre=ouvre;
 function ferme(){if(M&&M._fin)M._fin();}
 G.gxFerme=ferme;
 const C=()=>q$("#gxC");
-function vide(){const c=C();if(c)c.innerHTML="";}
-function ajoute(html){const c=C();if(!c)return;c.insertAdjacentHTML("beforeend",html);requestAnimationFrame(()=>{c.scrollTop=c.scrollHeight;});}
+function vide(){const c=C();if(c)c.innerHTML="";DER_MOI=null;}
+let DER_MOI=null;
+function ajoute(html){const c=C();if(!c)return;c.insertAdjacentHTML("beforeend",html);requestAnimationFrame(()=>{const m=DER_MOI&&DER_MOI.isConnected?DER_MOI:null;c.scrollTop=m?Math.max(0,m.offsetTop-c.offsetTop-6):c.scrollHeight;});}
 function haut(){const c=C();if(c)c.scrollTop=0;}
 let dernierDit="";
 function dit(html,ex){const txt=html.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();dernierDit=txt;ajoute(`<div class="gx-msg">${html}</div>`);if(ex)expr(ex);if(lsG("gx-voix",false))dis(txt);}
-function moi(t){ajoute(`<div class="gx-moi">${E(t)}</div>`);}
+function moi(t){const c=C();if(!c)return;c.insertAdjacentHTML("beforeend",`<div class="gx-moi">${E(t)}</div>`);DER_MOI=c.lastElementChild;ajoute("");}
 const chip=(t,act,ic,or)=>`<button type="button" class="gx-ch${or?" or":""}" onclick="${E(act)}">${ic?icoG(ic,16):""}${E(t)}</button>`;
 const ligne=(o)=>{const ic=o.ic||"droite";const attr=o.h?`href="${E(o.h)}" onclick="${E((o.clic?o.clic+";":"")+"gxFerme()")}"`:`onclick="${E(o.js)}"`;
  return `<${o.h?"a":"button type=\"button\""} class="gx-l${o.live?" live":""}" ${attr}><span class="gx-pic">${o.live?'<i class="pt-live"></i>':icoG(ic,20)}</span><span class="gx-mid"><b>${E(o.t)}</b>${o.s?`<small>${E(o.s)}</small>`:""}</span><span class="gx-fl">${icoG("droite",18)}</span></${o.h?"a":"button"}>`;};
@@ -392,7 +393,7 @@ G.gxQuiz=async()=>{const h=hAct(),m=h.match(/^lecons-(purification|priere)-(\d+)
   dit("Ouvrez une leçon, puis demandez-moi le quiz.","reflechit");ajoute(groupe("",[ligne({t:"Leçons",ic:"livre",h:"#lecons"}),ligne({t:"Farata",ic:"livre",h:"#farata"})]));return;}
  try{if(!GD)await textes();const Q=ftQuestions(m[1],+m[2]).slice(0,3);if(!Q.length)throw 0;
   QZ={Q,r:[]};M.classList.add("gx-plein");vide();dit(`Petit quiz : <b>${Q.length} questions</b> sur cette leçon.`,"montre");
-  ajoute(Q.map((x,i)=>`<div class="gx-q" id="gxq${i}"><b>${i+1}. ${E(x.q.replace(/^[^·]+· /,""))}</b>${x.ch.map((c,j)=>`<button type="button" onclick="gxRep(${i},${j},this)">${E(c)}</button>`).join("")}</div>`).join(""));haut();}
+  ajoute(Q.map((x,i)=>`<div class="gx-q" id="gxq${i}"><b>${i+1}. ${E(cap2(x.q.replace(/^[^·]+· /,"")))}</b>${x.ch.map((c,j)=>`<button type="button" onclick="gxRep(${i},${j},this)">${E(c)}</button>`).join("")}</div>`).join(""));setTimeout(haut,60);}
  catch(e){dit("Pas de quiz pour cette leçon.","reflechit");}};
 G.gxRep=(i,j,b)=>{if(!QZ||QZ.r[i]!=null)return;const x=QZ.Q[i];QZ.r[i]=j===x.ok;document.querySelectorAll(`#gxq${i} button`).forEach((y,k)=>{y.disabled=true;if(k===x.ok)y.classList.add("bon");});if(j!==x.ok)b.classList.add("faux");
  if(QZ.r.filter(v=>v!=null).length<QZ.Q.length){expr(j===x.ok?"felicite":"reflechit");return;}
@@ -507,7 +508,7 @@ function arreteBulle(){if(BU){BU.remove();BU=null;}clearTimeout(buT);}
 function bulle(t,s,act){arreteBulle();const b=q$("#btnAide");if(!b||document.querySelector(".modale,.gx-tour,#intro:not(.fin)"))return;const r=b.getBoundingClientRect();
  BU=document.createElement("div");BU.className="gx-bulle-h";BU.setAttribute("role","status");BU.innerHTML=`${E(t)}${s?`<small>${E(s)}</small>`:""}`;BU.style.top=(r.bottom+10)+"px";BU.style.right=Math.max(8,innerWidth-r.right-8)+"px";
  BU.onclick=()=>{arreteBulle();act&&act();};document.body.appendChild(BU);const ar=BU.querySelector?BU:null;if(ar){const off=innerWidth-r.right+r.width/2-14;BU.style.setProperty("--fl",off+"px");}
- b.classList.add("gx-pulse");setTimeout(()=>b.classList.remove("gx-pulse"),5600);buT=setTimeout(arreteBulle,8000);}
+ b.classList.add("gx-pulse");setTimeout(()=>b.classList.remove("gx-pulse"),5600);buT=setTimeout(arreteBulle,12000);}
 /* Présentation, une seule fois par téléphone ; la visite est proposée aux nouveaux */
 (function premier(){if(lsG("gx-hello",false))return;let essais=0;const go=()=>{if(document.querySelector("#intro:not(.fin),.modale,.cx-plein")){if(essais++<30)setTimeout(go,1500);return;}
   lsS("gx-hello",1);let V={};try{V=JSON.parse(localStorage.getItem("djm-visites")||"{}");}catch(e){}const nouveau=Object.keys(V).length<=2;
