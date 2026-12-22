@@ -6,19 +6,23 @@
              jusqu'à ce que tous y soient. Rien n'est jamais effacé de R2.
    Clés : khutbas-rafahi/<id Drive>.<ext> (khutbas de Serigne Ahmadou Rafahi, source Drive)
           podcast/<fichier>.mp3            (anciens assets/podcast du site)
-          videos/<chemin>.mp4              (anciennes vidéos de assets/) */
+          videos/<chemin>.mp4              (anciennes vidéos de assets/)
+          telegram/<auteur>/<son>.mp3      (drouss, raajas, wolofal des chaînes Telegram ; source : branche sons-telegram du dépôt) */
 import { KHUTBAS_RAF } from "./khutbas.js";
 import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
+import { SONS_TELEGRAM } from "./telegram.js";
 
 const SITE = "https://maraxibdigital.com/";
 const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4" };
 const PAR_MINUTE = 5; // par passage (toutes les 2 minutes)
+const BRANCHE_TG = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/sons-telegram/";
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 /* Liste complète : { k: clé R2, src: adresse d'origine } */
 const TOUS = [
   ...SONS_SITE.map((f) => ({ k: "podcast/" + f, src: SITE + "assets/podcast/" + f })),
   ...VIDEOS_SITE.map((f) => ({ k: "videos/" + f, src: SITE + "assets/" + f })),
   ...KHUTBAS_RAF.map(([id, ext]) => ({ k: `khutbas-rafahi/${id}.${ext}`, src: drive(id) })),
+  ...SONS_TELEGRAM.map((k) => ({ k, src: BRANCHE_TG + k })),
 ];
 const SOURCE = new Map(TOUS.map((x) => [x.k, x.src]));
 const typeDe = (k) => TYPES[k.split(".").pop()] || "audio/mpeg";
@@ -49,7 +53,7 @@ export async function lireSon(req, env, chemin) {
 
 async function dejaCopies(env) {
   const faits = new Set();
-  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/"]) {
+  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/"]) {
     let curseur;
     do {
       const l = await env.R2.list({ prefix, cursor: curseur, limit: 1000 });
@@ -65,7 +69,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length] };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length] };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
@@ -78,8 +82,16 @@ export async function copieUne(env, k) {
     const r = await fetch(src, { redirect: "follow" });
     const d = { k, statut: r.status, type: r.headers.get("content-type"), longueur: r.headers.get("content-length"), url: r.url.slice(0, 60) };
     if (!r.ok || /text\/html/.test(d.type || "")) return d;
+    const meta = { httpMetadata: { contentType: typeDe(k) } };
+    const lg = Number(r.headers.get("content-length") || 0);
+    if (lg > 0 && r.body) { // gros fichiers (sons Telegram) : copie en flux, sans tout garder en mémoire
+      const { readable, writable } = new FixedLengthStream(lg);
+      const p = r.body.pipeTo(writable);
+      await env.R2.put(k, readable, meta); await p;
+      return { ...d, copie: lg, ms: Date.now() - t0 };
+    }
     const buf = await r.arrayBuffer();
-    await env.R2.put(k, buf, { httpMetadata: { contentType: typeDe(k) } });
+    await env.R2.put(k, buf, meta);
     return { ...d, copie: buf.byteLength, ms: Date.now() - t0 };
   } catch (e) { return { k, erreur: String(e).slice(0, 200), ms: Date.now() - t0 }; }
 }
