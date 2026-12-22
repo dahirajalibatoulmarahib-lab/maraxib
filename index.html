@@ -8770,7 +8770,7 @@ PAGES.genie=()=>{const E=gnEtat(),qj=E.qj&&E.qj.j===gnJour();
  return `<div class="mono">${entete("","Jeu du Dahira","Génie en herbe","","","#dahira")}
  <div class="wrap etroit stack gn" id="gnZ"><div class="gn-ch">Chargement…</div></div></div>${pied()}`;};
 async function gnAccueil(){const z=$("#gnZ");if(!z)return;try{await gnCharge();}catch(e){z.innerHTML=`<p class="muted">Pas de connexion. Réessayez.</p>`;return;}
- const E=gnEtat(),q=gnQJ(),fait=E.qj&&E.qj.j===gnJour();
+ const E=gnEtat(),q=gnQJ(),fait=E.qj&&E.qj.j===gnJour()&&E.qj.id===q.id;
  const code=(location.hash.match(/^#genie-duel-(\d{6})$/)||[])[1];
  const enCours=(E.duels||[]).filter(d=>!d.fin).slice(-3);
  z.innerHTML=`
@@ -8786,7 +8786,7 @@ async function gnAccueil(){const z=$("#gnZ");if(!z)return;try{await gnCharge();}
  if(GN_EN_LIGNE===null&&typeof COMPTE!=="undefined"&&COMPTE&&COMPTE.rt)gnSonde().then(v=>{if(v===false&&/^#genie/.test(location.hash)&&!GN.Q.length)gnAccueil();});
  if(fait)gnMontreQJ(E.qj.c);}
 async function gnRepQJ(j,b){const q=gnQJ(),E=gnEtat(),bon=await gnBon(q),ok=j===bon,hier=E.qj&&E.qj.j===gnJour()-1;
- E.sj=ok?((hier&&E.qj.ok)?(E.sj||0)+1:1):0;E.qj={j:gnJour(),c:j,ok};gnSauve(E);gnMontreQJ(j);}
+ E.sj=ok?((hier&&E.qj.ok)?(E.sj||0)+1:1):0;E.qj={j:gnJour(),id:q.id,c:j,ok};gnSauve(E);gnMontreQJ(j);}
 async function gnMontreQJ(j){const q=gnQJ(),bon=await gnBon(q),L=document.querySelectorAll("#gnQJ button");
  L.forEach((x,m)=>{x.disabled=true;if(m===bon)x.classList.add("bon");else if(m===j)x.classList.add("faux");});
  const s=$("#gnQJs");if(s)s.textContent="Source : "+await gnSource(q,bon);}
