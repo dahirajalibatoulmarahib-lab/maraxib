@@ -2521,6 +2521,21 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .dir-band{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:calc(100% - 32px);width:fit-content;padding:7px 14px;border-radius:999px;background:rgba(6,57,61,.92);border:1px solid rgba(255,59,48,.5);color:#F5F8F6;text-decoration:none;font-size:.84rem;position:relative;z-index:5}
 .dir-band b{color:#FF6B60;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .dir-band span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.da{margin:14px 0 4px;display:flex;flex-direction:column;gap:8px}
+.da-tete{display:flex;align-items:center;justify-content:space-between}
+.da-tete b{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;color:var(--or)}
+.da-tete a{font-size:.78rem;color:var(--doux);text-decoration:none}
+.da-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.da-r::-webkit-scrollbar{display:none}
+.da-c{flex:0 0 42%;max-width:180px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:14px;border:1px solid rgba(243,210,122,.25);background:linear-gradient(145deg,var(--v1,#0B4A45),var(--v2,#06393D));color:#F5F8F6;text-align:left;cursor:pointer}
+.da-c.da-live{border-color:rgba(255,59,48,.55)}
+.da-img{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05)}
+.da-img img{width:100%;height:100%;object-fit:cover}
+.da-lv{position:absolute;top:6px;left:6px;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:700 .62rem var(--f-ui);letter-spacing:.06em}
+.da-pl{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#06393D}
+.da-n{display:flex;align-items:center;gap:6px;min-width:0}
+.da-n .dir-av{width:22px;height:22px;box-shadow:0 0 0 1.5px var(--or);font-size:.6rem}
+.da-n b{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <style id="design-2027">
@@ -4949,7 +4964,20 @@ function zoneDirect(d){
   <div id="dj-${c.h}">${c.live?`<button type="button" class="dir-pv" onclick="joueYT('${c.h}','${c.live.id}',${c.embed})" aria-label="Regarder le direct"><img src="https://i.ytimg.com/vi/${c.live.id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",28)}</span></button>`:""}</div>
   ${c.v.length?stripYT(c):`<a class="dir-ouvre" href="https://www.youtube.com/@${c.h}" target="_blank" rel="noopener">${ytLogo(12)} Ouvrir la chaîne</a>`}
  </section>`).join("");}
-async function majDirect(){const d=await chargeDirect();const z=$("#dirZone");if(z&&location.hash==="#direct")z.innerHTML=zoneDirect(d);}
+let DIR_AUTO=null;
+async function majDirect(){const d=await chargeDirect();const z=$("#dirZone");if(!z||location.hash!=="#direct")return;z.innerHTML=zoneDirect(d);
+ if(DIR_AUTO){const c=chainesDirect(d).find(x=>x.h===DIR_AUTO);DIR_AUTO=null;const id=c&&(c.live?c.live.id:(c.v[0]&&c.v[0].id));if(id)joueYT(c.h,id,c.embed);}}
+function ouvreDirect(h){DIR_AUTO=h;location.hash="#direct";}
+/* Accueil : rangée des chaînes en direct (toujours visible), à faire glisser */
+const carteDirAcc=c=>{const id=c.live?c.live.id:(c.v[0]&&c.v[0].id);return `<button type="button" class="da-c${c.live?" da-live":""}" onclick="ouvreDirect('${c.h}')" aria-label="${esc(c.nom)}${c.live?" en direct":""}">
+ <span class="da-img">${id?`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`:""}${c.live?`<span class="da-lv"><i class="pt-live"></i>LIVE</span>`:""}<span class="da-pl">${ico("play",16)}</span></span>
+ <span class="da-n">${avDirect(c)}<b>${esc(c.nom.replace(/ International - HD$/,""))}</b></span></button>`;};
+const rangeeDirAcc=d=>`<span class="da-tete"><b>${ico("direct",16)} En direct</b><a href="#direct">Tout voir</a></span><div class="da-r">${chainesDirect(d).map(carteDirAcc).join("")}</div>`;
+async function rangeeDirect(){
+ const pose=d=>{if((location.hash||"#accueil")!=="#accueil")return;let z=$("#dirAcc");
+  if(!z){const ref=$("#app .wm-une")||$("#app .wrap");if(!ref)return;ref.insertAdjacentHTML(ref.classList.contains("wm-une")?"afterend":"afterbegin",`<section id="dirAcc" class="da"></section>`);z=$("#dirAcc");}
+  z.innerHTML=rangeeDirAcc(d);};
+ pose(YTD);const d=await chargeDirect();pose(d);}
 PAGES.direct=()=>{setTimeout(majDirect,0);return `${entete("t-mos","Médias","En direct","","","#medias")}<div class="wrap stack" id="dirZone" style="gap:14px">${zoneDirect(YTD)}</div>${pied()}`;};
 async function bandeauDirect(){const d=await chargeDirect(),c=d&&chainesDirect(d).find(x=>x.live);
  const h=(location.hash||"#accueil").slice(1);if(!c||(h&&h!=="accueil")||$("#bandDirect"))return;
@@ -7325,7 +7353,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  if(page==="accueil")bandeauDirect();else if(page==="medias"&&h==="medias")pointDirect();
+  if(page==="accueil")rangeeDirect();else if(page==="medias"&&h==="medias")pointDirect();
   const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
