@@ -141,7 +141,7 @@ export function texteMaintenant(semaines, maintenant) {
     const ks = min - debutSuivi(sem, p);
     if (ks >= 0 && ks <= ETALEMENT + 2) {
       const fin = finPriere(semaines, jourDe(maintenant), p);
-      return { type: "suivi", p, d: new Date(maintenant).toISOString().slice(0, 10), titre: "🕌 " + p + " : as-tu prié ?", corps: "Touche pour cocher ✅ · fin à " + hm(fin) };
+      return { type: "suivi", p, d: new Date(maintenant).toISOString().slice(0, 10), titre: "🕌 Mara · " + p + " : as-tu prié ?", corps: "Touche pour cocher ✅ · fin à " + hm(fin) };
     }
   }
   for (const [p, h] of sem.liste) {

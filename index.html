@@ -7004,7 +7004,7 @@ PAGES.boite=()=>{const L=BX.L.filter(x=>BXF==="tout"||(BXF==="dahira"?x.c==="dah
  </div>${pied()}`;};
 const carteBoite=()=>`<div class="card stack" style="gap:12px"><span class="eyebrow">Boîte de notifications</span>${Object.entries(BX_CAT).map(([k,[t,i]])=>`<div class="prog-item" style="align-items:center"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b></span><button class="bascule" aria-pressed="${NT.boite[k]!==false}" aria-label="${t}" onclick="NT.boite.${k}=!(NT.boite.${k}!==false);sauveNT();ici()"></button></div>`).join("")}</div>`;
 /* Rappels choisis : Wird (chaque jour) et Kourel (jours choisis), à l'heure que chacun règle */
-const RAPP_T={wird:["📿 Wird","C'est l'heure de votre wird"],kurel:["🎙 Kourel","C'est l'heure de la répétition du kourel"]};
+const RAPP_T={wird:["📿 Mara · Wird","C'est l'heure de ton Wird"],kurel:["🎙 Kourel","C'est l'heure de la répétition du kourel"]};
 const masqueJ=L=>L.reduce((m,d)=>m|(1<<d),0);
 function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);
  PR.items.filter(it=>it.actif&&it.jours.length).slice(0,10).forEach(it=>o.push(["p",minutes(it.h),masqueJ(it.jours)]));return o;}
@@ -7828,8 +7828,8 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   try{await L.createChannel({id:"suivi",name:"Suivi des prières",description:"As-tu prié ?",importance:4,visibility:1,vibration:true});}catch(e){}
   try{await L.registerActionTypes({types:[{id:"PRIERE",actions:[{id:"oui",title:"✅ Oui, j'ai prié"},{id:"non",title:"⏳ Pas encore"}]}]});}catch(e){}
   if(NT.prieres.on){const S=lireSuivi();for(let j=0;j<7;j++){const t=a0+j*864e5,d=cleJour(t);SUIVI_P.forEach(p=>{if((S.j[d]||{})[p])return;const w=spFen(t,p),a1=w.deb+10*6e4,a2=w.fin-20*6e4,x={actionTypeId:"PRIERE",extra:{p,d},channelId:"suivi",...ic};
-   if(a1>now+3e4&&a1<w.fin-5*6e4)liste2.push({id:idSuivi(t,p,2000),title:"🕌 "+p+" : as-tu prié ?",body:"Touche ✅ Oui si c'est fait · reste "+spDuree((w.fin-a1)/6e4),...x,schedule:{at:new Date(a1),allowWhileIdle:true}});
-   if(a2>a1+10*6e4&&a2>now+3e4)liste2.push({id:idSuivi(t,p,3000),title:"⏳ "+p+" : plus que 20 min",body:"As-tu prié ? Touche ✅ Oui si c'est fait",...x,schedule:{at:new Date(a2),allowWhileIdle:true}});});}}
+   if(a1>now+3e4&&a1<w.fin-5*6e4)liste2.push({id:idSuivi(t,p,2000),title:"🕌 Mara · "+p+" : as-tu prié ?",body:"Touche ✅ Oui si c'est fait · reste "+spDuree((w.fin-a1)/6e4),...x,schedule:{at:new Date(a1),allowWhileIdle:true}});
+   if(a2>a1+10*6e4&&a2>now+3e4)liste2.push({id:idSuivi(t,p,3000),title:"⏳ Mara · "+p+" : plus que 20 min",body:"As-tu prié ? Touche ✅ Oui si c'est fait",...x,schedule:{at:new Date(a2),allowWhileIdle:true}});});}}
   if(liste2.length)await L.schedule({notifications:liste2});
   if(demande)toast(NT.prieres.on?(AD?"🕌 L'Adhan sonnera à l'heure de chaque prière choisie":"L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie"):"Appel à la prière désactivé");
   /* beuyit, verset et hadith du jour pour les 7 prochains jours */
@@ -7840,7 +7840,7 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
    if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}
    if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}
   PR.items.filter(it=>it.actif).slice(0,40).forEach((it,ix)=>{for(let j=0;j<7;j++){const t=a0+j*864e5;if(!it.jours.includes(new Date(t).getUTCDay()))continue;const [H,M]=it.h.split(":").map(Number),at=t+(H*60+M)*6e4;
-   if(at>now+3e4)jr.push({id:8000+ix*10+j,title:"⏰ "+titreP(it),body:"C'est l'heure",channelId:"rappels",...ic,extra:{lien:"#programme"},schedule:{at:new Date(at),allowWhileIdle:true}});}});
+   if(at>now+3e4)jr.push({id:8000+ix*10+j,title:"⏰ Mara · "+titreP(it),body:"C'est l'heure",channelId:"rappels",...ic,extra:{lien:"#programme"},schedule:{at:new Date(at),allowWhileIdle:true}});}});
   if(jr.length)await L.schedule({notifications:jr});
   if(COMPTE||AD.nom){const ra=[],n0=new Date();for(let k=0;k<2;k++){const y=n0.getUTCFullYear(),m=n0.getUTCMonth()+k,d=new Date(Date.UTC(y,m,1)),cle=moisCle(d.getUTCFullYear(),d.getUTCMonth());if(AD[cle])continue;
     const fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();[25,fin].forEach((j,i)=>{const at=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),j,19,0);if(at>now+3e4)ra.push({id:idRappelAd(cle,i),title:"Adiya de "+moisTxt(cle),body:ADIYA.montant+" à envoyer à "+ADIYA.nom+" (Wave ou Orange Money)",channelId:"rappels",...ic,extra:{lien:"#adiya"},schedule:{at:new Date(at),allowWhileIdle:true}});});}

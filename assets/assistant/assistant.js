@@ -9,7 +9,7 @@
    Le nom n'est pas encore choisi : changer GX_NOM ci-dessous. Clés locales : gx-* (jamais djm-*). */
 (function(){
 "use strict";
-const GX_NOM="Guide";
+const GX_NOM="Mara";
 const GX_V="1";
 const IMG={v:"assets/assistant/g-visage.webp?v="+GX_V,m:"assets/assistant/g-montre.webp?v="+GX_V,b:"assets/assistant/g-buste.webp?v="+GX_V};
 const G=window;
@@ -151,7 +151,7 @@ function expr(e,el){const av=el||q$("#gxM .gx-av");if(!av)return;av.classList.re
 
 /* ---------- Bouton de l'en-tête ---------- */
 function prepareBouton(){const b=q$("#btnAide");if(!b||b.classList.contains("gx-btn"))return;
- b.classList.add("gx-btn");b.hidden=false;b.removeAttribute("hidden");try{Object.defineProperty(b,"hidden",{configurable:true,get:()=>false,set(){}});}catch(e){}b.setAttribute("aria-label",GX_NOM+" : votre guide");b.onclick=e=>{e.preventDefault();ouvre();};}
+ b.classList.add("gx-btn");b.hidden=false;b.removeAttribute("hidden");try{Object.defineProperty(b,"hidden",{configurable:true,get:()=>false,set(){}});}catch(e){}b.setAttribute("aria-label",GX_NOM+", ton guide");b.onclick=e=>{e.preventDefault();ouvre();};}
 G.majAide=function(){const b=q$("#btnAide");if(b){prepareBouton();b.hidden=false;}};
 prepareBouton();
 
@@ -178,11 +178,11 @@ function ouvre(texte){if(M){if(texte)traite(texte);return;}arreteBulle();
  const v=document.body.classList.contains("verrou");
  M=document.createElement("div");M.className="modale gx-m";M.id="gxM";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label",GX_NOM);
  M.innerHTML=`<div class="gx-b"><button type="button" class="gx-poig" aria-label="Fermer" data-fermer2></button>
-  <div class="gx-tete">${avatar()}<span class="gx-id"><b>${E(GX_NOM)}</b><small>Votre guide MaraXib</small></span>
+  <div class="gx-tete">${avatar()}<span class="gx-id"><b>${E(GX_NOM)}</b><small>Ton guide MaraXib</small></span>
    ${PEUT_DIRE?`<button type="button" class="gx-ib" id="gxVoix" aria-pressed="${!!lsG("gx-voix",false)}" aria-label="Lire mes réponses à voix haute">${icoG("son",18)}</button>`:""}
    <button type="button" class="gx-ib" data-fermer aria-label="Fermer">✕</button></div>
   <div class="gx-corps" id="gxC" aria-live="polite"></div>
-  <form class="gx-saisie" id="gxF"><label>${icoG("loupe",18)}<input id="gxQ" type="text" enterkeyhint="send" autocomplete="off" placeholder="Demandez : Wird, leçon ablutions…" aria-label="Votre demande au guide"></label>
+  <form class="gx-saisie" id="gxF"><label>${icoG("loupe",18)}<input id="gxQ" type="text" enterkeyhint="send" autocomplete="off" placeholder="Demande : Wird, leçon ablutions, julli…" aria-label="Ta demande à Mara"></label>
    ${PEUT_ECOUTER?`<button type="button" class="gx-mic" id="gxMic" aria-label="Parler au guide">${icoG("micro",20)}</button>`:""}
    <button type="submit" class="gx-env" aria-label="Envoyer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>`;
  document.body.appendChild(M);document.body.classList.add("verrou");
@@ -227,9 +227,9 @@ function ecoute(){const Cl=window.SpeechRecognition||window.webkitSpeechRecognit
  taisToi();
  try{const r=new Cl();RECO=r;r.lang="fr-FR";r.interimResults=true;r.maxAlternatives=1;let fin="";
   r.onresult=ev=>{let t="";for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;fin=t;const i=q$("#gxQ");if(i)i.value=t;};
-  r.onerror=ev=>{const c=ev&&ev.error;if(c==="not-allowed"||c==="service-not-allowed")dit("Le micro n'est pas autorisé. Écrivez-moi, ou autorisez le micro dans les réglages du téléphone.","reflechit");else if(c==="network")dit("La voix demande internet. Écrivez-moi, ça marche sans internet.","reflechit");};
+  r.onerror=ev=>{const c=ev&&ev.error;if(c==="not-allowed"||c==="service-not-allowed")dit("Le micro n'est pas autorisé. Écris-moi, ou autorise le micro dans les réglages du téléphone.","reflechit");else if(c==="network")dit("La voix demande internet. Écris-moi : ça marche sans internet.","reflechit");};
   r.onend=()=>{RECO=null;if(mb)mb.classList.remove("ecoute");const av=q$("#gxM .gx-av");if(av&&av.dataset.ex==="ecoute")expr("");const i=q$("#gxQ");if(fin.trim()){if(i)i.value="";traite(fin.trim());}};
-  r.start();if(mb)mb.classList.add("ecoute");expr("ecoute");}catch(e){RECO=null;dit("Le micro n'est pas disponible ici. Écrivez-moi.","reflechit");}}
+  r.start();if(mb)mb.classList.add("ecoute");expr("ecoute");}catch(e){RECO=null;dit("Le micro n'est pas disponible ici. Écris-moi.","reflechit");}}
 function voixFr(){try{const V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));return V.find(v=>/fr-FR/i.test(v.lang))||V[0]||null;}catch(e){return null;}}
 let DIS=false;
 function dis(t){if(!PEUT_DIRE||!t)return;try{speechSynthesis.cancel();const P=t.match(/[^.!?;:]+[.!?;:]*/g)||[t],vx=voixFr();let i=0;DIS=true;const av=q$("#gxM .gx-av");
@@ -241,7 +241,7 @@ function taisToi(){DIS=false;try{if(PEUT_DIRE)speechSynthesis.cancel();}catch(e)
 const hTxt=h=>typeof hFr==="function"?hFr(h):h;
 function moment(){const L=[];const now=new Date(),m=now.getUTCHours()*60+now.getUTCMinutes();
  try{const p=prochaine();if(p&&p.reste<=30)L.push({k:"priere",t:`${p.n} à ${hTxt(p.h)}`,s:resteTxt(p.reste),ic:"horloge",h:"#horaires"});}catch(e){}
- try{const w=NT&&NT.wird;if(w&&w.on){const d=m-minutes(w.h);if(d>=-15&&d<=60)L.push({k:"wird",t:"L'heure de votre Wird",s:"Wird Ma'houz",ic:"wirdm",h:"#wird-mahfouz"});}
+ try{const w=NT&&NT.wird;if(w&&w.on){const d=m-minutes(w.h);if(d>=-15&&d<=60)L.push({k:"wird",t:"L'heure de ton Wird",s:"Wird Ma'houz",ic:"wirdm",h:"#wird-mahfouz"});}
   else if((m>=240&&m<600)||(m>=1050&&m<1290))L.push({k:"wird",t:"Wird Ma'houz",s:m<600?"Le Wird du matin":"Le Wird du soir",ic:"wirdm",h:"#wird-mahfouz"});}catch(e){}
  return L;}
 async function lives(){try{if(typeof chargeDirect!=="function")return [];const d=await chargeDirect();if(!d)return [];return chainesDirect(d).filter(c=>c.live).map(c=>({t:c.nom.replace(/ International - HD$/,""),s:c.live.titre||"En direct",live:1,js:`gxFerme();regardeLive('${c.h}')`}));}catch(e){return [];}}
@@ -258,13 +258,15 @@ function aujourdHui(){const L=[];const auj=typeof aujUTC==="function"?aujUTC():D
 const PREMIERE=!lsG("gx-vu",false);
 function accueilGuide(){vide();const h=hAct(),pr=(()=>{try{return prenomA();}catch(e){return "";}})();
  const tH=new Date().getUTCHours(),sal=tH<12?"Bonjour":tH<18?"Bon après-midi":"Bonsoir";
- dit(`As-salâmu ʿalaykum${pr?" "+E(pr):""} ! ${PREMIERE?`Je suis votre ${E(GX_NOM.toLowerCase())}. `:""}Écrivez ou dites ce que vous cherchez.`,"salue");lsS("gx-vu",true);
+ dit(`As-salâmu ʿalaykum${pr?" "+E(pr):""} ! ${PREMIERE?`Je suis ${E(GX_NOM)}, ton guide. `:""}Écris ou dis-moi ce que tu cherches.`,"salue");lsS("gx-vu",true);
  const ch=[];
  const mo=moment();mo.forEach(x=>ch.push(`<a class="gx-ch or" href="${x.h}" onclick="gxFerme()">${icoG(x.ic,16)}${E(x.t)}</a>`));
  if(typeof aideDe==="function"&&aideDe(h))ch.push(chip("Aide de cette page","gxAidePage()","info",!mo.length));
  if(/^lecons-(purification|priere)-\d+$/.test(h))ch.push(chip("Petit quiz","gxQuiz()","check",1));
  if(aReprendre().length)ch.push(chipQ("Reprendre","play"));
  ch.push(chipQ("Aujourd'hui","agenda"));
+ ch.push(chip("Ma semaine","gxSemaine()","stats"));
+ if(/^xassida-/.test(h))ch.unshift(chip("Expliquer ce beuyit","gxExplique(0)","livre",1),chip("Mémoriser","gxMemo(0)","repetition"));
  ch.push(chip("Visite guidée","gxVisite()","oeil"));
  if(PEUT_DIRE&&document.querySelector("#app .gd-pts,#app .ft-carte,#app .bk-txt,#app .zc-intro"))ch.push(chipQ("Lis la page","son","Lire la page"));
  ajoute(`<div class="gx-chips">${ch.join("")}</div>`);
@@ -273,31 +275,31 @@ function accueilGuide(){vide();const h=hAct(),pr=(()=>{try{return prenomA();}cat
  setTimeout(()=>{const i=q$("#gxQ");if(i&&matchMedia("(pointer:fine)").matches)i.focus();},350);}
 
 /* ---------- Aide de la page ---------- */
-G.gxAidePage=()=>{const a=typeof aideDe==="function"&&aideDe(hAct());if(!a){dit("Pas d'aide particulière ici. Posez-moi votre question.");return;}
+G.gxAidePage=()=>{const a=typeof aideDe==="function"&&aideDe(hAct());if(!a){dit("Pas d'aide particulière ici. Pose-moi ta question.");return;}
  moi("Aide de cette page");dit(`<b>${a[1]}</b>`,"montre");
  ajoute(`<div class="gx-g">${a[2]().map(([t,d])=>`<div class="gx-pas"><b style="font-size:.9rem">${t}</b><p>${d}</p></div>`).join("")}</div>`);};
 
 /* ---------- Questions sur l'usage de l'appli ---------- */
 const FAQ=[
- [/rappel|programm|reveil|alarme|notif.*(wird|zikr)/,"Programmer un rappel","Dites-moi par exemple « programme mon Wird à 6 h ». Pour le reste : Mon programme.",[["Mon programme","#programme"],["Mes rappels","#notifications"]]],
+ [/rappel|programm|reveil|alarme|notif.*(wird|zikr)/,"Programmer un rappel","Dis-moi par exemple « programme mon Wird à 6 h ». Pour le reste : Mon programme.",[["Mon programme","#programme"],["Mes rappels","#notifications"]]],
  [/podcast|wolof|tazawoudou|choubane|nahjou/,"Écouter un podcast","Les podcasts sont dans Médias, en premier.",[["Podcasts","#podcast"]]],
  [/heure.*priere|horaire|qibla|adhan|appel a la priere/,"Heures de prière","La carte de l'Accueil donne la prochaine prière. Tous les horaires et la Qibla sont ici.",[["Heures de prière","#horaires"],["Adhan","#adhan"]]],
  [/iphone|ipad|apple/,"Sur iPhone","Un guide pas à pas montre comment installer et autoriser les notifications.",[["Guide iPhone","#guide-iphone"]]],
  [/taille|police|ecrit.*(petit|gros)|fond|affichage|reglage/,"Taille du texte et fond","Tout se règle dans Paramètres.",[["Paramètres","#parametres"]]],
- [/hors ligne|sans internet|sans connexion|telecharg/,"Sans internet","Gardez xassidas, Coran et sons sur le téléphone depuis Hors ligne.",[["Hors ligne","#hors-ligne"]]],
+ [/hors ligne|sans internet|sans connexion|telecharg/,"Sans internet","Garde xassidas, Coran et sons sur le téléphone depuis Hors ligne.",[["Hors ligne","#hors-ligne"]]],
  [/compte|connexion|connecter|mot de passe|carte de membre|empreinte|face id/,"Mon compte","Connexion, carte de membre et code personnel sont dans Mon compte.",[["Mon compte","#compte"]]],
- [/adiya|cotis|payer|wave|orange money/,"Adiya","Le montant, le responsable et vos adiyas reçus sont ici.",[["Adiya","#adiya"]]],
+ [/adiya|cotis|payer|wave|orange money/,"Adiya","Le montant, le responsable et tes adiyas reçus sont ici.",[["Adiya","#adiya"]]],
  [/repet|kurel|kourel|apprendre une xassida/,"Répéter une xassida","Répétition libre : choisissez le PDF, puis répétez avec le son.",[["Répétition libre","#rep-choix"],["Kurels","#repetition"]]],
- [/favori|etoile|garder un beuyit|enregistrer un verset/,"Favoris","Touchez l'étoile d'un beuyit ou d'un verset : il va dans Mes favoris.",[["Mes favoris","#favoris"]]],
+ [/favori|etoile|garder un beuyit|enregistrer un verset/,"Favoris","Touche l'étoile d'un beuyit ou d'un verset : il va dans Mes favoris.",[["Mes favoris","#favoris"]]],
  [/install|application android|apk|ecran d accueil/,"Installer l'application","Le bouton « Installer l'application » est en bas de chaque page.",[["Installer","js:gxFerme();proposeInstall(true)"]]],
  [/rejoindre|adhesion|inscri|devenir membre/,"Rejoindre le Dahira","Le formulaire d'adhésion est ici.",[["Rejoindre","#rejoindre"]]],
  [/direct|live|youtube|tele/,"Le direct","Les chaînes en direct sont dans Médias.",[["En direct","#direct"]]],
- [/beuyit|vers|cherch.*xassida/,"Chercher un beuyit","Tapez un mot en français, en transcription ou en arabe.",[["Chercher un beuyit","#recherche"]]],
- [/genie|jeu|quiz|competition|defi|duel|classement/,"Génie en herbe","Le jeu du Dahira : histoire du mouridisme, xassidas, leçons et lecture, en 3 niveaux.",[["Jouer","#genie"]]],
+ [/beuyit|vers|cherch.*xassida/,"Chercher un beuyit","Tape un mot en français, en transcription ou en arabe.",[["Chercher un beuyit","#recherche"]]],
+ [/genie|jeu|competition|defi|duel|classement/,"Génie en herbe","Le jeu du Dahira : histoire du mouridisme, xassidas, leçons et lecture, en 3 niveaux.",[["Jouer","#genie"]]],
  [/apprendre a lire|alphabet|lettre arabe|lire l arabe/,"Apprendre à lire","Un parcours par étapes, avec un test à chaque leçon.",[["Apprendre à lire","#lire"]]],
  [/ziar|bus|itineraire|trajet|darou minam/,"La Grande Ziar","Affiches, préparation et itinéraire du bus.",[["Grande Ziar","#ziar"],["Itinéraire","#ziar-itineraire"]]],
- [/zoom|agrandir|plein ecran/,"Agrandir un texte","Écartez deux doigts sur un texte ou un PDF. Le reste de l'appli ne se zoome pas.",[]],
- [/statist|progres|parcours/,"Mes progrès","Vos statistiques et votre parcours sont ici.",[["Mes statistiques","#statistiques"],["Mon parcours","#parcours"]]]
+ [/zoom|agrandir|plein ecran/,"Agrandir un texte","Écarte deux doigts sur un texte ou un PDF. Le reste de l'appli ne se zoome pas.",[]],
+ [/statist|progres|parcours/,"Mes progrès","Tes statistiques et ton parcours sont ici.",[["Mes statistiques","#statistiques"],["Mon parcours","#parcours"]]]
 ];
 function faq(t){const n=gN(t);return FAQ.filter(f=>f[0].test(n));}
 const ligneFaq=f=>`<div class="gx-pas"><b style="font-size:.92rem">${E(f[1])}</b><p>${E(f[2])}</p>${f[3].length?`<div class="gx-chips">${f[3].map(([l,h])=>/^js:/.test(h)?chip(l,h.slice(3),"droite",1):`<a class="gx-ch or" href="${h}" onclick="gxFerme()">${E(l)}</a>`).join("")}</div>`:""}</div>`;
@@ -363,7 +365,7 @@ async function joue(rest){const t=sansArt(gN(rest));
  try{let b=null,bs=0;Object.keys(LISTES).forEach(k=>{const o=LISTES[k];if(!o||/^rm_/.test(k)||/^qr/.test(k))return;const d=dice(nN(o.titre),nN(t));if(d>bs){bs=d;b={k,i:(posLues(k).der||0)};}(o.pistes||[]).forEach((p,i)=>{const d2=dice(nN(p.t),nN(t));if(d2>bs&&!/^partie \d/.test(nN(p.t))){bs=d2;b={k,i};}});});
   if(b&&bs>=.62){const o=LISTES[b.k];dit(`Je lance <b>${E(o.titre)}</b> · ${E(o.pistes[b.i].t)}.`,"felicite");setTimeout(()=>gxJoue(b.k,b.i),650);return;}}catch(e){}
  const R=await correspondances(t);const s=R.filter(x=>x.s>=.6);if(s.length){aller(s[0].it.h,`Je n'ai pas de son pour « ${E(rest)} ». J'ouvre <b>${E(s[0].it.t)}</b>.`);return;}
- dit(`Je ne trouve pas de son pour « ${E(rest)} ». Essayez le nom exact, ou ouvrez Écouter.`,"reflechit");ajoute(groupe("",[ligne({t:"Xassidas · Écouter",ic:"casque",h:"#ecouter-xassidas"}),ligne({t:"Podcasts",ic:"casque",h:"#podcast"})]));}
+ dit(`Je ne trouve pas de son pour « ${E(rest)} ». Essaie le nom exact, ou ouvre Écouter.`,"reflechit");ajoute(groupe("",[ligne({t:"Xassidas · Écouter",ic:"casque",h:"#ecouter-xassidas"}),ligne({t:"Podcasts",ic:"casque",h:"#podcast"})]));}
 function heure(t){if(/\bmidi\b/.test(t))return "12:00";const m=t.match(/(\d{1,2})\s*(?:h|heures?|:)\s*(\d{2})?/)||t.match(/\ba (\d{1,2})\b/);if(!m)return "";let H=+m[1],Mi=m[2]?+m[2]:0;if(/\b(et demie)\b/.test(t))Mi=30;if(/\bet quart\b/.test(t))Mi=15;
  if(H<12&&/(soir|apres midi|nuit)/.test(t)&&!/(minuit)/.test(t))H+=12;if(H>23||Mi>59)return "";return String(H).padStart(2,"0")+":"+String(Mi).padStart(2,"0");}
 let ANNULE=null;
@@ -376,11 +378,11 @@ function programme(t){const h=heure(t);if(!h){aller("#programme","Je n'ai pas co
  const it={id:"r"+Date.now(),h,d:30,jours:[0,1,2,3,4,5,6],note:"",actif:true};let nom="";
  const s=/sourate/.test(t)?trouveSourate(t.replace(/^.*sourate /,"").replace(/\s*(a|à)?\s*\d.*$/,"")):0;
  if(s){it.type=/apprend|memoris/.test(t)?"apprendre":"coran";it.sourate=s;nom=titreP(it);}
- else if(/\b(coran|quran)\b/.test(t)){it.type="coran";it.sourate=1;aller("#programme",`Choisissez la sourate dans Mon programme.`);return;}
+ else if(/\b(coran|quran)\b/.test(t)){it.type="coran";it.sourate=1;aller("#programme",`Choisis la sourate dans Mon programme.`);return;}
  else if(/xassida|khassida|qasida/.test(t)){const nm=gN(t).replace(/^.*(xassida|khassida|qasida)\s*/,"").replace(/\s*(a|à|chaque|tous|ce soir|le soir|le matin).*$/,"").trim();let b="",bs=0;
    try{XAS_CHOIX().forEach(x=>{const d=dice(nN(x),nN(nm));if(d>bs){bs=d;b=x;}});}catch(e){}
-   if(!b||bs<.6){aller("#programme","Choisissez la xassida dans Mon programme.");return;}it.type="xassida";it.xassida=b;nom=titreP(it);}
- else{aller("#programme",`Choisissez quoi programmer à ${hTxt(h)} dans Mon programme.`);return;}
+   if(!b||bs<.6){aller("#programme","Choisis la xassida dans Mon programme.");return;}it.type="xassida";it.xassida=b;nom=titreP(it);}
+ else{aller("#programme",`Choisis quoi programmer à ${hTxt(h)} dans Mon programme.`);return;}
  PR.items.push(it);sauveP();replanifie();ANNULE=()=>{PR.items=PR.items.filter(x=>x.id!==it.id);sauveP();replanifie();};
  dit(`C'est fait : <b>${E(nom)}</b> chaque jour à <b>${hTxt(h)}</b>.`,"felicite");
  ajoute(`<div class="gx-ok">${icoG("check",20)}<b>${E(nom)} · ${hTxt(h)}</b><button type="button" onclick="gxAnnule()">Annuler</button></div>`);ajoute(groupe("",[ligne({t:"Mon programme",ic:"reveil",h:"#programme"})]));}
@@ -392,14 +394,14 @@ function aller(h,msg){if(msg)dit(msg,"montre");setTimeout(()=>{ferme();if(locati
 let QZ=null;
 G.gxQuiz=async()=>{const h=hAct(),m=h.match(/^lecons-(purification|priere)-(\d+)$/);
  if(!m){const f=h.match(/^farata-([a-z]+)-(\d+)$/);if(f){aller(`#farata-${f[1]}-${f[2]}-test`,"Le test de cette leçon est prêt.");return;}const l=h.match(/^lire-(\d+-\d+)$/);if(l){aller(`#lire-${l[1]}-test`,"Le test de cette leçon est prêt.");return;}
-  dit("Ouvrez une leçon, puis demandez-moi le quiz.","reflechit");ajoute(groupe("",[ligne({t:"Leçons",ic:"livre",h:"#lecons"}),ligne({t:"Farata",ic:"livre",h:"#farata"})]));return;}
+  dit("Ouvre une leçon, puis demande-moi le quiz.","reflechit");ajoute(groupe("",[ligne({t:"Leçons",ic:"livre",h:"#lecons"}),ligne({t:"Farata",ic:"livre",h:"#farata"})]));return;}
  try{if(!GD)await textes();const Q=ftQuestions(m[1],+m[2]).slice(0,3);if(!Q.length)throw 0;
   QZ={Q,r:[]};M.classList.add("gx-plein");vide();dit(`Petit quiz : <b>${Q.length} questions</b> sur cette leçon.`,"montre");
   ajoute(Q.map((x,i)=>`<div class="gx-q" id="gxq${i}"><b>${i+1}. ${E(cap2(x.q.replace(/^[^·]+· /,"")))}</b>${x.ch.map((c,j)=>`<button type="button" onclick="gxRep(${i},${j},this)">${E(c)}</button>`).join("")}</div>`).join(""));setTimeout(haut,60);}
  catch(e){dit("Pas de quiz pour cette leçon.","reflechit");}};
 G.gxRep=(i,j,b)=>{if(!QZ||QZ.r[i]!=null)return;const x=QZ.Q[i];QZ.r[i]=j===x.ok;document.querySelectorAll(`#gxq${i} button`).forEach((y,k)=>{y.disabled=true;if(k===x.ok)y.classList.add("bon");});if(j!==x.ok)b.classList.add("faux");
  if(QZ.r.filter(v=>v!=null).length<QZ.Q.length){expr(j===x.ok?"felicite":"reflechit");return;}
- const nb=QZ.r.filter(Boolean).length,N=QZ.Q.length;dit(nb===N?`<b>${nb} / ${N}</b> · Bravo, tout est juste !`:`<b>${nb} / ${N}</b> · Relisez la leçon, puis réessayez.`,nb===N?"felicite":"reflechit");
+ const nb=QZ.r.filter(Boolean).length,N=QZ.Q.length;dit(nb===N?`<b>${nb} / ${N}</b> · Bravo, tout est juste !`:`<b>${nb} / ${N}</b> · Relis la leçon, puis réessaie.`,nb===N?"felicite":"reflechit");
  ajoute(`<div class="gx-chips">${chip("Refaire","gxQuiz()","reset")}${chip("Fermer","gxFerme()","",1)}</div>`);};
 /* Proposer le quiz quand la leçon est lue jusqu'au bout */
 let obsQ=null;
@@ -408,15 +410,15 @@ function guetteFinLecon(){try{if(obsQ){obsQ.disconnect();obsQ=null;}const h=hAct
 addEventListener("hashchange",guetteFinLecon);
 
 /* ---------- Reprendre ---------- */
-function reprendre(){const L=aReprendre();if(!L.length){dit("Rien à reprendre pour l'instant. Commencez une leçon, une lecture ou une écoute.","reflechit");return;}
- dit("Voici où vous en étiez.","montre");ajoute(groupe("",L.map(x=>ligne({t:x.t,s:x.eb,ic:x.ic,h:x.h,clic:x.clic,js:x.js}))));}
+function reprendre(){const L=aReprendre();if(!L.length){dit("Rien à reprendre pour l'instant. Commence une leçon, une lecture ou une écoute.","reflechit");return;}
+ dit("Voici où tu en étais.","montre");ajoute(groupe("",L.map(x=>ligne({t:x.t,s:x.eb,ic:x.ic,h:x.h,clic:x.clic,js:x.js}))));}
 
 /* ---------- Lire à voix haute ---------- */
 function lirePage(){if(!PEUT_DIRE){dit("La lecture à voix haute n'est pas possible sur ce téléphone.","reflechit");return;}
  const z=document.querySelector("#app .ft-carte,#app .wrap.etroit,#app .wrap");if(!z){dit("Rien à lire ici.");return;}
  const c=z.cloneNode(true);c.querySelectorAll('[lang="ar"],[dir="rtl"],.ar,.jb-ar,.bayt-ar,.jb-tr,.bayt-tr,.jb-n,.bn,button,.lien-or,.gd-src,.gd-nav,.ft-nav,.ft-go,.gd-eb,.gd-prog,script,style,figure,svg,audio,video,nav,.ft-th,.ft-lg,details:not([open])>:not(summary)').forEach(e=>e.remove());
  const t=(c.innerText||c.textContent||"").replace(/\s+/g," ").trim();if(!t){dit("Rien à lire en français ici.","reflechit");return;}
- dit("Je lis la page. Touchez ⏹ pour arrêter.","parle");ajoute(`<div class="gx-chips">${chip("Arrêter la lecture","gxStop()","pause",1)}</div>`);const v=lsG("gx-voix",false);taisToi();setTimeout(()=>{dis(t.slice(0,6000));},v?2500:200);}
+ dit("Je lis la page.","parle");ajoute(`<div class="gx-chips">${chip("Arrêter la lecture","gxStop()","pause",1)}</div>`);const v=lsG("gx-voix",false);taisToi();setTimeout(()=>{dis(t.slice(0,6000));},v?2500:200);}
 G.gxStop=()=>{taisToi();expr("");};
 
 /* ---------- Traitement d'une demande ---------- */
@@ -424,8 +426,9 @@ let dernierQ="";
 async function traite(q){q=String(q||"").trim();if(!q)return;dernierQ=q;M&&M.classList.remove("gx-plein");moi(q);expr("reflechit");
  const t=gN(q);
  try{
- if(/^(as )?salam|^assalam|^salut|^bonjour|^bonsoir|^salamaleykum|^asalaa?m/.test(t)&&t.split(" ").length<=4){dit("Wa ʿalaykum as-salâm ! Que puis-je faire pour vous ?","salue");return;}
- if(/^(merci|jerejef|jerrejef|jerejeff|dieuredieuf|barakallah|baarakallah)/.test(t)){dit("Avec plaisir ! Je reste là si besoin.","felicite");return;}
+ if(/^(as )?salam|^assalam|^salut|^bonjour|^bonsoir|^salamaleykum|^asalaa?m/.test(t)&&t.split(" ").length<=4){dit("Wa ʿalaykum as-salâm ! Que puis-je faire pour toi ?","salue");return;}
+ if(await extras(t))return;
+ if(/^(merci|barakallah|baarakallah)/.test(t)){dit("Avec plaisir ! Je reste là.","felicite");return;}
  if(/^(stop|arrete|arreter|tais toi|silence)$/.test(t)){taisToi();try{P.pause();}catch(e){}dit("D'accord.","salue");return;}
  if(/(visite|fais moi visiter|presente moi l app|presente l app|presentation de l app|decouvrir l app|tour de l app)/.test(t)){ferme();setTimeout(()=>visite(true),200);return;}
  if(/(aujourd hui|quoi de neuf|ce qui compte|qu est ce qui se passe|cette semaine|ce soir)$|^aujourd hui/.test(t)&&!/verset|beuyit|parole|programme mon|rappel/.test(t)){
@@ -461,14 +464,14 @@ async function traite(q){q=String(q||"").trim();if(!q)return;dernierQ=q;M&&M.cla
  const F=faq(t);const PS=await passages(cherche?cherche[2]:cible);
  const pages=R.filter(x=>x.s>=.6).slice(0,5).map(x=>ligne({t:x.it.t,s:x.it.s?x.it.g+" · "+x.it.s:x.it.g,ic:x.it.i,h:x.it.h}));
  const nbP=PS.L.length+PS.B.length;
- if(!F.length&&!nbP&&!pages.length){dit(`Je n'ai rien trouvé pour « ${E(q)} ». Je ne réponds qu'avec les textes de l'appli. Essayez un autre mot.`,"reflechit");
+ if(!F.length&&!nbP&&!pages.length){dit(`Je n'ai rien trouvé pour « ${E(q)} ». Je ne réponds qu'avec les textes de l'appli. Essaie un autre mot.`,"reflechit");
   ajoute(`<div class="gx-chips">${chipQ("aide","info","Aide de l'appli",1)}${chip("Visite guidée","gxVisite()","oeil")}</div>`);return;}
  dit(F.length?`<b>${E(F[0][1])}</b> · ${E(F[0][2])}`:pages.length&&!nbP?"Voici ce que j'ai trouvé.":`Voici ${nbP>1?"les passages":"le passage"} des textes de l'appli${pages.length?", et les pages":""}.`,F.length||pages.length?"montre":"montre");
  if(F.length){const f=F[0];if(f[3].length)ajoute(`<div class="gx-chips">${f[3].map(([l,h])=>/^js:/.test(h)?chip(l,h.slice(3),"droite",1):`<a class="gx-ch or" href="${h}" onclick="gxFerme()">${E(l)}</a>`).join("")}</div>`);if(F[1])ajoute(`<div class="gx-g">${F.slice(1,3).map(ligneFaq).join("")}</div>`);}
  if(pages.length)ajoute(groupe("Pages",pages));
  if(PS.L.length)ajoute(`<div class="gx-g"><h3>Dans les textes</h3>${PS.L.map(x=>carteP(x,PS.M2)).join("")}</div>`);
  if(PS.B.length)ajoute(`<div class="gx-g"><h3>Dans les xassidas</h3>${PS.B.map(carteB).join("")}${PS.B.length>=3?`<a class="gx-ch or" href="#recherche" onclick="qR=${E(JSON.stringify(motsCles(cible).join(" ")))};gxFerme()" style="align-self:flex-start">Tous les beuyits</a>`:""}</div>`);
- }catch(e){try{console.warn("gx",e);}catch(_){}dit("Un souci est arrivé. Réessayez, ou utilisez la recherche.","reflechit");ajoute(groupe("",[ligne({t:"Recherche",ic:"loupe",h:"#cherche"})]));}}
+ }catch(e){try{console.warn("gx",e);}catch(_){}dit("Un souci est arrivé. Réessaie, ou utilise la recherche.","reflechit");ajoute(groupe("",[ligne({t:"Recherche",ic:"loupe",h:"#cherche"})]));}}
 const cap2=s=>s.charAt(0).toUpperCase()+s.slice(1);
 G.gxTraite=t=>traite(t);
 
@@ -482,7 +485,7 @@ const ETAPES=[
  {sel:"#btnCherche",t:"<b>Recherche</b> : un mot, et tout le contenu de l'appli."},
  {sel:"#btnBoite",t:"<b>Notifications</b> : vos rappels et les nouvelles du Dahira."},
  {sel:"#btnCompte",t:"<b>Mon compte</b> : connexion et carte de membre."},
- {sel:"#btnAide",t:"Et moi : <b>écrivez ou parlez-moi</b>, je vous emmène où vous voulez."}];
+ {sel:"#btnAide",t:"Et moi, Mara : <b>écris ou parle-moi</b>, je t'emmène où tu veux."}];
 let TOUR=null;
 function visible(sel){for(const s of sel.split(",")){const e=document.querySelector(s);if(e){const r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight)return e;}}return null;}
 function visite(direct){if(TOUR)return;lsS("gx-tour",1);arreteBulle();
@@ -495,7 +498,7 @@ function visite(direct){if(TOUR)return;lsS("gx-tour",1);arreteBulle();
   Object.assign(sp.style,{left:(r.left-p)+"px",top:(r.top-p)+"px",width:(r.width+2*p)+"px",height:(r.height+2*p)+"px",borderRadius:r.height>60?"18px":"999px"});
   if(r.top>innerHeight/2){c.style.top="";c.style.bottom=(innerHeight-r.top+18)+"px";}else{c.style.bottom="";c.style.top=(r.bottom+18)+"px";}};
  const montre=()=>{const c=TOUR.querySelector(".gx-tc");
-  if(i<0){c.innerHTML=`<div class="gx-intro"><span class="gx-grand"><img src="${IMG.b}" alt=""></span><p>As-salâmu ʿalaykum ! Je suis votre <b>${E(GX_NOM.toLowerCase())}</b>. Je vous montre l'appli en quelques secondes.</p></div><div class="gx-tb"><span class="gx-dots"></span><button type="button" class="gx-pass">Plus tard</button><button type="button" class="gx-suiv">Commencer</button></div>`;}
+  if(i<0){c.innerHTML=`<div class="gx-intro"><span class="gx-grand"><img src="${IMG.b}" alt=""></span><p>As-salâmu ʿalaykum ! Je suis <b>${E(GX_NOM)}</b>, ton guide. Je te montre l'appli en quelques secondes.</p></div><div class="gx-tb"><span class="gx-dots"></span><button type="button" class="gx-pass">Plus tard</button><button type="button" class="gx-suiv">Commencer</button></div>`;}
   else c.innerHTML=`<div class="gx-tr">${avatar()}<p>${L[i].t}</p></div><div class="gx-tb"><span class="gx-dots">${L.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</span><button type="button" class="gx-pass">${i<L.length-1?"Passer":""}</button><button type="button" class="gx-suiv">${i<L.length-1?"Suivant":"Terminer"}</button></div>`;
   const av=c.querySelector(".gx-av");if(av)expr(i===L.length-1?"felicite":"montre",av);
   c.querySelector(".gx-pass").onclick=fin;c.querySelector(".gx-suiv").onclick=()=>{i++;if(i>=L.length){fin();if(i===0)ouvre();return;}montre();};
@@ -514,6 +517,159 @@ function bulle(t,s,act){arreteBulle();const b=q$("#btnAide");if(!b||document.que
 /* Présentation, une seule fois par téléphone ; la visite est proposée aux nouveaux */
 (function premier(){if(lsG("gx-hello",false))return;let essais=0;const go=()=>{if(document.querySelector("#intro:not(.fin),.modale,.cx-plein")){if(essais++<30)setTimeout(go,1500);return;}
   lsS("gx-hello",1);let V={};try{V=JSON.parse(localStorage.getItem("djm-visites")||"{}");}catch(e){}const nouveau=Object.keys(V).length<=2;
-  bulle(nouveau?`As-salâmu ʿalaykum ! Je suis votre ${GX_NOM.toLowerCase()}.`:`Nouveau : votre ${GX_NOM.toLowerCase()} !`,nouveau?"Touchez-moi pour la visite de l'appli":"Écrivez ou parlez-moi : je trouve tout",()=>{if(nouveau)visite(false);else ouvre();});};
+  bulle(nouveau?`As-salâmu ʿalaykum ! Je suis ${GX_NOM}, ton guide.`:`Nouveau : ${GX_NOM}, ton guide !`,nouveau?"Touche-moi pour la visite de l'appli":"Écris ou parle-moi : je trouve tout",()=>{if(nouveau)visite(false);else ouvre();});};
  setTimeout(go,3500);})();
+
+/* ===================== Ajouts du 22/12 (validés par Ousmane) ===================== */
+/* ---------- 1. Mots wolof tapés ou dits ---------- */
+const ftS=k=>{try{return ftSuiv(k)||1;}catch(e){return 1;}};
+const WOLOF=[
+ [/\b(njapp|njaap|wudu|woudou)\b/,()=>"#farata-purification-4","Njàpp : les obligations de l'ablution"],
+ [/\b(sangu set|sangou set|sangu|sangou|cangaay)\b/,()=>"#farata-purification-10","Sangu set : le grand bain"],
+ [/\b(tiim|tayammum|tayamoum)\b/,()=>"#farata-purification-12","Tiim : le tayammum"],
+ [/\b(laab|lab|laap)\b/,()=>"#farata-purification-"+ftS("purification"),"Laab : la purification"],
+ [/\b(julli|juli|jullit|diouli|dioulli)\b/,()=>"#farata-priere-"+ftS("priere"),"Julli : la prière"],
+ [/\b(waxtu|waxtu yi|waxtou)\b/,()=>"#horaires","Waxtu yi : les heures de prière"],
+ [/^(xassidas?|xasidas?|xasaid|xasaayid|khassidas?|qasidas?)$/,()=>"#les-xassidas","Xassidas"],
+ [/^(teere|tere|teere yi|jang yi|jang|diang|diangue)$/,()=>"#jang","Téere : les livres de Serigne Touba"],
+ [/^(alxuraan|alxuran|alxurane|al xuraan|xuraan)$/,()=>"#al-quran","Al-Qur'an"],
+ [/^(farata|faratay)$/,()=>"#farata","Farata"],
+ [/^(kurels?|kourels?|kurell)$/,()=>"#repetition","Kurel"],
+ [/^(ziaar|ziarra|ziyaara)$/,()=>"#ziar","Grande Ziar"],
+ [/^(waaxtaan|waxtaan|waxtane)$/,()=>"#calendrier","Programme du Dahira"],
+ [/\b(sama compte|sama kont)\b/,()=>"#compte","Mon compte"],
+ [/\b(sama programme|sama prograam)\b/,()=>"#programme","Mon programme"]];
+function wolof(t){if(/^(nanga def|na nga def|naka nga def|nanga deff|mbaa jamm|ana waa ker ga)/.test(t)){dit("Maa ngi fi rekk, alhamdulillah ! Lan laa la mën a def ?","salue");return true;}
+ if(/^(jerejef|jerejeff|jerrejef|jarajef|dieuredieuf)/.test(t)){dit("Ñoo ko bokk ! Je reste là.","felicite");return true;}
+ if(t.split(" ").length>5||/^(joue|jouer|lance|ecoute|mets|met|programme|rappel|cherche|trouve|ou |comment|quel|quand|explique)/.test(t))return false;const w=WOLOF.find(([r])=>r.test(t));if(!w)return false;
+ if(/^(lan|lu|fan|naka|nan)\b/.test(t))return false;aller(w[1](),`J'ouvre <b>${E(w[2])}</b>.`);return true;}
+
+/* ---------- 2. La voix de Mara (phrases enregistrées par Ousmane) ----------
+   Déposer les fichiers dans assets/assistant/voix/ puis ajouter leur clé dans VOIX_OK. Rien ne joue tant que VOIX_OK est vide. */
+const VOIX_OK=[];
+const VOIX={salut:"Asalaamaalekum ! Dalal ak jàmm ci MaraXib.",bravo:"Masha Allah, baax na lool !",courage:"Bul tàyyi, dinga ko jàpp, inshaa Allah.",semaine:"Sa ayu-bés a ngi nii.",cherche:"Xaaral tuuti, maa ngi koy seet.",priere:"Ndax julli nga ba noppi ?"};
+let VX_A=null,VX_SALUT=false;
+function voix(k){if(!VOIX_OK.includes(k))return false;try{if(VX_A)VX_A.pause();VX_A=new Audio(`assets/assistant/voix/${k}.mp3?v=${GX_V}`);const p=VX_A.play();if(p)p.catch(()=>{});const av=q$("#gxM .gx-av");if(av){expr("parle",av);VX_A.onended=()=>expr("",av);}return true;}catch(e){return false;}}
+G.gxVoixListe=()=>VOIX;
+
+/* ---------- 3. Expliquer un beuyit, 4. Mémoriser ---------- */
+async function beuyitCourant(num){if(!/^xassida-/.test(hAct())||!XAS_COUR||!XAS_COUR.n)return null;const d=await bayt(XAS_COUR.n);
+ let i=num?num-1:-1;if(i<0){const L=[...document.querySelectorAll("#app .bayt-x")],e=L.find(x=>x.getBoundingClientRect().top>70);i=e?(+e.id.replace(/\D/g,"")||1)-1:0;}
+ const b=d.b[i];return b?{d,b,i,n:XAS_COUR.n,t:XAS_COUR.t}:null;}
+G.gxExplique=async num=>{if(!M)ouvre();vide();const o=await beuyitCourant(num);
+ if(!o){dit("Ouvre une xassida, puis touche mon petit portrait sur un beuyit.","reflechit");ajoute(groupe("",[ligne({t:"Xassidas",ic:"xassidas",h:"#les-xassidas"})]));return;}
+ const {b,i,t}=o;dit(`<b>${E(t)}</b> · beuyit ${i+1}`,"montre");
+ ajoute(`<div class="gx-pas gx-bx"><p class="gx-ar" lang="ar" dir="rtl">${b.a.map(E).join("<br>")}</p>${b.tr&&b.tr.length?`<p class="gx-tr"><b>Transcription</b><br>${b.tr.map(E).join("<br>")}</p>`:""}${b.fr?`<p><b>Sens</b><br>${E(b.fr)}</p>`:`<p class="gx-src">Pas encore de traduction pour ce beuyit.</p>`}<span class="gx-src"><span>Texte de l'appli</span></span></div>`);
+ ajoute(`<div class="gx-chips">${b.tr&&b.tr.length?chip("Mémoriser ce beuyit",`gxMemo(${i+1})`,"repetition",1):""}${i>0?chip("← Beuyit "+i,`gxExplique(${i})`,""):""}${i<o.d.b.length-1?chip("Beuyit "+(i+2)+" →",`gxExplique(${i+2})`,""):""}</div>`);setTimeout(haut,60);};
+let MEMO=null;
+G.gxMemo=async(num,niv)=>{if(!M)ouvre();const o=await beuyitCourant(num);if(!o||!o.b.tr||!o.b.tr.length){dit("Pas de transcription pour ce beuyit.","reflechit");return;}
+ niv=niv||1;M.classList.add("gx-plein");vide();const mots=o.b.tr.join(" · ").split(/\s+/),idx=mots.map((w,k)=>({w,k})).filter(x=>x.w.length>2&&x.w!=="·");
+ const nb=Math.min(idx.length,niv===1?2:niv===2?4:idx.length);let g=(o.i+1)*31+niv*7;const rnd=()=>{g=(g*9301+49297)%233280;return g/233280;};
+ const cache=[];const pool=idx.slice();while(cache.length<nb&&pool.length)cache.push(pool.splice(Math.floor(rnd()*pool.length),1)[0].k);cache.sort((a,b)=>a-b);
+ const autres=[];o.d.b.forEach((x,j)=>{if(j!==o.i)(x.tr||[]).join(" ").split(/\s+/).forEach(w=>{if(w.length>2)autres.push(w);});});
+ MEMO={o,num:o.i+1,niv,mots,cache,pos:0,ok:0,autres};
+ dit(`Mémorise le beuyit ${o.i+1} · niveau ${niv}/3. Retrouve les mots cachés.`,"montre");
+ ajoute(`<div class="gx-pas gx-bx"><p class="gx-ar" lang="ar" dir="rtl">${o.b.a.map(E).join("<br>")}</p><p class="gx-tr gx-memo" id="gxMemoT"></p><div class="gx-ch-r" id="gxMemoC"></div></div>`);memoMaj();setTimeout(haut,60);};
+function memoMaj(){const m=MEMO,T=q$("#gxMemoT"),Ch=q$("#gxMemoC");if(!m||!T)return;
+ T.innerHTML=m.mots.map((w,k)=>{const c=m.cache.indexOf(k);if(c<0)return E(w);if(c<m.pos)return `<span class="gx-trou ok">${E(w)}</span>`;return `<span class="gx-trou${c===m.pos?" ici":""}">${"·".repeat(Math.min(8,w.length))}</span>`;}).join(" ");
+ if(m.pos>=m.cache.length){const tout=m.ok===m.cache.length;Ch.innerHTML="";dit(tout?`Bravo ! ${m.ok} / ${m.cache.length}.`:`${m.ok} / ${m.cache.length}. Encore une fois ?`,tout?"felicite":"reflechit");if(tout)voix("bravo");
+  ajoute(`<div class="gx-chips">${m.niv<3&&tout?chip("Niveau "+(m.niv+1),`gxMemo(${m.num},${m.niv+1})`,"repetition",1):chip("Recommencer",`gxMemo(${m.num},${m.niv})`,"reset",1)}${m.num<m.o.d.b.length?chip("Beuyit suivant",`gxMemo(${m.num+1},1)`,"droite"):""}${chip("Fermer","gxFerme()","")}</div>`);return;}
+ const bon=m.mots[m.cache[m.pos]],nk=w=>w.toLowerCase().replace(/[^a-zʿ'-]/g,""),fx=[];const P=m.autres.filter(w=>nk(w)!==nk(bon));while(fx.length<3&&P.length){const w=P.splice(Math.floor(Math.random()*P.length),1)[0];if(!fx.some(x=>nk(x)===nk(w)))fx.push(w);}
+ const ch=[bon,...fx].sort(()=>Math.random()-.5);Ch.innerHTML=ch.map(w=>`<button type="button" data-w="${E(w)}" onclick="gxMemoRep(this)">${E(w)}</button>`).join("");}
+G.gxMemoRep=b=>{const m=MEMO;if(!m)return;const bon=m.mots[m.cache[m.pos]];if(b.dataset.w===bon){m.ok+=b.classList.contains("raté")?0:1;m.pos++;expr("felicite");memoMaj();}else{b.classList.add("faux");b.disabled=true;[...b.parentNode.children].forEach(x=>x.classList.add("raté"));expr("reflechit");}};
+/* petit portrait de Mara sur chaque beuyit : un toucher l'explique */
+function poseMaraBeuyits(){if(!/^xassida-/.test(hAct()))return;document.querySelectorAll("#app .bayt-x:not(.gx-bm)").forEach(c=>{c.classList.add("gx-bm");const n=+c.id.replace(/\D/g,"");if(!n)return;
+ const b=document.createElement("button");b.type="button";b.className="gx-bmb";b.setAttribute("aria-label","Mara explique le beuyit "+n);b.onclick=e=>{e.stopPropagation();gxExplique(n);};c.appendChild(b);});}
+
+/* ---------- 5. Ma semaine ---------- */
+const isoD=t=>new Date(t).toISOString().slice(0,10);
+async function maSemaine(){const a=(typeof aujUTC==="function"?aujUTC():Date.now()),J=Array.from({length:7},(_,k)=>a-k*864e5),K=J.map(isoD),L=[];
+ let O={};try{O=objLire();}catch(e){}const nw=K.filter(k=>O[k]&&O[k].w).length,nx=K.filter(k=>O[k]&&O[k].x).length;
+ L.push({t:`Wird Ma'houz : ${nw} jour${nw>1?"s":""} sur 7`,s:nx?`Xassida du jour : ${nx} / 7`:"Objectif du jour",ic:"wirdm",h:"#wird-mahfouz",v:nw});
+ try{const S=lireSuivi();if(S.deb){let f=0,h=0;K.forEach(k=>{const R=S.j[k]||{};Object.values(R).forEach(r=>{f++;if(r&&r.a)h++;});});L.push({t:`Prières cochées : ${f} sur 35`,s:`${h} à l'heure`,ic:"horloge",h:"#horaires",v:f});}
+  else L.push({t:"Prières : suivi pas encore commencé",s:"Coche tes prières dans Heures de prière",ic:"horloge",h:"#horaires"});}catch(e){}
+ let nl=0;try{Object.values(FT).forEach(v=>{if(v&&v.d&&K.includes(v.d))nl++;});}catch(e){}
+ try{Object.values(lireEtat()).forEach(v=>{if(v&&v.ok&&v.d){const p=String(v.d).split("-").map(Number);if(p.length===3&&K.includes(isoD(Date.UTC(p[0],p[1]-1,p[2]))))nl++;}});}catch(e){}
+ L.push({t:`Leçons réussies : ${nl}`,s:"Farata et Apprendre à lire",ic:"livre",h:"#parcours",v:nl});
+ try{if(COMPTE&&COMPTE.c){await tokFb();const S=(await fsList("seances")).filter(x=>x.date&&K.includes(x.date));if(S.length){const R=await Promise.all(S.map(x=>fsGet(`/seances/${x.id}/presents/${encodeURIComponent(COMPTE.c)}`).catch(()=>null)));const p=R.filter(Boolean).length;L.push({t:`Présences : ${p} sur ${S.length}`,s:"Séances du Dahira",ic:"dahira",h:"#ma-presence",v:p});}}}catch(e){}
+ return {L,nw,nl};}
+G.gxSemaine=async()=>{if(!M)ouvre();vide();dit("Je prépare ta semaine…","reflechit");const r=await maSemaine();vide();const pr=(()=>{try{return prenomA();}catch(e){return "";}})();
+ const top=r.nw>=5||r.nl>=3;dit(`<b>Ta semaine${pr?", "+E(pr):""}</b> · ${top?"Masha Allah, belle semaine ! Continue comme ça.":r.nw>=2?"C'est bien parti. Vise un jour de plus la semaine prochaine.":"Chaque petit pas compte. On reprend ensemble cette semaine ?"}`,top?"felicite":"montre");voix(top?"bravo":"semaine");
+ ajoute(groupe("",r.L.map(ligne)));lsS("gx-sem",isoD(Date.now()));};
+function semaineVendredi(){try{const d=new Date();if(d.getUTCDay()!==5||d.getUTCHours()<9)return;if(lsG("gx-sem","")===isoD(d))return;if(!lsG("gx-hello",false))return;
+ setTimeout(()=>bulle("Ta semaine est prête","Mara te fait le bilan du vendredi",()=>gxSemaine()),6000);}catch(e){}}
+
+/* ---------- 6. Questions du Dahira ---------- */
+async function evenementsAVenir(){if(!COMPTE)return null;try{await tokFb();const auj=isoJ();return (await fsList("evenements")).filter(x=>x.date>=auj).sort((a,b)=>String(a.date).localeCompare(String(b.date)));}catch(e){return null;}}
+const jourTxt=iso=>{try{return dateFr(Date.parse(iso+"T00:00:00Z"));}catch(e){return iso;}};
+async function prochainKurel(){const E2=await evenementsAVenir();
+ if(E2===null&&!COMPTE){dit("Connecte-toi pour voir les répétitions annoncées par le bureau.","reflechit");ajoute(groupe("",[ligne({t:"Mon compte",ic:"compte",h:"#compte"}),ligne({t:"Répétition des kurels",ic:"kurel",h:"#repetition"})]));return;}
+ const k=(E2||[]).find(x=>/kurel|kourel|repet/i.test(sA((x.titre||"")+" "+(x.details||""))));
+ if(k){dit(`Prochaine répétition : <b>${E(k.titre)}</b>, ${E(jourTxt(k.date))}${k.heure?" à "+E(k.heure):""}${k.lieu?", "+E(k.lieu):""}.`,"montre");ajoute(groupe("",[ligne({t:"Répétition des kurels",ic:"kurel",h:"#repetition"})]));return;}
+ let m="";try{if(NT.kurel&&NT.kurel.on&&NT.kurel.jours.length)m=` Ton rappel de kourel : ${joursTxt(NT.kurel.jours)} à ${hTxt(NT.kurel.h)}.`;}catch(e){}
+ dit(`Le bureau n'a pas encore annoncé la prochaine répétition.${m}`,"reflechit");ajoute(groupe("",[ligne({t:"Répétition des kurels",ic:"kurel",h:"#repetition"}),ligne({t:"Mes rappels",ic:"cloche",h:"#notifications"})]));}
+function prochainDahira(){try{const r=rdv();dit(`Prochain rendez-vous : <b>${E(r.titre||"Dahira")}</b>, ${E(r.date)} (${E(r.quand.toLowerCase())})${r.lieu?", "+E(r.lieu):""}${r.heure?" à "+E(r.heure):""}.`,"montre");ajoute(groupe("",[ligne({t:"Programme du Dahira",ic:"agenda",h:"#calendrier"})]));}catch(e){aller("#calendrier","J'ouvre le programme du Dahira.");}}
+async function maCotisation(){let mois="";try{const n=new Date();mois=moisCle(n.getUTCFullYear(),n.getUTCMonth());}catch(e){}
+ const nomM=(()=>{try{return moisTxt(mois);}catch(e){return "ce mois";}})();
+ if(COMPTE&&COMPTE.uid){try{await tokFb();const L=await fsQuery("adiya","uid",COMPTE.uid),a=L.find(x=>x.mois===mois);
+   if(a&&a.statut==="valide"){dit(`Adiya de ${E(nomM)} : <b>reçu par la commission ✓</b>`,"felicite");}
+   else if(a){dit(`Adiya de ${E(nomM)} : <b>envoyé</b>, en vérification par la commission.`,"montre");}
+   else dit(`Adiya de ${E(nomM)} : <b>pas encore envoyé</b>. ${E(ADIYA.montant)} à ${E(ADIYA.nom)}.`,"montre");
+   ajoute(groupe("",[ligne({t:"Adiya",s:"Mes adiyas et reçus",ic:"monnaie",h:"#adiya"})]));return;}catch(e){}}
+ const l=(()=>{try{return AD[mois];}catch(e){return null;}})();
+ dit(l?`Adiya de ${E(nomM)} : tu l'as noté comme envoyé${l.moyen?" ("+E(l.moyen)+")":""}.`:`Connecte-toi pour voir tes adiyas reçus par la commission.`,"montre");
+ ajoute(groupe("",[ligne({t:"Adiya",ic:"monnaie",h:"#adiya"}),...(COMPTE?[]:[ligne({t:"Mon compte",ic:"compte",h:"#compte"})])]));}
+async function extras(t){
+ if(wolof(t))return true;
+ if(/\b(ma semaine|mon bilan|bilan de la semaine|ma ayu ?bes|sama ayu ?bes)\b/.test(t)){await gxSemaine();return true;}
+ if(/(explique|expliquer|sens|signifie|veut dire|traduction).*(beuyit|bayt|vers|bait)|(beuyit|bayt|vers)\s*\d+.*(explique|sens)/.test(t)){const n=(t.match(/(\d+)/)||[])[1];await gxExplique(n?+n:0);return true;}
+ if(/(memoris|apprendre par coeur|par coeur|retenir).*(beuyit|bayt|vers|xassida)?/.test(t)&&/^xassida-/.test(hAct())){const n=(t.match(/(\d+)/)||[])[1];await gxMemo(n?+n:0);return true;}
+ if(/(prochain|prochaine|quand).*(kurel|kourel|repetition)/.test(t)){await prochainKurel();return true;}
+ if(/(prochain|prochaine|quand).*(dahira|reunion|rendez vous)/.test(t)){prochainDahira();return true;}
+ if(/(ma cotisation|mon adiya|mes adiyas|ou en est ma cotis|cotisation|adiya).*(ou|paye|recu|ce mois|en est)|^(ma cotisation|mon adiya)$|ou en est (ma|mon) (cotisation|adiya)/.test(t)){await maCotisation();return true;}
+ if(/(mes presences|ma presence|presences)/.test(t)){aller("#ma-presence","J'ouvre tes présences.");return true;}
+ return false;}
+
+/* ---------- Mara parle partout dans l'appli ---------- */
+document.head.insertAdjacentHTML("beforeend",`<style id="gx-css2">
+.gx-mini{display:inline-block;width:26px;height:26px;border-radius:50%;flex:none;vertical-align:middle;background:#fbfaf6 url("${IMG.v}") center 18%/118% no-repeat;border:1.5px solid var(--or,#ECC462)}
+.toast .gx-mini{width:22px;height:22px;margin:-3px 8px -3px -6px}
+.sp-dem .gx-mara{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sp-dem .gx-mara .gx-mini{width:72px;height:72px;border-width:2px;box-shadow:0 0 0 4px rgba(236,196,98,.15)}
+.sp-dem .gx-mara small{font:700 .72rem var(--f-ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--or,#ECC462)}
+.gx-dit{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(236,196,98,.3);cursor:pointer}
+.gx-dit .gx-mini{width:34px;height:34px}
+.gx-dit span{font:500 .9rem/1.35 var(--f-ui,system-ui);color:var(--perle,#fff)}
+.gx-dit b{color:#f6dd96}
+.gx-ent{display:inline-flex;align-items:center;gap:8px}
+.gx-ent .gx-mini{width:24px;height:24px}
+.bayt-x.gx-bm{position:relative}
+.gx-bmb{position:absolute;left:8px;bottom:8px;width:26px;height:26px;border-radius:50%;padding:0;border:1.5px solid rgba(236,196,98,.85);background:#fbfaf6 url("${IMG.v}") center 18%/118% no-repeat;opacity:.85;cursor:pointer}
+.gx-bx .gx-ar{font-family:var(--f-ar,serif);font-size:1.5rem;line-height:1.9;text-align:center;color:#fff}
+.gx-bx .gx-tr{font-style:italic}
+.gx-memo{font-size:1.02rem!important;line-height:2!important}
+.gx-trou{display:inline-block;min-width:44px;border-bottom:2px dashed rgba(236,196,98,.6);color:rgba(236,196,98,.6);text-align:center;font-style:normal}
+.gx-trou.ici{border-bottom-color:#f6dd96;background:rgba(236,196,98,.15);border-radius:4px}
+.gx-trou.ok{color:#3fd28b;border-bottom:2px solid #3fd28b}
+.gx-ch-r{display:flex;flex-wrap:wrap;gap:8px}
+.gx-ch-r button{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:500 .9rem var(--f-ui,system-ui);font-style:italic;cursor:pointer}
+.gx-ch-r button.faux{border-color:#ff6b61;background:rgba(255,80,70,.18)}
+</style>`);
+const MINI=`<i class="gx-mini" aria-hidden="true"></i>`;
+/* les messages courts de l'appli viennent de Mara */
+try{const t0=G.toast;if(typeof t0==="function"){G.toast=function(t){t0.apply(this,arguments);const e=[...document.querySelectorAll(".toast")].pop();if(e&&!e.querySelector(".gx-mini")){e.insertAdjacentHTML("afterbegin",MINI);e.style.display="flex";e.style.alignItems="center";}};}}catch(e){}
+/* « As-tu prié ? » : c'est Mara qui demande */
+const DIT_P={statistiques:"Voici tes statistiques",parcours:"Voici ton parcours",boite:"Tes rappels et les nouvelles du Dahira","ma-presence":"Tes présences aux séances","mes-cotisations":"Tes cotisations"};
+function decore(){
+ document.querySelectorAll(".modale.sp-dem:not(.gx-d)").forEach(m=>{m.classList.add("gx-d");const em=m.querySelector(".boite>div");if(em&&/🕌/.test(em.textContent)){em.outerHTML=`<div class="gx-mara">${MINI}<small>${E(GX_NOM)}</small></div>`;}voix("priere");});
+ const h=hAct();
+ const s=q$("#suiviP .eyebrow");if(s&&!s.querySelector(".gx-mini")){s.classList.add("gx-ent");s.insertAdjacentHTML("afterbegin",MINI);s.lastChild.textContent=" Mara · tes prières à l'heure";}
+ const o=q$("#objZ .obj-h b");if(o&&!o.querySelector(".gx-mini")){o.classList.add("gx-ent");o.insertAdjacentHTML("afterbegin",MINI);}
+ const ob=q$("#objJ .obj-tete b");if(ob&&!ob.querySelector(".gx-mini")){ob.classList.add("gx-ent");ob.insertAdjacentHTML("afterbegin",MINI);}
+ if(DIT_P[h]&&!q$("#app .gx-dit")){const w=q$("#app .tete-page")||q$("#app .wrap");const pr=(()=>{try{return prenomA();}catch(e){return "";}})();
+  const html=`<div class="wrap etroit"><div class="gx-dit" role="note" onclick="gxSemaine()">${MINI}<span><b>${E(GX_NOM)}</b> · ${E(DIT_P[h])}${pr?", "+E(pr):""}.${h==="statistiques"||h==="parcours"?" Touche ici pour le bilan de la semaine.":""}</span></div></div>`;
+  if(w){if(w.classList.contains("tete-page"))w.insertAdjacentHTML("afterend",html);else w.insertAdjacentHTML("afterbegin",html);}}
+ poseMaraBeuyits();}
+try{new MutationObserver(()=>{clearTimeout(decore._t);decore._t=setTimeout(decore,60);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+setTimeout(decore,500);semaineVendredi();
 })();
