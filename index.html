@@ -8780,21 +8780,21 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
 })();
 /* Examen final unique (Apprendre à lire, Farata) : plus de tests entre les leçons (demande d'Ousmane, 22/12/2026).
    Trois niveaux : intermédiaire, difficile, chronométré. On peut le passer directement, sans faire les leçons. */
-const EXF_NIV=[["inter","Intermédiaire","10 questions · 70 %",10,.7,0],["diff","Difficile","20 questions · 80 %",20,.8,0],["chrono","Chronométré","15 questions · 15 s chacune",15,.7,15]];
-const EXF_MOD={
+var EXF_NIV=[["inter","Intermédiaire","10 questions · 70 %",10,.7,0],["diff","Difficile","20 questions · 80 %",20,.8,0],["chrono","Chronométré","15 questions · 15 s chacune",15,.7,15]];
+var EXF_MOD={
  lire:{t:"Apprendre à lire",ret:"#lire",ent:"t-coran",bg:"lr-bg",pool(){if(!window.LIRE_LECONS)return [];return Object.keys(LIRE_LECONS).filter(k=>!LIRE_LECONS[k].exam).flatMap(k=>(LIRE_LECONS[k].test||[]).filter(q=>q&&q.r&&q.r.length>1).map(q=>({q:q.q,r:q.r.slice(),b:q.b,ar:q.ar,son:q.son})));}},
  farata:{t:"Farata",ret:"#farata",ent:"t-mos",bg:"",pool(){if(!GD)return [];return FT_K.flatMap(k=>(GD.lecons[k]||[]).flatMap((_,i)=>{try{return ftQuestions(k,i+1).map(q=>({q:esc(q.q),r:q.ch.map(esc),b:q.ok}));}catch(e){return [];}}));}}};
-const exfEtat=()=>{try{return JSON.parse(localStorage.getItem("exf")||"{}");}catch(e){return {};}};
-const exfReussi=m=>{const E=exfEtat()[m]||{};return !!((E.diff&&E.diff.ok)||(E.chrono&&E.chrono.ok));};
-function exfCarte(m){const E=exfEtat()[m]||{},ok=EXF_NIV.filter(v=>E[v[0]]&&E[v[0]].ok).length;
+function exfEtat(){try{return JSON.parse(localStorage.getItem("exf")||"{}");}catch(e){return {};}}
+function exfReussi(m){const E=exfEtat()[m]||{};return !!((E.diff&&E.diff.ok)||(E.chrono&&E.chrono.ok));}
+function exfCarte(m){if(!EXF_NIV)return "";const E=exfEtat()[m]||{},ok=EXF_NIV.filter(v=>E[v[0]]&&E[v[0]].ok).length;
  return `<a class="lr-glass lr-carte exf-c" href="#${m}-examen"><span class="exf-i">🎓</span><span style="flex:1"><b>Examen final</b><small>${ok?ok+" / 3 niveaux réussis":"Intermédiaire · difficile · chronométré"}</small></span><span class="zc-fl">${icoFl}</span></a>`;}
-function exfPage(m){const M=EXF_MOD[m];if(m==="farata"&&!GD)return gdCharge();const E=exfEtat()[m]||{};
+function exfPage(m){if(!EXF_MOD)return "";const M=EXF_MOD[m];if(m==="farata"&&!GD)return gdCharge();const E=exfEtat()[m]||{};
  return `<div class="${M.bg}">${entete(M.ent,M.t,"Examen final","Quand tu veux, même sans faire les leçons.","",M.ret)}<div class="wrap etroit stack" style="gap:12px">
  ${EXF_NIV.map(([k,t,d])=>{const r=E[k];return `<a class="lr-glass lr-carte exf-c" href="#${m}-examen-${k}"><span class="exf-i">${k==="chrono"?"⏱":k==="diff"?"💪":"🙂"}</span><span style="flex:1"><b>${t}</b><small>${d}${r?` · meilleur : ${r.sc} / ${r.n}${r.ok?" ✓":""}`:""}</small></span><span class="zc-fl">${icoFl}</span></a>`;}).join("")}
  ${m==="lire"?`<p class="muted centre" style="margin:0">Difficile ou chronométré réussi : attestation générale.</p>`:""}</div></div>${pied()}`;}
-let EXF=null;
+var EXF=null;
 function exfMel(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function exfJeu(m,k){const M=EXF_MOD[m],v=EXF_NIV.find(x=>x[0]===k);if(!M||!v)return exfPage(m);if(m==="farata"&&!GD)return gdCharge();
+function exfJeu(m,k){if(!EXF_MOD)return "";const M=EXF_MOD[m],v=EXF_NIV.find(x=>x[0]===k);if(!M||!v)return exfPage(m);if(m==="farata"&&!GD)return gdCharge();
  const Q=exfMel(M.pool()).slice(0,v[3]).map(q=>{const bonne=q.r[q.b],r=exfMel(q.r);return Object.assign({},q,{r,b:r.indexOf(bonne)});});
  if(!Q.length)return exfPage(m);
  clearInterval(EXF&&EXF.tm);EXF={m,k,v,Q,i:0,sc:0,tm:0};setTimeout(exfQ,0);
@@ -8813,6 +8813,7 @@ function exfFin(){const {m,k,v,Q,sc}=EXF,N=Q.length,ok=sc>=Math.ceil(N*v[4]),A=e
  if(ok&&typeof lrsFete==="function")setTimeout(lrsFete,250);
  $("#exfZ").innerHTML=`<div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:84px">${ok?"🎓":"💪"}</div><h2 style="margin:0">${ok?"Réussi !":"Encore un petit effort"}</h2><p>${sc} / ${N} · ${v[1]}</p>
  ${ok&&m==="lire"&&k!=="inter"?`<a class="btn btn-or" href="#attestation-general">Obtenir mon attestation</a>`:""}<a class="btn ${ok&&m==="lire"&&k!=="inter"?"btn-doux":"btn-or"}" href="#${m}-examen-${k}" onclick="setTimeout(ici,0)">Refaire</a><a class="btn btn-doux" href="#${m}-examen">Autre niveau</a><a class="btn btn-doux" href="${EXF_MOD[m].ret}">Les leçons</a></div>`;EXF=null;}
+if(/^#(lire|farata)-examen/.test(location.hash))setTimeout(route,0);
 function lrsFin(id){const E=lireEtat();if(!(E[id]&&E[id].ok)){const d=new Date();E[id]={ok:1,lu:1,d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};lireSauve(E);}
  const ks=lrsKeys().filter(z=>!LIRE_LECONS[z].exam),n=ks[ks.indexOf(id)+1];
  return n?`<a class="btn btn-or" href="#lire-${n}">Leçon suivante →</a>`:`<a class="btn btn-or" href="#lire-examen">Examen final →</a>`;}
