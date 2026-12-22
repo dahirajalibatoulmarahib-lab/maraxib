@@ -3157,7 +3157,7 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
   ${c("#farata",`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z"/><path d="M8 40c5 3 9 3 13 0s9-3 13 0 7 3 8 1"/></svg>`,"Farata","Laab · Julli",fF,nF)}
  </div></section>`;}
 /* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
-const RANG_NV=/[?&]rangement=nouveau\b/.test(location.search);
+const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
 const accueil5=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
@@ -7716,7 +7716,7 @@ function intro2(){
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
   if(deja||!I||!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
-  I.remove();intro2();return; /* ouverture 2026, mise en ligne le 22/12 (accord d'Ousmane) */
+  I.remove();intro3();return; /* ouverture sobre (nom complet), mise en ligne le 22/12 (oui d'Ousmane) */
   const g=s=>I.querySelector(s),T=g(".i-trait"),C=g(".i-cercle rect"),L=g(".i-logo"),N=g("#iNom"),V=g("#iVille");
   const NOM="Daara Jalibatoul Marahib",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
   const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
