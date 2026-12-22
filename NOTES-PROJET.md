@@ -122,6 +122,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 22/12 8 h 05 | Claude (fil « Podcasts Telegram ») | Podcast : `POD_SAM`, `PAGES["podcast-abdourahmane"]` (Sikhar + Choubane réunis) | fini (e2b0688) |
 | 22/12 2 h 50 | Claude (fil « Enrichir l'Espace bureau ») | Espace bureau (`dessineBureau`, `vue*` du bureau, grille `ICO_B`), droits par rôle (`config/roles`, `DROITS`, `ROLES_ORDRE`), Finance (`FI`, `campagnes`, `caisse`), commissions (`com`, `taches`, `demandes`, `docs`, `journal`), annonces/sondages/événements, exports, pages membre (#ma-presence, #coran-semaine, #mes-cotisations, #documents, #annonces, #sondages, #evenements), `firestore.rules` (à publier par Ousmane en une fois), `essai-bureau.html` (page cachée d'essai, à retirer) | fini, règles à publier |
 | 22/12 2 h 40 | Claude (fil « Podcasts Telegram ») | Podcast : `LISTES.choubane`, `assets/podcast/tazawoudou_choubane_partie*.mp3` (14 parties, la 5 manque), `assets/img/h_tazawoudou_choubane.jpg` | fini (e55c389) |
 | 18/12 11 h 20 | Claude (fil « Notifications des heures de prière ») | iPhone : service Cloudflare en ligne (maraxib-prieres.dahirajalibatoulmarahib.workers.dev), `PUSH_API` rempli dans `index.html` et `sw.js`, proposition une fois par jour sur iPhone écran d'accueil (`conseilIOS`) | fini |
