@@ -122,6 +122,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 22/12 8 h 15 | Claude (fil « Podcasts Telegram ») | Podcast : `LISTES.nahjou`, `assets/podcast/nahjou_partie1-8.mp3`, `assets/img/h_nahjou.jpg` (3e livre de `POD_SAM`) | fini (5e3f382) ; site ~860 Mo hors .git, proche de la limite Pages ~1 Go |
 | 22/12 8 h 05 | Claude (fil « Podcasts Telegram ») | Podcast : `POD_SAM`, `PAGES["podcast-abdourahmane"]` (Sikhar + Choubane réunis) | fini (e2b0688) |
 | 22/12 2 h 50 | Claude (fil « Enrichir l'Espace bureau ») | Espace bureau (`dessineBureau`, `vue*` du bureau, grille `ICO_B`), droits par rôle (`config/roles`, `DROITS`, `ROLES_ORDRE`), Finance (`FI`, `campagnes`, `caisse`), commissions (`com`, `taches`, `demandes`, `docs`, `journal`), annonces/sondages/événements, exports, pages membre (#ma-presence, #coran-semaine, #mes-cotisations, #documents, #annonces, #sondages, #evenements), `firestore.rules` (à publier par Ousmane en une fois), `essai-bureau.html` (page cachée d'essai, à retirer) | fini, règles à publier |
 | 22/12 2 h 40 | Claude (fil « Podcasts Telegram ») | Podcast : `LISTES.choubane`, `assets/podcast/tazawoudou_choubane_partie*.mp3` (14 parties, la 5 manque), `assets/img/h_tazawoudou_choubane.jpg` | fini (e55c389) |
