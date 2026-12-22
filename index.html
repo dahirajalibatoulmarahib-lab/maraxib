@@ -7523,9 +7523,9 @@ function retourApp(){if(fermeDessus())return;
 window.addEventListener("hashchange",route);
 {let pgT=0;const pgM=()=>{pgT=0;const L=document.querySelectorAll("#app img.rp-p"),e=document.getElementById("pgCompte");if(!e)return;if(L.length<2){e.hidden=true;return;}const m=innerHeight/2;let k=-1;L.forEach((im,i)=>{const r=im.getBoundingClientRect();if(r.height>40&&r.top<=m&&r.bottom>m)k=i;});if(k<0)return;e.textContent=(k+1)+" / "+L.length;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800);};addEventListener("scroll",()=>{if(!pgT)pgT=requestAnimationFrame(pgM);},{passive:true,capture:true});addEventListener("hashchange",()=>{const e=document.getElementById("pgCompte");if(e)e.hidden=true;});}
 /* ===== Bouton + (accès rapide) : toutes les rubriques, et les plus visitées par ce téléphone (djm-visites) ===== */
-const RQ=[["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
+const RQ=[["#lire","lettre","Apprendre à lire"],["#lecons","livre","Leçons"],["#farata","mains","Farata"],["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
  ["#zikrs","etoile","Zikrs"],["#wird","chapelet","Chapelet"],["#dahira","dahira","Dahira"],["#medias","medias","Médias"],
- ["#lire","lettre","Apprendre à lire"],["#farata","mains","Farata"],["#ziar","minaret","Grande Ziar"],["#grands-jours","agenda","Grands jours"],
+ ["#ziar","minaret","Grande Ziar"],["#grands-jours","agenda","Grands jours"],
  ["#programme","reveil","Mon programme"],["#favoris","coeur","Favoris"],["#parcours","stats","Mon parcours"],["#hors-ligne","dl","Hors ligne"],
  ["#compte","compte","Mon compte"],["#cherche","loupe","Rechercher"],["#parametres","reglages","Paramètres"],["#accueil","accueil","Accueil"]];
 function rqCle(h){if(!h||h==="#")return "#accueil";if(/^#(xpdf|xassida|ecouter?-|kaggu|rep)/.test(h))return "#les-xassidas";if(/^#(sourate|juz|coran)/.test(h))return "#al-quran";if(/^#(ecoute-|podcast)/.test(h))return "#medias";
