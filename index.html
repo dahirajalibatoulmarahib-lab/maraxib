@@ -4091,10 +4091,7 @@ PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"H
   <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)">Télécharger la vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)">Télécharger l'affiche</button></div>
   </div></div>
  <div class="section">${carteSuivi()}</div>
- <div class="section">${/[?&]qibla=nouveau\b/.test(location.search)?carteQibla(q):`<div class="card stack centre"><span class="eyebrow">Qibla</span>
-  <div class="qibla" role="img" aria-label="La Qibla est à ${Math.round(q)} degrés du nord"><span class="n">N</span><span class="aig" style="transform:rotate(${q}deg)"></span></div>
-  <p style="font-size:1.5rem;font-weight:700">${Math.round(q)}° <span class="muted" style="font-size:.9rem;font-weight:400">depuis le nord</span></p>
-  <p class="note" style="max-width:40ch">Depuis Pikine : est-nord-est.</p></div>`}</div>
+ <div class="section">${carteQibla(q)}</div>
  </div>${pied()}`;};
 
 /* Téere Xam-xam yi : les livres de science, en bibliothèque. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
@@ -7014,6 +7011,7 @@ function intro2(){
   const I=$("#intro");let deja=false;
   try{deja=sessionStorage.getItem("djm-intro")==="1";}catch(e){}
   if(deja||!I||!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())){if(I)I.remove();document.body.classList.remove("verrou");setTimeout(()=>entreeApp(),700);return;}
+  I.remove();intro2();return; /* ouverture 2026, mise en ligne le 22/12 (accord d'Ousmane) */
   const g=s=>I.querySelector(s),T=g(".i-trait"),C=g(".i-cercle rect"),L=g(".i-logo"),N=g("#iNom"),V=g("#iVille");
   const NOM="MaraXib Digital",cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
   const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
