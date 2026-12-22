@@ -4894,8 +4894,8 @@ PAGES.medias=()=>`<div class="env-sobre"><section class="tete-k"><div class="wra
  </div></div></div>${pied()}`;
 PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
  <div class="wrap stack" style="gap:12px">${(()=>{const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0),d=K.reduce((a,k)=>a+dureeTot(k),0);return `<a class="carte-ecoute" href="#podcast-abdourahmane"><img src="${POD_SAM.photo}" alt="${esc(POD_SAM.titre)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(POD_SAM.titre)}</b><small>${K.length} livres · ${n} parties · ${dureeTxt(d)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("droite",20)}</span></a>`;})()}
- <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
- <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div></div>${pied()}`;
+${WAXTAAN_ON?`<div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
+ <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div>`:""}</div>${pied()}`;
 /* Podcast de Serigne Abdourahmane Mbacké : un seul podcast, une sous-partie par livre (clés de LISTES) */
 const POD_SAM={titre:"Serigne Abdourahmane Mbacké",photo:"assets/img/serigne_abdourahmane_carte.jpg",rond:"assets/img/serigne_abdourahmane_rond.jpg",
  pres:"Petit-fils de Cheikh Ahmadou Bamba par Serigne Abdou Khoudoss, fils de Mame Thierno Ibra Fati. Pionnier de l'enseignement religieux à distance et traducteur en wolof. Rappelé à Dieu le 28 septembre 2022.",
@@ -4939,6 +4939,8 @@ async function bandeauDirect(){const d=await chargeDirect(),c=d&&chainesDirect(d
 async function pointDirect(){const d=await chargeDirect(),p=$("#pDirect");if(p)p.hidden=!(d&&chainesDirect(d).some(x=>x.live));}
 /* Waxtaan Daara : les intervenants (audios à recevoir) */
 const WAXTAAN=["Djawrin Ibrahima Diagne","Khadim Thiam","Seydina Alioune Gueye"];
+/* Waxtaan Daara masqué tant qu'il n'y a pas de son (demande d'Ousmane, 22/12) : passer à true quand les sons arrivent */
+const WAXTAAN_ON=false;
 
 /* Sons du Ramadan (Médias) : rangés par année, puis par jour ; recherche avec filtres année, jour, kourel.
    Une entrée : { a:2024, h:1445, j:27, ko:"Mashrab Shafi", t:"Mawahibu Nafih", d:durée en s, src:"https://…mp3" }
