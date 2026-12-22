@@ -3097,7 +3097,7 @@ const AIDES=[
   if(/^lire-\d+-\d+$/.test(h)&&window.LIRE_LECONS&&LIRE_LECONS[LR_ID]){const c=LIRE_LECONS[LR_ID].cartes[LR_I];if(c&&lrsCache(c)){if(c.p&&c.p.length)o.push([c.h,c.p.join("<br>")]);if(c.piege)o.push(["⚠️ Attention",c.piege]);}}
   if(/^signes-(warsh|a)$/.test(h))o.push(["Les signes","De petits signes sur les lettres donnent la voyelle. En écriture maghrébine (xassidas, Coran Warsh), certains ont une forme à part. Le mot en or porte le signe."]);
   if(/^signes-(warsh|b)$/.test(h))o.push(["Règles de Warsh","Pour le Coran récité en Warsh. Dans les xassidas, on lit les signes tels qu'ils sont écrits."]);
-  return o.concat([["Avancer","Une leçon, puis son test (80 %). Un examen à la fin de chaque étape ouvre la suivante."],["Déjà lecteur ?","Sur une étape fermée, touchez ⏭ Examen."],["Écouter","Touchez 🔊 autant de fois que vous voulez."],["Les étapes",LIRE_NIV.map(v=>"<b>"+v.n+" · "+v.t+"</b> : "+v.s).join("<br>")],["📜 Attestation","Après chaque examen réussi."],["Oustaz","Rien ne remplace l'oreille d'un oustaz."]]);}],
+  return o.concat([["Avancer","Toutes les leçons sont ouvertes : passez de l'une à l'autre librement."],["Examen final","Un seul, à la fin : intermédiaire, difficile ou chronométré. On peut le passer directement."],["Écouter","Touchez 🔊 autant de fois que vous voulez."],["Les étapes",LIRE_NIV.map(v=>"<b>"+v.n+" · "+v.t+"</b> : "+v.s).join("<br>")],["📜 Attestation","Après l'examen final réussi (difficile ou chronométré)."],["Oustaz","Rien ne remplace l'oreille d'un oustaz."]]);}],
  [h=>/^(repetition|kurel-[12]|rep-(kurel-1|kurel-2|x|moi)-\d+)$/.test(h),"Répéter une xassida",()=>AIDE_REP.map(a=>[a[1],a[2]])],
  [h=>h==="dahira","Notre Dahira",()=>[["Notre mission",MISSION_D]]],
  [h=>h==="programme","Mon programme",()=>[["Les rappels","Quand le site est ouvert, il vous prévient à l'heure dite, avec un son doux."],["Site fermé","Ajoutez votre programme à l'agenda de votre téléphone."]]],
@@ -4320,14 +4320,14 @@ const ftOk=(k,n)=>!!FT[k+"-"+n];
 const ftNb=k=>((GD&&GD.lecons[k])||[]).filter((_,i)=>ftOk(k,i+1)).length;
 const ftSuiv=k=>{const L=(GD&&GD.lecons[k])||[];for(let i=0;i<L.length;i++)if(!ftOk(k,i+1))return i+1;return 0;};
 const ftAdmin=()=>!!COMPTE&&COMPTE.r==="admin";
-const ftOuvert=(k,n)=>n===1||ftOk(k,n)||ftOk(k,n-1)||ftAdmin();
+const ftOuvert=(k,n)=>true;
 PAGES.farata=()=>{if(!GD)return gdCharge();
  const tot=FT_K.reduce((a,k)=>a+(GD.lecons[k]||[]).length,0),fa=FT_K.reduce((a,k)=>a+ftNb(k),0);
  return `${entete("t-mos","Jàng · apprendre",`Farata<small class="ft-tr">Les obligations · ${fa} / ${tot} ✓</small>`,"","","#dahira")}
  <div class="wrap etroit stack" style="gap:14px">${FT_K.map((k,j)=>{const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k]||[],f=ftNb(k),s=ftSuiv(k);
    return `<section class="ft-et"><a class="ft-eh" href="#farata-${k}-${s||1}">${gdCouv(t,"ft-ic","")}<span class="ft-em"><b>${FT_WT[k]}</b><small>${esc(t.t)} · ${f} / ${L.length}</small><span class="lr-bar"><i style="width:${Math.round(f/Math.max(L.length,1)*100)}%"></i></span></span><span class="zc-fl">${icoFl}</span></a>
-   <div class="ft-chips">${L.map((l,i)=>{const n=i+1,o=ftOuvert(k,n);return o?`<a class="ft-ch${ftOk(k,n)?" ok":""}${n===s?" on":""}" href="#farata-${k}-${n}" title="${esc(l.t)}">${ftOk(k,n)?"✓":n}</a>`:`<span class="ft-ch ferme" aria-label="Leçon ${n}, fermée">${n}</span>`;}).join("")}</div></section>`;}).join("")}
- </div>${pied()}`;};
+   <div class="ft-chips">${L.map((l,i)=>{const n=i+1,o=true;return o?`<a class="ft-ch${ftOk(k,n)?" ok":""}${n===s?" on":""}" href="#farata-${k}-${n}" title="${esc(l.t)}">${ftOk(k,n)?"✓":n}</a>`:`<span class="ft-ch ferme" aria-label="Leçon ${n}, fermée">${n}</span>`;}).join("")}</div></section>`;}).join("")}
+ ${exfCarte("farata")}</div>${pied()}`;};
 /* Leçon des farata : l'essentiel en grand, choix Français / Wolof en haut. Le wolof vient mot pour mot de « Téere Tasawudus Sixaar - Wolof » (daaraykamil.com), reçu le 20/12/2026 ; les autres leçons restent en français tant qu'il n'y a pas de source. */
 let FT_LG=localStorage.getItem("ftLg")||"fr";
 function ftLg(l){FT_LG=l;localStorage.setItem("ftLg",l);route();}
@@ -4364,13 +4364,13 @@ function ftAnTog(el){const p=el.dataset.play==="1"?"0":"1";el.dataset.play=p;con
 setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.ft-anim[data-play="1"]').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)return;ftAnVa(el,(+el.dataset.i+1)%(+el.dataset.n));});},3600);
 const ftChoix=()=>`<div class="ft-lg" role="group" aria-label="Langue">${[["fr","FR"],["wo","WO"]].map(([c,t])=>`<button type="button" class="${FT_LG===c?"on":""}" aria-pressed="${FT_LG===c}" onclick="ftLg('${c}')">${t}</button>`).join("")}</div>`;
 function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return PAGES.farata();
- if(!ftOuvert(k,n))n=ftSuiv(k)||1;const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;
+ const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;if(!ftOk(k,n)){FT[k+"-"+n]={d:new Date().toISOString().slice(0,10)};ftSauve();}
  return `${entete("t-mos",FT_WT[k]+" · "+n+" / "+L.length,(()=>{const h=w&&(w.t||(w.f&&w.f.length&&w.f[0][0])||(w.g&&w.g.length&&w.g[0][0]));return h?`${esc(h.charAt(0).toUpperCase()+h.slice(1))}<small class="ft-tr">${esc(l.t)}</small>`:esc(l.t);})(),"","","#farata")}
  <div class="wrap etroit"><div class="ft-haut"><div class="gd-prog" aria-label="Leçon ${n} sur ${L.length}"><i style="width:${Math.round(n*100/L.length)}%"></i></div>${ftChoix()}</div>
   <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
   ${FT_ILL[k+"-"+n]?ftPos(FT_ILL[k+"-"+n]):""}${ftCorps(k,n,l)}</article>
-  ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null,ok=ftOk(k,n),lib=ok||ftAdmin(),nom=sk?(sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"):"Farata";
-   return `${lib?`<a class="ft-go" href="#farata-${k}-${n}-test">${ok?"✓ Refaire le test":"Faire le test"}</a>`:""}<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${lib?`<a class="ft-sv" href="${sk?`#farata-${sk[0]}-${sk[1]}`:"#farata"}">${nom} →</a>`:`<a class="ft-sv" href="#farata-${k}-${n}-test">Test → ${sk?nom:"fin"}</a>`}</nav>`;})()}
+  ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null,nom=sk?(sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"):"";
+   return `<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${sk?`<a class="ft-sv" href="#farata-${sk[0]}-${sk[1]}">${nom} →</a>`:`<a class="ft-sv" href="#farata-examen">Examen final →</a>`}</nav>`;})()}
  </div>${pied()}`;}
 let FTQ=null;
 function ftQuestions(k,n){const l=GD.lecons[k][n-1],autre=FT_K.find(x=>x!==k),nm=x=>sansAcc(x).replace(/[^a-z0-9]/g,"");
@@ -7638,9 +7638,10 @@ function route(){const yG=GARDE?window.scrollY:0;
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
   if(h==="accueil"&&COMPTE&&!NV.d&&!NV.vu){NV.vu=1;nvSauve();location.replace("#niveau");return;}
   if(/^(mushafw?|diouki)(-\d+)?$/.test(h))ED=MU_EDS[h.split("-")[0]];
-  if(h==="attestation-general"){html=pageAttestationG();page="al-quran";}
+  if(/^(lire|farata)-examen(-(inter|diff|chrono))?$/.test(h)){const q=h.split("-");html=q[2]?exfJeu(q[0],q[2]):exfPage(q[0]);page=q[0]==="lire"?"accueil":"dahira";}
+  else if(h==="attestation-general"){html=pageAttestationG();page="al-quran";}
   else if(/^attestation-\d$/.test(h)){html=pageAttestation(+h.slice(12));page="al-quran";}
-  else if(/^lire-\d+-\d+-test$/.test(h)){html=pageTest(h.slice(5,-5));page="accueil";}
+  else if(/^lire-\d+-\d+-test$/.test(h)){html=pageLecon(h.slice(5,-5));page="accueil";}
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="accueil";}
   else if(/^xpdf-\d+$/.test(h)){html=pageXasPdf(+h.slice(5));page="les-xassidas";}
   else if(/^coran-pdf-\d+$/.test(h)){html=pageCoranPdf(+h.split("-")[2]);page="al-quran";}
@@ -7658,7 +7659,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^genie-duel-\d{6}$/.test(h)){html=PAGES.genie();page="dahira";}
   else if(/^mouridisme(-[a-z-]+)?$/.test(h)){html=pageMouridisme(h.slice(11));page="dahira";}
   else if(/^(essai-)?zikrs-[a-z]+$/.test(h)){html=pageZC(h.replace(/^(essai-)?zikrs-/,""));page="accueil";}
-  else if(/^farata-[a-z]+-\d+-test$/.test(h)){const m=h.split("-");html=pageFTT(m[1],+m[2]);page="dahira";}
+  else if(/^farata-[a-z]+-\d+-test$/.test(h)){const m=h.split("-");html=pageFT(m[1],+m[2]);page="dahira";}
   else if(/^farata-[a-z]+-\d+$/.test(h)){const m=h.split("-");html=pageFT(m[1],+m[2]);page="dahira";}
   else if(/^lecons-[a-z]+(-\d+)?$/.test(h)){const m=h.match(/^lecons-([a-z]+)(?:-(\d+))?$/);html=m[2]?pageGDL(m[1],+m[2]):pageGD(m[1]);page="dahira";}
   else if(/^ramadan-sons-\d{4}$/.test(h)){html=pageRmAn(+h.split("-")[2]);page="medias";}
@@ -8150,7 +8151,7 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 .ft-k{font-style:normal;color:var(--or);font-weight:700}
 .ft-ph{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px;counter-reset:ph}.ft-ph li{position:relative;padding:14px 14px 14px 52px;border-radius:18px;background:rgba(3,40,38,.45);font-size:1.12rem;line-height:1.5;counter-increment:ph}.ft-ph li::before{content:counter(ph);position:absolute;left:14px;top:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-weight:700;font-size:.85rem}
 .ft-carte .zc-bf{margin-top:12px}
-.ft-pos.wo figcaption b,.ft-pos.wo figcaption small,.ft-pos.wo .ft-pos-h>b{display:none}.ft-nav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 10px}.ft-nav a{flex:1;text-align:center;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}.ft-nav a.ft-sv{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
+.exf-c{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.exf-c small{display:block;opacity:.8}.exf-i{font-size:30px}.exf-t{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:8px}.exf-t i{display:block;height:100%;width:100%;background:#d4af37;transition:width .1s linear}.ft-pos.wo figcaption b,.ft-pos.wo figcaption small,.ft-pos.wo .ft-pos-h>b{display:none}.ft-nav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 10px}.ft-nav a{flex:1;text-align:center;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}.ft-nav a.ft-sv{background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;border-color:transparent}
 .ft-go{display:block;width:max-content;margin:18px auto 8px;padding:10px 22px;border-radius:999px;border:1px solid rgba(243,210,122,.55);color:var(--or);font-weight:600;font-size:.92rem;text-decoration:none}
 .ft-q{padding:16px;display:flex;flex-direction:column;gap:12px}.ft-q>b{font-size:1rem;line-height:1.35}.ft-rs{display:flex;flex-direction:column;gap:8px}.ft-r{text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:.93rem;line-height:1.35;cursor:pointer}.ft-r.bon{border-color:#5FD08A;background:rgba(95,208,138,.18)}.ft-r.faux{border-color:#E86A6A;background:rgba(232,106,106,.16)}.ft-r:disabled{cursor:default}
 .ft-res{padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.ft-res b{font-size:1.2rem}.ft-res.ok b{color:var(--or)}
@@ -8238,7 +8239,7 @@ PAGES.lire=()=>{lrsExamens();const E=lireEtat(),faites=Object.keys(E).filter(k=>
   <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>✓ leçons</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>📅 jours</small></div><div class="lr-glass lr-stat"><b>${faites.reduce((a,k)=>a+((LIRE_LECONS[k]||{}).n||0),0)}</b><small>ا ب lettres</small></div></div>
   <div class="lr-cartes">${LIRE_NIV.map(v=>{const L=lecs(v.n),f=L.filter(k=>E[k]&&E[k].ok).length,o=ouvert(v.n)&&L.length,h=o?`#lire-${L.find(k=>!(E[k]&&E[k].ok))||L[0]}`:"",ex=lrsExamNiv(v.n-1),ok=lrsNivOK(v.n),c=LRS_CARTE[v.n]||["",""];
    return `<${o?`a href="${h}"`:"div"} class="zc-carte${o?"":" ferme"}"><span class="zc-img gd-ill"><span class="lr-gl" lang="ar" dir="rtl">${c[0]}</span><b><i>${ok?"✓":v.n}</i>${v.t}</b></span><span class="zc-bas"><span><strong>${c[1]}</strong><small>${o?`${f} / ${L.length} leçons`:`🔒 ${L.length?L.length+" leçons":"Bientôt"}`}</small>${o?`<span class="lr-bar"><i style="width:${Math.round(f/Math.max(L.length,1)*100)}%"></i></span>`:""}</span>${o?`<span class="zc-fl">${icoFl}</span>`:(L.length&&ex?`<a href="#lire-${ex}" class="chip" style="flex:none;text-decoration:none">⏭ Examen ${v.n-1}</a>`:"")}</span></${o?"a":"div"}>${o?lrsChips(v.n):""}`;}).join("")}</div>
-  ${(()=>{const t=lrsToutOK(),k=lrsNbNivOK();return `<a class="lr-glass lr-carte" href="${t?"#attestation-general":"#lire"}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;${t?"":"opacity:.75"}"><span style="font-size:30px">${t?"🏅":"🔒"}</span><span style="flex:1"><b>Attestation générale</b><small style="display:block;opacity:.8">${t?"Cours terminé · touche pour la télécharger":k+" / 9 niveaux réussis"}</small></span></a>`;})()}
+  ${exfCarte("lire")}${lrsToutOK()?`<a class="lr-glass lr-carte" href="#attestation-general" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><span style="font-size:30px">🏅</span><span style="flex:1"><b>Attestation générale</b><small style="display:block;opacity:.8">Touche pour la télécharger</small></span></a>`:""}
  </div></div>${pied()}`;};
 PAGES["programme-lire"]=()=>{setTimeout(()=>{if(location.hash==="#programme-lire")location.replace("#lire");},0);return PAGES.lire();};
 var LRS_OBJ={"7-1":"Connaître les 5 zones de sortie des lettres.","7-2":"Situer les 6 lettres de la gorge.","7-3":"Situer ڧ ك ج ش ي ض sur la langue.","7-4":"Situer les lettres du bout de la langue.","7-5":"Situer les lettres des lèvres et la ghunna du nez.","1-1": "Reconnaître et nommer ا ب ت ث ; lire de droite à gauche.", "1-2": "Distinguer ج ح خ (même forme, points différents).", "1-3": "Reconnaître د ذ ر ز et comprendre qu'elles ne s'attachent pas.", "1-4": "Distinguer س ش ص ض, lettres légères et lettres emphatiques.", "1-5": "Prononcer ط ظ ع غ, sons absents du français.", "1-6": "Lire ڢ ڧ ك ل avec les points du Warsh (fâ' dessous, qâf dessus).", "1-7": "Reconnaître م ن ه و ي et réviser les 28 lettres.", "2-1": "Lire fatha, kasra et damma sur chaque lettre.", "2-2": "Distinguer voyelle brève et voyelle longue (â, î, û).", "2-3": "Lire le tanwîn : les deux dammas, fathatayn, kasratayn.", "2-4": "Lire une lettre sans voyelle (soukoûn).", "2-5": "Lire une lettre doublée (chadda) et sa voyelle.", "3-1": "Reconnaître les 4 formes d'une lettre (seule, début, milieu, fin).", "3-2": "Reconnaître ج ح خ dans un mot.", "3-3": "Reconnaître س ش ص ض dans un mot.", "3-4": "Reconnaître ط ظ ع غ dans un mot.", "3-5": "Reconnaître ڢ ڧ ك ل م ه dans un mot.", "3-6": "Repérer les 6 lettres qui ne s'attachent pas à la suivante.", "4-1": "Dire quand و et ي sont des consonnes ou des voyelles longues.", "4-2": "Lire le hamza et reconnaître ses supports.", "4-3": "Lire un mot contenant une lettre qui ne s'attache pas.", "4-4": "Lire une lettre doublée à l'intérieur d'un mot.", "5-1": "Lire un mot complet, syllabe par syllabe.", "5-2": "Lire correctement les sons longs dans un mot.", "5-3": "Lire le soukoûn dans un mot.", "5-4": "Lire la chadda, « ay » et « aw » dans un mot.", "5-5": "Lire la forme d'un mot à l'arrêt (bâb, dâr, kitâb…).", "6-1": "Lire et écouter la Fâtiha, versets 1 à 4.", "6-2": "Lire et écouter la Fâtiha, versets 5 à 7.", "6-3": "Lire et écouter la sourate Al-Ikhlâs.", "6-4": "Lire et écouter la sourate Al-Falaq.", "6-5": "Lire et écouter la sourate An-Nâs.", "0-1": "Comprendre le but du cours et comment avancer.", "0-2": "Connaître l'imam Nâfi' et la lecture Warsh.", "0-3": "Connaître les convenances envers le Coran et le déroulement du cours.", "8-1": "Connaître les grandes particularités de la lecture Warsh.", "8-2": "Comprendre le naql, le transfert de la voyelle de la hamza.", "8-3": "Reconnaître le lâm lourd après ص ط ظ.", "8-4": "Reconnaître le madd al-badal.", "9-1": "Appliquer les 4 règles du noûn sâkin et du tanwîn.", "9-2": "Appliquer les 3 règles du mîm sâkin.", "9-3": "Reconnaître les lettres de la qalqala.", "9-4": "S'arrêter et reprendre correctement.", "6-6": "Dire le lâm du nom « Allah » lourd ou léger selon la voyelle qui précède."};
@@ -8266,7 +8267,7 @@ function lrsDessineAtt(cv,n,nom){const W=1600,H=1130,c=cv.getContext("2d");cv.wi
  T("Application du Dahira Jalibatoul Marahib",1038,24,"#8fb3ad");}
 function lrsMajAtt(n){const cv=document.getElementById("attCv");if(!cv)return;const nom=document.getElementById("attNom"),v=nom?nom.value:lrsNomAtt();const f=()=>lrsDessineAtt(cv,n,v);try{if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px Poppins"),document.fonts.load("40px 'Scheherazade New'")]).then(f,f);else f();}catch(e){f();}f();}
 function lrsTelAtt(n){const cv=document.getElementById("attCv"),nom=(document.getElementById("attNom")||{}).value||"";lrsNomAtt(nom);lrsDessineAtt(cv,n,nom);cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Attestation niveau "+n+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);},"image/png");}
-function pageAttestation(n){if(!window.LIRE_LECONS)return "";lrsExamens();const nv=LIRE_NIV[n];
+function pageAttestation(n){return pageAttestationG();const nv=LIRE_NIV[n];
  if(!nv||!lrsExamNiv(n)||!lrsNivOK(n))return `<div class="lr-bg">${entete("t-coran","Attestation","Attestation de réussite","","","#lire")}<div class="wrap etroit stack"><div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:70px">🔒</div><p>Réussis d'abord l'examen du niveau ${n} pour obtenir ton attestation.</p><a class="btn btn-or" href="#lire">Les étapes</a></div></div></div>${pied()}`;
  setTimeout(()=>lrsMajAtt(n),60);setTimeout(lrsFete,400);
  return `<div class="lr-bg">${entete("t-coran","Niveau "+n+" · "+nv.t,"Mon attestation","Écris ton nom, puis télécharge l'image.","","#lire")}<div class="wrap etroit stack" style="gap:12px">
@@ -8275,8 +8276,8 @@ function pageAttestation(n){if(!window.LIRE_LECONS)return "";lrsExamens();const 
   <button class="btn btn-or" type="button" onclick="lrsTelAtt(${n})">Télécharger mon attestation</button>
   <a class="btn btn-doux" href="#lire" style="text-align:center">Les étapes</a></div></div>${pied()}`;}
 /* Attestation générale : les 9 niveaux (1 à 9) réussis. Le niveau 0 est une introduction, non bloquante. */
-function lrsToutOK(){if(!window.LIRE_LECONS)return false;lrsExamens();return LIRE_NIV.every(v=>v.n===0||(!!lrsExamNiv(v.n)&&lrsNivOK(v.n)));}
-function lrsNbNivOK(){return LIRE_NIV.filter(v=>v.n>0&&lrsExamNiv(v.n)&&lrsNivOK(v.n)).length;}
+function lrsToutOK(){return exfReussi("lire");}
+function lrsNbNivOK(){return LIRE_NIV.filter(v=>v.n>0&&lrsNivOK(v.n)).length;}
 function lrsDateFinale(){const E=lireEtat();let m="";LIRE_NIV.forEach(v=>{const e=lrsExamNiv(v.n),d=e&&E[e]&&E[e].d;if(d&&d>m)m=d;});if(!m)return dateFr(Date.now());const p=m.split("-");return dateFr(new Date(+p[0],+p[1]-1,+p[2]).getTime());}
 function lrsDessineAttG(cv,nom){const W=1600,H=1130,c=cv.getContext("2d");cv.width=W;cv.height=H;
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#27504d");g.addColorStop(1,"#162b2a");c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -8299,7 +8300,7 @@ function lrsDessineAttG(cv,nom){const W=1600,H=1130,c=cv.getContext("2d");cv.wid
 function lrsMajAttG(){const cv=document.getElementById("attCv");if(!cv)return;const nom=document.getElementById("attNom"),v=nom?nom.value:lrsNomAtt();const f=()=>lrsDessineAttG(cv,v);try{if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px Poppins"),document.fonts.load("40px 'Scheherazade New'")]).then(f,f);else f();}catch(e){f();}f();}
 function lrsTelAttG(){const cv=document.getElementById("attCv"),nom=(document.getElementById("attNom")||{}).value||"";lrsNomAtt(nom);lrsDessineAttG(cv,nom);cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Attestation generale.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);},"image/png");}
 function pageAttestationG(){if(!window.LIRE_LECONS)return "";
- if(!lrsToutOK())return `<div class="lr-bg">${entete("t-coran","Attestation","Attestation générale","","","#lire")}<div class="wrap etroit stack"><div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:70px">🔒</div><p>Réussis les examens des 9 niveaux pour obtenir l'attestation générale.</p><p class="muted">${lrsNbNivOK()} / 9 niveaux réussis</p><a class="btn btn-or" href="#lire">Les étapes</a></div></div></div>${pied()}`;
+ if(!lrsToutOK())return `<div class="lr-bg">${entete("t-coran","Attestation","Attestation générale","","","#lire")}<div class="wrap etroit stack"><div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:70px">🔒</div><p>Réussis l'examen final, niveau difficile ou chronométré, pour obtenir l'attestation générale.</p><a class="btn btn-or" href="#lire-examen">Examen final</a></div></div></div>${pied()}`;
  setTimeout(lrsMajAttG,60);setTimeout(lrsFete,400);
  return `<div class="lr-bg">${entete("t-coran","Fin du cours","Mon attestation générale","Écris ton nom, puis télécharge l'image.","","#lire")}<div class="wrap etroit stack" style="gap:12px">
   <div class="lr-glass" style="padding:12px 14px;border-radius:16px"><label for="attNom"><b>Ton nom complet</b></label><input id="attNom" type="text" value="${lrsNomAtt().replace(/"/g,"&quot;")}" maxlength="60" autocomplete="name" placeholder="Prénom et nom" oninput="lrsNomAtt(this.value);lrsMajAttG()" style="width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:10px;font-size:1rem"></div>
@@ -8582,7 +8583,7 @@ function lrsExamMots(n){const W=[];[1,2,3,4].forEach(i=>(LRS_W[n+"-"+i]||[]).for
  ms.slice(5,10).forEach(x=>{const r=lrsMel([x.tr].concat(lrsMel(W.filter(y=>y.tr!==x.tr)).slice(0,2).map(y=>y.tr)));T.push({q:"Comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.tr)});});
  if(n===5&&window.LRS_STOP){const L=window.LRS_STOP;lrsMel(L).slice(0,2).forEach((x,i)=>{const r=lrsMel([x.stop,x.tr,x.stop+"a"]);T[8+i]={q:"À l'arrêt, comment se lit <span class=\"lr-ar\" lang=\"ar\">"+x.ar+"</span> ?",r:r,b:r.indexOf(x.stop)};});}
  return T;}
-function lrsExamens(){if(window.LRS_EXOK)return;window.LRS_EXOK=1;
+function lrsExamens(){return;
  [2,3,4,5,6,7,8,9].forEach(n=>{const ks=Object.keys(LIRE_LECONS).filter(k=>LIRE_LECONS[k].niv===n&&!LIRE_LECONS[k].exam).sort((a,b)=>a.split("-")[1]-b.split("-")[1]);
   if(!ks.length||Object.keys(LIRE_LECONS).some(k=>LIRE_LECONS[k].niv===n&&LIRE_LECONS[k].exam))return;
   const P=ks.map(k=>LIRE_LECONS[k].test.slice()),T0=(n===4||n===5)?lrsExamMots(n):null,T=T0||[];
@@ -8595,8 +8596,8 @@ function lrsFait(k){const e=lireEtat()[k];return !!(e&&e.ok);}
 function lrsExamNiv(n){return lrsKeys().find(k=>LIRE_LECONS[k].niv===n&&LIRE_LECONS[k].exam);}
 function lrsNivOK(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks.length)return n<=0;
  const ex=ks.find(k=>LIRE_LECONS[k].exam);if(ex)return lrsFait(ex);return ks.every(lrsFait);}
-function lrsNivOuvert(n){return n<=1||lrsNivOK(n-1);}
-function lrsBloque(k){const L=LIRE_LECONS[k];if(!L)return null;const n=L.niv;
+function lrsNivOuvert(n){return true;}
+function lrsBloque(k){return null;const L=LIRE_LECONS[k];const n=L.niv;
  if(!lrsNivOuvert(n))return {niv:n-1};
  if(!L.exam&&!lrsNivOK(n)){const ks=lrsKeys().filter(x=>LIRE_LECONS[x].niv===n&&!LIRE_LECONS[x].exam),p=ks.slice(0,ks.indexOf(k)).find(x=>!lrsFait(x));if(p)return {lecon:p};}
  return null;}
@@ -8777,8 +8778,46 @@ function lrsChips(n){const ks=lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);if(!ks
   q("Après un arrêt, on reprend…",["Là où le sens reste correct","N'importe où","Toujours au milieu d'un mot"],0)]}
  });
 })();
+/* Examen final unique (Apprendre à lire, Farata) : plus de tests entre les leçons (demande d'Ousmane, 22/12/2026).
+   Trois niveaux : intermédiaire, difficile, chronométré. On peut le passer directement, sans faire les leçons. */
+const EXF_NIV=[["inter","Intermédiaire","10 questions · 70 %",10,.7,0],["diff","Difficile","20 questions · 80 %",20,.8,0],["chrono","Chronométré","15 questions · 15 s chacune",15,.7,15]];
+const EXF_MOD={
+ lire:{t:"Apprendre à lire",ret:"#lire",ent:"t-coran",bg:"lr-bg",pool(){if(!window.LIRE_LECONS)return [];return Object.keys(LIRE_LECONS).filter(k=>!LIRE_LECONS[k].exam).flatMap(k=>(LIRE_LECONS[k].test||[]).filter(q=>q&&q.r&&q.r.length>1).map(q=>({q:q.q,r:q.r.slice(),b:q.b,ar:q.ar,son:q.son})));}},
+ farata:{t:"Farata",ret:"#farata",ent:"t-mos",bg:"",pool(){if(!GD)return [];return FT_K.flatMap(k=>(GD.lecons[k]||[]).flatMap((_,i)=>{try{return ftQuestions(k,i+1).map(q=>({q:esc(q.q),r:q.ch.map(esc),b:q.ok}));}catch(e){return [];}}));}}};
+const exfEtat=()=>{try{return JSON.parse(localStorage.getItem("exf")||"{}");}catch(e){return {};}};
+const exfReussi=m=>{const E=exfEtat()[m]||{};return !!((E.diff&&E.diff.ok)||(E.chrono&&E.chrono.ok));};
+function exfCarte(m){const E=exfEtat()[m]||{},ok=EXF_NIV.filter(v=>E[v[0]]&&E[v[0]].ok).length;
+ return `<a class="lr-glass lr-carte exf-c" href="#${m}-examen"><span class="exf-i">🎓</span><span style="flex:1"><b>Examen final</b><small>${ok?ok+" / 3 niveaux réussis":"Intermédiaire · difficile · chronométré"}</small></span><span class="zc-fl">${icoFl}</span></a>`;}
+function exfPage(m){const M=EXF_MOD[m];if(m==="farata"&&!GD)return gdCharge();const E=exfEtat()[m]||{};
+ return `<div class="${M.bg}">${entete(M.ent,M.t,"Examen final","Quand tu veux, même sans faire les leçons.","",M.ret)}<div class="wrap etroit stack" style="gap:12px">
+ ${EXF_NIV.map(([k,t,d])=>{const r=E[k];return `<a class="lr-glass lr-carte exf-c" href="#${m}-examen-${k}"><span class="exf-i">${k==="chrono"?"⏱":k==="diff"?"💪":"🙂"}</span><span style="flex:1"><b>${t}</b><small>${d}${r?` · meilleur : ${r.sc} / ${r.n}${r.ok?" ✓":""}`:""}</small></span><span class="zc-fl">${icoFl}</span></a>`;}).join("")}
+ ${m==="lire"?`<p class="muted centre" style="margin:0">Difficile ou chronométré réussi : attestation générale.</p>`:""}</div></div>${pied()}`;}
+let EXF=null;
+function exfMel(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function exfJeu(m,k){const M=EXF_MOD[m],v=EXF_NIV.find(x=>x[0]===k);if(!M||!v)return exfPage(m);if(m==="farata"&&!GD)return gdCharge();
+ const Q=exfMel(M.pool()).slice(0,v[3]).map(q=>{const bonne=q.r[q.b],r=exfMel(q.r);return Object.assign({},q,{r,b:r.indexOf(bonne)});});
+ if(!Q.length)return exfPage(m);
+ clearInterval(EXF&&EXF.tm);EXF={m,k,v,Q,i:0,sc:0,tm:0};setTimeout(exfQ,0);
+ return `<div class="${M.bg}">${entete(M.ent,M.t+" · examen final",v[1],v[2],"","#"+m+"-examen")}<div class="wrap etroit stack" id="exfZ"></div></div>${pied()}`;}
+function exfQ(){const z=$("#exfZ");if(!z||!EXF)return;clearInterval(EXF.tm);const {Q,i,v}=EXF;
+ if(i>=Q.length)return exfFin();const q=Q[i];
+ z.innerHTML=`<div class="lr-glass lr-q"><span class="lr-eb">Question ${i+1} / ${Q.length}</span>${v[5]?`<span class="exf-t"><i id="exfT"></i></span>`:""}<h2 style="margin:.4em 0 0">${q.q}</h2>${q.son?`<div class="lr-son-q"><button class="lr-ecoute" type="button" onclick="lrsPlay('${q.son[0]}','${q.son[1]}')">${ico("son",22)} Écouter</button></div>`:""}
+ <div class="lr-rep">${q.r.map((r,k)=>`<button type="button" onclick="exfRep(this,${k})"><span class="${q.ar?"lr-ar":""}"${q.ar?' lang="ar"':""}>${r}</span></button>`).join("")}</div></div>`;
+ if(q.son)setTimeout(()=>{try{lrsPlay(q.son[0],q.son[1]);}catch(e){}},350);
+ if(v[5]){const t0=Date.now(),T=v[5]*1000;EXF.tm=setInterval(()=>{const r=1-(Date.now()-t0)/T,b=$("#exfT");if(b)b.style.width=Math.max(0,r*100)+"%";if(r<=0){clearInterval(EXF.tm);exfRep(null,-1);}},100);}}
+function exfRep(b,k){if(!EXF)return;clearInterval(EXF.tm);const q=EXF.Q[EXF.i],z=$("#exfZ");if(!z)return;const bs=z.querySelectorAll(".lr-rep button");if(!bs.length||bs[0].disabled)return;
+ bs.forEach(x=>x.disabled=true);if(k===q.b){b.classList.add("ok");EXF.sc++;}else{if(b)b.classList.add("ko");bs[q.b]&&bs[q.b].classList.add("ok");}
+ setTimeout(()=>{if(!EXF)return;EXF.i++;exfQ();},k===q.b?700:1300);}
+function exfFin(){const {m,k,v,Q,sc}=EXF,N=Q.length,ok=sc>=Math.ceil(N*v[4]),A=exfEtat(),E=A[m]||(A[m]={}),d=new Date().toISOString().slice(0,10);
+ if(!E[k]||sc>E[k].sc||(ok&&!E[k].ok))E[k]={sc,n:N,ok:ok||!!(E[k]&&E[k].ok),d};try{localStorage.setItem("exf",JSON.stringify(A));}catch(e){}
+ if(ok&&typeof lrsFete==="function")setTimeout(lrsFete,250);
+ $("#exfZ").innerHTML=`<div class="lr-glass lr-carte" style="text-align:center"><div class="lr-grand" style="font-size:84px">${ok?"🎓":"💪"}</div><h2 style="margin:0">${ok?"Réussi !":"Encore un petit effort"}</h2><p>${sc} / ${N} · ${v[1]}</p>
+ ${ok&&m==="lire"&&k!=="inter"?`<a class="btn btn-or" href="#attestation-general">Obtenir mon attestation</a>`:""}<a class="btn ${ok&&m==="lire"&&k!=="inter"?"btn-doux":"btn-or"}" href="#${m}-examen-${k}" onclick="setTimeout(ici,0)">Refaire</a><a class="btn btn-doux" href="#${m}-examen">Autre niveau</a><a class="btn btn-doux" href="${EXF_MOD[m].ret}">Les leçons</a></div>`;EXF=null;}
+function lrsFin(id){const E=lireEtat();if(!(E[id]&&E[id].ok)){const d=new Date();E[id]={ok:1,lu:1,d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};lireSauve(E);}
+ const ks=lrsKeys().filter(z=>!LIRE_LECONS[z].exam),n=ks[ks.indexOf(id)+1];
+ return n?`<a class="btn btn-or" href="#lire-${n}">Leçon suivante →</a>`:`<a class="btn btn-or" href="#lire-examen">Examen final →</a>`;}
 function lireCorps(){const L=LIRE_LECONS[LR_ID],n=L.cartes.length,der=LR_I===n-1;
- return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?`<a class="btn btn-or" href="#lire-${LR_ID}-test">Passer le test</a>`:`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
+ return `${carteLire(L.cartes[LR_I])}<div class="lr-nav"><button class="btn btn-doux" type="button" onclick="lireAller(-1)" ${LR_I?"":"disabled"}>←</button><span class="lr-dots">${L.cartes.map((_,k)=>`<i class="${k===LR_I?"on":""}"></i>`).join("")}</span>${der?lrsFin(LR_ID):`<button class="btn btn-or" type="button" onclick="lireAller(1)">Suivant →</button>`}</div>`;}
 function pageLecon(id){if(!window.LIRE_LECONS)return "";lrsExamens();const L=LIRE_LECONS[id];if(!L)return PAGES.lire();{const b=lrsBloque(id);if(b)return lrsPageVerrou(id,b);}if(LR_ID!==id){LR_ID=id;LR_I=0;}
  return `<div class="lr-bg">${entete("t-coran","Niveau "+L.niv+" · "+(LIRE_NIV[L.niv]||{}).t,L.t,"","","#lire")}<div class="wrap etroit stack" id="lrZone">${lireCorps()}</div></div>${pied()}`;}
 function pageTest(id){if(!window.LIRE_LECONS)return "";lrsExamens();const L=LIRE_LECONS[id];if(!L)return PAGES.lire();{const b=lrsBloque(id);if(b)return lrsPageVerrou(id,b);}LR_ID=id;LR_Q=0;LR_SC=0;lrsMelTest(id);
