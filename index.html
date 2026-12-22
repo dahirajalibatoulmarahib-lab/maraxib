@@ -2564,6 +2564,14 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .da-n{display:flex;align-items:center;gap:6px;min-width:0}
 .da-n .dir-av{width:22px;height:22px;box-shadow:0 0 0 1.5px var(--or);font-size:.6rem}
 .da-n b{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-lg .dir-av{width:40px;height:40px}
+.dir-liste{display:flex;flex-direction:column;gap:2px}
+.dir-li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:var(--perle);text-align:left;cursor:pointer}
+.dir-li img{width:132px;flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:rgba(255,255,255,.06)}
+.dir-li .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dir-li b{font-size:.84rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dir-li small{font-size:.72rem;color:var(--doux)}
+.mod-f .dir-lect{min-width:min(86vw,720px)}
 </style>
 
 <style id="design-2027">
@@ -3052,7 +3060,7 @@ function majAide(){const b=document.getElementById("btnAide");if(b)b.hidden=!aid
 addEventListener("hashchange",()=>setTimeout(majAide,0));setTimeout(majAide,0);
 let SOUS_AIDE=null;
 const sousLong=s=>typeof s==="string"&&s.length>20&&!/</.test(s)&&/\.\s*$/.test(s);
-const entete=(cls,eb,t,sous,extra="",retour="")=>{const lg=sousLong(sous);if(lg)SOUS_AIDE={h:(location.hash||"#accueil").slice(1),t,d:sous};return `<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or" aria-label="Retour" style="display:inline-flex;align-items:center;gap:6px"${/^#lire-\d/.test(retour)?"":' onclick="if(history.length>1){history.back();return false}"'}>${ico("gauche",18)} ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Médias","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Retour","#les-xassidas":"Xassidas","#al-quran":"Al-Qur'an","#rep-choix":"Répétition libre","#medias":"Médias","#podcast":"Podcast","#podcast-abdourahmane":"Serigne Abdourahmane","#ramadan-sons":"Sons du Ramadan","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#farata":"Les farata","#repetition":"Répétition","#wird":"Wird","#mes-wirds":"Wird","#wird-mahfouz":"Wird Mahfouz","#nafila":"Nafila du Ramadan","#xurratul-ayni":"Xurratul Ayni","#xassidas":"Xassidas","#jang":"Apprendre","#lire":"Apprendre à lire","#coran-audio":"Écouter le Coran"})[retour]||(/^#ramadan-sons-\d{4}$/.test(retour)?"Ramadan "+retour.slice(-4):"Retour")}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1><span class="orn-sep" aria-hidden="true"></span>${sous&&!lg?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;};
+const entete=(cls,eb,t,sous,extra="",retour="")=>{const lg=sousLong(sous);if(lg)SOUS_AIDE={h:(location.hash||"#accueil").slice(1),t,d:sous};return `<section class="plein tete-page ${cls}"><div class="wrap stack">${retour?`<a href="${retour}" class="lien-or" aria-label="Retour" style="display:inline-flex;align-items:center;gap:6px"${/^#lire-\d/.test(retour)?"":' onclick="if(history.length>1){history.back();return false}"'}>${ico("gauche",18)} ${({"#mouridisme":"Histoire du mouridisme","#ecouter":"Médias","#ecouter-xassidas":"Xassidas","#ecouter-kurel":"Kurel","#kaggu":"Retour","#les-xassidas":"Xassidas","#al-quran":"Al-Qur'an","#rep-choix":"Répétition libre","#medias":"Médias","#podcast":"Podcast","#direct":"En direct","#podcast-abdourahmane":"Serigne Abdourahmane","#ramadan-sons":"Sons du Ramadan","#ecouter-kurel":"Kurel","#dahira":"Notre Dahira","#farata":"Les farata","#repetition":"Répétition","#wird":"Wird","#mes-wirds":"Wird","#wird-mahfouz":"Wird Mahfouz","#nafila":"Nafila du Ramadan","#xurratul-ayni":"Xurratul Ayni","#xassidas":"Xassidas","#jang":"Apprendre","#lire":"Apprendre à lire","#coran-audio":"Écouter le Coran"})[retour]||(/^#ramadan-sons-\d{4}$/.test(retour)?"Ramadan "+retour.slice(-4):"Retour")}</a>`:""}<span class="eyebrow">${eb}</span><h1>${t}</h1><span class="orn-sep" aria-hidden="true"></span>${sous&&!lg?`<p class="muted" style="max-width:60ch">${sous}</p>`:""}${extra}</div></section>`;};
 const pied=(acc)=>`<footer class="pied-s"><div class="wrap"><div class="ps-l"><img src="assets/logo_maraxib_blanc.png" alt="Dahira Jalibatoul Marahib"><b>Dahira Jalibatoul Marahib</b><div class="reseaux"><a href="https://www.instagram.com/maraxib_digital" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>  <a href="https://www.tiktok.com/@maraxibdigital" aria-label="TikTok"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>  <a href="https://www.facebook.com/share/1H6VvUvEx9/" aria-label="Facebook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.2h2V21h3.4v-8.8h2.6l.5-3.2h-3.1V7a1 1 0 0 1 1-1H15z"/></svg></a>  <a href="${YT}" aria-label="YouTube"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div></div>
  ${appInstallee()?"":`<button class="ps-inst" type="button" onclick="proposeInstall(true)">${ico("dl",14)} Installer l'application</button>`}<p>Commission Digitale · Touba Pikine · © 2026${acc?` <a href="#bureau" aria-label="Espace bureau" style="opacity:.3;color:inherit;line-height:0">${ico("cadenas",10)}</a>`:""}</p></div></footer>`;
 const RUBRIQUES=[["#les-xassidas","xassidas","Xassidas","Drous, écouter"],["#al-quran","coran","Al-Qur'an","Lire et écouter le Coran"],["#medias","micro","Médias","Podcast et écoute"],["#dahira","minaret","Notre Dahira","Dahira du dimanche, Ziar, histoire"]];
@@ -5021,34 +5029,36 @@ function joueYT(h,id,emb){
  const z=document.getElementById("dj-"+h);if(!z)return;
  z.innerHTML=`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
  z.scrollIntoView({behavior:"smooth",block:"center"});}
-function zoneDirect(d){
- const L=chainesDirect(d),H=L.find(c=>c.live);
- const hero=H?`<section class="dir-hero"><div class="dir-ht">${avDirect(H)}<span class="mid"><span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span><b>${esc(H.nom)}</b></span>${ytLogo(16)}</div>
-  <div id="dj-${H.h}"><button type="button" class="dir-pv" onclick="joueYT('${H.h}','${H.live.id}',${H.embed})" aria-label="Regarder le direct"><img src="https://i.ytimg.com/vi/${H.live.id}/hqdefault_live.jpg" onerror="this.src='https://i.ytimg.com/vi/${H.live.id}/hqdefault.jpg'" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>
-  ${H.live.titre?`<p class="dir-titre">${esc(H.live.titre)}</p>`:""}${stripYT(H)}</section>`:"";
- return hero+L.filter(c=>c!==H).concat([]).map(c=>`<section class="dir-c">
-  <div class="dir-t">${avDirect(c)}<span class="mid"><b>${esc(c.nom)}</b><small>${c.live?`<span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span>`:(c.v.length?"Dernières vidéos":"")}</small></span><a class="dir-yt" href="https://www.youtube.com/@${c.h}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(c.nom)} sur YouTube">${ytLogo(14)}</a></div>
-  <div id="dj-${c.h}">${c.live?`<button type="button" class="dir-pv" onclick="joueYT('${c.h}','${c.live.id}',${c.embed})" aria-label="Regarder le direct"><img src="https://i.ytimg.com/vi/${c.live.id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",28)}</span></button>`:""}</div>
-  ${c.v.length?stripYT(c):`<a class="dir-ouvre" href="https://www.youtube.com/@${c.h}" target="_blank" rel="noopener">${ytLogo(12)} Ouvrir la chaîne</a>`}
- </section>`).join("");}
-let DIR_AUTO=null;
-async function majDirect(){const d=await chargeDirect();const z=$("#dirZone");if(!z||location.hash!=="#direct")return;z.innerHTML=zoneDirect(d);
- if(DIR_AUTO){const c=chainesDirect(d).find(x=>x.h===DIR_AUTO);DIR_AUTO=null;const id=c&&(c.live?c.live.id:(c.v[0]&&c.v[0].id));if(id)joueYT(c.h,id,c.embed);}}
-function ouvreDirect(h){DIR_AUTO=h;location.hash="#direct";}
-/* Accueil : rangée des chaînes en direct (toujours visible), à faire glisser */
-const carteDirAcc=c=>{const id=c.live?c.live.id:(c.v[0]&&c.v[0].id);return `<button type="button" class="da-c${c.live?" da-live":""}" onclick="ouvreDirect('${c.h}')" aria-label="${esc(c.nom)}${c.live?" en direct":""}">
- <span class="da-img">${id?`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`:""}${c.live?`<span class="da-lv"><i class="pt-live"></i>LIVE</span>`:""}<span class="da-pl">${ico("play",16)}</span></span>
- <span class="da-n">${avDirect(c)}<b>${esc(c.nom.replace(/ International - HD$/,""))}</b></span></button>`;};
-const rangeeDirAcc=d=>`<span class="da-tete"><b>${ico("direct",16)} En direct</b><a href="#direct">Tout voir</a></span><div class="da-r">${chainesDirect(d).map(carteDirAcc).join("")}</div>`;
+const heroLive=c=>`<section class="dir-hero"><div class="dir-ht">${avDirect(c)}<span class="mid"><span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span><b>${esc(c.nom)}</b></span>${ytLogo(16)}</div>
+  <div id="dj-${c.h}"><button type="button" class="dir-pv" onclick="joueYT('${c.h}','${c.live.id}',${c.embed})" aria-label="Regarder le direct"><img src="https://i.ytimg.com/vi/${c.live.id}/hqdefault_live.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${c.live.id}/hqdefault.jpg'" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>
+  ${c.live.titre?`<p class="dir-titre">${esc(c.live.titre)}</p>`:""}</section>`;
+/* Médias > En direct : les directs en cours en grand, puis une ligne par chaîne vers sa page */
+function zoneDirect(d){const L=chainesDirect(d);
+ return L.filter(c=>c.live).map(heroLive).join("")+`<div class="fine">${L.map(c=>`<a class="ligne lp dir-lg" href="#direct-${c.h}">${avDirect(c)}<span class="mid"><b>${esc(c.nom)}</b><small>${c.live?`<span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span>`:(c.v.length?`${c.v.length} vidéo${c.v.length>1?"s":""} récente${c.v.length>1?"s":""}`:"Chaîne YouTube")}</small></span>${chev()}</a>`).join("")}</div>`;}
+async function majDirect(){const d=await chargeDirect();const z=$("#dirZone");if(z&&location.hash==="#direct")z.innerHTML=zoneDirect(d);}
+/* Page d'une chaîne : le direct s'il y en a un, sinon la dernière vidéo, puis toutes les vidéos récentes */
+function zoneChaine(c){const v0=c.live?{id:c.live.id,t:c.live.titre}:c.v[0];
+ return `<div class="dir-t">${avDirect(c)}<span class="mid"><b>${esc(c.nom)}</b><small>${c.live?`<span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span>`:"Dernières vidéos"}</small></span><a class="dir-yt" href="https://www.youtube.com/@${c.h}" target="_blank" rel="noopener" aria-label="Ouvrir sur YouTube">${ytLogo(16)}</a></div>
+ ${v0?`<div id="dj-${c.h}"><button type="button" class="dir-pv" onclick="joueYT('${c.h}','${v0.id}',${c.embed})" aria-label="Regarder"><img src="https://i.ytimg.com/vi/${v0.id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>`:`<a class="dir-ouvre" href="https://www.youtube.com/@${c.h}" target="_blank" rel="noopener">${ytLogo(12)} Ouvrir la chaîne</a>`}
+ ${c.v.length?`<div class="dir-liste">${c.v.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${c.h}','${x.id}',${c.embed})"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b>${x.d?`<small>${x.d.split("-").reverse().join("/")}</small>`:""}</span></button>`).join("")}</div>`:""}`;}
+const chaineDe=(d,h)=>chainesDirect(d).find(c=>c.h===h);
+function pageChaine(h){const c=chaineDe(YTD,h);if(!DIRECT_CH.some(x=>x[0]===h))return PAGES.direct();
+ setTimeout(async()=>{const d=await chargeDirect(),z=$("#chZone");if(z&&location.hash==="#direct-"+h)z.innerHTML=zoneChaine(chaineDe(d,h));},0);
+ return `${entete("t-mos","En direct",esc(c.nom.replace(/ International - HD$/,"")),"","","#direct")}<div class="wrap stack" id="chZone" style="gap:14px">${zoneChaine(c)}</div>${pied()}`;}
+/* Accueil : seulement les directs en cours ; un toucher lance le direct */
+function regardeLive(h){const c=chaineDe(YTD,h);if(!c||!c.live)return;
+ if(!c.embed){window.open("https://www.youtube.com/watch?v="+c.live.id,"_blank","noopener");return;}
+ modale(`<span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span> · ${esc(c.nom)}`,`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${c.live.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${c.live.titre?`<p class="dir-titre">${esc(c.live.titre)}</p>`:""}`);}
+const carteDirAcc=c=>`<button type="button" class="da-c da-live" onclick="regardeLive('${c.h}')" aria-label="Regarder ${esc(c.nom)} en direct">
+ <span class="da-img"><img src="https://i.ytimg.com/vi/${c.live.id}/mqdefault.jpg" alt="" loading="lazy"><span class="da-lv"><i class="pt-live"></i>LIVE</span><span class="da-pl">${ico("play",16)}</span></span>
+ <span class="da-n">${avDirect(c)}<b>${esc(c.nom.replace(/ International - HD$/,""))}</b></span></button>`;
 async function rangeeDirect(){
- const pose=d=>{if((location.hash||"#accueil")!=="#accueil")return;let z=$("#dirAcc");
+ const pose=d=>{if((location.hash||"#accueil")!=="#accueil")return;const L=chainesDirect(d).filter(c=>c.live);let z=$("#dirAcc");
+  if(!L.length){if(z)z.remove();return;}
   if(!z){const ref=$("#app .wm-une")||$("#app .wrap");if(!ref)return;ref.insertAdjacentHTML(ref.classList.contains("wm-une")?"afterend":"afterbegin",`<section id="dirAcc" class="da"></section>`);z=$("#dirAcc");}
-  z.innerHTML=rangeeDirAcc(d);};
- pose(YTD);const d=await chargeDirect();pose(d);}
+  z.innerHTML=`<span class="da-tete"><b><i class="pt-live"></i> En direct</b></span><div class="da-r">${L.map(carteDirAcc).join("")}</div>`;};
+ if(YTD)pose(YTD);const d=await chargeDirect();if(d)pose(d);}
 PAGES.direct=()=>{setTimeout(majDirect,0);return `${entete("t-mos","Médias","En direct","","","#medias")}<div class="wrap stack" id="dirZone" style="gap:14px">${zoneDirect(YTD)}</div>${pied()}`;};
-async function bandeauDirect(){const d=await chargeDirect(),c=d&&chainesDirect(d).find(x=>x.live);
- const h=(location.hash||"#accueil").slice(1);if(!c||(h&&h!=="accueil")||$("#bandDirect"))return;
- $("#app").insertAdjacentHTML("afterbegin",`<a id="bandDirect" class="dir-band" href="#direct"><i class="pt-live"></i><b>En direct</b><span>${esc(c.nom)}</span>${ico("droite",16)}</a>`);}
 async function pointDirect(){const d=await chargeDirect(),p=$("#pDirect");if(p)p.hidden=!(d&&chainesDirect(d).some(x=>x.live));}
 /* Waxtaan Daara : les intervenants (audios à recevoir) */
 const WAXTAAN=["Djawrin Ibrahima Diagne","Khadim Thiam","Seydina Alioune Gueye"];
@@ -7478,6 +7488,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^lecons-[a-z]+(-\d+)?$/.test(h)){const m=h.match(/^lecons-([a-z]+)(?:-(\d+))?$/);html=m[2]?pageGDL(m[1],+m[2]):pageGD(m[1]);page="dahira";}
   else if(/^ramadan-sons-\d{4}$/.test(h)){html=pageRmAn(+h.split("-")[2]);page="medias";}
   else if(/^wird-texte-[a-z]+$/.test(h)){html=pageJbW(h.slice(11));page="accueil";}
+  else if(/^direct-[a-z0-9]+$/.test(h)){html=pageChaine(h.slice(7));page="medias";}
   else if(pageK()){html=pageListe(pageK());const L=LISTES[pageK()];page=L&&L.cat==="#coran-audio"?"al-quran":"medias";}
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
