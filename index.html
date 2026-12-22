@@ -6062,9 +6062,9 @@ async function chargeDocsTous(){const z=$("#dcZ");if(!z)return;try{await tokFb()
 function journal(t,txt){if(!COMPTE)return;tokFb().then(()=>fsAdd("journal",{t,txt:String(txt||"").slice(0,200),par:COMPTE.uid,nom:COMPTE.n||"",le:new Date().toISOString()})).catch(()=>{});}
 /* Exports : chaque liste en Excel (fichier .csv) ou en PDF (page à imprimer) */
 const EXP=[["mem","Membres",()=>dr("membres")],["ad","Adiya du mois",()=>dr("adiya")||dr("adiyaV")],["pres","Présences",()=>dr("presences")],["cot","Cotisations",()=>dr("fin")],["caisse","Caisse",()=>dr("fin")]];
-function vueExp(){return `<div class="card fi-l">${EXP.filter(x=>x[2]()).map(([k,t])=>`<div class="fi-m"><div class="fi-mt"><span class="fi-ic co-d">${ico("dl",16)}</span><span class="mid"><b>${t}</b>${k==="ad"?`<small>${moisTxt(BU.mois||moisListe()[0].c)}</small>`:""}</span>
+function vueExp(){return `<div class="stack" style="gap:12px"><div class="card fi-l">${EXP.filter(x=>x[2]()).map(([k,t])=>`<div class="fi-m"><div class="fi-mt"><span class="fi-ic co-d">${ico("dl",16)}</span><span class="mid"><b>${t}</b>${k==="ad"?`<small>${moisTxt(BU.mois||moisListe()[0].c)}</small>`:""}</span>
   <button class="btn btn-doux btn-p" type="button" onclick="exporter('${k}','csv',this)">Excel</button><button class="btn btn-ligne btn-p" type="button" onclick="exporter('${k}','pdf',this)">PDF</button></div></div>`).join("")}</div>
- <small class="muted centre">Excel : le fichier s'ouvre dans Excel ou Google Sheets.</small>`;}
+ <small class="muted centre">Excel : le fichier s'ouvre dans Excel ou Google Sheets.</small></div>`;}
 async function donneesExp(k){const ok=v=>v==null?"":String(v);
  if(k==="mem")return {t:"Membres",h:["Nom","Carte","Téléphone","Genre","Kurel","Commission","Rôle","Compte"],r:membresPres().slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(m=>{const u=BU.m.find(x=>x.carte===m.carte);return [m.nom,m.carte,m.tel,m.genre,nomsKurel(m.kurel||""),m.commission,ROLES[(u&&u.role)||m.role||"membre"],u?"activé":"—"];})};
  if(k==="ad"){const mo=BU.mois||moisListe()[0].c,A=BU.ad.filter(a=>a.mois===mo);return {t:"Adiya · "+moisTxt(mo),h:["Nom","Statut","Moyen","Date"],r:BU.m.filter(x=>x.actif!==false).sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(m=>{const a=A.find(z=>z.uid===m.id);return [m.nom,a?a.statut==="valide"?"reçu":"à vérifier":"pas envoyé",a?a.moyen:"",a?String(a.valLe||a.le).slice(0,10):""];})};}
@@ -6094,7 +6094,7 @@ function vueAnnB(){if(!AN.ok){if(!AN.en){AN.en=1;tokFb().then(()=>Promise.all([c
    await Promise.all(AN.S.map(async x=>{AN.V[x.id]=await fsList(`sondages/${x.id}/votes`).catch(()=>[]);}));await Promise.all(AN.E.map(async x=>{AN.R[x.id]=await fsList(`evenements/${x.id}/rsvp`).catch(()=>[]);}));})
   .catch(e=>toast(msgFs(e.message))).finally(()=>{AN.ok=1;AN.en=0;if(BU.o==="ann")dessineBureau();});}return chargeTxt();}
  const sous=[["ann","Annonces"],["son","Sondages"],["evt","Événements"]];
- return `<div class="chips">${sous.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${AN.o===k}" onclick="AN.o='${k}';AN.form=0;dessineBureau()">${t}</button>`).join("")}</div>${AN.o==="son"?vueSondB():AN.o==="evt"?vueEvtB():vueAnnL()}`;}
+ return `<div class="stack" style="gap:12px"><div class="chips">${sous.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${AN.o===k}" onclick="AN.o='${k}';AN.form=0;dessineBureau()">${t}</button>`).join("")}</div>${AN.o==="son"?vueSondB():AN.o==="evt"?vueEvtB():vueAnnL()}</div>`;}
 function vueAnnL(){return `${AN.form?`<form class="card stack" style="gap:10px" onsubmit="publierAnnonce(event)" novalidate>
   <div class="chips" role="radiogroup">${CIBLES.map(([k,t],i)=>`<label class="chip fi-r"><input type="radio" name="cible" value="${k}"${i?"":" checked"}> ${t}</label>`).join("")}</div>
   <div class="champ"><label>Titre</label><input name="titre" maxlength="100"></div>
