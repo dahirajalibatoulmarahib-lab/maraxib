@@ -8749,7 +8749,7 @@ let GNB=null,GN={r:"his",n:1,mode:"",Q:[],i:0,pts:0,ok:0,serie:0,best:0,t0:0,tm:
 const gnEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-genie")||"{}");}catch(e){return {};}};
 const gnSauve=o=>{try{localStorage.setItem("djm-genie",JSON.stringify(o));}catch(e){}};
 const gnMois=()=>new Date().toISOString().slice(0,7);
-async function gnCharge(){if(GNB)return GNB;const r=await fetch("assets/jeu/banque.json?v=2");GNB=await r.json();GNB.par={};GNB.q.forEach(q=>GNB.par[q.id]=q);return GNB;}
+async function gnCharge(){if(GNB)return GNB;const r=await fetch("assets/jeu/banque.json?v=3");GNB=await r.json();GNB.par={};GNB.q.forEach(q=>GNB.par[q.id]=q);return GNB;}
 async function gnHash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 async function gnXor(b64,cle){const k=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(cle))),s=atob(b64),o=new Uint8Array(s.length);for(let i=0;i<s.length;i++)o[i]=s.charCodeAt(i)^k[i%32];return new TextDecoder().decode(o);}
 /* Trouve la bonne réponse seulement au moment de corriger */
