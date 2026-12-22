@@ -6,8 +6,13 @@ compatibility_date = "2024-11-01"
 workers_dev = true
 
 [triggers]
-crons = ["* * * * *"]
+crons = ["* * * * *", "*/2 * * * *"]  # la 2e : copie des sons vers R2 (r2.js)
 
 [[kv_namespaces]]
 binding = "KV"
 id = "6219a6d6f63845358e634eeba9941a8f"
+
+# Sons de l'appli (khutbas, podcasts) : bucket R2 créé par Ousmane le 21/12
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "maraxib-medias"

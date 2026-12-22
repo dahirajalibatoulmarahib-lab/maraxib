@@ -2,6 +2,7 @@
    - GET  /cle          clé publique VAPID (créée une fois, gardée dans KV)
    - POST /abonner      { sub:{endpoint,...}, prieres:["Fadiar",...] }
    - POST /desabonner   { endpoint }
+   - GET  /son/<clé>, /son-etat : sons dans R2 (voir r2.js)
    - GET  /yt           état des chaînes YouTube « En direct » (voir youtube.js)
    - GET  /maintenant   { titre, corps } : texte affiché par le téléphone (?e=endpoint : rappel personnel s'il est dû)
    - rappels choisis (Wird, Kourel) : POST /abonner { ..., rappels:[["w",minute,jours],["k",minute,jours]] }
@@ -9,6 +10,7 @@
    - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
      puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
 import { etatYoutube } from "./youtube.js";
+import { lireSon, etatCopie, copieSuivante } from "./r2.js";
 const SITE = "https://maraxibdigital.com/";
 const ORIGINES = ["https://maraxibdigital.com", "https://www.maraxibdigital.com", "https://dahirajalibatoulmarahib-lab.github.io"];
 const SERVICES_PUSH = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^push\.services\.mozilla\.com$/, /\.notify\.windows\.com$/];
@@ -234,8 +236,10 @@ function endpointValide(e) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), chemin = url.pathname.replace(/\/+$/, "") || "/";
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, chemin === "/maintenant" || chemin === "/cle" || chemin === "/yt") });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req, true), "access-control-allow-headers": "range, content-type" } });
     try {
+      if (chemin.startsWith("/son/") && (req.method === "GET" || req.method === "HEAD")) return await lireSon(req, env, chemin);
+      if (chemin === "/son-etat" && req.method === "GET") return json(req, await etatCopie(env), 200, true);
       if (chemin === "/yt" && req.method === "GET") {
         const d = await etatYoutube(env, false);
         return new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=120", ...cors(req, true) } });
@@ -269,5 +273,8 @@ export default {
       return json(req, { erreur: "introuvable" }, 404);
     } catch (err) { return json(req, { erreur: "serveur" }, 500); }
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(tache(env, ev.scheduledTime)); },
+  async scheduled(ev, env, ctx) {
+    if (ev.cron === "*/2 * * * *") { ctx.waitUntil(copieSuivante(env, ev.scheduledTime)); return; }
+    ctx.waitUntil(tache(env, ev.scheduledTime));
+  },
 };
