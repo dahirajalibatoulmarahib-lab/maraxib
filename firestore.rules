@@ -15,7 +15,7 @@ service cloud.firestore {
     // Droits donnés par l'administrateur à chaque membre (liste « droits » de sa fiche).
     // Sans liste, les droits viennent de sa fonction dans le bureau. L'administrateur a tous les droits.
     function droitsParDefaut() {
-      return {'finance': ['membres', 'adiya', 'adiyaV', 'fin'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'ajout', 'inscriptions'],
+      return {'finance': ['membres', 'adiya', 'adiyaV', 'fin'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'ajout', 'inscriptions', 'annonces'],
               'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2', 'grpK1', 'grpK2'], 'sociale': ['membres', 'presences'],
               'organisation': ['membres'], 'culturelle': ['membres', 'coran'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres', 'grpF']};
     }
@@ -322,6 +322,49 @@ service cloud.firestore {
         allow create, update: if x == 'pdf' && gereCom(get(/databases/$(database)/documents/docs/$(id)).data.com)
           && request.resource.data.keys().hasOnly(['d']) && texte(request.resource.data.d, 950000);
         allow delete: if gereCom(get(/databases/$(database)/documents/docs/$(id)).data.com);
+      }
+    }
+    // Annonces aux membres (droit « annonces ») : tout membre les lit ; la cible sert au tri dans l'application.
+    match /annonces/{id} {
+      allow read: if estMembre();
+      allow create: if a('annonces')
+        && request.resource.data.keys().hasOnly(['titre', 'texte', 'cible', 'urgent', 'par', 'parNom', 'le'])
+        && request.resource.data.cible in ['tous', 'kurel-1', 'kurel-2', 'feminine'] && request.resource.data.urgent is bool
+        && texte(request.resource.data.titre, 100) && texte(request.resource.data.texte, 2000) && request.resource.data.par == request.auth.uid;
+      allow delete: if a('annonces');
+    }
+    // Sondages (droit « annonces ») : « tous » ou « bureau » ; une voix par membre (identifiant = son compte), modifiable tant que c'est ouvert.
+    match /sondages/{id} {
+      allow read: if estMembre() && (resource.data.cible == 'tous' || bureauR());
+      allow create: if a('annonces')
+        && request.resource.data.keys().hasOnly(['question', 'options', 'cible', 'ouvert', 'par', 'parNom', 'le'])
+        && request.resource.data.cible in ['tous', 'bureau'] && request.resource.data.options is list
+        && request.resource.data.options.size() >= 2 && request.resource.data.options.size() <= 6
+        && texte(request.resource.data.question, 160) && request.resource.data.ouvert == true;
+      allow update: if a('annonces') && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ouvert']);
+      allow delete: if a('annonces');
+      match /votes/{v} {
+        allow read: if estMembre() && (get(/databases/$(database)/documents/sondages/$(id)).data.cible == 'tous' || bureauR());
+        allow create, update: if estMembre() && v == request.auth.uid
+          && request.resource.data.keys().hasOnly(['choix', 'le']) && request.resource.data.choix is int && request.resource.data.choix >= 0
+          && request.resource.data.choix < get(/databases/$(database)/documents/sondages/$(id)).data.options.size()
+          && get(/databases/$(database)/documents/sondages/$(id)).data.ouvert == true
+          && (get(/databases/$(database)/documents/sondages/$(id)).data.cible == 'tous' || bureauR());
+        allow delete: if (estMembre() && v == request.auth.uid) || a('annonces');
+      }
+    }
+    // Événements (droit « annonces ») : chaque membre répond s'il vient (identifiant = son compte).
+    match /evenements/{id} {
+      allow read: if estMembre();
+      allow create, update: if a('annonces')
+        && request.resource.data.keys().hasOnly(['titre', 'date', 'heure', 'lieu', 'details', 'par', 'parNom', 'le'])
+        && texte(request.resource.data.titre, 100) && texte(request.resource.data.details, 1000) && texte(request.resource.data.lieu, 100);
+      allow delete: if a('annonces');
+      match /rsvp/{r} {
+        allow read: if estMembre();
+        allow create, update: if estMembre() && r == request.auth.uid
+          && request.resource.data.keys().hasOnly(['rep', 'nom', 'le']) && request.resource.data.rep in ['oui', 'non'] && texte(request.resource.data.nom, 80);
+        allow delete: if (estMembre() && r == request.auth.uid) || a('annonces');
       }
     }
     // Réglage des droits de chaque rôle : tout membre le lit, seul l'administrateur l'écrit.
