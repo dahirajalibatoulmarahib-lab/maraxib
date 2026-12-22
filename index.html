@@ -2810,8 +2810,8 @@ const DAHIRAS = [
   {date:"2026-11-15", hote:"Laye Faye", lieu:"Chez Laye Faye"},
   {date:"2026-11-22", hote:"Seydina Aliou et Dieuwrine Mame Cheikh", lieu:"Chez Seydina Aliou et Dieuwrine Mame Cheikh", repere:"Pikine, côté École 8", heure:"17h00",
    programme:[["17h00","Mise en place"],["17h40","Prestations kourel"],["20h00","Waxtane"],["20h30","Niane"]],
-   affiche:"assets/dahira/dahira_dimanche_2026-11-22.jpg",video:"assets/dahira/resume_2026-11-22.mp4",couv:"assets/dahira/resume_2026-11-22.jpg"},
-  {date:"2026-11-29", hote:"Soxna Mame Diarra Niang", lieu:"Chez Soxna Mame Diarra Niang",video:"assets/dahira/resume_2026-11-29.mp4",couv:"assets/dahira/resume_2026-11-29.jpg"},
+   affiche:"assets/dahira/dahira_dimanche_2026-11-22.jpg",video:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/dahira/resume_2026-11-22.mp4",couv:"assets/dahira/resume_2026-11-22.jpg"},
+  {date:"2026-11-29", hote:"Soxna Mame Diarra Niang", lieu:"Chez Soxna Mame Diarra Niang",video:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/dahira/resume_2026-11-29.mp4",couv:"assets/dahira/resume_2026-11-29.jpg"},
   {date:"2026-12-06", titre:"Réunion générale", hote:"Dieuwrine Omar Ndiaye", lieu:"Chez Dieuwrine Omar Ndiaye", repere:"Pikine, en face centre BA", heure:"17h00",
    programme:[["17h00","Mise en place"],["17h30","Prestations kourel"],["18h00","Waxtane"],["20h30","Niane"]],
    affiche:"assets/dahira/reunion_generale_2026-12-06.jpg"},
@@ -2913,8 +2913,8 @@ const NAV=[['accueil','Accueil'],['les-xassidas','Xassidas'],['dahira','Dahira']
 
 /* Horaires publiés par le Dahira (semaine en cours) */
 /* heures de prière : une entrée par semaine ; la semaine en cours est choisie d'après la date */
-const HORAIRES_S=[{periode:"Du 4 au 10 décembre 2026",deb:"2026-12-04",fin:"2026-12-10",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_04-10dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_04-10dec2026_couverture.jpg",liste:[["Fadiar","06:07"],["Souba","06:22"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:46"],["Guéé","19:46"]]},
- {periode:"Du 11 au 17 décembre 2026",deb:"2026-12-11",fin:"2026-12-17",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_11-17dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_11-17dec2026_couverture.jpg",liste:[["Fadiar","06:11"],["Souba","06:26"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:49"],["Guéé","19:49"]]}];
+const HORAIRES_S=[{periode:"Du 4 au 10 décembre 2026",deb:"2026-12-04",fin:"2026-12-10",lieu:"Pikine, Dakar",video:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/horaires/heures_prieres_dakar_04-10dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_04-10dec2026_couverture.jpg",liste:[["Fadiar","06:07"],["Souba","06:22"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:46"],["Guéé","19:46"]]},
+ {periode:"Du 11 au 17 décembre 2026",deb:"2026-12-11",fin:"2026-12-17",lieu:"Pikine, Dakar",video:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/horaires/heures_prieres_dakar_11-17dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_11-17dec2026_couverture.jpg",liste:[["Fadiar","06:11"],["Souba","06:26"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:49"],["Guéé","19:49"]]}];
 /* Horaires calculés pour Pikine quand aucune affiche (ou correction) ne couvre le jour.
    Calés sur les affiches du Dahira du 4 au 17/12/2026 (écart 2 min au plus) :
    Fadiar = aube (soleil à 18° sous l'horizon) + 1 min ; Souba = Fadiar + 15 min ; Tisbar et Takous = heures fixes de la dernière affiche ;
@@ -3942,8 +3942,8 @@ PAGES["ziar-itineraire"]=()=>{const I=ITIN;
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
  </div>${pied()}`;};
-function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=3" poster="assets/ziar/itineraire_bus.jpg?v=3" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
- `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
+function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/ziar/itineraire_bus.mp4" poster="assets/ziar/itineraire_bus.jpg?v=3" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
+ `<button class="btn btn-or" type="button" onclick="telecharger('https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/ziar/itineraire_bus.mp4','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
 function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
  return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Départ · "+ZIAR.departTxt:"C'est aujourd'hui"}</small></span></a>
   <a class="zc-it" href="#ziar-itineraire" aria-label="Itinéraire de la Grande Ziar">${ico("lieu",15)}<span>Itinéraire</span></a></div>`;}
@@ -3986,7 +3986,7 @@ PAGES.ziar=()=>{const j=ziarJ();setTimeout(chargeProgZ,0);
   <div class="stack" style="gap:8px"><span class="eyebrow">Les jours J-</span><div class="jours-z" id="joursZ">${joursZiarHTML()}</div></div>
   <div class="card stack centre" style="gap:14px"><img class="verset-z" src="assets/ziar/verset_ar.png" alt="Vers en arabe" width="1010" height="95"><p style="max-width:44ch">${ZIAR.fr}</p></div>
   <div class="stack" style="gap:10px"><span class="eyebrow">La vidéo de présentation</span>
-   <video class="ziar-video" src="assets/ziar/presentation_20s.mp4" poster="assets/ziar/couverture.jpg" controls playsinline preload="none"></video></div>
+   <video class="ziar-video" src="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/ziar/presentation_20s.mp4" poster="assets/ziar/couverture.jpg" controls playsinline preload="none"></video></div>
   <div class="stack" style="gap:12px"><span class="eyebrow">10 jours pour préparer le ziar · du 16 au 25 décembre</span>
    ${PREP.map((p,i)=>`<div class="prep-l${prepJour()===i+1?" auj":""}"><span class="prep-d">Jour ${i+1}<small>${16+i} déc.</small></span>${prepTexte(p,i,false)}</div>`).join("")}</div>
  </div>${pied()}`;};
