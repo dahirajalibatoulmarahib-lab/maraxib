@@ -8913,6 +8913,8 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .gn-cla li.moi{color:var(--or)}.gn-cla em{font-style:normal;text-align:right;color:var(--or);font-weight:600}.gn-pt{font-size:.74rem}
 </style>`);
 addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInterval(GN.tm);clearInterval(GN.att);}});
+/* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
+if(/^#genie/.test(location.hash))route();
 </script>
 </body>
 </html>
