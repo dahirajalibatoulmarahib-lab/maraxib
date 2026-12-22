@@ -2458,6 +2458,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .qb-face .qb-kb circle{animation:qbPouls 1.2s ease-in-out infinite}
 @keyframes qbPouls{50%{r:30}}
 .rond-pod{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--or),0 0 0 9px rgba(236,196,98,.14),0 12px 28px rgba(0,0,0,.35);margin:8px 0 4px}
+.pres-pod{max-width:52ch;margin:4px 0 0;font-size:.9rem;line-height:1.5;color:var(--perle)}.pres-plus{max-width:52ch;margin:6px 0 0}.pres-plus p{margin:8px 0 0;font-size:.86rem;line-height:1.55;color:var(--doux)}
 </style>
 
 <style id="design-2027">
@@ -4819,8 +4820,10 @@ PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de 
  <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
  <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div></div>${pied()}`;
 /* Podcast de Serigne Abdourahmane Mbacké : un seul podcast, une sous-partie par livre (clés de LISTES) */
-const POD_SAM={titre:"Serigne Abdourahmane Mbacké",photo:"assets/img/serigne_abdourahmane_carte.jpg",rond:"assets/img/serigne_abdourahmane_rond.jpg",livres:["tazawoudou","choubane","nahjou"]};
-PAGES["podcast-abdourahmane"]=()=>`${entete("t-mos","Podcast · en wolof",esc(POD_SAM.titre),"Les livres de Serigne Touba, lus et expliqués en wolof.",`<img class="rond-pod" src="${POD_SAM.rond}" alt="${esc(POD_SAM.titre)}">`,"#podcast")}
+const POD_SAM={titre:"Serigne Abdourahmane Mbacké",photo:"assets/img/serigne_abdourahmane_carte.jpg",rond:"assets/img/serigne_abdourahmane_rond.jpg",
+ pres:"Petit-fils de Cheikh Ahmadou Bamba par Serigne Abdou Khoudoss, fils de Mame Thierno Ibra Fati. Pionnier de l'enseignement religieux à distance et traducteur en wolof. Rappelé à Dieu le 28 septembre 2022.",
+ plus:["Pour les fidèles qui ne lisaient pas l'arabe, il a enregistré ses enseignements (fiqh, hadith, tassawwuf, qacā'id) sur cassettes, puis sur CD, clés USB et en ligne. On le considère comme le père de l'enseignement religieux à distance au Sénégal.","Il a traduit en wolof les qacā'id, la grammaire arabe, le fiqh malikite, et les lettres et réponses de Cheikh Ahmadou Bamba.","Respecté pour sa simplicité, son ascétisme et sa gentillesse, il ne sortait de son isolement que pour la prière et recevait ses disciples avec modestie.","Il a rendu l'héritage de Cheikh Ahmadou Bamba accessible à tous, en wolof et en audio, même aux disciples éloignés."],livres:["tazawoudou","choubane","nahjou"]};
+PAGES["podcast-abdourahmane"]=()=>`${entete("t-mos","Podcast · en wolof",esc(POD_SAM.titre),"Les livres de Serigne Touba, lus et expliqués en wolof.",`<img class="rond-pod" src="${POD_SAM.rond}" alt="${esc(POD_SAM.titre)}"><p class="pres-pod">${esc(POD_SAM.pres)}</p><details class="gc-plus pres-plus"><summary>Lire plus</summary>${POD_SAM.plus.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`,"#podcast")}
  <div class="wrap stack" style="gap:12px">${POD_SAM.livres.map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">${L.ar?`<span lang="ar" dir="rtl">${L.ar}</span>`:"Livre"}</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}</div>${pied()}`;
 /* Waxtaan Daara : les intervenants (audios à recevoir) */
 const WAXTAAN=["Djawrin Ibrahima Diagne","Khadim Thiam","Seydina Alioune Gueye"];
