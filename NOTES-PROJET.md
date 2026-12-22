@@ -181,3 +181,4 @@ Mis à jour le 21/12/2026 22 h 05 (Dakar). **En pause sur demande d'Ousmane (21/
 - Hors ligne et recherche unique : déjà faits par le fil KM9a (#cherche, téléchargements).
 - Tableau du bureau : couvert par l'onglet « Résumé » de l'Espace bureau (fil Wmok). Ne pas doubler.
 - 22/12 : « Feuilles du bas » en ligne : sur téléphone, `modale()` s'ouvre en feuille qui monte du bas (classe `mod-f`), on la ferme en glissant ; `feuille(html)` et `choixVitesse(v,cb)` disponibles pour les petits choix.
+- 22/12 09:10 : en ligne : Accueil en 5 blocs (`accueil5`, RANG_NV) : prière ; Wird + objectif ; Apprendre + Reprendre ; Aujourd'hui ; À ne pas manquer (Ziar, annonces, directs #dirAcc). Ouverture de l'appli = `intro3` (sobre, logo + trait d'or, « Dahira Jalibatoul Marahib · Touba Pikine »). Nom revenu à Dahira Jalibatoul Marahib. Bouton + (`RQ`, `djm-visites`).
