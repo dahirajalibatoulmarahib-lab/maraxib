@@ -2870,7 +2870,21 @@ const NAV=[['accueil','Accueil'],['les-xassidas','Xassidas'],['dahira','Dahira']
 /* heures de prière : une entrée par semaine ; la semaine en cours est choisie d'après la date */
 const HORAIRES_S=[{periode:"Du 4 au 10 décembre 2026",deb:"2026-12-04",fin:"2026-12-10",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_04-10dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_04-10dec2026_couverture.jpg",liste:[["Fadiar","06:07"],["Souba","06:22"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:46"],["Guéé","19:46"]]},
  {periode:"Du 11 au 17 décembre 2026",deb:"2026-12-11",fin:"2026-12-17",lieu:"Pikine, Dakar",video:"assets/horaires/heures_prieres_dakar_11-17dec2026_maraxib.mp4",affiche:"assets/horaires/heures_prieres_dakar_11-17dec2026_couverture.jpg",liste:[["Fadiar","06:11"],["Souba","06:26"],["Tisbar","14:15"],["Takous","16:45"],["Timis","18:49"],["Guéé","19:49"]]}];
-const HORAIRES=(()=>{const j=new Date().toISOString().slice(0,10);return HORAIRES_S.filter(h=>h.deb<=j).at(-1)||HORAIRES_S[0];})();
+/* Horaires calculés pour Pikine quand aucune affiche (ou correction) ne couvre le jour.
+   Calés sur les affiches du Dahira du 4 au 17/12/2026 (écart 2 min au plus) :
+   Fadiar = aube (soleil à 18° sous l'horizon) + 1 min ; Souba = Fadiar + 15 min ; Tisbar et Takous = heures fixes de la dernière affiche ;
+   Timis = coucher du soleil + 6,5 min ; Guéé = Timis + 60 min.
+   Corriger à la main : ajouter dans HORAIRES_S une entrée {periode,deb,fin,lieu,liste} (même un seul jour) ; elle passe avant le calcul. */
+function solPikine(t,z,apres){const d=new Date(t),n=Math.floor((t-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1),r=Math.PI/180;
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const la=14.75*r,ha=Math.acos(Math.cos(z*r)/(Math.cos(la)*Math.cos(de))-Math.tan(la)*Math.tan(de))/r;return 720-4*(-17.40+(apres?-ha:ha))-eq;}
+const hmCalc=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");};
+function horairesCalc(t){const D=Object.fromEntries(HORAIRES_S.at(-1).liste),F=Math.round(solPikine(t,108,false)+1),T=Math.round(solPikine(t,90.833,true)+6.5);
+ return {periode:"Calculées chaque jour pour Pikine",deb:new Date(t).toISOString().slice(0,10),fin:new Date(t).toISOString().slice(0,10),lieu:"Pikine, Dakar",calc:true,
+  liste:[["Fadiar",hmCalc(F)],["Souba",hmCalc(F+15)],["Tisbar",D.Tisbar],["Takous",D.Takous],["Timis",hmCalc(T)],["Guéé",hmCalc(T+60)]]};}
+function horairesJour(t){const j=new Date(t).toISOString().slice(0,10);return HORAIRES_S.filter(h=>h.deb<=j&&j<=h.fin).at(-1)||horairesCalc(Date.parse(j+"T00:00:00Z"));}
+const HORAIRES=horairesJour(Date.now());
 
 /* Al-Fâtiha : texte du Mushaf (Complexe Roi Fahd), récitation d'Al-Hussary */
 const FATIHA=[
@@ -4337,7 +4351,7 @@ PAGES.chapelet=()=>{const z=zCur();
 var SUIVI_P=["Fadiar","Tisbar","Takous","Timis","Guéé"];
 function lireSuivi(){try{const S=JSON.parse(localStorage.getItem("djm-prieres")||"{}")||{};S.j=S.j||{};return S;}catch(e){return {j:{}};}}
 function ecrireSuivi(S){try{localStorage.setItem("djm-prieres",JSON.stringify(S));}catch(e){}}
-function semSuivi(t){const j=new Date(t).toISOString().slice(0,10);return HORAIRES_S.filter(h=>h.deb<=j).at(-1)||HORAIRES_S[0];}
+function semSuivi(t){return horairesJour(t);}
 function spMin(h){const [H,M]=h.split(":").map(Number);return H*60+M;}
 /* lever du soleil à Pikine (14,75 N ; 17,40 O), en minutes UTC */
 function leverSoleil(t){const d=new Date(t),n=Math.floor((t-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1),r=Math.PI/180,
@@ -4462,10 +4476,10 @@ function qbBoussole(b){if(qbH){qbStop();b.classList.remove("on");const D=documen
 addEventListener("hashchange",qbStop);
 PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"Horaires de prière",HORAIRES.periode,`<img class="ic-tete" src="assets/icones/homme_priere.webp" alt="">`)}
  <div class="wrap"><div class="grille grille-2" style="margin-top:6px">${blocPriere("sans-marge")}
- <div class="card stack centre"><span class="eyebrow">La vidéo de la semaine</span>
-  <video controls playsinline preload="none" poster="${HORAIRES.affiche}" src="${HORAIRES.video}" style="width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid var(--ligne)"></video>
+${HORAIRES.video?` <div class="card stack centre"><span class="eyebrow">La vidéo de la semaine</span>
+  <video controls playsinline preload="none" poster="\${HORAIRES.affiche}" src="\${HORAIRES.video}" style="width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid var(--ligne)"></video>
   <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)">Télécharger la vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)">Télécharger l'affiche</button></div>
-  </div></div>
+  </div>`:`<div class="card stack centre"><span class="eyebrow">Horaires du jour</span><p class="note" style="margin:0">Calculées chaque jour pour Pikine, calées sur les affiches du Dahira.</p></div>`}</div>
  <div class="section">${carteSuivi()}</div>
  <div class="section">${carteQibla(q)}</div>
  </div>${pied()}`;};
@@ -7033,8 +7047,8 @@ async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().rep
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
  const ev=(uid,t,dur,titre,desc,av=0)=>{const dt=new Date(t).toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";L.push("BEGIN:VEVENT","UID:"+uid+"@dahirajalibatoulmarahib","DTSTAMP:"+st,"DTSTART:"+dt,"DURATION:PT"+dur+"M","SUMMARY:"+esc2(titre),"DESCRIPTION:"+esc2(desc),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(titre),"TRIGGER:-PT"+av+"M","END:VALARM","END:VEVENT");};
  try{const a0=aujUTC();
-  if(NT.prieres.on){const d0=Math.max(a0,Date.parse(HORAIRES.deb+"T00:00:00Z")),d1=Date.parse(HORAIRES.fin+"T00:00:00Z");
-   for(let t=d0;t<=d1;t+=864e5)HORAIRES.liste.forEach(([p,h])=>{if(!NT.prieres.quelles.includes(p))return;const [H,M]=h.split(":").map(Number);ev("p"+t+p,t+(H*60+M)*6e4,10,"Prière : "+p+" · "+hFr(h),HORAIRES.lieu,AVANCE_PRIERE);});}
+  if(NT.prieres.on){for(let i=0;i<8;i++){const t=a0+i*864e5,Hj=horairesJour(t);
+   Hj.liste.forEach(([p,h])=>{if(!NT.prieres.quelles.includes(p))return;const [H,M]=h.split(":").map(Number);ev("p"+t+p,t+(H*60+M)*6e4,10,"Prière : "+p+" · "+hFr(h),Hj.lieu,AVANCE_PRIERE);});}}
   for(let i=0;i<30;i++){const t=a0+i*864e5;
    if(NT.hadith.on){const [H,M]=NT.hadith.h.split(":").map(Number);let c="";try{const h=await hadithPour(t);c=h.t+" "+h.g+" "+h.tk+" (HadeethEnc.com)";}catch(e){}ev("h"+t,t+(H*60+M)*6e4,5,"Hadith du jour",c);}
    if(NT.verset.on){const v=versetJour(t),[H,M]=NT.verset.h.split(":").map(Number);ev("v"+t,t+(H*60+M)*6e4,5,"Verset du jour · "+v.nom+" "+v.a,v.fr);}
@@ -7791,7 +7805,7 @@ setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-m
 function estNatif(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 var PERM_NAT="",PN_FILE=Promise.resolve();
 /* horaires de la semaine qui couvre ce jour (sinon la dernière semaine connue) */
-const horairesPour=t=>{const j=cleJour(t);return HORAIRES_S.filter(h=>h.deb<=j).at(-1)||HORAIRES_S[0];};
+const horairesPour=t=>horairesJour(Date.parse(cleJour(t)+"T00:00:00Z"));
 function planifieNatif(demande){PN_FILE=PN_FILE.then(()=>planifieNatif2(demande)).catch(()=>{});return PN_FILE;}
 async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!L)return;
  try{let p=await L.checkPermissions();PERM_NAT=p.display;

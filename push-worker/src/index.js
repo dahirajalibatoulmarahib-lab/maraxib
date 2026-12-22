@@ -76,9 +76,22 @@ async function horaires(env, maintenant) {
   HOR = c;
   return c.s;
 }
+/* jour couvert par une affiche (ou une correction) du site ; sinon horaires calculés pour Pikine, même calcul que le site (horairesCalc) */
+function solPikine(t, z, apres) {
+  const d = new Date(t), n = Math.floor((t - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (n - 1), r = Math.PI / 180;
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const la = 14.75 * r, ha = Math.acos(Math.cos(z * r) / (Math.cos(la) * Math.cos(de)) - Math.tan(la) * Math.tan(de)) / r;
+  return 720 - 4 * (-17.40 + (apres ? -ha : ha)) - eq;
+}
+const hmCalc = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 export function semainePour(semaines, maintenant) {
   const j = new Date(maintenant).toISOString().slice(0, 10);
-  return semaines.filter((h) => h.deb <= j).at(-1) || semaines[0];
+  const a = semaines.filter((h) => h.deb <= j && j <= h.fin).at(-1);
+  if (a) return a;
+  const t = Date.parse(j + "T00:00:00Z"), D = Object.fromEntries(semaines.at(-1).liste);
+  const F = Math.round(solPikine(t, 108, false) + 1), T = Math.round(solPikine(t, 90.833, true) + 6.5);
+  return { deb: j, fin: j, lieu: "Pikine, Dakar", liste: [["Fadiar", hmCalc(F)], ["Souba", hmCalc(F + 15)], ["Tisbar", D.Tisbar], ["Takous", D.Takous], ["Timis", hmCalc(T)], ["Guéé", hmCalc(T + 60)]] };
 }
 /* lever du soleil à Pikine (14,75 N ; 17,40 O), en minutes UTC (même calcul que le site) */
 export function leverSoleil(t) {
