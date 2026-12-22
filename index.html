@@ -4792,7 +4792,7 @@ PAGES.podcast=()=>`${entete("t-mos","Médias · audio","Podcast","Les livres de 
  <div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
  <div class="fine">${WAXTAAN.map(n=>`<div class="ligne lp"><span class="pic">${ico("micro",20)}</span><span class="mid"><b>${esc(n)}</b><small>Enregistrements à venir</small></span><span class="val">Bientôt</span></div>`).join("")}</div></div>${pied()}`;
 /* Podcast de Serigne Abdourahmane Mbacké : un seul podcast, une sous-partie par livre (clés de LISTES) */
-const POD_SAM={titre:"Serigne Abdourahmane Mbacké",livres:["tazawoudou","choubane"]};
+const POD_SAM={titre:"Serigne Abdourahmane Mbacké",livres:["tazawoudou","choubane","nahjou"]};
 PAGES["podcast-abdourahmane"]=()=>`${entete("t-mos","Podcast · en wolof",esc(POD_SAM.titre),"Les livres de Serigne Touba, lus et expliqués en wolof.","","#podcast")}
  <div class="wrap stack" style="gap:12px">${POD_SAM.livres.map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">${L.ar?`<span lang="ar" dir="rtl">${L.ar}</span>`:"Livre"}</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#06393D">${ico("play",20)}</span></a>`;}).join("")}</div>${pied()}`;
 /* Waxtaan Daara : les intervenants (audios à recevoir) */
@@ -6928,6 +6928,9 @@ PAGES["a-propos"]=()=>`${entete("t-mos","Infos","À propos de l'application","",
 
 const MAG="Écoute";
 const LISTES={
+ nahjou:{cat:"#podcast-abdourahmane",genre:"Podcast · en wolof",titre:"Nahjou al Xadaa il Hadj",ar:"نهج قضاء الحاج",voix:"Serigne Abdourahmane Mbacké",
+  desc:"Un livre de Cheikh Ahmadou Bamba. Traduction et lecture en wolof : Serigne Abdourahmane Mbacké.",
+  pistes:[1877,1886,1885,1878,1886,1888,1888,1886].map((d,i)=>({t:`Partie ${i+1} / 8`,d,src:`assets/podcast/nahjou_partie${i+1}.mp3`,img:"assets/img/h_nahjou.jpg"}))},
  choubane:{cat:"#podcast-abdourahmane",genre:"Podcast · en wolof",titre:"Tazawoudou Choubane",ar:"تزود الشبان",voix:"Serigne Abdourahmane Mbacké",
   desc:"Le livre de Cheikh Ahmadou Bamba pour les jeunes. Traduction et lecture en wolof : Serigne Abdourahmane Mbacké.",
   pistes:[[1,1866],[2,1867],[3,1859],[4,1860],[6,1864],[7,1862],[8,1851],[9,1861],[10,1861],[11,1862],[12,1862],[13,1861],[14,1854],[15,1540]].map(([n,d])=>({t:`Partie ${n} / 15`,d,src:`assets/podcast/tazawoudou_choubane_partie${n}.mp3`,img:"assets/img/h_tazawoudou_choubane.jpg"}))},
