@@ -50,4 +50,4 @@ jobs:
           grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1 > adresse.txt || true
           echo "Adresse du service : $(cat adresse.txt)"
           A="$(cat adresse.txt)"; [ -n "$A" ] || A="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev"
-          sleep 8; echo "Essai En direct :"; curl -s -m 60 "$A/yt" | head -c 4000 || true; echo
+          sleep 8; echo "Essai En direct :"; curl -s -m 60 "$A/yt" | node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{try{for(const c of JSON.parse(t).ch)console.log(c.h,"|",c.nom,"| id",c.id?"ok":"absent","| lecteur",c.embed?"oui":"bloqué","| direct",c.live?c.live.id:"non","|",c.v.length,"vidéos")}catch(e){console.log(t.slice(0,500))}})' || true
