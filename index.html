@@ -3120,7 +3120,20 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
   ${c("#lire",`<span lang="ar" dir="rtl" class="jg-ar">ا ب ت</span>`,"Apprendre à lire","Lettres · voyelles · Coran",fL,nL)}
   ${c("#farata",`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z"/><path d="M8 40c5 3 9 3 13 0s9-3 13 0 7 3 8 1"/></svg>`,"Farata","Laab · Julli",fF,nF)}
  </div></section>`;}
-PAGES.accueil=()=>`<div class="mono">${blocPriereApp()}
+/* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
+const RANG_NV=/[?&]rangement=nouveau\b/.test(location.search);
+const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
+const accueil5=()=>`<div class="mono">${blocPriereApp()}
+<div class="wrap">
+ ${blocWirdAccueil()}
+ ${blocObjectif()}
+ ${blocJang().replace(/Jàng <small[^<]*<\/small>/,"Apprendre")}
+ ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
+</div>
+<div class="wrap">${blocDuJour()}</div>
+<div class="wrap">${titreBloc("À ne pas manquer")}${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
+</div>${pied(true)}`;
+PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocZiarMode()}
  ${blocWirdAccueil()}
