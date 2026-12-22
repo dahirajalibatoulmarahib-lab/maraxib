@@ -1073,6 +1073,11 @@ input[type=time]{color-scheme:dark}
 .ziar-hero{border-radius:var(--r);overflow:hidden;border:1px solid rgba(236,196,98,.45)}
 .ziar-hero img{display:block;width:100%;height:auto}
 .rebours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.zc{margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;border:1px solid rgba(236,196,98,.5);background:linear-gradient(100deg,#0B5157,#05343A)}
+.zc-l{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--perle)}
+.zc-j{flex:none;min-width:56px;height:44px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#F3D27A,#D9A93E);color:#053B39}.zc-j b{font-size:1.15rem;font-weight:800}
+.zc-m{min-width:0;display:flex;flex-direction:column;gap:1px}.zc-m b{font-size:.95rem}.zc-m small{color:var(--or);font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zc-it{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(236,196,98,.55);color:var(--or);font-size:.8rem;font-weight:600;text-decoration:none}
 .zm{margin-top:16px;padding:16px;border-radius:var(--r);border:1px solid rgba(236,196,98,.5);background:linear-gradient(160deg,#0B5157 0%,#05343A 100%);box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px;color:var(--perle)}
 .zm-hd{display:flex;align-items:center;justify-content:space-between}
 .zm-eb{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
@@ -3790,14 +3795,12 @@ PAGES["ziar-itineraire"]=()=>{const I=ITIN;
  </div>${pied()}`;};
 function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire.mp4" poster="assets/ziar/itineraire.png" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
  `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire.mp4','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire.png','itineraire_grande_ziar.png',this)">${ico("dl",16)} Image</button>`);}
-function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(()=>{majZiar();chargeProgZ();},0);
- return `<section class="zm" aria-labelledby="zmT">
-  <div class="zm-hd"><span class="zm-eb">${ico("minaret",15)} Grande Ziar 2026</span><a class="zm-plus" href="#ziar" aria-label="Voir la page de la Grande Ziar">${chev()}</a></div>
-  <div class="zm-tt"><h2 id="zmT" class="zm-j">${j>0?"J-"+j:"Jour J"}</h2><span class="zm-q"><b>Samedi 26 décembre</b><small>${ZIAR.lieu}</small></span></div>
-  ${j>0?`<div class="rebours zm-reb" id="zReb2"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
-  <div class="zm-s"><span class="zm-st">${ico("agenda",14)} Programme</span>${progZHTML()}</div>
-  <div class="zm-bt"><a class="btn btn-or" href="#ziar-itineraire">${ico("lieu",16)} Itinéraire</a><a class="btn btn-ligne" href="#ziar">Tout voir</a></div>
- </section>`;}
+function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
+ return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Samedi 26 décembre":"C'est aujourd'hui"}</small></span></a>
+  <a class="zc-it" href="#ziar-itineraire" aria-label="Itinéraire de la Grande Ziar">${ico("lieu",15)}<span>Itinéraire</span></a></div>`;}
+function majZiarC(){const e=$("#zcReb");if(!e||ziarJ()<=0)return;let r=Math.max(0,ZIAR.date-Date.now());const d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3);
+ e.textContent=`${d} j ${String(h).padStart(2,"0")} h ${String(m).padStart(2,"0")} min ${String(sc).padStart(2,"0")} s`;}
+setInterval(majZiarC,1000);
 async function agendaZiar(b){const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Ziar 2026//FR","BEGIN:VEVENT","UID:ziar2026@dahirajalibatoulmarahib","DTSTAMP:"+st,"DTSTART;VALUE=DATE:20261226","DTEND;VALUE=DATE:20261227",
   "SUMMARY:Grande Ziar 2026 · Daara Jalibatoul Marahib Touba Pikine","LOCATION:Touba Darou Minam","DESCRIPTION:Auprès du Khalife Général des Mourides\\, édition 2026.",
@@ -3808,7 +3811,7 @@ async function agendaZiar(b){const st=new Date().toISOString().replace(/[-:]/g,"
 async function partageZiar(){const j=ziarJ(),t=`Grande Ziar 2026 du Daara Jalibatoul Marahib Touba Pikine${j>0?" · J-"+j:""}\n${ZIAR.jourTxt} · ${ZIAR.lieu}\nAuprès du Khalife Général des Mourides`;
  try{if(navigator.share){await navigator.share({title:"Grande Ziar 2026",text:t});return;}}catch(e){return;}
  try{await navigator.clipboard.writeText(t);toast("Texte copié, collez-le dans WhatsApp");}catch(e){toast("Partage indisponible ici");}}
-PAGES.ziar=()=>{const j=ziarJ();
+PAGES.ziar=()=>{const j=ziarJ();setTimeout(chargeProgZ,0);
  return `${entete("t-mos","Daara Jalibatoul Marahib · Touba Pikine","Grande Ziar 2026","Auprès du Khalife Général des Mourides · édition 2026")}
  <div class="wrap stack" style="gap:16px">
   <div class="ziar-hero"><img src="assets/ziar/entete.jpg" alt="Grande Ziar, Daara Jalibatoul Marahib Touba Pikine, auprès du Khalife Général des Mourides, édition 2026" width="900" height="600"></div>
