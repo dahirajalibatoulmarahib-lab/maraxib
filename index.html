@@ -2758,7 +2758,7 @@ const JOUR = [[65,7,"لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَت�
 const YT = "https://www.youtube.com/@maraxibdigital";
 /* Direct 24h/24 : ID de la chaîne (commence par UC) ou ID de la vidéo du direct. TEST = version privée dans Claude, où YouTube ne peut pas s'afficher. */
 const DIRECT = {chaine:"", video:"", titre:"Xassidas & Coran, jour et nuit"};
-const TEST = true;
+const TEST = !/(^|\.)maraxibdigital\.com$|\.github\.io$/.test(location.hostname); /* vrai seulement hors du site en ligne (aperçu privé) */
 
 /* Programme des activités (tableau Google « Programme_Activites_Octobre_Decembre_2026 », d'octobre 2026 à janvier 2027) : une ligne par rendez-vous.
    lieu = « Chez » + responsable ; titre = activité autre qu'un Dahira (réunion, Ziar) ; heure vide = non affichée. */
