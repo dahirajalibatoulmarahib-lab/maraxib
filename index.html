@@ -6625,7 +6625,7 @@ async function chargeHadith(){const e=$("#hadithCarte");if(!e)return;
  catch(err){e.innerHTML=`<p class="muted" style="margin:0">Le hadith du jour n'a pas pu être chargé.</p>`;}}
 
 /* Notifications : Beuytü Bess bi, verset du jour, heures de prière (site ouvert) + agenda du téléphone (site fermé) */
-let NT={bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
+let NT={wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:true,h:"07:00"},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
 NT.adhan=Object.assign({mode:"complet",son:"adhan",avant:true,silencieux:true},NT.adhan||{});
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
@@ -6641,11 +6641,18 @@ async function activePush(btn){if(btn)btn.disabled=true;
   const perm=await Notification.requestPermission();if(perm!=="granted"){toast("Notifications refusées : autorisez-les dans les réglages du téléphone");return;}
   const reg=await navigator.serviceWorker.ready,{cle}=await (await fetch(PUSH_API+"/cle")).json();
   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8b64(cle)});
-  const r=await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[]})});
+  const r=await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[],rappels:rappelsPush()})});
   if(!r.ok)throw 0;NT.push=true;sauveNT();toast("🕌 Rappel à l'heure de chaque prière, même application fermée");}
  catch(e){toast("L'activation n'a pas pu se faire, réessayez");}finally{if(btn)btn.disabled=false;ici();}}
 async function majPush(){if(!NT.push||!pushPossible())return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub){NT.push=false;sauveNT();return;}
- await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[]})});}catch(e){}}
+ await fetch(PUSH_API+"/abonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),prieres:NT.prieres.on?NT.prieres.quelles:[],rappels:rappelsPush()})});}catch(e){}}
+/* Rappels choisis : Wird (chaque jour) et Kourel (jours choisis), à l'heure que chacun règle */
+const RAPP_T={wird:["📿 Wird","C'est l'heure de votre wird"],kurel:["🎙 Kourel","C'est l'heure de la répétition du kourel"]};
+const masqueJ=L=>L.reduce((m,d)=>m|(1<<d),0);
+function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);return o;}
+function kurelJourNT(d){const j=NT.kurel.jours;NT.kurel.jours=j.includes(d)?j.filter(x=>x!==d):[...j,d];sauveNT();ici();planifieNatif();majPush();}
+const carteRappels=()=>`<div class="card stack" style="gap:16px"><span class="eyebrow">Mes rappels</span>${ligneNT("wird","chapelet","Wird","Chaque jour")}${ligneNT("kurel","kurel","Kourel",NT.kurel.jours.length?joursTxt(NT.kurel.jours):"Choisissez le jour")}
+ ${NT.kurel.on?`<div class="jours" style="padding-left:58px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" aria-pressed="${NT.kurel.jours.includes(d)}" aria-label="${JOURS_L[d]}" onclick="kurelJourNT(${d})">${JOURS_C[d]}</button>`).join("")}</div>`:""}</div>`;
 async function coupePush(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(PUSH_API+"/desabonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe();}}catch(e){}
  NT.push=false;sauveNT();toast("Appel désactivé sur ce téléphone");ici();}
 let SON_PRIERE="assets/audio/adhan.mp3"; /* son des heures de prière : à recevoir (ex. "assets/audio/priere.mp3") */
@@ -6668,13 +6675,15 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  const fois=(id)=>{const v=id+"|"+k;if(NT.vus[v])return false;NT.vus[v]=1;sauveNT();return true;};
  if(NT.bayit.on&&NT.bayit.h===hh&&fois("bayit")){let c="";try{const b=await texteBayit();if(b)c=b.fr+" (extrait de "+b.x+")";}catch(e){}notifier("Beuyit du jour",c);}
  if(NT.hadith.on&&NT.hadith.h===hh&&fois("hadith")){let c="";try{c=(await hadithPour()).t;}catch(e){}notifier("Hadith du jour",c);}
+ if(!NT.push){if(NT.wird.on&&NT.wird.h===hh&&fois("wird"))notifier(...RAPP_T.wird);
+  if(NT.kurel.on&&NT.kurel.jours.includes(d.getUTCDay())&&NT.kurel.h===hh&&fois("kurel"))notifier(...RAPP_T.kurel);}
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
  if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(!NT.prieres.quelles.includes(p))return;
   if(h===hh&&fois("a-"+p)){if(!NT.push)notifier("🕌 "+p+" · "+hFr(h),"C'est l'heure de la prière · "+HORAIRES.lieu);jouerSonPriere();}
   if(NT.adhan.avant&&!NT.push&&avantP(h)===hh&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);sonRappel();}});}
 setInterval(verifNotifs,20000);
-function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres");if(k==="prieres")majPush();}
-function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();}}
+function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres"||((k==="wird"||k==="kurel")&&NT[k].on));if(k==="prieres"||k==="wird"||k==="kurel")majPush();}
+function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();if(k==="wird"||k==="kurel")majPush();}}
 function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();majPush();}
 async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",esc2=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
@@ -6767,6 +6776,7 @@ PAGES.notifications=()=>`${entete("t-mos","Rappels","Notifications","Recevez cha
  <div class="wrap stack" style="gap:16px">
   <div class="card stack" style="gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Sur ce téléphone</span><span class="note">${permTxt()}</span></div>
    <button class="btn btn-or" type="button" onclick="activeRappels().then(()=>setTimeout(route,600))">${ico("cloche",16)} Activer les notifications yi</button></div>
+  ${carteRappels()}
   <div class="card stack" style="gap:16px">${ligneNT("bayit","xassidas","Beuyit du jour","Un bayt des xassidas, chaque jour")}${ligneNT("verset","coran","Verset du jour","Un verset du Coran, chaque jour")}${ligneNT("hadith","livre","Hadith du jour","Une parole prophétique traduite, chaque jour")}
    ${ligneNT("prieres","minaret","Heures de prière",HORAIRES.periode+" · "+HORAIRES.lieu)}
    ${NT.prieres.on?`<div class="jours" style="padding-left:58px">${HORAIRES.liste.map(([p,h])=>`<button type="button" class="chip" aria-pressed="${NT.prieres.quelles.includes(p)}" onclick="priereNT('${p}')">${p} ${hFr(h)}</button>`).join("")}</div>
@@ -7433,6 +7443,8 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   if(demande)toast(NT.prieres.on?(AD?"🕌 L'Adhan sonnera à l'heure de chaque prière choisie":"L'appel à la prière sonnera "+AVANCE_PRIERE+" minutes avant chaque prière choisie"):"Appel à la prière désactivé");
   /* beuyit, verset et hadith du jour pour les 7 prochains jours */
   const jr=[];for(let j=0;j<7;j++){const t=a0+j*864e5,quand=h=>{const [H,M]=h.split(":").map(Number);return t+(H*60+M)*6e4;};
+   if(NT.wird.on&&quand(NT.wird.h)>now+3e4)jr.push({id:1000+j*10+4,title:RAPP_T.wird[0],body:RAPP_T.wird[1],channelId:"rappels",...ic,extra:{lien:"#wird"},schedule:{at:new Date(quand(NT.wird.h)),allowWhileIdle:true}});
+   if(NT.kurel.on&&NT.kurel.jours.includes(new Date(t).getUTCDay())&&quand(NT.kurel.h)>now+3e4)jr.push({id:1000+j*10+5,title:RAPP_T.kurel[0],body:RAPP_T.kurel[1],channelId:"rappels",...ic,extra:{lien:"#repetition"},schedule:{at:new Date(quand(NT.kurel.h)),allowWhileIdle:true}});
    if(NT.verset.on&&quand(NT.verset.h)>now+3e4){const v=versetJour(t);jr.push({id:1000+j*10+1,title:"Verset du jour",body:v.fr+" (sourate "+v.nom+", verset "+v.a+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.verset.h)),allowWhileIdle:true}});}
    if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}
    if(NT.hadith.on&&quand(NT.hadith.h)>now+3e4){try{const h=await hadithPour(t);if(h&&h.t)jr.push({id:1000+j*10+3,title:"Hadith du jour",body:h.t,channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.hadith.h)),allowWhileIdle:true}});}catch(e){}}}

@@ -2,7 +2,9 @@
    - GET  /cle          clé publique VAPID (créée une fois, gardée dans KV)
    - POST /abonner      { sub:{endpoint,...}, prieres:["Fadiar",...] }
    - POST /desabonner   { endpoint }
-   - GET  /maintenant   { titre, corps } : texte affiché par le téléphone
+   - GET  /maintenant   { titre, corps } : texte affiché par le téléphone (?e=endpoint : rappel personnel s'il est dû)
+   - rappels choisis (Wird, Kourel) : POST /abonner { ..., rappels:[["w",minute,jours],["k",minute,jours]] }
+     gardés dans cfg:rappels { clé: { e, r } } pour éviter de lister KV chaque minute
    - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
      puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
 const SITE = "https://maraxibdigital.com/";
@@ -142,6 +144,26 @@ export function texteMaintenant(semaines, maintenant) {
   return { titre, corps: "Prière à " + hFr(prochaine.h) + " · " + sem.lieu };
 }
 
+/* ---------- rappels choisis par chaque membre (Wird, Kourel) ---------- */
+const TXT_R = { w: { titre: "📿 Wird", corps: "C'est l'heure de votre wird" }, k: { titre: "🎙 Kourel", corps: "C'est l'heure de la répétition du kourel" } };
+export function rappelsValides(r) {
+  if (!Array.isArray(r)) return [];
+  return r.slice(0, 4).filter((x) => Array.isArray(x) && TXT_R[x[0]] && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < 1440 && Number.isInteger(x[2]) && x[2] > 0 && x[2] < 128).map((x) => [x[0], x[1], x[2]]);
+}
+/* rappel dû maintenant (décalage k minutes après l'heure choisie, jour de l'heure choisie dans le masque) */
+export function rappelDu(x, maintenant, fenetre) {
+  const min = minuteDe(maintenant), k = (min - x[1] + 1440) % 1440;
+  if (k > fenetre) return -1;
+  const jour = new Date(maintenant - k * 6e4).getUTCDay();
+  return (x[2] >> jour) & 1 ? k : -1;
+}
+async function lireRappels(env) { return (await env.KV.get("cfg:rappels", "json")) || {}; }
+async function majRappels(env, k, e, r) {
+  const R = await lireRappels(env), avant = JSON.stringify(R[k] || null);
+  if (r && r.length) R[k] = { e, r }; else delete R[k];
+  if (JSON.stringify(R[k] || null) !== avant) await env.KV.put("cfg:rappels", JSON.stringify(R));
+}
+
 /* ---------- envoi ---------- */
 async function envoyer(env, cle, abonnes, maintenant) {
   const jetons = {};
@@ -150,7 +172,7 @@ async function envoyer(env, cle, abonnes, maintenant) {
       const u = new URL(a.e), aud = u.origin;
       jetons[aud] = jetons[aud] || await jetonVapid(cle, aud, maintenant);
       const r = await fetch(a.e, { method: "POST", headers: { TTL: "900", Urgency: "high", Authorization: "vapid t=" + jetons[aud] + ", k=" + cle.pub, "Content-Length": "0" }, body: "" });
-      if (r.status === 404 || r.status === 410 || r.status === 403) await env.KV.delete(a.k);
+      if (r.status === 404 || r.status === 410 || r.status === 403) { await env.KV.delete(a.k); await majRappels(env, a.k, a.e, null); }
     } catch (e) {}
   }));
 }
@@ -164,13 +186,27 @@ async function tousLesAbonnes(env) {
   return out;
 }
 async function tache(env, maintenant) {
-  const s = await horaires(env, maintenant); if (!s) return;
-  const dues = prieresDues(semainePour(s, maintenant), maintenant);
-  if (!dues.length) return;
-  const abonnes = await tousLesAbonnes(env), cle = await cleVapid(env);
-  const lot = Math.max(1, Math.floor(LOT / dues.length));
-  for (const { p, k, suivi } of dues) {
-    const concernes = abonnes.filter((a) => (suivi ? a.p.length > 0 : a.p.includes(p))).slice(k * lot, (k + 1) * lot);
+  const s = await horaires(env, maintenant);
+  const dues = s ? prieresDues(semainePour(s, maintenant), maintenant) : [];
+  /* rappels choisis : groupés par heure choisie, chaque groupe étalé sur ETALEMENT minutes */
+  const R = await lireRappels(env), groupes = {};
+  for (const [k, v] of Object.entries(R)) for (const x of v.r || []) {
+    const kk = rappelDu(x, maintenant, ETALEMENT);
+    if (kk >= 0) (groupes[x[0] + x[1]] = groupes[x[0] + x[1]] || { kk, L: [] }).L.push({ k, e: v.e, r: true });
+  }
+  const G = Object.values(groupes);
+  if (!dues.length && !G.length) return;
+  const cle = await cleVapid(env);
+  const lot = Math.max(1, Math.floor(LOT / (dues.length + G.length)));
+  if (dues.length) {
+    const abonnes = await tousLesAbonnes(env);
+    for (const { p, k, suivi } of dues) {
+      const concernes = abonnes.filter((a) => (suivi ? a.p.length > 0 : a.p.includes(p))).slice(k * lot, (k + 1) * lot);
+      if (concernes.length) await envoyer(env, cle, concernes, maintenant);
+    }
+  }
+  for (const g of G) {
+    const concernes = g.L.sort((a, b) => (a.k < b.k ? -1 : 1)).slice(g.kk * lot, (g.kk + 1) * lot);
     if (concernes.length) await envoyer(env, cle, concernes, maintenant);
   }
 }
@@ -187,6 +223,12 @@ export default {
     try {
       if (chemin === "/cle" && req.method === "GET") return json(req, { cle: (await cleVapid(env)).pub }, 200, true);
       if (chemin === "/maintenant" && req.method === "GET") {
+        const e = url.searchParams.get("e");
+        if (e && endpointValide(e)) {
+          const v = (await lireRappels(env))[await hache(e)];
+          const x = v && (v.r || []).find((y) => rappelDu(y, Date.now(), ETALEMENT + 2) >= 0);
+          if (x) return json(req, { type: "rappel", ...TXT_R[x[0]] }, 200, true);
+        }
         const s = await horaires(env, Date.now());
         return json(req, s ? texteMaintenant(s, Date.now()) : { titre: "Heure de prière", corps: "" }, 200, true);
       }
@@ -197,10 +239,12 @@ export default {
         const e = chemin === "/abonner" ? b && b.sub && b.sub.endpoint : b && b.endpoint;
         if (!endpointValide(e)) return json(req, { erreur: "abonnement invalide" }, 400);
         const k = "s:" + await hache(e);
-        if (chemin === "/desabonner") { await env.KV.delete(k); return json(req, { ok: true }); }
+        if (chemin === "/desabonner") { await env.KV.delete(k); await majRappels(env, k, e, null); return json(req, { ok: true }); }
         const p = Array.isArray(b.prieres) ? b.prieres.filter((x) => PRIERES.includes(x)) : [];
+        const r = rappelsValides(b.rappels);
         await env.KV.put(k, "1", { metadata: { e, p } });
-        return json(req, { ok: true, prieres: p });
+        await majRappels(env, k, e, r);
+        return json(req, { ok: true, prieres: p, rappels: r.length });
       }
       if (chemin === "/") return json(req, { service: "MaraXib · heures de prière", ok: true }, 200, true);
       return json(req, { erreur: "introuvable" }, 404);
