@@ -685,9 +685,14 @@ footer.pied-s .ps-inst{display:inline-flex;align-items:center;gap:6px;margin:10p
 .rp-zb button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--or);font:700 1.15rem/1 var(--f-ui);cursor:pointer}
 .rp-zb span{min-width:48px;text-align:center;font-size:.74rem;color:#fff;font-variant-numeric:tabular-nums}
 .rp-pe{display:contents}
-.rp-pe.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:90;background:var(--nuit);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) 0 calc(var(--rp-h,0px) + env(safe-area-inset-bottom))}
+.rp-pe.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:90;background:var(--nuit);overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 0 calc(var(--rp-h,0px) + env(safe-area-inset-bottom))}
 .rp-pe.on .rp-zb{position:sticky;top:8px;margin:0 10px -46px auto}
-.rp-pe.on .rp-zoom{border-radius:0}
+.rp-pe.on .rp-zoom{border-radius:0;flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.rp-pe.on .rp-zb{z-index:3}
+.rp-pnav{display:none}
+.rp-pe.on .rp-pnav{display:flex;align-items:center;gap:6px;position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--rp-h,0px) + env(safe-area-inset-bottom) + 14px);padding:5px;border-radius:99px;background:rgba(12,40,38,.92);border:1px solid rgba(243,210,122,.45);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.rp-pnav button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(243,210,122,.14);color:#F3D27A;font-size:1.5rem;line-height:1;cursor:pointer}
+.rp-pnav span{min-width:64px;text-align:center;color:#F3D27A;font:600 .9rem/1 var(--f-ui,Poppins,sans-serif)}
 body.pdf-plein{overflow:hidden}
 body.pdf-plein .rp{z-index:95}
 .rp-pe-b svg{display:block;margin:auto}
@@ -5419,10 +5424,18 @@ function attacheZZ(Z){if(!Z||Z._zz)return;Z._zz=1;let d0=0,s0=1,tap=0,tx=0,ty=0,
  Z.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0;if(e.touches.length||bouge)return;const n=Date.now();
   if(n-tap<320){tap=0;e.preventDefault();const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,tx-r.left,ty-r.top);}else tap=n;});
  Z.addEventListener("dblclick",e=>{const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,e.clientX-r.left,e.clientY-r.top);});}
-const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-pe" id="rpPE"><div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" class="rp-pe-b" onclick="pleinEcran()" aria-label="Plein écran">${PE_IC[0]}</button><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv" role="button" tabindex="0" onclick="zoomPdf(0)" aria-label="Taille normale">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="5"><div class="rp-zi">${h}</div></div></div>`;};
+const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-pe" id="rpPE"><div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" class="rp-pe-b" onclick="pleinEcran()" aria-label="Plein écran">${PE_IC[0]}</button><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv" role="button" tabindex="0" onclick="zoomPdf(0)" aria-label="Taille normale">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="5"><div class="rp-zi">${h}</div></div><div class="rp-pnav" role="group" aria-label="Pages"><button type="button" onclick="pagePE(-1)" aria-label="Page précédente">‹</button><span id="rpPn"></span><button type="button" onclick="pagePE(1)" aria-label="Page suivante">›</button></div></div>`;};
 /* PDF en plein écran (21/12) : le PDF prend tout l'écran ; on sort par le même bouton ou le retour */
 const PE_IC=['<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'];
-function majPE(on){document.body.classList.toggle("pdf-plein",on);const P=$("#rpPE");if(P)P.classList.toggle("on",on);const b=$("#rpPE .rp-pe-b");if(b){b.innerHTML=PE_IC[on?1:0];b.setAttribute("aria-label",on?"Quitter le plein écran":"Plein écran");}}
+/* 22/12 : en plein écran, c'est la zone du PDF elle-même qui défile (avant, elle était coupée à la hauteur de l'écran et on ne pouvait plus avancer) ; boutons page précédente / suivante. */
+function pagesPE(){const Z=$("#rpZoom"),I=Z&&Z.querySelector(".rp-zi");const c=I&&I.firstElementChild;return c?[...c.children].filter(x=>x.offsetHeight>40):[];}
+function pageCourPE(){const Z=$("#rpZoom"),L=pagesPE();if(!Z||!L.length)return -1;const r=Z.closest(".rp-pe.on")?Z.getBoundingClientRect():{top:0,height:innerHeight},m=r.top+r.height/2;let k=0;L.forEach((x,i)=>{if(x.getBoundingClientRect().top<=m)k=i;});return k;}
+function majPn(){const e=$("#rpPn"),L=pagesPE();if(e)e.textContent=L.length?(pageCourPE()+1)+" / "+L.length:"";}
+function pagePE(d){const Z=$("#rpZoom"),L=pagesPE();if(!Z||!L.length)return;const k=Math.max(0,Math.min(L.length-1,pageCourPE()+d)),el=L[k];
+ Z.scrollTo({top:Z.scrollTop+el.getBoundingClientRect().top-Z.getBoundingClientRect().top-4,behavior:"smooth"});setTimeout(majPn,400);}
+function majPE(on){const k=pageCourPE(),Z0=$("#rpZoom");if(Z0){Z0.dataset.self=on?"1":"";if(!Z0._pn){Z0._pn=1;Z0.addEventListener("scroll",()=>{if(!Z0._pt)Z0._pt=requestAnimationFrame(()=>{Z0._pt=0;majPn();});},{passive:true});}}
+ document.body.classList.toggle("pdf-plein",on);const P=$("#rpPE");if(P)P.classList.toggle("on",on);
+ const L=pagesPE();if(Z0&&L[k])requestAnimationFrame(()=>{if(on)Z0.scrollTop=Z0.scrollTop+L[k].getBoundingClientRect().top-Z0.getBoundingClientRect().top-4;else L[k].scrollIntoView({block:"start"});majPn();});const b=$("#rpPE .rp-pe-b");if(b){b.innerHTML=PE_IC[on?1:0];b.setAttribute("aria-label",on?"Quitter le plein écran":"Plein écran");}}
 function pleinEcran(){const P=$("#rpPE");if(!P)return;const on=!P.classList.contains("on");majPE(on);const d=document;
  if(window.Capacitor)return;
  try{if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});}catch(e){}}
