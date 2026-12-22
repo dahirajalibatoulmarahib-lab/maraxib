@@ -66,6 +66,22 @@ export async function etatCopie(env) {
     podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length] };
 }
 
+/* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
+export async function copieUne(env, k) {
+  const src = SOURCE.get(k);
+  if (!src || !env.R2) return { k, erreur: !src ? "clé inconnue" : "pas de R2" };
+  const t0 = Date.now();
+  try {
+    if (await env.R2.head(k)) return { k, deja: true };
+    const r = await fetch(src, { redirect: "follow" });
+    const d = { k, statut: r.status, type: r.headers.get("content-type"), longueur: r.headers.get("content-length"), url: r.url.slice(0, 60) };
+    if (!r.ok || /text\/html/.test(d.type || "")) return d;
+    const buf = await r.arrayBuffer();
+    await env.R2.put(k, buf, { httpMetadata: { contentType: typeDe(k) } });
+    return { ...d, copie: buf.byteLength, ms: Date.now() - t0 };
+  } catch (e) { return { k, erreur: String(e).slice(0, 200), ms: Date.now() - t0 }; }
+}
+
 /* Copie quelques sons manquants ; l'ordre tourne avec la minute pour ne pas bloquer sur un fichier en échec. */
 export async function copieSuivante(env, quand) {
   if (!env.R2) return;
