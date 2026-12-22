@@ -1089,6 +1089,13 @@ input[type=time]{color-scheme:dark}
 .zm-vide{margin:0;display:flex;align-items:center;gap:8px;color:var(--doux);font-size:.9rem}
 .zm-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zm-bt .btn{min-height:44px;justify-content:center}
 .zm-mini{min-height:34px;padding:0 12px;font-size:.82rem;flex:none}
+.gj-h{text-decoration:none}.gj-h .zm-q small+small{margin-top:1px}
+.gj-cf{font-style:normal;font-size:.68rem;padding:1px 7px;border-radius:999px;border:1px solid rgba(236,196,98,.45);color:var(--or);margin-left:4px;white-space:nowrap}
+.gj-l{display:flex;flex-direction:column;gap:10px}
+.gj-r{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--ligne);color:var(--perle);text-decoration:none}
+.gj-j{flex:none;width:62px;height:62px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(243,210,122,.18),rgba(217,169,62,.08));border:1px solid rgba(236,196,98,.45)}
+.gj-j b{font-size:1.35rem;line-height:1;color:var(--or);font-variant-numeric:tabular-nums}.gj-j small{font-size:.62rem;color:var(--doux);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+.gj-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gj-m b{font-size:.98rem}.gj-m small{color:var(--doux);font-size:.8rem}
 .rebours div{display:flex;flex-direction:column;align-items:center;padding:12px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--ligne)}
 .rebours b{font-size:1.6rem;font-weight:800;color:var(--or);font-variant-numeric:tabular-nums;line-height:1}
 .rebours small{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;color:var(--doux)}
@@ -3050,7 +3057,7 @@ ${blocReprise()?`<div class="wrap section" style="padding-top:26px">${blocRepris
 
 PAGES.plus=()=>{const G=[["Pratique",[["#wird","chapelet","Zikr","Chapelet · zikrs recommandés"],["#horaires","horloge","Horaires et Qibla","Heures de prière"],["#programme","reveil","Mon programme","Rappels"],["#favoris","etoile","Mes favoris","Beuyits et versets"]]],
  ["Moi",[["#compte","compte","Mon compte","Carte de membre"],["#parcours","stats","Mon parcours","Prières · leçons · xassidas"],["#statistiques","stats","Mes statistiques","Jour après jour"],["#notifications","cloche","Notifications","Du jour · prières"],["#parametres","reglages","Paramètres","Texte · affichage"]]],
- ["Dahira",[["#ziar","minaret","Grande Ziar 2026","26 décembre · Touba"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","Appel à la prière"]].concat(estBureau()?[["#bureau","cadenas","Espace bureau","Selon votre fonction"]]:[])]];
+ ["Dahira",[["#ziar","minaret","Grande Ziar 2026","26 décembre · Touba"],["#grands-jours","agenda","Les grands jours","Magal, Laylatoul Qadr"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","Appel à la prière"]].concat(estBureau()?[["#bureau","cadenas","Espace bureau","Selon votre fonction"]]:[])]];
  return `${entete("t-mos","Toutes les rubriques","Plus","")}
  <div class="wrap">${G.map(([g,L])=>`<h2 class="plus-h">${g}</h2><div class="fine plus-g">${L.map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div>`).join("")}</div>${pied()}`;};
 
@@ -3145,7 +3152,7 @@ async function hlTout(){for(const k of Object.keys(HL))await hlRetire(k);}
 /* ===== Recherche partout : rubriques, xassidas, Coran, sons, leçons, livres, articles, beuyits ; membres pour le bureau ===== */
 let qG="",IDX_G=null,REG_G=null;
 const nG=t=>sansAcc(String(t||"")).replace(/kh/g,"x").replace(/ou/g,"u").replace(/dj/g,"j").replace(/q/g,"k").replace(/([aeiu])\1+/g,"$1").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
-const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#zikrs","Zikrs recommandés","chapelet","Zikr"],["#chapelet","Chapelet","chapelet","Kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#farata","Farata","livre","Laab · Julli · purification · prière"],["#lecons","Leçons","livre",""],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","L'histoire du mouridisme","minaret",""],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#parcours","Mon parcours","stats","Progrès · leçons finies"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
+const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#zikrs","Zikrs recommandés","chapelet","Zikr"],["#chapelet","Chapelet","chapelet","Kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#farata","Farata","livre","Laab · Julli · purification · prière"],["#lecons","Leçons","livre",""],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#grands-jours","Les grands jours","agenda","Magal · Kazu Rajab · Laylatoul Qadr · calendrier"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","L'histoire du mouridisme","minaret",""],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#parcours","Mon parcours","stats","Progrès · leçons finies"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
 async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.push({g,t,s:s||"",h,i,ar:ar||"",k:nG(t+" "+(s||"")),ka:ar?sansHar(ar):""});
  RUBR_G.forEach(([h,t,i,s])=>add("Rubriques",t,s,h,i));
  KHASSAIDES.forEach(x=>add("Xassidas",x.t,"Texte · "+x.nb+" beuyits","#xassida-"+x.id,"xassidas",x.a));
@@ -4316,6 +4323,7 @@ function choixLecture(id){lecKC=id;fKC="";ici();window.scrollTo(0,0);}
 /* Accueil : « Nouveautés », une seule rangée de petits cadres qu'on fait glisser de côté.
    Chaque nouveauté de l'application s'ajoute ici (en tête de liste), jamais en grand sur l'accueil. */
 const NOUV_ACC=[
+ {h:"#grands-jours",ic:"agenda",t:"Les grands jours",s:""},
  {h:"#parcours",ic:"stats",t:"Mon parcours",s:""},
  {h:"#coran-semaine",ic:"coran",t:"Coran de la semaine",s:""},   
  {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"}];
@@ -5284,6 +5292,28 @@ function dernierResume(){let k=-1;DAHIRAS.forEach((x,i)=>{if(x.video&&Date.parse
 const barreImg=(href,img,haut,bas,cls="")=>`<a class="barre-l barre-img ${cls}" href="${href}"><img src="${img}" alt="" loading="lazy"><span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
 /* Grands rendez-vous du Dahira : bandeau qui défile tout seul (les dates passées disparaissent) */
 const MAGAL={date:Date.UTC(2027,6,23),txt:"Vendredi 23 juillet 2027 · 18 Safar 1449",conf:false};
+/* Calendrier des grands jours : dates reprises de l'appli seulement (Ziar, programme du Dahira, Laylatoul Qadr, Grand Magal).
+   Les dates passées disparaissent. Pas de date inventée : à ajouter ici quand le Dahira les donne. */
+function grandsJours(){const t0=aujUTC(),L=[];
+ L.push({t:"Grande Ziar 2026",d:ZIAR.date,lieu:ZIAR.lieu,h:"#ziar",ic:"minaret"});
+ DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:"",ic:"magal"}));
+ L.push({t:"Laylatoul Qadr",d:LQ(),lieu:"Pikine",h:"#laylatoul-qadr",ic:"lune",nuit:"Nuit du 27e Ramadan",conf:RAMADAN.confirme});
+ L.push({t:"Grand Magal de Touba",d:MAGAL.date,lieu:"Touba",h:"",ic:"magal",nuit:"18 Safar",conf:MAGAL.conf});
+ return L.map(x=>({...x,j:Math.round((x.d-t0)/864e5)})).filter(x=>x.j>=0).sort((a,b)=>a.d-b.d);}
+const dateGJ=t=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
+function majReb(){document.querySelectorAll("[data-reb]").forEach(e=>{let r=Math.max(0,+e.dataset.reb-Date.now());const v=[Math.floor(r/864e5),Math.floor(r%864e5/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];
+ e.querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0"));});}
+setInterval(majReb,1000);
+PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
+ const conf=x=>x.conf===false?`<i class="gj-cf">à confirmer</i>`:"";
+ return `${entete("t-mos","Dahira","Les grands jours","")}
+ <div class="wrap stack" style="gap:14px">
+ ${a?`<${a.h?`a href="${a.h}"`:"div"} class="zm gj-h"><div class="zm-hd"><span class="zm-eb">${ico(a.ic,15)} Prochain grand jour</span>${a.h?chev():""}</div>
+  <div class="zm-tt"><h2 class="zm-j">${a.j?"J-"+a.j:"Jour J"}</h2><span class="zm-q"><b>${esc(a.t)}</b><small>${a.nuit?a.nuit+" · ":""}${cap(dateGJ(a.d))}</small><small>${esc(a.lieu)} ${conf(a)}</small></span></div>
+  ${a.j>0?`<div class="rebours zm-reb" data-reb="${a.d}"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
+ </${a.h?"a":"div"}>`:""}
+ <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
+ </div>${pied()}`;};
 function grandsRdv(){const t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),L=[];
  const jz=ziarJ();if(jz>=0)L.push({j:jz,h:"#ziar",ph:"assets/histoire/touba_mosquee2.webp",eb:"Grande Ziar 2026",t:"Auprès du Khalife Général des Mourides",s:ZIAR.jourTxt+" · "+ZIAR.lieu});
  const jq=jd(LQ());if(jq>=0)L.push({j:jq,h:"#laylatoul-qadr",ph:"assets/dahira/femmes/f6.webp",eb:"Événement phare",t:"Laylatoul Qadr à Pikine",s:"Nuit du 27e Ramadan"+(RAMADAN.confirme?"":" · date à confirmer")});
@@ -5311,7 +5341,7 @@ ${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre"
  <div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div>
  <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
  <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${dernierResume()}</div>
- <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","")}${blocGrandsRdv()}</div>
+ <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","#grands-jours")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}<a class="lj-barre" href="#coran-semaine" style="--lc:#0B4A42;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t,"",G.pic)).join("")}</div></div>
  </div></div>${pied()}`;
