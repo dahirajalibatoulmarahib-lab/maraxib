@@ -2677,6 +2677,13 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .papier .vx-p,#xasCorps.ar-seul .vx-p{display:none}
 .lec-clair .vx-p{border-color:rgba(29,43,41,.15);background:none;color:#5A7672}
 .pc-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nv-pts{display:flex;gap:6px;justify-content:center}.nv-pts i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}.nv-pts i.ok{background:var(--or)}.nv-pts i.on{width:22px;border-radius:5px;background:var(--or)}
+.nv-q{padding:20px 18px;border-radius:24px;background:linear-gradient(150deg,rgba(243,210,122,.12),rgba(255,255,255,.03) 65%);border:1px solid rgba(243,210,122,.35)}.nv-q small{color:var(--or);font-size:.78rem}.nv-q h2{margin:6px 0 16px;font-size:1.3rem;line-height:1.35}
+.nv-o{display:flex;flex-direction:column;gap:10px}.nv-o button{min-height:52px;padding:10px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:500 1rem var(--f-ui);text-align:left;cursor:pointer}.nv-o button:active{background:var(--or);color:#06393D}
+.nv-niv{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:22px;background:linear-gradient(150deg,rgba(243,210,122,.16),rgba(255,255,255,.03) 65%);border:1px solid rgba(243,210,122,.45)}.nv-niv small{color:var(--or);font-size:.78rem}.nv-niv b{font-size:1.5rem}.nv-niv span{font-size:.88rem;opacity:.8}
+.nv-e{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none}.nv-e.on{border-color:var(--or);background:rgba(243,210,122,.1)}.nv-e.fini{opacity:.7}
+.nv-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nv-t small{font-size:.74rem;color:var(--or)}.nv-t b{font-size:1rem}.nv-t em{font-style:normal;font-size:.8rem;opacity:.75}
+.nv-m{align-self:flex-end;margin-top:-4px;padding:8px 14px;border-radius:999px;border:1px solid var(--or);background:none;color:var(--or);font:500 .85rem var(--f-ui)}.nv-re{align-self:center;background:none;border:0;display:inline-flex;gap:6px;align-items:center;margin-top:6px}
 .pc-c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;min-height:150px}
 .pc-c .st-ring{margin-bottom:auto}
 .pc-c b{font-size:1.6rem;line-height:1.1;color:#fff}.pc-c b small{font-size:.9rem;color:var(--doux);font-weight:500}
@@ -4184,6 +4191,39 @@ const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class
  <a class="zc-carte zk" href="#zikrs"><span class="zc-bas"><span><strong>Zikrs recommandés</strong><small>${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
 PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
  <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte zk" href="#zikrs-${c.k}"><span class="zc-bas"><span><strong>${esc(c.t)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
+/* Essai caché (#essai-niveau) : questionnaire de niveau puis programme personnalisé (lire, connaître l'islam, obligations, conduite, Serigne Touba, approfondir) */
+const NV_Q=[["Sais-tu reconnaître les lettres arabes ?",["Non","Un peu","Oui"]],["Sais-tu lire une ligne du Coran avec ses voyelles ?",["Non","Avec difficulté","Oui"]],["Connais-tu les piliers de la foi et de l'islam ?",["Non","Une partie","Oui"]],["Sais-tu faire tes ablutions et ta prière, avec leurs obligations ?",["Non","Je les fais sans connaître les règles","Oui"]],["Connais-tu la vie de Serigne Touba ?",["Non","Un peu","Oui"]],["As-tu déjà étudié un livre de Serigne Touba avec un maître ?",["Non","Oui"]]];
+let NV=(()=>{try{return JSON.parse(localStorage.getItem("djm-niveau")||"null")||{r:[],v:{}};}catch(e){return {r:[],v:{}};}})();
+const nvSauve=()=>{try{localStorage.setItem("djm-niveau",JSON.stringify(NV));}catch(e){}};
+const nvBK=id=>{let n=0;for(let i=1;i<=(NB_LEC[id]||0);i++)if(faitBK(id,i))n++;return [n,NB_LEC[id]||0];};
+function nvEtapes(){const E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).length,tl=nbLecons();
+ const fa=GD?FT_K.reduce((a,k)=>a+ftNb(k),0):0,ft=GD?FT_K.reduce((a,k)=>a+((GD.lecons[k]||[]).length),0):27;
+ return [{t:"Lire le Coran",s:"Les lettres, les voyelles, puis les sourates",h:"#lire",ic:"coran",f:[nl,tl],q:[0,1]},
+  {t:"Connaître l'islam",s:"La foi, les pratiques, l'Ihsân · Tazawwud as-Sighâr",h:"#jang-sighar",ic:"livre",f:nvBK("sighar"),q:[2]},
+  {t:"Les obligations",s:"Les ablutions et la prière, pas à pas",h:"#farata",ic:"horloge",f:[fa,ft],q:[3]},
+  {t:"Le bon comportement",s:"Garder ses sept membres · Tazawwud ash-Shubbân",h:"#jang-shubban",ic:"coeur",f:nvBK("shubban"),q:[]},
+  {t:"Serigne Touba et le mouridisme",s:"Sa vie, son enseignement, le Dahira",h:"#mouridisme-serigne-touba",ic:"etoile",f:[NV.v.st?1:0,1],q:[4],m:"st"},
+  {t:"Approfondir",s:"Les règles détaillées · Jawharu Nafis",h:"#jang-jawhar",ic:"xassidas",f:nvBK("jawhar"),q:[5]}];}
+function nvDepart(){const r=NV.r,E=nvEtapes();for(let i=0;i<E.length;i++){const q=E[i].q;if(q.some(j=>r[j]<NV_Q[j][1].length-1))return i;}return E.length-1;}
+const NV_NIV=["Débutant","Lecteur","Lecteur","Pratiquant","Pratiquant","Avancé"];
+function nvRep(j,v){NV.r[j]=v;if(j===NV_Q.length-1){NV.d=new Date().toISOString().slice(0,10);NV.dep=nvDepart();}nvSauve();ici();}
+function nvRefaire(){NV={r:[],v:NV.v||{}};nvSauve();ici();}
+function nvMarque(k){NV.v[k]=!NV.v[k];nvSauve();ici();}
+PAGES["essai-niveau"]=()=>{if(!GD){fetch("assets/guide/guide.json?v=2212").then(r=>r.json()).then(d=>{GD=d;if(location.hash==="#essai-niveau")ici();}).catch(()=>{});}
+ const j=NV.r.length;
+ if(j<NV_Q.length){const [q,o]=NV_Q[j];
+  return `${entete("t-mos","Essai · mon niveau","Ton programme","","","#accueil")}<div class="wrap etroit stack" style="gap:16px">
+   <div class="nv-pts">${NV_Q.map((_,i)=>`<i class="${i<j?"ok":i===j?"on":""}"></i>`).join("")}</div>
+   <div class="nv-q"><small>Question ${j+1} sur ${NV_Q.length}</small><h2>${esc(q)}</h2>
+   <div class="nv-o">${o.map((x,v)=>`<button type="button" onclick="nvRep(${j},${v})">${esc(x)}</button>`).join("")}</div></div>
+   ${j?`<button type="button" class="lien-or" style="background:none;border:0;align-self:flex-start" onclick="NV.r.pop();nvSauve();ici()">${ico("gauche",16)} Question précédente</button>`:""}</div>${pied()}`;}
+ const E=nvEtapes(),dep=NV.dep??nvDepart(),pc=e=>e.f[1]?e.f[0]/e.f[1]*100:0;
+ let cur=E.findIndex((e,i)=>i>=dep&&pc(e)<100);if(cur<0)cur=E.length-1;
+ return `${entete("t-mos","Essai · mon niveau","Ton programme","","","#accueil")}<div class="wrap etroit stack" style="gap:12px">
+  <div class="nv-niv"><small>Ton niveau</small><b>${NV_NIV[dep]}</b><span>Étape ${cur+1} sur ${E.length} · ${esc(E[cur].t)}</span></div>
+  ${E.map((e,i)=>{const p=pc(e),acq=i<dep&&p<100,on=i===cur;
+   return `<a class="nv-e${on?" on":""}${p>=100||acq?" fini":""}" href="${e.h}">${anneau(acq?100:p,e.ic)}<span class="nv-t"><small>Étape ${i+1}${acq?" · déjà acquise":p>=100?" · terminée":on?" · en cours":""}</small><b>${esc(e.t)}</b><em>${esc(e.s)}</em>${e.f[1]>1&&!acq?`<span class="lr-bar"><i style="width:${Math.round(p)}%"></i></span>`:""}</span>${chev()}</a>${e.m&&on?`<button type="button" class="nv-m" onclick="nvMarque('${e.m}')">${NV.v[e.m]?"✓ Étape terminée":"J'ai fini cette étape"}</button>`:""}`;}).join("")}
+  <button type="button" class="lien-or nv-re" onclick="nvRefaire()">${ico("reset",16)} Refaire le questionnaire</button></div>${pied()}`;};
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
