@@ -14,6 +14,7 @@ Source de chaque point entre crochets :
 - **Les PDF de farata ne s'ajoutent pas à lire dans l'appli** : ce sont des ressources pour écrire les leçons. [Ousmane, 21/12 23 h 04]
 - Ressources : français = livres `assets/jang/jawhar.json`, `sighar.json`, `shubban.json` ; wolof = Tasawudus Sixaar wolof, Xam say farata, 5 Fardu hayni (textes dans le dossier du projet, `maraxib/wolof-sources/`).
 - Leçons Farata refaites le 22/12 avec cette règle : `assets/guide/guide.json` (purification 13, prière 14) et `FT_WO` dans `index.html`. Contrôle automatique : chaque phrase doit se retrouver dans une ressource (script `ft_src.py`, sessions Claude).
+- **Wolof des farata traduit par nous (22/12, avec l'accord d'Ousmane, faute de texte wolof dans ses ressources) — à faire vérifier par l'oustaz :** Laab 8 (sans njàpp), Laab 9 (sangu farata : la liste des 3 cas et la phrase sur la mosquée / le Coran ; les 4 phrases sur maniyu viennent mot pour mot de Fardu hayni), Laab 13 (baax ak nifaas), Julli 4 (nodd gi), Julli 8 (farata selon Al-Axdari), Julli 9 (toroxlu), Julli 11 (julli nafila). Dans `FT_WO`, chaque phrase traduite est listée dans le champ `tr` ; l'appli affiche « Traduction MaraXib » sous ces leçons. Tout le reste du wolof (20 leçons) vient mot pour mot de ses textes (contrôle : `audit_wo.py`).
 
 ## 1. Hébergement
 
