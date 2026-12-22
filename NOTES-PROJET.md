@@ -122,6 +122,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 22/12 8 h 55 | Claude (fil « Podcasts Telegram ») | En direct : Accueil `#dirAcc` seulement pendant un live (toucher = lecteur en fenêtre), pages `#direct-<chaîne>` avec vidéos | fini (2408c35) |
 | 22/12 8 h 35 | Claude (fil « Podcasts Telegram ») | Accueil : section `#dirAcc` (rangée En direct) posée par `rangeeDirect()` juste après `.wm-une`, sans toucher `PAGES.accueil` ; remplace le bandeau | fini (bef0d76) |
 | 22/12 8 h 25 | Claude (fil « Podcasts Telegram ») | Podcast : Waxtaan Daara masqué (`WAXTAAN_ON=false`, noms gardés dans `WAXTAAN`) | fini (2d10d7b) |
 | 22/12 8 h 45 | Claude (fil « Podcasts Telegram ») | En direct : `PAGES.direct` (#direct), `YTD`/`chargeDirect`/`bandeauDirect` dans `index.html` (une ligne ajoutée dans `route()` après `innerHTML=html`), porte dans `PAGES.medias` ; service : route `GET /yt` + `push-worker/src/youtube.js` (lit YouTube, cache 4 min dans KV `cfg:yt`), essai `/yt` ajouté à la fin de `push-worker.yml` | fini (56f83f9) |
