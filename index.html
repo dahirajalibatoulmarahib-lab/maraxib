@@ -1141,7 +1141,7 @@ input[type=time]{color-scheme:dark}
 .it-e{display:flex;gap:14px;align-items:center;position:relative}.it-e i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(236,196,98,.18)}
 .it-e.or i{background:#F3D27A;width:20px;height:20px}
 .it-e span{display:flex;flex-direction:column;min-width:0}.it-e small{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}.it-e b{font-size:.98rem}
-.it-ph{margin-left:auto;flex:none;width:74px;height:59px;border-radius:12px;object-fit:cover;border:2px solid rgba(236,196,98,.7)}
+.it-ph{flex:none;width:74px;height:59px;border-radius:12px;object-fit:cover;border:2px solid rgba(236,196,98,.7)}
 .it-ch{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(236,196,98,.5);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.it-tr,.it-glow{animation:none;stroke-dashoffset:0}.it-n1,.it-lb,.it-fin{animation:none;opacity:1}}
 .gj-h{text-decoration:none}.gj-h .zm-q small+small{margin-top:1px}
@@ -3893,7 +3893,7 @@ function carteItin(){const I=ITIN;
  <g transform="translate(24 470)"><rect width="206" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Pikine Icotaf</text><text x="14" y="62" font-size="20" fill="#F3D27A">Départ</text></g>
  <g class="it-fin"><path d="M832 270 V298" stroke="rgba(236,196,98,.8)" stroke-width="2"/><image href="assets/ziar/mosquee_touba.webp" x="707" y="70" width="250" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#itPh)"/><rect x="707" y="70" width="250" height="200" rx="16" fill="none" stroke="#F3D27A" stroke-width="3"/><circle class="it-onde" cx="832" cy="320" r="22" fill="none" stroke="#F3D27A" stroke-width="3"/><circle cx="832" cy="320" r="20" fill="#F3D27A"/><circle cx="832" cy="320" r="7" fill="#0B5157"/>
   <path d="M832 320 V485" stroke="rgba(236,196,98,.8)" stroke-width="2"/>
-  <g transform="translate(722 485)"><rect width="236" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Touba</text><text x="14" y="62" font-size="20" fill="#F3D27A">Grande Mosquée · Arrivée</text></g></g>
+  <g transform="translate(700 485)"><rect width="262" height="76" rx="14" fill="rgba(3,30,34,.9)" stroke="rgba(236,196,98,.55)" stroke-width="2"/><text x="14" y="34" font-weight="800" font-size="27" fill="#F5F8F6">Touba</text><text x="14" y="62" font-size="19" fill="#F3D27A">Grande Mosquée · Arrivée</text></g></g>
  <g transform="translate(22 22)"><rect width="300" height="225" rx="18" fill="rgba(3,30,34,.92)"/><g clip-path="url(#itC2)"><path d="${I.sl}" fill="#106056"/><path d="${I.sb}" fill="none" stroke="rgba(236,196,98,.8)" stroke-width="1.6"/><path d="${I.srt}" fill="none" stroke="#F3D27A" stroke-width="5" stroke-linecap="round"/></g>
   <rect width="300" height="225" rx="18" fill="none" stroke="rgba(236,196,98,.6)" stroke-width="2"/><text x="205" y="118" text-anchor="middle" font-weight="800" font-size="22" fill="#F5F8F6">SÉNÉGAL</text></g></g>
  <rect x="1.5" y="1.5" width="977" height="717" rx="33" fill="none" stroke="rgba(236,196,98,.75)" stroke-width="3"/></svg>`;}
@@ -3901,7 +3901,7 @@ PAGES["ziar-itineraire"]=()=>{const I=ITIN;
  return `${entete("t-mos","Grande Ziar 2026","L'itinéraire","")}
  <div class="wrap stack" style="gap:16px">
   <div class="it-carte">${carteItin()}</div>
-  <div class="it-et">${I.etapes.map(([k,v],i)=>`<div class="it-e${i===0||i===I.etapes.length-1?" or":""}"><i></i><span><small>${k}</small><b>${esc(v)}</b></span>${i===I.etapes.length-1?`<img class="it-ph" src="assets/ziar/mosquee_touba.webp" alt="La Grande Mosquée de Touba" loading="lazy">`:""}</div>`).join("")}</div>
+  <div class="it-et">${I.etapes.map(([k,v],i)=>`<div class="it-e${i===0||i===I.etapes.length-1?" or":""}"><i></i>${i===I.etapes.length-1?`<img class="it-ph" src="assets/ziar/mosquee_touba.webp" alt="La Grande Mosquée de Touba" loading="lazy">`:""}<span><small>${k}</small><b>${esc(v)}</b></span></div>`).join("")}</div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
  </div>${pied()}`;};
