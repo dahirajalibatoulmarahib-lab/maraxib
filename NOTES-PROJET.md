@@ -123,6 +123,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 ### Qui travaille sur quoi (à tenir à jour)
 | Date | Session | Zone | État |
 |---|---|---|---|
+| 22/12 9 h 30 | Claude (fil « Guide animé ») | `assets/assistant/` (assistant.js, images du personnage), bouton `#btnAide` devient le guide ; une seule ligne `<script>` en bas d'`index.html` | essai caché (`?guide=essai`), puis en ligne pour tous |
 | 22/12 8 h 55 | Claude (fil « Podcasts Telegram ») | En direct : Accueil `#dirAcc` seulement pendant un live (toucher = lecteur en fenêtre), pages `#direct-<chaîne>` avec vidéos | fini (2408c35) |
 | 22/12 8 h 35 | Claude (fil « Podcasts Telegram ») | Accueil : section `#dirAcc` (rangée En direct) posée par `rangeeDirect()` juste après `.wm-une`, sans toucher `PAGES.accueil` ; remplace le bandeau | fini (bef0d76) |
 | 22/12 8 h 25 | Claude (fil « Podcasts Telegram ») | Podcast : Waxtaan Daara masqué (`WAXTAAN_ON=false`, noms gardés dans `WAXTAAN`) | fini (2d10d7b) |
@@ -182,3 +183,5 @@ Mis à jour le 21/12/2026 22 h 05 (Dakar). **En pause sur demande d'Ousmane (21/
 - Tableau du bureau : couvert par l'onglet « Résumé » de l'Espace bureau (fil Wmok). Ne pas doubler.
 - 22/12 : « Feuilles du bas » en ligne : sur téléphone, `modale()` s'ouvre en feuille qui monte du bas (classe `mod-f`), on la ferme en glissant ; `feuille(html)` et `choixVitesse(v,cb)` disponibles pour les petits choix.
 - 22/12 09:10 : en ligne : Accueil en 5 blocs (`accueil5`, RANG_NV) : prière ; Wird + objectif ; Apprendre + Reprendre ; Aujourd'hui ; À ne pas manquer (Ziar, annonces, directs #dirAcc). Ouverture de l'appli = `intro3` (sobre, logo + trait d'or, « Dahira Jalibatoul Marahib · Touba Pikine »). Nom revenu à Dahira Jalibatoul Marahib. Bouton + (`RQ`, `djm-visites`).
+
+- 22/12 : **Guide animé** (fil « Guide animé ») : tout le code est dans `assets/assistant/assistant.js`, chargé par une ligne en bas d'`index.html`. Gratuit, sans service d'IA : ouvrir une page (texte ou voix), chercher dans les leçons, livres et beuyits avec la source, jouer un son, ouvrir une sourate, programmer le Wird (`NT.wird`) ou une sourate / xassida (`PR.items`), visite guidée, aide de la page (`aideDe`), suggestions du moment, « Reprendre », quiz (`ftQuestions`), lecture à voix haute. Le nom : `GX_NOM` (provisoire « Guide »). Interrupteur : `GX_ACTIF`. Clés locales nouvelles `gx-*` seulement. Il remplace `majAide` et garde l'aide de chaque page à l'intérieur.
