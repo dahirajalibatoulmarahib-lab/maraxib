@@ -3889,13 +3889,19 @@ function ftFr(l){const plus=[];let h="";
 function ftCorps(k,n,l){const w=FT_WO[k+"-"+n];if(FT_LG!=="wo")return ftFr(l);
  if(!w)return `<p class="ft-pas">Pas encore en wolof pour cette leçon.</p>`+ftFr(l);
  return `<div lang="wo">${(w.f||[]).map(([t,L])=>ftTuiles(t,L.map(x=>[x]))).join("")}${w.p?`<ol class="ft-ph">${w.p.map(x=>`<li>${ftMc(x)}</li>`).join("")}</ol>`:""}${(w.g||[]).map(([t,L])=>ftTuiles(t,L.map(x=>[x]))).join("")}</div><p class="ft-src">${esc(w.s||"Tasawudus Sixaar")} · wolof</p><div class="ft-sous" lang="fr"><p class="ft-sl">Français</p><p class="ft-r1">${ftMc(l.r)}</p>${ftFr(l)}</div>`;}
+/* Positions de la prière illustrées (homme / femme), planches choisies par Ousmane le 22/12/2026 ; montrées dans « Les 15 obligations » et « La prière pas à pas ». Le guide n'a pas encore de nom. */
+let FT_SX=localStorage.getItem("ftSx")||"h";
+function ftSx(x){FT_SX=x;localStorage.setItem("ftSx",x);route();}
+const FT_POS_L=["priere-5","priere-8"],FT_POS=[["Allâhu akbar","Takbîr"],["Debout","Qiyâm"],["Inclinaison","Rukû'"],["Prosternation","Sujûd"],["Assis","Julûs"]];
+const ftPos=()=>`<section class="ft-pos" aria-label="Les positions de la prière"><div class="ft-pos-h"><b>Les positions</b><div class="ft-lg" role="group" aria-label="Homme ou femme">${[["h","Homme"],["f","Femme"]].map(([c,t])=>`<button type="button" class="${FT_SX===c?"on":""}" aria-pressed="${FT_SX===c}" onclick="ftSx('${c}')">${t}</button>`).join("")}</div></div>
+ <div class="ft-pos-l">${FT_POS.map(([t,a],i)=>`<figure><img src="assets/farata/priere/${FT_SX}-${i+1}.webp" width="400" height="500" alt="${esc(t)}" loading="lazy" decoding="async"><figcaption><i>${i+1}</i><b>${esc(t)}</b><small>${esc(a)}</small></figcaption></figure>`).join("")}</div></section>`;
 const ftChoix=()=>`<div class="ft-lg" role="group" aria-label="Langue">${[["fr","FR"],["wo","WO"]].map(([c,t])=>`<button type="button" class="${FT_LG===c?"on":""}" aria-pressed="${FT_LG===c}" onclick="ftLg('${c}')">${t}</button>`).join("")}</div>`;
 function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return PAGES.farata();
  if(!ftOuvert(k,n))n=ftSuiv(k)||1;const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;
  return `${entete("t-mos",FT_WT[k]+" · "+n+" / "+L.length,w&&w.f?`${esc(w.f[0][0])}<small class="ft-tr">${esc(l.t)}</small>`:esc(l.t),"","","#farata")}
  <div class="wrap etroit"><div class="ft-haut"><div class="gd-prog" aria-label="Leçon ${n} sur ${L.length}"><i style="width:${Math.round(n*100/L.length)}%"></i></div>${ftChoix()}</div>
   <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
-  ${ftCorps(k,n,l)}</article>
+  ${FT_POS_L.includes(k+"-"+n)?ftPos():""}${ftCorps(k,n,l)}</article>
   ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null,ok=ftOk(k,n),lib=ok||ftAdmin(),nom=sk?(sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"):"Farata";
    return `${lib?`<a class="ft-go" href="#farata-${k}-${n}-test">${ok?"✓ Refaire le test":"Faire le test"}</a>`:""}<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${lib?`<a class="ft-sv" href="${sk?`#farata-${sk[0]}-${sk[1]}`:"#farata"}">${nom} →</a>`:`<a class="ft-sv" href="#farata-${k}-${n}-test">Test → ${sk?nom:"fin"}</a>`}</nav>`;})()}
  </div>${pied()}`;}
@@ -7204,6 +7210,14 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 .ft-bloc{margin:0 0 16px}.ft-bt{display:block;margin:0 0 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}.ft-ts{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ft-t{border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(243,210,122,.28)}.ft-t summary,.ft-s{display:flex;align-items:center;gap:12px;padding:12px 14px;list-style:none;cursor:pointer}.ft-s{cursor:default}.ft-t summary::-webkit-details-marker{display:none}.ft-t i{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-style:normal;font-weight:700;font-size:.85rem}.ft-t b{flex:1;font-size:1.02rem;line-height:1.3}.ft-t summary::after{content:"+";flex:none;color:var(--or);font-weight:700}.ft-t details[open] summary::after{content:"−"}.ft-t p{margin:0;padding:0 14px 12px 54px;font-size:.92rem;opacity:.85}
 .ft-gros li{font-size:1.08rem;line-height:1.5}.ft-pas{margin:0 0 12px;font-size:.85rem;opacity:.75}.ft-src{margin:6px 0 0;font-size:.75rem;opacity:.6}.ft-sous{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem}.ft-sous .ft-r1{font-size:1rem}.ft-sl{margin:0 0 8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 .ft-haut{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.ft-haut .gd-prog{flex:1;margin:0}
+.ft-pos{position:relative;margin:4px -18px 18px;padding:0 18px}
+.ft-pos-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.ft-pos-h b{font-size:.95rem;color:var(--or)}
+.ft-pos-l{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:none}.ft-pos-l::-webkit-scrollbar{display:none}
+.ft-pos figure{flex:0 0 44%;max-width:190px;margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(243,210,122,.55);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.ft-pos img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.ft-pos figcaption{display:flex;align-items:center;gap:6px;padding:7px 9px 8px;background:#063B38;color:#fff;font-size:.78rem;line-height:1.15}
+.ft-pos figcaption i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#F6DC8E,#D4A23C);color:#063B38;font-style:normal;font-weight:700;font-size:.7rem}
+.ft-pos figcaption b{font-weight:600}.ft-pos figcaption small{margin-left:auto;opacity:.6;font-size:.68rem}
 .ft-wt{display:flex;flex-direction:column;line-height:1.05}.ft-wt small{font-size:.5em;font-weight:500;opacity:.8;letter-spacing:.01em;margin-top:4px}
 .ft-tr{display:block;font-size:.5em;font-weight:500;opacity:.75;margin-top:4px;letter-spacing:0}
 .jg-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jg-c{position:relative;display:flex;flex-direction:column;gap:3px;padding:16px 14px 14px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(243,210,122,.20),rgba(255,255,255,.04) 60%);border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.25);overflow:hidden}
