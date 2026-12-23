@@ -4785,7 +4785,7 @@ function corpsEssai(o=ongletK){
   <div id="listeCP">${listeCP()}</div>`;}
  if(o==="xas"){if(vueEs.xas==="texte")return segEs("xas")+corpsXasTxt();
   const G=groupesEs(),nb=k=>G.filter(V=>V.some(v=>k==="son"?v.son:ecrDe(v)===k)).length;
-  return segEs("xas")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida en PDF" placeholder="Rechercher" value="${esc(fEs)}" oninput="filtreEs(this.value)"></div>
+  return segEs("xas")+(window.blocDoll?blocDoll():"")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida en PDF" placeholder="Rechercher" value="${esc(fEs)}" oninput="filtreEs(this.value)"></div>
   <div class="chips" style="margin-bottom:12px"><button type="button" class="chip" aria-pressed="${!ecrEs}" onclick="ecrEs='';ici()">Tous · ${G.length}</button>${ECR_ES.filter(([k])=>nb(k)&&nb(k)<G.length).map(([k,l])=>`<button type="button" class="chip" aria-pressed="${ecrEs===k}" onclick="puceEs('${k}')">${l} · ${nb(k)}</button>`).join("")}</div>
   <div id="listeEs">${listeEs()}</div>`;}
  return choixTeere();}
@@ -9181,5 +9181,6 @@ addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInter
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
 if(/^#genie/.test(location.hash))route();
 </script>
+<script src="assets/js/doll.js"></script>
 </body>
 </html>
