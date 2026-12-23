@@ -4241,8 +4241,7 @@ function nvEtapes(){const E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).lengt
   {t:"Connaître l'islam",s:"La foi, les pratiques, l'Ihsân · Tazawwud as-Sighâr",h:"#jang-sighar",ic:"livre",f:nvBK("sighar"),q:[2]},
   {t:"Les obligations",s:"Les ablutions et la prière, pas à pas",h:"#farata",ic:"horloge",f:[fa,ft],q:[3]},
   {t:"Le bon comportement",s:"Garder ses sept membres · Tazawwud ash-Shubbân",h:"#jang-shubban",ic:"coeur",f:nvBK("shubban"),q:[]},
-  {t:"Serigne Touba et le mouridisme",s:"Sa vie, son enseignement, le Dahira",h:"#mouridisme-serigne-touba",ic:"etoile",f:[NV.v.st?1:0,1],q:[4],m:"st"},
-  {t:"Approfondir",s:"Les règles détaillées · Jawharu Nafis",h:"#jang-jawhar",ic:"xassidas",f:nvBK("jawhar"),q:[5]}];}
+  {t:"Serigne Touba et le mouridisme",s:"Sa vie, son enseignement, le Dahira",h:"#mouridisme-serigne-touba",ic:"etoile",f:[NV.v.st?1:0,1],q:[4],m:"st"}];}
 function nvDepart(){const r=NV.r,E=nvEtapes();for(let i=0;i<E.length;i++){const q=E[i].q;if(q.some(j=>r[j]<NV_Q[j][1].length-1))return i;}return E.length-1;}
 const NV_NIV=["Débutant","Lecteur","Lecteur","Pratiquant","Pratiquant","Avancé"];
 function nvRep(j,v){NV.r[j]=v;if(j===NV_Q.length-1){NV.d=new Date().toISOString().slice(0,10);NV.dep=nvDepart();}nvSauve();ici();}
@@ -4351,7 +4350,7 @@ function pageGDL(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k
   <span class="gd-eb" style="margin-top:14px">Leçon ${n} sur ${L.length}</span><h1 class="gd-h">${esc(l.t)}</h1>
   <p class="zc-intro">${esc(l.r)}</p>
   ${gdCourt(l)}
-  <p class="gd-src">Sources : ${l.src.map(([b,i])=>`<a href="#jang-${b}-${i}">${esc(GD.livres[b])}, leçon ${i}</a>`).join(" · ")}</p>
+  <p class="gd-src">Sources : ${l.src.map(([b,i])=>b==="jawhar"?`<span>${esc(GD.livres[b])}, leçon ${i}</span>`:`<a href="#jang-${b}-${i}">${esc(GD.livres[b])}, leçon ${i}</a>`).join(" · ")}</p>
   <div class="gd-nav"><button type="button" class="${f?"on":""}" onclick="luGD('${k}',${n},this)">${f?"✓ Leçon lue":"Marquer comme lue"}</button></div>
   <div class="gd-nav">${n>1?`<a href="#lecons-${k}-${n-1}">← Leçon ${n-1}</a>`:`<a href="#lecons-${k}">Sommaire</a>`}${n<L.length?`<a class="gd-suiv" href="#lecons-${k}-${n+1}">Leçon ${n+1} →</a>`:`<a class="gd-suiv" href="#lecons-${k}">Sommaire</a>`}</div></div>${pied()}`;}
 /* Les farata : parcours pas à pas (la purification, puis la prière), à partir des Leçons (Tazawwud, Jawharu Nafis). Une leçon, puis un petit test ; la leçon suivante s'ouvre quand le test est réussi (sauf pour l'administrateur, qui passe librement pour contrôler). */
@@ -4609,14 +4608,14 @@ ${HORAIRES.video?` <div class="card stack centre"><span class="eyebrow">La vidé
  <div class="section">${carteQibla(q)}</div>
  </div>${pied()}`;};
 
-/* Téere Xam-xam yi : les livres de science, en bibliothèque. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
-const TEERE=[{h:"#jang-jawhar",fr:"Jawharu Nafis",sous:"Le joyau précieux",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:""},
+/* Téere Xam-xam yi : les livres de science, en bibliothèque. cache:1 = version en français seul, retirée de l'affichage le 23/12/2026 (demande d'Ousmane) ; fichiers et pages gardés pour les leçons. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
+const TEERE=[{h:"#jang-jawhar",cache:1,fr:"Jawharu Nafis",sous:"Le joyau précieux",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:""},
  {h:"#jang-sighar",fr:"Tazawwud as-Sighâr",sous:"Le viatique des adolescents",c:"#123A2A",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"تَزَوُّدُ الصِّغَارِ"},
  {h:"#jang-shubban",fr:"Tazawwud ash-Shubbân",sous:"Le viatique de la jeunesse",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"تَزَوُّدُ الشُّبَّانِ",f:"sepia(.55)"},
  {h:"#xassida-kun-katiman",fr:"Kun Katiman",sous:"Xassida · science et conduite",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:"@kun-katiman",f:"sepia(.8) contrast(1.1)"},
  {h:"#sifaat",fr:"Sifaatu Saadiqil Murid",sous:"Les caractéristiques du Mouride Sadiq",c:"#0f3d3a",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",img:"assets/jang/sifaat/titre_ar.png",f:"sepia(.4)"},
- {h:"#xurratul-ayni",fr:"Xurratul Ayni",sous:"Serigne Souhaïbou Mbacké · Conseil à un ami",c:"#063B38",ph:"assets/histoire/souhaibou.webp",pos:"50% 12%",ar:""},
- {h:"#nafila",fr:"Nafila du Ramadan",sous:"Serigne Souhaïbou Mbacké · 30 nuits",c:"#063B38",ph:"assets/histoire/souhaibou.webp",pos:"50% 12%",ar:""},
+ {h:"#xurratul-ayni",cache:1,fr:"Xurratul Ayni",sous:"Serigne Souhaïbou Mbacké · Conseil à un ami",c:"#063B38",ph:"assets/histoire/souhaibou.webp",pos:"50% 12%",ar:""},
+ {h:"#nafila",cache:1,fr:"Nafila du Ramadan",sous:"Serigne Souhaïbou Mbacké · 30 nuits",c:"#063B38",ph:"assets/histoire/souhaibou.webp",pos:"50% 12%",ar:""},
  {h:"#lettre",fr:"Jawâbu Soxna Penda Diop",sous:"Recommandations aux femmes",c:"#1A4A44",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",img:"assets/lettre/titre_ar.png",f:"grayscale(1) contrast(1.15)"}];
 /* Sifaatu Saadiqil Murid : explication française et wolof reçue (publication de Keur Badiane Maï, Touba, 1er février 2021) */
 const SIFAAT={intro_fr:"À travers ce poème, Cheikh Ahmadou Bamba définit les quatre conditions pour être Mouride Sadikh (véridique). Les caractéristiques de l'aspirant véridique sont au nombre de quatre (4).",
@@ -4679,7 +4678,7 @@ function choixLectXas(id){lecXas=id;fXas="";ici();window.scrollTo(0,0);}
 function choixXas(){const lu=LU&&LU.typ==="b"?LU:null;
  return grilleLect("Lire les xassidas","Choisissez votre lecture",LECT_XAS,x=>x.id==="texte"&&lu?`Reprendre · ${esc(lu.t)}`:"","choixLectXas");}
 /* Téere Xam-xam yi : chaque livre en carte, avec sa couverture */
-function choixTeere(){const L=TEERE.map((b,i)=>{const ar=b.ar&&b.ar[0]==="@"?(KHASSAIDES.find(x=>x.id===b.ar.slice(1))||{}).a||"":b.ar;
+function choixTeere(){const L=TEERE.filter(b=>!b.cache).map((b,i)=>{const ar=b.ar&&b.ar[0]==="@"?(KHASSAIDES.find(x=>x.id===b.ar.slice(1))||{}).a||"":b.ar;
   return {h:b.h,t:esc(b.fr),s:esc(b.sous)+(b.h==="#jang-sighar"?" · à lire et à écouter":""),b:b.h.startsWith("#xassida-")?"Xassida":"Livre",
    couv:`<span class="couv-x couv-t ${TPL[i%3]}"><span class="zone">${b.img?`<img class="tt-img" src="${b.img}" alt="">`:ar?`<span class="ar-x ar-t" lang="ar" dir="rtl">${esc(ar)}</span>`:`<span class="orn-t">۞</span>`}<span class="arche"><img src="${b.ph}" alt="" loading="lazy" style="object-position:${b.pos};${b.f?`filter:${b.f}`:""}"></span></span></span>`};});
  return grilleLect("Téere Xam-xam yi","Choisissez votre livre",L);}
@@ -6890,8 +6889,8 @@ const titreJour=(k,t,lien,img)=>`<div class="tj ac-h"><h2>${t}</h2>${lien?`<a cl
 
 /* Leçon du jour : chaque jour, une leçon tirée des livres de la rubrique Apprendre (même leçon pour tout le monde ce jour-là) */
 const NB_LEC={jawhar:48,sighar:26,shubban:42};
-const ORDRE_LEC=["sighar","shubban","jawhar"];
-function leconDuJour(){const d=Math.floor(aujUTC()/864e5),id=ORDRE_LEC[d%3];return {id,k:Math.floor(d/3)%NB_LEC[id]+1};}
+const ORDRE_LEC=["sighar","shubban"];
+function leconDuJour(){const d=Math.floor(aujUTC()/864e5),id=ORDRE_LEC[d%ORDRE_LEC.length];return {id,k:Math.floor(d/3)%NB_LEC[id]+1};}
 const livreLec=id=>TEERE.find(x=>x.h==="#jang-"+id);
 /* Page Dahira : une simple barre ; la leçon s'ouvre sur sa propre page */
 function blocJangu(){setTimeout(chargeJangu,0);const {id,k}=leconDuJour(),T=livreLec(id);
@@ -6952,7 +6951,8 @@ PAGES.lettre=()=>{const i=ndigelIdx(),fr=LANG_P!=="wo",wo=LANG_P!=="fr";
  </div>${pied()}`;};
 
 /* Jàng : apprendre. Livres de Cheikh Ahmadou Bamba (traductions françaises), texte retravaillé et mis en valeur */
-const LIVRES=[["jawhar","Jawharu Nafis","Le joyau précieux · la purification et la prière"],["sighar","Tazawwud as-Sighâr","Le viatique des adolescents"],["shubban","Tazawwud ash-Shubbân","Le viatique de la jeunesse"]];
+const LIVRES_TOUS=[["jawhar","Jawharu Nafis","Le joyau précieux · la purification et la prière"],["sighar","Tazawwud as-Sighâr","Le viatique des adolescents"],["shubban","Tazawwud ash-Shubbân","Le viatique de la jeunesse"]];
+const LIVRES=LIVRES_TOUS.filter(([id])=>id!=="jawhar");
 const BK={};let JNF={};try{JNF=JSON.parse(localStorage.getItem("djm-jang")||"{}");}catch(e){}
 const sauveJNF=()=>{try{localStorage.setItem("djm-jang",JSON.stringify(JNF));}catch(e){}};
 async function chargeBK(id){if(!BK[id])BK[id]=await (await fetch("assets/jang/"+id+".json")).json();return BK[id];}
@@ -9412,7 +9412,7 @@ if(/^#genie/.test(location.hash))route();
 <script>
 /* ESSAI Kourel en direct : données fictives dans ce navigateur (localStorage kdE), aucune écriture dans la vraie base */
 (function(){const r=new URLSearchParams(location.search).get("r")||"chef";
- COMPTE=r==="anon"?null:{uid:r==="chef"?"u1":"u2",n:r==="chef"?"Responsable essai":"Membre essai",r:r==="chef"?"kurel":"membre",c:"0001",tel:"221",rt:"x",dr:null};
+ const CE=r==="anon"?null:{uid:r==="chef"?"u1":"u2",n:r==="chef"?"Responsable essai":"Membre essai",r:r==="chef"?"kurel":"membre",c:"0001",tel:"221",rt:"x",dr:null};COMPTE=CE;setInterval(()=>{if(COMPTE!==CE)COMPTE=CE;},300);
  const L=()=>JSON.parse(localStorage.getItem("kdE")||"{}"),S=o=>localStorage.setItem("kdE",JSON.stringify(o));
  if(!localStorage.getItem("kdE")){const o={};const mk=(id,j,t,x,nb,k,min)=>{o["/kdirect/"+id]={name:"x/kdirect/"+id,fields:fsEnc({par:"u1",parN:"Responsable essai",kurel:k,dir:"assets/xassidas_pdf/jalibatoul_marahib",t,n:96,p:1,v:2,etat:"fini",debut:j+"T17:40:00Z",maj:j+"T18:40:00Z",fin:new Date(Date.parse(j+"T17:40:00Z")+min*60000).toISOString(),tours:40+nb,xs:x,nb}).fields};};
   const m=new Date().toISOString().slice(0,7);
@@ -9428,8 +9428,8 @@ if(/^#genie/.test(location.hash))route();
    o[p]={name:"x"+p,fields:Object.assign({},/updateMask/.test(qs)&&ex?o[p].fields:{},corps.fields)};S(o);return o[p];}
   if(meth==="DELETE"){delete o[p];S(o);return {};}
   throw new Error("ERREUR");};
- const fr=fsReq;fsReq=async(...a)=>{bad('req '+a[0]+' '+a[1]);try{return await fr(...a);}catch(e){if(!/ALREADY|NOT_FOUND/.test(e.message))bad('ERR '+a[0]+' '+a[1]+' '+e.message);throw e;}};addEventListener('error',e=>bad('JS '+e.message));addEventListener('unhandledrejection',e=>bad('PR '+(e.reason&&e.reason.message)));
- const t0=toast;toast=m=>{t0(m);bad('TOAST '+m+' '+String(new Error().stack).split('\n').slice(1,4).join(' | '));};
+ const fr=fsReq;fsReq=async(...a)=>{try{return await fr(...a);}catch(e){if(!/ALREADY|NOT_FOUND/.test(e.message))bad('ERR '+a[0]+' '+a[1]+' '+e.message);throw e;}};addEventListener('error',e=>bad('JS '+e.message));addEventListener('unhandledrejection',e=>bad('PR '+(e.reason&&e.reason.message)));
+ const t0=toast;toast=m=>{t0(m);};
  kdDemarrer=eval("("+kdDemarrer.toString().replace(/^async function kdDemarrer/,"async function").replace("toast(msgFs(e.message))","bad('E '+e.message+' | '+String(e.stack).slice(0,300))")+")");
  const vrai=kdEcoute;kdEcoute=async(code,cb)=>kdSonde(code,cb);
  /* test du SDK temps réel (gstatic) : badge en haut à gauche */
