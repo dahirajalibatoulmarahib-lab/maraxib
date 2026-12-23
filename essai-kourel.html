@@ -2820,7 +2820,7 @@ const DAHIRAS = [
   {date:"2026-12-25", titre:"Départ pour la Grande Ziar", lieu:"Pikine Icotaf", heure:"20h00", lien:"#ziar-itineraire"},
   {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"},
   {date:"2027-01-03", titre:"Réunion générale · Kazzu Rajab", lieu:""},
-  {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba"},
+  {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba, Kër Ñang", dahira:true, annuel:true, maps:"https://maps.app.goo.gl/Rf1umsB9c355Je1S7?g_st=ac"},
   {date:"2027-01-10", hote:"Mbène Niang", lieu:"Chez Mbène Niang", repere:"Wakhinane 2"},
   {date:"2027-01-17", hote:"Ndoumbé Gueye", lieu:"Chez Ndoumbé Gueye", repere:"Wakhinane 2"},
   {date:"2027-01-24", hote:"Pape Sarr", lieu:"Chez Pape Sarr", repere:"Malika Bén Barak"},
@@ -4785,7 +4785,7 @@ function corpsEssai(o=ongletK){
   <div id="listeCP">${listeCP()}</div>`;}
  if(o==="xas"){if(vueEs.xas==="texte")return segEs("xas")+corpsXasTxt();
   const G=groupesEs(),nb=k=>G.filter(V=>V.some(v=>k==="son"?v.son:ecrDe(v)===k)).length;
-  return segEs("xas")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida en PDF" placeholder="Rechercher" value="${esc(fEs)}" oninput="filtreEs(this.value)"></div>
+  return segEs("xas")+(window.blocDoll?blocDoll():"")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida en PDF" placeholder="Rechercher" value="${esc(fEs)}" oninput="filtreEs(this.value)"></div>
   <div class="chips" style="margin-bottom:12px"><button type="button" class="chip" aria-pressed="${!ecrEs}" onclick="ecrEs='';ici()">Tous · ${G.length}</button>${ECR_ES.filter(([k])=>nb(k)&&nb(k)<G.length).map(([k,l])=>`<button type="button" class="chip" aria-pressed="${ecrEs===k}" onclick="puceEs('${k}')">${l} · ${nb(k)}</button>`).join("")}</div>
   <div id="listeEs">${listeEs()}</div>`;}
  return choixTeere();}
@@ -5731,10 +5731,11 @@ const MAGAL={date:Date.UTC(2027,6,23),txt:"Vendredi 23 juillet 2027 · 18 Safar 
 function grandsJours(){const t0=aujUTC(),L=[];
  L.push({t:"Grande Ziar 2026",d:ZIAR.date,lieu:ZIAR.lieu,h:"#ziar",ic:"minaret"});
  L.push({t:"Départ pour la Ziar",d:Date.UTC(2026,11,25),reb:ZIAR.depart,lieu:"Pikine Icotaf · 20 h",h:"#ziar-itineraire",ic:"lieu"});
- DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:"",ic:"magal"}));
+ DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:x.maps||"",ic:"magal",nuit:x.dahira?"Événement du Dahira"+(x.annuel?" · chaque année":""):""}));
  L.push({t:"Laylatoul Qadr",d:LQ(),lieu:"Pikine",h:"#laylatoul-qadr",ic:"lune",nuit:"Nuit du 27e Ramadan",conf:RAMADAN.confirme});
  L.push({t:"Grand Magal de Touba",d:MAGAL.date,lieu:"Touba",h:"",ic:"magal",nuit:"18 Safar",conf:MAGAL.conf});
  return L.map(x=>({...x,j:Math.round((x.d-t0)/864e5)})).filter(x=>x.j>=0).sort((a,b)=>a.d-b.d);}
+const extH=h=>/^https?:/.test(h||"")?' target="_blank" rel="noopener"':"";
 const dateGJ=t=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
 function majReb(){document.querySelectorAll("[data-reb]").forEach(e=>{let r=Math.max(0,+e.dataset.reb-Date.now());const v=[Math.floor(r/864e5),Math.floor(r%864e5/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];
  e.querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0"));});}
@@ -5743,16 +5744,16 @@ PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
  const conf=x=>x.conf===false?`<i class="gj-cf">à confirmer</i>`:"";
  return `${entete("t-mos","Dahira","Les grands jours","")}
  <div class="wrap stack" style="gap:14px">
- ${a?`<${a.h?`a href="${a.h}"`:"div"} class="zm gj-h"><div class="zm-hd"><span class="zm-eb">${ico(a.ic,15)} Prochain grand jour</span>${a.h?chev():""}</div>
+ ${a?`<${a.h?`a href="${a.h}"${extH(a.h)}`:"div"} class="zm gj-h"><div class="zm-hd"><span class="zm-eb">${ico(a.ic,15)} Prochain grand jour</span>${a.h?chev():""}</div>
   <div class="zm-tt"><h2 class="zm-j">${a.j?"J-"+a.j:"Jour J"}</h2><span class="zm-q"><b>${esc(a.t)}</b><small>${a.nuit?a.nuit+" · ":""}${cap(dateGJ(a.d))}</small><small>${esc(a.lieu)} ${conf(a)}</small></span></div>
   ${a.j>0?`<div class="rebours zm-reb" data-reb="${a.reb||a.d}"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
  </${a.h?"a":"div"}>`:""}
- <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
+ <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"${extH(x.h)}`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
  </div>${pied()}`;};
 function grandsRdv(){const t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),L=[];
  const jz=ziarJ();if(jz>=0)L.push({j:jz,h:"#ziar",ph:"assets/histoire/touba_mosquee2.webp",eb:"Grande Ziar 2026",t:"Auprès du Khalife Général des Mourides",s:ZIAR.jourTxt+" · "+ZIAR.lieu});
  if(ZIAR.depart>Date.now()){const jdp=jd(Date.UTC(2026,11,25));L.push({j:jdp,h:"#ziar-itineraire",ph:"assets/ziar/itineraire_bus.jpg",eb:"Départ pour la Ziar",t:"Pikine Icotaf → Touba",s:ZIAR.departTxt});}
- DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>{const jm2=jd(Date.parse(x.date+"T00:00:00Z"));if(jm2>=0)L.push({j:jm2,h:"#grands-jours",ph:/kazu/i.test(x.titre)?"assets/khalifes/fallou_1.webp":"assets/histoire/touba_mosquee.webp",eb:x.titre.replace(/\s*\d{4}h$/,""),t:x.lieu?"À "+x.lieu:"",s:cap(dateGJ(Date.parse(x.date+"T00:00:00Z")))});});
+ DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>{const jm2=jd(Date.parse(x.date+"T00:00:00Z"));if(jm2>=0)L.push({j:jm2,h:"#grands-jours",ph:/kazu/i.test(x.titre)?"assets/khalifes/fallou_1.webp":"assets/histoire/touba_mosquee.webp",eb:x.titre.replace(/\s*\d{4}h$/,""),t:x.lieu?"À "+x.lieu:"",s:(x.dahira?"Avec le Dahira · ":"")+cap(dateGJ(Date.parse(x.date+"T00:00:00Z")))});});
  const jq=jd(LQ());if(jq>=0)L.push({j:jq,h:"#laylatoul-qadr",ph:"assets/dahira/femmes/f6.webp",eb:"Événement phare",t:"Laylatoul Qadr à Pikine",s:"Nuit du 27e Ramadan"+(RAMADAN.confirme?"":" · date à confirmer")});
  const jm=jd(MAGAL.date);if(jm>=0)L.push({j:jm,h:"",ph:"assets/histoire/touba_mosquee.webp",eb:"Grand Magal de Touba",t:"Le 18 Safar à Touba",s:MAGAL.txt+(MAGAL.conf?"":" (à confirmer)")});
  return L.sort((a,b)=>a.j-b.j);}
@@ -6782,7 +6783,7 @@ PAGES.evenements=()=>{if(!COMPTE)return PAGES.compte();setTimeout(chargeMesEvts,
 async function chargeMesEvts(){const z=$("#evZ");if(!z)return;try{await tokFb();const auj=isoJ(),E=(await fsList("evenements")).filter(x=>x.date>=auj).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const R={};await Promise.all(E.map(async x=>{R[x.id]=await fsGet(`/evenements/${x.id}/rsvp/${COMPTE.uid}`).catch(()=>null);}));window.EV={E,R};
   const GJ=grandsJours().filter(g=>!E.some(x=>x.date===new Date(g.d).toISOString().slice(0,10)&&String(x.titre).toLowerCase()===g.t.toLowerCase()));
-  const gjH=GJ.length?`<span class="eyebrow">Les grands jours</span>${GJ.map(g=>`<${g.h?`a href="${g.h}"`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
+  const gjH=GJ.length?`<span class="eyebrow">Les grands jours</span>${GJ.map(g=>`<${g.h?`a href="${g.h}"${extH(g.h)}`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.nuit?esc(g.nuit)+" · ":""}${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
   z.innerHTML=gjH+E.map(x=>{const r=R[x.id]&&R[x.id].rep;return `<div class="card stack" style="gap:8px"><small class="eyebrow">${fmtEvt(x)}</small><b style="font-size:1.05rem">${esc(x.titre)}</b>${x.details?`<p class="muted" style="margin:0;font-size:.9rem;white-space:pre-wrap">${esc(x.details)}</p>`:""}
    <div class="bu-2"><button class="btn ${r==="oui"?"btn-or":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','oui',this)">${r==="oui"?"✓ ":""}Je viens</button><button class="btn ${r==="non"?"btn-doux":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','non',this)">${r==="non"?"✓ ":""}Je ne peux pas</button></div></div>`;}).join("")||`<div class="card stack centre"><span class="pic">${ico("agenda",22)}</span><b>Aucun événement à venir</b></div>`;}
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
@@ -7370,9 +7371,9 @@ const PROG_DOCS={img:"assets/dahira/programme/programme_dahira.jpg",png:"assets/
 function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,tag=x.lien?"a":"div";
  const vis=x.hote?avHote(x.hote,44):`<span class="pic">${ico(x.lien?"etoile":"dahira",20)}</span>`;
  const titre=x.titre?esc(x.titre):x.hote?esc(nomsHote(x.hote).join(" & ")):"Dahira";
- const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
+ const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.annuel?"Chaque année":"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
  const d=new Date(x.t);
- return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>`:x.lien?chev():""}</${tag}>`;}
+ return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
 function listeProg(){const L=DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
  const mois=t=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
  const grp=arr=>{const G=[];arr.forEach(x=>{const m=mois(x.t);let g=G.find(z=>z.m===m);if(!g)G.push(g={m,l:[]});g.l.push(x);});return G;};
@@ -7757,27 +7758,59 @@ document.head.insertAdjacentHTML("beforeend",`<style id="kd-css">
 .kd-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kd-top i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,#8A3B1E,#C8743A)}
 body:has(.kd) .toast{z-index:1001;bottom:84px}
+.kd-th{--kc:#FBF5E9;--kc2:#F3E8D2;--kb:#5A2F17;--kb2:#7A4321;--kt:#2B1B10;--km:#7A6650;--kl:#E6D6B8}
+.kd-th .card{background:var(--kc);color:var(--kt);border:1px solid var(--kl);border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.kd-th .card .eyebrow{color:#9A6630}
+.kd-th .card .muted{color:var(--km)}
+.kd-th .card .chip,.kd-th>.kd-ks .chip{background:var(--kc2);border:1px solid var(--kl);color:var(--kb)}
+.kd-th .chip[aria-pressed="true"]{background:var(--kb);border-color:var(--kb);color:var(--kc)}
+.kd-th .card .champ input{background:#fff;border:1px solid var(--kl);color:var(--kt)}
+.kd-th .card .fine{background:#fff;border:1px solid var(--kl);border-radius:16px}
+.kd-th .card .ligne{color:var(--kt);border-top:1px solid var(--kl)}
+.kd-th .card .ligne small{color:var(--km)}
+.kd-th .card .bu-ok{color:var(--kb2)}
+.kd-th .kd-x b{color:var(--kt)}.kd-th .kd-x small{color:var(--km)}
+.kd-th .kd-x span{border:1px solid var(--kl);box-shadow:0 6px 14px rgba(90,47,23,.22),inset 3px 0 0 rgba(0,0,0,.06)}
+.kd-hub{display:flex;flex-direction:column;gap:16px;max-width:1080px}
+.kd-cote{background:linear-gradient(170deg,#6B3A1E 0%,#4A2613 100%);color:#F7EBD3;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.kd-cote .eyebrow{color:#E9C98A}
+.kd-logo{display:flex;align-items:center;gap:10px;color:#ECC462}.kd-logo b{font-size:1.05rem;color:#FBF5E9}
+.kd-cote .kd-rej input{background:rgba(255,248,235,.1);border-color:rgba(236,196,98,.45);color:#FBF5E9}
+.kd-ok{flex:none;width:56px;border-radius:14px;border:0;background:#ECC462;color:#4A2613;display:grid;place-items:center;cursor:pointer}
+.kd-sc-b{min-height:44px;border-radius:14px;border:1px solid rgba(236,196,98,.4);background:transparent;color:#ECC462;font:600 .85rem inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.kd-nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,248,235,.08);color:#FBF5E9;text-decoration:none;border:1px solid rgba(236,196,98,.18)}
+.kd-nav .mid{flex:1;min-width:0;display:flex;flex-direction:column}.kd-nav small{color:#E2CBA3;font-size:.75rem}.kd-nav span:not(.mid):not(.kd-pt){flex:1}
+.kd-th .kd-stat{background:var(--kc);border:1px solid var(--kl);color:var(--kt);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.kd-th .kd-stat b{color:var(--kb)}.kd-th .kd-stat small{color:var(--km)}
+.kd-th .kd-graf em{color:var(--kb)}.kd-th .kd-graf small{color:var(--km);opacity:1}
+.kd-th .kd-top{color:var(--kt)}.kd-th .kd-top b{color:var(--kb)}
+@media (min-width:900px){.kd-hub.kd-2c{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}.kd-cote{position:sticky;top:80px}}
+
 @media (max-width:420px){.kd-bar .kd-txt{display:none}.kd-stat b{font-size:1.3rem}}
 </style>`);
 /* ---------- Page d'entrée : rejoindre, démarrer, séances en cours ---------- */
 PAGES.kourel=()=>{const chef=kdChef();setTimeout(kdEnCours,0);
  return `${entete("t-mos","Kourel","Kourel en direct","","","#repetition")}
- <div class="wrap stack kd-hub" style="gap:16px">
-  <div class="card stack" style="gap:10px"><span class="eyebrow">Rejoindre</span>
-   <form class="kd-rej" onsubmit="event.preventDefault();kdRejoindre(this.c.value)"><input name="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la séance" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="btn btn-or" type="submit">${ico("droite",18)}</button></form>
-   ${"BarcodeDetector" in window?`<button class="btn btn-ligne" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
-  </div>
-  <div id="kdCours"></div>
-  ${chef?`<div class="card stack" style="gap:12px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Démarrer</span><a class="chip" href="#kourel-bilan">${ico("stats",14)} Bilan</a></div>
+ <div class="wrap kd-th kd-hub${chef?" kd-2c":""}">
+  <aside class="kd-cote">
+   <span class="kd-logo">${ico("kurel",22)}<b>Kourel en direct</b></span>
+   <div class="stack" style="gap:10px"><span class="eyebrow">Rejoindre</span>
+    <form class="kd-rej" onsubmit="event.preventDefault();kdRejoindre(this.c.value)"><input name="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la séance" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="kd-ok" type="submit" aria-label="Rejoindre">${ico("droite",20)}</button></form>
+    ${"BarcodeDetector" in window?`<button class="kd-sc-b" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
+   </div>
+   <div id="kdCours"></div>
+   ${chef?`<a class="kd-nav" href="#kourel-bilan">${ico("stats",18)}<span>Bilan des séances</span>${chev()}</a>`:""}
+  </aside>
+  ${chef?`<section class="card kd-cr stack" style="gap:14px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="eyebrow">Démarrer</span><small class="muted">${kdXas().length} xassidas</small></div>
    <div class="kd-ks">${["kurel-1","kurel-2"].map(k=>`<button type="button" class="chip" aria-pressed="${KD.k===k}" onclick="KD.k='${k}';localStorage.setItem('djm-kd-k','${k}');this.parentNode.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===this))">${kdNomK(k)}</button>`).join("")}</div>
    <div class="champ"><label for="kdQ" class="sr">Rechercher une xassida</label><input id="kdQ" type="search" placeholder="Xassida…" value="${esc(KD.q)}" oninput="KD.q=this.value;$('#kdG').innerHTML=kdGrille()"></div>
-   <div class="kd-grille" id="kdG">${kdGrille()}</div></div>`:""}
+   <div class="kd-grille" id="kdG">${kdGrille()}</div></section>`:""}
  </div>${pied()}`;};
 function kdGrille(){const q=norm(KD.q||"");const L=kdXas().filter(p=>!q||norm(p.t).includes(q));
  return L.map(p=>`<button type="button" class="kd-x" onclick="kdDemarrer('${p.pages.dir}')"><span><img src="${kdImg(p.pages.dir,1)}" alt="" loading="lazy"></span><b>${esc(p.t)}</b><small>${p.pages.n} p.</small></button>`).join("")||`<p class="muted">—</p>`;}
 async function kdEnCours(){const z=$("#kdCours");if(!z||!COMPTE)return;
  try{await tokFb();const L=(await fsQuery("kdirect","etat","ouvert")).filter(d=>Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));if(!$("#kdCours"))return;
-  z.innerHTML=L.length?`<div class="card stack" style="gap:8px"><span class="eyebrow">En cours</span><div class="fine">${L.map(d=>`<a class="ligne kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomK(d.kurel)} · ${esc(d.parN||"")}</small></span>${chev()}</a>`).join("")}</div></div>`:"";}catch(e){}}
+  z.innerHTML=L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">En cours</span>${L.map(d=>`<a class="kd-nav kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomK(d.kurel)} · ${esc(d.parN||"")}</small></span>${chev()}</a>`).join("")}</div>`:"";}catch(e){}}
 function kdRejoindre(c){c=String(c||"").toUpperCase().trim();if(!/^[A-Z0-9]{6}$/.test(c)){toast("Code à 6 caractères");return;}location.hash="kourel-"+c;}
 async function kdDemarrer(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir);if(!p||KD.occupe)return;KD.occupe=1;
  const dbl=innerWidth>innerHeight&&innerWidth>=600,now=new Date().toISOString();
@@ -7873,7 +7906,7 @@ addEventListener("resize",()=>{if($("#kd")){kdTaille();kdMontre(0);}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#kd"))kdEveil();});
 /* ---------- Bilan des séances ---------- */
 PAGES["kourel-bilan"]=()=>{if(!kdChef())return PAGES.kourel();KD.biL=null;setTimeout(kdBilan,0);
- return `${entete("t-mos","Kourel en direct","Bilan","","","#kourel")}<div class="wrap stack kd-hub" style="gap:14px" id="kdBi"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
+ return `${entete("t-mos","Kourel en direct","Bilan","","","#kourel")}<div class="wrap stack kd-th kd-hub" style="gap:14px" id="kdBi"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
 async function kdBilan(per){const z=$("#kdBi");if(!z)return;KD.per=per||KD.per||"mois";
  try{await tokFb();const T=KD.biL||(KD.biL=(await fsList("kdirect")).filter(d=>d.etat==="fini").sort((a,b)=>String(b.debut).localeCompare(String(a.debut))));
   const m=isoJ().slice(0,7),L=KD.per==="mois"?T.filter(d=>String(d.debut).slice(0,7)===m):KD.per==="k1"?T.filter(d=>d.kurel==="kurel-1"):KD.per==="k2"?T.filter(d=>d.kurel==="kurel-2"):T;
@@ -9392,6 +9425,7 @@ addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInter
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
 if(/^#genie/.test(location.hash))route();
 </script>
+<script src="assets/js/doll.js"></script>
 <script>
 /* ESSAI Kourel en direct : données fictives dans ce navigateur (localStorage kdE), aucune écriture dans la vraie base */
 (function(){const r=new URLSearchParams(location.search).get("r")||"chef";

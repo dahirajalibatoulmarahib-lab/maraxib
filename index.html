@@ -7758,27 +7758,59 @@ document.head.insertAdjacentHTML("beforeend",`<style id="kd-css">
 .kd-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kd-top i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,#8A3B1E,#C8743A)}
 body:has(.kd) .toast{z-index:1001;bottom:84px}
+.kd-th{--kc:#FBF5E9;--kc2:#F3E8D2;--kb:#5A2F17;--kb2:#7A4321;--kt:#2B1B10;--km:#7A6650;--kl:#E6D6B8}
+.kd-th .card{background:var(--kc);color:var(--kt);border:1px solid var(--kl);border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.kd-th .card .eyebrow{color:#9A6630}
+.kd-th .card .muted{color:var(--km)}
+.kd-th .card .chip,.kd-th>.kd-ks .chip{background:var(--kc2);border:1px solid var(--kl);color:var(--kb)}
+.kd-th .chip[aria-pressed="true"]{background:var(--kb);border-color:var(--kb);color:var(--kc)}
+.kd-th .card .champ input{background:#fff;border:1px solid var(--kl);color:var(--kt)}
+.kd-th .card .fine{background:#fff;border:1px solid var(--kl);border-radius:16px}
+.kd-th .card .ligne{color:var(--kt);border-top:1px solid var(--kl)}
+.kd-th .card .ligne small{color:var(--km)}
+.kd-th .card .bu-ok{color:var(--kb2)}
+.kd-th .kd-x b{color:var(--kt)}.kd-th .kd-x small{color:var(--km)}
+.kd-th .kd-x span{border:1px solid var(--kl);box-shadow:0 6px 14px rgba(90,47,23,.22),inset 3px 0 0 rgba(0,0,0,.06)}
+.kd-hub{display:flex;flex-direction:column;gap:16px;max-width:1080px}
+.kd-cote{background:linear-gradient(170deg,#6B3A1E 0%,#4A2613 100%);color:#F7EBD3;border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.kd-cote .eyebrow{color:#E9C98A}
+.kd-logo{display:flex;align-items:center;gap:10px;color:#ECC462}.kd-logo b{font-size:1.05rem;color:#FBF5E9}
+.kd-cote .kd-rej input{background:rgba(255,248,235,.1);border-color:rgba(236,196,98,.45);color:#FBF5E9}
+.kd-ok{flex:none;width:56px;border-radius:14px;border:0;background:#ECC462;color:#4A2613;display:grid;place-items:center;cursor:pointer}
+.kd-sc-b{min-height:44px;border-radius:14px;border:1px solid rgba(236,196,98,.4);background:transparent;color:#ECC462;font:600 .85rem inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.kd-nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,248,235,.08);color:#FBF5E9;text-decoration:none;border:1px solid rgba(236,196,98,.18)}
+.kd-nav .mid{flex:1;min-width:0;display:flex;flex-direction:column}.kd-nav small{color:#E2CBA3;font-size:.75rem}.kd-nav span:not(.mid):not(.kd-pt){flex:1}
+.kd-th .kd-stat{background:var(--kc);border:1px solid var(--kl);color:var(--kt);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.kd-th .kd-stat b{color:var(--kb)}.kd-th .kd-stat small{color:var(--km)}
+.kd-th .kd-graf em{color:var(--kb)}.kd-th .kd-graf small{color:var(--km);opacity:1}
+.kd-th .kd-top{color:var(--kt)}.kd-th .kd-top b{color:var(--kb)}
+@media (min-width:900px){.kd-hub.kd-2c{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}.kd-cote{position:sticky;top:80px}}
+
 @media (max-width:420px){.kd-bar .kd-txt{display:none}.kd-stat b{font-size:1.3rem}}
 </style>`);
 /* ---------- Page d'entrée : rejoindre, démarrer, séances en cours ---------- */
 PAGES.kourel=()=>{const chef=kdChef();setTimeout(kdEnCours,0);
  return `${entete("t-mos","Kourel","Kourel en direct","","","#repetition")}
- <div class="wrap stack kd-hub" style="gap:16px">
-  <div class="card stack" style="gap:10px"><span class="eyebrow">Rejoindre</span>
-   <form class="kd-rej" onsubmit="event.preventDefault();kdRejoindre(this.c.value)"><input name="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la séance" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="btn btn-or" type="submit">${ico("droite",18)}</button></form>
-   ${"BarcodeDetector" in window?`<button class="btn btn-ligne" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
-  </div>
-  <div id="kdCours"></div>
-  ${chef?`<div class="card stack" style="gap:12px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Démarrer</span><a class="chip" href="#kourel-bilan">${ico("stats",14)} Bilan</a></div>
+ <div class="wrap kd-th kd-hub${chef?" kd-2c":""}">
+  <aside class="kd-cote">
+   <span class="kd-logo">${ico("kurel",22)}<b>Kourel en direct</b></span>
+   <div class="stack" style="gap:10px"><span class="eyebrow">Rejoindre</span>
+    <form class="kd-rej" onsubmit="event.preventDefault();kdRejoindre(this.c.value)"><input name="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la séance" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="kd-ok" type="submit" aria-label="Rejoindre">${ico("droite",20)}</button></form>
+    ${"BarcodeDetector" in window?`<button class="kd-sc-b" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
+   </div>
+   <div id="kdCours"></div>
+   ${chef?`<a class="kd-nav" href="#kourel-bilan">${ico("stats",18)}<span>Bilan des séances</span>${chev()}</a>`:""}
+  </aside>
+  ${chef?`<section class="card kd-cr stack" style="gap:14px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="eyebrow">Démarrer</span><small class="muted">${kdXas().length} xassidas</small></div>
    <div class="kd-ks">${["kurel-1","kurel-2"].map(k=>`<button type="button" class="chip" aria-pressed="${KD.k===k}" onclick="KD.k='${k}';localStorage.setItem('djm-kd-k','${k}');this.parentNode.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===this))">${kdNomK(k)}</button>`).join("")}</div>
    <div class="champ"><label for="kdQ" class="sr">Rechercher une xassida</label><input id="kdQ" type="search" placeholder="Xassida…" value="${esc(KD.q)}" oninput="KD.q=this.value;$('#kdG').innerHTML=kdGrille()"></div>
-   <div class="kd-grille" id="kdG">${kdGrille()}</div></div>`:""}
+   <div class="kd-grille" id="kdG">${kdGrille()}</div></section>`:""}
  </div>${pied()}`;};
 function kdGrille(){const q=norm(KD.q||"");const L=kdXas().filter(p=>!q||norm(p.t).includes(q));
  return L.map(p=>`<button type="button" class="kd-x" onclick="kdDemarrer('${p.pages.dir}')"><span><img src="${kdImg(p.pages.dir,1)}" alt="" loading="lazy"></span><b>${esc(p.t)}</b><small>${p.pages.n} p.</small></button>`).join("")||`<p class="muted">—</p>`;}
 async function kdEnCours(){const z=$("#kdCours");if(!z||!COMPTE)return;
  try{await tokFb();const L=(await fsQuery("kdirect","etat","ouvert")).filter(d=>Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));if(!$("#kdCours"))return;
-  z.innerHTML=L.length?`<div class="card stack" style="gap:8px"><span class="eyebrow">En cours</span><div class="fine">${L.map(d=>`<a class="ligne kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomK(d.kurel)} · ${esc(d.parN||"")}</small></span>${chev()}</a>`).join("")}</div></div>`:"";}catch(e){}}
+  z.innerHTML=L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">En cours</span>${L.map(d=>`<a class="kd-nav kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomK(d.kurel)} · ${esc(d.parN||"")}</small></span>${chev()}</a>`).join("")}</div>`:"";}catch(e){}}
 function kdRejoindre(c){c=String(c||"").toUpperCase().trim();if(!/^[A-Z0-9]{6}$/.test(c)){toast("Code à 6 caractères");return;}location.hash="kourel-"+c;}
 async function kdDemarrer(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir);if(!p||KD.occupe)return;KD.occupe=1;
  const dbl=innerWidth>innerHeight&&innerWidth>=600,now=new Date().toISOString();
@@ -7874,7 +7906,7 @@ addEventListener("resize",()=>{if($("#kd")){kdTaille();kdMontre(0);}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#kd"))kdEveil();});
 /* ---------- Bilan des séances ---------- */
 PAGES["kourel-bilan"]=()=>{if(!kdChef())return PAGES.kourel();KD.biL=null;setTimeout(kdBilan,0);
- return `${entete("t-mos","Kourel en direct","Bilan","","","#kourel")}<div class="wrap stack kd-hub" style="gap:14px" id="kdBi"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
+ return `${entete("t-mos","Kourel en direct","Bilan","","","#kourel")}<div class="wrap stack kd-th kd-hub" style="gap:14px" id="kdBi"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
 async function kdBilan(per){const z=$("#kdBi");if(!z)return;KD.per=per||KD.per||"mois";
  try{await tokFb();const T=KD.biL||(KD.biL=(await fsList("kdirect")).filter(d=>d.etat==="fini").sort((a,b)=>String(b.debut).localeCompare(String(a.debut))));
   const m=isoJ().slice(0,7),L=KD.per==="mois"?T.filter(d=>String(d.debut).slice(0,7)===m):KD.per==="k1"?T.filter(d=>d.kurel==="kurel-1"):KD.per==="k2"?T.filter(d=>d.kurel==="kurel-2"):T;
