@@ -471,6 +471,7 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .wm-une{position:relative;display:flex;flex-direction:column;gap:14px;margin-top:16px;padding:18px 18px 16px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;
  background:radial-gradient(120% 90% at 85% 0,rgba(236,196,98,.22),rgba(236,196,98,0) 55%),linear-gradient(160deg,#0f7a6c,#06393D 60%,#04262A);border:1px solid rgba(236,196,98,.45);box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .wm-une::after{content:"";position:absolute;right:-30px;bottom:-30px;width:170px;height:170px;background:url(assets/wird/c21.webp) center/cover;opacity:.12;border-radius:50%}
+.mp-vide{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.mp-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(236,196,98,.14);color:var(--or)}.mp-t{flex:1;min-width:0;display:flex;flex-direction:column}.mp-t b{font-size:.98rem}.mp-t small{opacity:.75;font-size:.8rem}.mp-go{flex:none;padding:8px 16px;border-radius:999px;background:var(--or);color:var(--nuit,#04262A);font-weight:700;font-size:.82rem}
 .obj{margin-top:12px;padding:14px 14px 12px;border-radius:20px;background:linear-gradient(160deg,rgba(15,122,108,.18),rgba(4,38,42,.35));border:1px solid rgba(236,196,98,.28)}
 .obj-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}.obj-h b{font-size:.98rem;font-weight:600}
 .obj-s{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--or2,#F3D27A);background:rgba(236,196,98,.12);border:1px solid rgba(236,196,98,.3);padding:4px 10px;border-radius:99px;white-space:nowrap}
@@ -3254,7 +3255,7 @@ const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2>
 const accueil5=()=>`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
- ${blocObjectif()}
+ ${blocMonProg()}
  ${blocJang().replace(/Jàng <small[^<]*<\/small>/,"Apprendre")}
  ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
 </div>
@@ -3266,7 +3267,7 @@ PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono">${blocPriereApp()}
 <div class="wrap">
  ${blocZiarMode()}
  ${blocWirdAccueil()}
- ${blocObjectif()}
+ ${blocMonProg()}
  ${blocAnnonces()}
  ${blocJang()}
 </div>
@@ -6105,6 +6106,14 @@ const objCle=t=>new Date(t).toISOString().slice(0,10);
 function objLire(){try{return JSON.parse(localStorage.getItem("djm-obj")||"{}");}catch(e){return {};}}
 function objXas(){let L=[];try{L=listeLs();if(!L.length)L=xasPdfTri().map((p,k)=>({...p,k}));}catch(e){}return L.length?L[jourAn()%L.length]:null;}
 function objSerie(O){const a=aujUTC();let n=0,t=a;const plein=k=>O[k]&&O[k].w&&O[k].x;if(!plein(objCle(t)))t-=864e5;while(plein(objCle(t))){n++;t-=864e5;}return n;}
+/* Accueil : « Mon programme » remplace l'Objectif du jour (23/12, demande d'Ousmane) : chacun fait son propre programme */
+function blocMonProg(){const actifs=PR.items.filter(x=>x.actif),J=duJour(),f=J.filter(x=>x.fait).length;
+ const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ if(!actifs.length)return `<a class="obj mp-vide" href="#programme"><span class="mp-ic">${ico("reveil",24)}</span><span class="mp-t"><b>Mon programme</b><small>Wird, Coran, xassidas : à tes heures</small></span><span class="mp-go">Faire</span></a>`;
+ return `<section class="obj" aria-label="Mon programme"><div class="obj-h"><b>Mon programme</b><a class="obj-s" href="#programme">${J.length?`${f} / ${J.length}`:"Modifier"}</a></div>
+ ${J.length?J.slice(0,4).map(it=>`<div class="obj-r${it.fait?" ok":""}"><button class="obj-c" onclick="faitP('${it.id}')" aria-pressed="${it.fait}" aria-label="${esc(titreP(it))}">${chk}</button><a class="obj-l" href="#programme"><b>${esc(titreP(it))}</b><small>${esc(it.h||"")}</small></a></div>`).join("")+(J.length>4?`<a class="obj-l" href="#programme" style="padding:6px 2px"><small>+ ${J.length-4}</small></a>`:"")
+  :`<a class="obj-l" href="#programme" style="padding:4px 2px"><small>Rien de prévu aujourd'hui</small></a>`}
+ ${J.length?`<div class="obj-p"><i style="width:${Math.round(f/J.length*100)}%"></i></div>`:""}</section>`;}
 function blocObjectif(){const O=objLire(),k=objCle(aujUTC()),J=O[k]||{},X=objXas(),n=objSerie(O),f=(J.w?1:0)+(J.x&&X?1:0),tot=X?2:1;
  const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  const r=(c,h,t,st)=>`<div class="obj-r${J[c]?" ok":""}"><button class="obj-c" onclick="objCoche('${c}')" aria-pressed="${J[c]?"true":"false"}" aria-label="${t}">${chk}</button><a class="obj-l" href="${h}"><b>${t}</b><small>${st}</small></a></div>`;
@@ -8040,6 +8049,14 @@ document.head.insertAdjacentHTML("beforeend",`<style id="hx-css">
 .hx-bar i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:hxBar var(--hxd,3.6s) linear forwards}
 @keyframes hxBar{from{transform:scaleX(0)}}
 .hx-nom{position:absolute;top:20px;left:12px;z-index:2;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or,#ECC462);display:flex;align-items:center;gap:6px}
+.hx-fan{position:relative;width:46%;aspect-ratio:.72;margin-bottom:26px}
+.hx-fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:6px;background:#fff;box-shadow:0 10px 22px rgba(0,0,0,.4);transform:rotate(var(--r)) translateX(calc(var(--r)*2.4))}
+.hx-s.on .hx-fan:not(.hx-pile) img{animation:hxEvent .8s both}
+@keyframes hxEvent{from{transform:rotate(0) translateX(0)}}
+.hx-s.on .hx-pile img:nth-child(1){animation:hxPile1 .9s both}.hx-s.on .hx-pile img:nth-child(3){animation:hxPile3 .9s both}
+@keyframes hxPile1{from{transform:rotate(-12deg) translateX(-29px)}}@keyframes hxPile3{from{transform:rotate(12deg) translateX(29px)}}
+.hx-pile::after{content:"PDF";position:absolute;right:-10px;bottom:-10px;background:var(--or,#ECC462);color:var(--nuit,#04262A);font-weight:800;font-size:.7rem;padding:4px 8px;border-radius:8px}
+@media (min-width:760px){.hx-row{grid-template-columns:1fr 1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
 </style>`);
 const HX_PG=n=>`assets/xassidas_pdf/jalibatoul_marahib/p${String(n).padStart(2,"0")}.webp`;
@@ -8051,12 +8068,17 @@ const HX={
   ()=>`<div class="hx-duo"><span class="hx-tel"><div class="hx-qr">${HX.qr||""}<span>KOUREL</span></div></span><span class="hx-tel b"><div><span class="hx-ok">${ico("check",18)}</span><span>Séance rejointe</span></div></span></div><span class="hx-cap">Le responsable affiche le QR, chacun le scanne dans l'appli</span>`,
   ()=>`<div class="hx-duo" style="position:relative"><span class="hx-tel"><div><img class="hx-pg" src="${HX_PG(3)}" alt="" loading="lazy"></div></span><span class="hx-fl">⟵</span><span class="hx-tel"><div><img class="hx-pg" src="${HX_PG(3)}" alt="" loading="lazy"></div></span></div><span class="hx-cap">Il tourne la page : chaque appareil suit, au même instant</span>`,
   ()=>`<div class="hx-fin"><span class="hx-ic">${ico("kurel",30)}</span><b>Kourel en direct</b><small>Répétition · Prestation · ouvert à tous</small><span class="hx-go">Lancer</span></div>`]},
+ doll:{lien:"#doll-xassida",nom:"Doll Xassida",ic:"xassidas",s:[
+  ()=>`<div class="hx-fan">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:${(i-1)*12}deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Choisis tes xassidas</span>`,
+  ()=>`<div class="hx-fan hx-pile">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:0deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Elles deviennent un seul PDF, ton recueil</span>`,
+  ()=>`<span class="hx-gros">Lis d'un trait, <em>même hors ligne</em></span>`,
+  ()=>`<div class="hx-fin"><span class="hx-ic">${ico("xassidas",30)}</span><b>Doll Xassida</b><small>Recueils · télécharger · partager</small><span class="hx-go">Créer</span></div>`]},
  rep:{lien:"#repetition",nom:"Répétition",ic:"repetition",s:[
   ()=>`<img class="hx-bg" src="assets/dahira/photos/kurel_chant.webp" alt="" loading="lazy"><span class="hx-om"></span><span class="hx-tx"><small>Répétition</small><b>Répéter les xassidas du kourel</b><span>à la maison, à son rythme</span></span>`,
   ()=>`<div class="hx-duo"><span class="hx-tel"><div><img src="${HX_PG(4)}" alt="" loading="lazy" style="height:72%"><span class="hx-onde">${"<i></i>".repeat(14)}</span></div></span></div><span class="hx-cap">Le PDF et le son ensemble, passage par passage</span>`,
   ()=>`<span class="hx-gros">A ⇄ B, vitesse, tonalité : <em>chacun à son rythme</em></span>`,
   ()=>`<div class="hx-fin"><span class="hx-ic">${ico("repetition",30)}</span><b>Répétition</b><small>Kurel 1 · Kurel 2 · Répétition libre</small><span class="hx-go">Ouvrir</span></div>`]}};
-const blocHx=()=>`${titreBloc("Nos innovations")}<div class="hx-row">${["kd","rep"].map(k=>{const H=HX[k];return `<a class="hx" href="${H.lien}" data-hx="${k}" aria-label="${H.nom}"><span class="hx-bar">${H.s.map(()=>"<i></i>").join("")}</span>${H.s.map((f,i)=>`<div class="hx-s${i?"":" on"}">${f()}</div>`).join("")}</a>`;}).join("")}</div>`;
+const blocHx=()=>`${titreBloc("Nos innovations")}<div class="hx-row">${["kd","doll","rep"].map(k=>{const H=HX[k];return `<a class="hx" href="${H.lien}" data-hx="${k}" aria-label="${H.nom}"><span class="hx-bar">${H.s.map(()=>"<i></i>").join("")}</span>${H.s.map((f,i)=>`<div class="hx-s${i?"":" on"}">${f()}</div>`).join("")}</a>`;}).join("")}</div>`;
 let HXT=0;
 function hxInit(){clearInterval(HXT);const L=[...document.querySelectorAll("#app .hx")];if(!L.length)return;
  if(!HX.qr)chargeQR().then(qr=>{const q=qr(0,"M");q.addData(SITE_URL+"#kourel");q.make();HX.qr=q.createSvgTag({cellSize:4,margin:1,scalable:true});document.querySelectorAll(".hx-qr").forEach(e=>{if(!e.querySelector("svg"))e.insertAdjacentHTML("afterbegin",HX.qr);});}).catch(()=>{});
