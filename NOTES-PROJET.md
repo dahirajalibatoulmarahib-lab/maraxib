@@ -90,7 +90,7 @@ Aucune n'est encore validée pour devenir définitive. Pour chacune, si Ousmane 
 - Secret `ANDROID_KEY_PASSWORD`, puis nouvelle APK et réinstallation par tous.
 - PDF du Coran en plusieurs écritures (dossier annoncé le 16/12, chaîne Telegram « Al Quran Dioukki » illisible d'ici).
 - Essai « Jawâbu Sokhna Penda Jòb » vers par vers (il manque l'arabe et la transcription complets).
-- Choix des « téere » à retirer de Kaggu ; Nazmur Rufaati à confirmer.
+- Téere Xam-xam (23/12, Ousmane) : versions en français seul retirées de l'affichage (`cache:1` dans TEERE : Jawharu Nafis, Xurratul Ayni, Nafila du Ramadan ; Jawharu Nafis aussi hors de LIVRES, Leçon du jour, Mon niveau et liens des sources). Fichiers et pages gardés comme ressources des leçons ; il choisira plus tard quoi y publier. Nazmur Rufaati à confirmer.
 - Notifications sur iPhone (piste : Cloudflare Workers gratuit), pas commencé.
 - Protection de la branche `main`, alertes de sécurité GitHub : à faire par Ousmane dans les réglages.
 
