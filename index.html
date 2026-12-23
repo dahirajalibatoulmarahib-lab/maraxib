@@ -2693,6 +2693,33 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 /* le texte suit le zoom de lecture */
 #juzV,.jb,.bk-papier,.lire-c,.ft-carte,.gd-lec{zoom:var(--zt,1)}
 </style>
+<style id="lecture-sombre">
+/* 23/12/2026 : plus aucun fond blanc pour lire (choix d'Ousmane). Leçons, textes et Coran (texte API) restent
+   sur le fond classique de l'appli, comme l'Histoire du mouridisme : texte clair bien lisible, mots-clés dorés. */
+.bk-papier .bk-txt{color:#F1F6F4;font-size:1.08rem;line-height:1.9}
+.bk-papier .bk-txt .maj{color:var(--or)}
+.bk-papier .bk-lt h3{color:#fff}
+.bk-papier .k-ob{color:var(--or);background:rgba(236,196,98,.14)}
+.bk-papier .k-tr{color:#8FD3F5;background:rgba(143,211,245,.12)}
+.bk-papier .k-me{color:#7FE0A8;background:rgba(127,224,168,.12)}
+.bk-papier .k-bl{color:#F5B26B;background:rgba(245,178,107,.13)}
+.bk-papier .k-in,.bk-papier .k-nu{color:#FF8A7A;background:rgba(255,138,122,.13)}
+.bk-papier .legende b{background:rgba(255,255,255,.06)}
+/* Coran, texte arabe seul : fond sombre au lieu du papier crème */
+.papier{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.papier .verset p.ar{color:#FBF7EC}
+.papier .verset.actif p.ar{color:#fff;background:rgba(236,196,98,.24)}
+.papier .basmala{color:#F6E3A8}
+/* Coran en livre (pages qui tournent) : pages sombres */
+.lv-coran .lv-page{background:linear-gradient(270deg,#082F2E 0,#0E4140 4%,#0C3A39 60%,#0A3332)!important}
+.lv-coran .lv-txt{color:#FBF7EC}
+.lv-coran .lv-basm{color:#F6E3A8}
+.lv-coran .lv-n{color:var(--or)}
+/* bandeau du nom de la sourate, sur fond sombre */
+.papier .tm-band,.lv-coran .tm-band{background-color:rgba(236,196,98,.08);border-color:rgba(236,196,98,.6)}
+.papier .tm-nom,.lv-coran .tm-nom{background:#0B3B3A;color:#F6E3A8;border-color:rgba(236,196,98,.75);box-shadow:0 0 0 3px rgba(236,196,98,.12),0 0 0 4px rgba(236,196,98,.45)}
+</style>
+
 <style id="cherche-2027">
 .cg-champ{position:sticky;top:calc(var(--h-top,64px) + 6px);z-index:8;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;min-height:56px;border-radius:999px;background:rgba(3,40,38,.96);border:1.5px solid rgba(243,210,122,.6);box-shadow:0 10px 26px rgba(0,0,0,.3);color:var(--or)}
 .cg-champ input{flex:1;min-width:0;border:0;background:none;color:#fff;font:500 1.08rem/1.2 var(--f-ui);padding:14px 0;outline:none}
@@ -5649,14 +5676,14 @@ ICONS.soleil='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M
 let LEC_O=false;
 function ztVal(){return +(getComputedStyle(document.documentElement).getPropertyValue("--zt")||1)||1;}
 function ztPas(d){ztMet(Math.round(ztVal()*(d>0?1.15:1/1.15)*20)/20);majLecB();}
-function lecClair(v){PREFS.lc=v==null?!PREFS.lc:!!v;appliquePrefs();majLecB();}
+function lecClair(){PREFS.lc=false;appliquePrefs();majLecB();}
 function lecOuvre(o){LEC_O=o;majLecB();}
 function majLecB(){let b=$("#lecB");{const g=/^#lecons-[a-z]+-\d+$/.test(location.hash)&&$("#app>.wrap.etroit");if(g)g.classList.add("gd-lec");}const z=LEC_ESSAI&&$("#app")&&$("#app").querySelector(ZT_SEL);
  if(!z){if(b)b.hidden=true;return;}
  if(!b){b=document.createElement("div");b.id="lecB";b.setAttribute("role","group");b.setAttribute("aria-label","Lecture");document.body.appendChild(b);}
  b.hidden=false;b.classList.toggle("ouvert",LEC_O);
- b.innerHTML=LEC_O?`<button type="button" onclick="ztPas(-1)" aria-label="Texte plus petit">−</button><button type="button" class="lb-v" onclick="ztMet(1);majLecB()" aria-label="Taille normale">${Math.round(ztVal()*100)} %</button><button type="button" onclick="ztPas(1)" aria-label="Texte plus grand">+</button><button type="button" onclick="lecLit()" aria-label="${LEC_VOIX?"Arrêter la lecture":"Écouter le texte en français"}">${ico(LEC_VOIX?"pause":"son",22)}</button><button type="button" onclick="lecClair()" aria-label="${PREFS.lc?"Fond sombre":"Fond clair"}">${ico(PREFS.lc?"lune":"soleil",22)}</button><button type="button" class="lb-x" onclick="lecOuvre(false)" aria-label="Fermer">✕</button>`
-  :`<button type="button" class="lb-aa" onclick="lecOuvre(true)" aria-label="Taille du texte et fond de lecture">Aa</button>`;
+ b.innerHTML=LEC_O?`<button type="button" onclick="ztPas(-1)" aria-label="Texte plus petit">−</button><button type="button" class="lb-v" onclick="ztMet(1);majLecB()" aria-label="Taille normale">${Math.round(ztVal()*100)} %</button><button type="button" onclick="ztPas(1)" aria-label="Texte plus grand">+</button><button type="button" onclick="lecLit()" aria-label="${LEC_VOIX?"Arrêter la lecture":"Écouter le texte en français"}">${ico(LEC_VOIX?"pause":"son",22)}</button><button type="button" class="lb-x" onclick="lecOuvre(false)" aria-label="Fermer">✕</button>`
+  :`<button type="button" class="lb-aa" onclick="lecOuvre(true)" aria-label="Taille du texte">Aa</button>`;
  lecPos();}
 function lecPos(){const b=$("#lecB");if(!b||b.hidden)return;let t=innerHeight;
  document.querySelectorAll("#navBas,.mini,.rp,.bk-flot").forEach(e=>{const c=getComputedStyle(e);if(c.position!=="fixed"||c.display==="none"||c.visibility==="hidden"||e.hidden)return;const r=e.getBoundingClientRect();if(r.height&&r.top<t&&r.top>innerHeight*.4)t=r.top;});
@@ -7430,7 +7457,7 @@ function apercuPhoto(i){const f=i.files&&i.files[0],im=$("#apPhoto");if(!f){im.s
 function copier(){try{navigator.clipboard.writeText(window._msg).then(()=>toast("Demande copiée"),()=>toast("Copie impossible ici"));}catch(e){toast("Copie impossible ici");}}
 
 const PREFS={scale:1,calme:false,contraste:false,lc:false};
-function chargePrefs(){try{Object.assign(PREFS,JSON.parse(localStorage.getItem("djm-prefs")||"{}"));}catch(e){}appliquePrefs();}
+function chargePrefs(){try{Object.assign(PREFS,JSON.parse(localStorage.getItem("djm-prefs")||"{}"));}catch(e){}PREFS.lc=false;appliquePrefs();}
 function appliquePrefs(){document.documentElement.style.setProperty("--scale",PREFS.scale);document.body.classList.toggle("calme",!!PREFS.calme);document.body.classList.toggle("contraste",!!PREFS.contraste);document.body.classList.toggle("lec-clair",!!PREFS.lc);try{localStorage.setItem("djm-prefs",JSON.stringify(PREFS));}catch(e){}}
 /* Thème : couleurs de l'application choisies par chacun (moteur dans <script id="theme-perso">) */
 ICONS.palette='<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';
@@ -7480,7 +7507,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
  <h2 class="reg-t">Affichage</h2><div class="fine">
   ${ligneP("palette","Thème","Couleurs de l'application",'onclick="themeP()"')}
  <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Taille du texte</b><small>Pour lire plus confortablement</small></span><div class="row" style="gap:6px">${[[0.9,"A−"],[1,"A"],[1.12,"A+"],[1.25,"A++"]].map(([v,l])=>`<button class="chip" aria-pressed="${PREFS.scale===v}" onclick="PREFS.scale=${v};appliquePrefs();route()">${l}</button>`).join("")}</div></div>
- ${LEC_ESSAI?`<div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Fond de lecture</b><small>Coran, xassidas, livres</small></span><div class="row" style="gap:6px"><button class="chip" aria-pressed="${!PREFS.lc}" onclick="lecClair(false);route()">${ico("lune",16)} Sombre</button><button class="chip" aria-pressed="${!!PREFS.lc}" onclick="lecClair(true);route()">${ico("soleil",16)} Clair</button></div></div>`:""}
+
  <label class="ligne" style="cursor:pointer"><span class="mid"><b>Réduire les animations</b><small>Transitions et défilements</small></span><input type="checkbox" ${PREFS.calme?"checked":""} onchange="PREFS.calme=this.checked;appliquePrefs()" style="width:24px;height:24px;accent-color:#ECC462"></label>
  <label class="ligne" style="cursor:pointer"><span class="mid"><b>Contraste renforcé</b><small>Textes plus clairs, contours plus nets</small></span><input type="checkbox" ${PREFS.contraste?"checked":""} onchange="PREFS.contraste=this.checked;appliquePrefs()" style="width:24px;height:24px;accent-color:#ECC462"></label>
  </div>
