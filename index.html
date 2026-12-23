@@ -2646,6 +2646,9 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 /* Icônes au trait d'une seule couleur (or du thème) : masque SVG */
 .pm{display:inline-block;flex:none;background:#ECC462;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .pic>.pm{display:block;width:44px;height:44px}.tuile .ic>.pm{display:block;width:46px;height:46px}.tuiles.t-ligne .tuile .ic>.pm{width:38px;height:38px}.tj-badge .ic>.pm{display:block;width:34px;height:34px}.barre-l>.pm{width:40px;height:40px}.lj-barre>.pm{width:52px;height:52px;position:relative;z-index:1}
+/* Bandeaux au trait d'une seule couleur (talibé assis + objet de la rubrique) */
+.ban-ill,.rep-ill{background:radial-gradient(90% 120% at 50% 20%,rgba(236,196,98,.10),transparent 60%),linear-gradient(150deg,#1D5A4E,#0F302C)}
+.ban-m{display:block;width:100%;aspect-ratio:8/3;height:auto}.ban-ill .ban-m{height:100%}
 /* Zikrs recommandés vivants : une couleur et un dessin par moment, aperçu de l'arabe, apparition douce */
 .zv{position:relative;display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;min-height:128px;padding:16px 14px 16px 18px;border-radius:24px;overflow:hidden;text-decoration:none;color:#F5F8F6;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,var(--zv1),var(--zv2));box-shadow:0 10px 24px rgba(0,0,0,.22);animation:zvIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms);transition:transform .15s}
 .zv:active{transform:scale(.98)}
@@ -4515,7 +4518,7 @@ const etapeW=(n,t)=>`<div class="etp" aria-label="Étape ${n} sur 2">${[1,2].map
 PAGES.wird=()=>PAGES["mes-wirds"]();
 function allerZ(id){W.cur=id;sauveW();location.hash="#chapelet";}
 PAGES["mes-wirds"]=()=>`${entete("t-mos","Wird · vos zikrs et le chapelet","Choisissez votre zikr","")}
- <div class="wrap stack" style="gap:14px"><span class="ban-ill"><img src="assets/modules/wird.svg" alt="" width="800" height="440"></span>${etapeW(1,"Le zikr")}
+ <div class="wrap stack" style="gap:14px"><span class="ban-ill">${pmI("b_wird","ban-m")}</span>${etapeW(1,"Le zikr")}
   ${listeZ().map(z=>`<button class="wz" type="button" onclick="allerZ('${z.id}')"><span class="wz-n">${pad2(W.n[z.id]||0)}</span><span class="mid"><b>${esc(z.tl)}</b><small>${z.libre?"Comptez librement, sans nom":z.fr?esc(z.fr):"Mon zikr"}</small></span>${chev()}</button>`).join("")}
   <button class="btn btn-or" type="button" onclick="nouveauZ()">+ Ajouter un zikr</button>
   <form class="card stack wform" id="wForm" onsubmit="creeZ(event)">
@@ -4867,7 +4870,7 @@ function listeRepEs(){const q=norm(fRepEs),G=groupesEs().filter(V=>!q||norm(V[0]
  return G.length?`<div class="lc-grille lc-petit">${G.map(V=>{const p=V[0],n=V.length;return `<button type="button" class="lc-carte" onclick="ouvreRepEs(${V.map(v=>v.i).join(",")})"><span class="lc-couv">${p.pages&&p.pages.n?`<img src="${p.pages.dir}/p01.webp" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${n>1?n+" PDF":"PDF"}</i></span><b>${esc(p.t)}</b><small>${V.some(v=>v.son)?"avec le son":(p.pages&&p.pages.n?pg(p.pages.n):"PDF")}</small></button>`;}).join("")}</div>`:`<p class="muted" style="padding:20px 0">Aucune xassida ne correspond.</p>`;}
 function filtreRepEs(v){fRepEs=v;$("#listeRepEs").innerHTML=listeRepEs();}
 PAGES["rep-choix"]=()=>`${entete("t-mos","Répétition","Répétition libre","Choisissez le PDF à répéter : une xassida de l'application, ou un fichier de votre téléphone.","","#accueil")}
- <div class="wrap stack" style="gap:14px"><span class="rep-ill" style="margin:0"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></span>
+ <div class="wrap stack" style="gap:14px"><span class="rep-ill" style="margin:0">${pmI("b_rep","ban-m")}</span>
   <a class="rep-libre" href="#rep-moi-0" onclick="MOI.lib=-1"><span class="pic">${ico("livre",22)}</span><span class="mid"><small>Depuis mon téléphone</small><b>Mon PDF et mon son</b><small>Les fichiers enregistrés sur votre téléphone</small></span>${chev()}</a>
   <div class="lc-tete"><span class="eyebrow">Dans l'application · ${groupesEs().length} xassidas</span><b>Choisissez une xassida</b></div>
   <div class="champ-r">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Rechercher" value="${esc(fRepEs)}" oninput="filtreRepEs(this.value)"></div>
@@ -4896,13 +4899,13 @@ let XBT=0;function xbInit(){clearInterval(XBT);const r=document.getElementById("
  XBT=setInterval(()=>{if(!document.body.contains(r)){clearInterval(XBT);return;}if(Date.now()-tch<8000||document.hidden)return;const k=(cur()+1)%XB.length;r.scrollTo({left:k*(r.firstElementChild.offsetWidth+12),behavior:"smooth"});},5500);}
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drous"],["ecouter","Écouter"],["rep","Répétition"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap">${titreMod("Xassidas")}${ongletsMod(T,ongletX,"vaX")}</div></section>
-  <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></a><div style="margin-top:12px">${carteRepLibre()}</div>`:`${(setTimeout(xbInit,60),banXas())}<div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
+  <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre">${pmI("b_rep","ban-m")}</a><div style="margin-top:12px">${carteRepLibre()}</div>`:`${(setTimeout(xbInit,60),banXas())}<div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
 const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `${repEcoute(true)}<div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p>`;};
 PAGES["al-quran"]=()=>{const T=[["lire","Lire"],["ecouter","Écouter"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap">${titreMod("Al-Qur'an")}${ongletsMod(T,ongletQ,"vaQ")}</div></section>
-  <div class="wrap" style="padding-top:18px"><span class="ban-ill"><img src="assets/modules/coran.svg" alt="" width="800" height="440"></span>${ongletQ==="lire"?corpsEssai("coran"):corpsEcouterQ()}${lienStats("Mon programme de lecture du Coran")}</div></div>${pied()}`;};
+  <div class="wrap" style="padding-top:18px"><span class="ban-ill">${pmI("b_coran","ban-m")}</span>${ongletQ==="lire"?corpsEssai("coran"):corpsEcouterQ()}${lienStats("Mon programme de lecture du Coran")}</div></div>${pied()}`;};
 PAGES.coran=()=>`${entete("t-coran","Al-Qur'an · Le Coran intégral","Le Coran","114 sourates · 30 juz · 6 236 versets · arabe et français",
  modeC==="s"?`<div class="champ-r" style="margin-top:10px">${ico("loupe",20)}<input id="qS" class="recherche" type="search" aria-label="Rechercher une sourate" placeholder="Nom ou numéro, ex. Yâ-Sîn, 36" oninput="filtreS(this.value)"></div>`:"","#al-quran")}
  <div class="wrap" style="margin-bottom:14px"><div class="chips" role="group" aria-label="Lire par"><button class="chip" aria-pressed="${modeC==="s"}" onclick="modeCoran('s')">Par sourate · 114</button><button class="chip" aria-pressed="${modeC==="j"}" onclick="modeCoran('j')">Par juz · 30</button></div></div>
@@ -8755,7 +8758,7 @@ const LRS_SGN={2:[["a","ـَ Signes"]],8:[["b","Warsh"],["c","Mushaf"]],9:[["d",
 PAGES.lire=()=>{lrsExamens();const E=lireEtat(),faites=Object.keys(E).filter(k=>E[k]&&E[k].ok),jours=new Set(Object.values(E).map(v=>v&&v.d)).size;
  const ouvert=n=>n<=9&&lrsNivOuvert(n),lecs=n=>lrsKeys().filter(k=>LIRE_LECONS[k].niv===n);
  return `<div class="lr-bg">${lireTete("lire")}
- <div class="wrap stack" style="gap:12px"><span class="rep-ill" style="margin:0"><img src="assets/accueil/lire.svg" alt="" width="800" height="440"></span>
+ <div class="wrap stack" style="gap:12px"><span class="rep-ill" style="margin:0">${pmI("b_lire","ban-m")}</span>
   <div class="lr-stats"><div class="lr-glass lr-stat"><b>${faites.length}</b><small>✓ leçons</small></div><div class="lr-glass lr-stat"><b>${jours}</b><small>📅 jours</small></div><div class="lr-glass lr-stat"><b>${faites.reduce((a,k)=>a+((LIRE_LECONS[k]||{}).n||0),0)}</b><small>ا ب lettres</small></div></div>
   <div class="lr-cartes">${LIRE_NIV.map(v=>{const L=lecs(v.n),f=L.filter(k=>E[k]&&E[k].ok).length,o=ouvert(v.n)&&L.length,h=o?`#lire-${L.find(k=>!(E[k]&&E[k].ok))||L[0]}`:"",ex=lrsExamNiv(v.n-1),ok=lrsNivOK(v.n),c=LRS_CARTE[v.n]||["",""];
    return `<${o?`a href="${h}"`:"div"} class="zc-carte${o?"":" ferme"}"><span class="zc-img gd-ill"><span class="lr-gl" lang="ar" dir="rtl">${c[0]}</span><b><i>${ok?"✓":v.n}</i>${v.t}</b></span><span class="zc-bas"><span><strong>${c[1]}</strong><small>${o?`${f} / ${L.length} leçons`:`🔒 ${L.length?L.length+" leçons":"Bientôt"}`}</small>${o?`<span class="lr-bar"><i style="width:${Math.round(f/Math.max(L.length,1)*100)}%"></i></span>`:""}</span>${o?`<span class="zc-fl">${icoFl}</span>`:(L.length&&ex?`<a href="#lire-${ex}" class="chip" style="flex:none;text-decoration:none">⏭ Examen ${v.n-1}</a>`:"")}</span></${o?"a":"div"}>${o?lrsChips(v.n):""}`;}).join("")}</div>
