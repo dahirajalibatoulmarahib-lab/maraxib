@@ -9419,7 +9419,7 @@ if(/^#genie/.test(location.hash))route();
   mk("AAAAA2",m+"-01","Jalibatoul Marahib",["Jalibatoul Marahib"],18,"kurel-1",70);mk("AAAAA3",m+"-03","Sindidi",["Sindidi","Mawahibu Nafih"],22,"kurel-2",55);
   mk("AAAAA4",m+"-07","Jazbul Qulub",["Jazbul Qulub"],21,"kurel-1",80);mk("AAAAA5",m+"-10","Jalibatoul Marahib",["Jalibatoul Marahib","Sindidi"],25,"kurel-1",64);
   mk("AAAAA6",m+"-14","Mawahibu Nafih",["Mawahibu Nafih"],24,"kurel-2",61);mk("AAAAA7",m+"-17","Jalibatoul Marahib",["Jalibatoul Marahib"],27,"kurel-1",90);S(o);}
- tokFb=async()=>"tok";
+ tokFb=async()=>{bad("tok");return "tok";};
  fsReq=async(meth,chemin,corps)=>{const o=L(),q=chemin.split("?"),p=q[0],qs=q[1]||"";await new Promise(r=>setTimeout(r,60));
   if(meth==="POST"&&p===":runQuery"){const w=corps.structuredQuery.where.fieldFilter,col=corps.structuredQuery.from[0].collectionId,v=fsDecV(w.value);
    return Object.entries(o).filter(([k,d])=>k.split("/").length===3&&k.startsWith("/"+col+"/")&&fsDecV(d.fields[w.field.fieldPath]||{nullValue:null})===v).map(([k,d])=>({document:d}));}
@@ -9428,12 +9428,13 @@ if(/^#genie/.test(location.hash))route();
    o[p]={name:"x"+p,fields:Object.assign({},/updateMask/.test(qs)&&ex?o[p].fields:{},corps.fields)};S(o);return o[p];}
   if(meth==="DELETE"){delete o[p];S(o);return {};}
   throw new Error("ERREUR");};
- const fr=fsReq;fsReq=async(...a)=>{try{return await fr(...a);}catch(e){if(!/ALREADY|NOT_FOUND/.test(e.message))bad('ERR '+a[0]+' '+a[1]+' '+e.message);throw e;}};addEventListener('error',e=>bad('JS '+e.message));addEventListener('unhandledrejection',e=>bad('PR '+(e.reason&&e.reason.message)));
+ const fr=fsReq;fsReq=async(...a)=>{bad('req '+a[0]+' '+a[1]);try{return await fr(...a);}catch(e){if(!/ALREADY|NOT_FOUND/.test(e.message))bad('ERR '+a[0]+' '+a[1]+' '+e.message);throw e;}};addEventListener('error',e=>bad('JS '+e.message));addEventListener('unhandledrejection',e=>bad('PR '+(e.reason&&e.reason.message)));
+ const t0=toast;toast=m=>{t0(m);bad('TOAST '+m+' '+String(new Error().stack).split('\n').slice(1,4).join(' | '));};
  const vrai=kdEcoute;kdEcoute=async(code,cb)=>kdSonde(code,cb);
  /* test du SDK temps réel (gstatic) : badge en haut à gauche */
  Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-firestore.js")]).then(([A,F])=>{const app=A.initializeApp({apiKey:FB_CLE,authDomain:FB_DOM,projectId:"jalibatoul-marahib"},"essai");const db=F.getFirestore(app);
    F.onSnapshot(F.doc(db,"kdirect","ZZZZZ9"),s=>bad("SDK OK · doc "+(s.exists()?"existe":"absent")),e=>bad("SDK chargé · "+e.code));}).catch(e=>bad("SDK KO "+e.message));
- function bad(t){const b=document.createElement("div");b.style.cssText="position:fixed;top:4px;left:4px;z-index:2000;background:#000a;color:#fff;font:11px monospace;padding:3px 6px;border-radius:6px";b.textContent="ESSAI · "+r+" · "+t;document.body.appendChild(b);}
+ let nb=0;function bad(t){const b=document.createElement("div");b.style.cssText="position:fixed;top:"+(4+(nb++%12)*16)+"px;left:4px;z-index:2000;background:#000a;color:#fff;font:11px monospace;padding:3px 6px;border-radius:6px";b.textContent="ESSAI · "+r+" · "+t;document.body.appendChild(b);}
  route();})();
 </script>
 </body>
