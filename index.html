@@ -2289,7 +2289,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .zc-src{margin:8px 0 0;font-size:.72rem;color:var(--b2)}
 .rn{position:relative;display:block;margin-top:16px;min-height:220px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;border:1.5px solid #F3D27A;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .rn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pic.a-pp,.tuile .ic.a-pp,.tj-badge .ic.a-pp{background:none!important;border:0!important;padding:0;overflow:visible}.pic>img.pp{width:44px;height:44px;display:block;border-radius:13px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.pic.a-pp{width:44px;height:44px}.tuile .ic>img.pp{width:46px;height:46px;display:block;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.tuiles.t-ligne .tuile .ic>img.pp{width:38px;height:38px}.tj-badge .ic>img.pp{width:36px;height:36px;border-radius:11px}.barre-l.bp{justify-content:flex-start}.barre-l.bp>span:not(:last-child){flex:1}.barre-l>img.pp{flex:none;width:40px;height:40px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.lj-barre>img.pp{flex:none;width:52px;height:52px;border-radius:15px;box-shadow:0 6px 14px rgba(0,0,0,.35);position:relative;z-index:1}
+.pic.a-pp,.tuile .ic.a-pp,.tj-badge .ic.a-pp{background:none!important;border:0!important;padding:0;overflow:visible}.pic>img.pp{width:44px;height:44px;display:block;border-radius:13px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.pic.a-pp{width:44px;height:44px}.tuile .ic>img.pp{width:46px;height:46px;display:block;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.tuiles.t-ligne .tuile .ic>img.pp{width:38px;height:38px}.tj-badge .ic>img.pp{width:36px;height:36px;border-radius:11px}.barre-l.bp{justify-content:flex-start}.barre-l.bp>span:not(:last-child){flex:1}.barre-l>img.pp{flex:none;width:40px;height:40px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.28)}.lj-barre>img.pp{flex:none;width:52px;height:52px;border-radius:15px;box-shadow:0 6px 14px rgba(0,0,0,.35);position:relative;z-index:1}.pic>img.pp,.tuile .ic>img.pp,.tj-badge .ic>img.pp,.barre-l>img.pp,.lj-barre>img.pp{box-shadow:none!important;border-radius:0!important}.pic>img.pp{width:48px;height:48px;margin:-2px}
 .ban-ill{display:block;margin:0 0 16px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.5);box-shadow:0 10px 26px rgba(0,0,0,.3);aspect-ratio:8/3}.ban-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.stack>.ban-ill{margin:0}
 .rep-ill{display:block;margin-bottom:12px;border-radius:22px;overflow:hidden;border:1px solid rgba(243,210,122,.55);box-shadow:0 10px 26px rgba(0,0,0,.3)}.rep-ill img{display:block;width:100%;height:auto}
 .rn-g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,40,38,.15),rgba(3,40,38,.75) 50%,rgba(3,40,38,.97))}
@@ -2626,6 +2626,24 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .zk .zc-bas strong{font-size:1.2rem;font-weight:700}
 .zk .zc-bas small{font-size:.86rem;color:var(--doux)}
 .zk .zc-fl{background:none;border-color:rgba(255,255,255,.2);color:rgba(245,248,246,.85)}
+/* Zikrs recommandés vivants : une couleur et un dessin par moment, aperçu de l'arabe, apparition douce */
+.zv{position:relative;display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;min-height:128px;padding:16px 14px 16px 18px;border-radius:24px;overflow:hidden;text-decoration:none;color:#F5F8F6;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,var(--zv1),var(--zv2));box-shadow:0 10px 24px rgba(0,0,0,.22);animation:zvIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms);transition:transform .15s}
+.zv:active{transform:scale(.98)}
+.zv::before{content:"";position:absolute;right:-30px;top:50%;width:190px;height:190px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.2),transparent 65%);pointer-events:none}
+.zv-t{position:relative;min-width:0;display:flex;flex-direction:column;gap:6px}
+.zv-t strong{font:700 1.25rem/1.15 var(--f-ui)}
+.zv-ar{font-family:"Scheherazade New","Amiri Quran","Amiri",serif;font-size:1.3rem;line-height:1.5;color:#F3D27A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:right;opacity:.92}
+.zv-n{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 12px;border-radius:99px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font:600 .78rem var(--f-ui);color:#F5F8F6}
+.zv-n svg{width:14px;height:14px}
+.zv-ill{position:relative;width:96px;height:96px;object-fit:contain;animation:zvFlot 5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-0.8s)}
+.zv-matin{--zv1:#7A5426;--zv2:#1C3D38}.zv-soir{--zv1:#46365F;--zv2:#17343A}.zv-toujours{--zv1:#21604E;--zv2:#133532}.zv-vendredi{--zv1:#66582A;--zv2:#183936}.zv-autres{--zv1:#6E3A33;--zv2:#183936}.zv-nafila{--zv1:#23406A;--zv2:#11293A}.zv-tous{--zv1:#21604E;--zv2:#133532}
+.zv-tete{display:grid;grid-template-columns:1fr 84px;align-items:center;gap:8px;margin:12px 0 16px;padding:16px 14px 16px 18px;border-radius:24px;background:linear-gradient(135deg,var(--zv1),var(--zv2));border:1px solid rgba(255,255,255,.12);animation:zvIn .5s ease both}
+.zv-tete h1{margin:0;font:700 1.55rem/1.15 var(--f-ui);color:#fff}.zv-tete p{margin:6px 0 0;font-size:.85rem;color:rgba(255,255,255,.78)}
+.zv-tete .zv-ill{width:84px;height:84px}
+.zc-el{animation:zvIn .5s ease both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes zvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes zvFlot{from{transform:translateY(2px) rotate(-1.5deg)}to{transform:translateY(-4px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.zv,.zv-ill,.zv-tete,.zc-el{animation:none}}
 /* bandeau d'essai */
 .essai-bandeau{position:relative;z-index:60;text-align:center;padding:6px 12px;font:600 .74rem/1.3 "Poppins",sans-serif;color:#203F3D;background:var(--or)}
 </style>
@@ -2932,8 +2950,8 @@ const ICONS = {
 const ico=(k,s=22)=>`<svg data-i="${k}" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
 Object.assign(ICONS,{tablette:ICONS.livre,magal:ICONS.minaret,organisation:ICONS.grille,secretariat:ICONS.livre,communication:ICONS.direct});
 /* Icônes dessinées (assets/pictos) : remplacent l'icône au trait dans les pastilles .pic et les tuiles */
-const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda", "boussole", "cadenas", "casque", "chapelet", "cloche", "coeur", "communication", "compte", "coran", "dahira", "dl", "etoile", "horloge", "kurel", "lettre", "lieu", "livre", "loupe", "lune", "magal", "mains", "medias", "micro", "minaret", "monnaie", "nouveau", "organisation", "play", "reglages", "repetition", "reveil", "secretariat", "son", "stats", "tablette", "tel", "userplus", "wirdm", "xassidas"]);
-let _pp=0;const posePictos=()=>{_pp=0;document.querySelectorAll(".pic>svg[data-i],.tuile>.ic>svg[data-i],.tj-badge>.ic>svg[data-i]").forEach(v=>{const k=v.dataset.i;if(!PICTOS.has(k))return;const im=document.createElement("img");im.className="pp";im.src="assets/pictos/"+k+".svg";im.alt="";im.width=44;im.height=44;v.parentNode.classList.add("a-pp");v.replaceWith(im);});};
+const PICTO_DIR="assets/pictos-h/";const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda","boussole","cadenas","casque","chapelet","cloche","coeur","communication","compte","coran","dahira","dl","etoile","horloge","kurel","lettre","lieu","livre","loupe","lune","magal","mains","medias","micro","minaret","monnaie","nouveau","organisation","play","reglages","repetition","reveil","secretariat","son","stats","tablette","tel","userplus","wirdm","xassidas","doc","partage","doigt","info","globe","palette","sortie","stock","niveau","chemin","presence","sondage","cotisation"]);
+let _pp=0;const posePictos=()=>{_pp=0;document.querySelectorAll(".pic>svg[data-i],.tuile>.ic>svg[data-i],.tj-badge>.ic>svg[data-i]").forEach(v=>{const k=v.dataset.i;if(!PICTOS.has(k))return;const im=document.createElement("img");im.className="pp";im.src=PICTO_DIR+k+".svg";im.alt="";im.width=44;im.height=44;v.parentNode.classList.add("a-pp");v.replaceWith(im);});};
 new MutationObserver(()=>{if(!_pp){_pp=1;requestAnimationFrame(posePictos);}}).observe(document.documentElement,{childList:true,subtree:true});
 const ETOILE='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.2 4.3 5.3-.8-.8 5.3L23 12l-4.3 3.2.8 5.3-5.3-.8L12 23l-3.2-4.3-5.3.8.8-5.3L1 12l4.3-3.2-.8-5.3 5.3.8z" fill="currentColor"/></svg>';
 const orn=()=>`<div class="orn" aria-hidden="true"><span></span>${ETOILE}<span></span></div>`;
@@ -3590,7 +3608,7 @@ function blocDuJour(){const j=jourJ(),x=XA.semaine[j],[n,a]=JOUR[(jourAn()-1)%JO
  ${ligneJ("#verset-du-jour","assets/icones/coran_chapelet.webp","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`)}
  ${r?ligneJ("#beuyit-du-jour","assets/kaggu/st_badge.jpg","Beuyit du jour",`${esc(r.x.t)} · beuyit ${r.b+1}`):""}
  ${w?ligneJ("#parole-du-jour","assets/histoire/cif_portrait.webp","Parole du jour","Mame Cheikh Ibrahima Fall","50% 18%"):""}
- ${(()=>{try{const {id,k:n}=leconDuJour(),T=livreLec(id);setTimeout(chargeJangu,0);return ligneJ("#lecon-du-jour","assets/pictos/lecon.svg","Leçon du jour",`${esc(T.fr)} · leçon ${n}`);}catch(e){return "";}})()}
+ ${(()=>{try{const {id,k:n}=leconDuJour(),T=livreLec(id);setTimeout(chargeJangu,0);return ligneJ("#lecon-du-jour",PICTO_DIR+"lecon.svg","Leçon du jour",`${esc(T.fr)} · leçon ${n}`);}catch(e){return "";}})()}
  </div></section>`;}
 
 /* ===== Identité visuelle 2026 : tous les visuels reprennent la structure des visuels « Nafila du jour »
@@ -4255,10 +4273,12 @@ const zcEl=(r,i)=>{const aud=ZR_AUD[r.id],fav=ZCF.includes(r.id),so=ZR_SOUR[r.id
   ${r.n||so?`<div class="zc-act" style="margin-top:12px">${r.n?`<button type="button" class="zc-b zc-go" onclick="faireR('${r.id}')">${ico("play",14)} Chapelet · ${r.n.toLocaleString("fr-FR")}×</button>`:""}${so?`<a class="zc-b" href="#sourate-${so}">Lire la sourate</a>`:""}</div>`:""}
   ${r.bf&&r.bf.length?`<div class="zc-bf"><span>Les bienfaits</span><ul>${r.bf.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
   ${r.src?`<p class="zc-src">${esc(r.src)}</p>`:""}</article>`;};
+const zcAr=c=>{const r=zcL(c).find(x=>ZR_ARID[x.id]);return r?ZR_ARID[r.id][0]:"";};
+const zcCarte=(c,i,n,h,ar)=>`<a class="zv zv-${c.k}" style="--i:${i}" href="${h}"><span class="zv-t"><strong>${esc(c.t)}</strong>${ar?`<span class="zv-ar" lang="ar">${esc(ar)}</span>`:""}<span class="zv-n">${n} zikr${n>1?"s":""} ${icoFl}</span></span><img class="zv-ill" src="${PICTO_DIR}zk_${c.k}.svg" alt="" width="96" height="96"></a>`;
 const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class="stack" style="gap:10px;margin-top:10px"><span class="eyebrow">Zikrs recommandés</span>
- <a class="zc-carte zk" href="#zikrs"><span class="zc-bas"><span><strong>Zikrs recommandés</strong><small>${n} zikrs</small></span><span class="zc-fl">${icoFl}</span></span></a></div>`;};
+ ${zcCarte({k:"tous",t:"Zikrs recommandés"},0,n,"#zikrs",zcAr(ZC[0]))}</div>`;};
 PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
- <div class="wrap etroit"><div class="zc-liste">${ZC.map(c=>{const n=zcL(c).length;return `<a class="zc-carte zk" href="#zikrs-${c.k}"><span class="zc-bas"><span><strong>${esc(c.t)}</strong><small>${n} zikr${n>1?"s":""}</small></span><span class="zc-fl">${icoFl}</span></span></a>`;}).join("")}</div></div>${pied()}`;
+ <div class="wrap etroit"><div class="zc-liste">${ZC.map((c,i)=>zcCarte(c,i,zcL(c).length,"#zikrs-"+c.k,zcAr(c))).join("")}</div></div>${pied()}`;
 /* Mon niveau (#niveau, ouvert une fois à la 1re connexion) : questionnaire de niveau puis programme personnalisé (lire, connaître l'islam, obligations, conduite, Serigne Touba, approfondir) */
 const NV_Q=[["Sais-tu reconnaître les lettres arabes ?",["Non","Un peu","Oui"]],["Sais-tu lire une ligne du Coran avec ses voyelles ?",["Non","Avec difficulté","Oui"]],["Connais-tu les piliers de la foi et de l'islam ?",["Non","Une partie","Oui"]],["Sais-tu faire tes ablutions et ta prière, avec leurs obligations ?",["Non","Je les fais sans connaître les règles","Oui"]],["Connais-tu la vie de Serigne Touba ?",["Non","Un peu","Oui"]],["As-tu déjà étudié un livre de Serigne Touba avec un maître ?",["Non","Oui"]]];
 let NV=(()=>{try{return JSON.parse(localStorage.getItem("djm-niveau")||"null")||{r:[],v:{}};}catch(e){return {r:[],v:{}};}})();
@@ -4336,9 +4356,8 @@ PAGES.drouss=vaA("#drouss","#podcast");
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
-  <div class="jb-titre"><h1>${esc(c.t)}</h1><p>${L.length} zikr${L.length>1?"s":""}</p></div>
-  
-  ${L.map(zcEl).join("")}</div>${pied()}`;}
+  <div class="zv-tete zv-${c.k}"><div><h1>${esc(c.t)}</h1><p>${L.length} zikr${L.length>1?"s":""}</p></div><img class="zv-ill" src="${PICTO_DIR}zk_${c.k}.svg" alt="" width="84" height="84"></div>
+  ${L.map((r,i)=>zcEl(r,i).replace('<article class="zc-el"',`<article class="zc-el" style="--i:${Math.min(i,8)}"`)).join("")}</div>${pied()}`;}
 /* Leçons : guide d'apprentissage par thèmes (#lecons) : contenu dans assets/guide/guide.json */
 let GD=null;const GD_LU=JSON.parse(localStorage.getItem("gdLu")||"{}");
 const GD_ILL={croissant:'<path d="M74 22a40 40 0 1 0 26 58 32 32 0 1 1-26-58z"/><path d="M84 40l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',main:'<path d="M40 100V54a6 6 0 0 1 12 0v22M52 64V40a6 6 0 0 1 12 0v36M64 62V44a6 6 0 0 1 12 0v32M76 66V56a6 6 0 0 1 12 0v20c0 16-10 26-24 26h-4c-10 0-16-6-20-14l-8-16a6 6 0 0 1 10-6l6 10"/>',kaaba:'<path d="M28 44l32-14 32 14v48L60 106 28 92z"/><path d="M28 44l32 14 32-14M60 58v48"/><path d="M28 56l32 14 32-14"/><path d="M50 76v22l10 4V80z"/>'};
@@ -6950,7 +6969,7 @@ function voirRecuAd(id){const a=(window.MES_AD||[]).find(x=>x.id===id);if(!a)ret
 
 /* Titres des rubriques de l'accueil : médaillon, titre, accès à la rubrique */
 const FOND_BADGE="";
-const barreL=(href,haut,bas,clic="",pic="")=>`<a class="barre-l${pic?" bp":""}" href="${href}"${clic?` onclick="${clic}"`:""}>${pic?`<img class="pp" src="assets/pictos/${pic}.svg" alt="" width="40" height="40">`:""}<span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
+const barreL=(href,haut,bas,clic="",pic="")=>`<a class="barre-l${pic?" bp":""}" href="${href}"${clic?` onclick="${clic}"`:""}>${pic?`<img class="pp" src="${PICTO_DIR}${pic}.svg" alt="" width="40" height="40">`:""}<span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
 const titreJour=(k,t,lien,img)=>`<div class="tj ac-h"><h2>${t}</h2>${lien?`<a class="tj-tv" href="${lien}">Tout voir</a>`:""}</div>`;
 
 /* Leçon du jour : chaque jour, une leçon tirée des livres de la rubrique Apprendre (même leçon pour tout le monde ce jour-là) */
@@ -6961,7 +6980,7 @@ const livreLec=id=>TEERE.find(x=>x.h==="#jang-"+id);
 /* Page Dahira : une simple barre ; la leçon s'ouvre sur sa propre page */
 function blocJangu(){setTimeout(chargeJangu,0);const {id,k}=leconDuJour(),T=livreLec(id);
  return `<a class="lj-barre" id="jangu" href="#lecon-du-jour" style="--lc:${T.c}">
-  <img class="pp" src="assets/pictos/lecon.svg" alt="" width="52" height="52">
+  <img class="pp" src="${PICTO_DIR}lecon.svg" alt="" width="52" height="52">
   <span class="lj-mid"><span class="lj-eb">Leçon du jour</span><b id="janguT">${esc(T.fr)}</b><small>${esc(T.fr)} · leçon ${k}</small></span>${chev()}</a>`;}
 async function chargeJangu(){const {id,k}=leconDuJour();try{await chargeBK(id);const e=$("#janguT"),l=lecBK(id)[k-1];if(e&&l)e.textContent=l.t;}catch(err){}}
 PAGES["lecon-du-jour"]=()=>{const {id,k}=leconDuJour();
@@ -7538,7 +7557,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
   ${ligneP("cloche","Notifications","Du jour · prières",'href="#notifications"')}
   ${ligneP("minaret","Notifications et Adhan","Son · prières · essai",'href="#adhan"')}
   ${ligneP("globe","Langue","",'onclick="langueP()"',"Français")}
-  ${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}
+  ${ligneP("chemin","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}
   ${ligneP("dl","Hors ligne","Gardé sur ce téléphone",'href="#hors-ligne"',Object.keys(HL).length?String(Object.keys(HL).length):"")}
   ${ligneP("stock","Stockage","Données gardées sur ce téléphone",'onclick="stockageP()"',koFr(tailleDonnees()))}
   ${ligneP("partage","Partager l'application","Envoyer le lien à un proche",'onclick="partageApp()"')}
@@ -8247,7 +8266,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <h2 class="plus-h">Mon espace</h2><div class="fine plus-g">${ligneP("stats","Mon niveau",NV.d?"Mon programme · "+NV_NIV[NV.dep??nvDepart()]:"Répondre au questionnaire",'href="#niveau"')}${ligneP("stats","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("agenda","Ma présence","Mes dahiras",'href="#ma-presence"')}${(()=>{const c=moisListe()[0],ok=AD[c.c];return ligneP("monnaie","Adiya mensuel",ok?`✓ ${c.t} envoyé`:`${c.t} : à envoyer`,'href="#adiya"');})()}${ligneP("monnaie","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${(setTimeout(compteAnnonces,0),ligneP("cloche","Annonces",ANN_N?ANN_N+" nouvelle"+(ANN_N>1?"s":""):"Messages du bureau",'href="#annonces"',ANN_N?`<b class="bu-n">${ANN_N}</b>`:""))}${ligneP("agenda","Événements","Confirmer ma venue",'href="#evenements"')}${ligneP("stats","Sondages","Donner mon avis",'href="#sondages"')}${ligneP("doc","Documents du Dahira","Comptes rendus et documents",'href="#documents"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}</div>
+  <h2 class="plus-h">Mon espace</h2><div class="fine plus-g">${ligneP("niveau","Mon niveau",NV.d?"Mon programme · "+NV_NIV[NV.dep??nvDepart()]:"Répondre au questionnaire",'href="#niveau"')}${ligneP("chemin","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("presence","Ma présence","Mes dahiras",'href="#ma-presence"')}${(()=>{const c=moisListe()[0],ok=AD[c.c];return ligneP("monnaie","Adiya mensuel",ok?`✓ ${c.t} envoyé`:`${c.t} : à envoyer`,'href="#adiya"');})()}${ligneP("cotisation","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${(setTimeout(compteAnnonces,0),ligneP("cloche","Annonces",ANN_N?ANN_N+" nouvelle"+(ANN_N>1?"s":""):"Messages du bureau",'href="#annonces"',ANN_N?`<b class="bu-n">${ANN_N}</b>`:""))}${ligneP("agenda","Événements","Confirmer ma venue",'href="#evenements"')}${ligneP("sondage","Sondages","Donner mon avis",'href="#sondages"')}${ligneP("doc","Documents du Dahira","Comptes rendus et documents",'href="#documents"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}</div>
   <h2 class="plus-h">Réglages</h2><div class="fine">${ligneP("reglages","Paramètres","Texte · affichage",'href="#parametres"')}${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
