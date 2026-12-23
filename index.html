@@ -5692,6 +5692,7 @@ const repKurels=()=>`<div class="rep-2">${KURELS.map(x=>{if(!accesKurel(x.k))ret
 PAGES.repetition=()=>`${entete("t-mos","Dahira","Répétition des kurels","Le PDF et le son ensemble, passage par passage.","","#dahira")}
  <div class="wrap stack" style="gap:16px">
   <span class="rep-ill"><img src="assets/dahira/rep_kurel.svg" alt="" width="800" height="440"></span>
+  ${porte("#kourel","","kurel","Kourel en direct",kdChef()?"Démarrer · Rejoindre · Bilan":"Rejoindre la séance")}
   ${repKurels()}
   ${calRep()}
  </div>${pied()}`;
@@ -6443,7 +6444,7 @@ async function chargeMaPres(){const z=$("#mpZ");if(!z)return;try{await tokFb();
 async function scannerQR(){let fl;try{fl=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});}catch(e){toast("Autorisez l'appareil photo");return;}
  const v=document.createElement("div");v.className="qr-ecran";v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><video playsinline muted style="width:100%;max-width:460px;border-radius:20px"></video>`;document.body.appendChild(v);
  const vid=v.querySelector("video"),fin=()=>{fl.getTracks().forEach(t=>t.stop());v.remove();};v.querySelector(".zv-x").onclick=fin;vid.srcObject=fl;await vid.play();
- const bd=new BarcodeDetector({formats:["qr_code"]});const tour=async()=>{if(!v.isConnected)return;try{const r=await bd.detect(vid);const u=r[0]&&r[0].rawValue||"",m=u.match(/#(presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+)$/);if(m){fin();location.hash=m[1];return;}}catch(e){}requestAnimationFrame(tour);};tour();}
+ const bd=new BarcodeDetector({formats:["qr_code"]});const tour=async()=>{if(!v.isConnected)return;try{const r=await bd.detect(vid);const u=r[0]&&r[0].rawValue||"",m=u.match(/#(presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+|kourel-[A-Z0-9]{6})$/);if(m){fin();location.hash=m[1];return;}}catch(e){}requestAnimationFrame(tour);};tour();}
 /* Coran de la semaine : les 30 juz donnés chacun à un membre (coran/{lundi}/juz/{n}) ; chacun coche quand il a fini ; tout le monde voit l'avancement */
 const CS={ok:0,en:0,sem:"",J:[]};
 const lundi=(d=new Date())=>{const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x.toISOString().slice(0,10);};
@@ -7681,6 +7682,215 @@ async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=do
  if(!pos||pos.j!==j)sauve(1);else{const s=$("#muP");if(s)s.textContent=pos.p;}
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)sauve(+e.target.dataset.p);});},{rootMargin:"-45% 0px -45% 0px"});
  box.querySelectorAll(".mu-page").forEach(im=>io.observe(im));}
+/* ===== Kourel en direct (23/12) : le responsable tourne la page, chaque tablette du kourel suit à l'instant =====
+   Firestore kdirect/{code à 6 caractères} : {par, parN, kurel, dir, t, n, p (1re page affichée), v (1 = page simple, 2 = double page), etat, debut, maj, fin, tours, xs, nb}
+   kdirect/{code}/ici/{appareil} : les tablettes qui ont rejoint. Lecture d'une séance par son code, même sans compte (tablettes des lutrins).
+   Écoute en temps réel avec le SDK Firestore (gstatic) ; sinon, la tablette redemande la page toutes les 2,5 s. */
+const KD={code:"",d:null,chef:false,stop:null,wl:null,dbl:false,ratio:1100/1563,t:0,nbT:0,arme:0,k:localStorage.getItem("djm-kd-k")||"kurel-1",q:""};
+const KD_A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const kdChef=()=>!!COMPTE&&(COMPTE.r==="admin"||["envoi","sup1","sup2","kurels"].some(dr));
+const kdXas=()=>XAS_PDF.filter(p=>p.pages&&p.pages.n&&p.pages.dir).slice().sort((a,b)=>a.t.localeCompare(b.t,"fr"));
+const kdImg=(dir,n)=>`${dir}/p${String(n).padStart(2,"0")}.webp`;
+const kdNomK=k=>k==="kurel-1"?"Kurel 1":k==="kurel-2"?"Kurel 2":"Kourel";
+const kdCode=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return [...a].map(x=>KD_A[x%32]).join("");};
+const kdApp=()=>{let id=localStorage.getItem("djm-kd-id");if(!id){const a=new Uint8Array(12);crypto.getRandomValues(a);id=[...a].map(x=>(x%36).toString(36)).join("");localStorage.setItem("djm-kd-id",id);}return id;};
+const kdDuree=(a,b)=>{const m=Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/60000));return m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`:`${m} min`;};
+document.head.insertAdjacentHTML("beforeend",`<style id="kd-css">
+.kd-hub{max-width:820px}
+.kd-rej{display:flex;gap:10px;align-items:stretch}
+.kd-rej input{flex:1;min-width:0;text-align:center;font:600 1.5rem/1 ui-monospace,Menlo,monospace;letter-spacing:.32em;text-transform:uppercase;padding:14px 10px;border-radius:14px;border:1px solid rgba(236,196,98,.45);background:rgba(255,255,255,.05);color:inherit}
+.kd-rej input::placeholder{letter-spacing:.2em;opacity:.35}
+.kd-ks{display:flex;gap:8px;flex-wrap:wrap}
+.kd-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px}
+.kd-x{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;color:inherit;text-align:center;cursor:pointer;font:inherit}
+.kd-x span{display:block;aspect-ratio:1100/1563;border-radius:4px 8px 8px 4px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 3px 0 0 rgba(0,0,0,.08);border:1px solid rgba(236,196,98,.35);transition:transform .15s}
+.kd-x:active span{transform:scale(.96)}
+.kd-x img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.kd-x b{font-size:.8rem;line-height:1.2;font-weight:600}
+.kd-x small{font-size:.7rem;opacity:.6;margin-top:-4px}
+.kd-en{display:flex;align-items:center;gap:12px}
+.kd-pt{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:kdPouls 1.6s infinite;flex:none}
+@keyframes kdPouls{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.kd{position:fixed;inset:0;z-index:950;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 40%,#2c2216 0%,#16110b 70%,#0e0b07 100%);color:#F3E7CF;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+.kd-sc{flex:1;min-height:0;position:relative;overflow:hidden}
+.kd.simple .kd-sc{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.kd-livre{position:absolute;inset:0;display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.kd.simple .kd-livre{position:static;flex-direction:column;justify-content:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 8px 12px;min-height:100%}
+.kd-p{width:var(--pw);height:var(--ph);background:#FFFDF7;flex:none;position:relative;overflow:hidden;transition:opacity .2s,transform .22s}
+.kd-p img{width:100%;height:100%;object-fit:contain;display:block}
+.kd-p.vide{background:transparent;box-shadow:none!important}
+.kd:not(.simple) .kd-p.d{border-radius:2px 6px 6px 2px;box-shadow:8px 10px 30px rgba(0,0,0,.5)}
+.kd:not(.simple) .kd-p.g{border-radius:6px 2px 2px 6px;box-shadow:-8px 10px 30px rgba(0,0,0,.5)}
+.kd:not(.simple) .kd-p.d::after,.kd:not(.simple) .kd-p.g::after{content:"";position:absolute;top:0;bottom:0;width:9%;pointer-events:none}
+.kd:not(.simple) .kd-p.d::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0))}
+.kd:not(.simple) .kd-p.g::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.2),rgba(0,0,0,0))}
+.kd.simple .kd-p{border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.kd-livre.av .kd-p{opacity:0;transform:translateX(-18px)}
+.kd-livre.ar .kd-p{opacity:0;transform:translateX(18px)}
+.kd-z{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kd-z.suiv{left:0}.kd-z.prec{right:0}
+.kd-z:focus-visible{outline:2px solid rgba(236,196,98,.6);outline-offset:-6px}
+.kd-bar{display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(14,11,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(236,196,98,.22);flex:none}
+.kd-bar .kd-m{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.kd-bar .kd-m b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F7E6B8}
+.kd-bar .kd-m small{font-size:.74rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd-b{flex:none;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1px solid rgba(236,196,98,.35);background:rgba(255,255,255,.04);color:#ECC462;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 .82rem/1 inherit;cursor:pointer}
+.kd-b.or{background:#ECC462;color:#1a140b;border-color:#ECC462}
+.kd-b.rouge{border-color:rgba(240,120,100,.55);color:#F6B4A0}
+.kd-b.arme{background:#C8553D;color:#fff;border-color:#C8553D}
+.kd-dir{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;color:#9BE7BF;white-space:nowrap}
+.kd-dir.off{color:#F6B4A0}.kd-dir.off .kd-pt{background:#F6B4A0;animation:none}
+.kd-fin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,11,7,.86);z-index:3;text-align:center;padding:24px}
+.kd-fin>div{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:360px}
+.kd-fin b{font-size:1.25rem;color:#F7E6B8}
+.kd-code{font:700 2.3rem/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#ECC462;margin:6px 0 0 .3em}
+.kd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kd-stat{border:1px solid rgba(236,196,98,.25);border-radius:16px;padding:12px 10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px}
+.kd-stat b{font-size:1.6rem;line-height:1.1;color:var(--or,#ECC462)}
+.kd-stat small{font-size:.74rem;opacity:.75}
+.kd-graf{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
+.kd-graf>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.kd-graf i{display:block;width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#F3D27A,#B8892D);min-height:4px}
+.kd-graf em{font-style:normal;font-size:.7rem;font-weight:700}
+.kd-graf small{font-size:.62rem;opacity:.6;white-space:nowrap}
+.kd-top{display:flex;flex-direction:column;gap:9px}
+.kd-top>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.85rem}
+.kd-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd-top i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,#8A3B1E,#C8743A)}
+body:has(.kd) .toast{z-index:1001;bottom:84px}
+@media (max-width:420px){.kd-bar .kd-txt{display:none}.kd-stat b{font-size:1.3rem}}
+</style>`);
+/* ---------- Page d'entrée : rejoindre, démarrer, séances en cours ---------- */
+PAGES.kourel=()=>{const chef=kdChef();setTimeout(kdEnCours,0);
+ return `${entete("t-mos","Kourel","Kourel en direct","","","#repetition")}
+ <div class="wrap stack kd-hub" style="gap:16px">
+  <div class="card stack" style="gap:10px"><span class="eyebrow">Rejoindre</span>
+   <form class="kd-rej" onsubmit="event.preventDefault();kdRejoindre(this.c.value)"><input name="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la séance" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="btn btn-or" type="submit">${ico("droite",18)}</button></form>
+   ${"BarcodeDetector" in window?`<button class="btn btn-ligne" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
+  </div>
+  <div id="kdCours"></div>
+  ${chef?`<div class="card stack" style="gap:12px"><div class="row" style="justify-content:space-between"><span class="eyebrow">Démarrer</span><a class="chip" href="#kourel-bilan">${ico("stats",14)} Bilan</a></div>
+   <div class="kd-ks">${["kurel-1","kurel-2"].map(k=>`<button type="button" class="chip" aria-pressed="${KD.k===k}" onclick="KD.k='${k}';localStorage.setItem('djm-kd-k','${k}');this.parentNode.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===this))">${kdNomK(k)}</button>`).join("")}</div>
+   <div class="champ"><label for="kdQ" class="sr">Rechercher une xassida</label><input id="kdQ" type="search" placeholder="Xassida…" value="${esc(KD.q)}" oninput="KD.q=this.value;$('#kdG').innerHTML=kdGrille()"></div>
+   <div class="kd-grille" id="kdG">${kdGrille()}</div></div>`:""}
+ </div>${pied()}`;};
+function kdGrille(){const q=norm(KD.q||"");const L=kdXas().filter(p=>!q||norm(p.t).includes(q));
+ return L.map(p=>`<button type="button" class="kd-x" onclick="kdDemarrer('${p.pages.dir}')"><span><img src="${kdImg(p.pages.dir,1)}" alt="" loading="lazy"></span><b>${esc(p.t)}</b><small>${p.pages.n} p.</small></button>`).join("")||`<p class="muted">—</p>`;}
+async function kdEnCours(){const z=$("#kdCours");if(!z||!COMPTE)return;
+ try{await tokFb();const L=(await fsQuery("kdirect","etat","ouvert")).filter(d=>Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));if(!$("#kdCours"))return;
+  z.innerHTML=L.length?`<div class="card stack" style="gap:8px"><span class="eyebrow">En cours</span><div class="fine">${L.map(d=>`<a class="ligne kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomK(d.kurel)} · ${esc(d.parN||"")}</small></span>${chev()}</a>`).join("")}</div></div>`:"";}catch(e){}}
+function kdRejoindre(c){c=String(c||"").toUpperCase().trim();if(!/^[A-Z0-9]{6}$/.test(c)){toast("Code à 6 caractères");return;}location.hash="kourel-"+c;}
+async function kdDemarrer(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir);if(!p||KD.occupe)return;KD.occupe=1;
+ const dbl=innerWidth>innerHeight&&innerWidth>=600,now=new Date().toISOString();
+ try{await tokFb();let c="",ok=false;
+  for(let i=0;i<4&&!ok;i++){c=kdCode();try{await fsReq("PATCH",`/kdirect/${c}?currentDocument.exists=false`,fsEnc({par:COMPTE.uid,parN:(COMPTE.n||"").slice(0,60),kurel:KD.k,dir:p.pages.dir,t:p.t.slice(0,120),n:p.pages.n,p:1,v:dbl?2:1,etat:"ouvert",debut:now,maj:now,fin:"",tours:0,xs:[p.t.slice(0,120)],nb:0}));ok=true;}catch(e){if(!/ALREADY_EXISTS/.test(e.message))throw e;}}
+  KD.occupe=0;if(ok)location.hash="kourel-"+c;}
+ catch(e){KD.occupe=0;toast(msgFs(e.message));}}
+/* ---------- Écran de la séance ---------- */
+function pageKD(code){kdQuitte();KD.code=code;KD.d=null;KD.chef=false;
+ setTimeout(()=>kdOuvre(code),0);
+ return `<div class="kd" id="kd" role="region" aria-label="Kourel en direct"><div class="kd-sc" id="kdSc"><div class="kd-livre" id="kdL"></div></div>
+  <div class="kd-bar" id="kdBar"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a><span class="kd-m"><b>…</b><small>${code}</small></span></div></div>`;}
+async function kdOuvre(code){let d=null;
+ try{d=fsDec(await fsReq("GET","/kdirect/"+code,null,true));}catch(e){if(KD.code!==code)return;return kdFin(e.message==="NOT_FOUND"?"Code inconnu":msgFs(e.message),true);}
+ if(KD.code!==code)return;KD.d=d;KD.chef=!!COMPTE&&d.par===COMPTE.uid&&d.etat==="ouvert";
+ kdDessineBar();kdTaille();kdMontre(0);kdEveil();
+ if(d.etat!=="ouvert")return kdFin("Séance terminée");
+ if(KD.chef){kdCompte();KD.nbT=setInterval(kdCompte,20000);kdTouches(true);}
+ else{kdIci(code);KD.stop=await kdEcoute(code,x=>{if(KD.code!==code)return;if(!x)return kdFin("Séance terminée");const av=KD.d;KD.d=x;
+   if(x.dir!==av.dir||x.n!==av.n){kdDessineBar();kdTaille();kdMontre(0);}else if(x.p!==av.p||x.v!==av.v)kdMontre(x.p>av.p?1:-1);
+   if(x.etat!=="ouvert")kdFin("Séance terminée");});}}
+const FBV="https://www.gstatic.com/firebasejs/10.14.1/";
+async function kdEcoute(code,cb){
+ try{const [A,F]=await Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-firestore.js")]);
+  const app=A.getApps().find(a=>a.name==="kd")||A.initializeApp({apiKey:FB_CLE,authDomain:FB_DOM,projectId:"jalibatoul-marahib"},"kd");
+  const db=F.getFirestore(app);let fb=null;
+  const un=F.onSnapshot(F.doc(db,"kdirect",code),s=>{kdEtatDir(true);cb(s.exists()?Object.assign({id:code},s.data()):null);},()=>{if(!fb)fb=kdSonde(code,cb);});
+  return ()=>{try{un();}catch(e){}if(fb)fb();};}
+ catch(e){return kdSonde(code,cb);}}
+function kdSonde(code,cb){let on=true,tm=0;const t=async()=>{if(!on)return;try{const j=await fsReq("GET","/kdirect/"+code,null,true);kdEtatDir(true);cb(fsDec(j));}catch(e){if(e.message==="NOT_FOUND")cb(null);else kdEtatDir(false);}if(on)tm=setTimeout(t,document.hidden?8000:2500);};t();return ()=>{on=false;clearTimeout(tm);};}
+function kdEtatDir(ok){const e=$("#kdDir");if(e){e.classList.toggle("off",!ok);}}
+async function kdIci(code){const k="djm-kd-ici-"+code;if(sessionStorage.getItem(k))return;
+ try{await fsReq("PATCH",`/kdirect/${code}/ici/${kdApp()}?currentDocument.exists=false`,fsEnc({n:COMPTE&&COMPTE.n?String(COMPTE.n).slice(0,60):"",le:new Date().toISOString()}),true);sessionStorage.setItem(k,"1");}
+ catch(e){if(/ALREADY_EXISTS/.test(e.message))sessionStorage.setItem(k,"1");}}
+async function kdCompte(){if(!KD.chef||!KD.code)return;try{const L=await fsList(`kdirect/${KD.code}/ici`);KD.nb=L.length;const e=$("#kdNb");if(e)e.textContent=L.length;}catch(e){}}
+function kdDessineBar(){const b=$("#kdBar"),d=KD.d;if(!b||!d)return;
+ b.innerHTML=`<a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a>
+  <span class="kd-m"><b>${esc(d.t)}</b><small><span id="kdPg"></span> · ${kdNomK(d.kurel)}</small></span>
+  ${KD.chef?`<span class="kd-dir" title="Tablettes connectées">${ico("compte",15)}<b id="kdNb">${KD.nb||0}</b></span>
+   <button class="kd-b" type="button" onclick="kdQR()" aria-label="QR de la séance">${ico("grille",17)}<span class="kd-txt">${KD.code}</span></button>
+   <button class="kd-b" type="button" onclick="kdChoixX()" aria-label="Changer de xassida">${ico("xassidas",17)}</button>
+   <button class="kd-b rouge" type="button" id="kdStop" onclick="kdTerminer(this)" aria-label="Terminer la séance">${ico("sortie",17)}<span class="kd-txt">Terminer</span></button>`
+  :`<span class="kd-dir" id="kdDir"><span class="kd-pt"></span><span class="kd-txt">En direct</span></span>`}
+  <button class="kd-b" type="button" onclick="kdPlein()" aria-label="Plein écran">${ico("ouvre",17)}</button>`;}
+/* Mise en page : double page en paysage (tablette), page simple en portrait (téléphone) */
+function kdTaille(){const kd=$("#kd"),sc=$("#kdSc");if(!kd||!sc)return;
+ const W=sc.clientWidth,H=sc.clientHeight;KD.dbl=W>H&&W>=600;kd.classList.toggle("simple",!KD.dbl);
+ let pw,ph;if(KD.dbl){ph=Math.min(H-16,(W-20)/2/KD.ratio);pw=ph*KD.ratio;}else{pw=Math.min(W-16,720);ph=pw/KD.ratio;}
+ kd.style.setProperty("--pw",Math.floor(pw)+"px");kd.style.setProperty("--ph",Math.floor(ph)+"px");}
+function kdPages(){const d=KD.d;if(!d)return[];const n=d.n,p=Math.min(Math.max(1,d.p||1),n);
+ if(KD.dbl){const s=d.v===2?p:p-(p%2===0?1:0);return [s,s+1<=n?s+1:0];}
+ return d.v===2&&p+1<=n?[p,p+1]:[p];}
+function kdMontre(sens){const L=$("#kdL"),d=KD.d;if(!L||!d)return;const P=kdPages();
+ const html=P.map((n,i)=>n?`<div class="kd-p ${i?"g":"d"}"><img src="${kdImg(d.dir,n)}" alt="Page ${n}" draggable="false"></div>`:`<div class="kd-p g vide"></div>`).join("")
+  +(KD.chef?`<button class="kd-z suiv" type="button" aria-label="Page suivante" onclick="kdTourne(1)"></button><button class="kd-z prec" type="button" aria-label="Page précédente" onclick="kdTourne(-1)"></button>`:"");
+ const pose=()=>{L.innerHTML=html;L.classList.remove("av","ar");const im=L.querySelector("img");if(im)im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r&&Math.abs(r-KD.ratio)>.01){KD.ratio=r;kdTaille();}};
+  const sc=$("#kdSc");if(sc&&!KD.dbl)sc.scrollTop=0;
+  const pg=$("#kdPg");if(pg)pg.textContent=`${P.filter(Boolean).join("–")} / ${d.n}`;
+  const last=Math.max(...P);for(let i=1;i<=2;i++)if(last+i<=d.n){const x=new Image();x.src=kdImg(d.dir,last+i);}};
+ if(sens&&L.children.length){L.classList.add(sens>0?"av":"ar");setTimeout(pose,160);}else pose();}
+function kdTourne(s){const d=KD.d;if(!KD.chef||!d||d.etat!=="ouvert")return;const v=KD.dbl?2:1,pas=v;
+ let p=d.p||1;if(v===2&&p%2===0)p--;let q=p+s*pas;if(q<1)q=1;if(q>d.n)q=d.n;if(v===2&&q%2===0)q--;if(q===d.p&&v===d.v){toast(s>0?"Fin de la xassida":"Début");return;}
+ KD.d=Object.assign({},d,{p:q,v,tours:(d.tours||0)+1});kdMontre(s);kdEcrire();}
+function kdEcrire(){clearTimeout(KD.t);KD.t=setTimeout(async()=>{const d=KD.d;if(!d)return;try{await fsMaj(`/kdirect/${KD.code}`,{p:d.p,v:d.v,tours:d.tours,maj:new Date().toISOString()});}catch(e){toast(msgFs(e.message));}},120);}
+function kdTouches(on){document.removeEventListener("keydown",kdCle);if(on)document.addEventListener("keydown",kdCle);
+ const sc=$("#kdSc");if(!sc||!on)return;let x0=0,y0=0;
+ sc.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ sc.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();kdTourne(dx>0?1:-1);}});}
+function kdCle(e){if(!$("#kd")||!KD.chef)return;if(e.key==="ArrowLeft"||e.key===" "||e.key==="PageDown"){e.preventDefault();kdTourne(1);}else if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();kdTourne(-1);}}
+function kdChoixX(){const f=feuille(`<h3>Xassida</h3><div class="champ"><input type="search" placeholder="Xassida…" oninput="this.closest('.es-boite').querySelector('.fine').innerHTML=kdLignesX(this.value)"></div><div class="fine" style="max-height:55vh;overflow:auto">${kdLignesX("")}</div>`);f.style.zIndex=1000;}
+const kdLignesX=q=>kdXas().filter(p=>!q||norm(p.t).includes(norm(q))).map(p=>`<button type="button" class="ligne" style="width:100%;background:none;border:0;color:inherit;text-align:left;cursor:pointer" onclick="this.closest('.modale').remove();kdChangeX('${p.pages.dir}')"><span class="mid"><b>${esc(p.t)}</b><small>${p.pages.n} p.</small></span></button>`).join("");
+async function kdChangeX(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir),d=KD.d;if(!p||!d||!KD.chef)return;
+ const xs=(d.xs||[]).concat([p.t.slice(0,120)]).slice(-50),v=KD.dbl?2:1;
+ KD.d=Object.assign({},d,{dir:p.pages.dir,t:p.t.slice(0,120),n:p.pages.n,p:1,v,xs});kdDessineBar();kdMontre(0);kdCompte();
+ try{await fsMaj(`/kdirect/${KD.code}`,{dir:KD.d.dir,t:KD.d.t,n:KD.d.n,p:1,v,xs,maj:new Date().toISOString()});}catch(e){toast(msgFs(e.message));}}
+async function kdQR(){try{const qr=await chargeQR(),q=qr(0,"M");q.addData(SITE_URL+"#kourel-"+KD.code);q.make();const d=KD.d||{};
+  const v=document.createElement("div");v.className="qr-ecran";v.style.zIndex=1000;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
+  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="qr-c"><span class="eyebrow">${kdNomK(d.kurel)} · ${esc(d.t||"")}</span><div class="qr-svg">${q.createSvgTag({cellSize:8,margin:2,scalable:true})}</div><div class="kd-code">${KD.code}</div><small>maraxibdigital.com › Kourel en direct</small></div>`;
+  document.body.appendChild(v);v.querySelector(".zv-x").onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove();};}catch(e){toast("QR indisponible");}}
+async function kdTerminer(b){if(Date.now()-KD.arme>3500){KD.arme=Date.now();b.classList.add("arme");toast("Touchez encore pour terminer");setTimeout(()=>b&&b.classList.remove("arme"),3500);return;}
+ KD.arme=0;await kdCompte();const d=KD.d,fin=new Date().toISOString();
+ try{await fsMaj(`/kdirect/${KD.code}`,{etat:"fini",fin,nb:KD.nb||0,maj:fin});KD.d=Object.assign({},d,{etat:"fini",fin});KD.chef=false;kdTouches(false);clearInterval(KD.nbT);
+  kdFin(`Séance terminée · ${kdDuree(d.debut,fin)} · ${KD.nb||0} ${ (KD.nb||0)>1?"tablettes":"tablette"}`,false,true);}catch(e){toast(msgFs(e.message));}}
+function kdFin(msg,inconnu,bilan){const sc=$("#kdSc");if(!sc)return;let f=$("#kdFin");if(!f){f=document.createElement("div");f.id="kdFin";f.className="kd-fin";sc.appendChild(f);}
+ f.innerHTML=`<div><span class="pic">${ico(inconnu?"cadenas":"check",26)}</span><b>${esc(msg)}</b>${inconnu?`<p class="muted" style="margin:0">Vérifiez le code auprès du responsable.</p>`:""}
+  <div class="row" style="justify-content:center;gap:10px"><a class="btn btn-or" href="#kourel">Kourel en direct</a>${bilan?`<a class="btn btn-ligne" href="#kourel-bilan">Bilan</a>`:""}</div></div>`;
+ if(KD.stop){KD.stop();KD.stop=null;}}
+async function kdEveil(){try{if("wakeLock" in navigator&&!document.hidden&&$("#kd"))KD.wl=await navigator.wakeLock.request("screen");}catch(e){}}
+function kdPlein(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock("landscape").catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}
+function kdQuitte(){if(KD.stop){KD.stop();KD.stop=null;}clearInterval(KD.nbT);clearTimeout(KD.t);kdTouches(false);if(KD.wl){KD.wl.release().catch(()=>{});KD.wl=null;}KD.code="";}
+addEventListener("hashchange",()=>{if(!/^#kourel-[A-Z0-9]{6}$/.test(location.hash)&&KD.code){kdQuitte();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}});
+addEventListener("resize",()=>{if($("#kd")){kdTaille();kdMontre(0);}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#kd"))kdEveil();});
+/* ---------- Bilan des séances ---------- */
+PAGES["kourel-bilan"]=()=>{if(!kdChef())return PAGES.kourel();KD.biL=null;setTimeout(kdBilan,0);
+ return `${entete("t-mos","Kourel en direct","Bilan","","","#kourel")}<div class="wrap stack kd-hub" style="gap:14px" id="kdBi"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
+async function kdBilan(per){const z=$("#kdBi");if(!z)return;KD.per=per||KD.per||"mois";
+ try{await tokFb();const T=KD.biL||(KD.biL=(await fsList("kdirect")).filter(d=>d.etat==="fini").sort((a,b)=>String(b.debut).localeCompare(String(a.debut))));
+  const m=isoJ().slice(0,7),L=KD.per==="mois"?T.filter(d=>String(d.debut).slice(0,7)===m):KD.per==="k1"?T.filter(d=>d.kurel==="kurel-1"):KD.per==="k2"?T.filter(d=>d.kurel==="kurel-2"):T;
+  const nb=L.reduce((s,d)=>s+(d.nb||0),0),moy=L.length?Math.round(nb/L.length):0,pg=L.reduce((s,d)=>s+(d.tours||0),0);
+  const X={};L.forEach(d=>[...new Set(d.xs||[d.t])].forEach(t=>X[t]=(X[t]||0)+1));const top=Object.entries(X).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top.length?top[0][1]:1;
+  const G=L.slice(0,10).reverse(),gm=Math.max(1,...G.map(d=>d.nb||0));
+  z.innerHTML=`<div class="kd-ks">${[["mois","Ce mois"],["tout","Tout"],["k1","Kurel 1"],["k2","Kurel 2"]].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${KD.per===k}" onclick="kdBilan('${k}')">${t}</button>`).join("")}</div>
+  <div class="kd-stats"><div class="kd-stat"><b>${L.length}</b><small>séances</small></div><div class="kd-stat"><b>${moy}</b><small>tablettes / séance</small></div><div class="kd-stat"><b>${pg}</b><small>pages tournées</small></div></div>
+  ${G.length?`<div class="card stack" style="gap:4px"><span class="eyebrow">Tablettes par séance</span><div class="kd-graf">${G.map(d=>`<div><em>${d.nb||0}</em><i style="height:${Math.round((d.nb||0)/gm*100)}%"></i><small>${fmtJ(String(d.debut).slice(0,10)).replace(/^\S+ /,"")}</small></div>`).join("")}</div></div>`:""}
+  ${top.length?`<div class="card stack" style="gap:10px"><span class="eyebrow">Xassidas les plus répétées</span><div class="kd-top">${top.map(([t,n])=>`<div><span>${esc(t)}</span><i style="width:${Math.max(8,Math.round(n/mx*100))}%"></i><b>${n}</b></div>`).join("")}</div></div>`:""}
+  <div class="card stack" style="gap:6px"><span class="eyebrow">Séances</span><div class="fine">${L.map(d=>`<div class="ligne bu-l"><span class="mid"><b>${esc([...new Set(d.xs||[d.t])].join(" · "))}</b><small>${fmtJ(String(d.debut).slice(0,10))} · ${kdNomK(d.kurel)} · ${kdDuree(d.debut,d.fin||d.maj)} · ${esc(d.parN||"")}</small></span><small class="bu-ok" data-kdp="${String(d.debut).slice(0,10)}">${d.nb||0} ${ico("compte",13)}</small></div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucune séance.</p>`}</div></div>`;
+  if(dr("presences"))kdPres(L);}
+ catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
+/* Présences du dahira (QR d'entrée) le même jour, quand on a le droit de les voir */
+async function kdPres(L){const D=[...new Set(L.map(d=>String(d.debut).slice(0,10)))].slice(0,12);
+ for(const j of D){try{const P=await fsList(`seances/${j}/presents`);document.querySelectorAll(`[data-kdp="${j}"]`).forEach(e=>{if(!e.dataset.ok){e.dataset.ok=1;e.insertAdjacentHTML("beforeend",` · ${P.length} présents`);}});}catch(e){}}}
 function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
@@ -7701,6 +7911,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^xassida-[a-z0-9-]+$/.test(h)){const m=h.match(/^xassida-([a-z0-9-]+?)(?:-p(\d+))?$/);html=pageXassida(m[1],+(m[2]||1));page="xassidas";}
   else if(/^rep-(kurel-1|kurel-2|x|moi)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x|moi)-(\d+)$/);html=pageRep(m[1],+m[2]);page=m[1]==="x"?"les-xassidas":m[1]==="moi"?"accueil":"dahira";}
   else if(/^presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+$/.test(h)){html=pagePresence(h);page="dahira";}
+  else if(/^kourel-[A-Z0-9]{6}$/.test(h)){html=pageKD(h.slice(7));page="dahira";}
   else if(h==="laylatoul-qadr"){html=PAGES["laylatoul-qadr"]();page="dahira";}
   else if(/^nafila-jour-[0-6]$/.test(h)){html=pageNafSem(+h.split("-")[2]);page="les-xassidas";}
   else if(/^nafila-\d+$/.test(h)){html=pageNafila(+h.split("-")[1]);page="les-xassidas";}
