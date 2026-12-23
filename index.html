@@ -2626,6 +2626,23 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .zk .zc-bas strong{font-size:1.2rem;font-weight:700}
 .zk .zc-bas small{font-size:.86rem;color:var(--doux)}
 .zk .zc-fl{background:none;border-color:rgba(255,255,255,.2);color:rgba(245,248,246,.85)}
+/* Bannière défilante des Xassidas */
+.xb{margin:0 -16px 18px}
+.xb-row{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 4px;scroll-padding:0 16px;scrollbar-width:none}
+.xb-row::-webkit-scrollbar{display:none}
+.xb-s{position:relative;display:block;min-height:210px;border-radius:22px;overflow:hidden;scroll-snap-align:center;text-decoration:none;color:#fff;border:1px solid rgba(236,196,98,.3);box-shadow:0 12px 26px rgba(0,0,0,.3);background:#0A2E2B}
+.xb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.7) brightness(.8);transform:scale(1.05);transition:transform 6s ease}
+.xb-s:hover .xb-bg{transform:scale(1.12)}
+.xb-uni{background:radial-gradient(120% 90% at 80% 10%,rgba(236,196,98,.22),transparent 60%),url(assets/fonds/mandala_or.webp) right -40px top -40px/200px no-repeat,linear-gradient(150deg,#14504A,#06231F);filter:none}
+.xb-om{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,25,24,.35),rgba(3,25,24,.88) 70%)}
+.xb-tx{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:210px;padding:16px 18px 16px}
+.xb-ar{font:400 1.15rem/1.7 "Scheherazade New","Amiri Quran","Amiri",serif;color:#F3D27A;text-align:right}
+.xb-tx b{font:600 .98rem/1.4 var(--f-ui);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.xb-tx small{font-size:.72rem;letter-spacing:.04em;color:rgba(255,255,255,.75)}
+.xb-pts{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.xb-pts i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
+.xb-pts i.on{width:20px;background:#F3D27A}
+@media (min-width:760px){.xb{margin:0 0 18px}.xb-row{grid-auto-columns:48%;padding:2px 0 4px}}
 /* Zikrs recommandés vivants : une couleur et un dessin par moment, aperçu de l'arabe, apparition douce */
 .zv{position:relative;display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;min-height:128px;padding:16px 14px 16px 18px;border-radius:24px;overflow:hidden;text-decoration:none;color:#F5F8F6;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,var(--zv1),var(--zv2));box-shadow:0 10px 24px rgba(0,0,0,.22);animation:zvIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms);transition:transform .15s}
 .zv:active{transform:scale(.98)}
@@ -4866,9 +4883,17 @@ const carteRepLibre=()=>`<a class="rep-libre rep-grand" href="#rep-choix"><span 
 const corpsEcouterX=()=>`<div class="choix-kaggu">
   ${porte("#ecouter-rajas","assets/kaggu/xassidas.jpg","xassidas","Rajas","Les xassidas en rajas")}
  </div>`;
+/* Bannière des Xassidas : ce que Serigne Touba dit de ses xassidas, vers repris tels quels des textes de l'appli (assets/xassidas) */
+const XB=[{"x": 33, "v": 1, "t": "Hajat Qasa Idi", "a": ["هَاجَتْ قَصَآئِدِى قُلُوبُ الْحَمَلَهْ", "لِلْعَرْشِ وَهْىَ بُشَرٌ لِّلْكَمَلَهْ"], "fr": "Mes poèmes ont ému les cœurs des porteurs du Trône, et ils sont des bonnes nouvelles pour les parfaits.", "im": "hajat_qasaidi/p01"}, {"x": 33, "v": 2, "t": "Hajat Qasa Idi", "a": ["إِذَا كَتَبْتُ اهْتَزُّ عُرْشُ الْمَلِكِ", "وَاهْتَزَّ بِالتَّسْبِيحِ كُلُّ مَلَكِ"], "fr": "Quand j'écris, vibre le Trône du Roi, et vibre de glorification tout ange.", "im": null}, {"x": 33, "v": 30, "t": "Hajat Qasa Idi", "a": ["قَصَآئِدِى مِنْ مُّعْجِزَاتِ الْمُنْتَقَى", "صَلَّى عَلَيْهِ مَنْ هَدَاهُ وَانْتَقَى"], "fr": "Mes poèmes sont parmi les miracles de l'Élu : que le bénisse Celui qui l'a guidé et élu.", "im": null}, {"x": 53, "v": 41, "t": "Jalibatul Maraghibi 10", "a": ["وَاجْلُبْ لِمَنْ يَّقْرَأُهُ خَيْرَ مُرَادْ", "وَاسْلُكْهُ يَارَبَّ الْوَرَى خَيْرَ مَرَادْ"], "fr": "Et attire pour qui le lit le meilleur objet du désir, et fais-lui parcourir, ô Seigneur des créatures, le meilleur des pâturages.", "im": "jalibatoul_marahib/p01"}, {"x": 142, "v": 41, "t": "Nuuru Daarayni 30", "a": ["وَجَادَ لِى بِكَوْنِ ذَا النَّظْمِ شِفَآ", "لِىَ وَلِلْأُمَّةِ حَيْثُ كُشِفَا"], "fr": "Et Il m'a octroyé que ce poème soit guérison pour moi et pour la communauté, partout où il est dévoilé.", "im": null}, {"x": 159, "v": 3, "t": "Sana Ilaahi", "a": ["قَصِيدَتِى فَاقَتْ قَصَآءِدَ الْكِرَامْ", "وَلِى تَقُودُ أَبَدًا خَيْرَ الْمَرَامْ"], "fr": "Mon poème a surpassé les poèmes des nobles, et à jamais il conduit vers moi le plus excellent des vœux.", "im": null}, {"x": 170, "v": 5, "t": "Tuhfatu Mutadarihin", "a": ["وَاقْبَلْ بِهِ نَظْمِىَ هَذَا يَاكَرِيمْ", "وَهَبْ لِمَنْ بِهِ يُنَاجِى مَا يَرُومْ"], "fr": "Ô Toi le Généreux, accepte par lui mon poème que voici et accorde à quiconque Te murmure par lui tout ce qu'il désire.", "im": "tuhfatul_mutadarihina/p01"}, {"x": 173, "v": 44, "t": "Wa Kaana Haqqan 3", "a": ["أَسْأَلُهُ كَوْنَ تِهِ الْقَصِيدَهْ", "خَارِقَةً لِّعَادَةٍ مُّفِيدَهْ"], "fr": "Je Lui demande que ce poème soit un prodige qui rompt l'ordinaire (khāriqa), fécond en bienfaits.", "im": null}];
+const banXas=()=>`<div class="xb" aria-label="Serigne Touba et ses xassidas"><div class="xb-row" id="xbR">${XB.map((q,i)=>`<a class="xb-s" href="#xassida-${q.x}" style="--i:${i}">${q.im?`<img class="xb-bg" src="assets/xassidas_pdf/${q.im}.webp" alt="" loading="lazy">`:`<span class="xb-bg xb-uni"></span>`}<span class="xb-om"></span><span class="xb-tx"><span class="xb-ar" lang="ar" dir="rtl">${q.a.map(esc).join("<br>")}</span><b>« ${esc(q.fr)} »</b><small>Serigne Touba · ${esc(q.t)} · vers ${q.v}</small></span></a>`).join("")}</div><div class="xb-pts">${XB.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div></div>`;
+let XBT=0;function xbInit(){clearInterval(XBT);const r=document.getElementById("xbR");if(!r)return;const P=[...r.parentNode.querySelectorAll(".xb-pts i")];let tch=0;
+ const cur=()=>Math.round(r.scrollLeft/(r.firstElementChild.offsetWidth+12));
+ r.addEventListener("scroll",()=>{const k=Math.abs(cur())%XB.length;P.forEach((p,j)=>p.classList.toggle("on",j===k));},{passive:true});
+ r.addEventListener("touchstart",()=>{tch=Date.now();},{passive:true});
+ XBT=setInterval(()=>{if(!document.body.contains(r)){clearInterval(XBT);return;}if(Date.now()-tch<8000||document.hidden)return;const k=(cur()+1)%XB.length;r.scrollTo({left:k*(r.firstElementChild.offsetWidth+12),behavior:"smooth"});},5500);}
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drous"],["ecouter","Écouter"],["rep","Répétition"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap">${titreMod("Xassidas")}${ongletsMod(T,ongletX,"vaX")}</div></section>
-  <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></a><div style="margin-top:12px">${carteRepLibre()}</div>`:`<span class="ban-ill"><img src="assets/modules/xassidas.svg" alt="" width="800" height="440"></span><div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
+  <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre"><img src="assets/accueil/rep_libre.svg" alt="" width="800" height="440"></a><div style="margin-top:12px">${carteRepLibre()}</div>`:`${(setTimeout(xbInit,60),banXas())}<div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
 const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `${repEcoute(true)}<div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p>`;};
