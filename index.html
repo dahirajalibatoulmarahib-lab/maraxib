@@ -8013,13 +8013,13 @@ async function kdOuverts(){if(COMPTE){try{await tokFb();return await fsQuery("kd
  const j=await fsReq("POST",":runQuery",{structuredQuery:{from:[{collectionId:"kdirect"}],where:{compositeFilter:{op:"AND",filters:[{fieldFilter:{field:{fieldPath:"ty"},op:"EQUAL",value:fsV("pres")}},{fieldFilter:{field:{fieldPath:"etat"},op:"EQUAL",value:fsV("ouvert")}}]}}}},true);
  return (j||[]).filter(x=>x.document).map(x=>fsDec(x.document));}
 async function kdEnCours(){const z=$("#kdCours");if(!z)return;
- try{const L=(await kdOuverts()).filter(d=>Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));const y=$("#kdCours");if(!y)return;
-  y.innerHTML=L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">En cours</span>${L.map(d=>`<a class="kd-nav kd-en" href="#kourel-${d.id}" onclick="kdPleinAuto()"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomT(d.ty)} · ${kdNomK(d.kurel)}${d.parN?" · "+esc(d.parN):""}</small></span>${chev()}</a>`).join("")}</div>`:"";}catch(e){}}
+ try{const L=(await kdOuverts()).filter(d=>d.par&&Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));const y=$("#kdCours");if(!y)return;
+  y.innerHTML=L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">En cours</span>${L.map(d=>`<a class="kd-nav kd-en" href="#kourel-${d.id}" onclick="kdPleinAuto()"><span class="kd-pt"></span><span class="mid"><b>${esc(kdTitre(d.dir)||d.t)}</b><small>${kdNomT(d.ty)} · ${kdNomK(d.kurel)}${d.parN?" · "+esc(d.parN):""}</small></span>${chev()}</a>`).join("")}</div>`:"";}catch(e){}}
 /* Accueil : une prestation en direct s'affiche pour tout le monde dans « À ne pas manquer » */
-async function kdAccueil(){const z=$("#kdAcc");if(!z)return;try{const L=(await kdOuverts()).filter(d=>d.ty==="pres"&&Date.now()-Date.parse(d.maj||d.debut)<6*3600e3);const y=$("#kdAcc");if(!y)return;
- y.innerHTML=L.map(d=>`<a class="kd-nav kd-en kd-acc" href="#kourel-${d.id}" onclick="kdPleinAuto()"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>Prestation en direct · ${kdNomK(d.kurel)}</small></span>${chev()}</a>`).join("");}catch(e){}}
+async function kdAccueil(){const z=$("#kdAcc");if(!z)return;try{const L=(await kdOuverts()).filter(d=>d.ty==="pres"&&d.par&&Date.now()-Date.parse(d.maj||d.debut)<6*3600e3);const y=$("#kdAcc");if(!y)return;
+ y.innerHTML=L.map(d=>`<a class="kd-nav kd-en kd-acc" href="#kourel-${d.id}" onclick="kdPleinAuto()"><span class="kd-pt"></span><span class="mid"><b>${esc(kdTitre(d.dir)||d.t)}</b><small>Prestation en direct · ${kdNomK(d.kurel)}</small></span>${chev()}</a>`).join("");}catch(e){}}
 function kdRejoindre(c){c=String(c||"").toUpperCase().trim();if(!/^[A-Z0-9]{6}$/.test(c)){toast("Code à 6 caractères");return;}location.hash="kourel-"+c;}
-async function kdDemarrer(dir){if(!dir||KD.occupe)return;let t="",n=0;const tid=kdTxtId(dir);
+async function kdDemarrer(dir){if(!dir||KD.occupe)return;if(KD.ty==="pres"&&!COMPTE){toast("Connecte-toi avec ton compte membre pour lancer une prestation");location.hash="compte";return;}let t="",n=0;const tid=kdTxtId(dir);
  if(tid){const x=KHASSAIDES.find(y=>y.id===tid);if(!x)return;t=x.t;n=Math.max(1,Math.ceil(x.nb/KD_BP));}
  else{const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir);if(!p)return;t=p.t;n=p.pages.n;}
  KD.occupe=1;const dbl=innerWidth>innerHeight&&innerWidth>=600,now=new Date().toISOString(),nom=(($("#kdNom")||{}).value||kdNomLu()).trim().slice(0,60);
