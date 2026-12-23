@@ -10,7 +10,7 @@
    - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
      puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
 import { etatYoutube } from "./youtube.js";
-import { lireSon, etatCopie, copieSuivante, copieUne } from "./r2.js";
+import { lireSon, lireKurel, etatCopie, copieSuivante, copieUne } from "./r2.js";
 const SITE = "https://maraxibdigital.com/";
 const ORIGINES = ["https://maraxibdigital.com", "https://www.maraxibdigital.com", "https://dahirajalibatoulmarahib-lab.github.io"];
 const SERVICES_PUSH = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^push\.services\.mozilla\.com$/, /\.notify\.windows\.com$/];
@@ -239,6 +239,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req, true), "access-control-allow-headers": "range, content-type" } });
     try {
       if (chemin.startsWith("/son/") && (req.method === "GET" || req.method === "HEAD")) return await lireSon(req, env, chemin);
+      if (chemin.startsWith("/kurel-son/") && (req.method === "GET" || req.method === "HEAD")) return await lireKurel(req, env, chemin, url);
       if (chemin === "/son-etat" && req.method === "GET") return json(req, await etatCopie(env), 200, true);
       if (chemin === "/son-copie" && req.method === "GET") return json(req, await copieUne(env, url.searchParams.get("k") || ""), 200, true);
       if (chemin === "/yt" && req.method === "GET") {

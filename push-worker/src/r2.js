@@ -7,7 +7,8 @@
    Clés : khutbas-rafahi/<id Drive>.<ext> (khutbas de Serigne Ahmadou Rafahi, source Drive)
           podcast/<fichier>.mp3            (anciens assets/podcast du site)
           videos/<chemin>.mp4              (anciennes vidéos de assets/)
-          telegram/<auteur>/<son>.mp3      (drouss, raajas, wolofal des chaînes Telegram ; source : branche sons-telegram du dépôt) */
+          telegram/<auteur>/<son>.mp3      (drouss, raajas, wolofal des chaînes Telegram ; source : branche sons-telegram du dépôt)
+          kurel/<kurel>/<son>.mp3          (sons des kurels, RÉSERVÉS aux membres : jamais lus par /son, seulement par /kurel-son avec un compte autorisé) */
 import { KHUTBAS_RAF } from "./khutbas.js";
 import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
 import { SONS_TELEGRAM, RETIRES } from "./telegram.js";
@@ -18,7 +19,10 @@ const PAR_MINUTE = 5; // par passage (toutes les 2 minutes)
 const BRANCHE_TG = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/sons-telegram/";
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 /* Liste complète : { k: clé R2, src: adresse d'origine } */
+/* Sons des kurels : réservés aux membres du kurel (même règle que la Répétition dans Firebase). */
+export const SONS_KUREL = ["kurel-1/matlabou_chifai.mp3", "kurel-2/jalibatoul_marahib.mp3"];
 const TOUS = [
+  ...SONS_KUREL.map((f) => ({ k: "kurel/" + f, src: SITE + "assets/kurel/" + f })),
   ...SONS_SITE.map((f) => ({ k: "podcast/" + f, src: SITE + "assets/podcast/" + f })),
   ...VIDEOS_SITE.map((f) => ({ k: "videos/" + f, src: SITE + "assets/" + f })),
   ...KHUTBAS_RAF.map(([id, ext]) => ({ k: `khutbas-rafahi/${id}.${ext}`, src: drive(id) })),
@@ -27,13 +31,15 @@ const TOUS = [
 const SOURCE = new Map(TOUS.map((x) => [x.k, x.src]));
 const typeDe = (k) => TYPES[k.split(".").pop()] || "audio/mpeg";
 
-export async function lireSon(req, env, chemin) {
+export async function lireSon(req, env, chemin, autorise = false) {
   const k = decodeURIComponent(chemin.slice("/son/".length));
-  const base = { "access-control-allow-origin": "*", "accept-ranges": "bytes", "cache-control": "public, max-age=604800" };
+  const prive = k.startsWith("kurel/");
+  const base = { "access-control-allow-origin": "*", "accept-ranges": "bytes", "cache-control": prive ? "private, max-age=3600" : "public, max-age=604800" };
+  if (prive && !autorise) return new Response("réservé aux membres", { status: 403, headers: base });
   const src = SOURCE.get(k);
   if (!src) return new Response("introuvable", { status: 404, headers: base });
   const o = env.R2 ? await env.R2.get(k, { range: req.headers, onlyIf: req.headers }) : null;
-  if (!o) return Response.redirect(src, 302);
+  if (!o) return prive ? new Response("pas encore copié", { status: 404, headers: base }) : Response.redirect(src, 302);
   const h = new Headers(base);
   o.writeHttpMetadata(h);
   h.set("etag", o.httpEtag);
@@ -53,7 +59,7 @@ export async function lireSon(req, env, chemin) {
 
 async function dejaCopies(env) {
   const faits = new Set();
-  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/"]) {
+  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/", "kurel/"]) {
     let curseur;
     do {
       const l = await env.R2.list({ prefix, cursor: curseur, limit: 1000 });
@@ -69,7 +75,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
@@ -111,3 +117,28 @@ export async function copieSuivante(env, quand) {
 
 /* Liste des clés (pour la copie depuis le déploiement) */
 export const CLES = () => TOUS.map((x) => x.k);
+
+/* GET /kurel-son/<kurel>/<son>?t=<jeton Firebase> : son d'un kurel, seulement pour qui a le droit de voir la Répétition de ce kurel.
+   Le droit est vérifié par Firebase lui-même : on lit la liste des répétitions du kurel avec le jeton du membre (règle voitKurel). */
+const FS = "https://firestore.googleapis.com/v1/projects/jalibatoul-marahib/databases/(default)/documents/";
+const DEJA_VU = new Map(); // empreinte du jeton + kurel -> heure limite
+async function autoriseKurel(jeton, kurel) {
+  if (!jeton || !/^kurel-[12]$/.test(kurel)) return false;
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(jeton + "|" + kurel)));
+  const cle = [...d.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const lim = DEJA_VU.get(cle);
+  if (lim && lim > Date.now()) return true;
+  const r = await fetch(FS + "kurels/" + kurel + "/reps?pageSize=1", { headers: { authorization: "Bearer " + jeton } });
+  if (r.status !== 200) return false;
+  if (DEJA_VU.size > 500) DEJA_VU.clear();
+  DEJA_VU.set(cle, Date.now() + 10 * 60e3);
+  return true;
+}
+export async function lireKurel(req, env, chemin, url) {
+  const rest = decodeURIComponent(chemin.slice("/kurel-son/".length));
+  const kurel = rest.split("/")[0];
+  const h = req.headers.get("authorization") || "";
+  const jeton = url.searchParams.get("t") || (h.startsWith("Bearer ") ? h.slice(7) : "");
+  if (!(await autoriseKurel(jeton, kurel))) return new Response("réservé aux membres du kurel", { status: 401, headers: { "access-control-allow-origin": "*", "cache-control": "no-store" } });
+  return lireSon(req, env, "/son/kurel/" + rest, true);
+}

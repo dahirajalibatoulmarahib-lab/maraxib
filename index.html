@@ -4803,7 +4803,7 @@ function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-x
 /* Lecteur simple (18/12) : pour écouter une xassida avec son PDF, sans les outils de répétition.
    Titre, temps, barre, précédent / lecture / stop / suivant. La barre du haut se glisse pour le réduire.
    Le lecteur de répétition (A, B, Key, vitesse…) reste dans Répétition libre et dans la répétition des kurels. */
-const lecteurSimple=o=>`<div class="rp rp2 rp-simple${RPR.mini?" reduit":""}" id="rp"><audio id="lsA" src="${o.son}" preload="metadata"></audio>
+const lecteurSimple=o=>`<div class="rp rp2 rp-simple${RPR.mini?" reduit":""}" id="rp"><audio id="lsA" data-ks="${o.son||""}" src="${sonSrc(o.son)}" preload="metadata"></audio>
  <button type="button" class="rp2-poig" id="rpPoig" aria-label="Glisser vers le bas pour réduire le lecteur, vers le haut pour l'agrandir"><i></i></button>
  <div class="rp2-ecran"><b>${esc(o.t)}</b>${o.voix?`<small>${esc(o.voix)}</small>`:""}</div>
  <div class="rp2-l1"><button type="button" class="rp2-tps" onclick="RPR.reste=!RPR.reste;rpSave();LS.maj&&LS.maj()" aria-label="Temps écoulé ou restant"><span id="lsT">0:00</span> / <span id="lsD">0:00</span></button></div>
@@ -5118,7 +5118,7 @@ const XAS_PDF=[
  {t:"Allahou",pages:{dir:"assets/xassidas_pdf/allahou",n:1},pdf:"assets/xassidas_pdf/allahou.pdf"},
  {t:"Asiru",pages:{dir:"assets/xassidas_pdf/asiru",n:12},pdf:"assets/xassidas_pdf/asiru.pdf",xas:"asiru"},
  {t:"Barakatul Lezii",pages:{dir:"assets/xassidas_pdf/barakatul_lezii",n:5},pdf:"assets/xassidas_pdf/barakatul_lezii.pdf",xas:"barakatu"},
- {t:"Jalibatoul Marahib",pages:{dir:"assets/xassidas_pdf/jalibatoul_marahib",n:96},pdf:"assets/xassidas_pdf/jalibatoul_marahib.pdf",son:"assets/kurel/kurel-2/jalibatoul_marahib.mp3",xas:"jalibatul-maraghibi"},
+ {t:"Jalibatoul Marahib",pages:{dir:"assets/xassidas_pdf/jalibatoul_marahib",n:96},pdf:"assets/xassidas_pdf/jalibatoul_marahib.pdf",son:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/kurel-son/kurel-2/jalibatoul_marahib.mp3",xas:"jalibatul-maraghibi"},
  {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi",n:12},pdf:"assets/xassidas_pdf/sindidi.pdf",xas:"sindidi"},
  {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi_2",n:12},pdf:"assets/xassidas_pdf/sindidi_2.pdf",xas:"sindidi"},
  {t:"Bismil Ilaahil Lazi",pages:{dir:"assets/xassidas_pdf/bismil_ilaahil_lazi",n:2},pdf:"assets/xassidas_pdf/bismil_ilaahil_lazi.pdf",xas:"bismil-ilaahil-lazi"},
@@ -5424,7 +5424,7 @@ const vitTxt=v=>"x"+v.toFixed(2).replace(".",",");
 const keyTxt=k=>"Key "+(k>=0?"+":"")+k;
 const tpsF=t=>isFinite(t)&&t>=0?tps(t)+"."+Math.floor((t%1)*10):"—";
 function lecteurRep(o,src,i){const nom=String(o.t||"son").replace(/[^\w\- ]+/g," ").trim()||"son";
- return `<div class="rp rp2${RPR.mini?" reduit":""}" id="rp"><audio id="rpA" src="${o.son}" preload="metadata"></audio>
+ return `<div class="rp rp2${RPR.mini?" reduit":""}" id="rp"><audio id="rpA" data-ks="${o.son||""}" src="${sonSrc(o.son)}" preload="metadata"></audio>
  <button type="button" class="rp2-poig" id="rpPoig" aria-label="Glisser vers le bas pour réduire le lecteur, vers le haut pour l'agrandir"><i></i></button>
  <div class="rp2-outils">
   <label class="rp2-o" aria-label="Ouvrir un son du téléphone">${rpi("dossier")}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.amr" hidden onchange="moiFichier(this,'son')"></label>
@@ -5587,9 +5587,9 @@ function menuRep(){const ligne=(f,i,t,s)=>`<button type="button" class="es-ligne
    La xassida « en répétition » est la dernière dont la date de début est passée ; les précédentes sont « répétées ». */
 const KUREL_PROG={
  "kurel-1":{annee:"2026 – 2027",items:[
-  {t:"Matlabou Chifai",du:"2026-10-10",son:"assets/kurel/kurel-1/matlabou_chifai.mp3",pages:{dir:"assets/kurel/kurel-1/matlabou_chifai",n:12},xas:"matlabushiffa"}]},
+  {t:"Matlabou Chifai",du:"2026-10-10",son:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/kurel-son/kurel-1/matlabou_chifai.mp3",pages:{dir:"assets/kurel/kurel-1/matlabou_chifai",n:12},xas:"matlabushiffa"}]},
  "kurel-2":{annee:"2026 – 2027",items:[
-  {t:"Jalibatoul Marahib · partie 1",du:"2026-12-10",son:"assets/kurel/kurel-2/jalibatoul_marahib.mp3",pages:{dir:"assets/kurel/kurel-2/jalibatoul_p1",n:7},xas:"jalibatul-maraghibi-p1",voix:"Serigne Moustapha Gningue"}]}};
+  {t:"Jalibatoul Marahib · partie 1",du:"2026-12-10",son:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/kurel-son/kurel-2/jalibatoul_marahib.mp3",pages:{dir:"assets/kurel/kurel-2/jalibatoul_p1",n:7},xas:"jalibatul-maraghibi-p1",voix:"Serigne Moustapha Gningue"}]}};
 if(!SONS_XAS_ON){XAS_PDF.forEach(p=>delete p.son);Object.values(KUREL_PROG).forEach(P=>P.items.forEach(x=>delete x.son));}
 /* Répétitions envoyées depuis l'Espace bureau : fiche dans kurels/{k}/reps/{id}, son et PDF découpés en morceaux (fs/…, fp/…) */
 const REPS={"kurel-1":[],"kurel-2":[]},DYN={son:{},pdf:{}},DYN_EN={};let REPS_T=0;
@@ -6326,6 +6326,10 @@ function pageMouridisme(c){const C=CHAP_M.find(x=>x[0]===c);
    chaque membre ne voit que ses propres données ; le bureau voit ce que sa fonction lui permet. */
 const FS="https://firestore.googleapis.com/v1/projects/jalibatoul-marahib/databases/(default)/documents";
 let TOKF={t:"",x:0};
+/* Sons des kurels : réservés aux membres. Le service les donne seulement avec le jeton du compte (vérifié par Firebase). */
+const sonSrc=s=>{if(!/\/kurel-son\//.test(s||""))return s;const ok=TOKF.t&&Date.now()<TOKF.x;
+ if(!ok&&typeof COMPTE!=="undefined"&&COMPTE)tokFb().then(()=>["#rpA","#lsA"].forEach(q=>{const a=document.querySelector(q);if(a&&a.dataset.ks===s)a.src=sonSrc(s);})).catch(()=>{});
+ return ok?s+"?t="+encodeURIComponent(TOKF.t):s;};
 async function tokFb(){if(!COMPTE||!COMPTE.rt)throw new Error("NON_CONNECTE");if(TOKF.t&&Date.now()<TOKF.x)return TOKF.t;
  const j=await fbAppel("https://securetoken.googleapis.com/v1/token?key="+FB_CLE,{grant_type:"refresh_token",refresh_token:COMPTE.rt},true);
  TOKF={t:j.id_token,x:Date.now()+50*60e3};
