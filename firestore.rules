@@ -430,10 +430,13 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
-    // Titres des sons des podcasts renommés par l'administrateur : tout le monde les lit, seul l'administrateur écrit.
+    // Titres des sons des podcasts : tout le monde les lit. Seul l'administrateur qui les a enregistrés la première fois peut les changer (son compte est gardé dans « par »).
     match /titresSons/{id} {
       allow read: if true;
-      allow write: if admin() && id == 'telegram' && request.resource.data.keys().hasOnly(['l', 'le', 'par'])
+      allow create: if admin() && id == 'telegram' && request.resource.data.keys().hasOnly(['l', 'le', 'par'])
+        && request.resource.data.l is list && request.resource.data.l.size() <= 400 && request.resource.data.par == request.auth.uid;
+      allow update: if admin() && id == 'telegram' && resource.data.par == request.auth.uid
+        && request.resource.data.keys().hasOnly(['l', 'le', 'par'])
         && request.resource.data.l is list && request.resource.data.l.size() <= 400 && request.resource.data.par == request.auth.uid;
     }
 
