@@ -1142,6 +1142,7 @@ input[type=time]{color-scheme:dark}
 .it-e{display:flex;gap:14px;align-items:center;position:relative}.it-e i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(199,172,115,.18)}
 .it-e.or i{background:#D0B987;width:20px;height:20px}
 .it-e span{display:flex;flex-direction:column;min-width:0}.it-e small{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}.it-e b{font-size:.98rem}
+.it-dh{display:flex;align-items:center;gap:12px}.it-dh img{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;border:2px solid var(--or);flex:none}.it-dh b{font-size:.95rem;line-height:1.25}
 .it-f{font-style:normal;font-size:.8rem;color:var(--doux);margin-top:2px}
 .it-ph{flex:none;width:74px;height:59px;border-radius:12px;object-fit:cover;border:2px solid rgba(199,172,115,.7)}
 .it-ch{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(199,172,115,.5);font-size:.85rem}
@@ -4004,13 +4005,14 @@ function carteItin(){const I=ITIN;
 PAGES["ziar-itineraire"]=()=>{const I=ITIN;
  return `${entete("t-mos","Grande Ziar 2026","L'itinéraire","")}
  <div class="wrap stack" style="gap:16px">
+  <div class="it-dh"><img src="assets/logo_dahira.png" alt="" width="44" height="44"><b>Dahira Jalibatoul Marahib Touba Pikine</b></div>
   <div class="it-carte">${carteItin()}</div>
   <div class="it-et">${I.etapes.map(([k,v,f],i)=>`<div class="it-e${i===0||i===1||i===4?" or":""}"><i></i>${i===4?`<img class="it-ph" src="assets/ziar/mosquee_touba.webp" alt="La Grande Mosquée de Touba" loading="lazy">`:""}<span><small>${k}</small><b>${esc(v)}</b>${f?`<em class="it-f">${esc(f)}</em>`:""}</span></div>`).join("")}</div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
  </div>${pied()}`;};
-function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=5" poster="assets/ziar/itineraire_bus.jpg?v=5" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
- `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4?v=5','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
+function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=6" poster="assets/ziar/itineraire_bus.jpg?v=6" controls playsinline autoplay muted loop style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
+ `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4?v=6','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
 function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
  return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Départ · "+ZIAR.departTxt:"C'est aujourd'hui"}</small></span></a>
   <a class="zc-it" href="#ziar-itineraire" aria-label="Itinéraire de la Grande Ziar">${ico("lieu",15)}<span>Itinéraire</span></a></div>`;}
