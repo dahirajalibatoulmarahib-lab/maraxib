@@ -7829,13 +7829,13 @@ async function kdDemarrer(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===di
   KD.occupe=0;if(ok)location.hash="kourel-"+c;}
  catch(e){KD.occupe=0;toast(msgFs(e.message));}}
 /* ---------- Écran de la séance ---------- */
-function pageKD(code){kdQuitte();KD.code=code;KD.d=null;KD.chef=false;
- setTimeout(()=>kdOuvre(code),0);
+function pageKD(code){kdQuitte();KD.code=code;KD.d=null;KD.chef=false;const tk=KD.tk=(KD.tk||0)+1;
+ setTimeout(()=>kdOuvre(code,tk),0);
  return `<div class="kd" id="kd" role="region" aria-label="Kourel en direct"><div class="kd-sc" id="kdSc"><div class="kd-livre" id="kdL"></div></div>
   <div class="kd-bar" id="kdBar"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a><span class="kd-m"><b>…</b><small>${code}</small></span></div></div>`;}
-async function kdOuvre(code){let d=null;
- try{d=fsDec(await fsReq("GET","/kdirect/"+code,null,true));}catch(e){if(KD.code!==code)return;return kdFin(e.message==="NOT_FOUND"?"Code inconnu":msgFs(e.message),true);}
- if(KD.code!==code)return;KD.d=d;KD.chef=!!COMPTE&&d.par===COMPTE.uid&&d.etat==="ouvert";
+async function kdOuvre(code,tk){let d=null;
+ try{d=fsDec(await fsReq("GET","/kdirect/"+code,null,true));}catch(e){if(KD.code!==code||KD.tk!==tk)return;return kdFin(e.message==="NOT_FOUND"?"Code inconnu":msgFs(e.message),true);}
+ if(KD.code!==code||KD.tk!==tk)return;KD.d=d;KD.chef=!!COMPTE&&d.par===COMPTE.uid&&d.etat==="ouvert";
  kdDessineBar();kdTaille();kdMontre(0);kdEveil();
  if(d.etat!=="ouvert")return kdFin("Séance terminée");
  if(KD.chef){kdCompte();KD.nbT=setInterval(kdCompte,20000);kdTouches(true);}
