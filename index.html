@@ -7941,7 +7941,7 @@ PAGES.kourel=()=>{const chef=kdChef(),R=KD.role;setTimeout(kdApres,0);
  </section>
  <div class="kd-e-bas"><button class="kd-e-go" id="kdGo" type="button" onclick="kdGo()"></button></div>
  </div>${pied()}`;};
-function kdApres(){if(KD.role==="resp")kdListe();else kdEnCours();kdBtnE();const n=$("#navBas"),r=n&&n.offsetParent?n.getBoundingClientRect():null;document.documentElement.style.setProperty("--kd-nb",(r&&r.top>innerHeight/2?Math.round(innerHeight-r.top):0)+"px");}
+function kdApres(){if(KD.role==="resp")kdListe();else kdEnCours();kdBtnE();const n=$("#navBas"),r=n&&getComputedStyle(n).display!=="none"?n.getBoundingClientRect():null;document.documentElement.style.setProperty("--kd-nb",(r&&r.height&&r.top>innerHeight/2?Math.round(innerHeight-r.top):0)+"px");}
 function kdRole(r){KD.role=r==="resp"?"resp":"par";localStorage.setItem("djm-kd-role",KD.role);
  document.querySelectorAll(".kd-e-2 button").forEach((b,i)=>b.setAttribute("aria-pressed",(i===0)===(KD.role==="resp")));
  const p=$("#kdPan");if(p)p.innerHTML=KD.role==="resp"?kdPanResp():kdPanPar();kdApres();}
