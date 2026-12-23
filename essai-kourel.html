@@ -9408,7 +9408,7 @@ addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInter
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
 if(/^#genie/.test(location.hash))route();
 </script>
-<script src="assets/js/doll.js?v=2"></script>
+<script src="assets/js/doll.js?v=3"></script>
 <script>
 /* ESSAI Kourel en direct : données fictives dans ce navigateur (localStorage kdE), aucune écriture dans la vraie base */
 (function(){const r=new URLSearchParams(location.search).get("r")||"chef";
@@ -9428,6 +9428,7 @@ if(/^#genie/.test(location.hash))route();
    o[p]={name:"x"+p,fields:Object.assign({},/updateMask/.test(qs)&&ex?o[p].fields:{},corps.fields)};S(o);return o[p];}
   if(meth==="DELETE"){delete o[p];S(o);return {};}
   throw new Error("ERREUR");};
+ const fr=fsReq;fsReq=async(...a)=>{try{return await fr(...a);}catch(e){if(!/ALREADY|NOT_FOUND/.test(e.message))bad('ERR '+a[0]+' '+a[1]+' '+e.message);throw e;}};addEventListener('error',e=>bad('JS '+e.message));addEventListener('unhandledrejection',e=>bad('PR '+(e.reason&&e.reason.message)));
  const vrai=kdEcoute;kdEcoute=async(code,cb)=>kdSonde(code,cb);
  /* test du SDK temps réel (gstatic) : badge en haut à gauche */
  Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-firestore.js")]).then(([A,F])=>{const app=A.initializeApp({apiKey:FB_CLE,authDomain:FB_DOM,projectId:"jalibatoul-marahib"},"essai");const db=F.getFirestore(app);
