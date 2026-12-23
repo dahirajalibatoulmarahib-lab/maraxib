@@ -3259,6 +3259,7 @@ const accueil5=()=>`<div class="mono">${blocPriereApp()}
  ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
 </div>
 <div class="wrap">${blocDuJour()}</div>
+<div class="wrap">${blocHx()}</div>
 <div class="wrap">${titreBloc("À ne pas manquer")}<section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
 </div>${pied(true)}`;
 PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono">${blocPriereApp()}
@@ -6480,13 +6481,26 @@ async function chargeMaPres(){const z=$("#mpZ");if(!z)return;try{await tokFb();
   const S=await fsList("seances"),P=S.filter(x=>x.date<=isoJ()),R=await Promise.all(P.map(x=>fsGet(`/seances/${x.id}/presents/${encodeURIComponent(COMPTE.c)}`).catch(()=>null)));
   const moi=new Set(P.filter((x,i)=>R[i]).map(x=>x.id)),L=S.filter(x=>x.date<=isoJ()).sort((a,b)=>String(b.date).localeCompare(String(a.date))),n=L.filter(x=>moi.has(x.id)).length,pc=L.length?Math.round(n/L.length*100):0;
   z.innerHTML=`<div class="card stack centre" style="gap:6px"><div class="mp-rond" style="--p:${pc}"><b>${pc} %</b></div><b>${n} / ${L.length} dahiras</b></div>
-  ${"BarcodeDetector" in window?`<button class="btn btn-or" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
+  <button class="btn btn-or" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>
   <div class="fine">${L.map(x=>`<div class="ligne bu-l"><span class="mid"><b>${fmtJ(x.date)}</b><small>${esc(x.titre||"Dahira")}</small></span>${moi.has(x.id)?`<small class="bu-ok">✓ Présent</small>`:`<small class="muted">Absent</small>`}</div>`).join("")||`<p class="muted centre">Aucun dahira pour l'instant.</p>`}</div>`;}
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
-async function scannerQR(){let fl;try{fl=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});}catch(e){toast("Autorisez l'appareil photo");return;}
- const v=document.createElement("div");v.className="qr-ecran";v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><video playsinline muted style="width:100%;max-width:460px;border-radius:20px"></video>`;document.body.appendChild(v);
- const vid=v.querySelector("video"),fin=()=>{fl.getTracks().forEach(t=>t.stop());v.remove();};v.querySelector(".zv-x").onclick=fin;vid.srcObject=fl;await vid.play();
- const bd=new BarcodeDetector({formats:["qr_code"]});const tour=async()=>{if(!v.isConnected)return;try{const r=await bd.detect(vid);const u=r[0]&&r[0].rawValue||"",m=u.match(/#(presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+|kourel-[A-Z0-9]{6})$/);if(m){fin();location.hash=m[1];return;}}catch(e){}requestAnimationFrame(tour);};tour();}
+/* Scanner de QR dans l'application : BarcodeDetector quand il existe, sinon jsQR (iPhone). Présence au dahira et Kourel en direct. */
+let JSQR=null;const chargeJsQR=()=>JSQR||(JSQR=new Promise((ok,ko)=>{const s=document.createElement("script");s.src="assets/js/jsqr.js";s.onload=()=>ok(window.jsQR);s.onerror=ko;document.head.appendChild(s);}));
+const QR_LIENS=/#(presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+|kourel-[A-Z0-9]{6})$/;
+async function scannerQR(){let fl=null;const v=document.createElement("div");v.className="qr-ecran sc-ecran";v.style.zIndex=1000;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
+ v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="sc-c"><div class="sc-v"><video playsinline muted autoplay></video><i class="sc-cadre"><i></i></i></div><b>Scanne le QR</b><small>Place le QR dans le cadre</small></div>`;
+ document.body.appendChild(v);const fin=()=>{try{if(fl)fl.getTracks().forEach(t=>t.stop());}catch(e){}v.remove();};v.querySelector(".zv-x").onclick=fin;
+ try{fl=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});}
+ catch(e){const c=v.querySelector(".sc-c");if(c)c.innerHTML=`<span class="pic">${ico("cadenas",22)}</span><b>Appareil photo indisponible</b><small>Autorise l'appareil photo, ou tape le code de la séance.</small>`;return;}
+ if(!v.isConnected){fl.getTracks().forEach(t=>t.stop());return;}
+ const vid=v.querySelector("video");vid.srcObject=fl;try{await vid.play();}catch(e){}
+ let lire=null;
+ if("BarcodeDetector" in window){try{const bd=new BarcodeDetector({formats:["qr_code"]});lire=async()=>{const r=await bd.detect(vid);return r[0]&&r[0].rawValue||"";};}catch(e){}}
+ if(!lire){try{const jq=await chargeJsQR(),cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+  lire=async()=>{const w=vid.videoWidth,hh=vid.videoHeight;if(!w)return "";const s=Math.min(1,640/Math.max(w,hh));cv.width=w*s|0;cv.height=hh*s|0;cx.drawImage(vid,0,0,cv.width,cv.height);const r=jq(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:"dontInvert"});return r?r.data:"";};}catch(e){}}
+ if(!lire){toast("Scanner indisponible");fin();return;}
+ let t0=0;const tour=async now=>{if(!v.isConnected)return;if(now-t0>180){t0=now;try{const u=String(await lire()).trim(),m=u.match(QR_LIENS),c=/^[A-Z0-9]{6}$/.test(u)?"kourel-"+u:m?m[1]:"";
+   if(c){try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}fin();location.hash=c;return;}}catch(e){}}requestAnimationFrame(tour);};requestAnimationFrame(tour);}
 /* Coran de la semaine : les 30 juz donnés chacun à un membre (coran/{lundi}/juz/{n}) ; chacun coche quand il a fini ; tout le monde voit l'avancement */
 const CS={ok:0,en:0,sem:"",J:[]};
 const lundi=(d=new Date())=>{const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x.toISOString().slice(0,10);};
@@ -7815,8 +7829,14 @@ body:has(.kd) .toast{z-index:1001;bottom:84px}
 .kd-cote{background:var(--carte);border:1px solid var(--trait,rgba(236,196,98,.25));border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:18px}
 .kd-logo{display:flex;align-items:center;gap:10px;color:var(--or)}.kd-logo b{font-size:1.05rem;color:var(--perle)}
 .kd-ok{flex:none;width:56px;border-radius:14px;border:0;background:var(--or);color:var(--nuit,#04262A);display:grid;place-items:center;cursor:pointer}
-.kd-sc-b{min-height:44px;border-radius:14px;border:1px solid rgba(236,196,98,.4);background:transparent;color:var(--or);font:600 .85rem inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.kd-sc-b{min-height:48px;border-radius:14px;border:1px solid var(--or);background:rgba(236,196,98,.12);color:var(--or);font:600 .85rem inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 #kdAcc:empty{display:none}
+.sc-c{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--perle,#F5F8F6)}
+.sc-v{position:relative;width:min(80vw,380px);aspect-ratio:1;border-radius:24px;overflow:hidden;background:#000}
+.sc-v video{width:100%;height:100%;object-fit:cover}
+.sc-cadre{position:absolute;inset:14%;border:3px solid var(--or,#ECC462);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35);overflow:hidden}
+.sc-cadre i{position:absolute;left:0;right:0;height:2px;background:var(--or,#ECC462);box-shadow:0 0 12px var(--or,#ECC462);animation:scLigne 2s ease-in-out infinite alternate}
+@keyframes scLigne{from{top:4%}to{top:94%}}
 .kd-nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--verre,rgba(255,255,255,.05));color:var(--perle);text-decoration:none;border:1px solid var(--ligne,rgba(255,255,255,.1))}
 .kd-nav .mid{flex:1;min-width:0;display:flex;flex-direction:column}.kd-nav small{opacity:.7;font-size:.75rem}.kd-nav span:not(.mid):not(.kd-pt){flex:1}
 .kd-x span{border-color:var(--trait,rgba(236,196,98,.35))}
@@ -7833,7 +7853,7 @@ PAGES.kourel=()=>{const chef=kdChef();setTimeout(kdEnCours,0);
    <span class="kd-logo">${ico("kurel",22)}<b>Kourel en direct</b></span>
    <div class="stack" style="gap:10px"><span class="eyebrow">Rejoindre</span>
     <form class="kd-rej" onsubmit="event.preventDefault();kdRejoindre(this.c.value)"><input name="c" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code de la séance" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="kd-ok" type="submit" aria-label="Rejoindre">${ico("droite",20)}</button></form>
-    ${"BarcodeDetector" in window?`<button class="kd-sc-b" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>`:""}
+    <button class="kd-sc-b" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner le QR</button>
    </div>
    <div id="kdCours"></div>
    ${chef?`<a class="kd-nav" href="#kourel-bilan">${ico("stats",18)}<span>Bilan des séances</span>${chev()}</a>`:""}
@@ -7967,6 +7987,84 @@ async function kdBilan(per){const z=$("#kdBi");if(!z)return;KD.per=per||KD.per||
 /* Présences du dahira (QR d'entrée) le même jour, quand on a le droit de les voir */
 async function kdPres(L){const D=[...new Set(L.map(d=>String(d.debut).slice(0,10)))].slice(0,12);
  for(const j of D){try{const P=await fsList(`seances/${j}/presents`);document.querySelectorAll(`[data-kdp="${j}"]`).forEach(e=>{if(!e.dataset.ok){e.dataset.ok=1;e.insertAdjacentHTML("beforeend",` · ${P.length} présents`);}});}catch(e){}}}
+/* ===== Nos innovations (Accueil) : petites histoires animées qui présentent le Kourel en direct et la Répétition ===== */
+document.head.insertAdjacentHTML("beforeend",`<style id="hx-css">
+.hx-row{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.hx-row::-webkit-scrollbar{display:none}
+@media (min-width:760px){.hx-row{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}}
+.hx{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:radial-gradient(120% 100% at 50% 30%,var(--carte,#06393D),var(--nuit,#04262A));border:1px solid var(--trait,rgba(236,196,98,.25));color:var(--perle,#F5F8F6);text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.hx-s{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hx-s.on{opacity:1}
+.hx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hx-s.on .hx-bg{animation:hxZoom 4.2s ease-out forwards}
+@keyframes hxZoom{to{transform:scale(1.12)}}
+.hx-om{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72))}
+.hx-tx{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hx-tx small:first-child{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or,#ECC462)}
+.hx-tx b{font-size:1.18rem;line-height:1.2}
+.hx-tx span{font-size:.8rem;opacity:.85}
+.hx-cap{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:.8rem;font-weight:600;opacity:.92}
+.hx-s.on .hx-cap,.hx-s.on .hx-gros,.hx-s.on .hx-fin>*{animation:hxMonte .7s .15s both}
+@keyframes hxMonte{from{opacity:0;transform:translateY(10px)}}
+.hx-gros{font-size:clamp(1.1rem,4.6vw,1.5rem);font-weight:700;text-align:center;max-width:16ch;line-height:1.25}
+.hx-gros em{font-style:normal;color:var(--or,#ECC462)}
+/* appareils dessinés */
+.hx-tab{width:62%;aspect-ratio:1.42;background:#111;border-radius:12px;padding:5px;box-shadow:0 16px 30px rgba(0,0,0,.45);display:flex;flex-direction:row-reverse;gap:0;margin-bottom:22px}
+.hx-tab img{width:50%;height:100%;object-fit:cover;object-position:50% 0;background:#fff}
+.hx-tab img:first-child{border-radius:6px 2px 2px 6px}.hx-tab img:last-child{border-radius:2px 6px 6px 2px}
+.hx-tel{width:24%;aspect-ratio:.5;background:#111;border-radius:16px;padding:4px;box-shadow:0 14px 28px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column;overflow:hidden}
+.hx-tel>div{flex:1;border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#123;font-size:.55rem;font-weight:700}
+.hx-tel img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hx-tel svg{width:78%;height:auto}
+.hx-duo{display:flex;align-items:center;justify-content:center;gap:9%;width:100%;margin-bottom:24px}
+.hx-s.on .hx-tel.b{animation:hxPose .8s .35s both}
+@keyframes hxPose{from{transform:translateY(16px) rotate(6deg);opacity:0}}
+.hx-ok{width:34px;height:34px;border-radius:50%;background:#1f9d62;color:#fff;display:grid;place-items:center}
+.hx-fl{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);color:var(--or,#ECC462);font-size:1.6rem}
+.hx-s.on .hx-fl{animation:hxFleche 1.2s .3s infinite}
+@keyframes hxFleche{50%{transform:translate(-60%,-50%)}}
+.hx-s.on .hx-pg{animation:hxPage 1.6s .6s both}
+@keyframes hxPage{0%,40%{filter:brightness(1)}60%{filter:brightness(.5)}100%{filter:brightness(1)}}
+.hx-onde{display:flex;align-items:center;gap:2px;height:22px;width:80%}
+.hx-onde i{flex:1;background:var(--or,#ECC462);border-radius:2px;height:30%}
+.hx-s.on .hx-onde i{animation:hxOnde 1s infinite alternate}
+@keyframes hxOnde{to{height:100%}}
+.hx-ab{display:flex;gap:4px}.hx-ab b{font-size:.5rem;background:#0C5C5F;color:#fff;border-radius:6px;padding:2px 5px}
+.hx-fin{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.hx-fin .hx-ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(236,196,98,.14);border:1px solid rgba(236,196,98,.45);color:var(--or,#ECC462)}
+.hx-fin b{font-size:1.3rem}.hx-fin small{opacity:.8;font-size:.8rem}
+.hx-fin .hx-go{margin-top:4px;padding:9px 20px;border-radius:999px;background:var(--or,#ECC462);color:var(--nuit,#04262A);font-weight:700;font-size:.85rem}
+.hx-bar{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+.hx-bar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.hx-bar i.vu::after{content:"";position:absolute;inset:0;background:#fff}
+.hx-bar i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:hxBar var(--hxd,3.6s) linear forwards}
+@keyframes hxBar{from{transform:scaleX(0)}}
+.hx-nom{position:absolute;top:20px;left:12px;z-index:2;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or,#ECC462);display:flex;align-items:center;gap:6px}
+@media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
+</style>`);
+const HX_PG=n=>`assets/xassidas_pdf/jalibatoul_marahib/p${String(n).padStart(2,"0")}.webp`;
+const HX={
+ kd:{lien:"#kourel",nom:"Kourel en direct",ic:"kurel",s:[
+  ()=>`<img class="hx-bg" src="assets/dahira/photos/kurel_cercle.webp" alt="" loading="lazy"><span class="hx-om"></span><span class="hx-tx"><small>Kourel</small><b>Les xassidas de Serigne Touba</b><span>transmises de génération en génération</span></span>`,
+  ()=>`<div class="hx-tab"><img src="${HX_PG(1)}" alt="" loading="lazy"><img src="${HX_PG(2)}" alt="" loading="lazy"></div><span class="hx-cap">Le kourel les chante ensemble, sur tablettes et téléphones</span>`,
+  ()=>`<span class="hx-gros">Et si tout le kourel avançait <em>ensemble</em> ?</span>`,
+  ()=>`<div class="hx-duo"><span class="hx-tel"><div class="hx-qr">${HX.qr||""}<span>KOUREL</span></div></span><span class="hx-tel b"><div><span class="hx-ok">${ico("check",18)}</span><span>Séance rejointe</span></div></span></div><span class="hx-cap">Le responsable affiche le QR, chacun le scanne dans l'appli</span>`,
+  ()=>`<div class="hx-duo" style="position:relative"><span class="hx-tel"><div><img class="hx-pg" src="${HX_PG(3)}" alt="" loading="lazy"></div></span><span class="hx-fl">⟵</span><span class="hx-tel"><div><img class="hx-pg" src="${HX_PG(3)}" alt="" loading="lazy"></div></span></div><span class="hx-cap">Il tourne la page : chaque appareil suit, au même instant</span>`,
+  ()=>`<div class="hx-fin"><span class="hx-ic">${ico("kurel",30)}</span><b>Kourel en direct</b><small>Répétition · Prestation · ouvert à tous</small><span class="hx-go">Lancer</span></div>`]},
+ rep:{lien:"#repetition",nom:"Répétition",ic:"repetition",s:[
+  ()=>`<img class="hx-bg" src="assets/dahira/photos/kurel_chant.webp" alt="" loading="lazy"><span class="hx-om"></span><span class="hx-tx"><small>Répétition</small><b>Répéter les xassidas du kourel</b><span>à la maison, à son rythme</span></span>`,
+  ()=>`<div class="hx-duo"><span class="hx-tel"><div><img src="${HX_PG(4)}" alt="" loading="lazy" style="height:72%"><span class="hx-onde">${"<i></i>".repeat(14)}</span></div></span></div><span class="hx-cap">Le PDF et le son ensemble, passage par passage</span>`,
+  ()=>`<span class="hx-gros">A ⇄ B, vitesse, tonalité : <em>chacun à son rythme</em></span>`,
+  ()=>`<div class="hx-fin"><span class="hx-ic">${ico("repetition",30)}</span><b>Répétition</b><small>Kurel 1 · Kurel 2 · Répétition libre</small><span class="hx-go">Ouvrir</span></div>`]}};
+const blocHx=()=>`${titreBloc("Nos innovations")}<div class="hx-row">${["kd","rep"].map(k=>{const H=HX[k];return `<a class="hx" href="${H.lien}" data-hx="${k}" aria-label="${H.nom}"><span class="hx-bar">${H.s.map(()=>"<i></i>").join("")}</span>${H.s.map((f,i)=>`<div class="hx-s${i?"":" on"}">${f()}</div>`).join("")}</a>`;}).join("")}</div>`;
+let HXT=0;
+function hxInit(){clearInterval(HXT);const L=[...document.querySelectorAll("#app .hx")];if(!L.length)return;
+ if(!HX.qr)chargeQR().then(qr=>{const q=qr(0,"M");q.addData(SITE_URL+"#kourel");q.make();HX.qr=q.createSvgTag({cellSize:4,margin:1,scalable:true});document.querySelectorAll(".hx-qr").forEach(e=>{if(!e.querySelector("svg"))e.insertAdjacentHTML("afterbegin",HX.qr);});}).catch(()=>{});
+ const vu=new Set();let io=null;try{io=new IntersectionObserver(E=>E.forEach(e=>e.isIntersecting?vu.add(e.target):vu.delete(e.target)),{threshold:.5});L.forEach(c=>io.observe(c));}catch(e){L.forEach(c=>vu.add(c));}
+ const pose=(c,i)=>{const S=c.querySelectorAll(".hx-s"),B=c.querySelectorAll(".hx-bar i");c.dataset.i=i;S.forEach((s,j)=>s.classList.toggle("on",j===i));B.forEach((b,j)=>{b.classList.remove("on");b.classList.toggle("vu",j<i);});void c.offsetWidth;if(B[i])B[i].classList.add("on");};
+ L.forEach(c=>pose(c,0));
+ HXT=setInterval(()=>{if(!L[0].isConnected){clearInterval(HXT);if(io)io.disconnect();return;}if(document.hidden)return;
+  L.forEach(c=>{if(!vu.has(c))return;const n=c.querySelectorAll(".hx-s").length,i=(+c.dataset.i+1)%n;pose(c,i);});},3600);}
 function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
@@ -8005,7 +8103,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  if(page==="accueil"){rangeeDirect();kdAccueil();}else if(page==="medias"&&h==="medias")pointDirect();
+  if(page==="accueil"){rangeeDirect();kdAccueil();hxInit();}else if(page==="medias"&&h==="medias")pointDirect();
   const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias","podcast-rafahi":"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
