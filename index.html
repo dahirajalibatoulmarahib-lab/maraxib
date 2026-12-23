@@ -2631,7 +2631,7 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .xb-row{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 4px;scroll-padding:0 16px;scrollbar-width:none}
 .xb-row::-webkit-scrollbar{display:none}
 .xb-s{position:relative;display:block;min-height:210px;border-radius:22px;overflow:hidden;scroll-snap-align:center;text-decoration:none;color:#fff;border:1px solid rgba(236,196,98,.3);box-shadow:0 12px 26px rgba(0,0,0,.3);background:#0A2E2B}
-.xb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.7) brightness(.8);transform:scale(1.05);transition:transform 6s ease}
+.xb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.85) brightness(.75);transform:scale(1.05);transition:transform 6s ease}
 .xb-s:hover .xb-bg{transform:scale(1.12)}
 .xb-uni{background:radial-gradient(120% 90% at 80% 10%,rgba(236,196,98,.22),transparent 60%),url(assets/fonds/mandala_or.webp) right -40px top -40px/200px no-repeat,linear-gradient(150deg,#14504A,#06231F);filter:none}
 .xb-om{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,25,24,.35),rgba(3,25,24,.88) 70%)}
@@ -2643,6 +2643,9 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .xb-pts i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
 .xb-pts i.on{width:20px;background:#F3D27A}
 @media (min-width:760px){.xb{margin:0 0 18px}.xb-row{grid-auto-columns:48%;padding:2px 0 4px}}
+/* Icônes au trait d'une seule couleur (or du thème) : masque SVG */
+.pm{display:inline-block;flex:none;background:#ECC462;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.pic>.pm{display:block;width:44px;height:44px}.tuile .ic>.pm{display:block;width:46px;height:46px}.tuiles.t-ligne .tuile .ic>.pm{width:38px;height:38px}.tj-badge .ic>.pm{display:block;width:34px;height:34px}.barre-l>.pm{width:40px;height:40px}.lj-barre>.pm{width:52px;height:52px;position:relative;z-index:1}
 /* Zikrs recommandés vivants : une couleur et un dessin par moment, aperçu de l'arabe, apparition douce */
 .zv{position:relative;display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;min-height:128px;padding:16px 14px 16px 18px;border-radius:24px;overflow:hidden;text-decoration:none;color:#F5F8F6;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,var(--zv1),var(--zv2));box-shadow:0 10px 24px rgba(0,0,0,.22);animation:zvIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms);transition:transform .15s}
 .zv:active{transform:scale(.98)}
@@ -2652,8 +2655,8 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .zv-ar{font-family:"Scheherazade New","Amiri Quran","Amiri",serif;font-size:1.3rem;line-height:1.5;color:#F3D27A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:right;opacity:.92}
 .zv-n{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 12px;border-radius:99px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font:600 .78rem var(--f-ui);color:#F5F8F6}
 .zv-n svg{width:14px;height:14px}
-.zv-ill{position:relative;width:96px;height:96px;object-fit:contain;animation:zvFlot 5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-0.8s)}
-.zv-matin{--zv1:#7A5426;--zv2:#1C3D38}.zv-soir{--zv1:#46365F;--zv2:#17343A}.zv-toujours{--zv1:#21604E;--zv2:#133532}.zv-vendredi{--zv1:#66582A;--zv2:#183936}.zv-autres{--zv1:#6E3A33;--zv2:#183936}.zv-nafila{--zv1:#23406A;--zv2:#11293A}.zv-tous{--zv1:#21604E;--zv2:#133532}
+.zv-ill{position:relative;display:block;width:96px;height:96px;animation:zvFlot 5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-0.8s)}
+.zv,.zv-tete{--zv1:#1D5A4E;--zv2:#0F302C}
 .zv-tete{display:grid;grid-template-columns:1fr 84px;align-items:center;gap:8px;margin:12px 0 16px;padding:16px 14px 16px 18px;border-radius:24px;background:linear-gradient(135deg,var(--zv1),var(--zv2));border:1px solid rgba(255,255,255,.12);animation:zvIn .5s ease both}
 .zv-tete h1{margin:0;font:700 1.55rem/1.15 var(--f-ui);color:#fff}.zv-tete p{margin:6px 0 0;font-size:.85rem;color:rgba(255,255,255,.78)}
 .zv-tete .zv-ill{width:84px;height:84px}
@@ -2967,8 +2970,8 @@ const ICONS = {
 const ico=(k,s=22)=>`<svg data-i="${k}" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
 Object.assign(ICONS,{tablette:ICONS.livre,magal:ICONS.minaret,organisation:ICONS.grille,secretariat:ICONS.livre,communication:ICONS.direct});
 /* Icônes dessinées (assets/pictos) : remplacent l'icône au trait dans les pastilles .pic et les tuiles */
-const PICTO_DIR="assets/pictos-h3/";const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda","boussole","cadenas","casque","chapelet","cloche","coeur","communication","compte","coran","dahira","dl","etoile","horloge","kurel","lettre","lieu","livre","loupe","lune","magal","mains","medias","micro","minaret","monnaie","nouveau","organisation","play","reglages","repetition","reveil","secretariat","son","stats","tablette","tel","userplus","wirdm","xassidas","doc","partage","doigt","info","globe","palette","sortie","stock","niveau","chemin","presence","sondage","cotisation"]);
-let _pp=0;const posePictos=()=>{_pp=0;document.querySelectorAll(".pic>svg[data-i],.tuile>.ic>svg[data-i],.tj-badge>.ic>svg[data-i]").forEach(v=>{const k=v.dataset.i;if(!PICTOS.has(k))return;const im=document.createElement("img");im.className="pp";im.src=PICTO_DIR+k+".svg";im.alt="";im.width=44;im.height=44;v.parentNode.classList.add("a-pp");v.replaceWith(im);});};
+const PICTO_DIR="assets/pictos-m/";const pmI=(k,c="",st="")=>`<i class="pp pm ${c}" style="--m:url(${PICTO_DIR}${k}.svg)${st?";"+st:""}" aria-hidden="true"></i>`;const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda","boussole","cadenas","casque","chapelet","cloche","coeur","communication","compte","coran","dahira","dl","etoile","horloge","kurel","lettre","lieu","livre","loupe","lune","magal","mains","medias","micro","minaret","monnaie","nouveau","organisation","play","reglages","repetition","reveil","secretariat","son","stats","tablette","tel","userplus","wirdm","xassidas","doc","partage","doigt","info","globe","palette","sortie","stock","niveau","chemin","presence","sondage","cotisation"]);
+let _pp=0;const posePictos=()=>{_pp=0;document.querySelectorAll(".pic>svg[data-i],.tuile>.ic>svg[data-i],.tj-badge>.ic>svg[data-i]").forEach(v=>{const k=v.dataset.i;if(!PICTOS.has(k))return;const im=document.createElement("i");im.className="pp pm";im.style.setProperty("--m",`url(${PICTO_DIR}${k}.svg)`);im.setAttribute("aria-hidden","true");v.parentNode.classList.add("a-pp");v.replaceWith(im);});};
 new MutationObserver(()=>{if(!_pp){_pp=1;requestAnimationFrame(posePictos);}}).observe(document.documentElement,{childList:true,subtree:true});
 const ETOILE='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.2 4.3 5.3-.8-.8 5.3L23 12l-4.3 3.2.8 5.3-5.3-.8L12 23l-3.2-4.3-5.3.8.8-5.3L1 12l4.3-3.2-.8-5.3 5.3.8z" fill="currentColor"/></svg>';
 const orn=()=>`<div class="orn" aria-hidden="true"><span></span>${ETOILE}<span></span></div>`;
@@ -3279,11 +3282,11 @@ function banniereDim(){
 }
 /* Accueil : « Jàng » met en avant Apprendre à lire et les farata */
 function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lire")||"{}");fF=Object.keys(JSON.parse(localStorage.getItem("farata")||"{}")).length;}catch(e){}const fL=Object.keys(E).filter(k=>E[k]&&E[k].ok).length,nL=window.LIRE_LECONS?Object.keys(window.LIRE_LECONS).length:0,nF=27;
- const c=(h,m,t,st,f,n,i)=>`<a class="jg-c jv jv-${m}" style="--i:${i}" href="${h}"><img class="jv-fond" src="assets/modules/m_${m}.svg" alt=""><span class="jv-top"><img class="jv-logo" src="assets/modules/m_${m}.svg" alt="" width="52" height="52">${n?`<span class="jv-pct">${Math.round(f*100/n)} %</span>`:""}</span><b>${t}</b><small>${st}</small><span class="jv-bar"><i style="--w:${n?Math.max(f?4:0,Math.round(f*100/n)):(f?100:0)}%"></i></span><em><b>${f}</b>${n?" / "+n:""} leçon${f>1?"s":""} ✓</em></a>`;
+ const c=(h,m,t,st,f,n,i)=>`<a class="jg-c jv jv-${m}" style="--i:${i}" href="${h}">${pmI("m_"+m,"jv-fond")}<span class="jv-top"><span class="jv-logo">${pmI("m_"+m)}</span>${n?`<span class="jv-pct">${Math.round(f*100/n)} %</span>`:""}</span><b>${t}</b><small>${st}</small><span class="jv-bar"><i style="--w:${n?Math.max(f?4:0,Math.round(f*100/n)):(f?100:0)}%"></i></span><em><b>${f}</b>${n?" / "+n:""} leçon${f>1?"s":""} ✓</em></a>`;
  return `<section class="section jg" style="padding-top:24px" aria-labelledby="jgT"><div class="ac-h"><h2 id="jgT">Jàng <small class="ft-tr" style="display:inline">· apprendre</small></h2></div><div class="jg-g">
   ${c("#lire","lire","Apprendre à lire","Lettres · voyelles · Coran",fL,nL,0)}
   ${c("#farata","farata","Farata","Laab · Julli",fF,nF,1)}
- </div><a class="jg-gn jv-gn" href="#genie"><img src="assets/modules/m_genie.svg" alt="" width="46" height="46"><span><b>Génie en herbe</b><small>Le jeu du Dahira · histoire, xassidas, leçons, lecture, culture islamique</small></span>${ico("droite",18)}</a></section>`;}
+ </div><a class="jg-gn jv-gn" href="#genie"><span class="jv-logo jv-lg-p">${pmI("m_genie")}</span><span><b>Génie en herbe</b><small>Le jeu du Dahira · histoire, xassidas, leçons, lecture, culture islamique</small></span>${ico("droite",18)}</a></section>`;}
 /* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
 const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
@@ -4291,7 +4294,7 @@ const zcEl=(r,i)=>{const aud=ZR_AUD[r.id],fav=ZCF.includes(r.id),so=ZR_SOUR[r.id
   ${r.bf&&r.bf.length?`<div class="zc-bf"><span>Les bienfaits</span><ul>${r.bf.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
   ${r.src?`<p class="zc-src">${esc(r.src)}</p>`:""}</article>`;};
 const zcAr=c=>{const r=zcL(c).find(x=>ZR_ARID[x.id]);return r?ZR_ARID[r.id][0]:"";};
-const zcCarte=(c,i,n,h,ar)=>`<a class="zv zv-${c.k}" style="--i:${i}" href="${h}"><span class="zv-t"><strong>${esc(c.t)}</strong>${ar?`<span class="zv-ar" lang="ar">${esc(ar)}</span>`:""}<span class="zv-n">${n} zikr${n>1?"s":""} ${icoFl}</span></span><img class="zv-ill" src="${PICTO_DIR}zk_${c.k}.svg" alt="" width="96" height="96"></a>`;
+const zcCarte=(c,i,n,h,ar)=>`<a class="zv zv-${c.k}" style="--i:${i}" href="${h}"><span class="zv-t"><strong>${esc(c.t)}</strong>${ar?`<span class="zv-ar" lang="ar">${esc(ar)}</span>`:""}<span class="zv-n">${n} zikr${n>1?"s":""} ${icoFl}</span></span>${pmI("zk_"+c.k,"zv-ill",`--i:${i}`)}</a>`;
 const blocZC=()=>{const n=ZC.reduce((a,c)=>a+zcL(c).length,0);return `<div class="stack" style="gap:10px;margin-top:10px"><span class="eyebrow">Zikrs recommandés</span>
  ${zcCarte({k:"tous",t:"Zikrs recommandés"},0,n,"#zikrs",zcAr(ZC[0]))}</div>`;};
 PAGES.zikrs=()=>`${entete("t-mos","Wird","Zikrs recommandés","Tirés de Masâlik al-Jinân, de Xurratul Ayni et des Téere Xam-xam.","","#wird")}
@@ -4373,7 +4376,7 @@ PAGES.drouss=vaA("#drouss","#podcast");
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#zikrs" class="lien-or">← Zikrs recommandés</a>
-  <div class="zv-tete zv-${c.k}"><div><h1>${esc(c.t)}</h1><p>${L.length} zikr${L.length>1?"s":""}</p></div><img class="zv-ill" src="${PICTO_DIR}zk_${c.k}.svg" alt="" width="84" height="84"></div>
+  <div class="zv-tete zv-${c.k}"><div><h1>${esc(c.t)}</h1><p>${L.length} zikr${L.length>1?"s":""}</p></div>${pmI("zk_"+c.k,"zv-ill")}</div>
   ${L.map((r,i)=>zcEl(r,i).replace('<article class="zc-el"',`<article class="zc-el" style="--i:${Math.min(i,8)}"`)).join("")}</div>${pied()}`;}
 /* Leçons : guide d'apprentissage par thèmes (#lecons) : contenu dans assets/guide/guide.json */
 let GD=null;const GD_LU=JSON.parse(localStorage.getItem("gdLu")||"{}");
@@ -6994,7 +6997,7 @@ function voirRecuAd(id){const a=(window.MES_AD||[]).find(x=>x.id===id);if(!a)ret
 
 /* Titres des rubriques de l'accueil : médaillon, titre, accès à la rubrique */
 const FOND_BADGE="";
-const barreL=(href,haut,bas,clic="",pic="")=>`<a class="barre-l${pic?" bp":""}" href="${href}"${clic?` onclick="${clic}"`:""}>${pic?`<img class="pp" src="${PICTO_DIR}${pic}.svg" alt="" width="40" height="40">`:""}<span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
+const barreL=(href,haut,bas,clic="",pic="")=>`<a class="barre-l${pic?" bp":""}" href="${href}"${clic?` onclick="${clic}"`:""}>${pic?pmI(pic):""}<span><small>${haut}</small><b>${bas}</b></span>${chev()}</a>`;
 const titreJour=(k,t,lien,img)=>`<div class="tj ac-h"><h2>${t}</h2>${lien?`<a class="tj-tv" href="${lien}">Tout voir</a>`:""}</div>`;
 
 /* Leçon du jour : chaque jour, une leçon tirée des livres de la rubrique Apprendre (même leçon pour tout le monde ce jour-là) */
@@ -7005,7 +7008,7 @@ const livreLec=id=>TEERE.find(x=>x.h==="#jang-"+id);
 /* Page Dahira : une simple barre ; la leçon s'ouvre sur sa propre page */
 function blocJangu(){setTimeout(chargeJangu,0);const {id,k}=leconDuJour(),T=livreLec(id);
  return `<a class="lj-barre" id="jangu" href="#lecon-du-jour" style="--lc:${T.c}">
-  <img class="pp" src="${PICTO_DIR}lecon.svg" alt="" width="52" height="52">
+  ${pmI("lecon")}
   <span class="lj-mid"><span class="lj-eb">Leçon du jour</span><b id="janguT">${esc(T.fr)}</b><small>${esc(T.fr)} · leçon ${k}</small></span>${chev()}</a>`;}
 async function chargeJangu(){const {id,k}=leconDuJour();try{await chargeBK(id);const e=$("#janguT"),l=lecBK(id)[k-1];if(e&&l)e.textContent=l.t;}catch(err){}}
 PAGES["lecon-du-jour"]=()=>{const {id,k}=leconDuJour();
@@ -8647,18 +8650,18 @@ if(/^#signes-(warsh|[abcd])$/.test(location.hash))route();
 /* Jàng : cartes vivantes (logo du module, couleur propre, barre dorée, apparition douce) */
 .jg-c.jv{gap:4px;padding:14px 14px 14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,var(--jv1),var(--jv2));box-shadow:0 12px 26px rgba(0,0,0,.28);animation:zvIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms);transition:transform .15s}
 .jg-c.jv:active{transform:scale(.97)}
-.jv-lire{--jv1:#1E7560;--jv2:#0C302A}.jv-farata{--jv1:#2A6F95;--jv2:#0E2D40}
+.jg-c.jv{--jv1:#1D5A4E;--jv2:#0F302C}
 .jg-c.jv::before{content:"";position:absolute;left:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.16),transparent 65%);pointer-events:none}
-.jv-fond{position:absolute;right:-26px;bottom:-26px;width:110px;height:110px;opacity:.14;transform:rotate(-12deg);pointer-events:none}
+.jv-fond{position:absolute;right:-22px;bottom:-22px;width:110px;height:110px;opacity:.12;transform:rotate(-12deg);pointer-events:none}
 .jv-top{position:relative;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
-.jv-logo{width:52px;height:52px;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));animation:zvFlot 5s ease-in-out infinite alternate}
+.jv-logo{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(236,196,98,.12);border:1px solid rgba(236,196,98,.4)}.jv-logo .pm{width:40px;height:40px;animation:zvFlot 5s ease-in-out infinite alternate}.jv-lg-p{flex:none;width:46px;height:46px;border-radius:14px}.jv-lg-p .pm{width:34px;height:34px}
 .jv-pct{padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.16);font:700 .72rem var(--f-ui);color:#F3D27A}
 .jg-c.jv b{position:relative;font-size:1.1rem;color:#fff}.jg-c.jv small{position:relative;color:rgba(255,255,255,.78)}
 .jv-bar{position:relative;display:block;height:8px;margin-top:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
 .jv-bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#C99A3A,#F3D27A);animation:jvBar 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
 @keyframes jvBar{from{width:0}}
 .jg-c.jv em{position:relative;margin-top:6px;font-size:.74rem;color:rgba(255,255,255,.8)}.jg-c.jv em b{font-size:.8rem;color:#F3D27A}
-.jv-gn img{flex:none;width:46px;height:46px}
+
 @media (prefers-reduced-motion:reduce){.jg-c.jv,.jv-logo,.jv-bar i{animation:none}}
 
 .ft-lg{flex:none;display:flex;gap:2px;padding:2px;margin:0;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}.ft-lg button{flex:none;padding:4px 10px;border:0;border-radius:999px;background:none;color:inherit;opacity:.6;font:inherit;font-weight:600;font-size:.72rem;letter-spacing:.06em;cursor:pointer}.ft-lg button.on{background:rgba(243,210,122,.16);color:var(--or);opacity:1}
