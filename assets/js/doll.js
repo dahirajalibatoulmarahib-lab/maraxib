@@ -131,6 +131,12 @@ document.head.insertAdjacentHTML("beforeend",`<style id="doll-css">
 .dl-sep span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--or);color:#06393D;display:flex;align-items:center;justify-content:center;font-size:.7rem}
 .dl-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(236,196,98,.5),transparent)}
 .dl-som{margin:0}.dl-act{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}.dl-act .btn{display:inline-flex;align-items:center;gap:6px}
+.dl-g.lc-grille.lc-petit{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.dl-g .lc-carte{padding:0;background:none;border:0;gap:6px}
+.dl-g .lc-couv{transform:none;margin:0;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.35);outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
+.dl-g .lc-couv::before{display:none}
+.dl-g .lc-carte b{font-size:.72rem;padding:0 2px}
+.dl-x.on{background:none}.dl-x.on .lc-couv{outline-color:var(--or)}
 .dl-choix [aria-label="Toutes les rubriques"]{display:none!important}
 </style>`);
 const marque=()=>document.body.classList.toggle("dl-choix",location.hash==="#doll-xassida");addEventListener("hashchange",marque);marque();
