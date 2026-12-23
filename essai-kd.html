@@ -6568,29 +6568,46 @@ async function scPhoto(f,v){if(!f)return;const c=v&&v.querySelector(".sc-c");if(
   URL.revokeObjectURL(url);}catch(e){}
  const at=v&&v.querySelector(".sc-att");if(at)at.remove();const code=scCode(u);
  if(code){try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}if(v)v.remove();location.hash=code;}else toast(u?"Ce QR n'est pas un QR MaraXib":"QR introuvable sur la photo, réessaie de plus près");}
-const scBoutonPhoto=()=>`<label class="sc-ph">${ico("image",18)}<span>Photo du QR</span><input type="file" accept="image/*" capture="environment" hidden onchange="scPhoto(this.files[0],this.closest('.qr-ecran'));this.value=''"></label>`;
-async function scannerQR(){let fl=null;const v=document.createElement("div");v.className="qr-ecran sc-ecran";v.style.zIndex=1000;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
- v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="sc-c"><div class="sc-v"><video playsinline muted autoplay></video><i class="sc-cadre"><i></i></i></div><b>Scanne le QR</b><small>Place le QR dans le cadre</small></div>`;
- document.body.appendChild(v);const fin=()=>{try{if(fl)fl.getTracks().forEach(t=>t.stop());}catch(e){}v.remove();};v.querySelector(".zv-x").onclick=fin;
- const gum=c=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia(c):Promise.reject(Object.assign(new Error("x"),{name:"NotSupportedError"}));
+const scBoutonPhoto=dis=>`<label class="sc-ph${dis?" sc-ph2":""}">${ico("image",18)}<span>${dis?"Ou prends le QR en photo":"Photo du QR"}</span><input type="file" accept="image/*" capture="environment" hidden onchange="scPhoto(this.files[0],this.closest('.qr-ecran'));this.value=''"></label>`;
+/* Appareil photo : on explique d'abord, puis le téléphone demande l'autorisation au toucher du bouton (iPhone, Android, appli) */
+const scAppareil=()=>{const u=navigator.userAgent;return window.Capacitor?"app":/iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"autre";};
+const scGuide=()=>({ios:"Sur iPhone : Réglages › Apps › Safari › Appareil photo › Autoriser, puis ferme et rouvre MaraXib.",
+ android:"Sur Android : touche le cadenas (ou ⋮ › Infos) à côté de l'adresse › Autorisations › Appareil photo › Autoriser.",
+ app:"Dans l'appli Android, l'appareil photo arrive avec la prochaine mise à jour. En attendant, prends le QR en photo.",
+ autre:"Autorise l'appareil photo pour maraxibdigital.com dans les réglages du navigateur."})[scAppareil()];
+async function scannerQR(){const v=document.createElement("div");v.className="qr-ecran sc-ecran";v.style.zIndex=1000;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
+ v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="sc-c"></div>`;document.body.appendChild(v);
+ v.querySelector(".zv-x").onclick=()=>{try{if(v._fl)v._fl.getTracks().forEach(t=>t.stop());}catch(e){}v.remove();};
+ let st="";try{st=(await navigator.permissions.query({name:"camera"})).state;}catch(e){}
+ if(st==="granted"||(st!=="denied"&&localStorage.getItem("djm-cam-ok")==="1"))return scDemarre(v);
+ scAutorise(v,st==="denied");}
+function scAutorise(v,refus){const c=v.querySelector(".sc-c");if(!c)return;
+ c.innerHTML=`<span class="sc-cam">${ico("image",30)}</span><b>${refus?"Appareil photo bloqué":"Autorise l'appareil photo"}</b>
+  <small>${refus?"Le téléphone a refusé l'appareil photo pour MaraXib.":"MaraXib l'utilise seulement pour lire le QR. Ton téléphone va te demander ton accord."}</small>
+  <button class="sc-ph" type="button">${ico("check",18)}<span>${refus?"Réessayer":"Autoriser l'appareil photo"}</span></button>
+  ${scBoutonPhoto(true)}${refus?`<small class="sc-aide">${scGuide()}</small>`:""}`;
+ c.querySelector("button.sc-ph").onclick=()=>scDemarre(v);}
+async function scDemarre(v){let fl=null;const c=v.querySelector(".sc-c");if(!c||!v.isConnected)return;
+ c.innerHTML=`<div class="sc-v"><video playsinline muted autoplay></video><i class="sc-cadre"><i></i></i></div><b>Scanne le QR</b><small>Place le QR dans le cadre</small>`;
+ const fin=()=>{try{if(fl)fl.getTracks().forEach(t=>t.stop());}catch(e){}v.remove();};
+ const gum=k=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia(k):Promise.reject(Object.assign(new Error("x"),{name:"NotSupportedError"}));
  let err=null;try{fl=await gum({video:{facingMode:{ideal:"environment"}},audio:false});}catch(e){err=e;}
  if(!fl&&err&&err.name!=="NotAllowedError"&&err.name!=="SecurityError"){try{fl=await gum({video:true,audio:false});err=null;}catch(e){err=e;}}
- if(!fl){const c=v.querySelector(".sc-c"),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),refus=err&&(err.name==="NotAllowedError"||err.name==="SecurityError");
-  if(c)c.innerHTML=`<span class="pic">${ico("cadenas",22)}</span><b>${refus?"Appareil photo bloqué":"Appareil photo indisponible"}</b>
-   <small>Prends le QR en photo : l'appli le lit.</small>${scBoutonPhoto()}
-   ${refus?`<small class="sc-aide">${ios?"Pour scanner en direct : Réglages › Apps › Safari › Appareil photo › Autoriser, puis rouvre l'appli.":"Pour scanner en direct : autorise l'appareil photo pour ce site dans les réglages du navigateur."}</small>`:""}`;
-  return;}
+ if(!fl){localStorage.removeItem("djm-cam-ok");const refus=!err||err.name==="NotAllowedError"||err.name==="SecurityError";
+  if(refus||scAppareil()==="app")return scAutorise(v,true);
+  c.innerHTML=`<span class="sc-cam">${ico("cadenas",26)}</span><b>Appareil photo indisponible</b><small>Prends le QR en photo : l'appli le lit.</small>${scBoutonPhoto()}`;return;}
+ localStorage.setItem("djm-cam-ok","1");v._fl=fl;
  if(!v.isConnected){fl.getTracks().forEach(t=>t.stop());return;}
- const vid=v.querySelector("video");vid.srcObject=fl;try{await vid.play();}catch(e){}
- const cc=v.querySelector(".sc-c");if(cc)cc.insertAdjacentHTML("beforeend",scBoutonPhoto());
+ const vid=c.querySelector("video");vid.srcObject=fl;try{await vid.play();}catch(e){}
+ c.insertAdjacentHTML("beforeend",scBoutonPhoto(true));
  let lire=null;
  if("BarcodeDetector" in window){try{const bd=new BarcodeDetector({formats:["qr_code"]});lire=async()=>{const r=await bd.detect(vid);return r[0]&&r[0].rawValue||"";};}catch(e){}}
  if(!lire){try{const jq=await chargeJsQR(),cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
   lire=async()=>{const w=vid.videoWidth,hh=vid.videoHeight;if(!w)return "";const s=Math.min(1,640/Math.max(w,hh));cv.width=w*s|0;cv.height=hh*s|0;cx.drawImage(vid,0,0,cv.width,cv.height);const r=jq(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:"dontInvert"});return r?r.data:"";};}catch(e){}}
  if(!lire){toast("Scanner indisponible");fin();return;}
- let t0=0;const tour=async now=>{if(!v.isConnected)return;if(now-t0>180){t0=now;try{const c=scCode(await lire());
-   if(c){try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}fin();location.hash=c;return;}}catch(e){}}requestAnimationFrame(tour);};requestAnimationFrame(tour);}
-document.head.insertAdjacentHTML("beforeend",`<style id="sc-css2">.sc-ph{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:12px 18px;border-radius:14px;background:var(--or,#C7AC73);color:var(--nuit,#08201D);font-weight:700;cursor:pointer}.sc-ecran .sc-aide{opacity:.7;max-width:300px;line-height:1.4}.sc-ecran .sc-c>small{max-width:320px}</style>`);
+ let t0=0;const tour=async now=>{if(!v.isConnected){try{fl.getTracks().forEach(t=>t.stop());}catch(e){}return;}if(now-t0>180){t0=now;try{const k=scCode(await lire());
+   if(k){try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}fin();location.hash=k;return;}}catch(e){}}requestAnimationFrame(tour);};requestAnimationFrame(tour);}
+document.head.insertAdjacentHTML("beforeend",`<style id="sc-css2">.sc-ph{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:12px 18px;border-radius:14px;background:var(--or,#C7AC73);color:var(--nuit,#08201D);font-weight:700;cursor:pointer}.sc-ecran .sc-aide{opacity:.75;max-width:300px;line-height:1.45;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}.sc-ph2{background:transparent;color:var(--or,#ECC462);border:1px solid var(--or,#ECC462);font-weight:600}.sc-ecran button.sc-ph{border:0;font:inherit;font-weight:700}.sc-cam{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(236,196,98,.14);color:var(--or,#ECC462);margin-bottom:4px}.sc-ecran .sc-c>small{max-width:320px}</style>`);
 /* Coran de la semaine : les 30 juz donnés chacun à un membre (coran/{lundi}/juz/{n}) ; chacun coche quand il a fini ; tout le monde voit l'avancement */
 const CS={ok:0,en:0,sem:"",J:[]};
 const lundi=(d=new Date())=>{const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x.toISOString().slice(0,10);};
