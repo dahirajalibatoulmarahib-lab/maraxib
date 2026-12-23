@@ -8092,7 +8092,7 @@ async function kdMontre(sens){const L=$("#kdL"),d=KD.d;if(!L||!d)return;const P=
   html=P.map((n,i)=>{if(!n)return `<div class="kd-p g vide" data-a="${(C[0].a*C[0].w/C[0].h).toFixed(4)}"></div>`;const c=C[i];
    return `<div class="kd-p ${i?"g":"d"}" data-a="${(c.a*c.w/c.h).toFixed(4)}"><img src="${U[i]}" alt="Page ${n}" draggable="false" style="width:${(100/c.w).toFixed(3)}%;height:${(100/c.h).toFixed(3)}%;left:${(-c.x/c.w*100).toFixed(3)}%;top:${(-c.y/c.h*100).toFixed(3)}%"></div>`;}).join("");
   if(sens)await new Promise(r=>setTimeout(r,Math.max(0,160-(Date.now()-t0))));if(tk!==KD.mt)return;}
- const pose=()=>{L.innerHTML=html;L.classList.remove("av","ar");kdMise();const sc=$("#kdSc");if(sc){sc.scrollTop=0;if(KD.z<=1.02)sc.scrollLeft=0;}
+ const pose=()=>{L.innerHTML=html;L.classList.remove("av","ar");kdMise();const sc=$("#kdSc");if(sc){sc.scrollTop=0;sc.scrollLeft=KD.z<=1.02?0:sc.scrollWidth;}
   const t=`${P.filter(Boolean).join("–")} / ${d.n}`,pg=$("#kdPg");if(pg)pg.textContent=t;const pl=$("#kdPil");if(pl)pl.textContent=t;kdRetour();
   if(!tx){const last=Math.max(...P);for(let i=1;i<=2;i++)if(last+i<=d.n)kdRogne(kdImg(d.dir,last+i));}};
  if(sens&&L.children.length){L.classList.add(sens>0?"av":"ar");setTimeout(()=>{if(tk===KD.mt)pose();},tx?160:0);}else pose();}
@@ -8196,7 +8196,7 @@ body.kd-on .nav-bas,body.kd-on .fab-plus,body.kd-on header.top,body.kd-on #app>h
 .kd-fin{z-index:6}
 @media (min-width:760px){.kd-bar{flex-wrap:nowrap}.kd-l1{flex:1 1 auto}}
 @media (max-width:420px){.kd-l2{width:100%;justify-content:space-between}}
-.kd-e{max-width:760px;margin:0 auto;padding-bottom:96px}
+.kd-e{max-width:760px;margin:0 auto;padding-bottom:calc(96px + var(--kd-nb,0px))}
 .kd-e-h{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px 44px;text-align:center;background:radial-gradient(120% 120% at 50% 0%,var(--carte,#0C2E2A),var(--nuit,#08201D));border-radius:0 0 28px 28px}
 .kd-e-h b{font-size:1.45rem;color:var(--or);letter-spacing:.01em}.kd-e-h small{opacity:.7;font-size:.8rem}
 .kd-e-logo{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(199,172,115,.3);box-shadow:0 14px 34px rgba(0,0,0,.35);margin-bottom:8px;animation:kdLogo .6s cubic-bezier(.2,.8,.2,1)}
@@ -8234,7 +8234,7 @@ body:has(.kd-e) .fab-plus{display:none}
 .kd-e-bas{position:fixed;left:0;right:0;bottom:var(--kd-nb,0px);z-index:40;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--fond,var(--nuit,#08201D)) 60%,transparent);display:flex;justify-content:center;pointer-events:none}
 .kd-e-go{pointer-events:auto;width:min(100%,560px);min-height:54px;border-radius:18px;border:0;background:var(--or,#C7AC73);color:var(--nuit,#08201D);display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1rem inherit;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:0 16px}
 .kd-e-go span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kd-e-go:disabled{opacity:.45;cursor:default;box-shadow:none}
+.kd-e-go:disabled{cursor:default;box-shadow:none;background:#6d6a50;background:color-mix(in srgb,var(--or,#ECC462) 42%,var(--nuit,#04262A));color:rgba(255,255,255,.55)}
 </style>`);
 /* ---------- Bilan des séances ---------- */
 PAGES["kourel-bilan"]=()=>{if(!kdChef())return PAGES.kourel();KD.biL=null;setTimeout(kdBilan,0);
@@ -8319,24 +8319,70 @@ document.head.insertAdjacentHTML("beforeend",`<style id="hx-css">
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
 </style>`);
 const HX_PG=n=>`assets/xassidas_pdf/jalibatoul_marahib/p${String(n).padStart(2,"0")}.webp`;
+/* Nos innovations (23/12, 2e version) : chaque module montre, étape par étape, le vrai écran de l'appli dans un téléphone ; un doigt touche les boutons dans l'ordre. Captures : assets/accueil/hx/*.webp */
+const HXI=n=>`assets/accueil/hx/${n}.webp`;
+const hxEt=(n,cap,img,o={})=>()=>{const T=o.t||[],d0=o.d0||.9;
+ const ph=k=>`<span class="hx-ph" style="--k:${k}"><span class="hx-ec"><span class="hx-zm${o.z?" z":""}"${o.z?` style="--zx:${o.z[0]}%;--zy:${o.z[1]}%;--zs:${o.z[2]||1.7};--zd:${o.z[3]||.8}s"`:""}><img src="${HXI(img)}" alt="" loading="lazy">${o.img2?`<img class="hx-i2" src="${HXI(o.img2)}" alt="" loading="lazy" style="--d:${(1.9+k*.35).toFixed(2)}s">`:""}
+  ${(k&&o.seul?[]:T).map((p,i)=>`<i class="hx-do" style="left:${p[0]}%;top:${p[1]}%;--d:${(d0+i*.8).toFixed(2)}s"></i>`).join("")}${o.pin?`<i class="hx-pin a"></i><i class="hx-pin b"></i>`:""}</span></span></span>`;
+ return `<div class="hx-et${o.duo?" duo":""}"><span class="hx-n">Étape ${n}</span><b class="hx-c">${cap}</b><div class="hx-tels">${ph(0)}${o.duo?ph(1):""}</div></div>`;};
 const HX={
  kd:{lien:"#kourel",nom:"Kourel en direct",ic:"kurel",s:[
-  ()=>`<img class="hx-bg" src="assets/dahira/photos/kurel_cercle.webp" alt="" loading="lazy"><span class="hx-om"></span><span class="hx-tx"><small>Kourel</small><b>Les xassidas de Serigne Touba</b><span>transmises de génération en génération</span></span>`,
-  ()=>`<div class="hx-tab"><img src="${HX_PG(1)}" alt="" loading="lazy"><img src="${HX_PG(2)}" alt="" loading="lazy"></div><span class="hx-cap">Le kourel les chante ensemble, sur tablettes et téléphones</span>`,
-  ()=>`<span class="hx-gros">Et si tout le kourel avançait <em>ensemble</em> ?</span>`,
-  ()=>`<div class="hx-duo"><span class="hx-tel"><div class="hx-qr">${HX.qr||""}<span>KOUREL</span></div></span><span class="hx-tel b"><div><span class="hx-ok">${ico("check",18)}</span><span>Séance rejointe</span></div></span></div><span class="hx-cap">Le responsable affiche le QR, chacun le scanne dans l'appli</span>`,
-  ()=>`<div class="hx-duo" style="position:relative"><span class="hx-tel"><div><img class="hx-pg" src="${HX_PG(3)}" alt="" loading="lazy"></div></span><span class="hx-fl">⟵</span><span class="hx-tel"><div><img class="hx-pg" src="${HX_PG(3)}" alt="" loading="lazy"></div></span></div><span class="hx-cap">Il tourne la page : chaque appareil suit, au même instant</span>`,
+  ()=>`<img class="hx-bg" src="assets/dahira/photos/kurel_cercle.webp" alt="" loading="lazy"><span class="hx-om"></span><span class="hx-tx"><small>Kourel en direct</small><b>Tout le kourel sur la même page</b><span>Le responsable tourne, chaque appareil suit</span></span>`,
+  hxEt(1,"Choisis Responsable","kd1",{t:[[26,44]]}),
+  hxEt(2,"Choisis la xassida, puis Lancer","kd2",{t:[[19,48],[48,87]]}),
+  hxEt(3,"Montre le QR au kourel","kd3",{z:[50,42,1.25,.6]}),
+  hxEt(4,"Chacun scanne dans l'appli","kd4",{t:[[50,68]]}),
+  hxEt(5,"Tu tournes la page : tous suivent","kd5",{duo:1,seul:1,img2:"kd6",t:[[14,50]],d0:1.3}),
+  hxEt(6,"Zoome, lis seul, puis reviens","kd7",{pin:1,z:[50,45,1.3,1.1]}),
   ()=>`<div class="hx-fin"><span class="hx-ic">${ico("kurel",30)}</span><b>Kourel en direct</b><small>Répétition · Prestation · ouvert à tous</small><span class="hx-go">Lancer</span></div>`]},
  doll:{lien:"#doll-xassida",nom:"Doll Xassida",ic:"xassidas",s:[
-  ()=>`<div class="hx-fan">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:${(i-1)*12}deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Choisis tes xassidas</span>`,
-  ()=>`<div class="hx-fan hx-pile">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:0deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Elles deviennent un seul PDF, ton recueil</span>`,
-  ()=>`<span class="hx-gros">Lis d'un trait, <em>même hors ligne</em></span>`,
+  ()=>`<div class="hx-fan">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:${(i-1)*12}deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Doll Xassida · tes xassidas en un seul PDF</span>`,
+  hxEt(1,"Coche tes xassidas","doll1",{t:[[18,36],[18,62],[48,62]],d0:.7}),
+  hxEt(2,"Donne un nom, puis Créer","doll2",{t:[[70,57]]}),
+  hxEt(3,"Ton recueil est prêt","doll3",{t:[[31,51]]}),
+  hxEt(4,"Lis d'un trait, même hors ligne","doll4",{z:[50,70,1.35,1]}),
   ()=>`<div class="hx-fin"><span class="hx-ic">${ico("xassidas",30)}</span><b>Doll Xassida</b><small>Recueils · télécharger · partager</small><span class="hx-go">Créer</span></div>`]},
- rep:{lien:"#repetition",nom:"Répétition",ic:"repetition",s:[
+ rep:{lien:"#rep-choix",nom:"Répétition",ic:"repetition",s:[
   ()=>`<img class="hx-bg" src="assets/dahira/photos/kurel_chant.webp" alt="" loading="lazy"><span class="hx-om"></span><span class="hx-tx"><small>Répétition</small><b>Répéter les xassidas du kourel</b><span>à la maison, à son rythme</span></span>`,
-  ()=>`<div class="hx-duo"><span class="hx-tel"><div><img src="${HX_PG(4)}" alt="" loading="lazy" style="height:72%"><span class="hx-onde">${"<i></i>".repeat(14)}</span></div></span></div><span class="hx-cap">Le PDF et le son ensemble, passage par passage</span>`,
-  ()=>`<span class="hx-gros">A ⇄ B, vitesse, tonalité : <em>chacun à son rythme</em></span>`,
-  ()=>`<div class="hx-fin"><span class="hx-ic">${ico("repetition",30)}</span><b>Répétition</b><small>Kurel 1 · Kurel 2 · Répétition libre</small><span class="hx-go">Ouvrir</span></div>`]}};
+  hxEt(1,"Choisis une xassida","rep1",{t:[[15,77]]}),
+  hxEt(2,"Le PDF et le son ensemble","rep2",{t:[[38,85]]}),
+  hxEt(3,"Marque A et B : le passage tourne","rep2",{z:[50,68,1.6,.6],t:[[24,65],[72,65],[48,70]],d0:1.4}),
+  hxEt(4,"Vitesse et tonalité, à ton rythme","rep2",{z:[50,52,1.6,.6],t:[[14,55],[91,55]],d0:1.4}),
+  ()=>`<div class="hx-fin"><span class="hx-ic">${ico("repetition",30)}</span><b>Répétition</b><small>Répétition libre · Kurel 1 · Kurel 2</small><span class="hx-go">Ouvrir</span></div>`]}};
+document.head.insertAdjacentHTML("beforeend",`<style id="hx-css2">
+.hx{aspect-ratio:4/5}
+@media (min-width:760px){.hx-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hx-et{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 12px 0}
+.hx-n{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or,#C7AC73);font-weight:700}
+.hx-c{font-size:1rem;line-height:1.25;text-align:center;max-width:22ch;min-height:2.5em;display:flex;align-items:center}
+.hx-tels{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.hx-ph{height:96%;aspect-ratio:512/912;flex:none;background:#0a0f0e;border-radius:24px 24px 0 0;padding:6px 6px 0;box-shadow:0 -6px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);position:relative}
+.hx-ph::before{content:"";position:absolute;top:10px;left:50%;width:22%;height:5px;border-radius:9px;background:#000;transform:translateX(-50%);z-index:3}
+.hx-et.duo .hx-ph{height:86%}
+.hx-ec{display:block;position:relative;width:100%;height:100%;border-radius:18px 18px 0 0;overflow:hidden;background:#0c2420}
+.hx-zm{position:absolute;left:0;top:0;width:100%;aspect-ratio:500/900;transform-origin:var(--zx,50%) var(--zy,50%)}
+.hx-zm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hx-i2{opacity:0}
+.hx-do{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.4);opacity:0;transform:scale(.4);z-index:2;pointer-events:none}
+.hx-do::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--or,#C7AC73);opacity:0}
+.hx-pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff;opacity:0;z-index:2;left:45%;top:48%}
+.hx-pin.b{left:55%;top:52%}
+.hx-s.on .hx-ph{animation:hxTel .7s calc(.1s + var(--k,0)*.18s) both}
+@keyframes hxTel{from{opacity:0;transform:translateY(26px)}}
+.hx-s.on .hx-et .hx-n,.hx-s.on .hx-et .hx-c{animation:hxMonte .6s .05s both}
+.hx-s.on .hx-do{animation:hxDoigt .9s var(--d) both}
+.hx-s.on .hx-do::after{animation:hxOnd .7s calc(var(--d) + .3s) both}
+@keyframes hxDoigt{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}55%{transform:scale(.78)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes hxOnd{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+.hx-s.on .hx-zm.z{animation:hxFoc 1.1s var(--zd,.8s) cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes hxFoc{to{transform:scale(var(--zs,1.7))}}
+.hx-s.on .hx-i2{animation:hxI2 .5s var(--d) forwards}
+@keyframes hxI2{from{opacity:0;transform:translateX(-14%)}to{opacity:1;transform:none}}
+.hx-s.on .hx-pin.a{animation:hxPinA 1.3s .9s both}.hx-s.on .hx-pin.b{animation:hxPinB 1.3s .9s both}
+@keyframes hxPinA{0%{opacity:0}20%{opacity:1;left:45%;top:48%}90%{opacity:1;left:28%;top:36%}100%{opacity:0;left:28%;top:36%}}
+@keyframes hxPinB{0%{opacity:0}20%{opacity:1;left:55%;top:52%}90%{opacity:1;left:72%;top:64%}100%{opacity:0;left:72%;top:64%}}
+@media (prefers-reduced-motion:reduce){.hx-s.on .hx-do,.hx-s.on .hx-zm.z,.hx-s.on .hx-pin{animation:none}}
+</style>`);
 const blocHx=()=>`${titreBloc("Nos innovations")}<div class="hx-row">${["kd","doll","rep"].map(k=>{const H=HX[k];return `<a class="hx" href="${H.lien}" data-hx="${k}" aria-label="${H.nom}"><span class="hx-bar">${H.s.map(()=>"<i></i>").join("")}</span>${H.s.map((f,i)=>`<div class="hx-s${i?"":" on"}">${f()}</div>`).join("")}</a>`;}).join("")}</div>`;
 let HXT=0;
 function hxInit(){clearInterval(HXT);const L=[...document.querySelectorAll("#app .hx")];if(!L.length)return;
@@ -8345,7 +8391,7 @@ function hxInit(){clearInterval(HXT);const L=[...document.querySelectorAll("#app
  const pose=(c,i)=>{const S=c.querySelectorAll(".hx-s"),B=c.querySelectorAll(".hx-bar i");c.dataset.i=i;S.forEach((s,j)=>s.classList.toggle("on",j===i));B.forEach((b,j)=>{b.classList.remove("on");b.classList.toggle("vu",j<i);});void c.offsetWidth;if(B[i])B[i].classList.add("on");};
  L.forEach(c=>pose(c,0));
  HXT=setInterval(()=>{if(!L[0].isConnected){clearInterval(HXT);if(io)io.disconnect();return;}if(document.hidden)return;
-  L.forEach(c=>{if(!vu.has(c))return;const n=c.querySelectorAll(".hx-s").length,i=(+c.dataset.i+1)%n;pose(c,i);});},3600);}
+  L.forEach(c=>{if(!vu.has(c))return;const n=c.querySelectorAll(".hx-s").length,i=(+c.dataset.i+1)%n;pose(c,i);});},4200);}
 function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
@@ -9868,7 +9914,7 @@ if(/^#genie/.test(location.hash))route();
 <script src="assets/js/doll.js?v=3"></script>
 <script>
 /* ESSAI Kourel en direct : données fictives dans ce navigateur (localStorage kdE), aucune écriture dans la vraie base */
-(function(){const r=new URLSearchParams(location.search).get("r")||"chef";if(/suiv/.test(location.search))Object.keys(localStorage).filter(k=>k.startsWith("djm-kd-c-")).forEach(k=>localStorage.removeItem(k));
+(function(){const r=new URLSearchParams(location.search).get("r")||"chef";
  const CE=r==="anon"?null:{uid:r==="chef"?"u1":"u2",n:r==="chef"?"Responsable essai":"Membre essai",r:r==="chef"?"kurel":"membre",c:"0001",tel:"221",rt:"x",dr:null};COMPTE=CE;setInterval(()=>{if(COMPTE!==CE)COMPTE=CE;},300);
  const L=()=>JSON.parse(localStorage.getItem("kdE")||"{}"),S=o=>localStorage.setItem("kdE",JSON.stringify(o));
  if(!localStorage.getItem("kdE")){const o={};const mk=(id,j,t,x,nb,k,min)=>{o["/kdirect/"+id]={name:"x/kdirect/"+id,fields:fsEnc({par:"u1",parN:"Responsable essai",kurel:k,dir:"assets/xassidas_pdf/jalibatoul_marahib",t,n:96,p:1,v:2,etat:"fini",debut:j+"T17:40:00Z",maj:j+"T18:40:00Z",fin:new Date(Date.parse(j+"T17:40:00Z")+min*60000).toISOString(),tours:40+nb,xs:x,nb}).fields};};
