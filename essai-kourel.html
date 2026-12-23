@@ -9430,6 +9430,7 @@ if(/^#genie/.test(location.hash))route();
   throw new Error("ERREUR");};
  const fr=fsReq;fsReq=async(...a)=>{bad('req '+a[0]+' '+a[1]);try{return await fr(...a);}catch(e){if(!/ALREADY|NOT_FOUND/.test(e.message))bad('ERR '+a[0]+' '+a[1]+' '+e.message);throw e;}};addEventListener('error',e=>bad('JS '+e.message));addEventListener('unhandledrejection',e=>bad('PR '+(e.reason&&e.reason.message)));
  const t0=toast;toast=m=>{t0(m);bad('TOAST '+m+' '+String(new Error().stack).split('\n').slice(1,4).join(' | '));};
+ kdDemarrer=eval("("+kdDemarrer.toString().replace(/^async function kdDemarrer/,"async function").replace("toast(msgFs(e.message))","bad('E '+e.message+' | '+String(e.stack).slice(0,300))")+")");
  const vrai=kdEcoute;kdEcoute=async(code,cb)=>kdSonde(code,cb);
  /* test du SDK temps réel (gstatic) : badge en haut à gauche */
  Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-firestore.js")]).then(([A,F])=>{const app=A.initializeApp({apiKey:FB_CLE,authDomain:FB_DOM,projectId:"jalibatoul-marahib"},"essai");const db=F.getFirestore(app);
