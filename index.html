@@ -2820,7 +2820,7 @@ const DAHIRAS = [
   {date:"2026-12-25", titre:"Départ pour la Grande Ziar", lieu:"Pikine Icotaf", heure:"20h00", lien:"#ziar-itineraire"},
   {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"},
   {date:"2027-01-03", titre:"Réunion générale · Kazzu Rajab", lieu:""},
-  {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba"},
+  {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba, Kër Ñang", dahira:true, annuel:true, maps:"https://maps.app.goo.gl/Rf1umsB9c355Je1S7?g_st=ac"},
   {date:"2027-01-10", hote:"Mbène Niang", lieu:"Chez Mbène Niang", repere:"Wakhinane 2"},
   {date:"2027-01-17", hote:"Ndoumbé Gueye", lieu:"Chez Ndoumbé Gueye", repere:"Wakhinane 2"},
   {date:"2027-01-24", hote:"Pape Sarr", lieu:"Chez Pape Sarr", repere:"Malika Bén Barak"},
@@ -5730,10 +5730,11 @@ const MAGAL={date:Date.UTC(2027,6,23),txt:"Vendredi 23 juillet 2027 · 18 Safar 
 function grandsJours(){const t0=aujUTC(),L=[];
  L.push({t:"Grande Ziar 2026",d:ZIAR.date,lieu:ZIAR.lieu,h:"#ziar",ic:"minaret"});
  L.push({t:"Départ pour la Ziar",d:Date.UTC(2026,11,25),reb:ZIAR.depart,lieu:"Pikine Icotaf · 20 h",h:"#ziar-itineraire",ic:"lieu"});
- DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:"",ic:"magal"}));
+ DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:x.maps||"",ic:"magal",nuit:x.dahira?"Événement du Dahira"+(x.annuel?" · chaque année":""):""}));
  L.push({t:"Laylatoul Qadr",d:LQ(),lieu:"Pikine",h:"#laylatoul-qadr",ic:"lune",nuit:"Nuit du 27e Ramadan",conf:RAMADAN.confirme});
  L.push({t:"Grand Magal de Touba",d:MAGAL.date,lieu:"Touba",h:"",ic:"magal",nuit:"18 Safar",conf:MAGAL.conf});
  return L.map(x=>({...x,j:Math.round((x.d-t0)/864e5)})).filter(x=>x.j>=0).sort((a,b)=>a.d-b.d);}
+const extH=h=>/^https?:/.test(h||"")?' target="_blank" rel="noopener"':"";
 const dateGJ=t=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
 function majReb(){document.querySelectorAll("[data-reb]").forEach(e=>{let r=Math.max(0,+e.dataset.reb-Date.now());const v=[Math.floor(r/864e5),Math.floor(r%864e5/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];
  e.querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0"));});}
@@ -5742,16 +5743,16 @@ PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
  const conf=x=>x.conf===false?`<i class="gj-cf">à confirmer</i>`:"";
  return `${entete("t-mos","Dahira","Les grands jours","")}
  <div class="wrap stack" style="gap:14px">
- ${a?`<${a.h?`a href="${a.h}"`:"div"} class="zm gj-h"><div class="zm-hd"><span class="zm-eb">${ico(a.ic,15)} Prochain grand jour</span>${a.h?chev():""}</div>
+ ${a?`<${a.h?`a href="${a.h}"${extH(a.h)}`:"div"} class="zm gj-h"><div class="zm-hd"><span class="zm-eb">${ico(a.ic,15)} Prochain grand jour</span>${a.h?chev():""}</div>
   <div class="zm-tt"><h2 class="zm-j">${a.j?"J-"+a.j:"Jour J"}</h2><span class="zm-q"><b>${esc(a.t)}</b><small>${a.nuit?a.nuit+" · ":""}${cap(dateGJ(a.d))}</small><small>${esc(a.lieu)} ${conf(a)}</small></span></div>
   ${a.j>0?`<div class="rebours zm-reb" data-reb="${a.reb||a.d}"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
  </${a.h?"a":"div"}>`:""}
- <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
+ <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"${extH(x.h)}`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
  </div>${pied()}`;};
 function grandsRdv(){const t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),L=[];
  const jz=ziarJ();if(jz>=0)L.push({j:jz,h:"#ziar",ph:"assets/histoire/touba_mosquee2.webp",eb:"Grande Ziar 2026",t:"Auprès du Khalife Général des Mourides",s:ZIAR.jourTxt+" · "+ZIAR.lieu});
  if(ZIAR.depart>Date.now()){const jdp=jd(Date.UTC(2026,11,25));L.push({j:jdp,h:"#ziar-itineraire",ph:"assets/ziar/itineraire_bus.jpg",eb:"Départ pour la Ziar",t:"Pikine Icotaf → Touba",s:ZIAR.departTxt});}
- DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>{const jm2=jd(Date.parse(x.date+"T00:00:00Z"));if(jm2>=0)L.push({j:jm2,h:"#grands-jours",ph:/kazu/i.test(x.titre)?"assets/khalifes/fallou_1.webp":"assets/histoire/touba_mosquee.webp",eb:x.titre.replace(/\s*\d{4}h$/,""),t:x.lieu?"À "+x.lieu:"",s:cap(dateGJ(Date.parse(x.date+"T00:00:00Z")))});});
+ DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>{const jm2=jd(Date.parse(x.date+"T00:00:00Z"));if(jm2>=0)L.push({j:jm2,h:"#grands-jours",ph:/kazu/i.test(x.titre)?"assets/khalifes/fallou_1.webp":"assets/histoire/touba_mosquee.webp",eb:x.titre.replace(/\s*\d{4}h$/,""),t:x.lieu?"À "+x.lieu:"",s:(x.dahira?"Avec le Dahira · ":"")+cap(dateGJ(Date.parse(x.date+"T00:00:00Z")))});});
  const jq=jd(LQ());if(jq>=0)L.push({j:jq,h:"#laylatoul-qadr",ph:"assets/dahira/femmes/f6.webp",eb:"Événement phare",t:"Laylatoul Qadr à Pikine",s:"Nuit du 27e Ramadan"+(RAMADAN.confirme?"":" · date à confirmer")});
  const jm=jd(MAGAL.date);if(jm>=0)L.push({j:jm,h:"",ph:"assets/histoire/touba_mosquee.webp",eb:"Grand Magal de Touba",t:"Le 18 Safar à Touba",s:MAGAL.txt+(MAGAL.conf?"":" (à confirmer)")});
  return L.sort((a,b)=>a.j-b.j);}
@@ -6781,7 +6782,7 @@ PAGES.evenements=()=>{if(!COMPTE)return PAGES.compte();setTimeout(chargeMesEvts,
 async function chargeMesEvts(){const z=$("#evZ");if(!z)return;try{await tokFb();const auj=isoJ(),E=(await fsList("evenements")).filter(x=>x.date>=auj).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const R={};await Promise.all(E.map(async x=>{R[x.id]=await fsGet(`/evenements/${x.id}/rsvp/${COMPTE.uid}`).catch(()=>null);}));window.EV={E,R};
   const GJ=grandsJours().filter(g=>!E.some(x=>x.date===new Date(g.d).toISOString().slice(0,10)&&String(x.titre).toLowerCase()===g.t.toLowerCase()));
-  const gjH=GJ.length?`<span class="eyebrow">Les grands jours</span>${GJ.map(g=>`<${g.h?`a href="${g.h}"`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
+  const gjH=GJ.length?`<span class="eyebrow">Les grands jours</span>${GJ.map(g=>`<${g.h?`a href="${g.h}"${extH(g.h)}`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.nuit?esc(g.nuit)+" · ":""}${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
   z.innerHTML=gjH+E.map(x=>{const r=R[x.id]&&R[x.id].rep;return `<div class="card stack" style="gap:8px"><small class="eyebrow">${fmtEvt(x)}</small><b style="font-size:1.05rem">${esc(x.titre)}</b>${x.details?`<p class="muted" style="margin:0;font-size:.9rem;white-space:pre-wrap">${esc(x.details)}</p>`:""}
    <div class="bu-2"><button class="btn ${r==="oui"?"btn-or":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','oui',this)">${r==="oui"?"✓ ":""}Je viens</button><button class="btn ${r==="non"?"btn-doux":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','non',this)">${r==="non"?"✓ ":""}Je ne peux pas</button></div></div>`;}).join("")||`<div class="card stack centre"><span class="pic">${ico("agenda",22)}</span><b>Aucun événement à venir</b></div>`;}
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
@@ -7369,9 +7370,9 @@ const PROG_DOCS={img:"assets/dahira/programme/programme_dahira.jpg",png:"assets/
 function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,tag=x.lien?"a":"div";
  const vis=x.hote?avHote(x.hote,44):`<span class="pic">${ico(x.lien?"etoile":"dahira",20)}</span>`;
  const titre=x.titre?esc(x.titre):x.hote?esc(nomsHote(x.hote).join(" & ")):"Dahira";
- const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
+ const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.annuel?"Chaque année":"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
  const d=new Date(x.t);
- return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>`:x.lien?chev():""}</${tag}>`;}
+ return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
 function listeProg(){const L=DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
  const mois=t=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
  const grp=arr=>{const G=[];arr.forEach(x=>{const m=mois(x.t);let g=G.find(z=>z.m===m);if(!g)G.push(g={m,l:[]});g.l.push(x);});return G;};
