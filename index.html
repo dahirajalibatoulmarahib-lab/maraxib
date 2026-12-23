@@ -2637,6 +2637,9 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 .xb-pts{display:flex;justify-content:center;gap:4px;margin-top:7px}
 .xb-pts i{width:4px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
 .xb-pts i.on{width:12px;background:var(--or)}
+/* Icônes au trait d'une seule couleur (or du thème) : masque SVG */
+.pm{display:inline-block;flex:none;background:#C7AC73;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.pic>.pm{display:block;width:44px;height:44px}.tuile .ic>.pm{display:block;width:46px;height:46px}.tuiles.t-ligne .tuile .ic>.pm{width:38px;height:38px}.tj-badge .ic>.pm{display:block;width:34px;height:34px}.barre-l>.pm{width:40px;height:40px}.lj-barre>.pm{width:52px;height:52px;position:relative;z-index:1}
 /* Bandeaux au trait d'une seule couleur (talibé assis + objet de la rubrique) */
 .ban-ill,.rep-ill{background:radial-gradient(90% 120% at 50% 20%,rgba(199,172,115,.10),transparent 60%),linear-gradient(150deg,#184F43,#0C2A24)}
 .ban-m{display:block;width:100%;aspect-ratio:8/3;height:auto}.ban-ill .ban-m{height:100%}
