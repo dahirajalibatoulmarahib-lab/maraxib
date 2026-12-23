@@ -9858,7 +9858,9 @@ if(/^#genie/.test(location.hash))route();
  /* test du SDK temps réel (gstatic) : badge en haut à gauche */
  Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-firestore.js")]).then(([A,F])=>{const app=A.initializeApp({apiKey:FB_CLE,authDomain:FB_DOM,projectId:"jalibatoul-marahib"},"essai");const db=F.getFirestore(app);
    F.onSnapshot(F.doc(db,"kdirect","ZZZZZ9"),s=>bad("SDK OK · doc "+(s.exists()?"existe":"absent")),e=>bad("SDK chargé · "+e.code));}).catch(e=>bad("SDK KO "+e.message));
- let nb=0;function bad(t){const b=document.createElement("div");b.style.cssText="position:fixed;top:"+(4+(nb++%12)*16)+"px;left:4px;z-index:2000;background:#000a;color:#fff;font:11px monospace;padding:3px 6px;border-radius:6px";b.textContent="ESSAI · "+r+" · "+t;document.body.appendChild(b);}
+ let nb=0;var bad=function(t){const b=document.createElement("div");b.style.cssText="position:fixed;top:"+(4+(nb++%12)*16)+"px;left:4px;z-index:2000;background:#000a;color:#fff;font:11px monospace;padding:3px 6px;border-radius:6px";b.textContent="ESSAI · "+r+" · "+t;document.body.appendChild(b);}
+ const Q=new URLSearchParams(location.search);if(Q.has("propre"))bad=()=>{};
+ setTimeout(()=>{if(Q.get("lance"))kdDemarrer(Q.get("lance"));if(Q.get("z"))kdZoomA(+Q.get("z"));if(Q.get("lib"))kdLibreTourne(+Q.get("lib"));if(Q.get("tour"))kdTourne(+Q.get("tour"));if(Q.get("bar"))kdBarre(true);if(Q.get("tr"))kdTr();if(Q.get("qr"))kdQR();if(Q.get("role"))kdRole(Q.get("role"));if(Q.get("mode"))kdMode(Q.get("mode"));if(Q.get("sel")){KD.sel=Q.get("sel");kdListe();kdBtnE();}},2500);
  route();})();
 </script>
 </body>
