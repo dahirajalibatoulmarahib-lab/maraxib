@@ -430,6 +430,13 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    // Titres des sons des podcasts renommés par l'administrateur : tout le monde les lit, seul l'administrateur écrit.
+    match /titresSons/{id} {
+      allow read: if true;
+      allow write: if admin() && id == 'telegram' && request.resource.data.keys().hasOnly(['l', 'le', 'par'])
+        && request.resource.data.l is list && request.resource.data.l.size() <= 400 && request.resource.data.par == request.auth.uid;
+    }
+
     // Tout le reste est fermé.
     match /{document=**} {
       allow read, write: if false;

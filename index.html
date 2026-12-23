@@ -4274,10 +4274,26 @@ function listeTg(i){const C=TG_CAT[i];if(!C)return null;const k="tg_"+i;if(!LIST
  LISTES[k]={cat:"#podcast-"+TG_SLUG[a],genre:"Podcast · "+TG_AUT[a],titre:C[1],voix:TG_AUT[a],desc:TG_AUT[a]+" · "+C[1],pistes:P.map(x=>({t:x[1],d:x[2],src:sonR2("telegram/"+x[3]),img:TG_PH[a]?TG_PH[a][1]:"assets/icons/icon-192.png"}))};}
  return k;}
 const tgSons=a=>TG_SONS.filter(x=>TG_CAT[x[0]][0]===a);
+/* Titres des sons renommés par l'administrateur (Firestore titresSons/telegram, champ l = ["<chemin>\t<titre>", …], lu par tous) */
+const TG_ORIG=Object.fromEntries(TG_SONS.map(x=>[x[3],x[1]]));let TG_TIT=null;
+function tgAppliquer(){TG_SONS.forEach(x=>{x[1]=(TG_TIT&&TG_TIT[x[3]])||TG_ORIG[x[3]];});
+ TG_CAT.forEach((c,i)=>{const L=LISTES["tg_"+i];if(L){const P=TG_SONS.filter(x=>x[0]===i);L.pistes.forEach((p,j)=>{if(P[j])p.t=P[j][1];});}});}
+function tgTitres(){if(TG_TIT)return Promise.resolve(TG_TIT);
+ return fsGet("/titresSons/telegram").then(d=>{TG_TIT={};((d&&d.l)||[]).forEach(v=>{const i=String(v).indexOf("\t");if(i>0)TG_TIT[v.slice(0,i)]=v.slice(i+1);});tgAppliquer();
+  if(/^#(podcast-|ecoute-tg_)/.test(location.hash))route();return TG_TIT;}).catch(()=>{TG_TIT={};return TG_TIT;});}
+setTimeout(tgTitres,0);
+function pageTgTitres(a){if(!(COMPTE&&COMPTE.r==="admin"))return pageTgAut(a);const C=TG_CAT.map((c,i)=>[c,i]).filter(([c])=>c[0]===a);
+ return `${entete("t-mos","Renommer les sons",TG_AUT[a],"","","#podcast-"+TG_SLUG[a])}<div class="wrap etroit stack" style="gap:16px">
+  ${C.map(([c,i])=>`<div><div class="eyebrow" style="margin:0 0 8px">${esc(c[1])}</div><div class="stack" style="gap:10px">${TG_SONS.filter(x=>x[0]===i).map(x=>`<label class="champ"><small style="opacity:.6">${esc(TG_ORIG[x[3]])}</small><input class="co-in tg-tit" data-k="${esc(x[3])}" type="text" maxlength="140" value="${esc(x[1])}"></label>`).join("")}</div></div>`).join("")}
+  <button type="button" class="btn btn-or" onclick="tgSauveTitres(this,${a})">Enregistrer</button></div>${pied()}`;}
+async function tgSauveTitres(b,a){b.disabled=true;const T=Object.assign({},TG_TIT||{});
+ document.querySelectorAll(".tg-tit").forEach(e=>{const k=e.dataset.k,v=e.value.trim().replace(/\s+/g," ");if(!v||v===TG_ORIG[k])delete T[k];else T[k]=v;});
+ try{await fsSet("/titresSons/telegram",{l:Object.entries(T).map(([k,v])=>k+"\t"+v),le:new Date().toISOString(),par:COMPTE.uid});TG_TIT=T;tgAppliquer();toast("Titres enregistrés");location.hash="#podcast-"+TG_SLUG[a];}
+ catch(e){toast(msgFs(e.message));b.disabled=false;}}
 function pageTgAut(a){const S=tgSons(a),C=TG_CAT.map((c,i)=>[c,i]).filter(([c])=>c[0]===a);
  return `${entete("t-mos","Podcast · en wolof",TG_AUT[a],`${S.length} sons · ${dureeTxt(S.reduce((t,x)=>t+x[2],0))}`,TG_PH[a]?`<img class="rond-pod" src="${TG_PH[a][1]}" alt="${esc(TG_AUT[a])}">`:"","#podcast")}
- <div class="wrap stack" style="gap:14px"><div class="fine">${C.map(([c,i])=>{const P=TG_SONS.filter(x=>x[0]===i);return ligneP("casque",esc(c[1]),`${P.length} son${P.length>1?"s":""}`,`href="#ecoute-tg_${i}"`,dureeTxt(P.reduce((t,x)=>t+x[2],0)));}).join("")}</div></div>${pied()}`;}
-TG_SLUG.forEach((sl,a)=>{PAGES["podcast-"+sl]=()=>pageTgAut(a);});
+ <div class="wrap stack" style="gap:14px"><div class="fine">${C.map(([c,i])=>{const P=TG_SONS.filter(x=>x[0]===i);return ligneP("casque",esc(c[1]),`${P.length} son${P.length>1?"s":""}`,`href="#ecoute-tg_${i}"`,dureeTxt(P.reduce((t,x)=>t+x[2],0)));}).join("")}</div>${COMPTE&&COMPTE.r==="admin"?`<a class="lien-or" href="#podcast-${TG_SLUG[a]}-titres">Renommer les sons</a>`:""}</div>${pied()}`;}
+TG_SLUG.forEach((sl,a)=>{PAGES["podcast-"+sl]=()=>pageTgAut(a);PAGES["podcast-"+sl+"-titres"]=()=>pageTgTitres(a);});
 PAGES.drouss=()=>{setTimeout(()=>{if(location.hash==="#drouss")location.replace("#podcast");},0);return PAGES.podcast();};
 PAGES["essai-zikrs"]=PAGES.zikrs;
 function pageZC(k){const c=ZC.find(x=>x.k===k);if(!c)return PAGES.zikrs();const L=zcL(c);
@@ -6211,7 +6227,7 @@ const fsDec=d=>{const o={id:d.name.split("/").pop()};for(const [k,v] of Object.e
 async function fsReq(meth,chemin,corps,anonyme){const h={"Content-Type":"application/json"};if(!anonyme)h.Authorization="Bearer "+await tokFb();
  const r=await fetch(FS+chemin,{method:meth,headers:h,body:corps?JSON.stringify(corps):undefined});const j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error((j.error&&j.error.status)||"ERREUR");return j;}
-async function fsGet(p){try{return fsDec(await fsReq("GET",p,null,/^\/(registre|voix)\//.test(p)));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
+async function fsGet(p){try{return fsDec(await fsReq("GET",p,null,/^\/(registre|voix|titresSons)\//.test(p)));}catch(e){if(e.message==="NOT_FOUND")return null;throw e;}}
 async function fsList(col){let out=[],tk="";do{const j=await fsReq("GET",`/${col}?pageSize=300${tk?"&pageToken="+encodeURIComponent(tk):""}`);out=out.concat((j.documents||[]).map(fsDec));tk=j.nextPageToken||"";}while(tk);return out;}
 const fsSet=(p,o)=>fsReq("PATCH",p,fsEnc(o));
 const fsMaj=(p,o)=>fsReq("PATCH",p+"?"+Object.keys(o).map(k=>"updateMask.fieldPaths="+k).join("&")+"&currentDocument.exists=true",fsEnc(o));
