@@ -441,23 +441,29 @@ service cloud.firestore {
     }
 
     // Kourel en direct : celui qui lance la séance tourne la page de la xassida, chaque tablette suit.
-    // Lancer une séance = droit « kdirect », coché par l'administrateur pour les rôles de son choix.
+    // Droit « kdirect » (coché par l'administrateur) : voir le bilan des séances dans l'application.
     // Une séance se lit par son code (QR), même sans compte. Une prestation ouverte se voit dans la liste, même sans compte.
     function chefKd() { return a('kdirect'); }
     function kdDir(v) { return v is string && v.size() <= 120 && v.matches('^assets/xassidas_pdf/[a-z0-9_]+$'); }
     match /kdirect/{code} {
       allow get: if true;
       allow list: if estMembre() || (resource.data.ty == 'pres' && resource.data.etat == 'ouvert');
-      allow create: if chefKd() && code.matches('^[A-Z2-9]{6}$')
-        && request.resource.data.keys().hasOnly(['par', 'parN', 'ty', 'kurel', 'dir', 't', 'n', 'p', 'v', 'etat', 'debut', 'maj', 'fin', 'tours', 'xs', 'nb'])
-        && request.resource.data.par == request.auth.uid && texte(request.resource.data.parN, 60)
+      // Tout le monde peut lancer une séance, même sans compte. Seul l'appareil qui l'a lancée la fait avancer :
+      // il garde une clé secrète ; la base n'en connaît que l'empreinte (h). À chaque page il montre la clé (k) et donne l'empreinte de la suivante.
+      allow create: if code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['par', 'parN', 'ty', 'kurel', 'dir', 't', 'n', 'p', 'v', 'etat', 'debut', 'maj', 'fin', 'tours', 'xs', 'nb', 'h', 'k'])
+        && request.resource.data.par == (connecte() ? request.auth.uid : '') && texte(request.resource.data.parN, 60)
+        && request.resource.data.h is string && request.resource.data.h.matches('^[0-9a-f]{64}$') && request.resource.data.k == ''
         && request.resource.data.ty in ['rep', 'pres'] && request.resource.data.kurel in ['', 'kurel-1', 'kurel-2'] && kdDir(request.resource.data.dir) && texte(request.resource.data.t, 120)
         && request.resource.data.n is int && request.resource.data.n > 0 && request.resource.data.n <= 2000
         && request.resource.data.p == 1 && request.resource.data.v in [1, 2] && request.resource.data.etat == 'ouvert'
         && texte(request.resource.data.debut, 40) && texte(request.resource.data.maj, 40) && request.resource.data.fin == ''
         && request.resource.data.tours == 0 && request.resource.data.xs is list && request.resource.data.xs.size() <= 1 && request.resource.data.nb == 0;
-      allow update: if ((connecte() && resource.data.par == request.auth.uid) || admin()) && resource.data.etat == 'ouvert'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['p', 'v', 'dir', 't', 'n', 'maj', 'tours', 'xs', 'etat', 'fin', 'nb'])
+      allow update: if resource.data.etat == 'ouvert'
+        && request.resource.data.k is string && request.resource.data.k.size() >= 20 && request.resource.data.k.size() <= 80
+        && hashing.sha256(request.resource.data.k).toHexString().lower() == resource.data.h
+        && request.resource.data.h is string && request.resource.data.h.matches('^[0-9a-f]{64}$') && request.resource.data.h != resource.data.h
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['p', 'v', 'dir', 't', 'n', 'maj', 'tours', 'xs', 'etat', 'fin', 'nb', 'h', 'k'])
         && request.resource.data.n is int && request.resource.data.n > 0 && request.resource.data.n <= 2000
         && request.resource.data.p is int && request.resource.data.p >= 1 && request.resource.data.p <= request.resource.data.n
         && request.resource.data.v in [1, 2] && request.resource.data.etat in ['ouvert', 'fini']
@@ -465,11 +471,11 @@ service cloud.firestore {
         && request.resource.data.tours is int && request.resource.data.xs is list && request.resource.data.xs.size() <= 50
         && request.resource.data.nb is int && request.resource.data.nb >= 0;
       allow delete: if admin();
-      // Les tablettes qui ont rejoint la séance (pour le compte et le bilan).
+      // Les appareils qui ont rejoint la séance (seulement leur nombre est utilisé).
       match /ici/{id} {
         allow create: if id.matches('^[a-z0-9]{8,30}$') && get(/databases/$(database)/documents/kdirect/$(code)).data.etat == 'ouvert'
-          && request.resource.data.keys().hasOnly(['n', 'le']) && texte(request.resource.data.n, 60) && texte(request.resource.data.le, 40);
-        allow read: if admin() || chefKd() || (connecte() && get(/databases/$(database)/documents/kdirect/$(code)).data.par == request.auth.uid);
+          && request.resource.data.keys().hasOnly(['n', 'le']) && request.resource.data.n == '' && texte(request.resource.data.le, 40);
+        allow read: if true;
       }
     }
 
