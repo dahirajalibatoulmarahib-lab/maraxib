@@ -28,13 +28,14 @@ window.blocDoll=function(){
  <div class="dl-rail"><a class="dl-c dl-plus" href="#doll-xassida" aria-label="Créer un Doll Xassida"><span class="dl-pc">${icd("plus",30)}</span><b>Doll Xassida</b></a>${cartes}</div></section>`;};
 
 /* Choisir les xassidas */
+/* Même nom, plusieurs PDF : on précise l'écriture (Arabe, Wolof…) comme dans Drous */
+function versionDe(p){try{const V=tous().filter(x=>norm(x.t)===norm(p.t));return V.length>1?nomVersEs(V,V.find(x=>cleX(x)===cleX(p))):"";}catch(e){return "";}}
 function grille(){const q=norm(FQ),L=tous().filter(p=>!q||norm(p.t).includes(q));
  return L.length?`<div class="lc-grille lc-petit dl-g">${L.map(p=>{const k=cleX(p),n=SEL.indexOf(k)+1;
-  return `<button type="button" class="lc-carte dl-x${n?" on":""}" data-k="${esc(k)}" onclick="dollCoche(this)" aria-pressed="${!!n}"><span class="lc-couv">${couvDe(p)?`<img src="${couvDe(p)}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="dl-rond">${n||""}</i></span><b>${esc(p.t)}</b></button>`;}).join("")}</div>`
+  return `<button type="button" class="lc-carte dl-x${n?" on":""}" data-k="${esc(k)}" onclick="dollCoche(this)" aria-pressed="${!!n}"><span class="lc-couv">${couvDe(p)?`<img src="${couvDe(p)}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="dl-rond">${n||""}</i></span><b>${esc(p.t)}</b>${versionDe(p)?`<small>${esc(versionDe(p))}</small>`:""}</button>`;}).join("")}</div>`
   :`<p class="muted centre" style="padding:24px 0">Aucune xassida</p>`;}
-function barre(){const n=SEL.length;return `<div class="dl-barre${n?" on":""}" id="dlBarre"><span><b>${n}</b> xassida${n>1?"s":""}${n?` · ${nbP(SEL.map(parCle).filter(Boolean))} pages`:""}</span><button type="button" class="btn btn-or" ${n?"":"disabled"} onclick="dollNom()">Suivant</button></div>`;}
-PAGES["doll-xassida"]=()=>`<div class="env-sobre"><section class="tete-k"><div class="wrap"><a href="#les-xassidas" class="lien-or dl-ret" aria-label="Retour" onclick="dollVersDrous()">←</a>
- <div class="dl-hero"><span class="dl-pc">${icd("plus",28)}</span><div><h1>Doll Xassida</h1><p>Un seul PDF</p></div></div></div></section>
+function barre(){const n=SEL.length;return `<div class="dl-barre${n?" on":""}" id="dlBarre"><span><b>${n}</b> xassida${n>1?"s":""}${n?` · ${pg(nbP(SEL.map(parCle).filter(Boolean)))}`:""}</span><button type="button" class="btn btn-or" ${n?"":"disabled"} onclick="dollNom()">Suivant</button></div>`;}
+PAGES["doll-xassida"]=()=>`<div class="env-sobre"><section class="tete-k"><div class="wrap"><div class="dl-hero"><span class="dl-pc">${icd("plus",28)}</span><div><h1>Doll Xassida</h1><p>Un seul PDF</p></div></div></div></section>
  <div class="wrap" style="padding-top:14px;padding-bottom:150px"><div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Rechercher" value="${esc(FQ)}" oninput="dollCherche(this.value)"></div>
  <div id="dlG">${grille()}</div></div>${barre()}</div>`;
 window.dollCherche=v=>{FQ=v;$("#dlG").innerHTML=grille();};
@@ -70,7 +71,7 @@ async function garde(L){if(!("caches" in window))return true;
 /* Lire le Doll d'un trait */
 function pageDoll(id){const d=DL.find(x=>x.id===id);if(!d){location.replace("#les-xassidas");return "";}
  const L=xasDe(d);let k=0;
- const pgs=L.map((p,j)=>`<div class="dl-sep" id="dlS${j}"><span>${j+1}</span>${esc(p.t)}</div>`+pagesDe(p).map(u=>`<img class="rp-p" src="${u}" alt="${esc(p.t)}" loading="${k++<2?"eager":"lazy"}">`).join("")).join("");
+ const pgs=L.map((p,j)=>`<div class="dl-sep" id="dlS${j}"><span>${j+1}</span>${esc(p.t)}${versionDe(p)?` · ${esc(versionDe(p))}`:""}</div>`+pagesDe(p).map(u=>`<img class="rp-p" src="${u}" alt="${esc(p.t)}" loading="${k++<2?"eager":"lazy"}">`).join("")).join("");
  return `${entete("t-xassidas","Doll Xassida",esc(d.n),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px">
  <div class="chips dl-som">${L.map((p,j)=>`<button type="button" class="chip" onclick="dollVa(${j})">${j+1} · ${esc(p.t)}</button>`).join("")}</div>
  ${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">—</p>`}</div>`)}
@@ -112,7 +113,8 @@ document.head.insertAdjacentHTML("beforeend",`<style id="doll-css">
 .dl-ret{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;font-size:1.3rem;text-decoration:none}
 .dl-hero{display:flex;align-items:center;gap:14px;padding:6px 0 10px}.dl-hero h1{margin:0;font-size:1.35rem}.dl-hero p{margin:2px 0 0;color:var(--doux);font-size:.85rem}
 .dl-hero .dl-pc{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(236,196,98,.14);border:1px solid rgba(236,196,98,.55);color:var(--or)}
-.dl-x .dl-rond{position:absolute;top:5px;right:5px;z-index:2;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(6,40,40,.45);font-style:normal;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#06393D;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.dl-x .dl-rond{position:absolute;top:5px;right:5px;z-index:2;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(6,40,40,.55);font-style:normal;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#06393D;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.dl-x small{font-size:.56rem;color:var(--or)}
 .dl-x.on{border-color:var(--or);background:linear-gradient(160deg,rgba(236,196,98,.22),rgba(236,196,98,.06))}.dl-x.on .dl-rond{background:var(--or);border-color:var(--or)}
 .dl-barre{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(12,40,38,.94);border:1px solid rgba(236,196,98,.45);box-shadow:0 12px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:.85rem;color:var(--doux);max-width:560px;margin:0 auto;transition:transform .25s,opacity .25s;transform:translateY(12px);opacity:.75}
 .dl-barre.on{transform:none;opacity:1}.dl-barre b{color:var(--or);font-size:1rem}.dl-barre .btn{min-height:42px;padding:0 20px}.dl-barre .btn:disabled{opacity:.4}
@@ -129,7 +131,9 @@ document.head.insertAdjacentHTML("beforeend",`<style id="doll-css">
 .dl-sep span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--or);color:#06393D;display:flex;align-items:center;justify-content:center;font-size:.7rem}
 .dl-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(236,196,98,.5),transparent)}
 .dl-som{margin:0}.dl-act{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}.dl-act .btn{display:inline-flex;align-items:center;gap:6px}
+.dl-choix [aria-label="Toutes les rubriques"]{display:none!important}
 </style>`);
+const marque=()=>document.body.classList.toggle("dl-choix",location.hash==="#doll-xassida");addEventListener("hashchange",marque);marque();
 /* la page a pu être affichée avant ce fichier */
 if(/^#(doll-|les-xassidas)/.test(location.hash))route();
 })();
