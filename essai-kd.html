@@ -7910,7 +7910,7 @@ PAGES["kourel-prestation"]=()=>{KD.ty="pres";localStorage.setItem("djm-kd-ty","p
 PAGES.kourel=()=>{const chef=kdChef(),R=KD.role;setTimeout(kdApres,0);
  return `<div class="kd-e">
  <header class="kd-e-h"><a class="kd-e-i" href="#repetition" aria-label="Retour">${ico("gauche",20)}</a>${chef?`<a class="kd-e-i d" href="#kourel-bilan" aria-label="Bilan des séances">${ico("stats",19)}</a>`:""}
-  <span class="kd-e-logo"><img src="assets/modules/m_kourel_direct.svg" alt="" width="84" height="84"></span><b>Kourel en direct</b><small>${location.hash==="#kourel-prestation"?"Prestation":"Répétition · Prestation"}</small></header>
+  <span class="kd-e-logo">${pmI("m_kourel_direct","","width:62px;height:62px")}</span><b>Kourel en direct</b><small>${location.hash==="#kourel-prestation"?"Prestation":"Répétition · Prestation"}</small></header>
  <section class="kd-e-f">
   <h2>Comment veux-tu participer ?</h2>
   <div class="kd-e-2">
@@ -7921,7 +7921,7 @@ PAGES.kourel=()=>{const chef=kdChef(),R=KD.role;setTimeout(kdApres,0);
  </section>
  <div class="kd-e-bas"><button class="kd-e-go" id="kdGo" type="button" onclick="kdGo()"></button></div>
  </div>${pied()}`;};
-function kdApres(){if(KD.role==="resp")kdListe();else kdEnCours();kdBtnE();}
+function kdApres(){if(KD.role==="resp")kdListe();else kdEnCours();kdBtnE();const n=$("#navBas"),r=n&&n.offsetParent?n.getBoundingClientRect():null;document.documentElement.style.setProperty("--kd-nb",(r&&r.top>innerHeight/2?Math.round(innerHeight-r.top):0)+"px");}
 function kdRole(r){KD.role=r==="resp"?"resp":"par";localStorage.setItem("djm-kd-role",KD.role);
  document.querySelectorAll(".kd-e-2 button").forEach((b,i)=>b.setAttribute("aria-pressed",(i===0)===(KD.role==="resp")));
  const p=$("#kdPan");if(p)p.innerHTML=KD.role==="resp"?kdPanResp():kdPanPar();kdApres();}
@@ -8128,6 +8128,7 @@ addEventListener("resize",()=>{if($("#kd")&&KD.d){const a=KD.dbl;kdTaille();if(a
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#kd"))kdEveil();});
 document.head.insertAdjacentHTML("beforeend",`<style id="kd-css2">
 body.kd-on{overflow:hidden}
+body.kd-on .nav-bas,body.kd-on .fab-plus,body.kd-on header.top,body.kd-on #app>header,body.kd-on .mara-b{visibility:hidden!important}
 .kd{z-index:950}
 .kd-sc{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior:contain}
 .kd-sc::-webkit-scrollbar{display:none}
@@ -8165,7 +8166,6 @@ body.kd-on{overflow:hidden}
 .kd-e-h{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px 44px;text-align:center;background:radial-gradient(120% 120% at 50% 0%,var(--carte,#06393D),var(--nuit,#04262A));border-radius:0 0 28px 28px}
 .kd-e-h b{font-size:1.45rem;color:var(--or);letter-spacing:.01em}.kd-e-h small{opacity:.7;font-size:.8rem}
 .kd-e-logo{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(236,196,98,.3);box-shadow:0 14px 34px rgba(0,0,0,.35);margin-bottom:8px;animation:kdLogo .6s cubic-bezier(.2,.8,.2,1)}
-.kd-e-logo img{width:78px;height:78px}
 @keyframes kdLogo{from{transform:scale(.7);opacity:0}}
 .kd-e-i{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--perle);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
 .kd-e-i.d{left:auto;right:14px;color:var(--or)}
@@ -8196,7 +8196,8 @@ body.kd-on{overflow:hidden}
 .kd-e-scan b{font-size:1.02rem}.kd-e-scan small{opacity:.7;font-size:.75rem}
 .kd-e-note{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);font-size:.82rem;line-height:1.45;opacity:.85}
 .kd-e-note svg{flex:none;color:var(--or);margin-top:1px}
-.kd-e-bas{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--fond,var(--nuit,#04262A)) 60%,transparent);display:flex;justify-content:center;pointer-events:none}
+body:has(.kd-e) .fab-plus{display:none}
+.kd-e-bas{position:fixed;left:0;right:0;bottom:var(--kd-nb,0px);z-index:40;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--fond,var(--nuit,#04262A)) 60%,transparent);display:flex;justify-content:center;pointer-events:none}
 .kd-e-go{pointer-events:auto;width:min(100%,560px);min-height:54px;border-radius:18px;border:0;background:var(--or,#ECC462);color:var(--nuit,#04262A);display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1rem inherit;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:0 16px}
 .kd-e-go span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kd-e-go:disabled{opacity:.45;cursor:default;box-shadow:none}
@@ -9833,7 +9834,7 @@ if(/^#genie/.test(location.hash))route();
 <script src="assets/js/doll.js?v=3"></script>
 <script>
 /* ESSAI Kourel en direct : données fictives dans ce navigateur (localStorage kdE), aucune écriture dans la vraie base */
-(function(){const r=new URLSearchParams(location.search).get("r")||"chef";window.ESSAI=1;
+(function(){const r=new URLSearchParams(location.search).get("r")||"chef";if(/suiv/.test(location.search))Object.keys(localStorage).filter(k=>k.startsWith("djm-kd-c-")).forEach(k=>localStorage.removeItem(k));
  const CE=r==="anon"?null:{uid:r==="chef"?"u1":"u2",n:r==="chef"?"Responsable essai":"Membre essai",r:r==="chef"?"kurel":"membre",c:"0001",tel:"221",rt:"x",dr:null};COMPTE=CE;setInterval(()=>{if(COMPTE!==CE)COMPTE=CE;},300);
  const L=()=>JSON.parse(localStorage.getItem("kdE")||"{}"),S=o=>localStorage.setItem("kdE",JSON.stringify(o));
  if(!localStorage.getItem("kdE")){const o={};const mk=(id,j,t,x,nb,k,min)=>{o["/kdirect/"+id]={name:"x/kdirect/"+id,fields:fsEnc({par:"u1",parN:"Responsable essai",kurel:k,dir:"assets/xassidas_pdf/jalibatoul_marahib",t,n:96,p:1,v:2,etat:"fini",debut:j+"T17:40:00Z",maj:j+"T18:40:00Z",fin:new Date(Date.parse(j+"T17:40:00Z")+min*60000).toISOString(),tours:40+nb,xs:x,nb}).fields};};
