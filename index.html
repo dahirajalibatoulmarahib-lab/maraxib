@@ -3259,7 +3259,7 @@ const accueil5=()=>`<div class="mono">${blocPriereApp()}
  ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
 </div>
 <div class="wrap">${blocDuJour()}</div>
-<div class="wrap">${titreBloc("À ne pas manquer")}${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
+<div class="wrap">${titreBloc("À ne pas manquer")}<section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
 </div>${pied(true)}`;
 PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono">${blocPriereApp()}
 <div class="wrap">
@@ -5718,7 +5718,8 @@ const repKurels=()=>`<div class="rep-2">${KURELS.map(x=>{if(!accesKurel(x.k))ret
 PAGES.repetition=()=>`${entete("t-mos","Dahira","Répétition des kurels","Le PDF et le son ensemble, passage par passage.","","#dahira")}
  <div class="wrap stack" style="gap:16px">
   <span class="rep-ill"><img src="assets/dahira/rep_kurel.svg" alt="" width="800" height="440"></span>
-  ${porte("#kourel","","kurel","Kourel en direct",kdChef()?"Démarrer · Rejoindre · Bilan":"Rejoindre la séance")}
+  ${porte("#kourel","","repetition","Répétition en direct",kdChef()?"Démarrer · Rejoindre · Bilan":"Rejoindre la séance")}
+  ${porte("#kourel-prestation","","micro","Prestation en direct","Ouverte à tous")}
   ${repKurels()}
   ${calRep()}
  </div>${pied()}`;
@@ -5806,7 +5807,7 @@ ${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre"
  <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
  <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","#grands-jours")}${blocGrandsRdv()}</div>
- <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}<a class="lj-barre" href="#coran-semaine" style="--lc:#0B4A42;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
+ <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}<div class="stack" style="gap:8px;margin-top:12px">${porte("#kourel","","repetition","Répétition en direct","QR · la page suit le responsable")}${porte("#kourel-prestation","","micro","Prestation en direct","Ouverte à tous")}</div><a class="lj-barre" href="#coran-semaine" style="--lc:#0B4A42;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t,"",G.pic)).join("")}</div></div>
  </div></div>${pied()}`;
 /* Album photos du Dahira : photos du canal Telegram, classées par année et événement (assets/dahira/album/f = grandes, t = miniatures ; « f » = section féminine) */
@@ -6294,9 +6295,9 @@ async function chargeProfil(){if(!COMPTE)return null;try{await tokFb();const p=a
 let RCFG={};
 const DROITS=[["membres","Voir les membres","compte"],["ajout","Ajouter des membres","userplus"],["inscriptions","Demandes d'adhésion","lettre"],["adiya","Voir l'adiya","monnaie"],["adiyaV","Valider l'adiya","check"],
  ["kurels","Placer dans les kurels","kurel"],["envoi","Envoyer à répéter","son"],["sup1","Suivre le Kurel 1","repetition"],["sup2","Suivre le Kurel 2","repetition"],["presences","Cocher les présences","agenda"],["coran","Répartir le Coran","coran"],
- ["fin","Finance : cotisations et caisse","monnaie"],["grpK1","Cotisations du Kurel 1","monnaie"],["grpK2","Cotisations du Kurel 2","monnaie"],["grpF","Cotisations section féminine","monnaie"],["roles","Donner les rôles","userplus"],["annonces","Annonces, sondages et événements","cloche"]];
-const DROITS_GR=[["Membres",["membres","ajout","inscriptions","roles","annonces"]],["Adiya",["adiya","adiyaV"]],["Kurels et répétition",["kurels","envoi","sup1","sup2"]],["Présences et Coran",["presences","coran"]],["Finance",["fin","grpK1","grpK2","grpF"]]];
-const DROITS_DEF={finance:["membres","adiya","adiyaV","fin"],moral:["membres","adiya"],communication:["membres","ajout","inscriptions","annonces"],kurel:["membres","kurels","envoi","sup1","sup2","grpK1","grpK2"],sociale:["membres","presences"],organisation:["membres"],culturelle:["membres","coran"],comptabilite:["membres"],sonorisation:["membres"],feminine:["membres","grpF"]};
+ ["fin","Finance : cotisations et caisse","monnaie"],["grpK1","Cotisations du Kurel 1","monnaie"],["grpK2","Cotisations du Kurel 2","monnaie"],["grpF","Cotisations section féminine","monnaie"],["roles","Donner les rôles","userplus"],["annonces","Annonces, sondages et événements","cloche"],["kdirect","Kourel en direct : lancer une séance (QR)","kurel"]];
+const DROITS_GR=[["Membres",["membres","ajout","inscriptions","roles","annonces"]],["Adiya",["adiya","adiyaV"]],["Kurels et répétition",["kurels","envoi","sup1","sup2","kdirect"]],["Présences et Coran",["presences","coran"]],["Finance",["fin","grpK1","grpK2","grpF"]]];
+const DROITS_DEF={finance:["membres","adiya","adiyaV","fin"],moral:["membres","adiya"],communication:["membres","ajout","inscriptions","annonces"],kurel:["membres","kurels","envoi","sup1","sup2","grpK1","grpK2","kdirect"],sociale:["membres","presences"],organisation:["membres"],culturelle:["membres","coran"],comptabilite:["membres"],sonorisation:["membres"],feminine:["membres","grpF"]};
 const droitsRole=r=>r==="admin"?DROITS.map(d=>d[0]):Array.isArray(RCFG[r])?RCFG[r]:(DROITS_DEF[r]||[]);
 const droitsDe=x=>!x?[]:droitsRole(x.role||"membre");
 const mesDroits=()=>!COMPTE?[]:COMPTE.r==="admin"?DROITS.map(d=>d[0]):Array.isArray(COMPTE.dr)?COMPTE.dr:(DROITS_DEF[COMPTE.r]||[]);
@@ -7713,12 +7714,13 @@ async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=do
    Firestore kdirect/{code à 6 caractères} : {par, parN, kurel, dir, t, n, p (1re page affichée), v (1 = page simple, 2 = double page), etat, debut, maj, fin, tours, xs, nb}
    kdirect/{code}/ici/{appareil} : les tablettes qui ont rejoint. Lecture d'une séance par son code, même sans compte (tablettes des lutrins).
    Écoute en temps réel avec le SDK Firestore (gstatic) ; sinon, la tablette redemande la page toutes les 2,5 s. */
-const KD={code:"",d:null,chef:false,stop:null,wl:null,dbl:false,ratio:1100/1563,t:0,nbT:0,arme:0,k:localStorage.getItem("djm-kd-k")||"kurel-1",q:""};
+const KD={ty:localStorage.getItem("djm-kd-ty")||"rep",code:"",d:null,chef:false,stop:null,wl:null,dbl:false,ratio:1100/1563,t:0,nbT:0,arme:0,k:localStorage.getItem("djm-kd-k")||"kurel-1",q:""};
 const KD_A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const kdChef=()=>!!COMPTE&&(COMPTE.r==="admin"||["envoi","sup1","sup2","kurels"].some(dr));
+const kdChef=()=>!!COMPTE&&(COMPTE.r==="admin"||dr("kdirect"));
 const kdXas=()=>XAS_PDF.filter(p=>p.pages&&p.pages.n&&p.pages.dir).slice().sort((a,b)=>a.t.localeCompare(b.t,"fr"));
 const kdImg=(dir,n)=>`${dir}/p${String(n).padStart(2,"0")}.webp`;
 const kdNomK=k=>k==="kurel-1"?"Kurel 1":k==="kurel-2"?"Kurel 2":"Kourel";
+const kdNomT=t=>t==="pres"?"Prestation":"Répétition";
 const kdCode=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return [...a].map(x=>KD_A[x%32]).join("");};
 const kdApp=()=>{let id=localStorage.getItem("djm-kd-id");if(!id){const a=new Uint8Array(12);crypto.getRandomValues(a);id=[...a].map(x=>(x%36).toString(36)).join("");localStorage.setItem("djm-kd-id",id);}return id;};
 const kdDuree=(a,b)=>{const m=Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/60000));return m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`:`${m} min`;};
@@ -7791,6 +7793,7 @@ body:has(.kd) .toast{z-index:1001;bottom:84px}
 .kd-logo{display:flex;align-items:center;gap:10px;color:var(--or)}.kd-logo b{font-size:1.05rem;color:var(--perle)}
 .kd-ok{flex:none;width:56px;border-radius:14px;border:0;background:var(--or);color:var(--nuit,#04262A);display:grid;place-items:center;cursor:pointer}
 .kd-sc-b{min-height:44px;border-radius:14px;border:1px solid rgba(236,196,98,.4);background:transparent;color:var(--or);font:600 .85rem inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+#kdAcc:empty{display:none}
 .kd-nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--verre,rgba(255,255,255,.05));color:var(--perle);text-decoration:none;border:1px solid var(--ligne,rgba(255,255,255,.1))}
 .kd-nav .mid{flex:1;min-width:0;display:flex;flex-direction:column}.kd-nav small{opacity:.7;font-size:.75rem}.kd-nav span:not(.mid):not(.kd-pt){flex:1}
 .kd-x span{border-color:var(--trait,rgba(236,196,98,.35))}
@@ -7799,8 +7802,9 @@ body:has(.kd) .toast{z-index:1001;bottom:84px}
 @media (max-width:420px){.kd-bar .kd-txt{display:none}.kd-stat b{font-size:1.3rem}}
 </style>`);
 /* ---------- Page d'entrée : rejoindre, démarrer, séances en cours ---------- */
+PAGES["kourel-prestation"]=()=>{KD.ty="pres";localStorage.setItem("djm-kd-ty","pres");return PAGES.kourel();};
 PAGES.kourel=()=>{const chef=kdChef();setTimeout(kdEnCours,0);
- return `${entete("t-mos","Kourel","Kourel en direct","","","#repetition")}
+ return `${entete("t-mos","Kourel",location.hash==="#kourel-prestation"?"Prestation en direct":"Kourel en direct","","","#repetition")}
  <div class="wrap kd-th kd-hub${chef?" kd-2c":""}">
   <aside class="kd-cote">
    <span class="kd-logo">${ico("kurel",22)}<b>Kourel en direct</b></span>
@@ -7812,20 +7816,27 @@ PAGES.kourel=()=>{const chef=kdChef();setTimeout(kdEnCours,0);
    ${chef?`<a class="kd-nav" href="#kourel-bilan">${ico("stats",18)}<span>Bilan des séances</span>${chev()}</a>`:""}
   </aside>
   ${chef?`<section class="card kd-cr stack" style="gap:14px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="eyebrow">Démarrer</span><small class="muted">${kdXas().length} xassidas</small></div>
+   <div class="kd-ks">${["rep","pres"].map(t=>`<button type="button" class="chip" aria-pressed="${KD.ty===t}" onclick="KD.ty='${t}';localStorage.setItem('djm-kd-ty','${t}');this.parentNode.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===this))">${ico(t==="pres"?"micro":"repetition",14)} ${kdNomT(t)}</button>`).join("")}</div>
    <div class="kd-ks">${["kurel-1","kurel-2"].map(k=>`<button type="button" class="chip" aria-pressed="${KD.k===k}" onclick="KD.k='${k}';localStorage.setItem('djm-kd-k','${k}');this.parentNode.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===this))">${kdNomK(k)}</button>`).join("")}</div>
    <div class="champ"><label for="kdQ" class="sr">Rechercher une xassida</label><input id="kdQ" type="search" placeholder="Xassida…" value="${esc(KD.q)}" oninput="KD.q=this.value;$('#kdG').innerHTML=kdGrille()"></div>
    <div class="kd-grille" id="kdG">${kdGrille()}</div></section>`:""}
  </div>${pied()}`;};
 function kdGrille(){const q=norm(KD.q||"");const L=kdXas().filter(p=>!q||norm(p.t).includes(q));
  return L.map(p=>`<button type="button" class="kd-x" onclick="kdDemarrer('${p.pages.dir}')"><span><img src="${kdImg(p.pages.dir,1)}" alt="" loading="lazy"></span><b>${esc(p.t)}</b><small>${p.pages.n} p.</small></button>`).join("")||`<p class="muted">—</p>`;}
-async function kdEnCours(){const z=$("#kdCours");if(!z||!COMPTE)return;
- try{await tokFb();const L=(await fsQuery("kdirect","etat","ouvert")).filter(d=>Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));if(!$("#kdCours"))return;
-  z.innerHTML=L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">En cours</span>${L.map(d=>`<a class="kd-nav kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomK(d.kurel)} · ${esc(d.parN||"")}</small></span>${chev()}</a>`).join("")}</div>`:"";}catch(e){}}
+async function kdOuverts(){if(COMPTE){try{await tokFb();return await fsQuery("kdirect","etat","ouvert");}catch(e){}}
+ const j=await fsReq("POST",":runQuery",{structuredQuery:{from:[{collectionId:"kdirect"}],where:{compositeFilter:{op:"AND",filters:[{fieldFilter:{field:{fieldPath:"ty"},op:"EQUAL",value:fsV("pres")}},{fieldFilter:{field:{fieldPath:"etat"},op:"EQUAL",value:fsV("ouvert")}}]}}}},true);
+ return (j||[]).filter(x=>x.document).map(x=>fsDec(x.document));}
+async function kdEnCours(){const z=$("#kdCours");if(!z)return;
+ try{const L=(await kdOuverts()).filter(d=>Date.now()-Date.parse(d.maj||d.debut)<6*3600e3).sort((a,b)=>String(b.debut).localeCompare(String(a.debut)));if(!$("#kdCours"))return;
+  z.innerHTML=L.length?`<div class="stack" style="gap:8px"><span class="eyebrow">En cours</span>${L.map(d=>`<a class="kd-nav kd-en" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>${kdNomT(d.ty)} · ${kdNomK(d.kurel)}</small></span>${chev()}</a>`).join("")}</div>`:"";}catch(e){}}
+/* Accueil : une prestation en direct s'affiche pour tout le monde dans « À ne pas manquer » */
+async function kdAccueil(){const z=$("#kdAcc");if(!z)return;try{const L=(await kdOuverts()).filter(d=>d.ty==="pres"&&Date.now()-Date.parse(d.maj||d.debut)<6*3600e3);const y=$("#kdAcc");if(!y)return;
+ y.innerHTML=L.map(d=>`<a class="kd-nav kd-en kd-acc" href="#kourel-${d.id}"><span class="kd-pt"></span><span class="mid"><b>${esc(d.t)}</b><small>Prestation en direct · ${kdNomK(d.kurel)}</small></span>${chev()}</a>`).join("");}catch(e){}}
 function kdRejoindre(c){c=String(c||"").toUpperCase().trim();if(!/^[A-Z0-9]{6}$/.test(c)){toast("Code à 6 caractères");return;}location.hash="kourel-"+c;}
 async function kdDemarrer(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir);if(!p||KD.occupe)return;KD.occupe=1;
  const dbl=innerWidth>innerHeight&&innerWidth>=600,now=new Date().toISOString();
  try{await tokFb();let c="",ok=false;
-  for(let i=0;i<4&&!ok;i++){c=kdCode();try{await fsReq("PATCH",`/kdirect/${c}?currentDocument.exists=false`,fsEnc({par:COMPTE.uid,parN:(COMPTE.n||"").slice(0,60),kurel:KD.k,dir:p.pages.dir,t:p.t.slice(0,120),n:p.pages.n,p:1,v:dbl?2:1,etat:"ouvert",debut:now,maj:now,fin:"",tours:0,xs:[p.t.slice(0,120)],nb:0}));ok=true;}catch(e){if(!/ALREADY_EXISTS/.test(e.message))throw e;}}
+  for(let i=0;i<4&&!ok;i++){c=kdCode();try{await fsReq("PATCH",`/kdirect/${c}?currentDocument.exists=false`,fsEnc({par:COMPTE.uid,parN:(COMPTE.n||"").slice(0,60),ty:KD.ty==="pres"?"pres":"rep",kurel:KD.k,dir:p.pages.dir,t:p.t.slice(0,120),n:p.pages.n,p:1,v:dbl?2:1,etat:"ouvert",debut:now,maj:now,fin:"",tours:0,xs:[p.t.slice(0,120)],nb:0}));ok=true;}catch(e){if(!/ALREADY_EXISTS/.test(e.message))throw e;}}
   KD.occupe=0;if(ok)location.hash="kourel-"+c;}
  catch(e){KD.occupe=0;toast(msgFs(e.message));}}
 /* ---------- Écran de la séance ---------- */
@@ -7858,7 +7869,7 @@ async function kdIci(code){const k="djm-kd-ici-"+code;if(sessionStorage.getItem(
 async function kdCompte(){if(!KD.chef||!KD.code)return;try{const L=await fsList(`kdirect/${KD.code}/ici`);KD.nb=L.length;const e=$("#kdNb");if(e)e.textContent=L.length;}catch(e){}}
 function kdDessineBar(){const b=$("#kdBar"),d=KD.d;if(!b||!d)return;
  b.innerHTML=`<a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a>
-  <span class="kd-m"><b>${esc(d.t)}</b><small><span id="kdPg"></span> · ${kdNomK(d.kurel)}</small></span>
+  <span class="kd-m"><b>${esc(d.t)}</b><small><span id="kdPg"></span> · ${kdNomT(d.ty)} · ${kdNomK(d.kurel)}</small></span>
   ${KD.chef?`<span class="kd-dir" title="Tablettes connectées">${ico("compte",15)}<b id="kdNb">${KD.nb||0}</b></span>
    <button class="kd-b" type="button" onclick="kdQR()" aria-label="QR de la séance">${ico("grille",17)}<span class="kd-txt">${KD.code}</span></button>
    <button class="kd-b" type="button" onclick="kdChoixX()" aria-label="Changer de xassida">${ico("xassidas",17)}</button>
@@ -7898,7 +7909,7 @@ async function kdChangeX(dir){const p=XAS_PDF.find(x=>x.pages&&x.pages.dir===dir
  try{await fsMaj(`/kdirect/${KD.code}`,{dir:KD.d.dir,t:KD.d.t,n:KD.d.n,p:1,v,xs,maj:new Date().toISOString()});}catch(e){toast(msgFs(e.message));}}
 async function kdQR(){try{const qr=await chargeQR(),q=qr(0,"M");q.addData(SITE_URL+"#kourel-"+KD.code);q.make();const d=KD.d||{};
   const v=document.createElement("div");v.className="qr-ecran";v.style.zIndex=1000;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
-  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="qr-c"><span class="eyebrow">${kdNomK(d.kurel)} · ${esc(d.t||"")}</span><div class="qr-svg">${q.createSvgTag({cellSize:8,margin:2,scalable:true})}</div><div class="kd-code">${KD.code}</div><small>maraxibdigital.com › Kourel en direct</small></div>`;
+  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="qr-c"><span class="eyebrow">${kdNomT(d.ty)} · ${kdNomK(d.kurel)} · ${esc(d.t||"")}</span><div class="qr-svg">${q.createSvgTag({cellSize:8,margin:2,scalable:true})}</div><div class="kd-code">${KD.code}</div><small>maraxibdigital.com › Kourel en direct</small></div>`;
   document.body.appendChild(v);v.querySelector(".zv-x").onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove();};}catch(e){toast("QR indisponible");}}
 async function kdTerminer(b){if(Date.now()-KD.arme>3500){KD.arme=Date.now();b.classList.add("arme");toast("Touchez encore pour terminer");setTimeout(()=>b&&b.classList.remove("arme"),3500);return;}
  KD.arme=0;await kdCompte();const d=KD.d,fin=new Date().toISOString();
@@ -7919,15 +7930,15 @@ PAGES["kourel-bilan"]=()=>{if(!kdChef())return PAGES.kourel();KD.biL=null;setTim
  return `${entete("t-mos","Kourel en direct","Bilan","","","#kourel")}<div class="wrap stack kd-th kd-hub" style="gap:14px" id="kdBi"><p class="muted centre" style="padding:24px 0">Chargement…</p></div>${pied()}`;};
 async function kdBilan(per){const z=$("#kdBi");if(!z)return;KD.per=per||KD.per||"mois";
  try{await tokFb();const T=KD.biL||(KD.biL=(await fsList("kdirect")).filter(d=>d.etat==="fini").sort((a,b)=>String(b.debut).localeCompare(String(a.debut))));
-  const m=isoJ().slice(0,7),L=KD.per==="mois"?T.filter(d=>String(d.debut).slice(0,7)===m):KD.per==="k1"?T.filter(d=>d.kurel==="kurel-1"):KD.per==="k2"?T.filter(d=>d.kurel==="kurel-2"):T;
+  const m=isoJ().slice(0,7),L=KD.per==="mois"?T.filter(d=>String(d.debut).slice(0,7)===m):KD.per==="k1"?T.filter(d=>d.kurel==="kurel-1"):KD.per==="k2"?T.filter(d=>d.kurel==="kurel-2"):KD.per==="pres"?T.filter(d=>d.ty==="pres"):T;
   const nb=L.reduce((s,d)=>s+(d.nb||0),0),moy=L.length?Math.round(nb/L.length):0,pg=L.reduce((s,d)=>s+(d.tours||0),0);
   const X={};L.forEach(d=>[...new Set(d.xs||[d.t])].forEach(t=>X[t]=(X[t]||0)+1));const top=Object.entries(X).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top.length?top[0][1]:1;
   const G=L.slice(0,10).reverse(),gm=Math.max(1,...G.map(d=>d.nb||0));
-  z.innerHTML=`<div class="kd-ks">${[["mois","Ce mois"],["tout","Tout"],["k1","Kurel 1"],["k2","Kurel 2"]].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${KD.per===k}" onclick="kdBilan('${k}')">${t}</button>`).join("")}</div>
+  z.innerHTML=`<div class="kd-ks">${[["mois","Ce mois"],["tout","Tout"],["k1","Kurel 1"],["k2","Kurel 2"],["pres","Prestations"]].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${KD.per===k}" onclick="kdBilan('${k}')">${t}</button>`).join("")}</div>
   <div class="kd-stats"><div class="kd-stat"><b>${L.length}</b><small>séances</small></div><div class="kd-stat"><b>${moy}</b><small>tablettes / séance</small></div><div class="kd-stat"><b>${pg}</b><small>pages tournées</small></div></div>
   ${G.length?`<div class="card stack" style="gap:4px"><span class="eyebrow">Tablettes par séance</span><div class="kd-graf">${G.map(d=>`<div><em>${d.nb||0}</em><i style="height:${Math.round((d.nb||0)/gm*100)}%"></i><small>${fmtJ(String(d.debut).slice(0,10)).replace(/^\S+ /,"")}</small></div>`).join("")}</div></div>`:""}
   ${top.length?`<div class="card stack" style="gap:10px"><span class="eyebrow">Xassidas les plus répétées</span><div class="kd-top">${top.map(([t,n])=>`<div><span>${esc(t)}</span><i style="width:${Math.max(8,Math.round(n/mx*100))}%"></i><b>${n}</b></div>`).join("")}</div></div>`:""}
-  <div class="card stack" style="gap:6px"><span class="eyebrow">Séances</span><div class="fine">${L.map(d=>`<div class="ligne bu-l"><span class="mid"><b>${esc([...new Set(d.xs||[d.t])].join(" · "))}</b><small>${fmtJ(String(d.debut).slice(0,10))} · ${kdNomK(d.kurel)} · ${kdDuree(d.debut,d.fin||d.maj)} · ${esc(d.parN||"")}</small></span><small class="bu-ok" data-kdp="${String(d.debut).slice(0,10)}">${d.nb||0} ${ico("compte",13)}</small></div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucune séance.</p>`}</div></div>`;
+  <div class="card stack" style="gap:6px"><span class="eyebrow">Séances</span><div class="fine">${L.map(d=>`<div class="ligne bu-l"><span class="mid"><b>${esc([...new Set(d.xs||[d.t])].join(" · "))}</b><small>${fmtJ(String(d.debut).slice(0,10))} · ${kdNomT(d.ty)} · ${kdNomK(d.kurel)} · ${kdDuree(d.debut,d.fin||d.maj)} · ${esc(d.parN||"")}</small></span><small class="bu-ok" data-kdp="${String(d.debut).slice(0,10)}">${d.nb||0} ${ico("compte",13)}</small></div>`).join("")||`<p class="muted centre" style="padding:14px 0">Aucune séance.</p>`}</div></div>`;
   if(dr("presences"))kdPres(L);}
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 /* Présences du dahira (QR d'entrée) le même jour, quand on a le droit de les voir */
@@ -7971,7 +7982,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else{if(!PAGES[h])page="accueil";html=PAGES[page]();}
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;
-  if(page==="accueil")rangeeDirect();else if(page==="medias"&&h==="medias")pointDirect();
+  if(page==="accueil"){rangeeDirect();kdAccueil();}else if(page==="medias"&&h==="medias")pointDirect();
   const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias","podcast-rafahi":"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");

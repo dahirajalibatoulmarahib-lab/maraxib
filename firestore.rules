@@ -16,7 +16,7 @@ service cloud.firestore {
     // Sans liste, les droits viennent de sa fonction dans le bureau. L'administrateur a tous les droits.
     function droitsParDefaut() {
       return {'finance': ['membres', 'adiya', 'adiyaV', 'fin'], 'moral': ['membres', 'adiya'], 'communication': ['membres', 'ajout', 'inscriptions', 'annonces'],
-              'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2', 'grpK1', 'grpK2'], 'sociale': ['membres', 'presences'],
+              'kurel': ['membres', 'kurels', 'envoi', 'sup1', 'sup2', 'grpK1', 'grpK2', 'kdirect'], 'sociale': ['membres', 'presences'],
               'organisation': ['membres'], 'culturelle': ['membres', 'coran'], 'comptabilite': ['membres'], 'sonorisation': ['membres'], 'feminine': ['membres', 'grpF']};
     }
     // Droits par rôle, cochés par l'administrateur dans l'application (document config/roles) ; sinon droits par défaut du rôle.
@@ -440,17 +440,18 @@ service cloud.firestore {
         && request.resource.data.l is list && request.resource.data.l.size() <= 400 && request.resource.data.par == request.auth.uid;
     }
 
-    // Kourel en direct : le responsable du kourel tourne la page de la xassida, chaque tablette suit.
-    // Une séance se lit par son code (QR), même sans compte, pour les tablettes posées sur les lutrins.
-    function chefKd() { return a('envoi') || a('sup1') || a('sup2') || a('kurels'); }
+    // Kourel en direct : celui qui lance la séance tourne la page de la xassida, chaque tablette suit.
+    // Lancer une séance = droit « kdirect », coché par l'administrateur pour les rôles de son choix.
+    // Une séance se lit par son code (QR), même sans compte. Une prestation ouverte se voit dans la liste, même sans compte.
+    function chefKd() { return a('kdirect'); }
     function kdDir(v) { return v is string && v.size() <= 120 && v.matches('^assets/xassidas_pdf/[a-z0-9_]+$'); }
     match /kdirect/{code} {
       allow get: if true;
-      allow list: if estMembre();
+      allow list: if estMembre() || (resource.data.ty == 'pres' && resource.data.etat == 'ouvert');
       allow create: if chefKd() && code.matches('^[A-Z2-9]{6}$')
-        && request.resource.data.keys().hasOnly(['par', 'parN', 'kurel', 'dir', 't', 'n', 'p', 'v', 'etat', 'debut', 'maj', 'fin', 'tours', 'xs', 'nb'])
+        && request.resource.data.keys().hasOnly(['par', 'parN', 'ty', 'kurel', 'dir', 't', 'n', 'p', 'v', 'etat', 'debut', 'maj', 'fin', 'tours', 'xs', 'nb'])
         && request.resource.data.par == request.auth.uid && texte(request.resource.data.parN, 60)
-        && request.resource.data.kurel in ['', 'kurel-1', 'kurel-2'] && kdDir(request.resource.data.dir) && texte(request.resource.data.t, 120)
+        && request.resource.data.ty in ['rep', 'pres'] && request.resource.data.kurel in ['', 'kurel-1', 'kurel-2'] && kdDir(request.resource.data.dir) && texte(request.resource.data.t, 120)
         && request.resource.data.n is int && request.resource.data.n > 0 && request.resource.data.n <= 2000
         && request.resource.data.p == 1 && request.resource.data.v in [1, 2] && request.resource.data.etat == 'ouvert'
         && texte(request.resource.data.debut, 40) && texte(request.resource.data.maj, 40) && request.resource.data.fin == ''
