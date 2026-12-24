@@ -4758,7 +4758,7 @@ const NOUV_ACC=[
  {h:"#parcours",ic:"stats",t:"Mon parcours",s:""},
  {h:"#coran-semaine",ic:"coran",t:"Coran de la semaine",s:""},   
  {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"}];
-const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.wm?`<img src="assets/wird/pdf/titre_ward.webp" alt="الْوِرْدُ">`:n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
+const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.wm?`<img src="assets/wird/pdf/titre_ward.webp?v=2" alt="الْوِرْدُ">`:n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
 const blocApprendreLire=()=>`<a class="al-vedette" href="#lire"><span class="al-ar" lang="ar" dir="rtl">ا ب ت</span><span class="al-m"><span class="eyebrow">Nouveau · lecture Warsh</span><b>Apprendre à lire</b><small>Pas à pas, avec tests</small></span>${chev()}</a>`;
 /* Modèle unique « Choisissez votre lecture » : même grille de couvertures pour le Coran, les xassidas et les Téere */
 function grilleLect(eb,titre,L,rep,act){return `<div class="lc-tete"><span class="eyebrow">${eb}</span><b>${titre}</b></div>
@@ -6522,7 +6522,7 @@ const blocEcouteAccueil=()=>`<div class="section ec-acc"><div class="ec-une">
  <div class="ec-liens"><a href="#coran-audio">Tous les récitateurs</a><a href="#ecouter">Xassidas et zikrs</a></div></div></div>`;
 function recAcc(i){recChoisi=i;try{localStorage.setItem("djm-recit",i)}catch(e){}document.querySelectorAll(".ec-r").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));const N=$("#ecNom");if(N)N.textContent=RECIT[i].n;}
 /* Titre arabe du Wird, en écriture maghribi dorée (même rendu partout) */
-const WM_AR=`<span class="wm-ar wm-ar-im"><img src="assets/wird/pdf/titre.webp" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ"></span>`;
+const WM_AR=`<span class="wm-ar wm-ar-im"><img src="assets/wird/pdf/titre.webp?v=2" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ"></span>`;
 /* Accueil : Wird Mahfouz mis en avant */
 /* Objectif du jour : Wird Ma'houz + Xassida du jour à cocher, série de jours complets (djm-obj) */
 const objCle=t=>new Date(t).toISOString().slice(0,10);
@@ -6606,7 +6606,7 @@ PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</s
  return `<section class="wmx">
  <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("gauche",22)}</a></div>
  <div class="wmx-scene" role="img" aria-label="Al Wirdoul Ma'houz">
-  <span class="wmx-ar">${L(1,`<img class="wmx-tim" src="assets/wird/pdf/titre.webp" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ">`)}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
+  <span class="wmx-ar">${L(1,`<img class="wmx-tim" src="assets/wird/pdf/titre.webp?v=2" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ">`)}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
  <div class="wmx-trait" aria-hidden="true"><b></b></div>
  <div class="wrap wmx-txt">${pWM("Les bienfaits").slice(0,2).map(q=>`<p>${q}</p>`).join("")}</div>
  <div class="wrap"><a class="wmx-go" href="#wird-choix">Commencer</a></div></section>`;};
@@ -6639,7 +6639,7 @@ const NOM_WM={khafif:"Al Khafif",kamil:"Al Kamil",khatim:"Al Khaatim"};
 /* Al Khafif et Al Khaatim : arabe découpé tel quel des PDF du livret (fond retiré, aucune retouche du texte), comptes du PDF */
 const WMP={"khafif":[{"i":"khafif_01.webp","n":1,"w":1100,"h":617,"m":[2,3,4]},{"i":"khafif_02.webp","n":3,"w":1100,"h":316,"m":[5]},{"i":"khafif_03.webp","n":1,"w":1100,"h":206,"m":[6]},{"i":"khafif_04.webp","n":3,"w":1100,"h":455,"m":[7]},{"i":"khafif_05.webp","n":3,"w":1100,"h":745,"m":[8]},{"i":"khafif_06.webp","n":3,"w":1100,"h":461,"m":[9]},{"i":"khafif_07.webp","n":1,"w":1100,"h":1028,"m":[10]},{"i":"khafif_08.webp","n":1,"w":1100,"h":753,"m":[11]},{"i":"khafif_09.webp","n":1,"w":1100,"h":334,"m":[13]},{"i":"khafif_10.webp","n":70,"w":1100,"h":296,"m":[14]},{"i":"khafif_11.webp","n":70,"w":1100,"h":296,"m":[15]},{"i":"khafif_12.webp","n":50,"w":1100,"h":459,"m":[16]},{"i":"khafif_13.webp","n":100,"w":1100,"h":776,"m":[17]},{"i":"khafif_14.webp","n":10,"w":1100,"h":470,"m":[18]},{"i":"khafif_15.webp","n":1,"w":1100,"h":1787,"m":[19,20]},{"i":"khafif_16.webp","n":1,"w":1100,"h":886,"m":[21]},{"i":"khafif_17.webp","n":1,"w":1100,"h":816,"m":[22]}],"khatim":[{"i":"khatim_01.webp","n":1,"w":1100,"h":607,"m":[1,2,3]},{"i":"khatim_02.webp","n":1,"w":1100,"h":1638,"m":[4]},{"i":"khatim_03.webp","n":3,"w":1100,"h":306,"m":[5]},{"i":"khatim_04.webp","n":3,"w":1100,"h":468,"m":[6]},{"i":"khatim_05.webp","n":1,"w":1100,"h":921,"m":[7]},{"i":"khatim_06.webp","n":60,"w":1100,"h":767,"m":[8]},{"i":"khatim_07.webp","n":1,"w":1100,"h":454,"m":[9]},{"i":"khatim_08.webp","n":1,"w":1100,"h":858,"m":[10]},{"i":"khatim_09.webp","n":3,"w":1100,"h":344,"m":[11]},{"i":"khatim_10.webp","n":1,"w":1100,"h":460,"m":[12]},{"i":"khatim_11.webp","n":1,"w":1100,"h":340,"m":[13]},{"i":"khatim_12.webp","n":1,"w":1100,"h":731,"m":[14]},{"i":"khatim_13.webp","n":1,"w":1100,"h":733,"m":[15]},{"i":"khatim_14.webp","n":1,"w":1100,"h":816,"m":[16]}]};
 const trWMP=(cle,p)=>p.m.map(j=>(WMF[cle][j-1]||{}).t||"").filter(Boolean).join(" · ");
-const imgWMP=(p,cl="wm-img")=>`<img class="${cl}" src="assets/wird/pdf/${p.i}" width="${p.w}" height="${p.h}" alt="Texte arabe de la formule">`;
+const imgWMP=(p,cl="wm-img")=>`<img class="${cl}" src="assets/wird/pdf/${p.i}?v=2" width="${p.w}" height="${p.h}" alt="Texte arabe de la formule">`;
 function etapesWM(cle){return WMP[cle]?WMP[cle].map((p,i)=>({i,n:p.n,f:{p,t:trWMP(cle,p)}})):WMF[cle].map((f,i)=>({i,n:f.n,f}));}
 let WM_MONO=false;try{WM_MONO=localStorage.getItem("djm-wm-mono")==="1";}catch(e){}
 function monoWM(){WM_MONO=!WM_MONO;try{localStorage.setItem("djm-wm-mono",WM_MONO?"1":"0");}catch(e){}document.querySelectorAll(".wm-lect,.jb-wmp").forEach(e=>e.classList.toggle("mono",WM_MONO));const b=$("#wmMono");if(b)b.setAttribute("aria-pressed",WM_MONO);toast(WM_MONO?"Lecture en une seule couleur":"Lecture en couleurs, comme le livret");}
