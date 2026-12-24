@@ -2763,6 +2763,15 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 /* bandeau du nom de la sourate, sur fond sombre */
 .papier .tm-band,.lv-coran .tm-band{background-color:rgba(199,172,115,.08);border-color:rgba(199,172,115,.6)}
 .papier .tm-nom,.lv-coran .tm-nom{background:#0C302B;color:#DDCCA8;border-color:rgba(199,172,115,.75);box-shadow:0 0 0 3px rgba(199,172,115,.12),0 0 0 4px rgba(199,172,115,.45)}
+/* Coran en API, plein écran */
+.chip.cp-b{display:inline-flex;align-items:center;gap:6px}
+.chip.cp-b svg{width:15px;height:15px}
+body.coran-plein :is(.top,.lecteur,.t-coran,.choix-r,#navBas,.fab-plus,.pied-s,.mini){display:none!important}
+body.coran-plein #app > .wrap > :is(.chips,.note,.row){display:none!important}
+body.coran-plein #app{padding-top:calc(env(safe-area-inset-top) + 8px)}
+body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#cpX{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:95;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(236,196,98,.45);background:rgba(4,38,42,.72);color:#ECC462;display:grid;place-items:center;opacity:.8;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cpX:active{transform:scale(.92)}
 </style>
 
 <style id="cherche-2027">
@@ -4970,7 +4979,7 @@ function filtreJuz(v){fJuz=v;$("#listeJ").innerHTML=listeJuz();}
 const ligneJuz=j=>{const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);return `<a class="sre" href="#juz-${j}"><span class="sr-n">${j}</span><span class="sr-m"><b>Juz ${j}</b><small>${posTxt(s1,a1)} → ${posTxt(s2,a2)}</small></span><span class="sr-arq sr-arj" lang="ar" dir="rtl" data-j="${j}">${motsJuz(j)}</span></a>`;};
 let arSeulC=false;try{arSeulC=localStorage.getItem("djm-coran-ar")==="1";}catch(e){}
 function modeArC(v){arSeulC=v;["#versets","#juzV"].forEach(q=>{const e=$(q);if(e)e.classList.toggle("papier",v);});try{localStorage.setItem("djm-coran-ar",v?"1":"0");}catch(e){}document.querySelectorAll("[data-arc]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.arc==="1")===v)));document.querySelectorAll(".trad-c").forEach(e=>e.hidden=v);}
-const chipsArC=()=>`<div class="chips" role="group" aria-label="Affichage" style="margin:14px 0 4px"><button class="chip" data-arc="0" aria-pressed="${!arSeulC}" onclick="modeArC(false)">Avec traduction</button><button class="chip" data-arc="1" aria-pressed="${arSeulC}" onclick="modeArC(true)">Arabe seul</button></div>`;
+const chipsArC=()=>`<div class="chips" role="group" aria-label="Affichage" style="margin:14px 0 4px"><button class="chip" data-arc="0" aria-pressed="${!arSeulC}" onclick="modeArC(false)">Avec traduction</button><button class="chip" data-arc="1" aria-pressed="${arSeulC}" onclick="modeArC(true)">Arabe seul</button><button class="chip cp-b" type="button" onclick="coranPlein(true)" aria-label="Lire en plein écran">${PE_IC[0]} Plein écran</button></div>`;
 function pageJuz(j){
   if(!(j>=1&&j<=30)){modeC="j";return PAGES.coran();}
   const [s1,a1]=JUZ[j-1],[s2,a2]=finJuz(j);setTimeout(()=>afficheJuz(j),0);
@@ -5874,6 +5883,18 @@ function pleinEcran(){const P=$("#rpPE");if(!P)return;const on=!P.classList.cont
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("pdf-plein"))majPE(false);});
 addEventListener("hashchange",()=>{if(document.body.classList.contains("pdf-plein")){majPE(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pdf-plein"))majPE(false);});
+/* Coran en API, plein écran (24/12) : seul le texte reste ; en-tête, lecteur, barre du bas masqués, le son continue. On sort par la croix discrète, le retour ou Échap. */
+function coranPlein(on){const b=document.body;if(on===b.classList.contains("coran-plein"))return;b.classList.toggle("coran-plein",on);let x=$("#cpX");
+ if(on){const v=document.querySelector("#versets .verset.actif,#juzV .verset.actif");if(!x){x=document.createElement("button");x.id="cpX";x.type="button";x.setAttribute("aria-label","Quitter le plein écran");x.innerHTML=PE_IC[1];x.onclick=()=>coranPlein(false);b.appendChild(x);}
+  requestAnimationFrame(()=>{if(v)v.scrollIntoView({block:"center"});else scrollTo(0,0);});}
+ else if(x)x.remove();
+ if(typeof lecPos==="function")lecPos();
+ if(window.Capacitor)return;const d=document;
+ try{if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});}catch(e){}}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("coran-plein"))coranPlein(false);});
+addEventListener("hashchange",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false);});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("coran-plein"))coranPlein(false);});
+
 /* Écran toujours allumé pendant la lecture (21/12) : PDF ou texte à lire ouvert = l'écran ne s'éteint pas.
    Wake Lock si le téléphone l'accepte, sinon une toute petite vidéo muette en boucle (comme NoSleep). */
 const EA={lock:null,vid:null,veut:false,t:0};
