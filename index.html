@@ -436,7 +436,7 @@ a.ligne:active{background:var(--verre)}
 .wm-zone.wm-zf{display:block;overflow-y:auto;scrollbar-width:none;padding:6px 16px}
 .wm-img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:filter .2s}
 .mono .wm-img{filter:grayscale(1) brightness(2.6) drop-shadow(0 2px 6px rgba(0,0,0,.45))}
-.wm-tabs .wm-mono{width:36px;height:36px;padding:0;display:grid;place-items:center;margin-left:4px}.wm-mono i{width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,#FF6052 50%,#FCF8EE 50%);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}.wm-mono[aria-pressed="true"] i{background:#FCF8EE}
+.wm-tabs .wm-mono{width:36px;height:36px;padding:0;display:grid;place-items:center;margin-left:4px}.wm-mono i{width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,#ECC462 50%,#FFFFFF 50%);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}.wm-mono[aria-pressed="true"] i{background:#FFFFFF}
 .wm-ar-im img{display:block;height:1.6em;max-width:100%;object-fit:contain;width:auto;margin:0 auto;filter:none}.wmx-tim{display:block;width:100%;height:auto}
 .jb-wmp .jb-img{max-width:100%;margin:8px auto 4px}
 .wm-zf::-webkit-scrollbar{display:none}
@@ -6550,7 +6550,7 @@ function objCoche(c){const O=objLire(),k=objCle(aujUTC());O[k]=O[k]||{};O[k][c]=
  const z=document.getElementById("objZ");if(z)z.outerHTML=blocObjectif();
  if(O[k].w&&(O[k].x||!objXas())&&O[k][c]){try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}toast("Objectif du jour atteint ✓");}}
 const blocWirdAccueil=()=>`<a class="wm-une" href="#wird-mahfouz">
- <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span>${WM_AR.replace("titre.webp","titre_or.webp")}<b>Wird Ma'houz</b></span>
+ <span class="wm-une-t"><span class="eyebrow">Le wird de Serigne Touba</span>${WM_AR}<b>Wird Ma'houz</b></span>
  <span class="wm-une-b"><span>Al Khafif</span><span>Al Kamil</span><span>Al Khaatim</span></span></a>`;
 
 
