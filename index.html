@@ -5698,7 +5698,20 @@ function attacheZZ(Z){if(!Z||Z._zz)return;Z._zz=1;let d0=0,s0=1,tap=0,tx=0,ty=0,
  Z.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0;if(e.touches.length||bouge)return;const n=Date.now();
   if(n-tap<320){tap=0;e.preventDefault();const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,tx-r.left,ty-r.top);}else tap=n;});
  Z.addEventListener("dblclick",e=>{const r=Z.getBoundingClientRect();zoomZ(Z,(Z._s||1)>1.05?1:2.5,e.clientX-r.left,e.clientY-r.top);});}
-const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-pe" id="rpPE"><div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" class="rp-pe-b" onclick="pleinEcran()" aria-label="Plein écran">${PE_IC[0]}</button><button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv" role="button" tabindex="0" onclick="zoomPdf(0)" aria-label="Taille normale">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="5"><div class="rp-zi">${h}</div></div><div class="rp-pnav" role="group" aria-label="Pages"><button type="button" onclick="pagePE(-1)" aria-label="Page précédente">‹</button><span id="rpPn"></span><button type="button" onclick="pagePE(1)" aria-label="Page suivante">›</button></div></div>`;};
+/* Mode nuit des pages scannées : les pages blanches deviennent sombres, l'écriture claire (veillées, kourels de nuit).
+   Un seul réglage pour tout le téléphone (djm-pdf-nuit) : PDF, répétition, Coran en pages, kourel en direct. */
+let PDF_NUIT=false;try{PDF_NUIT=localStorage.getItem("djm-pdf-nuit")==="1";}catch(e){}
+document.documentElement.classList.toggle("pdf-nuit",PDF_NUIT);
+const btnNuit=(cl="rp-nuit")=>`<button type="button" class="${cl} b-nuit" onclick="nuitPdf()" aria-pressed="${PDF_NUIT}" aria-label="Mode nuit">${ico("lune",cl==="ico"?18:17)}</button>`;
+function nuitPdf(){PDF_NUIT=!PDF_NUIT;try{localStorage.setItem("djm-pdf-nuit",PDF_NUIT?"1":"0");}catch(e){}
+ document.documentElement.classList.toggle("pdf-nuit",PDF_NUIT);document.querySelectorAll(".b-nuit").forEach(b=>b.setAttribute("aria-pressed",PDF_NUIT));}
+document.head.insertAdjacentHTML("beforeend",`<style id="nuit-css">
+html.pdf-nuit .rp-p,html.pdf-nuit .mu-page,html.pdf-nuit .kd-p:not(.vide){filter:invert(.9) hue-rotate(180deg) sepia(.12) brightness(.97);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+html.pdf-nuit .rp-p{background:#fff}
+.rp-zb .rp-nuit{display:grid;place-items:center}
+.b-nuit[aria-pressed="true"]{color:var(--nuit,#08201D)!important;background:var(--or,#C7AC73)!important;border-color:var(--or,#C7AC73)!important}
+</style>`);
+const zoneZoom=h=>{setTimeout(()=>attacheZZ($("#rpZoom")),0);return `<div class="rp-pe" id="rpPE"><div class="rp-zb" role="group" aria-label="Zoom du PDF"><button type="button" class="rp-pe-b" onclick="pleinEcran()" aria-label="Plein écran">${PE_IC[0]}</button>${btnNuit()}<button type="button" onclick="zoomPdf(-.5)" aria-label="Réduire le PDF">−</button><span id="rpZv" role="button" tabindex="0" onclick="zoomPdf(0)" aria-label="Taille normale">100 %</span><button type="button" onclick="zoomPdf(.5)" aria-label="Agrandir le PDF">+</button></div><div class="rp-zoom" id="rpZoom" data-lbl="#rpZv" data-max="5"><div class="rp-zi">${h}</div></div><div class="rp-pnav" role="group" aria-label="Pages"><button type="button" onclick="pagePE(-1)" aria-label="Page précédente">‹</button><span id="rpPn"></span><button type="button" onclick="pagePE(1)" aria-label="Page suivante">›</button></div></div>`;};
 /* PDF en plein écran (21/12) : le PDF prend tout l'écran ; on sort par le même bouton ou le retour */
 const PE_IC=['<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'];
 /* 22/12 : en plein écran, c'est la zone du PDF elle-même qui défile (avant, elle était coupée à la hauteur de l'écran et on ne pouvait plus avancer) ; boutons page précédente / suivante. */
@@ -8096,7 +8109,7 @@ function kdDessineBar(){const b=$("#kdBar"),d=KD.d;if(!b||!d)return;const tx=!!k
    ${tx?`<button class="kd-b${KD.tr?" or":""}" type="button" id="kdTrB" onclick="kdTr()" aria-label="Transcription">${ico("kdtr",17)}</button>`:""}
    ${KD.chef?`<button class="kd-b" type="button" onclick="kdQR()" aria-label="QR de la séance">${ico("grille",17)}<span class="kd-txt">${KD.code}</span></button>
    <button class="kd-b" type="button" onclick="kdChoixX()" aria-label="Changer de xassida">${ico("xassidas",17)}</button>`:""}
-   <button class="kd-b" type="button" onclick="kdPlein()" aria-label="Plein écran">${ico("kdplein",17)}</button>
+   ${btnNuit("kd-b")}<button class="kd-b" type="button" onclick="kdPlein()" aria-label="Plein écran">${ico("kdplein",17)}</button>
    ${KD.chef?`<button class="kd-b rouge" type="button" id="kdStop" onclick="kdTerminer(this)" aria-label="Terminer la séance">${ico("sortie",17)}<span class="kd-txt">Terminer</span></button>`:""}
   </div>`;
  b.onpointerdown=()=>kdBarre(true);kdZv();}
