@@ -7699,7 +7699,16 @@ const RS_LIENS=[["fb","Facebook","Dahira Jalibatoul Marahib","https://www.facebo
 const ligneP=(ic,t,sub,attr,val="")=>`<${attr.startsWith("href")?"a":"button type=\"button\""} class="ligne lp" ${attr}><span class="pic">${ico(ic,20)}</span><span class="mid"><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span>${val?`<span class="val">${val}</span>`:""}${chev()}</${attr.startsWith("href")?"a":"button"}>`;
 function tailleDonnees(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("djm-"))n+=(k.length+(localStorage.getItem(k)||"").length)*2;}}catch(e){}return n;}
 const koFr=n=>n<1024?n+" o":(n/1024).toLocaleString("fr-FR",{maximumFractionDigits:n<102400?1:0})+" Ko";
-function langueP(){modale("Langue",`<div class="fine"><div class="ligne"><span class="mid"><b>Français</b><small>Langue du site</small></span><span class="val" style="color:var(--or)">${ico("check",18)}</span></div></div>`);}
+/* Menus et boutons en wolof : seuls les libellés courts listés dans TR_WO changent (texte exact) ; le reste du contenu reste tel quel. */
+const TR_WO={"Accueil": "Kër gi", "Médias": "Dégg ak xool", "Rechercher": "Seet", "Mon compte": "Sama kont", "Mon espace": "Sama bérab", "Ma carte": "Sama kart", "Ma présence": "Sama teewaay", "Mes cotisations": "Sama natt", "Événements": "Xew-xew yi", "Annonces": "Yégle yi", "Documents du Dahira": "Kayiti Dahira bi", "Mon parcours": "Sama yoon", "Heures de prière": "Waxtu julli yi", "Répétition": "Baamtu", "Écouter": "Déglu", "Lire": "Jàng", "Partager": "Séddoo", "Se déconnecter": "Génn", "Les grands jours": "Bés yu mag yi", "Paramètres": "Defar yi"};
+let LG_M="fr";try{LG_M=localStorage.getItem("djm-langue-menus")==="wo"?"wo":"fr";}catch(e){}
+const TR_SEL=".nav-bas span,.tete-page h1,.tete-page .eyebrow,.plus-h,.reg-t,.lp .mid>b,.bu-tu>span,.btn,.chip,.mxc-id small,.eyebrow,.cg-g h2";
+function trWo(rac){if(LG_M!=="wo")return;(rac||document).querySelectorAll(TR_SEL).forEach(e=>{
+ for(const n of e.childNodes){if(n.nodeType!==3)continue;const t=n.nodeValue.trim();if(!t)continue;const w=TR_WO[t];if(w){if(!e.dataset.fr)e.dataset.fr=t;n.nodeValue=n.nodeValue.replace(t,w);}}});}
+let _tw=0;new MutationObserver(()=>{if(LG_M==="wo"&&!_tw){_tw=1;requestAnimationFrame(()=>{_tw=0;trWo();});}}).observe(document.documentElement,{childList:true,subtree:true});
+function langueMenus(k){LG_M=k;try{localStorage.setItem("djm-langue-menus",k);}catch(e){}document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
+location.reload();}
+function langueP(){modale("Langue",`<div class="fine">${[["fr","Français","Langue du site"],["wo","Wolof","Menus et boutons"]].map(([k,t,st])=>`<button type="button" class="ligne" style="width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer" onclick="langueMenus('${k}')"><span class="mid"><b>${t}</b><small>${st}</small></span>${LG_M===k?`<span class="val" style="color:var(--or)">${ico("check",18)}</span>`:""}</button>`).join("")}</div>`);}
 function stockageP(){modale("Stockage",`<p style="margin:0">Le site garde sur ce téléphone vos réglages, vos compteurs de wird, vos favoris et votre progression de lecture : <b>${koFr(tailleDonnees())}</b>.</p><p class="note" style="margin:0">Rien de tout cela n'est envoyé ailleurs. Effacer remet le site comme au premier jour sur ce téléphone.</p>`,`<button class="btn btn-ligne" type="button" onclick="effaceDonnees()">${ico("reset",16)} Effacer mes données</button>`);}
 function effaceDonnees(){modale("Effacer mes données ?",`<p style="margin:0">Vos compteurs de wird, réglages, favoris et progressions seront supprimés de ce téléphone. Cette action ne peut pas être annulée.</p>`,`<button class="btn btn-or" type="button" onclick="effaceOK()">Oui, effacer</button>`);}
 async function effaceOK(){try{Object.keys(localStorage).filter(k=>k.startsWith("djm-")).forEach(k=>localStorage.removeItem(k));}catch(e){}
@@ -7713,7 +7722,7 @@ PAGES.parametres=()=>`${entete("t-mos","Réglages du site","Paramètres","")}
   ${ligneP("compte",COMPTE?"Mon compte":"Se connecter",COMPTE?esc(COMPTE.n||"Membre du Dahira"):"Avec votre carte de membre",'href="#compte"')}
   ${ligneP("cloche","Notifications","Du jour · prières",'href="#notifications"')}
   ${ligneP("minaret","Notifications et Adhan","Son · prières · essai",'href="#adhan"')}
-  ${ligneP("globe","Langue","",'onclick="langueP()"',"Français")}
+  ${ligneP("globe","Langue","",'onclick="langueP()"',LG_M==="wo"?"Wolof":"Français")}
   ${ligneP("chemin","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}
   ${ligneP("dl","Hors ligne","Gardé sur ce téléphone",'href="#hors-ligne"',Object.keys(HL).length?String(Object.keys(HL).length):"")}
   ${ligneP("stock","Stockage","Données gardées sur ce téléphone",'onclick="stockageP()"',koFr(tailleDonnees()))}
