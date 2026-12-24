@@ -5461,7 +5461,7 @@ const DOC_PDF=[
 const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof",en:"Anglais"};
 /* Vers découpés des PDF nets (24/12) : chaque hémistiche est découpé tel quel de la page du PDF, sans aucune retouche du texte ;
    seuls le fond (transparent) et la couleur changent. w = largeur de chaque hémistiche (px), W = largeur de la colonne du PDF. */
-const VERS_PDF={"ahazanil-baaqi":{d:"assets/xassidas_vers/ahazani_baaxi",pdf:"ahazani_baaxi",v:2,W:600,deb:1,fin:0,w:[[537,540],[531,563],[582,591],[544,529],[563,547],[563,565],[574,546],[563,519],[569,554],[553,510],[558,538],[557,527],[555,535],[558,503],[581,565],[546,487],[544,511],[550,518],[556,506],[549,497],[547,534],[555,494],[558,497],[564,520],[562,516]]}};
+const VERS_PDF={"ahazanil-baaqi":{d:"assets/xassidas_vers/ahazani_baaxi",pdf:"ahazani_baaxi",v:2,W:600,deb:1,fin:0,w:[[537,540],[531,563],[582,591],[544,529],[563,547],[563,565],[574,546],[563,519],[569,554],[553,510],[558,538],[557,527],[555,535],[558,503],[581,565],[546,487],[544,511],[550,518],[556,506],[549,497],[547,534],[555,494],[558,497],[564,520],[562,516]]},"ahyaytu-mawlidan":{d:"assets/xassidas_vers/ahyaytu_mawlidinabi",pdf:"ahyaytu_mawlidinabi",v:1,W:630,deb:0,fin:0,w:[[572,604],[552,555],[560,562],[562,604],[570,562],[539,548],[543,553],[553,564],[547,566],[548,551],[549,534],[547,551],[560,553],[554,542],[549,564],[563,568],[558,563],[558,610]]}};
 const pdfDeXas=x=>{const p=XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t));return p?(p.pdf||p.pages&&p.pages.dir||""):"";};
 const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#xpdf-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son":"Texte en PDF"}${p.l?" · "+LANGX[p.l]:""}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 const ligneXas=x=>`<a class="ligne" href="#xassida-${x.id}"><span class="pic">${ico("xassidas",20)}</span><span class="mid"><b>${esc(x.t)}</b><small>${x.p.length>1?x.p.length+" parties · ":""}${x.nb} bayts</small></span>${chev()}</a>`;
@@ -8539,7 +8539,7 @@ function kdPE(on){const k=$("#kd");if(!k)return;on=!!on;if(on===!!KD.pe)return;K
  if(on){kdPleinAuto();try{history.pushState({kdpe:1},"",location.href);}catch(e){}kdBarre(false);}
  else{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}if(history.state&&history.state.kdpe)history.back();kdBarre(true);}
  kdTaille();}
-function kdSortie(){const k=$("#kd");if(!k)return;k.classList.add("so");clearTimeout(KD.soT);KD.soT=setTimeout(()=>{const k2=$("#kd");if(k2)k2.classList.remove("so");},2500);}
+function kdSortie(){const k=$("#kd");if(!k)return;k.classList.add("so");clearTimeout(KD.soT);KD.soT=setTimeout(()=>{const k2=$("#kd");if(k2)k2.classList.remove("so");},3500);}
 addEventListener("popstate",()=>{if(KD.pe&&!(history.state&&history.state.kdpe)){const k=$("#kd");KD.pe=0;if(k){k.classList.remove("pe","so");try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}kdBarre(true);kdTaille();}}});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&KD.pe&&$("#kd"))kdPE(false);});
 function kdPlein(){try{if(document.fullscreenElement)document.exitFullscreen();else kdPleinAuto();}catch(e){}}
@@ -8586,7 +8586,7 @@ body.kd-on .nav-bas,body.kd-on .fab-plus,body.kd-on header.top,body.kd-on #app>h
 .kd.pe.so .kd-so{opacity:.9;pointer-events:auto}
 .kd.pe .kd-bar{display:none}
 .kd.pe .kd-livre{padding:0!important;gap:0!important}
-.kd.pe.simple .kd-livre{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+.kd.pe.simple .kd-livre{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;justify-content:center}
 .kd.pe .kd-t{border-radius:0}
 @media (min-width:760px){.kd-bar{flex-wrap:nowrap}.kd-l1{flex:1 1 auto}}
 @media (max-width:420px){.kd-l2{width:100%;justify-content:space-between}}
