@@ -434,6 +434,11 @@ a.ligne:active{background:var(--verre)}
 .wm-tabs button{padding:7px 18px;border-radius:999px;border:1px solid rgba(199,172,115,.4);background:rgba(255,255,255,.08);color:#fff;font:600 .86rem var(--f-ui);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .wm-tabs button.on{color:#0C2E2A;border-color:transparent;background:linear-gradient(90deg,#A08447,#C6AD76 25%,#DCC9A1 50%,#C6AD76 75%,#A08447)}
 .wm-zone.wm-zf{display:block;overflow-y:auto;scrollbar-width:none;padding:6px 16px}
+.wm-img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:filter .2s}
+.mono .wm-img{filter:grayscale(1) brightness(1.9) drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.wm-tabs .wm-mono{width:36px;height:36px;padding:0;display:grid;place-items:center;margin-left:4px}.wm-mono i{width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,#FF6052 50%,#FCF8EE 50%);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}.wm-mono[aria-pressed="true"] i{background:#FCF8EE}
+.wm-ar-im img{display:block;height:1.15em;width:auto;margin:0 auto;filter:none}.wmx-tim{display:block;width:100%;height:auto}
+.jb-wmp .jb-img{max-width:100%;margin:8px auto 4px}
 .wm-zf::-webkit-scrollbar{display:none}
 .wm-f{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
 .wm-lb{font:600 .78rem var(--f-ui);color:var(--or)} .wm-lb:empty{display:none}
@@ -4753,7 +4758,7 @@ const NOUV_ACC=[
  {h:"#parcours",ic:"stats",t:"Mon parcours",s:""},
  {h:"#coran-semaine",ic:"coran",t:"Coran de la semaine",s:""},   
  {h:"#zikrs",ic:"chapelet",t:"Zikrs recommandés",s:"Le nombre et les bienfaits, tirés des livres"}];
-const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.wm?`<span class="wm-ar" lang="ar" dir="rtl">الْوِرْدُ</span>`:n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
+const blocNouv=()=>`<section class="nv-sec" aria-labelledby="nvT"><div class="ac-h"><h2 id="nvT">Nouveautés</h2></div><div class="nv-rail">${NOUV_ACC.map(n=>`<a class="nv-c${n.wm?" nv-wm":""}" href="${n.h}"><span class="nv-i">${n.wm?`<img src="assets/wird/pdf/titre_ward.webp" alt="الْوِرْدُ">`:n.img?`<img src="${n.img}" alt="" loading="lazy">`:n.ar?`<span lang="ar" dir="rtl">${n.ar}</span>`:ico(n.ic,24)}</span><span class="nv-m"><i>${n.tag||"Nouveau"}</i><b>${esc(n.t)}</b></span></a>`).join("")}</div></section>`;
 const blocApprendreLire=()=>`<a class="al-vedette" href="#lire"><span class="al-ar" lang="ar" dir="rtl">ا ب ت</span><span class="al-m"><span class="eyebrow">Nouveau · lecture Warsh</span><b>Apprendre à lire</b><small>Pas à pas, avec tests</small></span>${chev()}</a>`;
 /* Modèle unique « Choisissez votre lecture » : même grille de couvertures pour le Coran, les xassidas et les Téere */
 function grilleLect(eb,titre,L,rep,act){return `<div class="lc-tete"><span class="eyebrow">${eb}</span><b>${titre}</b></div>
@@ -6517,7 +6522,7 @@ const blocEcouteAccueil=()=>`<div class="section ec-acc"><div class="ec-une">
  <div class="ec-liens"><a href="#coran-audio">Tous les récitateurs</a><a href="#ecouter">Xassidas et zikrs</a></div></div></div>`;
 function recAcc(i){recChoisi=i;try{localStorage.setItem("djm-recit",i)}catch(e){}document.querySelectorAll(".ec-r").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));const N=$("#ecNom");if(N)N.textContent=RECIT[i].n;}
 /* Titre arabe du Wird, en écriture maghribi dorée (même rendu partout) */
-const WM_AR=`<span class="wm-ar" lang="ar" dir="rtl">الْوِرْدُ الْمَأْخُوذْ</span>`;
+const WM_AR=`<span class="wm-ar wm-ar-im"><img src="assets/wird/pdf/titre.webp" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ"></span>`;
 /* Accueil : Wird Mahfouz mis en avant */
 /* Objectif du jour : Wird Ma'houz + Xassida du jour à cocher, série de jours complets (djm-obj) */
 const objCle=t=>new Date(t).toISOString().slice(0,10);
@@ -6601,14 +6606,14 @@ PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</s
  return `<section class="wmx">
  <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("gauche",22)}</a></div>
  <div class="wmx-scene" role="img" aria-label="Al Wirdoul Ma'houz">
-  <span class="wmx-ar" lang="ar" dir="rtl">${L(1,"الْوِرْدُ الْمَأْخُوذْ")}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
+  <span class="wmx-ar">${L(1,`<img class="wmx-tim" src="assets/wird/pdf/titre.webp" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ">`)}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
  <div class="wmx-trait" aria-hidden="true"><b></b></div>
  <div class="wrap wmx-txt">${pWM("Les bienfaits").slice(0,2).map(q=>`<p>${q}</p>`).join("")}</div>
  <div class="wrap"><a class="wmx-go" href="#wird-choix">Commencer</a></div></section>`;};
 PAGES["wird-choix"]=()=>`<section class="wm-menu"><div class="wrap">
  <div class="wm-tete"><a class="wm-ib" href="#wird-mahfouz" aria-label="Retour">${ico("gauche",22)}</a><b>Al Wirdoul Ma'houz</b></div>
  <div class="wm-titre">${WM_AR}</div>
- <div class="wm-btns"><a class="wm-or" href="#wird-khafif"><span>Al Khafif<small>Le wird léger · ${WMF.khafif.length} formules</small></span></a><a class="wm-or" href="#wird-kamil"><span>Al Kamil<small>Le wird complet · ${WMF.kamil.length} formules</small></span></a><a class="wm-or" href="#wird-khatim"><span>Al Khaatim<small>${WMF.khatim.length} formules</small></span></a></div>
+ <div class="wm-btns"><a class="wm-or" href="#wird-khafif"><span>Al Khafif<small>Le wird léger · ${WMP.khafif.length} formules</small></span></a><a class="wm-or" href="#wird-kamil"><span>Al Kamil<small>Le wird complet · ${WMF.kamil.length} formules</small></span></a><a class="wm-or" href="#wird-khatim"><span>Al Khaatim<small>${WMP.khatim.length} formules</small></span></a></div>
  <div class="wm-tout"><span>Tout lire à la suite</span>${Object.keys(WMF).map(k=>`<a href="#wird-texte-${k}">${NOM_WM[k]}</a>`).join("")}</div>
  <p class="note centre" style="margin:0 0 12px"><a class="lien-or" href="#signes-warsh">Les signes de lecture du Warsh : comment les dire</a></p>
  <div class="kh-hor"><b>Horaires d'Al Khaatim</b><table><thead><tr><th></th><th>Moment</th><th>Rattrapage</th></tr></thead><tbody>${KHATIM.h.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
@@ -6631,15 +6636,21 @@ const WMF={"khafif":[{"a":"اللَّهُمَّ بِحَقِّ وَجْهِ ال
 const WM={cle:"khafif",S:[],i:0,v:"ar"};
 const idWM=s=>"f-"+WM.cle+"-"+s.i;
 const NOM_WM={khafif:"Al Khafif",kamil:"Al Kamil",khatim:"Al Khaatim"};
-function etapesWM(cle){return WMF[cle].map((f,i)=>({i,n:f.n,f}));}
+/* Al Khafif et Al Khaatim : arabe découpé tel quel des PDF du livret (fond retiré, aucune retouche du texte), comptes du PDF */
+const WMP={"khafif":[{"i":"khafif_01.webp","n":1,"w":1100,"h":617,"m":[2,3,4]},{"i":"khafif_02.webp","n":3,"w":1100,"h":316,"m":[5]},{"i":"khafif_03.webp","n":1,"w":1100,"h":206,"m":[6]},{"i":"khafif_04.webp","n":3,"w":1100,"h":455,"m":[7]},{"i":"khafif_05.webp","n":3,"w":1100,"h":745,"m":[8]},{"i":"khafif_06.webp","n":3,"w":1100,"h":461,"m":[9]},{"i":"khafif_07.webp","n":1,"w":1100,"h":1028,"m":[10]},{"i":"khafif_08.webp","n":1,"w":1100,"h":753,"m":[11]},{"i":"khafif_09.webp","n":1,"w":1100,"h":334,"m":[13]},{"i":"khafif_10.webp","n":70,"w":1100,"h":296,"m":[14]},{"i":"khafif_11.webp","n":70,"w":1100,"h":296,"m":[15]},{"i":"khafif_12.webp","n":50,"w":1100,"h":459,"m":[16]},{"i":"khafif_13.webp","n":100,"w":1100,"h":776,"m":[17]},{"i":"khafif_14.webp","n":10,"w":1100,"h":470,"m":[18]},{"i":"khafif_15.webp","n":1,"w":1100,"h":1787,"m":[19,20]},{"i":"khafif_16.webp","n":1,"w":1100,"h":886,"m":[21]},{"i":"khafif_17.webp","n":1,"w":1100,"h":816,"m":[22]}],"khatim":[{"i":"khatim_01.webp","n":1,"w":1100,"h":607,"m":[1,2,3]},{"i":"khatim_02.webp","n":1,"w":1100,"h":1638,"m":[4]},{"i":"khatim_03.webp","n":3,"w":1100,"h":306,"m":[5]},{"i":"khatim_04.webp","n":3,"w":1100,"h":468,"m":[6]},{"i":"khatim_05.webp","n":1,"w":1100,"h":921,"m":[7]},{"i":"khatim_06.webp","n":60,"w":1100,"h":767,"m":[8]},{"i":"khatim_07.webp","n":1,"w":1100,"h":454,"m":[9]},{"i":"khatim_08.webp","n":1,"w":1100,"h":858,"m":[10]},{"i":"khatim_09.webp","n":3,"w":1100,"h":344,"m":[11]},{"i":"khatim_10.webp","n":1,"w":1100,"h":460,"m":[12]},{"i":"khatim_11.webp","n":1,"w":1100,"h":340,"m":[13]},{"i":"khatim_12.webp","n":1,"w":1100,"h":731,"m":[14]},{"i":"khatim_13.webp","n":1,"w":1100,"h":733,"m":[15]},{"i":"khatim_14.webp","n":1,"w":1100,"h":816,"m":[16]}]};
+const trWMP=(cle,p)=>p.m.map(j=>(WMF[cle][j-1]||{}).t||"").filter(Boolean).join(" · ");
+const imgWMP=(p,cl="wm-img")=>`<img class="${cl}" src="assets/wird/pdf/${p.i}" width="${p.w}" height="${p.h}" alt="Texte arabe de la formule">`;
+function etapesWM(cle){return WMP[cle]?WMP[cle].map((p,i)=>({i,n:p.n,f:{p,t:trWMP(cle,p)}})):WMF[cle].map((f,i)=>({i,n:f.n,f}));}
+let WM_MONO=false;try{WM_MONO=localStorage.getItem("djm-wm-mono")==="1";}catch(e){}
+function monoWM(){WM_MONO=!WM_MONO;try{localStorage.setItem("djm-wm-mono",WM_MONO?"1":"0");}catch(e){}document.querySelectorAll(".wm-lect,.jb-wmp").forEach(e=>e.classList.toggle("mono",WM_MONO));const b=$("#wmMono");if(b)b.setAttribute("aria-pressed",WM_MONO);toast(WM_MONO?"Lecture en une seule couleur":"Lecture en couleurs, comme le livret");}
 function lectureWM(cle){const nom=NOM_WM[cle];WM.cle=cle;WM.S=etapesWM(cle);
  let i=0;try{i=+(localStorage.getItem("djm-wm-f-"+cle)||0);WM.v=localStorage.getItem("djm-wm-vue")==="tr"?"tr":"ar";}catch(e){}WM.i=Math.min(Math.max(0,i||0),WM.S.length-1);
  setTimeout(()=>{document.body.classList.add("verrou");majWM();glisseWM();if(document.fonts)document.fonts.load('46px "AAL Maghribi"',"بسم").catch(()=>{}).then(()=>document.fonts.ready).then(()=>{if($("#wmL"))tailleWM();});},0);
  const B=Array.from({length:NB_P},(_,i)=>{const [x,y]=posP(i);return `<span class="perle" style="transform:translate(${x}px,${y}px)"></span>`;}).join("");
- return `<div class="wm-lect" id="wmL">
+ return `<div class="wm-lect${WMP[cle]&&WM_MONO?" mono":""}" id="wmL">
   <div class="wm-top"><a class="wm-ib" href="#wird-choix" aria-label="Retour au choix du wird">${ico("gauche",22)}</a><b>${nom} · Ma'houz</b><button class="wm-ib" type="button" aria-label="Aide" onclick="ouvreAide('wird-chapelet')">${AIDE_SVG}</button></div>
   <div class="wm-row"><button class="wm-ib" type="button" id="wmSon" onclick="sonWMt()" aria-label="Son du chapelet">${ico("son",20)}</button><span class="wm-pill">${nom}</span><span class="wm-pg" id="wmPg"></span></div>
-  <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button></div>
+  <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button>${WMP[cle]?`<button class="wm-ib wm-mono" type="button" id="wmMono" aria-pressed="${WM_MONO}" onclick="monoWM()" aria-label="Lire en une seule couleur"><i></i></button>`:""}</div>
   <div class="wm-zone wm-zf" id="wmZone"><div class="wm-f" id="wmF"><small class="wm-lb" id="wmLb"></small><p class="wm-tx" id="wmTx"></p></div></div>
   <div class="wm-cpt"><button class="wm-fl" type="button" onclick="pasWM(-1)" aria-label="Formule précédente">«</button><span class="wm-n"><b id="wmN">00</b><i id="wmT">/1</i></span><button class="wm-fl" type="button" onclick="pasWM(1)" aria-label="Formule suivante">»</button><button class="wm-raz" type="button" onclick="razWM(this)" aria-label="Tout remettre à zéro">${ico("reset",18)}</button></div>
   <div class="wm-chap" role="button" tabindex="0" aria-label="Égrener le chapelet" onclick="egreneWM()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();egreneWM();}">
@@ -6650,12 +6661,12 @@ function glisseWM(){const z=$("#wmZone");if(!z)return;let x0=null,y0=0;
  z.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
  z.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)pasWM(dx<0?1:-1);},{passive:true});}
 /* le texte prend la plus grande taille qui tient dans l'écran */
-function tailleWM(){const z=$("#wmZone"),t=$("#wmTx");if(!z||!t)return;const ar=WM.v==="ar";let f=ar?46:30;const min=ar?20:15;t.style.fontSize=f+"px";
+function tailleWM(){const z=$("#wmZone"),t=$("#wmTx");if(!z||!t)return;if(t.querySelector(".wm-img")){t.style.fontSize="";return;}const ar=WM.v==="ar";let f=ar?46:30;const min=ar?20:15;t.style.fontSize=f+"px";
  while(z.scrollHeight>z.clientHeight+1&&f>min){f-=1;t.style.fontSize=f+"px";}}
 function majWM(){const s=WM.S[WM.i];if(!s||!$("#wmL"))return;const ar=WM.v==="ar",t=$("#wmTx");
- document.querySelectorAll(".wm-tabs button").forEach(b=>{const on=b.dataset.v===WM.v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+ document.querySelectorAll(".wm-tabs button[data-v]").forEach(b=>{const on=b.dataset.v===WM.v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
  t.className="wm-tx "+(ar?"ar":"tr");t.lang=ar?"ar":"fr";t.dir=ar?"rtl":"ltr";
- t.innerHTML=ar?esc(s.f.a).replace(/ ۞ /g,' <span class="wm-sep">۞</span> '):esc(s.f.t);
+ t.innerHTML=ar?(s.f.p?imgWMP(s.f.p):esc(s.f.a).replace(/ ۞ /g,' <span class="wm-sep">۞</span> ')):esc(s.f.t||"");
  $("#wmLb").textContent=s.f.l||"";$("#wmZone").scrollTop=0;tailleWM();
  $("#wmPg").innerHTML=`${pad2(s.i+1)}<i>/${pad2(WM.S.length)}</i>`;
  const v=WMC[idWM(s)]||0;$("#wmN").textContent=pad2(Math.min(v,s.n));$("#wmT").textContent="/"+s.n;
@@ -6678,6 +6689,8 @@ PAGES["wird-kamil"]=()=>lectureWM("kamil");
 PAGES["wird-khatim"]=()=>lectureWM("khatim");
 const jbTete=(t,s,ret,lib)=>`<div class="wrap etroit" style="padding-top:14px"><a href="${ret}" class="lien-or">← ${lib}</a><div class="jb-titre"><h1>${t}</h1><p>${s}</p></div>`;
 function pageJbW(k){const L=WMF[k];if(!L)return PAGES["wird-choix"]();
+ if(WMP[k])return `${jbTete(NOM_WM[k],`Wird Mahfouz · ${WMP[k].length} formules`,"#wird-choix","Wird Mahfouz")}
+  <div class="jb jb-wmp${WM_MONO?" mono":""}">${WMP[k].map((p,i)=>`<div class="jb-v"><span class="jb-n">${i+1}</span>${imgWMP(p,"wm-img jb-img")}${p.n>1?`<span class="jb-x">${p.n} fois</span>`:""}</div>`).join("")}</div></div>${pied()}`;
  return `${jbTete(NOM_WM[k],`Wird Mahfouz · ${L.length} formules`,"#wird-choix","Wird Mahfouz")}
   <p class="note">La traduction française des formules n'est pas encore dans l'application.</p>
   <div class="jb">${L.map((f,i)=>`<div class="jb-v"><span class="jb-n">${i+1}</span>${f.l?`<span class="jb-x">${esc(f.l)}</span>`:""}<p class="jb-ar" lang="ar" dir="rtl">${esc(f.a)}</p>${f.t?`<p class="jb-tr">${esc(f.t)}</p>`:""}${f.n>1?`<span class="jb-x">${f.n} fois</span>`:""}</div>`).join("")}</div></div>${pied()}`;}
