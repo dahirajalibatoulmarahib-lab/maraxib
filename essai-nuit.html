@@ -5706,7 +5706,7 @@ const btnNuit=(cl="rp-nuit")=>`<button type="button" class="${cl} b-nuit" onclic
 function nuitPdf(){PDF_NUIT=!PDF_NUIT;try{localStorage.setItem("djm-pdf-nuit",PDF_NUIT?"1":"0");}catch(e){}
  document.documentElement.classList.toggle("pdf-nuit",PDF_NUIT);document.querySelectorAll(".b-nuit").forEach(b=>b.setAttribute("aria-pressed",PDF_NUIT));}
 document.head.insertAdjacentHTML("beforeend",`<style id="nuit-css">
-html.pdf-nuit .rp-p,html.pdf-nuit .mu-page,html.pdf-nuit .kd-p img,html.pdf-nuit .kd-p canvas{filter:invert(.9) hue-rotate(180deg) sepia(.12) brightness(.97);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+html.pdf-nuit .rp-p,html.pdf-nuit .mu-page,html.pdf-nuit .kd-p:not(.vide){filter:invert(.9) hue-rotate(180deg) sepia(.12) brightness(.97);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 html.pdf-nuit .rp-p{background:#fff}
 .rp-zb .rp-nuit{display:grid;place-items:center}
 .b-nuit[aria-pressed="true"]{color:var(--nuit,#08201D)!important;background:var(--or,#C7AC73)!important;border-color:var(--or,#C7AC73)!important}
@@ -8109,7 +8109,7 @@ function kdDessineBar(){const b=$("#kdBar"),d=KD.d;if(!b||!d)return;const tx=!!k
    ${tx?`<button class="kd-b${KD.tr?" or":""}" type="button" id="kdTrB" onclick="kdTr()" aria-label="Transcription">${ico("kdtr",17)}</button>`:""}
    ${KD.chef?`<button class="kd-b" type="button" onclick="kdQR()" aria-label="QR de la séance">${ico("grille",17)}<span class="kd-txt">${KD.code}</span></button>
    <button class="kd-b" type="button" onclick="kdChoixX()" aria-label="Changer de xassida">${ico("xassidas",17)}</button>`:""}
-   <button class="kd-b" type="button" onclick="kdPlein()" aria-label="Plein écran">${ico("kdplein",17)}</button>
+   ${btnNuit("kd-b")}<button class="kd-b" type="button" onclick="kdPlein()" aria-label="Plein écran">${ico("kdplein",17)}</button>
    ${KD.chef?`<button class="kd-b rouge" type="button" id="kdStop" onclick="kdTerminer(this)" aria-label="Terminer la séance">${ico("sortie",17)}<span class="kd-txt">Terminer</span></button>`:""}
   </div>`;
  b.onpointerdown=()=>kdBarre(true);kdZv();}
