@@ -3420,6 +3420,7 @@ const RUBR_G=[["#wird-mahfouz","Wird Mahfouz","wirdm","Wird Ma'houz · chaque jo
 async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.push({g,t,s:s||"",h,i,ar:ar||"",k:nG(t+" "+(s||"")),ka:ar?sansHar(ar):""});
  RUBR_G.forEach(([h,t,i,s])=>add("Rubriques",t,s,h,i));
  KHASSAIDES.forEach(x=>add("Xassidas",x.t,"Texte · "+x.nb+" beuyits","#xassida-"+x.id,"xassidas",x.a));
+ DOC_PDF.forEach((x,i)=>add("Livres",x.t,"PDF","#doc-"+i,"livre"));
  xasPdfTri().forEach((x,i)=>add("Xassidas",x.t,x.son?"PDF et son":"PDF","#xpdf-"+i,"livre"));
  SOURATES.forEach(S=>add("Coran","Sourate "+S.nom,S.n+" · "+S.fr,"#sourate-"+S.n,"coran",S.ar));
  for(let j=1;j<=30;j++)add("Coran","Juz "+j,"","#juz-"+j,"coran");
@@ -4721,6 +4722,7 @@ const LECT_CORAN=[{id:"mushaf",t:"Coran Kamil Darou Minam",s:"Le mushaf écrit, 
  {id:"mushafw",t:"Mushaf de Médine · Warsh",s:"Le mushaf officiel du Complexe Roi Fahd, page par page",b:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw"},
  {id:"diouki",t:"Al Quran Warch",s:"Kamil · le Coran en 30 Diouki, page par page",b:"Kamil",c:"assets/coran_kamil/warch-hd/couv.webp",h:"#diouki"},
  {id:"kdiagne",t:"Kamil Serigne Samba Diagne",s:"Kamil warsh · 30 juz, page par page",b:"Kamil",c:"assets/kaggu/couv_kdiagne.webp",h:"#kdiagne"},
+ {id:"kxadim",t:"Kamil Daara Xidmatul Xadiim",s:"Kaamil de la semaine · 30 juz, page par page",b:"Kamil",c:"assets/kaggu/couv_kxadim.webp",h:"#kxadim"},
  {id:"kahad",t:"Kamil Serigne Abdoul Ahad",s:"Kamil écrit · 30 juz, page par page",b:"Kamil",c:"assets/kaggu/couv_kahad.webp",h:"#kahad"},
  {id:"kfallou",t:"Kamil Serigne Fallou Mbacké",s:"Kamil écrit · 7 parties, page par page",b:"Kamil",c:"assets/kaggu/couv_kfallou.webp",h:"#kfallou"},
  {id:"kbousso",t:"Kamil Serigne Bousso Imam",s:"Kamil écrit · 10 parties, page par page",b:"Kamil",c:"assets/kaggu/couv_kbousso.webp",h:"#kbousso"},
@@ -4799,6 +4801,7 @@ const CORAN_PDF=[{t:"Coran Kamil Darou Minam",e:"Kamil Darou Minam",c:"assets/ka
  {t:"Mushaf de Médine",e:"Warsh",c:"assets/kaggu/couv_mushaf_warsh.webp",h:"#mushafw",s:"Complexe Roi Fahd · page par page"},
  {t:"Al Quran Warch",e:"Al Quran Warch",c:"assets/coran_kamil/warch-hd/couv.webp",h:"#diouki",s:"Kamil · 30 Diouki",k:"30 Diouki"},
  {t:"Kamil Serigne Samba Diagne",e:"Kamil Serigne Samba Diagne",c:"assets/kaggu/couv_kdiagne.webp",h:"#kdiagne",s:"Kamil warsh · 30 juz"},
+ {t:"Kamil Daara Xidmatul Xadiim",e:"Kamil Daara Xidmatul Xadiim",c:"assets/kaggu/couv_kxadim.webp",h:"#kxadim",s:"Kaamil de la semaine · 30 juz"},
  {t:"Kamil Serigne Abdoul Ahad",e:"Kamil Serigne Abdoul Ahad",c:"assets/kaggu/couv_kahad.webp",h:"#kahad",s:"Kamil écrit · 30 juz"},
  {t:"Kamil Serigne Fallou Mbacké",e:"Kamil Serigne Fallou Mbacké",c:"assets/kaggu/couv_kfallou.webp",h:"#kfallou",s:"Kamil écrit · 7 parties",k:"7 parties"},
  {t:"Kamil Serigne Bousso Imam",e:"Kamil Serigne Bousso Imam",c:"assets/kaggu/couv_kbousso.webp",h:"#kbousso",s:"Kamil écrit · 10 parties",k:"10 parties"}];
@@ -4813,6 +4816,12 @@ function ouvreCP(...I){const V=I.map(i=>CORAN_PDF[i]);if(V.length===1){location.
  const m=document.createElement("div");m.className="modale es-feuille";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
  m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><span class="eyebrow">${V.length} PDF</span><h3>${esc(V[0].t)}</h3><p class="muted" style="margin:0 0 10px;font-size:.85rem">Choisissez l'écriture.</p>${V.map(v=>`<a class="es-ligne" href="${lienCP(v)}"><span class="es-mini">${v.c||v.pages?`<img src="${v.c||v.pages.dir+"/p01.webp"}" alt="" loading="lazy">`:""}</span><span class="sr-m"><b>${esc(v.e)}</b><small>${v.pages?pg(v.pages.n):esc(v.s||"PDF")}</small></span>${chev()}</a>`).join("")}</div>`;
  document.body.appendChild(m);}
+/* Documents d'étude (Jàng) : même lecteur de pages que les xassidas */
+const docTri=()=>DOC_PDF.map((p,i)=>({...p,i}));
+function pageDocPdf(i){const o=DOC_PDF[i];if(!o)return PAGES.jang();
+ const pgs=Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+1).padStart(2,"0")}.webp" alt="Page ${k+1}" loading="${k<2?"eager":"lazy"}">`).join("");
+ return `${entete("t-coran","Jàng",esc(o.t),"","","#jang")}<div class="wrap etroit stack" style="gap:12px">${zoneZoom(`<div class="rp-pages">${pgs}</div>`)}</div>${pied()}`;}
+const blocDocs=()=>DOC_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Livres et documents en PDF · ${DOC_PDF.length}</span><div class="sr-liste">${DOC_PDF.map((p,i)=>`<a class="sre" href="#doc-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.pages.n} pages${p.l?" · "+LANGX[p.l]:" · Arabe"}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-xassidas"]();
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
@@ -5125,6 +5134,7 @@ const COULX=["#0F3328","#3A1414","#14213D","#1d1d1d","#3b2412","#2E1530"];
    Un fichier par partie : assets/xassidas/{n}.json */
 const KHASSAIDES=[{"id":"ahazanil-baaqi","t":"Ahazanil Baaqi","p":[1],"c":[25],"nb":25,"a":"أَعَاذَنِى الْبَاقِى مِنَ الشَّيْطَانِ"},{"id":"ahuzu-bil-laahi-min-mayli","t":"Ahuzu Bil Laahi Min Mayli","p":[2],"c":[24],"nb":24,"a":"أَعُوذُ بِاللَّهِ مِنْ مَّيْلِى لِغَيْرِ رِضَى"},{"id":"ahyaytu-mawlidan","t":"Ahyaytu Mawlidan","p":[3],"c":[18],"nb":18,"a":"أَحْيَيْتُ مَوْلِدَ النَّبِى مِنْ أَسَشِ"},{"id":"ajabani-khayru-baaqin","t":"Ajabani Khayru Baaqin","p":[4],"c":[6],"nb":6,"a":"أَجَابَنِى خَيْرُ بَاقٍ فِيهِ قَدْ طَّابَا"},{"id":"ajabani-rabbus-sama","t":"Ajabani Rabbus Sama","p":[5,6],"c":[20,19],"nb":39,"a":"أَجَابَنِى رَبُّ السَّمَآ"},{"id":"alaa-inani","t":"Alaa Inani","p":[7],"c":[26],"nb":26,"a":"أَلَاإِنَّنِى أُثْنِى عَلَى خَيْرِمُنْعِمِ"},{"id":"alal-mustafa-minni","t":"Alal Mustafa Minni","p":[8],"c":[10],"nb":10,"a":"عَلَى الْمُصْطَفَى مِنِّى صَلَاةٌ تَقِى الضَّيْرَا"},{"id":"alhamdu-yujaazi","t":"Alhamdu Yujaazi","p":[9],"c":[21],"nb":21,"a":"الْحَمْدُ لِلَّهِ الَّذِى يُجَازِ"},{"id":"anta-rabbi","t":"Anta Rabbi","p":[10],"c":[27],"nb":27,"a":"أَنْتَ رَبِّى وَكُنْتَ لِى بِوِدَادِى"},{"id":"ashaabul-jannati","t":"Ashaabul Jannati","p":[11],"c":[25],"nb":25,"a":"إِلَيْكَ يَاخَيْرَ الْبَرِيَّةِ سَلَامْ"},{"id":"ashinu","t":"Ashinu","p":[12],"c":[42],"nb":42,"a":"الشِّينُ مُعْجَمَةً وَالْكَافُ وَالرَّاءُ"},{"id":"ashkuru-laaha","t":"Ashkuru Laaha","p":[13],"c":[12],"nb":12,"a":"أَشْكُرُ اللَّهَ ذَا الْوَرَى بِانْتِفَاعِ"},{"id":"asiru","t":"Asiru","p":[14],"c":[56],"nb":56,"a":"أَسِيرُ مَعَ الْأَبْرَارِ حِينَ أَسِيرُ"},{"id":"asma-ul-husna","t":"Asma Ul Husna","p":[15],"c":[40],"nb":40,"a":"يَاللَّهُ يَامَنْ لَّاإِلَاهَ غَيْرُهُ"},{"id":"astaghfirulaha-bihi","t":"Astaghfirulaha Bihi","p":[16],"c":[12],"nb":12,"a":"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبْ"},{"id":"ataaba","t":"Ataaba","p":[17,18,19,20],"c":[30,30,29,27],"nb":116,"a":"أَطَابَ لِى الْمَمَرَّ كَالْأَوْطَانِ"},{"id":"ayyasa","t":"Ayyasa","p":[21],"c":[23],"nb":23,"a":"أَيَّسَ مِنِّى اللَّهُ عِنْدَ جِوَلِ"},{"id":"bakh-bakhaa","t":"Bakh Bakhaa","p":[22],"c":[26],"nb":26,"a":"قَلَّبْتُ كُلِّ لِكَرِيمٍ وَبَخَا"},{"id":"barakatu","t":"Barakatu","p":[23],"c":[20],"nb":20,"a":"بَرَكَتُ الَّذِى الْوُجُودُ وَالْقِدَمْ"},{"id":"bismil-ilaahil-lazi","t":"Bismil Ilaahil Lazi","p":[24],"c":[19],"nb":19,"a":"لبِسْمِ الْإِلَهِ الَّذِى الْقُرْءَانُ قَدْ نَزَلَا"},{"id":"bismil-laahi-ikfini","t":"Bismil Laahi Ikfini","p":[25,26],"c":[54,47],"nb":101,"a":"لبِسْمِ الْإِلَهِ اكْفِنِى الْأَكْدَارَ يَاللَّهُ"},{"id":"bushra-lana","t":"Bushra Lana","p":[27],"c":[25],"nb":25,"a":"بُشْرَى لَنَا قَدْ أَتَانَا الْجُودُ وَالْكَرَمُ"},{"id":"faaqa-jamiha","t":"Faaqa Jamiha","p":[28],"c":[12],"nb":12,"a":"فَاقَ جَمِيعَ الْأَنْبِيَآ وَالرُّسُولِ"},{"id":"farrij","t":"Farrij","p":[29],"c":[15],"nb":15,"a":"فَرِّجْ بِجَاهِ الْمُصْطَفَى عَنْ أُمَّتِهْ"},{"id":"fazal-lazina","t":"Fazal Lazina","p":[30],"c":[17],"nb":17,"a":"فَازَالَّذِينَ حَافَظُواْ عَلَى صِيَامْ"},{"id":"fazat-qilami","t":"Fazat Qilami","p":[31],"c":[14],"nb":14,"a":"فَازَتْ قِلَامَى الْيَوْمَ بِالْخَيْرَيْنِ"},{"id":"fuzti","t":"Fuzti","p":[32],"c":[12],"nb":12,"a":"فُزْتِ بِظَرْ فِى الْحَسَنَاتْ"},{"id":"hajat-qasa-idi","t":"Hajat Qasa Idi","p":[33],"c":[33],"nb":33,"a":"هَاجَتْ قَصَآئِدِى قُلُوبُ الْحَمَلَهْ"},{"id":"halal-muntaqa","t":"Halal Muntaqa","p":[34],"c":[20],"nb":20,"a":"عَلَى الْمُنْتَقَى خَيْرِ الْبَرَايَا مُحَمَّدِ"},{"id":"halaman","t":"Halaman","p":[35],"c":[36],"nb":36,"a":"عَلَى مَنْ عَلَىَّ وَلَسْتُ صَدِيحْ"},{"id":"halayka-yaa-mukhtaru","t":"Halayka Yaa Mukhtaru","p":[36],"c":[11],"nb":11,"a":"عَلَيْكَ يَامُخْتَارُ بِاجْتِهَادِ"},{"id":"hamdi-wa-shukri","t":"Hamdi Wa Shukri","p":[37],"c":[4],"nb":4,"a":"حَمْدِى وَشُكْرِى لِمَنْ كُلِّى بِهِ صَارَا"},{"id":"hamidtu","t":"Hamidtu","p":[38],"c":[19],"nb":19,"a":"حَمِدْتُّ مَنْ يَّعِصِمُنِى مِنَ الضَّرَرْ"},{"id":"hammat-sulaymaa","t":"Hammat Sulaymaa","p":[39,40],"c":[50,65],"nb":115,"a":"هَمَّتْ سُلَيْمَى بِصَرْ فِى عَنْ مَّزِيَّاتِ"},{"id":"huqqal-bukaa","t":"Huqqal Bukaa","p":[41,42],"c":[37,41],"nb":78,"a":"حُقَّ الْبُكَآءُ عَلَى سَدَاتٍ أَمْوَاتِ"},{"id":"ihdi-jamihana","t":"Ihdi Jamihana","p":[43],"c":[6],"nb":6,"a":"إِهْدِ جَمِيعَنَا الصِّرَاطَى الْمُسْتَقِيمْ"},{"id":"ilaa-ghayrinaa","t":"Ilaa Ghayrinaa","p":[44],"c":[24],"nb":24,"a":"إِلَى غَيْرِنَا قَدْ وَجَّهَ الْكَيْدَ وَالسَّعْيَا"},{"id":"ilaa-nabiyyin","t":"Ilaa Nabiyyin","p":[45],"c":[13],"nb":13,"a":"إِلَى نَبِىٍّ رَّسُولٍ جَآءَنَا بِهُدَى"},{"id":"inani-huztu","t":"Inani Huztu","p":[46,47],"c":[30,29],"nb":59,"a":"إِنَّنِى عُذْتُ بِالْإِلَاهِ الْمُعِينِ"},{"id":"innabna-laahi","t":"Innabna Laahi","p":[48],"c":[24],"nb":24,"a":"إِنَّ ابْنَ عَبْدِ اللَّهِ فَاقَ كُلَّ مَنْ"},{"id":"inni-ukhatibu","t":"Inni Ukhatibu","p":[49],"c":[15],"nb":15,"a":"إِنِّى أُخَاطِبُ النَّصَارَى طُرَّا"},{"id":"innii-aquulu","t":"Innii Aquulu","p":[50],"c":[19],"nb":19,"a":"إِنِّى أَقَولُ وَإِنِّى الْيَوْمَ ذُو خَجَلِ"},{"id":"inniya-ahmadu","t":"Inniya Ahmadu","p":[51],"c":[43],"nb":43,"a":"إِنِّىَ أَحْمَدُ مُرَبِّىَ الْوَكِيلْ"},{"id":"jalibatul-maraghibi","t":"Jalibatul Maraghibi","p":[52,54,55,56,57,58,59,60,61,53],"c":[52,28,47,46,60,60,60,60,61,59],"nb":533,"a":"يَقُولُ عَبْدُ اللَّهِ وَهْوَ أَحْمَدُ"},{"id":"jawartu","t":"Jawartu","p":[62],"c":[29],"nb":29,"a":"جَاوَرْتُ بِالْفُرْقَانِ رَبِّىَ الْمُعِينْ"},{"id":"jazbu","t":"Jazbu","p":[63,64,65,66],"c":[50,50,44,41],"nb":185,"a":"الْحَمْدُ لِلْحَقِّ الْمُبِينْ مَنْ كَوْنُهُ لِىَ يَبِينْ"},{"id":"kafaaka-rabbuka","t":"Kafaaka Rabbuka","p":[67],"c":[3],"nb":3,"a":"كَفَاكَ رَبُّكَ يَكْفِيكُمْ كَفَأْكِفَةً"},{"id":"kawin-liya","t":"Kawin Liya","p":[68],"c":[37],"nb":37,"a":"كَوِّنْ لِىَ الْيَوْمَ نَصْرًا عَزَّ مَوْلَايَا"},{"id":"khatimatu-munajati","t":"Khatimatu Munajati","p":[69],"c":[39],"nb":39,"a":"وَصَّلَ لِى الْحَقُّ مِنَ الْحَقِّ الْمُبِينْ"},{"id":"khayra-dayfin","t":"Khayra Dayfin","p":[70],"c":[14],"nb":14,"a":"يَاخَيْرَ ضَيْفٍ أَتَى بِالْبِشْرِ وَالْمَدَدِ"},{"id":"kun-katiman","t":"Kun Katiman","p":[71],"c":[8],"nb":8,"a":"كُنْ كَاتِمًا لِّلضُّرِّ وَالْبُوسَىى تَنَلْ"},{"id":"lamyabdu","t":"Lamyabdu","p":[72],"c":[12],"nb":12,"a":"لَمْ يَبْدُ مِثْلُ الْمُصْطَفَى مُحَمَّدِ"},{"id":"lil-mustafa-nawaytu","t":"Lil Mustafa Nawaytu","p":[73],"c":[28],"nb":28,"a":"لِلْمُصْطَفَى نَوَيْتُ مَا يُجَدِّدُ"},{"id":"lirabbin-ghafurin","t":"Lirabbin Ghafurin","p":[74],"c":[44],"nb":44,"a":"لِرَبٍّ غَفُورٍ قَدْ مَحَا عَنِّىَ الذَّنْبَا"},{"id":"lirabbin-kariimin","t":"Lirabbin Kariimin","p":[75],"c":[17],"nb":17,"a":"لِرَبٍّ كَرِيمٍ وَاسِعٍ خَيْرِ مَعْبُودِ"},{"id":"liyan-qaada","t":"Liyan Qaada","p":[76],"c":[12],"nb":12,"a":"لِىَ انْقَادَ مِمَّنْ بِالَّذِى رُمْتُهُ مَنَّا"},{"id":"madahtu-nabiyyal-muntaqa","t":"Madahtu Nabiyyal Muntaqa","p":[77],"c":[12],"nb":12,"a":"مَدَحْتُ النَّبِىَّ الْمُنْتَقَى النُّورَ أَزْمَانَا"},{"id":"madal-khabiru","t":"Madal Khabiru","p":[78],"c":[24],"nb":24,"a":"مَدَّ الْخَبِيرُ لِى وَالْكَبِيرُ"},{"id":"madhun-nabiyyil-muntaqa","t":"Madhun Nabiyyil Muntaqa","p":[79],"c":[12],"nb":12,"a":"مَدْحُ النَّبِىِّ الْمُنَتَقَى ذَادٌ إِلَى"},{"id":"mafatihul-bishri","t":"Mafatihul Bishri","p":[80,81,82,83,84,85],"c":[40,69,54,70,70,71],"nb":374,"a":"أَحَدُ صَلِّ وَلْتُسَلِّمْ سَرْمَدَا"},{"id":"mafatihul-jinan","t":"Mafatihul Jinan","p":[86,87,88,89,90,91,92],"c":[24,24,24,24,24,24,24],"nb":168,"a":"أَحْبَبْتُ رَبَّ الْعَالَمِينْ"},{"id":"man-zanani","t":"Man Zanani","p":[93],"c":[15],"nb":15,"a":"مَنْ ظَنَّنِى غَيْرَ خَدِيمِ الْمُصْطَفَى"},{"id":"maramiya","t":"Maramiya","p":[94],"c":[5],"nb":5,"a":"مَرَامِىَ عِنْدَ اللَّهِ أَحْوِيهِ سَرْمَدًا"},{"id":"matlabul-fawzayni","t":"Matlabul Fawzayni","p":[95,96,97,98],"c":[58,58,63,57],"nb":236,"a":"الْحَمْدُ لِلَّهِ الْكَرِيمِ ذِى الْمِنَنْ"},{"id":"matlabushiffa","t":"Matlabushiffa","p":[99],"c":[55],"nb":55,"a":"حَمْدًا لِّمُنْزِلِ الضَّنَى وَالدَّآءِ"},{"id":"matlabut-taqabbuli","t":"Matlabut Taqabbuli","p":[100,101],"c":[30,30],"nb":60,"a":"الْحَمْدُ لِلَّهِ الَّذِى يُبَدِّلُ"},{"id":"mawahibu","t":"Mawahibu","p":[102,103,104],"c":[56,55,55],"nb":166,"a":"لبِسْمِ الْإِلَهِ يَنْمُو لُهَائِى"},{"id":"midadi","t":"Midadi","p":[105],"c":[66],"nb":66,"a":"مِدَادِى وَأَقْلَامِى لِمَنْ زَحْزَحَ الْيَمَّا"},{"id":"miftahun-nasri","t":"Miftahun Nasri","p":[106],"c":[15],"nb":15,"a":"الْحَمْدُ لِلَّهِ الْمُجِيبِ ذِى الْقَدَرْ"},{"id":"mim-ra-shin","t":"Mim Ra Shin","p":[107],"c":[3],"nb":3,"a":"مِدَادِى وَأَقْلَامِى وَقَلْبِى وَجُثْمَانِى"},{"id":"minal-haqqi","t":"Minal Haqqi","p":[108],"c":[10],"nb":10,"a":"مِنَ الْحَقِّ جَآءَ الْحَقُّ لِلْحَقِّ فِى الصَّحْبِ"},{"id":"minal-lawhil-mahfuzi","t":"Minal Lawhil Mahfuzi","p":[109],"c":[14],"nb":14,"a":"مِنِّى لِمَنْ لَّهُ الْوُجُودُ وَالْقِدَمْ"},{"id":"minanul-baaqil-qadiim","t":"Minanul Baaqil Qadiim","p":[110,111,112,113],"c":[54,54,54,55],"nb":217,"a":"بَرَّأَنِى الْبَاقِى مِنَ الْأَمْرَاضِ"},{"id":"mumitu","t":"Mumitu","p":[114],"c":[14],"nb":14,"a":"مُمِيتُ كُفَّ مَنْ تَوَجَّهَ بِضُرّْ"},{"id":"muqadamatul-amdah","t":"Muqadamatul Amdah","p":[115,116,117,118],"c":[48,48,48,48],"nb":192,"a":"وَثِقْتُ بِرَبِّ الْعَرْشِ ذِى الْجُودِ وَالْعَفْوِ"},{"id":"nuuru-daarayni","t":"Nuuru Daarayni","p":[119,130,141,143,144,145,146,147,148,120,121,122,123,124,125,126,127,128,129,131,132,133,134,135,136,137,138,139,140,142],"c":[51,51,66,49,58,50,52,51,56,55,53,55,60,60,53,50,54,50,54,52,46,42,44,45,52,60,33,33,33,49],"nb":1517,"a":"الْحَمْدُ لِلَّهِ الَّذِى يُصَلِّى"},{"id":"qalu-liyarkan","t":"Qalu Liyarkan","p":[149],"c":[10],"nb":10,"a":"قَالُو لِىَ ارْكَنْ لِأَبْوَابِ السَّلَاطِينِ"},{"id":"raa-iya","t":"Raa Iya","p":[150],"c":[38],"nb":38,"a":"قَلْبِى لَهُ فِى عِتَابِ الْجِسْمِ تَكْرَارُ"},{"id":"rabbi-karrimun","t":"Rabbi Karrimun","p":[151],"c":[19],"nb":19,"a":"رَبِّى كَرِيمٌ وَاسِعٌ وَيُفَضِّلُ"},{"id":"rabbiya-ahmadu","t":"Rabbiya Ahmadu","p":[152],"c":[28],"nb":28,"a":"رَبِّىَ أَحْمَدُ عَلَى مُحَمَّدِ"},{"id":"raditu","t":"Raditu","p":[153],"c":[72],"nb":72,"a":"رَضِيتُ عَنِ الْمَوْلَى تَعَالَى الَّذِى رَبَّى"},{"id":"rumna-shukur","t":"Rumna Shukur","p":[154,155],"c":[46,43],"nb":89,"a":"رُمْنَا شُكُورَ الَّذِى بِالْكَافِ وَالنُّونِ"},{"id":"sabhun-taqii","t":"Sabhun Taqii","p":[156],"c":[30],"nb":30,"a":"سَبْعٌ تَقِى أَبْوَابَ كُلِّ نَارِ"},{"id":"safar","t":"Safar","p":[157],"c":[12],"nb":12,"a":"صَلَاةُ الَّذِى فِى كُلِّ شَهْرٍ وَفِى صَفَرْ"},{"id":"safaru-bamsashin","t":"Safaru Bamsashin","p":[158],"c":[12],"nb":12,"a":"صَحَّحْتَ لِى رَبَّ الْبَرِيَّةِ الْبَدَنْ"},{"id":"sana-ilaahi","t":"Sana Ilaahi","p":[159],"c":[5],"nb":5,"a":"صَانَ إِلَاهِى بِالْمُنَى جِهَاتِى"},{"id":"shakawtu","t":"Shakawtu","p":[160],"c":[13],"nb":13,"a":"شَكَوْتُ أُمُورِى وَذَنْبِى الْعَظِيمْ"},{"id":"shakuru-rafihu","t":"Shakuru Rafihu","p":[161],"c":[8],"nb":8,"a":"شُكْرِى لِرَبٍّ كَرِيمٍ كَانَ شَكَّارَا"},{"id":"sindidi","t":"Sindidi","p":[162],"c":[50],"nb":50,"a":"يَاللَّهُ بِالْمُصْطَفَى الصِّنْدِيدِ يَاللَّهُ"},{"id":"tawbatun-nasuuh","t":"Tawbatun Nasuuh","p":[163,164],"c":[27,26],"nb":53,"a":"حَمْدًا لِّرَبِّنَا الْقَرِيبْ"},{"id":"taysirul-hasiru","t":"Taysirul Hasiru","p":[165,166,167,168,169],"c":[59,57,56,60,63],"nb":295,"a":"يَاللَّهُ يَامَنْ لَّآإِلَاهَ غَيْرُهُ"},{"id":"tuhfatu-mutadarihin","t":"Tuhfatu Mutadarihin","p":[170],"c":[58],"nb":58,"a":"الْحَمْدُ لِلَّهِ وَصَلَّى أَبَدَا"},{"id":"wa-kaana-haqqan","t":"Wa Kaana Haqqan","p":[171,172,173],"c":[52,50,50],"nb":152,"a":"وَجَّهْتُ كُلِّىَ بِحَمْدٍ وَشُكُورْ"},{"id":"wadudu","t":"Wadudu","p":[174],"c":[22],"nb":22,"a":"وَدُودُ كُنْ لِّى أَبَدًا بِالْوُدِّ"},{"id":"wajjahtu-hamdan","t":"Wajjahtu Hamdan","p":[175],"c":[16],"nb":16,"a":"وَجَّهْتُ لِلَّهِ حَمْدًا وَهْوَ كَرَّمَنِى"},{"id":"wajjahtu-kulliya","t":"Wajjahtu Kulliya","p":[176],"c":[25],"nb":25,"a":"وَجَّهْتُ كُلِّىَ ذَا قُرْبٍ مِّنَ اللَّهِ"},{"id":"wajjahtu-wajhii","t":"Wajjahtu Wajhii","p":[177],"c":[38],"nb":38,"a":"وَجَّهْتُ لِلَّهِ وَجْهِى وَهْوَ يُبْقِنِى"},{"id":"wajjahtu-wajhiya","t":"Wajjahtu Wajhiya","p":[178],"c":[25],"nb":25,"a":"وَجَّهْتُ وَجْهِىَ ذَا قُرْبٍ مِّنَ اللَّهِ"},{"id":"wal-baladu","t":"Wal Baladu","p":[179],"c":[30],"nb":30,"a":"وَجَّهْتُ كُلِّ لِلْوَدُودِ الصَّمَدِ"},{"id":"walaqad-karamna","t":"Walaqad Karamna","p":[180,181,182],"c":[30,30,26],"nb":86,"a":"وَجَّحْتُ وَجْهِى لِمَنْ تَكْرِيمُهُ بَانَا"},{"id":"waqani","t":"Waqani","p":[183],"c":[17],"nb":17,"a":"وَقَانِى حَفِيظٌ قَاهِرٌ جَلَّ مَانِعُ"},{"id":"wawassaynal","t":"Wawassaynal","p":[184],"c":[25],"nb":25,"a":"وَجَّهْتُ وَجْهِىَ لِمَنْ لِّى طَيَّا"},{"id":"yaa-kitaabal-kariimi","t":"Yaa Kitaabal Kariimi","p":[185],"c":[17],"nb":17,"a":"يَاكِتَابَ الْكَرِيمِ أَنْتَ حَبِيبِى"},{"id":"yaa-mukrima-dayfi","t":"Yaa Mukrima Dayfi","p":[186],"c":[14],"nb":14,"a":"يَامُكْرِمَ الضَّيْفِ جَارًا كَانَ أَوْزَارَا"},{"id":"yaa-rakhmanu","t":"Yaa Rakhmanu","p":[187],"c":[9],"nb":9,"a":"رَبِّى بِمَا يَشْرَهُ الْأَذْهَنَ قَدْ فَجَئَا"},{"id":"yaa-zal-wujuudi","t":"Yaa Zal Wujuudi","p":[188],"c":[12],"nb":12,"a":"يَاذَا الْوُجُودِ وَالْبَقَآءِ وَالْقِدَمْ"},{"id":"yaqini","t":"Yaqini","p":[189],"c":[16],"nb":16,"a":"يَقِينِى إِلَى الْجَنَّاتِ مَالَيْسَ يُحْمَدُ"},{"id":"yarabbi","t":"Yarabbi","p":[190],"c":[7],"nb":7,"a":"يَارَبِّ بِالْمُصْطَفَى الْمُخْتَارِ مِنْ مُّضَرِ"},{"id":"yassara","t":"Yassara","p":[191],"c":[12],"nb":12,"a":"يَسَّرَ لِى مُيَسِّرُ الْعَسِيرِ"},{"id":"yasurru","t":"Yasurru","p":[192],"c":[12],"nb":12,"a":"يَسُرُّ رَسُولَ اللَّهِ خَطِّى بِمَوْلِدِ"},{"id":"zallat","t":"Zallat","p":[193],"c":[9],"nb":9,"a":"ذَلَّتْ لِعِزَّةِ رَبٍّ أَنْزَلَ السُّوَرَا"}];
 let fXas="";
+const XP=k=>"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/xaspdf/"+k;
 /* Xassidas en PDF : { t: nom, pdf: fichier } — classés par ordre alphabétique à l'affichage */
 const XAS_PDF=[
  {t:"Ahlu Badr",pages:{dir:"assets/xassidas_pdf/ahlu_badr",n:1},pdf:"assets/xassidas_pdf/ahlu_badr.pdf"},
@@ -5210,7 +5220,126 @@ const XAS_PDF=[
  {t:"Ihdi Jamihana",pages:{dir:"assets/xassidas_pdf/ihdi_jamihana",n:7},pdf:"assets/xassidas_pdf/ihdi_jamihana.pdf",xas:"ihdi-jamihana"},
  {t:"Al-Asmaaul Husnaa",pages:{dir:"assets/xassidas_pdf/al_asmaaul_husnaa_2",n:13},pdf:"assets/xassidas_pdf/al_asmaaul_husnaa_2.pdf",xas:"asma-ul-husna"},
  {t:"Achiinou Mouhdiamatane",pages:{dir:"assets/xassidas_pdf/achiinou_mouhdiamatane_2",n:8},pdf:"assets/xassidas_pdf/achiinou_mouhdiamatane_2.pdf",xas:"ashinu"},
- {t:"Alaa Inani Ousni · Alaa Inani Arju",pages:{dir:"assets/xassidas_pdf/alaa_inani_2",n:15},pdf:"assets/xassidas_pdf/alaa_inani_2.pdf",xas:"alaa-inani"}];
+ {t:"Alaa Inani Ousni · Alaa Inani Arju",pages:{dir:"assets/xassidas_pdf/alaa_inani_2",n:15},pdf:"assets/xassidas_pdf/alaa_inani_2.pdf",xas:"alaa-inani"},
+ /* Chaîne Telegram « Yaatal Al Quran Karim ak Khassida yi » (24/12/2026) : pages sur R2 */
+ {t:"Wa Kaana Haqqan",pages:{dir:XP("tg_wa_kaana_haqqan"),n:33},xas:"wa-kaana-haqqan"},
+ {t:"Mafatihul Bishri",pages:{dir:XP("tg_mafatihul_bishri"),n:38},xas:"mafatihul-bishri"},
+ {t:"Bushra Lana",pages:{dir:XP("tg_bushra_lana"),n:6},xas:"bushra-lana"},
+ {t:"Taysirul Hasiru",pages:{dir:XP("tg_taysirul_hasiru"),n:60},xas:"taysirul-hasiru"},
+ {t:"Wal Baladu Tayyibu",pages:{dir:XP("tg_wal_baladu_tayyibu"),n:7},xas:"wal-baladu"},
+ {t:"Wird Ma'houz",pages:{dir:XP("tg_wird_ma_houz"),n:14}},
+ {t:"Allahu Kun Fayakun",pages:{dir:XP("tg_allahu_kun_fayakun"),n:2}},
+ {t:"Aslamul Wusuul",pages:{dir:XP("tg_aslamul_wusuul"),n:9}},
+ {t:"Allahu Min Kulli Kariimin",pages:{dir:XP("tg_allahu_min_kulli_kariimin"),n:2}},
+ {t:"Asmaa'ut Tahliil",pages:{dir:XP("tg_asmaa_ut_tahliil"),n:18}},
+ {t:"Asiru",pages:{dir:XP("tg_asiru"),n:18},xas:"asiru"},
+ {t:"Astaghfirul Laaha Bihii",pages:{dir:XP("tg_astaghfirul_laaha_bihii"),n:1},xas:"astaghfirulaha-bihi"},
+ {t:"Astaghfirul Laaha Bihii",pages:{dir:XP("tg_astaghfirul_laaha_bihii_2"),n:2},xas:"astaghfirulaha-bihi"},
+ {t:"Astaghfirul Laaha Bihii",pages:{dir:XP("tg_astaghfirul_laaha_bihii_3"),n:1},xas:"astaghfirulaha-bihi"},
+ {t:"Axiru Zaman",pages:{dir:XP("tg_axiru_zaman"),n:5},l:"fr"},
+ {t:"Bushra Lana",pages:{dir:XP("tg_bushra_lana_2"),n:10},xas:"bushra-lana"},
+ {t:"Shayaatinal Unaas",pages:{dir:XP("tg_shayaatinal_unaas"),n:4}},
+ {t:"Jaalibatul Buruur",pages:{dir:XP("tg_jaalibatul_buruur"),n:5}},
+ {t:"Jaami'ul Asraar",pages:{dir:XP("tg_jaami_ul_asraar"),n:144}},
+ {t:"Diiwaanu Safar · partie 1",pages:{dir:XP("tg_diiwaanu_safar_partie_1"),n:35},xas:"safar"},
+ {t:"Diiwaanu Safar · partie 2",pages:{dir:XP("tg_diiwaanu_safar_partie_2"),n:38},xas:"safar"},
+ {t:"Diiwaanu Safar · partie 3",pages:{dir:XP("tg_diiwaanu_safar_partie_3"),n:40},xas:"safar"},
+ {t:"Diiwaan Sullamul",pages:{dir:XP("tg_diiwaan_sullamul"),n:30}},
+ {t:"Diiwaan Ramadan",pages:{dir:XP("tg_diiwaan_ramadan"),n:151}},
+ {t:"Xassidas du Ramadan (recueil)",pages:{dir:XP("tg_xassidas_du_ramadan_recueil"),n:109}},
+ {t:"Recueil de xassidas · partie 1",pages:{dir:XP("tg_recueil_de_xassidas_partie_1"),n:100}},
+ {t:"Recueil de xassidas · partie 2",pages:{dir:XP("tg_recueil_de_xassidas_partie_2"),n:101}},
+ {t:"Recueil de xassidas · partie 3",pages:{dir:XP("tg_recueil_de_xassidas_partie_3"),n:101}},
+ {t:"Recueil de xassidas · partie 5",pages:{dir:XP("tg_recueil_de_xassidas_partie_5"),n:100}},
+ {t:"Du'aa'ul Kabiir",pages:{dir:XP("tg_du_aa_ul_kabiir"),n:44}},
+ {t:"Ad-Durrus Samiin",pages:{dir:XP("tg_ad_durrus_samiin"),n:30}},
+ {t:"Fawzul Mutiih",pages:{dir:XP("tg_fawzul_mutiih"),n:72}},
+ {t:"Ghinan Laa Yanfadu",pages:{dir:XP("tg_ghinan_laa_yanfadu"),n:7},l:"lat"},
+ {t:"Hamidtu Rabbi",pages:{dir:XP("tg_hamidtu_rabbi"),n:20},xas:"hamidtu"},
+ {t:"Hamidtu",pages:{dir:XP("tg_hamidtu"),n:4},xas:"hamidtu"},
+ {t:"Huqqal Bukaa",pages:{dir:XP("tg_huqqal_bukaa"),n:16},xas:"huqqal-bukaa"},
+ {t:"Innii Waliyyu · Kun Kaatiman",pages:{dir:XP("tg_innii_waliyyu_kun_kaatiman"),n:11},l:"fr",xas:"kun-katiman"},
+ {t:"Innii Akhuulu",pages:{dir:XP("tg_innii_akhuulu"),n:1}},
+ {t:"Jazaa'u Shakuur",pages:{dir:XP("tg_jazaa_u_shakuur"),n:15},l:"fr"},
+ {t:"Qaalu Liyarkan",pages:{dir:XP("tg_qaalu_liyarkan"),n:4},l:"lat",xas:"qalu-liyarkan"},
+ {t:"Khatmul Qur'aan",pages:{dir:XP("tg_khatmul_qur_aan"),n:10}},
+ {t:"Khatmul Qur'aan",pages:{dir:XP("tg_khatmul_qur_aan_2"),n:3}},
+ {t:"Lisaanu Shukrii",pages:{dir:XP("tg_lisaanu_shukrii"),n:6},l:"lat"},
+ {t:"Miftahun Nasri",pages:{dir:XP("tg_miftahun_nasri"),n:2},l:"lat",xas:"miftahun-nasri"},
+ {t:"Mashrabus Saafii",pages:{dir:XP("tg_mashrabus_saafii"),n:3}},
+ {t:"Mashrabus Saafii",pages:{dir:XP("tg_mashrabus_saafii_2"),n:3}},
+ {t:"Matlabush Shifa'i",pages:{dir:XP("tg_matlabush_shifa_i"),n:7},xas:"matlabushiffa"},
+ {t:"Matlabul Haafiya",pages:{dir:XP("tg_matlabul_haafiya"),n:7}},
+ {t:"Matlabut Taqabbuli",pages:{dir:XP("tg_matlabut_taqabbuli"),n:11},l:"fr",xas:"matlabut-taqabbuli"},
+ {t:"Minal Haqqi",pages:{dir:XP("tg_minal_haqqi"),n:1},xas:"minal-haqqi"},
+ {t:"Minal Lawhil Mahfuzi",pages:{dir:XP("tg_minal_lawhil_mahfuzi"),n:8},xas:"minal-lawhil-mahfuzi"},
+ {t:"Mudakhayati",pages:{dir:XP("tg_mudakhayati"),n:2}},
+ {t:"Muhammadu",pages:{dir:XP("tg_muhammadu"),n:1}},
+ {t:"Nihaanu Serigne bi",pages:{dir:XP("tg_nihaanu_serigne_bi"),n:1}},
+ {t:"Rabbi",pages:{dir:XP("tg_rabbi"),n:3}},
+ {t:"Sabhun Taqii",pages:{dir:XP("tg_sabhun_taqii"),n:8},xas:"sabhun-taqii"},
+ {t:"Sindidi",pages:{dir:XP("tg_sindidi"),n:10},l:"fr",xas:"sindidi"},
+ {t:"Sullamul Wusuul",pages:{dir:XP("tg_sullamul_wusuul"),n:12},xas:"halaman"},
+ {t:"Tuhfatul Awwaah",pages:{dir:XP("tg_tuhfatul_awwaah"),n:24}},
+ {t:"Wajjahtu Muna Tadumu",pages:{dir:XP("tg_wajjahtu_muna_tadumu"),n:2}},
+ {t:"Xassida Taani",pages:{dir:XP("tg_xassida_taani"),n:9}},
+ {t:"Yaa Rabbi bil Mustafa",pages:{dir:XP("tg_yaa_rabbi_bil_mustafa"),n:2}},
+ {t:"Yaa Khayra Dayfin",pages:{dir:XP("tg_yaa_khayra_dayfin"),n:1},xas:"khayra-dayfin"},
+ {t:"Yaa Khayra Dayfin",pages:{dir:XP("tg_yaa_khayra_dayfin_2"),n:2},l:"fr",xas:"khayra-dayfin"},
+ {t:"Jawartu",pages:{dir:XP("tg_jawartu"),n:8},l:"fr",xas:"jawartu"},
+ {t:"Zaadul Musaafir",pages:{dir:XP("tg_zaadul_musaafir"),n:4},l:"lat"},
+ {t:"Walaqad Karamna",pages:{dir:XP("tg_walaqad_karamna"),n:11},xas:"walaqad-karamna"},
+ {t:"Mawahibu Naafih",pages:{dir:XP("tg_mawahibu_naafih"),n:27},xas:"mawahibu"},
+ {t:"Mawahibu Naafih",pages:{dir:XP("tg_mawahibu_naafih_2"),n:15},l:"fr",xas:"mawahibu"},
+ {t:"Muqaddamatul Amdah",pages:{dir:XP("tg_muqaddamatul_amdah"),n:20},xas:"muqadamatul-amdah"},
+ {t:"Rabbi",pages:{dir:XP("tg_rabbi_2"),n:7},l:"fr"},
+ {t:"Rabbi Karrimun",pages:{dir:XP("tg_rabbi_karrimun"),n:3},xas:"rabbi-karrimun"},
+ {t:"Sabhun Taqii",pages:{dir:XP("tg_sabhun_taqii_2"),n:7},l:"fr",xas:"sabhun-taqii"},
+ {t:"Wa Kaana Haqqan",pages:{dir:XP("tg_wa_kaana_haqqan_2"),n:17},xas:"wa-kaana-haqqan"},
+ {t:"Walaqad Karamna",pages:{dir:XP("tg_walaqad_karamna_2"),n:16},l:"fr",xas:"walaqad-karamna"},
+ {t:"Midadi",pages:{dir:XP("tg_midadi"),n:15},xas:"midadi"},
+ {t:"Nishfu Sha'baan",pages:{dir:XP("tg_nishfu_sha_baan"),n:6}},
+ {t:"Yarabbi",pages:{dir:XP("tg_yarabbi"),n:4},l:"fr",xas:"yarabbi"},
+ /* Chaîne Telegram « Daaray Xassida XXTT pdf » : versions récentes (24/12/2026) */
+ {t:"Mawlid al-Barzanji",pages:{dir:XP("tt_mawlid_al_barzanji"),n:41}},
+ {t:"Mawlid al-Barzanji",pages:{dir:XP("tt_mawlid_al_barzanji_2"),n:50}},
+ {t:"Hijaabud Daarayni",pages:{dir:XP("tt_hijaabud_daarayni"),n:12}},
+ {t:"Hum Fiihaa",pages:{dir:XP("tt_hum_fiihaa"),n:4}},
+ {t:"Mawlidin Nabii (recueil)",pages:{dir:XP("tt_mawlidin_nabii_recueil"),n:80}},
+ {t:"Layantahi",pages:{dir:XP("tt_layantahi"),n:11}},
+ {t:"Miimiyya",pages:{dir:XP("tt_miimiyya"),n:46}},
+ {t:"Wird · version Al-Khafiif",pages:{dir:XP("tt_wird_version_al_khafiif"),n:8}},
+ {t:"Wird · version Al-Xaatam",pages:{dir:XP("tt_wird_version_al_xaatam"),n:8}},
+ {t:"Innabna Abdillaahi",pages:{dir:XP("tt_innabna_abdillaahi"),n:6},xas:"innabna-laahi"},
+ {t:"Raa'iyya",pages:{dir:XP("tt_raa_iyya"),n:27},xas:"raa-iya"},
+ {t:"Majmuu'atun Mubaarakatun (Sass bi)",pages:{dir:XP("tt_majmuu_atun_mubaarakatun_sass_bi"),n:104}},
+ {t:"Wajjahtu Kulliya",pages:{dir:XP("tt_wajjahtu_kulliya"),n:8},xas:"wajjahtu-kulliya"},
+ {t:"Hadaa'iqul Fadaa'il",pages:{dir:XP("tt_hadaa_iqul_fadaa_il"),n:22}},
+ {t:"Alhamdoulillahi Rabbil Alamine",pages:{dir:XP("tt_alhamdoulillahi_rabbil_alamine"),n:6}},
+ {t:"Majmuu'atu Fathul Fattaah",pages:{dir:XP("tt_majmuu_atu_fathul_fattaah"),n:193}},
+ {t:"Fasayakfiikahumul Laahu",pages:{dir:XP("tt_fasayakfiikahumul_laahu"),n:4}},
+ {t:"La In Shakartum",pages:{dir:XP("tt_la_in_shakartum"),n:6}},
+ {t:"Yawma Mawlidi Haaza",pages:{dir:XP("tt_yawma_mawlidi_haaza"),n:2}},
+ {t:"Shakuuru Raafihu",pages:{dir:XP("tt_shakuuru_raafihu"),n:4},xas:"shakuru-rafihu"}];
+/* Livres et documents d'étude en PDF (Jàng) : tajwid, tawhid, livres de Serigne Touba et des Serignes */
+const DOC_PDF=[
+ {t:"Le hadith de la femme esclave (jariyah)",pages:{dir:XP("tg_le_hadith_de_la_femme_esclave_jariyah"),n:9},l:"fr"},
+ {t:"Masaalikul Jinaan (Les itinéraires du Paradis)",pages:{dir:XP("tg_masaalikul_jinaan_les_itineraires_du_par"),n:57},l:"fr"},
+ {t:"Miftahul Ghuyuub",pages:{dir:XP("tg_miftahul_ghuyuub"),n:23}},
+ {t:"Qurratul Ayni · partie 1",pages:{dir:XP("tg_qurratul_ayni_partie_1"),n:32}},
+ {t:"Qurratul Ayni · partie 2",pages:{dir:XP("tg_qurratul_ayni_partie_2"),n:32}},
+ {t:"Qurratul Ayni · partie 3",pages:{dir:XP("tg_qurratul_ayni_partie_3"),n:32}},
+ {t:"Qurratul Ayni · partie 4",pages:{dir:XP("tg_qurratul_ayni_partie_4"),n:32}},
+ {t:"Qurratul Ayni · partie 5",pages:{dir:XP("tg_qurratul_ayni_partie_5"),n:32}},
+ {t:"Qurratul Ayni · partie 6",pages:{dir:XP("tg_qurratul_ayni_partie_6"),n:35}},
+ {t:"Yoonu Murid (S. Aladji Mbacké)",pages:{dir:XP("tg_yoonu_murid_s_aladji_mbacke"),n:32},l:"wo"},
+ {t:"Yoonu Jàmm (S. Aladji Mbacké)",pages:{dir:XP("tg_yoonu_jamm_s_aladji_mbacke"),n:27},l:"wo"},
+ {t:"Ziyaara Serigne Touba (S. Aladji Mbacké)",pages:{dir:XP("tg_ziyaara_serigne_touba_s_aladji_mbacke"),n:12},l:"wo"},
+ {t:"Tazawwud as-Sighâr (Le viatique des adolescents)",pages:{dir:XP("tg_tazawwud_as_sighar_le_viatique_des_adole"),n:25},l:"fr"},
+ {t:"Tuhfatun Niswaan",pages:{dir:XP("tg_tuhfatun_niswaan"),n:13},l:"wo"},
+ {t:"Règles du tajwid (résumé)",pages:{dir:XP("tg_regles_du_tajwid_resume"),n:140},l:"fr"},
+ {t:"Paroles des savants sur le tawhid",pages:{dir:XP("tg_paroles_des_savants_sur_le_tawhid"),n:36},l:"fr"},
+ {t:"Xaadimu Rasuul · jaar-jaar ak jàngale",pages:{dir:XP("tg_xaadimu_rasuul_jaar_jaar_ak_jangale"),n:102},l:"wo"}];
 const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof"};
 const pdfDeXas=x=>{const p=XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t));return p?(p.pdf||p.pages&&p.pages.dir||""):"";};
 const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#xpdf-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son":"Texte en PDF"}${p.l?" · "+LANGX[p.l]:""}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
@@ -7207,7 +7336,7 @@ PAGES.jang=()=>{const manq=LIVRES.filter(([id])=>!BK[id]);if(manq.length){Promis
  return `${entete("t-coran","Xassidas","Apprendre","Apprendre les obligations du croyant, pas à pas, avec les écrits de Cheikh Ahmadou Bamba.","","#les-xassidas")}
  <div class="wrap stack" style="gap:14px"><a class="livre-jn" href="#lire" style="border-color:rgba(199,172,115,.45)">${illu("etoile",64)}<span class="stack" style="gap:6px;flex:1;min-width:0"><span class="eyebrow">Nouveau · lecture Warsh</span><b style="font-size:1.15rem">Apprendre à lire</b><small class="muted">Pas à pas, avec tests</small></span></a>${LIVRES.map(([id,t,st])=>{const L=lecBK(id),n=L.filter((_,k)=>faitBK(id,k+1)).length;
   return `<a class="livre-jn" href="#jang-${id}">${illu(BK[id].modules[1]?BK[id].modules[1].ill:"etoile",64)}<span class="stack" style="gap:6px;flex:1;min-width:0"><span class="eyebrow">${esc(BK[id].auteur)}</span><b style="font-size:1.15rem">${esc(t)}</b><small class="muted">${esc(st)} · ${L.length} leçons</small>
-   <span class="prog-jn"><i style="width:${Math.round(n/L.length*100)}%"></i></span><small>${n} / ${L.length} leçons apprises</small></span></a>`;}).join("")}</div>${pied()}`;};
+   <span class="prog-jn"><i style="width:${Math.round(n/L.length*100)}%"></i></span><small>${n} / ${L.length} leçons apprises</small></span></a>`;}).join("")}${blocDocs()}</div>${pied()}`;};
 /* Illustrations des modules (traits) */
 const ILLU={
  coeur:'<path d="M60 92c-16-8-30-20-30-34a14 14 0 0 1 30-6 14 14 0 0 1 30 6c0 14-14 26-30 34z"/><path d="M22 96c12-5 26-5 38 2 12-7 26-7 38-2M60 98V60"/><path d="M14 92l8 4M106 92l-8 4"/>',
@@ -7898,11 +8027,12 @@ const MU_EDS={mushaf:{h:"mushaf",N:MUSHAF_N,dir:"assets/mushaf/",cle:"djm-mushaf
  mushafw:{h:"mushafw",N:MUSHAF_W,dir:"assets/mushaf_warsh/",cle:"djm-mushaf-w",nom:"Mushaf de Médine · Warsh",w:900,ht:1287,src:"Mushaf de Médine en lecture Warsh · Complexe du Roi Fahd"},
  diouki:{h:"diouki",N:KAMIL_WARCH,dir:"assets/coran_kamil/warch-hd/",cle:"djm-kamil-warch",nom:"Al Quran Warch",w:575,ht:797,mo:"3 à 4",src:"Kamil Al Quran Warch · 30 Diouki",lab:"Diouki",eb:"Al-Qur'an · Kamil",sous:"Le Coran en 30 Diouki, page par page. Chaque Diouki reste disponible hors connexion une fois ouvert."},
  kdiagne:{h:"kdiagne",N:KAMIL_DIAGNE,dir:sonR2("kamils/kdiagne/"),cle:"djm-kamil-diagne",nom:"Kamil Serigne Samba Diagne",w:700,ht:990,mo:"4 à 5",src:"Kamil Serigne Samba Diagne · Dar al-Imane · Maktaba Islamiyya Sénégal",eb:"Al-Qur'an · Kamil"},
+ kxadim:{h:"kxadim",N:{"1":19,"2":20,"3":21,"4":21,"5":20,"6":19,"7":21,"8":21,"9":20,"10":20,"11":21,"12":22,"13":21,"14":21,"15":21,"16":21,"17":19,"18":22,"19":21,"20":21,"21":21,"22":21,"23":22,"24":20,"25":21,"26":22,"27":22,"28":23,"29":23,"30":25},dir:sonR2("kamils/kxadim/"),cle:"djm-kamil-xadim",nom:"Kamil Daara Xidmatul Xadiim",w:900,ht:1288,mo:"2 à 3",src:"Kaamil de la semaine · Daara Xidmatul Xadiim · chaîne Telegram « Yaatal Al Quran Karim »",eb:"Al-Qur'an · Kamil"},
  kahad:{h:"kahad",N:{"1":23,"2":24,"3":24,"4":25,"5":25,"6":25,"7":26,"8":27,"9":23,"10":21,"11":22,"12":23,"13":23,"14":24,"15":25,"16":27,"17":22,"18":25,"19":26,"20":23,"21":24,"22":27,"23":25,"24":23,"25":25,"26":26,"27":25,"28":25,"29":26,"30":25},dir:sonR2("kamils/kahad/"),cle:"djm-kamil-ahad",nom:"Kamil Serigne Abdoul Ahad",w:700,ht:991,mo:"2",src:"Kamilou Serigne Abdoul Ahad Shuhaïbou Mbacké · chaîne Telegram « Yaatal Al Quran Karim »",eb:"Al-Qur'an · Kamil"},
  kfallou:{h:"kfallou",N:{"1":31,"2":30,"3":30,"4":30,"5":30,"6":30,"7":33},nb:7,lab:"Partie",dir:sonR2("kamils/kfallou/"),cle:"djm-kamil-fallou",nom:"Kamil Serigne Fallou Mbacké",w:1000,ht:1415,mo:"5 à 6",src:"Kaamilu Serigne Fallou Mbacké, version 2 · Daaray Kamil (daaraykamil.com)",eb:"Al-Qur'an · Kamil",sous:"Le Kamil en 7 parties, page par page. Chaque partie reste disponible hors connexion une fois ouverte."},
  kbousso:{h:"kbousso",N:{"1":52,"2":50,"3":50,"4":50,"5":50,"6":50,"7":50,"8":50,"9":50,"10":62},nb:10,lab:"Partie",dir:sonR2("kamils/kbousso/"),cle:"djm-kamil-bousso",nom:"Kamil Serigne Bousso Imam",w:1000,ht:1407,mo:"6 à 7",src:"Kaamilu Serigne Bousso Imaam · Daaray Kamil (daaraykamil.com)",eb:"Al-Qur'an · Kamil",sous:"Le Kamil en 10 parties, page par page. Chaque partie reste disponible hors connexion une fois ouverte."}};
 const labJ=()=>ED.lab||"Juz";
-const EDS_RE="mushafw?|diouki|kdiagne|kahad|kfallou|kbousso";
+const EDS_RE="mushafw?|diouki|kdiagne|kahad|kfallou|kbousso|kxadim";
 let ED=MU_EDS.mushaf;
 const MUSHAF_SRC=()=>/^https?:/.test(ED.dir)?ED.dir:(/(github\.io|maraxibdigital\.com)$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://dahirajalibatoulmarahib-lab.github.io/maraxib/")+ED.dir;
 const posMushaf=(e=ED)=>{try{return JSON.parse(localStorage.getItem(e.cle)||"null");}catch(x){return null;}};
@@ -7924,7 +8054,7 @@ PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim",ED.eb||"Al-Qur'an
  <div class="wrap stack" style="gap:16px">${p?`<a class="mu-carte" href="#${ED.h}-${p.j}"><span class="pic">${ico("play",20)}</span><span class="mid"><b>Reprendre la lecture</b><small>${labJ()} ${p.j} · page ${p.p}</small></span>${chev()}</a>`:""}
  <div class="mu-grille">${Array.from({length:ED.nb||30},(_,i)=>tuileMushaf(i+1)).join("")}</div>
  <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : ${ED.src}</p></div>${pied()}`;};
-PAGES.mushafw=PAGES.mushaf;PAGES.diouki=PAGES.mushaf;PAGES.kdiagne=PAGES.mushaf;PAGES.kahad=PAGES.mushaf;PAGES.kfallou=PAGES.mushaf;PAGES.kbousso=PAGES.mushaf;
+PAGES.mushafw=PAGES.mushaf;PAGES.diouki=PAGES.mushaf;PAGES.kdiagne=PAGES.mushaf;PAGES.kahad=PAGES.mushaf;PAGES.kfallou=PAGES.mushaf;PAGES.kbousso=PAGES.mushaf;PAGES.kxadim=PAGES.mushaf;
 function pageMushaf(j){const NN=ED.N;if(!NN[j])return PAGES.mushaf();const n=NN[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>NN[k]),suiv=[...Array((ED.nb||30)-j)].map((_,i)=>j+1+i).find(k=>NN[k]);
  return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des ${labJ()}">${ico("gauche",20)}</a><span class="mu-titre"><b>${labJ()} ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="${labJ()} précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="${labJ()} suivant">${ico("droite",18)}</a>`:""}</span></div>
  ${(h=>LEC_ESSAI?`<div class="mu-z">${zoneZoom(h)}</div>`:h)(`<div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ ${ED.mo||"2 à 3"} Mo. Ensuite, il reste disponible hors connexion.</small></div></div>`)}
@@ -8621,6 +8751,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^attestation-\d$/.test(h)){html=pageAttestation(+h.slice(12));page="al-quran";}
   else if(/^lire-\d+-\d+-test$/.test(h)){html=pageLecon(h.slice(5,-5));page="accueil";}
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="accueil";}
+  else if(/^doc-\d+$/.test(h)){html=pageDocPdf(+h.slice(4));page="les-xassidas";}
   else if(/^xpdf-\d+$/.test(h)){html=pageXasPdf(+h.slice(5));page="les-xassidas";}
   else if(/^coran-pdf-\d+$/.test(h)){html=pageCoranPdf(+h.split("-")[2]);page="al-quran";}
   else if(/^sourate-\d+$/.test(h)){html=pageSourate(+h.split("-")[1]);page="coran";}
@@ -8947,7 +9078,7 @@ try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|clau
  setTimeout(()=>{try{if(sessionStorage.getItem("mx-maj-ok")){sessionStorage.removeItem("mx-maj-ok");toast("✓ Application à jour");}}catch(_){}},1500);
 })();
 /* Nouveautés : présentées une fois après chaque mise à jour */
-const VERSION_APP="2026.12.18i",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas","84 PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
+const VERSION_APP="2026.12.18i",NOUV=[["repetition","Nouveau · Le lecteur de répétition","A ⇄ B · vitesse · Key · basses","#rep-choix"],["xassidas","Nouveau · PDF des xassidas",XAS_PDF.length+" PDF nets","#les-xassidas"],["livre","Nouveau · Apprendre à lire","Pas à pas, avec tests","#lire"],["coran","Nouveau · Al Quran Warch","30 Diouki, page par page","#diouki"],["xassidas","La nouvelle barre en 5","Accueil · Xassidas · Dahira · Al-Qur'an · Médias","#les-xassidas"],["repetition","Nouveau · Répétition des xassidas","PDF + son, en boucle","#repetition"],["coran","Choisissez votre Coran","Kamil · Warsh · texte + son","#al-quran"],["monnaie","Payer son adiya","1 000 F par mois, par Wave ou Orange Money, depuis la page Dahira.","#adiya"],["chapelet","Le nouveau chapelet","Des perles en bois sur un fil, et une empreinte à toucher pour égrener.","#wird"],["etoile","Objectif du jour","Votre wird suivi le matin et le soir, avec votre historique.","#wird"],["loupe","Rechercher un beuyit","Un mot, en français, en transcription ou en arabe, ou à la voix.","#recherche"],["coeur","Mes favoris","Gardez les beuyits et les versets qui vous touchent.","#favoris"],["partage","Partager en image","Le beuyit et le verset du jour en visuel, prêts à envoyer.","#accueil"],["livre","Reprendre ma lecture","Retrouvez la xassida ou la sourate là où vous vous êtes arrêté.","#accueil"],["casque","Lecteur audio","Lecture aléatoire, répétition et minuterie.","#medias"],["minaret","Grande Ziar","Votre liste de préparation à cocher.","#ziar"]];
 function nouveautes(){modale("Nouveautés de l'application",`<div class="stack" style="gap:10px">${NOUV.slice(0,6).map(([i,t,d,h])=>`<a class="nouv" href="${h}"><span class="pic">${ico(i,20)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</div>`,`<button class="btn btn-or" type="button" data-fermer>Bismillah</button>`);}
 (function(){try{const v=localStorage.getItem("djm-version");localStorage.setItem("djm-version",VERSION_APP);if(v&&v!==VERSION_APP)setTimeout(()=>{if(!document.querySelector(".modale,[role=dialog]"))nouveautes();},2500);}catch(e){}})();
 setInterval(()=>{const c=$("#carteP");if(c){const x=c.classList.contains("sans-marge");c.outerHTML=blocPriere(x?"sans-marge":"");}const c2=$("#carteP2");if(c2)c2.outerHTML=blocPriereApp();},30000);
