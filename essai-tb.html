@@ -6476,6 +6476,29 @@ function commsDe(c){c=String(c||"");if(!c.trim())return ["Sans commission"];cons
  if(/secr/.test(t))L.push("Secrétariat");if(/communication/.test(t))L.push("Communication");if(/fémin|femin/.test(t))L.push("Féminine");if(/social/.test(t))L.push("Sociale");
  if(/sono/.test(t))L.push("Sonorisation");if(/comptab/.test(t))L.push("Comptabilité matière");if(/fondateur/.test(t))L.push("Fondateurs");if(/moral/.test(t))L.push("Responsable moral");
  return L.length?L:["Autre"];}
+/* Tableau de bord du bureau : présences, cotisations, adhésions, chacun selon les droits du rôle */
+function tableauBord(r){const C=[];
+ if(dr("presences")&&PRS.ok&&PRS.s.length){const M=membresPres().length||1,S=PRS.s.slice(0,6).reverse(),n=x=>(PRS.p[x.id]||[]).length,der=PRS.s[0],nd=n(der),mx=Math.max(1,...S.map(n));
+  C.push(`<button type="button" class="card tb-c" onclick="ongletB('pres')"><span class="eyebrow">${ico("compte",14)} Présences</span><span class="tb-v"><b>${nd}</b><small>/ ${M} · ${fmtJ(der.date)}</small></span>
+   <span class="tb-cols" aria-hidden="true">${S.map(x=>`<i style="height:${Math.max(6,Math.round(n(x)/mx*100))}%"${x.id===der.id?' class="on"':""}><small>${fmtJ(x.date).split(" ")[1]}</small></i>`).join("")}</span><small class="tb-s">${Math.round(nd/M*100)} % au dernier dahira</small></button>`);}
+ if(dr("fin")){if(!FI.ok){if(!FI.en)setTimeout(chargeFin,0);C.push(`<div class="card tb-c"><span class="eyebrow">${ico("monnaie",14)} Cotisations</span><small class="muted">Chargement…</small></div>`);}
+  else{const O=FI.C.filter(c=>c.ouvert!==false).slice(0,3),R=O.map(c=>[c,bilanCamp(c)]),tot=R.reduce((a,[c,b])=>a+b.recu,0);
+   C.push(`<button type="button" class="card tb-c" onclick="ongletB('fin')"><span class="eyebrow">${ico("monnaie",14)} Cotisations</span>${O.length?`<span class="tb-v"><b>${fF(tot)}</b><small>reçus · ${O.length} campagne${O.length>1?"s":""} ouverte${O.length>1?"s":""}</small></span>
+    ${R.map(([c,b])=>`<span class="tb-l"><span>${esc(c.titre)}</span><span class="bu-bv"><i style="width:${b.pc}%"></i></span><b>${c.objectif?b.pc+" %":fF(b.recu)}</b></span>`).join("")}`:`<small class="muted">Aucune campagne ouverte</small>`}</button>`);}}
+ if(peut.ins(r)){const m=new Date().toISOString().slice(0,7),N=BU.ins.filter(i=>i.statut==="nouvelle").length,Mo=BU.ins.filter(i=>String(i.le||"").slice(0,7)===m).length,T=BU.ins.length;
+  C.push(`<button type="button" class="card tb-c" onclick="ongletB('ins')"><span class="eyebrow">${ico("userplus",14)} Adhésions</span><span class="tb-v"><b>${N}</b><small>à traiter</small></span><span class="tb-l"><span>Ce mois</span><span class="bu-bv"><i style="width:${T?Math.round(Mo/T*100):0}%"></i></span><b>${Mo}</b></span><small class="tb-s">${T} demande${T>1?"s":""} en tout</small></button>`);}
+ return C.length?`<div class="tb-g">${C.join("")}</div>`:"";}
+document.head.insertAdjacentHTML("beforeend",`<style id="tb-css">
+.tb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:12px}
+.tb-c{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.tb-c .eyebrow{display:inline-flex;align-items:center;gap:6px}
+.tb-v{display:flex;align-items:baseline;gap:8px}.tb-v b{font-size:1.7rem;line-height:1;color:var(--or);font-variant-numeric:tabular-nums}.tb-v small{color:var(--doux);font-size:.82rem}
+.tb-cols{display:flex;align-items:flex-end;gap:6px;height:58px;padding-bottom:16px;position:relative}
+.tb-cols i{flex:1;position:relative;border-radius:5px 5px 2px 2px;background:rgba(199,172,115,.28)}.tb-cols i.on{background:var(--or)}
+.tb-cols i small{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font-size:.62rem;font-style:normal;color:var(--doux);opacity:.75}
+.tb-l{display:grid;grid-template-columns:minmax(0,1fr) 40% auto;align-items:center;gap:8px;font-size:.84rem}.tb-l>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb-l b{font-size:.82rem;font-variant-numeric:tabular-nums}
+.tb-s{color:var(--doux);font-size:.78rem}
+</style>`);
 function vueResume(r){if(dr("presences")&&!PRS.ok&&!PRS.en)chargePres();const R=BU.reg,actifs=BU.m.filter(x=>x.actif!==false),mo=moisListe()[0],A=BU.ad.filter(a=>a.mois===mo.c),v=A.filter(a=>a.statut==="valide").length;
  const tot=R.length||actifs.length,H=R.filter(x=>/^m/i.test(x.genre||"")).length,F=R.filter(x=>/^f/i.test(x.genre||"")).length;
  const C={};R.forEach(x=>commsDe(x.commission).forEach(k=>C[k]=(C[k]||0)+1));const CL=Object.entries(C).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...CL.map(x=>x[1]));
@@ -6483,6 +6506,7 @@ function vueResume(r){if(dr("presences")&&!PRS.ok&&!PRS.en)chargePres();const R=
  const barre=(l,n,tot2,cl="")=>`<div class="bu-bar ${cl}"><span class="bu-bl">${esc(l)}</span><span class="bu-bv"><i style="width:${Math.round(n/tot2*100)}%"></i></span><b>${n}</b></div>`;
  const voit=peut.mem(r);
  return `<div class="bu-stats">${voit?t(tot,"membres au registre")+t(actifs.length,"comptes activés"):""}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas reçus · "+mo.t):""}${voit||peut.kurels(r)?KURELS.map(z=>t(BU.reg.filter(x=>dansKurel(x.kurel,z.k)).length||BU.m.filter(x=>dansKurel(x.kurel,z.k)).length,"membres · "+z.n)).join(""):""}${peut.kurels(r)&&BU.m.some(x=>x.demandeKurel&&!x.kurel)?t(BU.m.filter(x=>x.demandeKurel&&!x.kurel).length,"demandes de kurel"):""}</div>
+ ${tableauBord(r)}
  ${dr("presences")&&PRS.ok&&PRS.s.length?blocAppeler(3):""}
  ${voit&&H+F?`<div class="card stack" style="gap:10px;margin-top:12px"><span class="eyebrow">Baye Fall · Yaye Fall</span><div class="bu-genre"><span style="flex:${H}"><b>${H}</b> Baye Fall</span><span style="flex:${F}"><b>${F}</b> Yaye Fall</span></div></div>`:""}
  ${voit&&CL.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Membres par commission</span>${CL.map(([k,n])=>barre(k,n,mx,k==="Sans commission"?"doux":"")).join("")}</div>`:""}

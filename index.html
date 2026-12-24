@@ -5864,6 +5864,24 @@ const barreImg=(href,img,haut,bas,cls="")=>`<a class="barre-l barre-img ${cls}" 
 const MAGAL={date:Date.UTC(2027,6,23),txt:"Vendredi 23 juillet 2027 · 18 Safar 1449",conf:false};
 /* Calendrier des grands jours : dates reprises de l'appli seulement (Ziar, programme du Dahira, Laylatoul Qadr, Grand Magal).
    Les dates passées disparaissent. Pas de date inventée : à ajouter ici quand le Dahira les donne. */
+/* Calendrier du téléphone : fichier .ics (Agenda Google, Calendrier iPhone…) avec rappel la veille.
+   Événement du jour entier : rappel la veille à 19 h ; avec une heure : rappel la veille à la même heure. */
+const icsEsc=t=>String(t||"").replace(/\\/g,"\\\\").replace(/[,;]/g,"\\$&").replace(/\r?\n/g,"\\n");
+function icsEvts(L,nom){const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",R=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Rendez-vous//FR","CALSCALE:GREGORIAN","X-WR-CALNAME:"+icsEsc(nom)];
+ L.forEach(x=>{const j=String(x.date).replace(/-/g,""),h=/^\d{1,2}:\d{2}$/.test(x.heure||"")?x.heure.padStart(5,"0").replace(":",""):"";
+  R.push("BEGIN:VEVENT","UID:"+icsEsc(x.id)+"@dahirajalibatoulmarahib","DTSTAMP:"+st);
+  if(h)R.push("DTSTART:"+j+"T"+h+"00","DURATION:PT2H");else{const n=new Date(Date.parse(x.date+"T00:00:00Z")+864e5).toISOString().slice(0,10).replace(/-/g,"");R.push("DTSTART;VALUE=DATE:"+j,"DTEND;VALUE=DATE:"+n,"TRANSP:TRANSPARENT");}
+  R.push("SUMMARY:"+icsEsc(x.titre));if(x.lieu)R.push("LOCATION:"+icsEsc(x.lieu));if(x.details)R.push("DESCRIPTION:"+icsEsc(x.details));
+  R.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(x.titre),"TRIGGER:"+(h?"-P1D":"-PT5H"),"END:VALARM","END:VEVENT");});
+ R.push("END:VCALENDAR");return R.join("\r\n");}
+async function telIcs(nom,txt,b){const bl=new Blob([txt],{type:"text/calendar"});let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads");}catch(e){}
+ if(dl){if(b)b.disabled=true;try{await dl.save({filename:nom,data:bl});toast("Ouvrez le fichier pour l'ajouter au calendrier");}catch(e){if(!(e&&e.code==="declined"))toast("Téléchargement impossible ici");}finally{if(b)b.disabled=false;}return;}
+ try{const f=new File([bl],nom,{type:"text/calendar"});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[f],title:nom});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Ouvrez le fichier pour l'ajouter au calendrier");}
+const gjEvt=g=>({id:"gj-"+new Date(g.d).toISOString().slice(0,10)+"-"+norm(g.t).slice(0,30),titre:g.t,date:new Date(g.d).toISOString().slice(0,10),lieu:g.lieu||"",details:g.nuit||""});
+function agendaGJ(b){const L=grandsJours().map(gjEvt);if(!L.length)return;telIcs("grands_jours_dahira.ics",icsEvts(L,"Grands jours · Dahira Jalibatoul Marahib"),b);}
+function agendaEvt(id,b){const x=(window.EV&&window.EV.E||[]).find(z=>z.id===id);if(!x)return;telIcs("evenement_"+norm(x.titre).replace(/\s+/g,"_").slice(0,30)+".ics",icsEvts([{id:x.id,titre:x.titre,date:x.date,heure:x.heure,lieu:x.lieu,details:x.details}],"Dahira Jalibatoul Marahib"),b);}
+const btnAgenda=(clic,txt="Ajouter au calendrier")=>`<button class="btn btn-ligne btn-p" type="button" onclick="${clic}">${ico("agenda",16)} ${txt}</button>`;
 function grandsJours(){const t0=aujUTC(),L=[];
  L.push({t:"Grande Ziar 2026",d:ZIAR.date,lieu:ZIAR.lieu,h:"#ziar",ic:"minaret"});
  L.push({t:"Départ pour la Ziar",d:Date.UTC(2026,11,25),reb:ZIAR.depart,lieu:"Pikine · 20 h",h:"#ziar-itineraire",ic:"lieu"});
@@ -5884,6 +5902,7 @@ PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
   <div class="zm-tt"><h2 class="zm-j">${a.j?"J-"+a.j:"Jour J"}</h2><span class="zm-q"><b>${esc(a.t)}</b><small>${a.nuit?a.nuit+" · ":""}${cap(dateGJ(a.d))}</small><small>${esc(a.lieu)} ${conf(a)}</small></span></div>
   ${a.j>0?`<div class="rebours zm-reb" data-reb="${a.reb||a.d}"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>`:""}
  </${a.h?"a":"div"}>`:""}
+ ${L.length?`<div class="row" style="justify-content:center">${btnAgenda("agendaGJ(this)","Tout ajouter au calendrier")}</div>`:""}
  <div class="gj-l">${L.slice(1).map(x=>`<${x.h?`a href="${x.h}"${extH(x.h)}`:"div"} class="gj-r"><span class="gj-j"><b>${x.j}</b><small>jours</small></span><span class="gj-m"><b>${esc(x.t)}</b><small>${x.nuit?x.nuit+" · ":""}${cap(dateGJ(x.d))}</small><small>${esc(x.lieu)} ${conf(x)}</small></span>${x.h?chev():""}</${x.h?"a":"div"}>`).join("")}</div>
  </div>${pied()}`;};
 function grandsRdv(){const t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),L=[];
@@ -6981,9 +7000,9 @@ PAGES.evenements=()=>{if(!COMPTE)return PAGES.compte();setTimeout(chargeMesEvts,
 async function chargeMesEvts(){const z=$("#evZ");if(!z)return;try{await tokFb();const auj=isoJ(),E=(await fsList("evenements")).filter(x=>x.date>=auj).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const R={};await Promise.all(E.map(async x=>{R[x.id]=await fsGet(`/evenements/${x.id}/rsvp/${COMPTE.uid}`).catch(()=>null);}));window.EV={E,R};
   const GJ=grandsJours().filter(g=>!E.some(x=>x.date===new Date(g.d).toISOString().slice(0,10)&&String(x.titre).toLowerCase()===g.t.toLowerCase()));
-  const gjH=GJ.length?`<span class="eyebrow">Les grands jours</span>${GJ.map(g=>`<${g.h?`a href="${g.h}"${extH(g.h)}`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.nuit?esc(g.nuit)+" · ":""}${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
+  const gjH=GJ.length?`<div class="row" style="justify-content:space-between;align-items:center"><span class="eyebrow">Les grands jours</span><button class="lien-or" type="button" style="background:none;border:0;font:inherit;cursor:pointer" onclick="agendaGJ(this)">${ico("agenda",14)} Au calendrier</button></div>${GJ.map(g=>`<${g.h?`a href="${g.h}"${extH(g.h)}`:"div"} class="card stack" style="gap:4px;text-decoration:none;color:inherit"><small class="eyebrow">${cap(dateGJ(g.d))}${g.lieu?" · "+esc(g.lieu):""}</small><b style="font-size:1.05rem">${esc(g.t)}</b><small class="muted">${g.nuit?esc(g.nuit)+" · ":""}${g.j?"Dans "+g.j+" jour"+(g.j>1?"s":""):"Aujourd'hui"}</small></${g.h?"a":"div"}>`).join("")}${E.length?`<span class="eyebrow">Événements du Dahira</span>`:""}`:"";
   z.innerHTML=gjH+E.map(x=>{const r=R[x.id]&&R[x.id].rep;return `<div class="card stack" style="gap:8px"><small class="eyebrow">${fmtEvt(x)}</small><b style="font-size:1.05rem">${esc(x.titre)}</b>${x.details?`<p class="muted" style="margin:0;font-size:.9rem;white-space:pre-wrap">${esc(x.details)}</p>`:""}
-   <div class="bu-2"><button class="btn ${r==="oui"?"btn-or":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','oui',this)">${r==="oui"?"✓ ":""}Je viens</button><button class="btn ${r==="non"?"btn-doux":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','non',this)">${r==="non"?"✓ ":""}Je ne peux pas</button></div></div>`;}).join("")||`<div class="card stack centre"><span class="pic">${ico("agenda",22)}</span><b>Aucun événement à venir</b></div>`;}
+   <div class="bu-2"><button class="btn ${r==="oui"?"btn-or":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','oui',this)">${r==="oui"?"✓ ":""}Je viens</button><button class="btn ${r==="non"?"btn-doux":"btn-ligne"}" type="button" onclick="repondreEvt('${x.id}','non',this)">${r==="non"?"✓ ":""}Je ne peux pas</button></div><div class="row" style="justify-content:center">${btnAgenda(`agendaEvt('${x.id}',this)`)}</div></div>`;}).join("")||`<div class="card stack centre"><span class="pic">${ico("agenda",22)}</span><b>Aucun événement à venir</b></div>`;}
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 const idEvtNotif=id=>7000+[...String(id)].reduce((a,c)=>(a*31+c.charCodeAt(0))%900,0);
 async function repondreEvt(id,rep,b){b.disabled=true;const x=(window.EV&&window.EV.E||[]).find(z=>z.id===id);try{await tokFb();await fsSet(`/evenements/${id}/rsvp/${COMPTE.uid}`,{rep,nom:COMPTE.n||"",le:new Date().toISOString()});
