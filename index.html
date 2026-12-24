@@ -6679,7 +6679,7 @@ function egreneWM(){const now=performance.now();if(now-dWM<90)return;dWM=now;con
   setTimeout(()=>{P.classList.remove("glisse");P.querySelectorAll(".perle").forEach((e,i)=>{const [x,y]=posP(i);e.style.transform=`translate(${x}px,${y}px)`;});},165);}
  majWM();
  if(fin){if(WM.i<WM.S.length-1)setTimeout(()=>{if(WM.S[WM.i]===s)pasWM(1,true);},650);else toast(NOM_WM[WM.cle]+" terminé · qu'Allah l'accepte");}}
-function pasWM(d,auto){if(d>0&&!auto){const s=WM.S[WM.i];if(s&&(WMC[idWM(s)]||0)<s.n){toast("Égrène d'abord les "+s.n+" répétitions");return;}}const j=WM.i+d;if(j<0||j>=WM.S.length){toast(j<0?"Début du wird":"Fin du wird");return;}WM.i=j;try{localStorage.setItem("djm-wm-f-"+WM.cle,String(j));}catch(e){}majWM();}
+function pasWM(d,auto){if(d>0&&!auto){const s=WM.S[WM.i];if(s&&(WMC[idWM(s)]||0)<s.n){toast(s.n>1?"Égrène d'abord les "+s.n+" répétitions":"Égrène d'abord cette formule");return;}}const j=WM.i+d;if(j<0||j>=WM.S.length){toast(j<0?"Début du wird":"Fin du wird");return;}WM.i=j;try{localStorage.setItem("djm-wm-f-"+WM.cle,String(j));}catch(e){}majWM();}
 let razA=0;
 function razWM(b){if(b&&Date.now()-razA>3000){razA=Date.now();b.classList.add("arme");toast("Touchez encore ↺ pour tout remettre à zéro");setTimeout(()=>b.classList.remove("arme"),3000);return;}razA=0;if(b)b.classList.remove("arme");WM.S.forEach(s=>delete WMC[idWM(s)]);sauveWM();WM.i=0;try{localStorage.setItem("djm-wm-f-"+WM.cle,"0");}catch(e){}majWM();toast("Compteurs remis à zéro");}
 function sonWMt(){W.son=W.son==="muet"?"bois":"muet";sauveW();majWM();toast(W.son==="muet"?"Chapelet silencieux":"Son du chapelet activé");}
