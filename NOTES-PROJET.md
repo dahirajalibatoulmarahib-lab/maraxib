@@ -16,6 +16,12 @@ Source de chaque point entre crochets :
 - Leçons Farata refaites le 22/12 avec cette règle : `assets/guide/guide.json` (purification 13, prière 14) et `FT_WO` dans `index.html`. Contrôle automatique : chaque phrase doit se retrouver dans une ressource (script `ft_src.py`, sessions Claude).
 - **Wolof des farata traduit par nous (22/12, avec l'accord d'Ousmane, faute de texte wolof dans ses ressources) — à faire vérifier par l'oustaz :** Laab 8 (sans njàpp), Laab 9 (sangu farata : la liste des 3 cas et la phrase sur la mosquée / le Coran ; les 4 phrases sur maniyu viennent mot pour mot de Fardu hayni), Laab 13 (baax ak nifaas), Julli 4 (nodd gi), Julli 8 (farata selon Al-Axdari), Julli 9 (toroxlu), Julli 11 (julli nafila). Dans `FT_WO`, chaque phrase traduite est listée dans le champ `tr` ; l'appli affiche « Traduction MaraXib » sous ces leçons. Tout le reste du wolof (20 leçons) vient mot pour mot de ses textes (contrôle : `audit_wo.py`).
 
+## 0 bis. PDF des xassidas : tous sur R2 (25/12/2026)
+
+- `assets/xassidas_pdf` n'existe plus sur le site : les 81 PDF qui y étaient (368 Mo) sont lus depuis R2, comme les ~500 autres (`XP("<dossier>")` dans `index.html`, clés `xaspdf/<dossier>/pNN.webp` et `xaspdf/<dossier>.pdf`). Liste et source de la copie : `push-worker/src/xaspdf_site.js` (fichiers repris de l'historique du dépôt). Site publié : environ 390 Mo (limite GitHub Pages environ 1 Go).
+- **Nouveau PDF : ne plus l'ajouter dans `assets/`.** Le mettre sur la branche `sons-telegram` (dossier `xaspdf/`), l'ajouter à `push-worker/src/xaspdf.js`, puis `XP(...)` dans `index.html`.
+- Kourel en direct : `firestore.rules` (kdDir) accepte aussi ces adresses R2. Règles à republier dans la console Firebase après chaque changement.
+
 ## 1. Hébergement
 
 - **Le site est sur GitHub Pages, pas sur OVH.** Dépôt `dahirajalibatoulmarahib-lab/maraxib`, branche `main`, racine du dépôt. [dépôt + notes]
