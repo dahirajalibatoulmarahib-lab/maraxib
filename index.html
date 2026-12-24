@@ -8389,11 +8389,10 @@ async function kdDemarrer(dir){if(!dir||KD.occupe)return;if(KD.ty==="pres"&&!COM
   KD.occupe=0;if(ok){localStorage.setItem("djm-kd-c-"+c,k);location.hash="kourel-"+c;}}
  catch(e){KD.occupe=0;toast(msgFs(e.message));}}
 /* ---------- Écran de la séance : tout l'écran, la barre se cache seule ---------- */
-function pageKD(code){kdQuitte();document.querySelectorAll("body>.kd").forEach(x=>x.remove());KD.code=code;KD.d=null;KD.chef=false;KD.z=1;KD.libre=0;KD.txt=null;const tk=KD.tk=(KD.tk||0)+1;
+function pageKD(code){kdQuitte();document.querySelectorAll("body>.kd").forEach(x=>x.remove());KD.code=code;KD.d=null;KD.chef=false;KD.z=1;KD.libre=0;KD.pe=0;KD.txt=null;const tk=KD.tk=(KD.tk||0)+1;
  setTimeout(()=>{kdPortail();kdOuvre(code,tk);},0);
  return `<div class="kd" id="kd" role="region" aria-label="Kourel en direct"><div class="kd-sc" id="kdSc"><div class="kd-livre" id="kdL"></div></div>
-  <span class="kd-pil" id="kdPil" aria-hidden="true"></span>
-  <button class="kd-ret" id="kdRet" type="button" onclick="kdSuivre()" hidden></button>
+  <button class="kd-so" id="kdSo" type="button" onclick="kdPE(false)" aria-label="Quitter le plein écran">${ico("kdplein",18)}</button>
   <div class="kd-bar" id="kdBar"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a><span class="kd-m"><b>…</b><small>${code}</small></span></div></div>`;}
 /* La séance sort du cadre de l'appli (en-tête, menu, boutons) : elle passe directement dans <body> */
 function kdPortail(){const k=$("#kd");if(!k)return;if(k.parentNode!==document.body)document.body.appendChild(k);document.body.classList.add("kd-on");kdGestes();kdBarre(true);}
@@ -8431,16 +8430,16 @@ function kdDessineBar(){const b=$("#kdBar"),d=KD.d;if(!b||!d)return;const tx=!!k
   <span class="kd-m"><b>${esc(d.t)}</b><small><span id="kdPg"></span> · ${kdNomT(d.ty)} · ${kdNomK(d.kurel)}${d.parN?" · "+esc(d.parN):""}</small></span>
   ${KD.chef?`<span class="kd-dir" title="Appareils connectés">${ico("compte",15)}<b id="kdNb">${KD.nb||0}</b></span>`:`<span class="kd-dir" id="kdDir"><span class="kd-pt"></span><span class="kd-txt">En direct</span></span>`}</div>
   <div class="kd-l2">
-   <span class="kd-grp"><button class="kd-b" type="button" onclick="kdGlisse(-1)" aria-label="Page précédente">${ico("droite",18)}</button><button class="kd-b" type="button" onclick="kdGlisse(1)" aria-label="Page suivante">${ico("gauche",18)}</button></span>
-   <span class="kd-grp"><button class="kd-b" type="button" onclick="kdZoom(-1)" aria-label="Réduire">${ico("kdmoins",17)}</button><button class="kd-b kd-zv" type="button" id="kdZv" onclick="kdZoomA(1)" aria-label="Taille normale">100 %</button><button class="kd-b" type="button" onclick="kdZoom(1)" aria-label="Agrandir">${ico("kdplus",17)}</button></span>
+   ${KD.chef?`<span class="kd-grp"><button class="kd-b" type="button" onclick="kdGlisse(-1)" aria-label="Page précédente">${ico("droite",18)}</button><button class="kd-b" type="button" onclick="kdGlisse(1)" aria-label="Page suivante">${ico("gauche",18)}</button></span>`:""}
+   <button class="kd-b or" type="button" onclick="kdPE(true)" aria-label="Plein écran">${ico("kdplein",17)}<span class="kd-txt">Plein écran</span></button>
    ${tx?`<button class="kd-b${KD.tr?" or":""}" type="button" id="kdTrB" onclick="kdTr()" aria-label="Transcription">${ico("kdtr",17)}</button>`:""}
    ${KD.chef?`<button class="kd-b" type="button" onclick="kdQR()" aria-label="QR de la séance">${ico("grille",17)}<span class="kd-txt">${KD.code}</span></button>
    <button class="kd-b" type="button" onclick="kdChoixX()" aria-label="Changer de xassida">${ico("xassidas",17)}</button>`:""}
-   ${btnNuit("kd-b")}<button class="kd-b" type="button" onclick="kdPlein()" aria-label="Plein écran">${ico("kdplein",17)}</button>
+   ${btnNuit("kd-b")}
    ${KD.chef?`<button class="kd-b rouge" type="button" id="kdStop" onclick="kdTerminer(this)" aria-label="Terminer la séance">${ico("sortie",17)}<span class="kd-txt">Terminer</span></button>`:""}
   </div>`;
  b.onpointerdown=()=>kdBarre(true);kdZv();}
-function kdBarre(on){const k=$("#kd");if(!k)return;if(on===undefined)on=k.classList.contains("nu");k.classList.toggle("nu",!on);clearTimeout(KD.barT);
+function kdBarre(on){const k=$("#kd");if(!k)return;if(KD.pe)on=false;if(on===undefined)on=k.classList.contains("nu");k.classList.toggle("nu",!on);clearTimeout(KD.barT);
  if(on)KD.barT=setTimeout(()=>{const k2=$("#kd");if(k2&&!document.querySelector(".modale,.qr-ecran")&&!$("#kdFin"))k2.classList.add("nu");},4000);}
 /* Pages recadrées : on enlève la marge blanche autour du scan (le cadre décoré reste), une seule fois par page */
 function kdRogne(u){if(KD.cr[u])return KD.cr[u];return KD.cr[u]=new Promise(ok=>{const im=new Image();im.decoding="async";
@@ -8453,7 +8452,7 @@ function kdRogne(u){if(KD.cr[u])return KD.cr[u];return KD.cr[u]=new Promise(ok=>
  im.onerror=()=>ok({x:0,y:0,w:1,h:1,a:1100/1563});im.src=u;});}
 /* Mise en page : double page en paysage (tablette), page simple en portrait (téléphone) ; le zoom agrandit et on se déplace en glissant */
 function kdTaille(){const kd=$("#kd"),sc=$("#kdSc");if(!kd||!sc)return;const W=sc.clientWidth,H=sc.clientHeight;KD.dbl=W>H&&W>=600;kd.classList.toggle("simple",!KD.dbl);kd.classList.toggle("zm",KD.z>1.02);kdMise();}
-function kdMise(){const sc=$("#kdSc"),L=$("#kdL");if(!sc||!L)return;const W=sc.clientWidth-12,H=sc.clientHeight-12,z=KD.z,P=[...L.querySelectorAll(".kd-p")];if(!P.length)return;
+function kdMise(){const sc=$("#kdSc"),L=$("#kdL");if(!sc||!L)return;const m=KD.pe?0:12,W=sc.clientWidth-m,H=sc.clientHeight-m,z=KD.z,P=[...L.querySelectorAll(".kd-p")];if(!P.length)return;
  if(P[0].classList.contains("kd-t")){const w=KD.dbl?Math.min((W-6)/2,H*.78):Math.min(W,760);P.forEach(p=>{p.style.width=Math.floor(w*z)+"px";p.style.height="";p.style.minHeight=KD.dbl?Math.floor(H*z)+"px":"";p.style.setProperty("--fs",(Math.max(15,Math.min(w/13,44,KD.dbl?H/(KD.tr?28:23):99))*z).toFixed(1)+"px");});return;}
  const A=P.map(p=>+p.dataset.a||KD.ratio);
  if(KD.dbl){const h=Math.min(H,W/A.reduce((s,a)=>s+a,0));P.forEach((p,i)=>{p.style.height=Math.floor(h*z)+"px";p.style.width=Math.floor(h*A[i]*z)+"px";});}
@@ -8477,44 +8476,43 @@ async function kdMontre(sens){const L=$("#kdL"),d=KD.d;if(!L||!d)return;const P=
   const t=`${P.filter(Boolean).join("–")} / ${d.n}`,pg=$("#kdPg");if(pg)pg.textContent=t;const pl=$("#kdPil");if(pl)pl.textContent=t;kdRetour();
   if(!tx){const last=Math.max(...P);for(let i=1;i<=2;i++)if(last+i<=d.n)kdRogne(kdImg(d.dir,last+i));}};
  if(sens&&L.children.length){L.classList.add(sens>0?"av":"ar");setTimeout(()=>{if(tk===KD.mt)pose();},tx?160:0);}else pose();}
-function kdGlisse(s){if(KD.chef)kdTourne(s);else kdLibreTourne(s);}
+function kdGlisse(s){if(KD.chef)kdTourne(s);}
 function kdTourne(s){const d=KD.d;if(!KD.chef||!d||d.etat!=="ouvert")return;const v=KD.dbl?2:1,pas=v;
  let p=d.p||1;if(v===2&&p%2===0)p--;let q=p+s*pas;if(q<1)q=1;if(q>d.n)q=d.n;if(v===2&&q%2===0)q--;if(q===d.p&&v===d.v){toast(s>0?"Fin de la xassida":"Début");return;}
  KD.d=Object.assign({},d,{p:q,v,tours:(d.tours||0)+1});kdMontre(s);kdEcrire();}
 /* Lire seul : le participant tourne ses pages ; la séance continue sans lui, il revient d'un geste */
-function kdLibreTourne(s){const d=KD.d;if(!d)return;const v=KD.dbl?2:1;let p=KD.libre?KD.lp:(d.p||1);if(v===2&&p%2===0)p--;let q=p+s*v;if(q<1)q=1;if(q>d.n)q=d.n;if(v===2&&q%2===0)q--;
+function kdLibreTourne(s){return;const d=KD.d;if(!d)return;const v=KD.dbl?2:1;let p=KD.libre?KD.lp:(d.p||1);if(v===2&&p%2===0)p--;let q=p+s*v;if(q<1)q=1;if(q>d.n)q=d.n;if(v===2&&q%2===0)q--;
  if(KD.libre&&q===KD.lp){toast(s>0?"Fin de la xassida":"Début");return;}KD.libre=1;KD.lp=q;kdMontre(s);}
 function kdSuivre(){KD.libre=0;kdMontre(0);}
-function kdRetour(){const b=$("#kdRet");if(!b)return;b.hidden=!KD.libre||KD.chef;if(KD.libre&&KD.d)b.innerHTML=`${ico("kdsuit",17)}<span>Revenir au responsable · p. ${KD.d.p}</span>`;}
+function kdRetour(){return;const b=$("#kdRet");if(!b)return;b.hidden=!KD.libre||KD.chef;if(KD.libre&&KD.d)b.innerHTML=`${ico("kdsuit",17)}<span>Revenir au responsable · p. ${KD.d.p}</span>`;}
 /* Zoom propre à chaque appareil : pincer, toucher deux fois, ou − / + */
-function kdZoom(s){kdZoomA(s>0?Math.min(4,KD.z*1.25):KD.z/1.25);}
-function kdZoomA(z,fx,fy){const sc=$("#kdSc");if(!sc)return;z=Math.min(4,Math.max(1,z));if(z<1.03)z=1;if(Math.abs(z-KD.z)<.003)return;
+function kdZoom(s){return;kdZoomA(s>0?Math.min(4,KD.z*1.25):KD.z/1.25);}
+function kdZoomA(z,fx,fy){return;const sc=$("#kdSc");if(!sc)return;z=Math.min(4,Math.max(1,z));if(z<1.03)z=1;if(Math.abs(z-KD.z)<.003)return;
  const r=sc.getBoundingClientRect();if(fx==null){fx=r.left+r.width/2;fy=r.top+r.height/2;}const ox=fx-r.left,oy=fy-r.top,q=z/KD.z,sl=(sc.scrollLeft+ox)*q-ox,st=(sc.scrollTop+oy)*q-oy;
  KD.z=z;const kd=$("#kd");if(kd)kd.classList.toggle("zm",z>1.02);kdMise();sc.scrollLeft=Math.max(0,sl);sc.scrollTop=Math.max(0,st);kdZv();}
 function kdZv(){const e=$("#kdZv");if(e)e.textContent=Math.round(KD.z*100)+" %";}
 function kdTr(){KD.tr=!KD.tr;localStorage.setItem("djm-kd-tr",KD.tr?"1":"0");const b=$("#kdTrB");if(b)b.classList.toggle("or",KD.tr);kdMontre(0);}
 /* Gestes : glisser = tourner (le responsable, ou lire seul) ; toucher = barre ; toucher deux fois = zoom ; pincer = zoom */
-function kdTape(x,y){const now=Date.now(),fr=x/innerWidth;
- if(KD.chef&&KD.z<=1.02&&(fr<.28||fr>.72)){KD.tap0=0;kdTourne(fr<.28?1:-1);return;}
- if(now-(KD.tap0||0)<320&&Math.hypot(x-KD.tx,y-KD.ty)<50){clearTimeout(KD.tapT);KD.tap0=0;kdZoomA(KD.z>1.05?1:2.2,x,y);return;}
- KD.tap0=now;KD.tx=x;KD.ty=y;clearTimeout(KD.tapT);KD.tapT=setTimeout(()=>{KD.tap0=0;kdBarre();},300);}
+function kdTape(x,y){const fr=x/innerWidth;
+ if(KD.chef&&(fr<.28||fr>.72)){kdTourne(fr<.28?1:-1);return;}
+ if(KD.pe)kdSortie();else kdBarre();}
 function kdGestes(){const sc=$("#kdSc");if(!sc||sc.dataset.g)return;sc.dataset.g=1;let pin=null,t0=0,x0=0,y0=0,mv=false;
  const di=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
- sc.addEventListener("touchstart",e=>{if(e.touches.length===2){const [a,b]=e.touches;pin={d:di(a,b),z:KD.z,cx:(a.clientX+b.clientX)/2,cy:(a.clientY+b.clientY)/2};t0=0;}
+ sc.addEventListener("touchstart",e=>{if(e.touches.length===2){pin=1;t0=0;}
   else if(e.touches.length===1&&!pin){t0=Date.now();x0=e.touches[0].clientX;y0=e.touches[0].clientY;mv=false;}},{passive:true});
- sc.addEventListener("touchmove",e=>{if(pin&&e.touches.length===2){e.preventDefault();const [a,b]=e.touches;kdZoomA(pin.z*di(a,b)/pin.d,pin.cx,pin.cy);}
+ sc.addEventListener("touchmove",e=>{if(pin&&e.touches.length===2){e.preventDefault();}
   else if(t0&&e.touches.length===1&&Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)>10)mv=true;},{passive:false});
  sc.addEventListener("touchend",e=>{if(pin){if(!e.touches.length)pin=null;return;}if(!t0)return;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0,dt=Date.now()-t0;t0=0;
   if(!mv&&dt<400){e.preventDefault();kdTape(c.clientX,c.clientY);}
-  else if(KD.z<=1.02&&dt<900&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)kdGlisse(dx>0?1:-1);});
+  else if(dt<900&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)kdGlisse(dx>0?1:-1);});
  sc.addEventListener("touchcancel",()=>{pin=null;t0=0;});
  sc.addEventListener("click",e=>kdTape(e.clientX,e.clientY));
- sc.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();kdZoomA(KD.z*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY);}},{passive:false});}
+ sc.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});}
 function kdEcrire(){clearTimeout(KD.t);KD.t=setTimeout(()=>{const d=KD.d;if(!d)return;kdMaj({p:d.p,v:d.v,tours:d.tours,maj:new Date().toISOString()});},120);}
 function kdTouches(on){document.removeEventListener("keydown",kdCle);if(on)document.addEventListener("keydown",kdCle);}
 function kdCle(e){if(!$("#kd")||document.querySelector(".modale,.qr-ecran"))return;
  if(e.key==="ArrowLeft"||e.key===" "||e.key==="PageDown"){e.preventDefault();kdGlisse(1);}else if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();kdGlisse(-1);}
- else if(e.key==="+"||e.key==="="){e.preventDefault();kdZoom(1);}else if(e.key==="-"){e.preventDefault();kdZoom(-1);}else if(e.key==="0"){kdZoomA(1);}}
+ else if(e.key==="Escape"&&KD.pe)kdPE(false);else if(e.key==="f"||e.key==="F")kdPE(!KD.pe);}
 function kdChoixX(){const tx=!!kdTxtId((KD.d||{}).dir);const f=feuille(`<h3>Xassida</h3><div class="champ"><input type="search" placeholder="Xassida…" oninput="this.closest('.es-boite').querySelector('.fine').innerHTML=kdLignesX(this.value,${tx})"></div><div class="fine" style="max-height:55vh;overflow:auto">${kdLignesX("",tx)}</div>`);f.style.zIndex=1000;}
 const kdLignesX=(q,tx)=>(tx?KHASSAIDES.filter(x=>!q||norm(x.t).includes(norm(q))).map(x=>[kdTxtDir(x.id),x.t,x.nb+" vers"]):kdXas().filter(p=>!q||norm(p.t).includes(norm(q))).map(p=>[p.pages.dir,p.t,p.pages.n+" p."]))
  .map(([dir,t,s])=>`<button type="button" class="ligne" style="width:100%;background:none;border:0;color:inherit;text-align:left;cursor:pointer" onclick="this.closest('.modale').remove();kdChangeX('${dir}')"><span class="mid"><b>${esc(t)}</b><small>${s}</small></span></button>`).join("");
@@ -8536,6 +8534,14 @@ function kdFin(msg,inconnu,bilan){const sc=$("#kdSc");if(!sc)return;let f=$("#kd
   <div class="row" style="justify-content:center;gap:10px"><a class="btn btn-or" href="#kourel">Kourel en direct</a>${bilan?`<a class="btn btn-ligne" href="#kourel-bilan">Bilan</a>`:""}</div></div>`;
  KD.libre=0;kdRetour();kdBarre(true);if(KD.stop){KD.stop();KD.stop=null;}}
 async function kdEveil(){try{if("wakeLock" in navigator&&!document.hidden&&$("#kd"))KD.wl=await navigator.wakeLock.request("screen");}catch(e){}}
+/* Plein écran : seule la page reste. Toucher fait paraître un petit bouton de sortie, qui repart seul. */
+function kdPE(on){const k=$("#kd");if(!k)return;on=!!on;if(on===!!KD.pe)return;KD.pe=on?1:0;k.classList.toggle("pe",on);clearTimeout(KD.soT);k.classList.remove("so");
+ if(on){kdPleinAuto();try{history.pushState({kdpe:1},"",location.href);}catch(e){}kdBarre(false);}
+ else{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}if(history.state&&history.state.kdpe)history.back();kdBarre(true);}
+ kdTaille();}
+function kdSortie(){const k=$("#kd");if(!k)return;k.classList.add("so");clearTimeout(KD.soT);KD.soT=setTimeout(()=>{const k2=$("#kd");if(k2)k2.classList.remove("so");},2500);}
+addEventListener("popstate",()=>{if(KD.pe&&!(history.state&&history.state.kdpe)){const k=$("#kd");KD.pe=0;if(k){k.classList.remove("pe","so");try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}kdBarre(true);kdTaille();}}});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&KD.pe&&$("#kd"))kdPE(false);});
 function kdPlein(){try{if(document.fullscreenElement)document.exitFullscreen();else kdPleinAuto();}catch(e){}}
 function kdQuitte(){if(KD.stop){KD.stop();KD.stop=null;}clearInterval(KD.nbT);clearTimeout(KD.t);clearTimeout(KD.barT);clearTimeout(KD.tapT);kdTouches(false);if(KD.wl){KD.wl.release().catch(()=>{});KD.wl=null;}KD.code="";KD.libre=0;}
 addEventListener("hashchange",()=>{if(!/^#kourel-[A-Z0-9]{6}$/.test(location.hash)){document.querySelectorAll("body>.kd").forEach(x=>x.remove());document.body.classList.remove("kd-on");if(KD.code)kdQuitte();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}});
@@ -8575,6 +8581,13 @@ body.kd-on .nav-bas,body.kd-on .fab-plus,body.kd-on header.top,body.kd-on #app>h
 .kd-ret[hidden]{display:none}
 @keyframes kdRetIn{from{opacity:0;transform:translate(-50%,-10px)}}
 .kd-fin{z-index:6}
+.kd-pil,.kd-ret{display:none!important}
+.kd-so{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:7;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(5,21,19,.55);color:var(--or,#C7AC73);opacity:0;pointer-events:none;transition:opacity .25s}
+.kd.pe.so .kd-so{opacity:.9;pointer-events:auto}
+.kd.pe .kd-bar{display:none}
+.kd.pe .kd-livre{padding:0!important;gap:0!important}
+.kd.pe.simple .kd-livre{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+.kd.pe .kd-t{border-radius:0}
 @media (min-width:760px){.kd-bar{flex-wrap:nowrap}.kd-l1{flex:1 1 auto}}
 @media (max-width:420px){.kd-l2{width:100%;justify-content:space-between}}
 .kd-e{max-width:760px;margin:0 auto;padding-bottom:calc(96px + var(--kd-nb,0px))}
@@ -8772,7 +8785,7 @@ const HX={
   hxEt(3,"Montre le QR au kourel","kd3",{z:[50,42,1.25,.6]}),
   hxEt(4,"Chacun scanne dans l'appli","kd4",{t:[[50,68]]}),
   hxEt(5,"Tu tournes la page : tous suivent","kd5",{duo:1,seul:1,img2:"kd6",t:[[14,50]],d0:1.3}),
-  hxEt(6,"Zoome, lis seul, puis reviens","kd7",{pin:1,z:[50,45,1.3,1.1]}),
+  hxEt(6,"Plein écran : seule la page reste","kd7",{}),
   ()=>`<div class="hx-fin"><span class="hx-ic">${ico("kurel",30)}</span><b>Kourel en direct</b><small>Répétition · Prestation · ouvert à tous</small><span class="hx-go">Lancer</span></div>`]},
  doll:{lien:"#doll-xassida",nom:"Doll Xassida",ic:"xassidas",s:[
   ()=>`<div class="hx-fan">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:${(i-1)*12}deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Doll Xassida · tes xassidas en un seul PDF</span>`,
