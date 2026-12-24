@@ -1206,6 +1206,13 @@ input[type=time]{color-scheme:dark}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ar-seul .bayt-fr,.ar-seul .bayt-tr{display:none}
 #xasCorps.ar-seul{gap:0!important;padding:0;background:none;box-shadow:none}
+/* Vers découpés du PDF (24/12) : l'écriture exacte du PDF, fond transparent, couleur de l'appli */
+.bayt-im{display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:100%}
+.bayt-im img{display:block;width:calc(var(--w)*100%);max-width:100%;height:auto}
+.ar-seul .bayt-im{flex-direction:row;justify-content:center;align-items:flex-end;gap:4%}
+.ar-seul .bayt-im img{width:calc(var(--w)*48%)}
+.vp-cadre{display:flex;justify-content:center;padding:6px 0 14px}.vp-cadre img{display:block;width:100%;max-width:560px;height:auto;opacity:.92}
+.lec-clair .bayt-im img,.lec-clair .vp-cadre img{filter:invert(1) hue-rotate(180deg)}
 .ar-seul .bayt-x{padding:16px 4px 14px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;box-shadow:none}
 .ar-seul .bayt-x:last-child{border-bottom:0}
 .ar-seul .bayt-x .bn{top:6px;left:0;color:var(--or);font-size:.72rem}
@@ -4823,10 +4830,11 @@ function pageDocPdf(i){const o=DOC_PDF[i];if(!o)return PAGES.jang();
  return `${entete("t-coran","Jàng",esc(o.t),"","","#jang")}<div class="wrap etroit stack" style="gap:12px">${zoneZoom(`<div class="rp-pages">${pgs}</div>`)}</div>${pied()}`;}
 const blocDocs=()=>DOC_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Livres et documents en PDF · ${DOC_PDF.length}</span><div class="sr-liste">${DOC_PDF.map((p,i)=>`<a class="sre" href="#doc-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.pages.n} pages${p.l?" · "+LANGX[p.l]:" · Arabe"}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-xassidas"]();
+ const api=o.xas&&VERS_PDF[o.xas]&&o.pages&&o.pages.dir.split("/").pop()===VERS_PDF[o.xas].pdf?`<div class="seg-k seg-fin" role="group" aria-label="Affichage"><button type="button" aria-pressed="true">PDF</button><button type="button" aria-pressed="false" onclick="location.hash='#xassida-${o.xas}'">API</button></div>`:"";
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
  if(o.son)setTimeout(()=>initLs(i),0);
- return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
+ return `${entete("t-xassidas","Xassida",esc(o.t),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${api}${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
 /* Lecteur simple (18/12) : pour écouter une xassida avec son PDF, sans les outils de répétition.
    Titre, temps, barre, précédent / lecture / stop / suivant. La barre du haut se glisse pour le réduire.
    Le lecteur de répétition (A, B, Key, vitesse…) reste dans Répétition libre et dans la répétition des kurels. */
@@ -5341,6 +5349,9 @@ const DOC_PDF=[
  {t:"Paroles des savants sur le tawhid",pages:{dir:XP("tg_paroles_des_savants_sur_le_tawhid"),n:36},l:"fr"},
  {t:"Xaadimu Rasuul · jaar-jaar ak jàngale",pages:{dir:XP("tg_xaadimu_rasuul_jaar_jaar_ak_jangale"),n:102},l:"wo"}];
 const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof"};
+/* Vers découpés des PDF nets (24/12) : chaque hémistiche est découpé tel quel de la page du PDF, sans aucune retouche du texte ;
+   seuls le fond (transparent) et la couleur changent. w = largeur de chaque hémistiche (px), W = largeur de la colonne du PDF. */
+const VERS_PDF={"ahazanil-baaqi":{d:"assets/xassidas_vers/ahazani_baaxi",pdf:"ahazani_baaxi",W:600,deb:1,fin:1,w:[[537,540],[531,563],[582,591],[544,529],[563,547],[563,565],[574,546],[563,519],[569,554],[553,510],[558,538],[557,527],[555,535],[558,503],[581,565],[546,487],[544,511],[550,518],[556,506],[549,497],[547,534],[555,494],[558,497],[564,520],[562,516]]}};
 const pdfDeXas=x=>{const p=XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t));return p?(p.pdf||p.pages&&p.pages.dir||""):"";};
 const blocXasPdf=()=>XAS_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Les xassidas en PDF · ${XAS_PDF.length}</span><div class="sr-liste">${[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr")).map((p,i)=>`<a class="sre" href="#xpdf-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.son?"Texte et son":"Texte en PDF"}${p.l?" · "+LANGX[p.l]:""}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 const ligneXas=x=>`<a class="ligne" href="#xassida-${x.id}"><span class="pic">${ico("xassidas",20)}</span><span class="mid"><b>${esc(x.t)}</b><small>${x.p.length>1?x.p.length+" parties · ":""}${x.nb} bayts</small></span>${chev()}</a>`;
@@ -5375,14 +5386,15 @@ function pageXassida(id,pi){const x=KHASSAIDES.find(k=>k.id===id);if(!x)return P
  return `${entete("t-xassidas","Xassida · Cheikh Ahmadou Bamba",esc(x.t),`${multi?"Partie "+pi+" sur "+x.p.length+" · ":""}${x.nb} bayts${multi?" au total":""}`,"","#xassidas")}
  <div class="wrap etroit">${nav}<div class="row" id="modeX" role="group" aria-label="Mode de lecture" style="gap:6px;justify-content:center;margin-top:10px"><button class="chip" type="button" aria-pressed="${!arSeul}" onclick="modeXas(false)">Avec traduction</button><button class="chip" type="button" aria-pressed="${arSeul}" onclick="modeXas(true)">Arabe seul</button></div>
  <p class="note centre" style="margin:8px 0 0"><a class="lien-or" href="#signes-warsh">Comment lire les signes : voyelles, chadda, hamza…</a></p>
- ${pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#xpdf-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} ${(XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t))||{}).son?"PDF et son":"PDF"}</a></div>`:""}
+ ${VERS_PDF[x.id]?`<div class="seg-k seg-fin" role="group" aria-label="Affichage" style="margin:12px auto 0"><button type="button" aria-pressed="false" onclick="location.hash='#xpdf-${xasPdfTri().findIndex(p=>p.pages&&p.pages.dir.split("/").pop()===VERS_PDF[x.id].pdf)}'">PDF</button><button type="button" aria-pressed="true">API</button></div>`:pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#xpdf-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} ${(XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t))||{}).son?"PDF et son":"PDF"}</a></div>`:""}
  <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px">${hlBtn("t"+x.id)}${appBtn(x.id)}</div><div id="xasCorps" class="stack ${arSeul?"ar-seul":""}" style="gap:12px;margin-top:14px"><p class="muted centre" style="padding:30px 0">Chargement…</p></div>${bas}
   <p class="note centre" style="margin-top:22px">Texte arabe, transcription et traduction : Khassida Dataset (licence MIT).</p></div>${pied()}`;}
 async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
  try{const d=XCACHE[n]||(XCACHE[n]=await (await fetch("assets/xassidas/"+n+".json")).json());if(!$("#xasCorps"))return;
-  e.innerHTML=(d.m?`<p class="note centre" style="margin:0 0 4px">Mètre : ${esc(d.m)}</p>`:"")+d.b.map((b,i)=>`<div class="card bayt-x" id="b${i+1}"><span class="bn">${i+1}</span><button type="button" class="vx-p" aria-label="Partager en image" onclick="event.stopPropagation();partageB(${n},${i})">${ico("partage",16)}</button>
-   <div class="bayt-ar" lang="ar" dir="rtl">${b.a.map(h=>hemiX(h)).join("")}</div>
-   <div class="bayt-tr">${b.tr.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${b.fr?`<p class="bayt-fr">${esc(b.fr)}</p>`:""}</div>`).join("");if(arSeul)setTimeout(ajusteBaytsX,30);
+  const VP=VERS_PDF[XAS_COUR.id],vp=VP&&VP.w.length===d.b.length?VP:null,cad=f=>vp?`<div class="vp-cadre"><img src="${vp.d}/${f}.webp" alt="" loading="lazy"></div>`:"";
+  e.innerHTML=(d.m?`<p class="note centre" style="margin:0 0 4px">Mètre : ${esc(d.m)}</p>`:"")+(vp&&vp.deb?cad("debut"):"")+d.b.map((b,i)=>`<div class="card bayt-x" id="b${i+1}"><span class="bn">${i+1}</span><button type="button" class="vx-p" aria-label="Partager en image" onclick="event.stopPropagation();partageB(${n},${i})">${ico("partage",16)}</button>
+   ${vp?`<div class="bayt-im" role="img" aria-label="${esc(b.a.join(" · "))}">${vp.w[i].map((w,k)=>`<img src="${vp.d}/v${String(i+1).padStart(2,"0")}${"ab"[k]}.webp" style="--w:${(w/vp.W).toFixed(3)}" width="${w}" alt="" loading="${i<4?"eager":"lazy"}">`).join("")}</div>`:`<div class="bayt-ar" lang="ar" dir="rtl">${b.a.map(h=>hemiX(h)).join("")}</div>`}
+   <div class="bayt-tr">${b.tr.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${b.fr?`<p class="bayt-fr">${esc(b.fr)}</p>`:""}</div>`).join("")+(vp&&vp.fin?cad("fin"):"");if(arSeul)setTimeout(ajusteBaytsX,30);
   if(cibleBayt){const v=document.getElementById("b"+cibleBayt);cibleBayt=0;if(v)setTimeout(()=>{v.scrollIntoView({block:"center"});v.classList.add("actif");},60);}}
  catch(err){e.innerHTML=`<p class="muted centre" style="padding:30px 0">Impossible de charger cette xassida pour le moment.</p>`;}}
 const porte=(href,img,icone,titre,sous,extra="",clic="")=>`<a class="porte-m" href="${href}" ${clic?`onclick="${clic}"`:""}><span class="tj-badge" aria-hidden="true">${FOND_BADGE}${icone.startsWith("assets/")?`<img class="tj-img" src="${icone}" alt="">`:`<span class="ic">${ico(icone,20)}</span>`}</span><span class="mid"><b>${titre}</b><small>${sous}</small></span>${extra}${chev()}</a>`;
