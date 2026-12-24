@@ -444,7 +444,9 @@ service cloud.firestore {
     // Droit « kdirect » (coché par l'administrateur) : voir le bilan des séances dans l'application.
     // Une séance se lit par son code (QR), même sans compte. Une prestation ouverte se voit dans la liste, même sans compte.
     function chefKd() { return a('kdirect'); }
-    function kdDir(v) { return v is string && v.size() <= 120 && v.matches('^assets/xassidas_pdf/[a-z0-9_]+$'); }
+    // PDF du site (assets/…) ou PDF servis depuis R2 par le service MaraXib (…/son/xaspdf/<dossier>)
+    function kdDir(v) { return v is string && v.size() <= 140 && (v.matches('^assets/xassidas_pdf/[a-z0-9_]+$')
+      || v.matches('^https://maraxib-prieres[.]dahirajalibatoulmarahib[.]workers[.]dev/son/xaspdf/[a-z0-9_]+$')); }
     match /kdirect/{code} {
       allow get: if true;
       allow list: if estMembre() || (resource.data.ty == 'pres' && resource.data.etat == 'ouvert');
