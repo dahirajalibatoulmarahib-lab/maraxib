@@ -12,9 +12,10 @@
 import { KHUTBAS_RAF } from "./khutbas.js";
 import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
 import { SONS_TELEGRAM, RETIRES } from "./telegram.js";
+import { KAMILS } from "./kamils.js";
 
 const SITE = "https://maraxibdigital.com/";
-const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4" };
+const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4", bin: "application/octet-stream", webp: "image/webp" };
 const PAR_MINUTE = 5; // par passage (toutes les 2 minutes)
 const BRANCHE_TG = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/sons-telegram/";
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
@@ -27,6 +28,7 @@ const TOUS = [
   ...VIDEOS_SITE.map((f) => ({ k: "videos/" + f, src: SITE + "assets/" + f })),
   ...KHUTBAS_RAF.map(([id, ext]) => ({ k: `khutbas-rafahi/${id}.${ext}`, src: drive(id) })),
   ...SONS_TELEGRAM.map((k) => ({ k, src: BRANCHE_TG + k })),
+  ...KAMILS.map((k) => ({ k, src: BRANCHE_TG + k })),
 ];
 const SOURCE = new Map(TOUS.map((x) => [x.k, x.src]));
 const typeDe = (k) => TYPES[k.split(".").pop()] || "audio/mpeg";
@@ -59,7 +61,7 @@ export async function lireSon(req, env, chemin, autorise = false) {
 
 async function dejaCopies(env) {
   const faits = new Set();
-  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/", "kurel/"]) {
+  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/", "kurel/", "kamils/"]) {
     let curseur;
     do {
       const l = await env.R2.list({ prefix, cursor: curseur, limit: 1000 });
@@ -75,7 +77,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], kamils: [n("kamils/"), KAMILS.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */

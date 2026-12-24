@@ -1,5 +1,5 @@
 // Service worker MaraXib : hors ligne + mises à jour automatiques
-const CACHE='maraxib-v6';
+const CACHE='maraxib-v7';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json','./assets/icons/icon-192.png?v=2'])));self.skipWaiting();});
 // Seules les anciennes copies du site sont effacées : sons et mushafs téléchargés restent
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^maraxib-v\d+$/.test(x)&&x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
