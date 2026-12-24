@@ -2766,11 +2766,12 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 /* Coran en API, plein écran */
 .chip.cp-b{display:inline-flex;align-items:center;gap:6px}
 .chip.cp-b svg{width:15px;height:15px}
-body.coran-plein :is(.top,.lecteur,.t-coran,.choix-r,#navBas,.fab-plus,.pied-s,.mini){display:none!important}
+body.coran-plein :is(.top,.lecteur,.t-coran,.choix-r,#navBas,.fab-plus,.pied-s,.mini,#lecB){display:none!important}
 body.coran-plein #app > .wrap > :is(.chips,.note,.row){display:none!important}
 body.coran-plein #app{padding-top:calc(env(safe-area-inset-top) + 8px)}
 body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-#cpX{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:95;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(236,196,98,.45);background:rgba(4,38,42,.72);color:#ECC462;display:grid;place-items:center;opacity:.8;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cpX{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:95;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(236,196,98,.45);background:rgba(4,38,42,.72);color:#ECC462;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cpX.vu{opacity:.85;pointer-events:auto}
 #cpX:active{transform:scale(.92)}
 </style>
 
@@ -4839,7 +4840,7 @@ function pageDocPdf(i){const o=DOC_PDF[i];if(!o)return PAGES.jang();
  return `${entete("t-coran","Jàng",esc(o.t),"","","#jang")}<div class="wrap etroit stack" style="gap:12px">${zoneZoom(`<div class="rp-pages">${pgs}</div>`)}</div>${pied()}`;}
 const blocDocs=()=>DOC_PDF.length?`<div class="stack" style="gap:8px;margin:6px 0 18px"><span class="eyebrow">Livres et documents en PDF · ${DOC_PDF.length}</span><div class="sr-liste">${DOC_PDF.map((p,i)=>`<a class="sre" href="#doc-${i}"><span class="sr-n">${ico("livre",18)}</span><span class="sr-m"><b>${esc(p.t)}</b><small>${p.pages.n} pages${p.l?" · "+LANGX[p.l]:" · Arabe"}</small></span>${chev()}</a>`).join("")}</div></div>`:"";
 function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-xassidas"]();
- const api=o.xas&&VERS_PDF[o.xas]&&o.pages&&o.pages.dir.split("/").pop()===VERS_PDF[o.xas].pdf?`<div class="seg-k seg-fin" role="group" aria-label="Affichage"><button type="button" aria-pressed="true">PDF</button><button type="button" aria-pressed="false" onclick="location.hash='#xassida-${o.xas}'">API</button></div>`:"";
+ const api=o.xas&&VERS_PDF[o.xas]&&o.pages&&o.pages.dir.split("/").pop()===VERS_PDF[o.xas].pdf?`<div class="seg-k seg-fin" role="group" aria-label="Affichage" style="width:100%;margin:0 auto"><button type="button" aria-pressed="true">PDF</button><button type="button" aria-pressed="false" onclick="location.hash='#xassida-${o.xas}'">API</button></div>`:"";
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
  if(o.son)setTimeout(()=>initLs(i),0);
@@ -5337,7 +5338,93 @@ const XAS_PDF=[
  {t:"Fasayakfiikahumul Laahu",pages:{dir:XP("tt_fasayakfiikahumul_laahu"),n:4}},
  {t:"La In Shakartum",pages:{dir:XP("tt_la_in_shakartum"),n:6}},
  {t:"Yawma Mawlidi Haaza",pages:{dir:XP("tt_yawma_mawlidi_haaza"),n:2}},
- {t:"Shakuuru Raafihu",pages:{dir:XP("tt_shakuuru_raafihu"),n:4},xas:"shakuru-rafihu"}];
+ {t:"Shakuuru Raafihu",pages:{dir:XP("tt_shakuuru_raafihu"),n:4},xas:"shakuru-rafihu"},
+ /* Chaîne « Daaray Xassida XXTT pdf », export complet (24/12/2026) */
+ {t:"Mafatihul Bishri (extrait)",pages:{dir:XP("tx_mafatihul_bishri_extrait"),n:5}},
+ {t:"Minal Lawhil Mahfuzi",pages:{dir:XP("tx_minal_lawhil_mahfuzi"),n:8},xas:"minal-lawhil-mahfuzi"},
+ {t:"Ajabanii",pages:{dir:XP("tx_ajabanii"),n:13}},
+ {t:"Ajabanii Khayru Baa'in",pages:{dir:XP("tx_ajabanii_khayru_baa_in"),n:2}},
+ {t:"Ajabanii Rabbus Samaa'i",pages:{dir:XP("tx_ajabanii_rabbus_samaa_i"),n:9}},
+ {t:"Ahbabtu",pages:{dir:XP("tx_ahbabtu"),n:30}},
+ {t:"Ahbabtu · Fatahan",pages:{dir:XP("tx_ahbabtu_fatahan"),n:6}},
+ {t:"Ahmadu Mughni",pages:{dir:XP("tx_ahmadu_mughni"),n:33}},
+ {t:"A'uuzu Billaahi Min Maylii",pages:{dir:XP("tx_a_uuzu_billaahi_min_maylii"),n:5}},
+ {t:"Alaa Inanii",pages:{dir:XP("tx_alaa_inanii"),n:9}},
+ {t:"Alal Muntahaa · Yaa Kitaabal Kariimi · Kun Kaatiman",pages:{dir:XP("tx_alal_muntahaa_yaa_kitaabal_kariimi_kun_k"),n:13}},
+ {t:"Aslamul Wusuul",pages:{dir:XP("tx_aslamul_wusuul"),n:8}},
+ {t:"Alayka Yaa Mukhtaaru",pages:{dir:XP("tx_alayka_yaa_mukhtaaru"),n:1}},
+ {t:"Al-Fahru",pages:{dir:XP("tx_al_fahru"),n:21}},
+ {t:"Alhamdu Lillaahi Wahdahu",pages:{dir:XP("tx_alhamdu_lillaahi_wahdahu"),n:10}},
+ {t:"Anta Rabbii",pages:{dir:XP("tx_anta_rabbii"),n:3},l:"fr"},
+ {t:"Anta Rabbii",pages:{dir:XP("tx_anta_rabbii_2"),n:7}},
+ {t:"As-haabul Jannati",pages:{dir:XP("tx_as_haabul_jannati"),n:33}},
+ {t:"As-haabul Jannati",pages:{dir:XP("tx_as_haabul_jannati_2"),n:2}},
+ {t:"Asmaa'ut Tahliil",pages:{dir:XP("tx_asmaa_ut_tahliil"),n:18}},
+ {t:"Asmaa'u Ahli Badrin",pages:{dir:XP("tx_asmaa_u_ahli_badrin"),n:36}},
+ {t:"Asiru",pages:{dir:XP("tx_asiru"),n:12},xas:"asiru"},
+ {t:"Astaghfirul Laaha Bihii",pages:{dir:XP("tx_astaghfirul_laaha_bihii"),n:5},xas:"astaghfirulaha-bihi"},
+ {t:"Ayassamiin",pages:{dir:XP("tx_ayassamiin"),n:7}},
+ {t:"Bakh Bakha",pages:{dir:XP("tx_bakh_bakha"),n:6}},
+ {t:"Barakatu",pages:{dir:XP("tx_barakatu"),n:5}},
+ {t:"Mafatihul Bishri (version 1436H)",pages:{dir:XP("tx_mafatihul_bishri_version_1436h"),n:97},xas:"mafatihul-bishri"},
+ {t:"Bidaayatul Khidma",pages:{dir:XP("tx_bidaayatul_khidma"),n:21}},
+ {t:"Bihaqqi",pages:{dir:XP("tx_bihaqqi"),n:8}},
+ {t:"Bihaqqi",pages:{dir:XP("tx_bihaqqi_2"),n:3}},
+ {t:"Bismillaahi Ikfinii",pages:{dir:XP("tx_bismillaahi_ikfinii"),n:21}},
+ {t:"Bismillaahil Lazii",pages:{dir:XP("tx_bismillaahil_lazii"),n:5}},
+ {t:"Bushra Lana",pages:{dir:XP("tx_bushra_lana"),n:6},xas:"bushra-lana"},
+ {t:"Jaalibatul Maraaghib",pages:{dir:XP("tx_jaalibatul_maraaghib"),n:39}},
+ {t:"Jaalibatul Maraaghib (livre)",pages:{dir:XP("tx_jaalibatul_maraaghib_livre"),n:44}},
+ {t:"Jannatul Haajila",pages:{dir:XP("tx_jannatul_haajila"),n:44}},
+ {t:"Jawartu",pages:{dir:XP("tx_jawartu"),n:8},xas:"jawartu"},
+ {t:"Jawartu",pages:{dir:XP("tx_jawartu_2"),n:7},xas:"jawartu"},
+ {t:"Jazbul Quluub",pages:{dir:XP("tx_jazbul_quluub"),n:38}},
+ {t:"Jazbul Quluub",pages:{dir:XP("tx_jazbul_quluub_2"),n:13},l:"fr"},
+ {t:"Recueil de xassidas · partie 4",pages:{dir:XP("tx_recueil_de_xassidas_partie_4"),n:100}},
+ {t:"Recueil de xassidas · partie 6",pages:{dir:XP("tx_recueil_de_xassidas_partie_6"),n:139}},
+ {t:"Faazat",pages:{dir:XP("tx_faazat"),n:16}},
+ {t:"Farij",pages:{dir:XP("tx_farij"),n:9}},
+ {t:"Fuzti · Félicité à toi Marie",pages:{dir:XP("tx_fuzti_felicite_a_toi_marie"),n:5},l:"fr"},
+ {t:"Hadiyatii",pages:{dir:XP("tx_hadiyatii"),n:6}},
+ {t:"Hammat Sulaymaa",pages:{dir:XP("tx_hammat_sulaymaa"),n:13}},
+ {t:"Hasbunal Laahu",pages:{dir:XP("tx_hasbunal_laahu"),n:1}},
+ {t:"Huqqal Bukaa",pages:{dir:XP("tx_huqqal_bukaa"),n:5},l:"fr",xas:"huqqal-bukaa"},
+ {t:"Ilaa Khayrinaa",pages:{dir:XP("tx_ilaa_khayrinaa"),n:11}},
+ {t:"Ilaa Muhyidiini",pages:{dir:XP("tx_ilaa_muhyidiini"),n:7}},
+ {t:"Ilayka Yaa",pages:{dir:XP("tx_ilayka_yaa"),n:2}},
+ {t:"Ilhaamul Waduud",pages:{dir:XP("tx_ilhaamul_waduud"),n:22},l:"fr"},
+ {t:"Ilhaamus Salaam",pages:{dir:XP("tx_ilhaamus_salaam"),n:5},l:"fr"},
+ {t:"Inanii Hustu",pages:{dir:XP("tx_inanii_hustu"),n:14}},
+ {t:"Innabna Abdillaahi",pages:{dir:XP("tx_innabna_abdillaahi"),n:5},xas:"innabna-laahi"},
+ {t:"Islaahud Daarayni",pages:{dir:XP("tx_islaahud_daarayni"),n:14}},
+ {t:"Jaalibatul Masarra",pages:{dir:XP("tx_jaalibatul_masarra"),n:11}},
+ {t:"Jaalibatul Maraaghib",pages:{dir:XP("tx_jaalibatul_maraaghib_2"),n:111}},
+ {t:"Jawartu",pages:{dir:XP("tx_jawartu_3"),n:2},l:"fr",xas:"jawartu"},
+ {t:"Jawartu",pages:{dir:XP("tx_jawartu_4"),n:4},l:"fr",xas:"jawartu"},
+ {t:"Jazbul Quluub",pages:{dir:XP("tx_jazbul_quluub_3"),n:11},l:"fr"},
+ {t:"Jazbul Quluub (S. Hamza)",pages:{dir:XP("tx_jazbul_quluub_s_hamza"),n:28}},
+ {t:"Jazbul Quluub",pages:{dir:XP("tx_jazbul_quluub_4"),n:20}},
+ {t:"Jazbul Quluub",pages:{dir:XP("tx_jazbul_quluub_5"),n:32}},
+ {t:"Walaqad Karamna · Minal Haqqi",pages:{dir:XP("tx_walaqad_karamna_minal_haqqi"),n:13},xas:"walaqad-karamna"},
+ {t:"Kawinii Liyal",pages:{dir:XP("tx_kawinii_liyal"),n:9}},
+ {t:"Kawinii",pages:{dir:XP("tx_kawinii"),n:4}},
+ {t:"Qaalu Liyarkan",pages:{dir:XP("tx_qaalu_liyarkan"),n:2},l:"fr",xas:"qalu-liyarkan"},
+ {t:"Qaalu Liyarkan",pages:{dir:XP("tx_qaalu_liyarkan_2"),n:3},xas:"qalu-liyarkan"},
+ {t:"Xassidas du Ramadan",pages:{dir:XP("tx_xassidas_du_ramadan"),n:20}},
+ {t:"Khaatimatul Munaajaati",pages:{dir:XP("tx_khaatimatul_munaajaati"),n:3},l:"fr"},
+ {t:"Kun Kaatiman",pages:{dir:XP("tx_kun_kaatiman"),n:2},l:"fr",xas:"kun-katiman"},
+ {t:"Laka",pages:{dir:XP("tx_laka"),n:12}},
+ {t:"Lam Yabdu",pages:{dir:XP("tx_lam_yabdu"),n:3}},
+ {t:"Li Rabbin Kariimin",pages:{dir:XP("tx_li_rabbin_kariimin"),n:4}},
+ {t:"Lillaahi Kulli Aayaatin",pages:{dir:XP("tx_lillaahi_kulli_aayaatin"),n:2}},
+ {t:"Lillaahi Rabbil Lazii",pages:{dir:XP("tx_lillaahi_rabbil_lazii"),n:11}},
+ {t:"Limaahin Bashiirin",pages:{dir:XP("tx_limaahin_bashiirin"),n:33}},
+ {t:"Limaahin Bashiirin",pages:{dir:XP("tx_limaahin_bashiirin_2"),n:30}},
+ {t:"Li Rabbin Ghafuurin",pages:{dir:XP("tx_li_rabbin_ghafuurin"),n:9}},
+ {t:"Li Rabbin Ghafuurin",pages:{dir:XP("tx_li_rabbin_ghafuurin_2"),n:10}},
+ {t:"Li Rabbin Kariimin",pages:{dir:XP("tx_li_rabbin_kariimin_2"),n:5}},
+ {t:"Liyanqaada Mimman Bil Lazii",pages:{dir:XP("tx_liyanqaada_mimman_bil_lazii"),n:3}},
+ {t:"Madahtu",pages:{dir:XP("tx_madahtu"),n:4}}];
 /* Livres et documents d'étude en PDF (Jàng) : tajwid, tawhid, livres de Serigne Touba et des Serignes */
 const DOC_PDF=[
  {t:"Le hadith de la femme esclave (jariyah)",pages:{dir:XP("tg_le_hadith_de_la_femme_esclave_jariyah"),n:9},l:"fr"},
@@ -5356,8 +5443,22 @@ const DOC_PDF=[
  {t:"Tuhfatun Niswaan",pages:{dir:XP("tg_tuhfatun_niswaan"),n:13},l:"wo"},
  {t:"Règles du tajwid (résumé)",pages:{dir:XP("tg_regles_du_tajwid_resume"),n:140},l:"fr"},
  {t:"Paroles des savants sur le tawhid",pages:{dir:XP("tg_paroles_des_savants_sur_le_tawhid"),n:36},l:"fr"},
- {t:"Xaadimu Rasuul · jaar-jaar ak jàngale",pages:{dir:XP("tg_xaadimu_rasuul_jaar_jaar_ak_jangale"),n:102},l:"wo"}];
-const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof"};
+ {t:"Xaadimu Rasuul · jaar-jaar ak jàngale",pages:{dir:XP("tg_xaadimu_rasuul_jaar_jaar_ak_jangale"),n:102},l:"wo"},
+ {t:"Irwaa'un Nadiim · l'Abreuvoir du commensal",pages:{dir:XP("tx_irwaa_un_nadiim_l_abreuvoir_du_commensal"),n:123},l:"fr"},
+ {t:"Conseils aux mourides (Cheikh Ibrahima Fall)",pages:{dir:XP("tx_conseils_aux_mourides_cheikh_ibrahima_fa"),n:3},l:"en"},
+ {t:"Apprendre à lire et écrire l'arabe",pages:{dir:XP("tx_apprendre_a_lire_et_ecrire_l_arabe"),n:21},l:"fr"},
+ {t:"Cheikh Ahmadou Bamba : l'exil",pages:{dir:XP("tx_cheikh_ahmadou_bamba_l_exil"),n:13},l:"fr"},
+ {t:"Diazbul Mourid (Cheikh Ibrahima Fall)",pages:{dir:XP("tx_diazbul_mourid_cheikh_ibrahima_fall"),n:21},l:"fr"},
+ {t:"L'Illumination des cœurs",pages:{dir:XP("tx_l_illumination_des_curs"),n:10},l:"fr"},
+ {t:"Irwaa'un Nadiim (arabe)",pages:{dir:XP("tx_irwaa_un_nadiim_arabe"),n:107}},
+ {t:"Irwaa'un Nadiim (traduction)",pages:{dir:XP("tx_irwaa_un_nadiim_traduction"),n:150},l:"fr"},
+ {t:"Irwaa'un Nadiim · l'Abreuvoir du commensal (2)",pages:{dir:XP("tx_irwaa_un_nadiim_l_abreuvoir_du_commensal_2"),n:93},l:"fr"},
+ {t:"Irwaa'un Nadiim (wolof)",pages:{dir:XP("tx_irwaa_un_nadiim_wolof"),n:71},l:"wo"},
+ {t:"Al-Jawharun Nafiis (Al-Akhdari en vers)",pages:{dir:XP("tx_al_jawharun_nafiis_al_akhdari_en_vers"),n:54},l:"fr"},
+ {t:"Manuel des pratiques islamiques (Khamsa Faraa'id)",pages:{dir:XP("tx_manuel_des_pratiques_islamiques_khamsa_f"),n:40},l:"fr"},
+ {t:"Les xassidas : typologie et usages",pages:{dir:XP("tx_les_xassidas_typologie_et_usages"),n:16},l:"fr"},
+ {t:"Les xassidas : recommandations des Serignes",pages:{dir:XP("tx_les_xassidas_recommandations_des_serigne"),n:6},l:"fr"}];
+const LANGX={fr:"Français",lat:"Lettres latines",wo:"Wolof",en:"Anglais"};
 /* Vers découpés des PDF nets (24/12) : chaque hémistiche est découpé tel quel de la page du PDF, sans aucune retouche du texte ;
    seuls le fond (transparent) et la couleur changent. w = largeur de chaque hémistiche (px), W = largeur de la colonne du PDF. */
 const VERS_PDF={"ahazanil-baaqi":{d:"assets/xassidas_vers/ahazani_baaxi",pdf:"ahazani_baaxi",v:2,W:600,deb:1,fin:0,w:[[537,540],[531,563],[582,591],[544,529],[563,547],[563,565],[574,546],[563,519],[569,554],[553,510],[558,538],[557,527],[555,535],[558,503],[581,565],[546,487],[544,511],[550,518],[556,506],[549,497],[547,534],[555,494],[558,497],[564,520],[562,516]]}};
@@ -5883,16 +5984,23 @@ function pleinEcran(){const P=$("#rpPE");if(!P)return;const on=!P.classList.cont
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("pdf-plein"))majPE(false);});
 addEventListener("hashchange",()=>{if(document.body.classList.contains("pdf-plein")){majPE(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pdf-plein"))majPE(false);});
-/* Coran en API, plein écran (24/12) : seul le texte reste ; en-tête, lecteur, barre du bas masqués, le son continue. On sort par la croix discrète, le retour ou Échap. */
-function coranPlein(on){const b=document.body;if(on===b.classList.contains("coran-plein"))return;b.classList.toggle("coran-plein",on);let x=$("#cpX");
- if(on){const v=document.querySelector("#versets .verset.actif,#juzV .verset.actif");if(!x){x=document.createElement("button");x.id="cpX";x.type="button";x.setAttribute("aria-label","Quitter le plein écran");x.innerHTML=PE_IC[1];x.onclick=()=>coranPlein(false);b.appendChild(x);}
+/* Coran en API, plein écran (24/12) : seul le texte reste, rien autour ; le son continue.
+   Sortie : bouton retour du téléphone, ou une touche sur l'écran fait paraître une petite sortie 3 secondes (cette touche-là ne lance pas de verset). */
+let CP_T=0;
+function cpMontre(){const x=$("#cpX");if(!x)return;x.classList.add("vu");clearTimeout(CP_T);CP_T=setTimeout(()=>x.classList.remove("vu"),3000);}
+function coranPlein(on,parRetour){const b=document.body;if(on===b.classList.contains("coran-plein"))return;b.classList.toggle("coran-plein",on);let x=$("#cpX");
+ if(on){const v=document.querySelector("#versets .verset.actif,#juzV .verset.actif");if(!x){x=document.createElement("button");x.id="cpX";x.type="button";x.setAttribute("aria-label","Quitter le plein écran");x.innerHTML=PE_IC[1];x.onclick=e=>{e.stopPropagation();coranPlein(false);};b.appendChild(x);}
+  try{history.pushState({cp:1},"",location.href);}catch(e){}
   requestAnimationFrame(()=>{if(v)v.scrollIntoView({block:"center"});else scrollTo(0,0);});}
- else if(x)x.remove();
+ else{clearTimeout(CP_T);if(x)x.remove();if(!parRetour&&history.state&&history.state.cp){try{history.back();}catch(e){}}}
  if(typeof lecPos==="function")lecPos();
  if(window.Capacitor)return;const d=document;
  try{if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});}catch(e){}}
+document.addEventListener("click",e=>{if(!document.body.classList.contains("coran-plein"))return;const x=$("#cpX");if(x&&e.target.closest&&e.target.closest("#cpX"))return;
+ if(x&&!x.classList.contains("vu")){e.preventDefault();e.stopPropagation();}cpMontre();},true);
+addEventListener("popstate",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false,true);});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("coran-plein"))coranPlein(false);});
-addEventListener("hashchange",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false);});
+addEventListener("hashchange",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false,true);});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("coran-plein"))coranPlein(false);});
 
 /* Écran toujours allumé pendant la lecture (21/12) : PDF ou texte à lire ouvert = l'écran ne s'éteint pas.
@@ -8966,6 +9074,7 @@ function majRetour(){const b=document.getElementById("btnRetour");if(!b)return;c
 new MutationObserver(majRetour).observe(document.getElementById("app"),{childList:true});
 addEventListener("hashchange",majRetour);
 function fermeDessus(){
+ if(document.body.classList.contains("coran-plein")){coranPlein(false);return true;}
  const z=document.querySelector(".zv .zv-x");if(z){z.click();return true;}
  if(document.querySelector(".livre-ov.ouvert")){fermeLivre();return true;}
  const m=[...document.querySelectorAll(".modale")].pop();
@@ -10335,8 +10444,8 @@ if(/^#genie/.test(location.hash))route();
  Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-firestore.js")]).then(([A,F])=>{const app=A.initializeApp({apiKey:FB_CLE,authDomain:FB_DOM,projectId:"jalibatoul-marahib"},"essai");const db=F.getFirestore(app);
    F.onSnapshot(F.doc(db,"kdirect","ZZZZZ9"),s=>bad("SDK OK · doc "+(s.exists()?"existe":"absent")),e=>bad("SDK chargé · "+e.code));}).catch(e=>bad("SDK KO "+e.message));
  let nb=0;var bad=function(t){const b=document.createElement("div");b.style.cssText="position:fixed;top:"+(4+(nb++%12)*16)+"px;left:4px;z-index:2000;background:#000a;color:#fff;font:11px monospace;padding:3px 6px;border-radius:6px";b.textContent="ESSAI · "+r+" · "+t;document.body.appendChild(b);}
- const Q=new URLSearchParams(location.search);if(Q.has("propre"))bad=()=>{};
- setTimeout(()=>{if(Q.get("lance"))kdDemarrer(Q.get("lance"));if(Q.get("pe"))setTimeout(()=>kdPE(true),1500);if(Q.get("so"))setTimeout(kdSortie,2500);if(Q.get("tour"))kdTourne(+Q.get("tour"));if(Q.get("bar"))kdBarre(true);if(Q.get("tr"))kdTr();if(Q.get("qr"))kdQR();if(Q.get("role"))kdRole(Q.get("role"));if(Q.get("mode"))kdMode(Q.get("mode"));if(Q.get("sel")){KD.sel=Q.get("sel");kdListe();kdBtnE();}},2500);
+ const Q=new URLSearchParams(location.search);if(Q.has("propre"))bad=()=>{};if(Q.has("suiv"))Object.keys(localStorage).filter(k=>k.startsWith("djm-kd-c-")).forEach(k=>localStorage.removeItem(k));
+ setTimeout(()=>{if(Q.get("lance"))kdDemarrer(Q.get("lance"));if(Q.get("jour")&&PDF_NUIT)nuitPdf();if(Q.get("pe"))setTimeout(()=>kdPE(true),1500);if(Q.get("so"))setTimeout(kdSortie,2500);if(Q.get("tour"))kdTourne(+Q.get("tour"));if(Q.get("bar"))kdBarre(true);if(Q.get("tr"))kdTr();if(Q.get("qr"))kdQR();if(Q.get("role"))kdRole(Q.get("role"));if(Q.get("mode"))kdMode(Q.get("mode"));if(Q.get("sel")){KD.sel=Q.get("sel");kdListe();kdBtnE();}},2500);
  route();})();
 </script>
 </body>
