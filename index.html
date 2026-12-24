@@ -6645,7 +6645,7 @@ let WM_MONO=false;try{WM_MONO=localStorage.getItem("djm-wm-mono")==="1";}catch(e
 function monoWM(){WM_MONO=!WM_MONO;try{localStorage.setItem("djm-wm-mono",WM_MONO?"1":"0");}catch(e){}document.querySelectorAll(".wm-lect,.jb-wmp").forEach(e=>e.classList.toggle("mono",WM_MONO));const b=$("#wmMono");if(b)b.setAttribute("aria-pressed",WM_MONO);toast(WM_MONO?"Lecture en une seule couleur":"Lecture en couleurs, comme le livret");}
 function lectureWM(cle){const nom=NOM_WM[cle];WM.cle=cle;WM.S=etapesWM(cle);
  let i=0;try{i=+(localStorage.getItem("djm-wm-f-"+cle)||0);WM.v=localStorage.getItem("djm-wm-vue")==="tr"?"tr":"ar";}catch(e){}WM.i=Math.min(Math.max(0,i||0),WM.S.length-1);
- setTimeout(()=>{document.body.classList.add("verrou");majWM();glisseWM();if(document.fonts)document.fonts.load('46px "AAL Maghribi"',"بسم").catch(()=>{}).then(()=>document.fonts.ready).then(()=>{if($("#wmL"))tailleWM();});},0);
+ setTimeout(()=>{document.body.classList.add("verrou");majWM();if(document.fonts)document.fonts.load('46px "AAL Maghribi"',"بسم").catch(()=>{}).then(()=>document.fonts.ready).then(()=>{if($("#wmL"))tailleWM();});},0);
  const B=Array.from({length:NB_P},(_,i)=>{const [x,y]=posP(i);return `<span class="perle" style="transform:translate(${x}px,${y}px)"></span>`;}).join("");
  return `<div class="wm-lect${WMP[cle]&&WM_MONO?" mono":""}" id="wmL">
   <div class="wm-top"><a class="wm-ib" href="#wird-choix" aria-label="Retour au choix du wird">${ico("gauche",22)}</a><b>${nom} · Ma'houz</b><button class="wm-ib" type="button" aria-label="Aide" onclick="ouvreAide('wird-chapelet')">${AIDE_SVG}</button></div>
@@ -6673,13 +6673,13 @@ function majWM(){const s=WM.S[WM.i];if(!s||!$("#wmL"))return;const ar=WM.v==="ar
  $("#wmSon").style.opacity=W.son==="muet"?.45:1;}
 let dWM=0;
 function egreneWM(){const now=performance.now();if(now-dWM<90)return;dWM=now;const s=WM.S[WM.i];if(!s)return;const id=idWM(s);let v=WMC[id]||0;
- if(v>=s.n){pasWM(1);return;}
+ if(v>=s.n){pasWM(1,true);return;}
  v++;WMC[id]=v;sauveWM();const fin=v>=s.n;sonPerle(fin);try{if(W.vib&&navigator.vibrate)navigator.vibrate(fin?[25,45,25]:10);}catch(e){}
  const P=$("#wmP");if(P){P.classList.add("glisse");P.querySelectorAll(".perle").forEach((e,i)=>{const [x,y]=posP(i+1);e.style.transform=`translate(${x}px,${y}px)`;});
   setTimeout(()=>{P.classList.remove("glisse");P.querySelectorAll(".perle").forEach((e,i)=>{const [x,y]=posP(i);e.style.transform=`translate(${x}px,${y}px)`;});},165);}
  majWM();
- if(fin){if(WM.i<WM.S.length-1)setTimeout(()=>{if(WM.S[WM.i]===s)pasWM(1);},650);else toast(NOM_WM[WM.cle]+" terminé · qu'Allah l'accepte");}}
-function pasWM(d){const j=WM.i+d;if(j<0||j>=WM.S.length){toast(j<0?"Début du wird":"Fin du wird");return;}WM.i=j;try{localStorage.setItem("djm-wm-f-"+WM.cle,String(j));}catch(e){}majWM();}
+ if(fin){if(WM.i<WM.S.length-1)setTimeout(()=>{if(WM.S[WM.i]===s)pasWM(1,true);},650);else toast(NOM_WM[WM.cle]+" terminé · qu'Allah l'accepte");}}
+function pasWM(d,auto){if(d>0&&!auto){const s=WM.S[WM.i];if(s&&(WMC[idWM(s)]||0)<s.n){toast("Égrène d'abord les "+s.n+" répétitions");return;}}const j=WM.i+d;if(j<0||j>=WM.S.length){toast(j<0?"Début du wird":"Fin du wird");return;}WM.i=j;try{localStorage.setItem("djm-wm-f-"+WM.cle,String(j));}catch(e){}majWM();}
 let razA=0;
 function razWM(b){if(b&&Date.now()-razA>3000){razA=Date.now();b.classList.add("arme");toast("Touchez encore ↺ pour tout remettre à zéro");setTimeout(()=>b.classList.remove("arme"),3000);return;}razA=0;if(b)b.classList.remove("arme");WM.S.forEach(s=>delete WMC[idWM(s)]);sauveWM();WM.i=0;try{localStorage.setItem("djm-wm-f-"+WM.cle,"0");}catch(e){}majWM();toast("Compteurs remis à zéro");}
 function sonWMt(){W.son=W.son==="muet"?"bois":"muet";sauveW();majWM();toast(W.son==="muet"?"Chapelet silencieux":"Son du chapelet activé");}
