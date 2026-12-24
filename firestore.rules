@@ -191,7 +191,7 @@ service cloud.firestore {
       match /secret/{x} {
         allow read, write: if a('presences');
       }
-      // Un présent par n° de carte : coché par la commission (droit « presences ») ou par le membre lui-même avec le QR.
+      // Un présent par n° de carte : coché par la commission (droit « presences »), ou par le membre lui-même (QR ou bouton de pointage).
       match /presents/{carte} {
         allow read: if a('presences') || (estMembre() && carte == fiche().carte);
         allow create: if (a('presences')
@@ -201,7 +201,13 @@ service cloud.firestore {
             && request.resource.data.keys().hasOnly(['carte', 'nom', 'le', 'mode', 'code', 'par'])
             && request.resource.data.carte == carte && request.resource.data.mode == 'qr' && request.resource.data.par == request.auth.uid
             && get(/databases/$(database)/documents/seances/$(d)).data.ouvert == true
-            && request.resource.data.code == get(/databases/$(database)/documents/seances/$(d)/secret/code).data.v);
+            && request.resource.data.code == get(/databases/$(database)/documents/seances/$(d)/secret/code).data.v)
+          // Pointage (25/12) : le membre touche « Je suis présent » pendant que le bureau garde le dahira ouvert.
+          || (estMembre() && carte == fiche().carte
+            && request.resource.data.keys().hasOnly(['carte', 'nom', 'le', 'mode', 'par'])
+            && request.resource.data.carte == carte && request.resource.data.mode == 'bouton' && request.resource.data.par == request.auth.uid
+            && texte(request.resource.data.nom, 80) && texte(request.resource.data.le, 40)
+            && get(/databases/$(database)/documents/seances/$(d)).data.ouvert == true);
         allow delete: if a('presences');
       }
     }
