@@ -415,6 +415,18 @@ a.ligne:active{background:var(--verre)}
 .wm-corps{padding:2px 0 14px;line-height:1.7} .wm-corps p{margin:0 0 10px}
 .wm-notes{font-size:.76rem;color:var(--doux);border-top:1px dashed rgba(255,255,255,.15);padding-top:8px;margin-top:6px!important}
 .wm-src{margin-top:16px;font-size:.74rem;color:var(--doux)}
+.wm-savoir.v2{border-top:0;padding-top:0;margin-top:30px;display:flex;flex-direction:column;gap:10px}
+.wm-s2-eb{font:600 .72rem var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin:0 2px 4px}
+.wm-sec2{border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(208,185,135,.16);overflow:hidden;transition:border-color .2s,background .2s}
+.wm-sec2[open]{background:rgba(255,255,255,.055);border-color:rgba(208,185,135,.38)}
+.wm-sec2 summary{display:flex;align-items:center;gap:14px;padding:15px 16px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.wm-sec2 summary::-webkit-details-marker{display:none}
+.wm-s2-n{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(208,185,135,.5);color:var(--or);font:600 .78rem var(--f-ui);font-style:normal;font-variant-numeric:tabular-nums}
+.wm-sec2 summary b{flex:1;min-width:0;font-size:1rem;font-weight:600;line-height:1.35}
+.wm-s2-ch{flex:none;width:9px;height:9px;border-right:1.6px solid var(--or);border-bottom:1.6px solid var(--or);transform:rotate(-45deg);transition:transform .25s;margin-right:4px}
+.wm-sec2[open] .wm-s2-ch{transform:rotate(45deg)}
+.wm-sec2 .wm-corps{padding:0 18px 16px 64px;line-height:1.75;color:rgba(255,255,255,.9);font-size:.95rem}
+@media (max-width:420px){.wm-sec2 .wm-corps{padding-left:18px}}
+.wm-s2-src{margin:14px 4px 0;padding-top:14px;border-top:1px solid rgba(208,185,135,.2);font-size:.72rem;line-height:1.6;color:var(--doux);opacity:.85}.wm-s2-src p{margin:0 0 6px}
 .wm-lect{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;color:#fff;background:#061815 url(assets/wird/fond_lecture.webp) center/cover;padding-top:env(safe-area-inset-top);user-select:none;-webkit-user-select:none}
 .wm-top{display:flex;align-items:center;gap:10px;padding:10px 12px 2px} .wm-top b{flex:1;font-size:1.02rem;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .wm-row{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;padding:2px 14px}
@@ -6686,6 +6698,10 @@ let razA=0;
 function razWM(b){if(b&&Date.now()-razA>3000){razA=Date.now();b.classList.add("arme");toast("Touchez encore ↺ pour tout remettre à zéro");setTimeout(()=>b.classList.remove("arme"),3000);return;}razA=0;if(b)b.classList.remove("arme");WM.S.forEach(s=>delete WMC[idWM(s)]);sauveWM();WM.i=0;try{localStorage.setItem("djm-wm-f-"+WM.cle,"0");}catch(e){}majWM();toast("Compteurs remis à zéro");}
 function sonWMt(){W.son=W.son==="muet"?"bois":"muet";sauveW();majWM();toast(W.son==="muet"?"Chapelet silencieux":"Son du chapelet activé");}
 addEventListener("resize",()=>{if($("#wmL"))tailleWM();});
+/* ESSAI caché : nouveau design « À savoir sur le wird » (cartes numérotées, chevron, sans sous-titres) */
+const savoirWM2=()=>`<div class="wm-savoir v2"><span class="wm-s2-eb">À savoir</span>${WIRD.sections.map((x,i)=>`<details class="wm-sec2"><summary><i class="wm-s2-n">${pad2(i+1)}</i><b>${x.t}</b><span class="wm-s2-ch" aria-hidden="true"></span></summary><div class="wm-corps">${x.h}</div></details>`).join("")}
+ <div class="wm-s2-src"><p>${WIRD.src}</p><p>${KHATIM.src}</p></div></div>`;
+PAGES["essai-wird-savoir"]=()=>`<section class="wm-menu"><div class="wrap">${savoirWM2()}</div></section>`;
 PAGES["wird-khafif"]=()=>lectureWM("khafif");
 PAGES["wird-kamil"]=()=>lectureWM("kamil");
 PAGES["wird-khatim"]=()=>lectureWM("khatim");
