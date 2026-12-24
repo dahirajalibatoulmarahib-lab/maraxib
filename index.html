@@ -7700,7 +7700,7 @@ const ligneP=(ic,t,sub,attr,val="")=>`<${attr.startsWith("href")?"a":"button typ
 function tailleDonnees(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("djm-"))n+=(k.length+(localStorage.getItem(k)||"").length)*2;}}catch(e){}return n;}
 const koFr=n=>n<1024?n+" o":(n/1024).toLocaleString("fr-FR",{maximumFractionDigits:n<102400?1:0})+" Ko";
 /* Menus et boutons en wolof : seuls les libellés courts listés dans TR_WO changent (texte exact) ; le reste du contenu reste tel quel. */
-const TR_WO={"Accueil": "Kër gi", "Médias": "Dégg ak xool", "Rechercher": "Seet", "Ma présence": "Sama teewaay", "Mes cotisations": "Sama natt", "Événements": "Xew-xew yi", "Annonces": "Yégle yi", "Documents du Dahira": "Kayiti Dahira bi", "Mon parcours": "Sama yoon", "Heures de prière": "Waxtu julli yi", "Répétition": "Baamtu", "Écouter": "Déglu", "Lire": "Jàng", "Partager": "Séddoo", "Se déconnecter": "Génn", "Les grands jours": "Bés yu mag yi", "Paramètres": "Defar yi"};
+const TR_WO={"Événements": "Xew-xew yi", "Annonces": "Yégle yi", "Heures de prière": "Waxtu julli yi", "Les grands jours": "Bés yu mag yi", "Rechercher": "Seet", "Écouter": "Déglu", "Lire": "Jàng", "Partager": "Séddoo", "Documents du Dahira": "Kayiti Dahira bi"};
 let LG_M="fr";try{LG_M=localStorage.getItem("djm-langue-menus")==="wo"?"wo":"fr";}catch(e){}
 const TR_SEL=".nav-bas span,.tete-page h1,.tete-page .eyebrow,.plus-h,.reg-t,.lp .mid>b,.bu-tu>span,.btn,.chip,.mxc-id small,.eyebrow,.cg-g h2";
 function trWo(rac){if(LG_M!=="wo")return;(rac||document).querySelectorAll(TR_SEL).forEach(e=>{
