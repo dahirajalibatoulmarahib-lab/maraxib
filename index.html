@@ -427,7 +427,9 @@ a.ligne:active{background:var(--verre)}
 .wm-cpt{display:flex;align-items:center;justify-content:center;gap:24px;padding-top:2px}
 .wm-fl{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--or);font-size:1.35rem;cursor:pointer}
 .wm-n{display:flex;align-items:baseline;font-variant-numeric:tabular-nums} .wm-n b{font-size:4rem;line-height:1;font-weight:800;text-shadow:0 4px 16px rgba(0,0,0,.6)} .wm-n i{font-style:normal;font-size:1.8rem;font-weight:800;color:var(--or)}
-.wm-chap{position:relative;height:118px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wm-chap{position:relative;height:118px;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wm-doigt{position:absolute;left:50%;top:14px;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border-radius:50%;border:2px solid #D0B987;background:radial-gradient(circle,rgba(208,185,135,.22),rgba(208,185,135,.06) 70%);box-shadow:0 0 0 5px rgba(208,185,135,.12);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.wm-doigt:active{transform:scale(.9)}
 .wm-chap .kz-fil{top:14px} .wm-chap .perles{top:14px}
 
 .wm-tabs{display:flex;justify-content:center;gap:8px;padding:8px 14px 2px}
@@ -6653,8 +6655,8 @@ function lectureWM(cle){const nom=NOM_WM[cle];WM.cle=cle;WM.S=etapesWM(cle);
   <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button>${WMP[cle]?`<button class="wm-ib wm-mono" type="button" id="wmMono" aria-pressed="${WM_MONO}" onclick="monoWM()" aria-label="Lire en une seule couleur"><i></i></button>`:""}</div>
   <div class="wm-zone wm-zf" id="wmZone"><div class="wm-f" id="wmF"><small class="wm-lb" id="wmLb"></small><p class="wm-tx" id="wmTx"></p></div></div>
   <div class="wm-cpt"><button class="wm-fl" type="button" onclick="pasWM(-1)" aria-label="Formule précédente">«</button><span class="wm-n"><b id="wmN">00</b><i id="wmT">/1</i></span><button class="wm-fl" type="button" onclick="pasWM(1)" aria-label="Formule suivante">»</button><button class="wm-raz" type="button" onclick="razWM(this)" aria-label="Tout remettre à zéro">${ico("reset",18)}</button></div>
-  <div class="wm-chap" role="button" tabindex="0" aria-label="Égrener le chapelet" onclick="egreneWM()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();egreneWM();}">
-   <svg class="kz-fil" viewBox="0 0 1400 200"><path d="${filPath()}" fill="none" stroke="#BDA061" stroke-width="2" opacity=".85"/></svg><div class="perles" id="wmP">${B}</div></div>
+  <div class="wm-chap">
+   <svg class="kz-fil" viewBox="0 0 1400 200"><path d="${filPath()}" fill="none" stroke="#BDA061" stroke-width="2" opacity=".85"/></svg><div class="perles" id="wmP">${B}</div><button class="wm-doigt" type="button" aria-label="Égrener une perle du chapelet" onpointerdown="event.preventDefault();egreneWM()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();egreneWM();}"></button></div>
   </div>`;}
 function vueWM(v){WM.v=v;try{localStorage.setItem("djm-wm-vue",v);}catch(e){}majWM();}
 function glisseWM(){const z=$("#wmZone");if(!z)return;let x0=null,y0=0;
