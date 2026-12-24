@@ -4011,8 +4011,8 @@ PAGES["ziar-itineraire"]=()=>{const I=ITIN;
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
  </div>${pied()}`;};
-function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=9" poster="assets/ziar/itineraire_bus.jpg?v=8" controls playsinline style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
- `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4?v=9','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
+function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=10" poster="assets/ziar/itineraire_bus.jpg?v=8" controls playsinline style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
+ `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4?v=10','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
 function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
  return `<div class="zc"><a class="zc-l" href="#ziar"><span class="zc-j"><b>${j>0?"J-"+j:"J"}</b></span><span class="zc-m"><b>Grande Ziar 2026</b><small id="zcReb">${j>0?"Départ · "+ZIAR.departTxt:"C'est aujourd'hui"}</small></span></a>
   <a class="zc-it" href="#ziar-itineraire" aria-label="Itinéraire de la Grande Ziar">${ico("lieu",15)}<span>Itinéraire</span></a></div>`;}
