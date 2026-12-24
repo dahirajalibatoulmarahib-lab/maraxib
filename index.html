@@ -2967,9 +2967,9 @@ const ICONS = {
   sortie:'<path d="M14 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/>'
 };
 const ico=(k,s=22)=>`<svg data-i="${k}" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||""}</svg>`;
-Object.assign(ICONS,{tablette:ICONS.livre,magal:ICONS.minaret,organisation:ICONS.grille,secretariat:ICONS.livre,communication:ICONS.direct});
+Object.assign(ICONS,{carte:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.1"/><path d="M5.6 16c.6-1.3 1.7-2 2.9-2s2.3.7 2.9 2"/><path d="M14.5 10h4.2M14.5 13.2h3"/>',tablette:ICONS.livre,magal:ICONS.minaret,organisation:ICONS.grille,secretariat:ICONS.livre,communication:ICONS.direct});
 /* Icônes dessinées (assets/pictos) : remplacent l'icône au trait dans les pastilles .pic et les tuiles */
-const PICTO_DIR="assets/pictos-m/";const pmI=(k,c="",st="")=>`<i class="pp pm ${c}" style="--m:url(${PICTO_DIR}${k}.svg)${st?";"+st:""}" aria-hidden="true"></i>`;const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda","boussole","cadenas","casque","chapelet","cloche","coeur","communication","compte","coran","dahira","dl","etoile","horloge","kurel","lettre","lieu","livre","loupe","lune","magal","mains","medias","micro","minaret","monnaie","nouveau","organisation","play","reglages","repetition","reveil","secretariat","son","stats","tablette","tel","userplus","wirdm","xassidas","doc","partage","doigt","info","globe","palette","sortie","stock","niveau","chemin","presence","sondage","cotisation"]);
+const PICTO_DIR="assets/pictos-m/";const pmI=(k,c="",st="")=>`<i class="pp pm ${c}" style="--m:url(${PICTO_DIR}${k}.svg)${st?";"+st:""}" aria-hidden="true"></i>`;const PICTOS=new Set(["plume","bayefall","khalifes","lecon","agenda","boussole","cadenas","casque","chapelet","cloche","coeur","communication","compte","coran","dahira","dl","etoile","horloge","kurel","lettre","lieu","livre","loupe","lune","magal","mains","medias","micro","minaret","monnaie","nouveau","organisation","play","reglages","repetition","reveil","secretariat","son","stats","tablette","tel","userplus","wirdm","xassidas","doc","partage","doigt","info","globe","palette","sortie","stock","niveau","chemin","presence","sondage","cotisation","carte"]);
 let _pp=0;const posePictos=()=>{_pp=0;document.querySelectorAll(".pic>svg[data-i],.tuile>.ic>svg[data-i],.tj-badge>.ic>svg[data-i]").forEach(v=>{const k=v.dataset.i;if(!PICTOS.has(k))return;const im=document.createElement("i");im.className="pp pm";im.style.setProperty("--m",`url(${PICTO_DIR}${k}.svg)`);im.setAttribute("aria-hidden","true");v.parentNode.classList.add("a-pp");v.replaceWith(im);});};
 new MutationObserver(()=>{if(!_pp){_pp=1;requestAnimationFrame(posePictos);}}).observe(document.documentElement,{childList:true,subtree:true});
 const ETOILE='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.2 4.3 5.3-.8-.8 5.3L23 12l-4.3 3.2.8 5.3-5.3-.8L12 23l-3.2-4.3-5.3.8.8-5.3L1 12l4.3-3.2-.8-5.3 5.3.8z" fill="currentColor"/></svg>';
@@ -6531,6 +6531,7 @@ function vuePres(){if(!PRS.ok){if(!PRS.en)chargePres();return `<p class="muted c
  ${PRS.s.length?`<div class="chips bu-dates">${PRS.s.slice(0,12).map(x=>`<button type="button" class="chip" aria-pressed="${x.id===PRS.sel}" onclick="PRS.sel='${x.id}';dessineBureau()">${fmtJ(x.date)}</button>`).join("")}</div>`:""}
  ${cur?`<div class="card stack" style="gap:10px"><div class="bu-pres-t"><div><span class="eyebrow">${esc(cur.titre||"Dahira")}</span><b>${fmtJ(cur.date)}</b></div><div class="bu-pres-n"><b>${P.length}</b><small>/ ${M.length}</small></div></div>
   <div class="bu-bv"><i style="width:${M.length?Math.round(P.length/M.length*100):0}%"></i></div>
+  ${cur.id===auj?`<button class="bu-add" type="button" onclick="scannerQR()">${ico("carte",18)} Scanner les cartes</button>`:""}
   <div class="row" style="gap:8px">${cur.ouvert?`<button class="btn btn-or btn-p" type="button" style="flex:1" onclick="voirQR('${cur.id}')">${ico("grille",16)} QR d'entrée</button><button class="btn btn-ligne btn-p" type="button" onclick="ouvreSeance('${cur.id}',false)">Fermer</button>`:`<button class="btn btn-ligne btn-p" type="button" style="flex:1" onclick="ouvreSeance('${cur.id}',true)">Rouvrir le QR</button>`}</div>
   <div class="champ"><input type="search" placeholder="Rechercher" value="${esc(PRS.q)}" oninput="PRS.q=this.value;clearTimeout(window._pq);window._pq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
   <div class="bu-drl" style="border:0;padding:0">${L.map(m=>{const z=P.find(y=>y.id===m.carte);return `<label class="bu-drc">${avatar(m)}<span class="mid">${esc(m.nom)}${z&&z.mode==="qr"?` <small class="bu-ok">QR</small>`:""}</span><input type="checkbox"${z?" checked":""} onchange="cocherPres('${cur.id}','${m.carte}',this)"><i class="bu-sw" aria-hidden="true"></i></label>`;}).join("")}</div></div>`
@@ -6574,7 +6575,7 @@ async function chargeMaPres(){const z=$("#mpZ");if(!z)return;try{await tokFb();
  catch(e){z.innerHTML=`<p class="note centre" style="color:#F6B4A0">${msgFs(e.message)}</p>`;}}
 /* Scanner de QR dans l'application : BarcodeDetector quand il existe, sinon jsQR (iPhone). Présence au dahira et Kourel en direct. */
 let JSQR=null;const chargeJsQR=()=>JSQR||(JSQR=new Promise((ok,ko)=>{const s=document.createElement("script");s.src="assets/js/jsqr.js";s.onload=()=>ok(window.jsQR);s.onerror=ko;document.head.appendChild(s);}));
-const QR_LIENS=/#(presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+|kourel-[A-Z0-9]{6})$/;
+const QR_LIENS=/#(presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+|kourel-[A-Z0-9]{6}|carte-[A-Z0-9-]{3,24})$/;
 const scCode=u=>{u=String(u||"").trim();const m=u.match(QR_LIENS);return /^[A-Z0-9]{6}$/.test(u)?"kourel-"+u:m?m[1]:"";};
 /* Lecture d'un QR sur une photo (repli quand l'appareil photo en direct est refusé, par exemple sur iPhone) */
 async function scPhoto(f,v){if(!f)return;const c=v&&v.querySelector(".sc-c");if(c)c.insertAdjacentHTML("beforeend",`<small class="sc-att">Lecture…</small>`);
@@ -8432,6 +8433,56 @@ function hxInit(){clearInterval(HXT);const L=[...document.querySelectorAll("#app
  L.forEach(c=>pose(c,0));
  HXT=setInterval(()=>{if(!L[0].isConnected){clearInterval(HXT);if(io)io.disconnect();return;}if(document.hidden)return;
   L.forEach(c=>{if(!vu.has(c))return;const n=c.querySelectorAll(".hx-s").length,i=(+c.dataset.i+1)%n;pose(c,i);});},4200);}
+/* Ma carte : carte de membre numérique. Le QR porte le n° de carte (#carte-N), comme la carte imprimée.
+   La commission (droit « presences ») le scanne à l'entrée : le membre est marqué présent au dahira du jour (mode « bureau »). */
+const carteLien=c=>SITE_URL+"#carte-"+encodeURIComponent(c);
+async function qrCarte(c,cell=6){const qr=await chargeQR(),q=qr(0,"M");q.addData(carteLien(c));q.make();return q.createSvgTag({cellSize:cell,margin:0,scalable:true});}
+function carteMembre(){const c=COMPTE.c||"",k=nomsKurel(COMPTE.k),f=COMPTE.r&&COMPTE.r!=="membre"&&ROLES[COMPTE.r]?ROLES[COMPTE.r]:"";
+ return `<div class="mxc"><div class="mxc-h"><img src="assets/logo_dahira.png" alt="" width="40" height="40"><span><b>Dahira Jalibatoul Marahib</b><small>Touba Pikine</small></span></div>
+  <div class="mxc-m">${photoSure(COMPTE.ph)?`<img class="mxc-ph" src="${esc(COMPTE.ph)}" alt="">`:`<span class="mxc-ph mxc-ini">${esc(initialesC())}</span>`}<span class="mxc-id"><small>Carte de membre</small><b>${esc(COMPTE.n||"Membre du Dahira")}</b><em>${esc(c)}</em>${k||f?`<i>${esc([k,f].filter(Boolean).join(" · "))}</i>`:""}</span></div>
+  <button class="mxc-qr" type="button" onclick="carteQRGrand()" aria-label="Agrandir le QR"><span id="mxcQ"></span></button></div>`;}
+PAGES["ma-carte"]=()=>{if(!COMPTE)return PAGES.compte();if(!COMPTE.c)return `${entete("t-dim","Mon compte","Ma carte","","","#compte")}<div class="wrap" style="max-width:460px"><p class="muted centre">Aucun n° de carte sur ce compte.</p></div>${pied()}`;
+ setTimeout(async()=>{const z=$("#mxcQ");if(!z)return;try{z.innerHTML=await qrCarte(COMPTE.c);}catch(e){z.innerHTML=`<small class="mxc-hl">Connexion nécessaire une première fois</small>`;}},0);
+ return `${entete("t-dim","Mon compte","Ma carte","","","#compte")}<div class="wrap stack" style="max-width:460px;gap:14px">${carteMembre()}
+  <button class="btn btn-or" type="button" onclick="carteQRGrand()">${ico("grille",18)} Agrandir le QR</button>
+  <p class="muted centre mxc-n">À montrer à l'entrée du dahira et de la Ziar.</p></div>${pied()}`;};
+async function carteQRGrand(){if(!COMPTE||!COMPTE.c)return;let svg="";try{svg=await qrCarte(COMPTE.c,8);}catch(e){return toast("Connexion nécessaire une première fois");}
+ const v=document.createElement("div");v.className="qr-ecran";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
+ v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="qr-c"><span class="eyebrow">Carte de membre</span><b>${esc(COMPTE.n||"")}</b><div class="qr-svg">${svg}</div><small>${esc(COMPTE.c)}</small></div>`;
+ document.body.appendChild(v);document.body.classList.add("verrou");v.querySelector(".zv-x").onclick=()=>{v.remove();document.body.classList.remove("verrou");};}
+/* Carte scannée : la commission marque la présence ; les autres voient seulement le n° de carte */
+function pageCarteLue(c){c=decodeURIComponent(c);const t=`${entete("t-dim","Dahira","Carte de membre","")}<div class="wrap" style="max-width:460px"><div class="card stack centre pres-z" id="crtZ" style="gap:12px">`;
+ if(!COMPTE||!dr("presences"))return `${t}<span class="pic">${ico("carte",24)}</span><b>${esc(c)}</b><small class="muted">Carte de membre du Dahira</small></div></div>${pied()}`;
+ setTimeout(()=>carteLue(c),0);return `${t}<p class="muted">Lecture…</p></div></div>${pied()}`;}
+async function carteLue(c){const z=$("#crtZ");if(!z)return;
+ try{await tokFb();const d=isoJ();const [reg,se,dej]=await Promise.all([BU.reg.length?BU.reg:fsList("registre").catch(()=>[]),fsGet(`/seances/${d}`).catch(()=>null),fsGet(`/seances/${d}/presents/${encodeURIComponent(c)}`).catch(()=>null)]);
+  if(reg.length&&!BU.reg.length)BU.reg=reg;const m=reg.find(x=>x.carte===c);
+  const tete=`${avatar(m||{nom:"?"},"crt-av")}<b>${esc(m?m.nom:"Carte inconnue")}</b><small class="muted">${esc(c)}${m&&m.kurel?" · "+esc(nomsKurel(m.kurel)):""}</small>`;
+  const suite=`<button class="btn btn-ligne btn-p" type="button" onclick="scannerQR()">${ico("carte",16)} Carte suivante</button>`;
+  if(!m){z.innerHTML=`${tete}<p class="muted" style="margin:0">Ce n° n'est pas dans le registre.</p>${suite}`;return;}
+  if(dej){z.innerHTML=`${tete}<p class="crt-ok">${ico("check",18)} Déjà présent · ${fmtJ(d)}</p>${suite}`;return;}
+  if(!se){z.innerHTML=`${tete}<p class="muted" style="margin:0">Le dahira du jour n'est pas encore ouvert.</p><button class="btn btn-or btn-p" type="button" onclick="carteOuvre('${esc(c)}')">${ico("agenda",16)} Ouvrir le dahira du jour</button>`;return;}
+  z.innerHTML=`${tete}<button class="btn btn-or" type="button" onclick="cartePresent('${esc(c)}',this)">${ico("check",18)} Présent · ${fmtJ(d)}</button>${suite}`;}
+ catch(e){z.innerHTML=`<p class="note">${esc(msgFs(e.message))}</p>`;}}
+async function carteOuvre(c){const d=isoJ();try{await tokFb();await fsSet(`/seances/${d}`,{date:d,titre:"Dahira",ouvert:true,par:COMPTE.uid,le:new Date().toISOString()});await fsSet(`/seances/${d}/secret/code`,{v:codeAleat()});PRS.ok=0;carteLue(c);}catch(e){toast(msgFs(e.message));}}
+async function cartePresent(c,b){const d=isoJ(),m=(BU.reg||[]).find(x=>x.carte===c);b.disabled=true;
+ try{await tokFb();const o={carte:c,nom:m?m.nom:"",le:new Date().toISOString(),mode:"bureau",par:COMPTE.uid};await fsSet(`/seances/${d}/presents/${encodeURIComponent(c)}`,o);
+  if(PRS.p[d]&&!PRS.p[d].some(z=>z.id===c))PRS.p[d].push({id:c,...o});try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}
+  b.outerHTML=`<p class="crt-ok">${ico("check",18)} Présent · ${fmtJ(d)}</p>`;}
+ catch(e){b.disabled=false;toast(msgFs(e.message));}}
+document.head.insertAdjacentHTML("beforeend",`<style id="mxc-css">
+.mxc{position:relative;border-radius:22px;padding:18px 18px 16px;background:linear-gradient(155deg,#14493F,#0C2E2A 55%,#08201D);border:1px solid rgba(199,172,115,.42);box-shadow:0 18px 40px rgba(0,0,0,.28);display:grid;grid-template-columns:1fr auto;grid-template-areas:"h h" "m q";gap:16px 14px;overflow:hidden}
+.mxc-h{grid-area:h;display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(199,172,115,.25)}.mxc-h img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain}
+.mxc-h b{display:block;font-size:.98rem;letter-spacing:.02em;color:var(--or)}.mxc-h small{display:block;font-size:.78rem;color:var(--doux)}
+.mxc-m{grid-area:m;display:flex;flex-direction:column;gap:10px;min-width:0}.mxc-ph{width:58px;height:58px;border-radius:16px;object-fit:cover;border:1px solid rgba(199,172,115,.5)}
+.mxc-ini{display:grid;place-items:center;background:rgba(199,172,115,.14);color:var(--or);font-weight:700;font-size:1.2rem}
+.mxc-id{display:flex;flex-direction:column;gap:2px;min-width:0}.mxc-id small{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);opacity:.8}
+.mxc-id b{font-size:1.08rem;line-height:1.25}.mxc-id em{font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--or);font-size:.88rem}.mxc-id i{font-style:normal;font-size:.78rem;color:var(--doux)}
+.mxc-qr{grid-area:q;align-self:end;width:122px;height:122px;padding:9px;border-radius:16px;background:#fff;border:0;cursor:pointer;display:grid;place-items:center}.mxc-qr span{display:block;width:100%}.mxc-qr svg{display:block;width:100%;height:auto}
+.mxc-hl{color:#0C2E2A;font-size:.7rem;line-height:1.3}.mxc-n{margin:0;font-size:.88rem}
+.crt-av{width:72px;height:72px;font-size:1.4rem}p.crt-ok{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border-radius:999px;background:rgba(178,208,198,.14);border:1px solid rgba(178,208,198,.35);color:#B2D0C6;font-weight:600;box-shadow:none}
+@media (max-width:360px){.mxc-qr{width:104px;height:104px}}
+</style>`);
 function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
@@ -8453,6 +8504,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^rep-(kurel-1|kurel-2|x|moi)-\d+$/.test(h)){const m=h.match(/^rep-(kurel-1|kurel-2|x|moi)-(\d+)$/);html=pageRep(m[1],+m[2]);page=m[1]==="x"?"les-xassidas":m[1]==="moi"?"accueil":"dahira";}
   else if(/^presence-\d{4}-\d{2}-\d{2}-[a-z0-9]+$/.test(h)){html=pagePresence(h);page="dahira";}
   else if(/^kourel-[A-Z0-9]{6}$/.test(h)){html=pageKD(h.slice(7));page="dahira";}
+  else if(/^carte-[A-Z0-9-]{3,24}$/.test(h)){html=pageCarteLue(h.slice(6));page="dahira";}
   else if(h==="laylatoul-qadr"){html=PAGES["laylatoul-qadr"]();page="dahira";}
   else if(/^nafila-jour-[0-6]$/.test(h)){html=pageNafSem(+h.split("-")[2]);page="les-xassidas";}
   else if(/^nafila-\d+$/.test(h)){html=pageNafila(+h.split("-")[1]);page="les-xassidas";}
@@ -8592,7 +8644,7 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
  <div class="wrap stack" style="max-width:560px;gap:16px">
   <div class="mc-carte"><label class="mc-phl" title="Changer ma photo">${photoSure(COMPTE.ph)?`<img class="mc-ini mc-ph" src="${esc(COMPTE.ph)}" alt="Ma photo">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span class="mc-cam">${ico("image",14)}</span><input type="file" accept="image/*" hidden onchange="maPhoto(this)"></label><span><b>${esc(COMPTE.n||"Membre du Dahira")}</b><small>${COMPTE.c?esc(COMPTE.c)+" · ":""}${esc(telAff(COMPTE.tel))}</small></span></div>
   ${COMPTE.perso?"":`<p class="note">Vous vous connectez encore avec le numéro de votre carte. Choisissez un code personnel, plus facile à retenir.</p>`}
-  <h2 class="plus-h">Mon espace</h2><div class="fine plus-g">${ligneP("niveau","Mon niveau",NV.d?"Mon programme · "+NV_NIV[NV.dep??nvDepart()]:"Répondre au questionnaire",'href="#niveau"')}${ligneP("chemin","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("presence","Ma présence","Mes dahiras",'href="#ma-presence"')}${(()=>{const c=moisListe()[0],ok=AD[c.c];return ligneP("monnaie","Adiya mensuel",ok?`✓ ${c.t} envoyé`:`${c.t} : à envoyer`,'href="#adiya"');})()}${ligneP("cotisation","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${(setTimeout(compteAnnonces,0),ligneP("cloche","Annonces",ANN_N?ANN_N+" nouvelle"+(ANN_N>1?"s":""):"Messages du bureau",'href="#annonces"',ANN_N?`<b class="bu-n">${ANN_N}</b>`:""))}${ligneP("agenda","Événements","Confirmer ma venue",'href="#evenements"')}${ligneP("sondage","Sondages","Donner mon avis",'href="#sondages"')}${ligneP("doc","Documents du Dahira","Comptes rendus et documents",'href="#documents"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}</div>
+  <h2 class="plus-h">Mon espace</h2><div class="fine plus-g">${COMPTE.c?(setTimeout(()=>chargeQR().catch(()=>{}),400),ligneP("carte","Ma carte","QR · "+esc(COMPTE.c),'href="#ma-carte"')):""}${ligneP("niveau","Mon niveau",NV.d?"Mon programme · "+NV_NIV[NV.dep??nvDepart()]:"Répondre au questionnaire",'href="#niveau"')}${ligneP("chemin","Mon parcours","Prières · leçons · xassidas",'href="#parcours"')}${ligneP("presence","Ma présence","Mes dahiras",'href="#ma-presence"')}${(()=>{const c=moisListe()[0],ok=AD[c.c];return ligneP("monnaie","Adiya mensuel",ok?`✓ ${c.t} envoyé`:`${c.t} : à envoyer`,'href="#adiya"');})()}${ligneP("cotisation","Mes cotisations","Versé, reste et reçus",'href="#mes-cotisations"')}${ligneP("coran","Coran de la semaine","Mon juz",'href="#coran-semaine"')}${(setTimeout(compteAnnonces,0),ligneP("cloche","Annonces",ANN_N?ANN_N+" nouvelle"+(ANN_N>1?"s":""):"Messages du bureau",'href="#annonces"',ANN_N?`<b class="bu-n">${ANN_N}</b>`:""))}${ligneP("agenda","Événements","Confirmer ma venue",'href="#evenements"')}${ligneP("sondage","Sondages","Donner mon avis",'href="#sondages"')}${ligneP("doc","Documents du Dahira","Comptes rendus et documents",'href="#documents"')}${estBureau()?ligneP("cadenas","Espace bureau",ROLES[COMPTE.r],'href="#bureau"'):""}</div>
   <h2 class="plus-h">Réglages</h2><div class="fine">${ligneP("reglages","Paramètres","Texte · affichage",'href="#parametres"')}${ligneP("cadenas",COMPTE.perso?"Changer mon code":"Choisir mon code personnel","Le code qui vous sert à vous connecter",'onclick="ecranCode(true)"')}${window.PublicKeyCredential?(bioActif()?ligneP("doigt","Empreinte / Face ID","Activée · toucher pour désactiver",'onclick="desactiverBio()"'):ligneP("doigt","Empreinte / Face ID","Ouvrir sans retaper le code",'onclick="activerBio()"')):""}${ligneP("sortie","Se déconnecter","Sur ce téléphone",'onclick="deconnexion()"')}</div>
  </div>${pied()}`
  :`<div class="wrap" style="max-width:460px;padding-top:22px;padding-bottom:10px"><div class="cx-carte"><div class="cx-v">${heroCx()}${corpsConnexion(false)}</div></div></div>${pied()}`;
