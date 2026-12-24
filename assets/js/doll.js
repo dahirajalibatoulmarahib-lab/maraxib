@@ -8,7 +8,9 @@ let SEL=[],FQ="",NOUVEAU="";
 const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(DL));}catch(e){toast("Ce téléphone n'a plus de place");}};
 const cleX=p=>p.pdf||(p.pages&&p.pages.dir)||p.t;
 const tous=()=>xasPdfTri();
-const parCle=k=>tous().find(p=>cleX(p)===k);
+/* 25/12 : les PDF du site sont passés sur R2 ; les recueils gardés avec l'ancienne adresse les retrouvent */
+const neuve=k=>typeof k==="string"&&k.startsWith("assets/xassidas_pdf/")?XP(k.slice(20)):k;
+const parCle=k=>{k=neuve(k);return tous().find(p=>cleX(p)===k);};
 const pagesDe=p=>{const d=(p.pages&&p.pages.d)||1;return p.pages&&p.pages.n?Array.from({length:p.pages.n},(_,k)=>p.pages.dir+"/p"+String(k+d).padStart(2,"0")+".webp"):[];};
 const couvDe=p=>p&&p.pages&&p.pages.n?pagesDe(p)[0]:"";
 const xasDe=d=>d.x.map(parCle).filter(Boolean);

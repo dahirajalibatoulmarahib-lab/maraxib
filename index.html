@@ -4793,7 +4793,7 @@ function choixCoran(){const p=posMushaf(MU_EDS.mushaf),pw=posMushaf(MU_EDS.musha
 /* Xassidas : même choix de lecture ; les recueils PDF s'ajouteront ici (une carte par PDF, avec sa couverture) */
 let lecXas="";
 const LECT_XAS=[{id:"texte",t:"Les xassidas en texte",s:"Arabe, transcription et traduction, avec l'audio",b:"Texte",c:"assets/kaggu/xassidas.jpg",p:"50% 75%"},
- {id:"pdf",t:"Les xassidas en PDF",s:"Page par page, avec le son quand il existe",b:"PDF",c:"assets/xassidas_pdf/jalibatoul_marahib/p01.webp",p:"50% 18%"}];
+ {id:"pdf",t:"Les xassidas en PDF",s:"Page par page, avec le son quand il existe",b:"PDF",c:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/xaspdf/jalibatoul_marahib/p01.webp",p:"50% 18%"}];
 let fXasP="";
 const xasPdfTri=()=>[...XAS_PDF].sort((a,b)=>a.t.localeCompare(b.t,"fr"));
 function listeXasPdf(){const q=norm(fXasP),L=xasPdfTri().map((p,i)=>({...p,i})).filter(p=>!q||norm(p.t).includes(q)),G={};
@@ -5182,87 +5182,87 @@ let fXas="";
 const XP=k=>"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/xaspdf/"+k;
 /* Xassidas en PDF : { t: nom, pdf: fichier } — classés par ordre alphabétique à l'affichage */
 const XAS_PDF=[
- {t:"Ahlu Badr",pages:{dir:"assets/xassidas_pdf/ahlu_badr",n:1},pdf:"assets/xassidas_pdf/ahlu_badr.pdf"},
- {t:"Ahmadu Muhniyan",pages:{dir:"assets/xassidas_pdf/ahmadu_muhniyan",n:8},pdf:"assets/xassidas_pdf/ahmadu_muhniyan.pdf"},
- {t:"Ajabani Rabbus Sama",pages:{dir:"assets/xassidas_pdf/ajabani_rabbus_sama",n:7},pdf:"assets/xassidas_pdf/ajabani_rabbus_sama.pdf",xas:"ajabani-rabbus-sama"},
- {t:"Al-Haqqu Min Rabbikum",pages:{dir:"assets/xassidas_pdf/al_haqqu_min_rabbikum",n:6},pdf:"assets/xassidas_pdf/al_haqqu_min_rabbikum.pdf"},
- {t:"Al-Muhaymin",pages:{dir:"assets/xassidas_pdf/al_muhaymin",n:1},pdf:"assets/xassidas_pdf/al_muhaymin.pdf"},
- {t:"Alhamdoulillahi Rabbil Alamine",pages:{dir:"assets/xassidas_pdf/alhamdoulillahi_rabbil_alamine",n:2},pdf:"assets/xassidas_pdf/alhamdoulillahi_rabbil_alamine.pdf"},
- {t:"Allahou",pages:{dir:"assets/xassidas_pdf/allahou",n:1},pdf:"assets/xassidas_pdf/allahou.pdf"},
- {t:"Asiru",pages:{dir:"assets/xassidas_pdf/asiru",n:12},pdf:"assets/xassidas_pdf/asiru.pdf",xas:"asiru"},
- {t:"Barakatul Lezii",pages:{dir:"assets/xassidas_pdf/barakatul_lezii",n:5},pdf:"assets/xassidas_pdf/barakatul_lezii.pdf",xas:"barakatu"},
- {t:"Jalibatoul Marahib",pages:{dir:"assets/xassidas_pdf/jalibatoul_marahib",n:96},pdf:"assets/xassidas_pdf/jalibatoul_marahib.pdf",son:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/kurel-son/kurel-2/jalibatoul_marahib.mp3",xas:"jalibatul-maraghibi"},
- {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi",n:12},pdf:"assets/xassidas_pdf/sindidi.pdf",xas:"sindidi"},
- {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi_2",n:12},pdf:"assets/xassidas_pdf/sindidi_2.pdf",xas:"sindidi"},
- {t:"Bismil Ilaahil Lazi",pages:{dir:"assets/xassidas_pdf/bismil_ilaahil_lazi",n:2},pdf:"assets/xassidas_pdf/bismil_ilaahil_lazi.pdf",xas:"bismil-ilaahil-lazi"},
- {t:"Jazbul Qulub",pages:{dir:"assets/xassidas_pdf/jazbul_qulub",n:39},pdf:"assets/xassidas_pdf/jazbul_qulub.pdf",xas:"jazbu"},
- {t:"Madahtu Nabiyal",pages:{dir:"assets/xassidas_pdf/madahtu_nabiyal",n:4},pdf:"assets/xassidas_pdf/madahtu_nabiyal.pdf",xas:"madahtu-nabiyyal-muntaqa"},
- {t:"Mafatihul Bishri",pages:{dir:"assets/xassidas_pdf/mafatihul_bishri",n:95},pdf:"assets/xassidas_pdf/mafatihul_bishri.pdf",xas:"mafatihul-bishri"},
- {t:"Mafatihul Jinan",pages:{dir:"assets/xassidas_pdf/mafatihul_jinan",n:26},pdf:"assets/xassidas_pdf/mafatihul_jinan.pdf",xas:"mafatihul-jinan"},
- {t:"Matlabul Fawzayni",pages:{dir:"assets/xassidas_pdf/matlabul_fawzayni",n:21},pdf:"assets/xassidas_pdf/matlabul_fawzayni.pdf",xas:"matlabul-fawzayni"},
- {t:"Mawahibu Nafih",pages:{dir:"assets/xassidas_pdf/mawahibu_nafih",n:31},pdf:"assets/xassidas_pdf/mawahibu_nafih.pdf"},
- {t:"Muqaddamatul Amdah",pages:{dir:"assets/xassidas_pdf/muqaddamatul_amdah",n:40},pdf:"assets/xassidas_pdf/muqaddamatul_amdah.pdf",xas:"muqadamatul-amdah"},
- {t:"Allahu Rahmanu",pages:{dir:"assets/xassidas_pdf/allahu_rahmanu_2",n:1},pdf:"assets/xassidas_pdf/allahu_rahmanu_2.pdf"},
- {t:"Anta Rabbi",pages:{dir:"assets/xassidas_pdf/anta_rabbii",n:6},pdf:"assets/xassidas_pdf/anta_rabbii.pdf",xas:"anta-rabbi"},
- {t:"Anabtou Ilal Baaqii",pages:{dir:"assets/xassidas_pdf/anabtou_ilal_baaqii",n:6},pdf:"assets/xassidas_pdf/anabtou_ilal_baaqii.pdf"},
- {t:"Astaghfirul Laaha Bihii",pages:{dir:"assets/xassidas_pdf/astaghfirul_laaha_bihii",n:4},pdf:"assets/xassidas_pdf/astaghfirul_laaha_bihii.pdf",xas:"astaghfirulaha-bihi"},
- {t:"Ashkurul Laaha",pages:{dir:"assets/xassidas_pdf/ashkurul_laaha",n:4},pdf:"assets/xassidas_pdf/ashkurul_laaha.pdf",xas:"ashkuru-laaha"},
- {t:"As-haabul Jannati",pages:{dir:"assets/xassidas_pdf/as_haabul_jannati",n:22},pdf:"assets/xassidas_pdf/as_haabul_jannati.pdf"},
- {t:"Alaa Inani Ousni · Alaa Inani Arju",pages:{dir:"assets/xassidas_pdf/alaa_inani",n:15},pdf:"assets/xassidas_pdf/alaa_inani.pdf",xas:"alaa-inani"},
- {t:"Adjabani Khayrouba",pages:{dir:"assets/xassidas_pdf/adjabani_khayrouba",n:3},pdf:"assets/xassidas_pdf/adjabani_khayrouba.pdf",xas:"ajabani-khayru-baaqin"},
- {t:"Ahyaytu Mawlidinabi",pages:{dir:"assets/xassidas_pdf/ahyaytu_mawlidinabi",n:2},pdf:"assets/xassidas_pdf/ahyaytu_mawlidinabi.pdf",xas:"ahyaytu-mawlidan"},
- {t:"Ahonzoubilahi Min Maily",pages:{dir:"assets/xassidas_pdf/ahonzoubilahi_min_maily",n:6},pdf:"assets/xassidas_pdf/ahonzoubilahi_min_maily.pdf",xas:"ahuzu-bil-laahi-min-mayli"},
- {t:"Ahazani Baaxi",pages:{dir:"assets/xassidas_pdf/ahazani_baaxi",n:2},pdf:"assets/xassidas_pdf/ahazani_baaxi.pdf",xas:"ahazanil-baaqi"},
- {t:"Alif Laam Miim Zaalikal Kitaabu",pages:{dir:"assets/xassidas_pdf/alif_laam_miim",n:1},pdf:"assets/xassidas_pdf/alif_laam_miim.pdf"},
- {t:"Bismil Ilaahi Ikfini",pages:{dir:"assets/xassidas_pdf/bismil_ilaahi_ikfini",n:21},pdf:"assets/xassidas_pdf/bismil_ilaahi_ikfini.pdf",xas:"bismil-laahi-ikfini"},
- {t:"Bismil Ilaahi Ikfini",pages:{dir:"assets/xassidas_pdf/bismil_ilaahi_ikfini_2",n:19},pdf:"assets/xassidas_pdf/bismil_ilaahi_ikfini_2.pdf",xas:"bismil-laahi-ikfini"},
- {t:"Fazal Lazina",pages:{dir:"assets/xassidas_pdf/fazal_lazina",n:4},pdf:"assets/xassidas_pdf/fazal_lazina.pdf",xas:"fazal-lazina"},
- {t:"Fazat Qilami",pages:{dir:"assets/xassidas_pdf/fazat_qilami",n:3},pdf:"assets/xassidas_pdf/fazat_qilami.pdf",xas:"fazat-qilami"},
- {t:"Jawartu",pages:{dir:"assets/xassidas_pdf/jawartu",n:13},pdf:"assets/xassidas_pdf/jawartu.pdf",xas:"jawartu"},
- {t:"Tawbatun Nasuuh",pages:{dir:"assets/xassidas_pdf/tawbatun_nasuuh",n:6},pdf:"assets/xassidas_pdf/tawbatun_nasuuh.pdf",xas:"tawbatun-nasuuh"},
- {t:"Wa Wassaynal Insaana",pages:{dir:"assets/xassidas_pdf/wa_wassaynal",n:4},pdf:"assets/xassidas_pdf/wa_wassaynal.pdf",xas:"wawassaynal"},
- {t:"Fathul Fattah",pages:{dir:"assets/xassidas_pdf/fathul_fattah",n:41},pdf:"assets/xassidas_pdf/fathul_fattah.pdf"},
- {t:"Innani Huztu",pages:{dir:"assets/xassidas_pdf/innani_huztu",n:14},pdf:"assets/xassidas_pdf/innani_huztu.pdf"},
- {t:"Wajaba Hamdu Rabbiyal Azimi",pages:{dir:"assets/xassidas_pdf/wajaba_hamdu",n:4},pdf:"assets/xassidas_pdf/wajaba_hamdu.pdf"},
- {t:"Bismilaahir Rahmaanir Rahiimi",pages:{dir:"assets/xassidas_pdf/bismilaahir_rahmaanir_rahiimi",n:2},pdf:"assets/xassidas_pdf/bismilaahir_rahmaanir_rahiimi.pdf"},
- {t:"Ayassa Minallahu",pages:{dir:"assets/xassidas_pdf/ayassa_minallahu",n:6},pdf:"assets/xassidas_pdf/ayassa_minallahu.pdf"},
- {t:"Man Yutihir Rasula",pages:{dir:"assets/xassidas_pdf/man_yutihir_rasula",n:16},pdf:"assets/xassidas_pdf/man_yutihir_rasula.pdf"},
- {t:"Matlabul Fawzayni",pages:{dir:"assets/xassidas_pdf/matlabul_fawzayni_2",n:20},pdf:"assets/xassidas_pdf/matlabul_fawzayni_2.pdf",xas:"matlabul-fawzayni"},
- {t:"Astaghfirul Laaha Bihii",pages:{dir:"assets/xassidas_pdf/astaghfirul_laaha_bihii_2",n:3},pdf:"assets/xassidas_pdf/astaghfirul_laaha_bihii_2.pdf",xas:"astaghfirulaha-bihi"},
- {t:"Sindidi",pages:{dir:"assets/xassidas_pdf/sindidi_3",n:9},pdf:"assets/xassidas_pdf/sindidi_3.pdf",xas:"sindidi"},
- {t:"Huqqal Bukaa",pages:{dir:"assets/xassidas_pdf/huqqal_bukaa",n:16},pdf:"assets/xassidas_pdf/huqqal_bukaa.pdf",xas:"huqqal-bukaa"},
- {t:"Hammat Sulaymaa",pages:{dir:"assets/xassidas_pdf/hammat_sulaymaa",n:25},pdf:"assets/xassidas_pdf/hammat_sulaymaa.pdf",xas:"hammat-sulaymaa"},
- {t:"Hijaabud Daarayni",pages:{dir:"assets/xassidas_pdf/hijaabud_daarayni",n:7},pdf:"assets/xassidas_pdf/hijaabud_daarayni.pdf"},
- {t:"Hamdi Wa Shukri",pages:{dir:"assets/xassidas_pdf/hamdi_wa_shukri",n:1},pdf:"assets/xassidas_pdf/hamdi_wa_shukri.pdf",xas:"hamdi-wa-shukri"},
- {t:"Halaman · Sullamul Wusuul",pages:{dir:"assets/xassidas_pdf/sullamul_wusuul",n:7},pdf:"assets/xassidas_pdf/sullamul_wusuul.pdf",xas:"halaman"},
- {t:"Hajat Qasaidi",pages:{dir:"assets/xassidas_pdf/hajat_qasaidi",n:3},pdf:"assets/xassidas_pdf/hajat_qasaidi.pdf",xas:"hajat-qasa-idi"},
- {t:"Farij Bijahil Mustafa",pages:{dir:"assets/xassidas_pdf/farij_bijahil_mustafa",n:2},pdf:"assets/xassidas_pdf/farij_bijahil_mustafa.pdf"},
- {t:"Bayahtu Xayral Waraa",pages:{dir:"assets/xassidas_pdf/bayahtu_xayral_waraa",n:1},pdf:"assets/xassidas_pdf/bayahtu_xayral_waraa.pdf"},
- {t:"Ataaba",pages:{dir:"assets/xassidas_pdf/ataaba",n:27},pdf:"assets/xassidas_pdf/ataaba.pdf",xas:"ataaba"},
- {t:"Ashkurul Laaha",pages:{dir:"assets/xassidas_pdf/ashkurul_laaha_2",n:2},pdf:"assets/xassidas_pdf/ashkurul_laaha_2.pdf",xas:"ashkuru-laaha"},
- {t:"Tuhfatul Mutadarihina",pages:{dir:"assets/xassidas_pdf/tuhfatul_mutadarihina",n:14},pdf:"assets/xassidas_pdf/tuhfatul_mutadarihina.pdf",xas:"tuhfatu-mutadarihin"},
- {t:"Tuhfatul Mutadarihina",pages:{dir:"assets/xassidas_pdf/tuhfatul_mutadarihina_2",n:6},pdf:"assets/xassidas_pdf/tuhfatul_mutadarihina_2.pdf",xas:"tuhfatu-mutadarihin"},
- {t:"Tuhfatul Mutadarihina",pages:{dir:"assets/xassidas_pdf/tuhfatul_mutadarihina_3",n:11},pdf:"assets/xassidas_pdf/tuhfatul_mutadarihina_3.pdf",xas:"tuhfatu-mutadarihin"},
- {t:"Matlabush Shifa'i",pages:{dir:"assets/xassidas_pdf/matlabush_shifai",n:12},pdf:"assets/xassidas_pdf/matlabush_shifai.pdf",xas:"matlabushiffa"},
- {t:"Matlabush Shifa'i",pages:{dir:"assets/xassidas_pdf/matlabush_shifai_2",n:5},pdf:"assets/xassidas_pdf/matlabush_shifai_2.pdf",xas:"matlabushiffa"},
- {t:"Matlabush Shifa'i",pages:{dir:"assets/xassidas_pdf/matlabush_shifai_3",n:13},pdf:"assets/xassidas_pdf/matlabush_shifai_3.pdf",xas:"matlabushiffa"},
- {t:"Wajjahtu Madhi",pages:{dir:"assets/xassidas_pdf/wajjahtu_madhi",n:4},pdf:"assets/xassidas_pdf/wajjahtu_madhi.pdf"},
- {t:"Wajjahtu Rabbi bil Asmaa'il Husnaa",pages:{dir:"assets/xassidas_pdf/wajjahtu_rabbi_bil_asmaa",n:5},pdf:"assets/xassidas_pdf/wajjahtu_rabbi_bil_asmaa.pdf"},
- {t:"Wajjahtu lil Haadi",pages:{dir:"assets/xassidas_pdf/wajjahtu_lil_haadi",n:4},pdf:"assets/xassidas_pdf/wajjahtu_lil_haadi.pdf"},
- {t:"Wajjahtu Hamdan",pages:{dir:"assets/xassidas_pdf/wajjahtu_hamdan",n:5},pdf:"assets/xassidas_pdf/wajjahtu_hamdan.pdf",xas:"wajjahtu-hamdan"},
- {t:"Wajjahtu Abkara Amdahi",pages:{dir:"assets/xassidas_pdf/wajjahtu_abkara_amdahi",n:4},pdf:"assets/xassidas_pdf/wajjahtu_abkara_amdahi.pdf"},
- {t:"Wajjahtu Wajhiya · Wajjahtu Kulliya",pages:{dir:"assets/xassidas_pdf/wajjahtu_wajhiya_kulliya",n:13},pdf:"assets/xassidas_pdf/wajjahtu_wajhiya_kulliya.pdf",xas:"wajjahtu-wajhiya"},
- {t:"Wa Qul Ja'al Haqqu",pages:{dir:"assets/xassidas_pdf/wa_qul_jaal_haqqu",n:9},pdf:"assets/xassidas_pdf/wa_qul_jaal_haqqu.pdf"},
- {t:"Wajaba Hamdu Lillahi wa Salaatu",pages:{dir:"assets/xassidas_pdf/wajaba_hamdu_lillahi",n:5},pdf:"assets/xassidas_pdf/wajaba_hamdu_lillahi.pdf"},
- {t:"Halal Muntaqa",pages:{dir:"assets/xassidas_pdf/halal_muntaqa",n:6},pdf:"assets/xassidas_pdf/halal_muntaqa.pdf",xas:"halal-muntaqa"},
- {t:"Hadaa'iqul Fadaa'il",pages:{dir:"assets/xassidas_pdf/hadaaiqul_fadaail",n:32},pdf:"assets/xassidas_pdf/hadaaiqul_fadaail.pdf"},
- {t:"Hasbunallaha Hamdan",pages:{dir:"assets/xassidas_pdf/hasbunallaha_hamdan",n:5},pdf:"assets/xassidas_pdf/hasbunallaha_hamdan.pdf"},
- {t:"Ilaa Ghayrinaa",pages:{dir:"assets/xassidas_pdf/ilaa_ghayrinaa",n:6},pdf:"assets/xassidas_pdf/ilaa_ghayrinaa.pdf",xas:"ilaa-ghayrinaa"},
- {t:"Wajaba Hamdul Khaaliq",pages:{dir:"assets/xassidas_pdf/wajaba_hamdul_khaaliq",n:11},pdf:"assets/xassidas_pdf/wajaba_hamdul_khaaliq.pdf"},
- {t:"Ihdi Jamihana",pages:{dir:"assets/xassidas_pdf/ihdi_jamihana",n:7},pdf:"assets/xassidas_pdf/ihdi_jamihana.pdf",xas:"ihdi-jamihana"},
- {t:"Al-Asmaaul Husnaa",pages:{dir:"assets/xassidas_pdf/al_asmaaul_husnaa_2",n:13},pdf:"assets/xassidas_pdf/al_asmaaul_husnaa_2.pdf",xas:"asma-ul-husna"},
- {t:"Achiinou Mouhdiamatane",pages:{dir:"assets/xassidas_pdf/achiinou_mouhdiamatane_2",n:8},pdf:"assets/xassidas_pdf/achiinou_mouhdiamatane_2.pdf",xas:"ashinu"},
- {t:"Alaa Inani Ousni · Alaa Inani Arju",pages:{dir:"assets/xassidas_pdf/alaa_inani_2",n:15},pdf:"assets/xassidas_pdf/alaa_inani_2.pdf",xas:"alaa-inani"},
+ {t:"Ahlu Badr",pages:{dir:XP("ahlu_badr"),n:1},pdf:XP("ahlu_badr.pdf")},
+ {t:"Ahmadu Muhniyan",pages:{dir:XP("ahmadu_muhniyan"),n:8},pdf:XP("ahmadu_muhniyan.pdf")},
+ {t:"Ajabani Rabbus Sama",pages:{dir:XP("ajabani_rabbus_sama"),n:7},pdf:XP("ajabani_rabbus_sama.pdf"),xas:"ajabani-rabbus-sama"},
+ {t:"Al-Haqqu Min Rabbikum",pages:{dir:XP("al_haqqu_min_rabbikum"),n:6},pdf:XP("al_haqqu_min_rabbikum.pdf")},
+ {t:"Al-Muhaymin",pages:{dir:XP("al_muhaymin"),n:1},pdf:XP("al_muhaymin.pdf")},
+ {t:"Alhamdoulillahi Rabbil Alamine",pages:{dir:XP("alhamdoulillahi_rabbil_alamine"),n:2},pdf:XP("alhamdoulillahi_rabbil_alamine.pdf")},
+ {t:"Allahou",pages:{dir:XP("allahou"),n:1},pdf:XP("allahou.pdf")},
+ {t:"Asiru",pages:{dir:XP("asiru"),n:12},pdf:XP("asiru.pdf"),xas:"asiru"},
+ {t:"Barakatul Lezii",pages:{dir:XP("barakatul_lezii"),n:5},pdf:XP("barakatul_lezii.pdf"),xas:"barakatu"},
+ {t:"Jalibatoul Marahib",pages:{dir:XP("jalibatoul_marahib"),n:96},pdf:XP("jalibatoul_marahib.pdf"),son:"https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/kurel-son/kurel-2/jalibatoul_marahib.mp3",xas:"jalibatul-maraghibi"},
+ {t:"Sindidi",pages:{dir:XP("sindidi"),n:12},pdf:XP("sindidi.pdf"),xas:"sindidi"},
+ {t:"Sindidi",pages:{dir:XP("sindidi_2"),n:12},pdf:XP("sindidi_2.pdf"),xas:"sindidi"},
+ {t:"Bismil Ilaahil Lazi",pages:{dir:XP("bismil_ilaahil_lazi"),n:2},pdf:XP("bismil_ilaahil_lazi.pdf"),xas:"bismil-ilaahil-lazi"},
+ {t:"Jazbul Qulub",pages:{dir:XP("jazbul_qulub"),n:39},pdf:XP("jazbul_qulub.pdf"),xas:"jazbu"},
+ {t:"Madahtu Nabiyal",pages:{dir:XP("madahtu_nabiyal"),n:4},pdf:XP("madahtu_nabiyal.pdf"),xas:"madahtu-nabiyyal-muntaqa"},
+ {t:"Mafatihul Bishri",pages:{dir:XP("mafatihul_bishri"),n:95},pdf:XP("mafatihul_bishri.pdf"),xas:"mafatihul-bishri"},
+ {t:"Mafatihul Jinan",pages:{dir:XP("mafatihul_jinan"),n:26},pdf:XP("mafatihul_jinan.pdf"),xas:"mafatihul-jinan"},
+ {t:"Matlabul Fawzayni",pages:{dir:XP("matlabul_fawzayni"),n:21},pdf:XP("matlabul_fawzayni.pdf"),xas:"matlabul-fawzayni"},
+ {t:"Mawahibu Nafih",pages:{dir:XP("mawahibu_nafih"),n:31},pdf:XP("mawahibu_nafih.pdf")},
+ {t:"Muqaddamatul Amdah",pages:{dir:XP("muqaddamatul_amdah"),n:40},pdf:XP("muqaddamatul_amdah.pdf"),xas:"muqadamatul-amdah"},
+ {t:"Allahu Rahmanu",pages:{dir:XP("allahu_rahmanu_2"),n:1},pdf:XP("allahu_rahmanu_2.pdf")},
+ {t:"Anta Rabbi",pages:{dir:XP("anta_rabbii"),n:6},pdf:XP("anta_rabbii.pdf"),xas:"anta-rabbi"},
+ {t:"Anabtou Ilal Baaqii",pages:{dir:XP("anabtou_ilal_baaqii"),n:6},pdf:XP("anabtou_ilal_baaqii.pdf")},
+ {t:"Astaghfirul Laaha Bihii",pages:{dir:XP("astaghfirul_laaha_bihii"),n:4},pdf:XP("astaghfirul_laaha_bihii.pdf"),xas:"astaghfirulaha-bihi"},
+ {t:"Ashkurul Laaha",pages:{dir:XP("ashkurul_laaha"),n:4},pdf:XP("ashkurul_laaha.pdf"),xas:"ashkuru-laaha"},
+ {t:"As-haabul Jannati",pages:{dir:XP("as_haabul_jannati"),n:22},pdf:XP("as_haabul_jannati.pdf")},
+ {t:"Alaa Inani Ousni · Alaa Inani Arju",pages:{dir:XP("alaa_inani"),n:15},pdf:XP("alaa_inani.pdf"),xas:"alaa-inani"},
+ {t:"Adjabani Khayrouba",pages:{dir:XP("adjabani_khayrouba"),n:3},pdf:XP("adjabani_khayrouba.pdf"),xas:"ajabani-khayru-baaqin"},
+ {t:"Ahyaytu Mawlidinabi",pages:{dir:XP("ahyaytu_mawlidinabi"),n:2},pdf:XP("ahyaytu_mawlidinabi.pdf"),xas:"ahyaytu-mawlidan"},
+ {t:"Ahonzoubilahi Min Maily",pages:{dir:XP("ahonzoubilahi_min_maily"),n:6},pdf:XP("ahonzoubilahi_min_maily.pdf"),xas:"ahuzu-bil-laahi-min-mayli"},
+ {t:"Ahazani Baaxi",pages:{dir:XP("ahazani_baaxi"),n:2},pdf:XP("ahazani_baaxi.pdf"),xas:"ahazanil-baaqi"},
+ {t:"Alif Laam Miim Zaalikal Kitaabu",pages:{dir:XP("alif_laam_miim"),n:1},pdf:XP("alif_laam_miim.pdf")},
+ {t:"Bismil Ilaahi Ikfini",pages:{dir:XP("bismil_ilaahi_ikfini"),n:21},pdf:XP("bismil_ilaahi_ikfini.pdf"),xas:"bismil-laahi-ikfini"},
+ {t:"Bismil Ilaahi Ikfini",pages:{dir:XP("bismil_ilaahi_ikfini_2"),n:19},pdf:XP("bismil_ilaahi_ikfini_2.pdf"),xas:"bismil-laahi-ikfini"},
+ {t:"Fazal Lazina",pages:{dir:XP("fazal_lazina"),n:4},pdf:XP("fazal_lazina.pdf"),xas:"fazal-lazina"},
+ {t:"Fazat Qilami",pages:{dir:XP("fazat_qilami"),n:3},pdf:XP("fazat_qilami.pdf"),xas:"fazat-qilami"},
+ {t:"Jawartu",pages:{dir:XP("jawartu"),n:13},pdf:XP("jawartu.pdf"),xas:"jawartu"},
+ {t:"Tawbatun Nasuuh",pages:{dir:XP("tawbatun_nasuuh"),n:6},pdf:XP("tawbatun_nasuuh.pdf"),xas:"tawbatun-nasuuh"},
+ {t:"Wa Wassaynal Insaana",pages:{dir:XP("wa_wassaynal"),n:4},pdf:XP("wa_wassaynal.pdf"),xas:"wawassaynal"},
+ {t:"Fathul Fattah",pages:{dir:XP("fathul_fattah"),n:41},pdf:XP("fathul_fattah.pdf")},
+ {t:"Innani Huztu",pages:{dir:XP("innani_huztu"),n:14},pdf:XP("innani_huztu.pdf")},
+ {t:"Wajaba Hamdu Rabbiyal Azimi",pages:{dir:XP("wajaba_hamdu"),n:4},pdf:XP("wajaba_hamdu.pdf")},
+ {t:"Bismilaahir Rahmaanir Rahiimi",pages:{dir:XP("bismilaahir_rahmaanir_rahiimi"),n:2},pdf:XP("bismilaahir_rahmaanir_rahiimi.pdf")},
+ {t:"Ayassa Minallahu",pages:{dir:XP("ayassa_minallahu"),n:6},pdf:XP("ayassa_minallahu.pdf")},
+ {t:"Man Yutihir Rasula",pages:{dir:XP("man_yutihir_rasula"),n:16},pdf:XP("man_yutihir_rasula.pdf")},
+ {t:"Matlabul Fawzayni",pages:{dir:XP("matlabul_fawzayni_2"),n:20},pdf:XP("matlabul_fawzayni_2.pdf"),xas:"matlabul-fawzayni"},
+ {t:"Astaghfirul Laaha Bihii",pages:{dir:XP("astaghfirul_laaha_bihii_2"),n:3},pdf:XP("astaghfirul_laaha_bihii_2.pdf"),xas:"astaghfirulaha-bihi"},
+ {t:"Sindidi",pages:{dir:XP("sindidi_3"),n:9},pdf:XP("sindidi_3.pdf"),xas:"sindidi"},
+ {t:"Huqqal Bukaa",pages:{dir:XP("huqqal_bukaa"),n:16},pdf:XP("huqqal_bukaa.pdf"),xas:"huqqal-bukaa"},
+ {t:"Hammat Sulaymaa",pages:{dir:XP("hammat_sulaymaa"),n:25},pdf:XP("hammat_sulaymaa.pdf"),xas:"hammat-sulaymaa"},
+ {t:"Hijaabud Daarayni",pages:{dir:XP("hijaabud_daarayni"),n:7},pdf:XP("hijaabud_daarayni.pdf")},
+ {t:"Hamdi Wa Shukri",pages:{dir:XP("hamdi_wa_shukri"),n:1},pdf:XP("hamdi_wa_shukri.pdf"),xas:"hamdi-wa-shukri"},
+ {t:"Halaman · Sullamul Wusuul",pages:{dir:XP("sullamul_wusuul"),n:7},pdf:XP("sullamul_wusuul.pdf"),xas:"halaman"},
+ {t:"Hajat Qasaidi",pages:{dir:XP("hajat_qasaidi"),n:3},pdf:XP("hajat_qasaidi.pdf"),xas:"hajat-qasa-idi"},
+ {t:"Farij Bijahil Mustafa",pages:{dir:XP("farij_bijahil_mustafa"),n:2},pdf:XP("farij_bijahil_mustafa.pdf")},
+ {t:"Bayahtu Xayral Waraa",pages:{dir:XP("bayahtu_xayral_waraa"),n:1},pdf:XP("bayahtu_xayral_waraa.pdf")},
+ {t:"Ataaba",pages:{dir:XP("ataaba"),n:27},pdf:XP("ataaba.pdf"),xas:"ataaba"},
+ {t:"Ashkurul Laaha",pages:{dir:XP("ashkurul_laaha_2"),n:2},pdf:XP("ashkurul_laaha_2.pdf"),xas:"ashkuru-laaha"},
+ {t:"Tuhfatul Mutadarihina",pages:{dir:XP("tuhfatul_mutadarihina"),n:14},pdf:XP("tuhfatul_mutadarihina.pdf"),xas:"tuhfatu-mutadarihin"},
+ {t:"Tuhfatul Mutadarihina",pages:{dir:XP("tuhfatul_mutadarihina_2"),n:6},pdf:XP("tuhfatul_mutadarihina_2.pdf"),xas:"tuhfatu-mutadarihin"},
+ {t:"Tuhfatul Mutadarihina",pages:{dir:XP("tuhfatul_mutadarihina_3"),n:11},pdf:XP("tuhfatul_mutadarihina_3.pdf"),xas:"tuhfatu-mutadarihin"},
+ {t:"Matlabush Shifa'i",pages:{dir:XP("matlabush_shifai"),n:12},pdf:XP("matlabush_shifai.pdf"),xas:"matlabushiffa"},
+ {t:"Matlabush Shifa'i",pages:{dir:XP("matlabush_shifai_2"),n:5},pdf:XP("matlabush_shifai_2.pdf"),xas:"matlabushiffa"},
+ {t:"Matlabush Shifa'i",pages:{dir:XP("matlabush_shifai_3"),n:13},pdf:XP("matlabush_shifai_3.pdf"),xas:"matlabushiffa"},
+ {t:"Wajjahtu Madhi",pages:{dir:XP("wajjahtu_madhi"),n:4},pdf:XP("wajjahtu_madhi.pdf")},
+ {t:"Wajjahtu Rabbi bil Asmaa'il Husnaa",pages:{dir:XP("wajjahtu_rabbi_bil_asmaa"),n:5},pdf:XP("wajjahtu_rabbi_bil_asmaa.pdf")},
+ {t:"Wajjahtu lil Haadi",pages:{dir:XP("wajjahtu_lil_haadi"),n:4},pdf:XP("wajjahtu_lil_haadi.pdf")},
+ {t:"Wajjahtu Hamdan",pages:{dir:XP("wajjahtu_hamdan"),n:5},pdf:XP("wajjahtu_hamdan.pdf"),xas:"wajjahtu-hamdan"},
+ {t:"Wajjahtu Abkara Amdahi",pages:{dir:XP("wajjahtu_abkara_amdahi"),n:4},pdf:XP("wajjahtu_abkara_amdahi.pdf")},
+ {t:"Wajjahtu Wajhiya · Wajjahtu Kulliya",pages:{dir:XP("wajjahtu_wajhiya_kulliya"),n:13},pdf:XP("wajjahtu_wajhiya_kulliya.pdf"),xas:"wajjahtu-wajhiya"},
+ {t:"Wa Qul Ja'al Haqqu",pages:{dir:XP("wa_qul_jaal_haqqu"),n:9},pdf:XP("wa_qul_jaal_haqqu.pdf")},
+ {t:"Wajaba Hamdu Lillahi wa Salaatu",pages:{dir:XP("wajaba_hamdu_lillahi"),n:5},pdf:XP("wajaba_hamdu_lillahi.pdf")},
+ {t:"Halal Muntaqa",pages:{dir:XP("halal_muntaqa"),n:6},pdf:XP("halal_muntaqa.pdf"),xas:"halal-muntaqa"},
+ {t:"Hadaa'iqul Fadaa'il",pages:{dir:XP("hadaaiqul_fadaail"),n:32},pdf:XP("hadaaiqul_fadaail.pdf")},
+ {t:"Hasbunallaha Hamdan",pages:{dir:XP("hasbunallaha_hamdan"),n:5},pdf:XP("hasbunallaha_hamdan.pdf")},
+ {t:"Ilaa Ghayrinaa",pages:{dir:XP("ilaa_ghayrinaa"),n:6},pdf:XP("ilaa_ghayrinaa.pdf"),xas:"ilaa-ghayrinaa"},
+ {t:"Wajaba Hamdul Khaaliq",pages:{dir:XP("wajaba_hamdul_khaaliq"),n:11},pdf:XP("wajaba_hamdul_khaaliq.pdf")},
+ {t:"Ihdi Jamihana",pages:{dir:XP("ihdi_jamihana"),n:7},pdf:XP("ihdi_jamihana.pdf"),xas:"ihdi-jamihana"},
+ {t:"Al-Asmaaul Husnaa",pages:{dir:XP("al_asmaaul_husnaa_2"),n:13},pdf:XP("al_asmaaul_husnaa_2.pdf"),xas:"asma-ul-husna"},
+ {t:"Achiinou Mouhdiamatane",pages:{dir:XP("achiinou_mouhdiamatane_2"),n:8},pdf:XP("achiinou_mouhdiamatane_2.pdf"),xas:"ashinu"},
+ {t:"Alaa Inani Ousni · Alaa Inani Arju",pages:{dir:XP("alaa_inani_2"),n:15},pdf:XP("alaa_inani_2.pdf"),xas:"alaa-inani"},
  /* Chaîne Telegram « Yaatal Al Quran Karim ak Khassida yi » (24/12/2026) : pages sur R2 */
  {t:"Wa Kaana Haqqan",pages:{dir:XP("tg_wa_kaana_haqqan"),n:33},xas:"wa-kaana-haqqan"},
  {t:"Mafatihul Bishri",pages:{dir:XP("tg_mafatihul_bishri"),n:38},xas:"mafatihul-bishri"},
@@ -6595,7 +6595,7 @@ PAGES.dahira=()=>`<div class="mono">
 ${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira","","userplus")}</div>`}
  <div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div>
  <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
- <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}</div>${dernierResume()}</div>
+ <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}<button class="btn btn-ligne btn-p" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner ma présence</button></div>${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","#grands-jours")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}<div class="stack" style="gap:8px;margin-top:12px">${porte("#kourel","","repetition","Répétition en direct","Lancer · Rejoindre par QR")}${porte("#kourel-prestation","","micro","Prestation en direct","Ouverte à tous")}</div><a class="lj-barre" href="#coran-semaine" style="--lc:#0F3A32;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t,"",G.pic)).join("")}</div></div>
@@ -7284,7 +7284,7 @@ let QRLIB=null;const chargeQR=()=>QRLIB||(QRLIB=new Promise((ok,ko)=>{const s=do
 async function voirQR(d){try{await tokFb();const [c,qr]=await Promise.all([fsGet(`/seances/${d}/secret/code`),chargeQR()]);if(!c)return;
   const q=qr(0,"M");q.addData(SITE_URL+"#presence-"+d+"-"+c.v);q.make();
   const v=document.createElement("div");v.className="qr-ecran";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
-  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="qr-c"><span class="eyebrow">Dahira · ${fmtJ(d)}</span><b>Scannez pour être présent</b><div class="qr-svg">${q.createSvgTag({cellSize:8,margin:2,scalable:true})}</div><small>Appareil photo du téléphone</small></div>`;
+  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="qr-c"><span class="eyebrow">Dahira · ${fmtJ(d)}</span><b>Scannez pour être présent</b><div class="qr-svg">${q.createSvgTag({cellSize:8,margin:2,scalable:true})}</div><small>Dans MaraXib : Dahira › Scanner ma présence</small></div>`;
   document.body.appendChild(v);document.body.classList.add("verrou");v.querySelector(".zv-x").onclick=()=>{v.remove();document.body.classList.remove("verrou");};}catch(e){toast(msgFs(e.message));}}
 /* Le membre scanne le QR : sa présence est enregistrée avec son n° de carte */
 async function marquePresence(d,code){const z=$("#presZ");if(!z)return;
@@ -7320,10 +7320,11 @@ async function scPhoto(f,v){if(!f)return;const c=v&&v.querySelector(".sc-c");if(
  if(code){try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}if(v)v.remove();location.hash=code;}else toast(u?"Ce QR n'est pas un QR MaraXib":"QR introuvable sur la photo, réessaie de plus près");}
 const scBoutonPhoto=dis=>`<label class="sc-ph${dis?" sc-ph2":""}">${ico("image",18)}<span>${dis?"Ou prends le QR en photo":"Photo du QR"}</span><input type="file" accept="image/*" capture="environment" hidden onchange="scPhoto(this.files[0],this.closest('.qr-ecran'));this.value=''"></label>`;
 /* Appareil photo : on explique d'abord, puis le téléphone demande l'autorisation au toucher du bouton (iPhone, Android, appli) */
-const scAppareil=()=>{const u=navigator.userAgent;return window.Capacitor?"app":/iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"autre";};
+const scAppareil=()=>{const u=navigator.userAgent;return window.Capacitor?"app":/FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|TikTok|Line\//.test(u)?"integre":/iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"autre";};
 const scGuide=()=>({ios:"Sur iPhone : Réglages › Apps › Safari › Appareil photo › Autoriser, puis ferme et rouvre MaraXib.",
  android:"Sur Android : touche le cadenas (ou ⋮ › Infos) à côté de l'adresse › Autorisations › Appareil photo › Autoriser.",
  app:"Dans l'appli Android, l'appareil photo arrive avec la prochaine mise à jour. En attendant, prends le QR en photo.",
+ integre:"Ce lien est ouvert dans Facebook, Instagram ou TikTok, qui bloquent souvent l'appareil photo. Touche ⋮ › Ouvrir dans Chrome (ou Safari), ou prends le QR en photo.",
  autre:"Autorise l'appareil photo pour maraxibdigital.com dans les réglages du navigateur."})[scAppareil()];
 async function scannerQR(){const v=document.createElement("div");v.className="qr-ecran sc-ecran";v.style.zIndex=1000;v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");
  v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="sc-c"></div>`;document.body.appendChild(v);
@@ -7334,14 +7335,14 @@ async function scannerQR(){const v=document.createElement("div");v.className="qr
 function scAutorise(v,refus){const c=v.querySelector(".sc-c");if(!c)return;
  c.innerHTML=`<span class="sc-cam">${ico("image",30)}</span><b>${refus?"Appareil photo bloqué":"Autorise l'appareil photo"}</b>
   <small>${refus?"Le téléphone a refusé l'appareil photo pour MaraXib.":"MaraXib l'utilise seulement pour lire le QR. Ton téléphone va te demander ton accord."}</small>
-  <button class="sc-ph" type="button">${ico("check",18)}<span>${refus?"Réessayer":"Autoriser l'appareil photo"}</span></button>
-  ${scBoutonPhoto(true)}${refus?`<small class="sc-aide">${scGuide()}</small>`:""}`;
+  ${refus&&scAppareil()==="app"?scBoutonPhoto():""}<button class="sc-ph${refus&&scAppareil()==="app"?" sc-ph2":""}" type="button">${ico("check",18)}<span>${refus?"Réessayer":"Autoriser l'appareil photo"}</span></button>
+  ${refus&&scAppareil()==="app"?"":scBoutonPhoto(true)}${refus?`<small class="sc-aide">${scGuide()}</small>`:""}`;
  c.querySelector("button.sc-ph").onclick=()=>scDemarre(v);}
 async function scDemarre(v){let fl=null;const c=v.querySelector(".sc-c");if(!c||!v.isConnected)return;
  c.innerHTML=`<div class="sc-v"><video playsinline muted autoplay></video><i class="sc-cadre"><i></i></i></div><b>Scanne le QR</b><small>Place le QR dans le cadre</small>`;
  const fin=()=>{try{if(fl)fl.getTracks().forEach(t=>t.stop());}catch(e){}v.remove();};
  const gum=k=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia(k):Promise.reject(Object.assign(new Error("x"),{name:"NotSupportedError"}));
- let err=null;try{fl=await gum({video:{facingMode:{ideal:"environment"}},audio:false});}catch(e){err=e;}
+ let err=null;try{fl=await gum({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});}catch(e){err=e;}
  if(!fl&&err&&err.name!=="NotAllowedError"&&err.name!=="SecurityError"){try{fl=await gum({video:true,audio:false});err=null;}catch(e){err=e;}}
  if(!fl){localStorage.removeItem("djm-cam-ok");const refus=!err||err.name==="NotAllowedError"||err.name==="SecurityError";
   if(refus||scAppareil()==="app")return scAutorise(v,true);
@@ -7350,11 +7351,16 @@ async function scDemarre(v){let fl=null;const c=v.querySelector(".sc-c");if(!c||
  if(!v.isConnected){fl.getTracks().forEach(t=>t.stop());return;}
  const vid=c.querySelector("video");vid.srcObject=fl;try{await vid.play();}catch(e){}
  c.insertAdjacentHTML("beforeend",scBoutonPhoto(true));
- let lire=null;
- if("BarcodeDetector" in window){try{const bd=new BarcodeDetector({formats:["qr_code"]});lire=async()=>{const r=await bd.detect(vid);return r[0]&&r[0].rawValue||"";};}catch(e){}}
- if(!lire){try{const jq=await chargeJsQR(),cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
-  lire=async()=>{const w=vid.videoWidth,hh=vid.videoHeight;if(!w)return "";const s=Math.min(1,640/Math.max(w,hh));cv.width=w*s|0;cv.height=hh*s|0;cx.drawImage(vid,0,0,cv.width,cv.height);const r=jq(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:"dontInvert"});return r?r.data:"";};}catch(e){}}
- if(!lire){toast("Scanner indisponible");fin();return;}
+ let bd=null,jq=null,tic=0;
+ if("BarcodeDetector" in window){try{const F=BarcodeDetector.getSupportedFormats?await BarcodeDetector.getSupportedFormats():["qr_code"];if(F.includes("qr_code"))bd=new BarcodeDetector({formats:["qr_code"]});}catch(e){bd=null;}}
+ try{jq=await chargeJsQR();}catch(e){}
+ if(!bd&&!jq){toast("Scanner indisponible : prends le QR en photo");return;}
+ const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+ /* jsQR sur le centre de l'image (là où est le cadre), en alternant QR clair et QR inversé */
+ const parJs=()=>{const w=vid.videoWidth,hh=vid.videoHeight;if(!w||!jq)return "";const c=Math.min(w,hh)*.8,x0=(w-c)/2,y0=(hh-c)/2,t=Math.min(640,c|0);cv.width=cv.height=t;cx.drawImage(vid,x0,y0,c,c,0,0,t,t);
+  const r=jq(cx.getImageData(0,0,t,t).data,t,t,{inversionAttempts:tic%4===3?"onlyInvert":"dontInvert"});return r?r.data:"";};
+ const lire=async()=>{tic++;if(bd&&tic%2){try{const r=await bd.detect(vid);if(r[0]&&r[0].rawValue)return r[0].rawValue;}catch(e){bd=null;}}return parJs();};
+ setTimeout(()=>{if(v.isConnected&&!c.querySelector(".sc-astuce"))c.insertAdjacentHTML("beforeend",`<small class="sc-aide sc-astuce">Rapproche le téléphone (20 cm environ), évite les reflets, ou prends le QR en photo.</small>`);},12000);
  let t0=0;const tour=async now=>{if(!v.isConnected){try{fl.getTracks().forEach(t=>t.stop());}catch(e){}return;}if(now-t0>180){t0=now;try{const k=scCode(await lire());
    if(k){try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}fin();location.hash=k;return;}}catch(e){}}requestAnimationFrame(tour);};requestAnimationFrame(tour);}
 document.head.insertAdjacentHTML("beforeend",`<style id="sc-css2">.sc-ph{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:12px 18px;border-radius:14px;background:var(--or,#C7AC73);color:var(--nuit,#08201D);font-weight:700;cursor:pointer}.sc-ecran .sc-aide{opacity:.75;max-width:300px;line-height:1.45;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}.sc-ph2{background:transparent;color:var(--or,#ECC462);border:1px solid var(--or,#ECC462);font-weight:600}.sc-ecran button.sc-ph{border:0;font:inherit;font-weight:700}.sc-cam{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(236,196,98,.14);color:var(--or,#ECC462);margin-bottom:4px}.sc-ecran .sc-c>small{max-width:320px}</style>`);
@@ -9115,7 +9121,7 @@ document.head.insertAdjacentHTML("beforeend",`<style id="hx-css">
 @media (min-width:760px){.hx-row{grid-template-columns:1fr 1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
 </style>`);
-const HX_PG=n=>`assets/xassidas_pdf/jalibatoul_marahib/p${String(n).padStart(2,"0")}.webp`;
+const HX_PG=n=>`${XP("jalibatoul_marahib")}/p${String(n).padStart(2,"0")}.webp`;
 /* Nos innovations (23/12, 2e version) : chaque module montre, étape par étape, le vrai écran de l'appli dans un téléphone ; un doigt touche les boutons dans l'ordre. Captures : assets/accueil/hx/*.webp */
 const HXI=n=>`assets/accueil/hx/${n}.webp`;
 const hxEt=(n,cap,img,o={})=>()=>{const T=o.t||[],d0=o.d0||.9;
@@ -9191,7 +9197,7 @@ const HX={
   hxEt(6,"Plein écran : seule la page reste","kd7",{}),
   ()=>`<div class="hx-fin"><span class="hx-ic">${ico("kurel",30)}</span><b>Kourel en direct</b><small>Répétition · Prestation · ouvert à tous</small><span class="hx-go">Lancer</span></div>`]},
  doll:{lien:"#doll-xassida",nom:"Doll Xassida",ic:"xassidas",s:[
-  ()=>`<div class="hx-fan">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:${(i-1)*12}deg" src="assets/xassidas_pdf/${d}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Doll Xassida · tes xassidas en un seul PDF</span>`,
+  ()=>`<div class="hx-fan">${["mawahibu_nafih","jazbul_qulub","matlabul_fawzayni"].map((d,i)=>`<img style="--r:${(i-1)*12}deg" src="${XP(d)}/p01.webp" alt="" loading="lazy">`).join("")}</div><span class="hx-cap">Doll Xassida · tes xassidas en un seul PDF</span>`,
   hxEt(1,"Coche tes xassidas","doll1",{t:[[18,36],[18,62],[48,62]],d0:.7}),
   hxEt(2,"Donne un nom, puis Créer","doll2",{t:[[70,57]]}),
   hxEt(3,"Ton recueil est prêt","doll3",{t:[[31,51]]}),
@@ -10819,6 +10825,6 @@ addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInter
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
 if(/^#genie/.test(location.hash))route();
 </script>
-<script src="assets/js/doll.js?v=3"></script>
+<script src="assets/js/doll.js?v=4"></script>
 </body>
 </html>
