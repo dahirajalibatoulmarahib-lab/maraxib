@@ -2766,11 +2766,12 @@ footer.pied-s p{font-size:.75rem;opacity:1;color:var(--doux)}
 /* Coran en API, plein écran */
 .chip.cp-b{display:inline-flex;align-items:center;gap:6px}
 .chip.cp-b svg{width:15px;height:15px}
-body.coran-plein :is(.top,.lecteur,.t-coran,.choix-r,#navBas,.fab-plus,.pied-s,.mini){display:none!important}
+body.coran-plein :is(.top,.lecteur,.t-coran,.choix-r,#navBas,.fab-plus,.pied-s,.mini,#lecB){display:none!important}
 body.coran-plein #app > .wrap > :is(.chips,.note,.row){display:none!important}
 body.coran-plein #app{padding-top:calc(env(safe-area-inset-top) + 8px)}
 body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-#cpX{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:95;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(236,196,98,.45);background:rgba(4,38,42,.72);color:#ECC462;display:grid;place-items:center;opacity:.8;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cpX{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:95;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(236,196,98,.45);background:rgba(4,38,42,.72);color:#ECC462;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cpX.vu{opacity:.85;pointer-events:auto}
 #cpX:active{transform:scale(.92)}
 </style>
 
@@ -5983,16 +5984,23 @@ function pleinEcran(){const P=$("#rpPE");if(!P)return;const on=!P.classList.cont
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("pdf-plein"))majPE(false);});
 addEventListener("hashchange",()=>{if(document.body.classList.contains("pdf-plein")){majPE(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pdf-plein"))majPE(false);});
-/* Coran en API, plein écran (24/12) : seul le texte reste ; en-tête, lecteur, barre du bas masqués, le son continue. On sort par la croix discrète, le retour ou Échap. */
-function coranPlein(on){const b=document.body;if(on===b.classList.contains("coran-plein"))return;b.classList.toggle("coran-plein",on);let x=$("#cpX");
- if(on){const v=document.querySelector("#versets .verset.actif,#juzV .verset.actif");if(!x){x=document.createElement("button");x.id="cpX";x.type="button";x.setAttribute("aria-label","Quitter le plein écran");x.innerHTML=PE_IC[1];x.onclick=()=>coranPlein(false);b.appendChild(x);}
+/* Coran en API, plein écran (24/12) : seul le texte reste, rien autour ; le son continue.
+   Sortie : bouton retour du téléphone, ou une touche sur l'écran fait paraître une petite sortie 3 secondes (cette touche-là ne lance pas de verset). */
+let CP_T=0;
+function cpMontre(){const x=$("#cpX");if(!x)return;x.classList.add("vu");clearTimeout(CP_T);CP_T=setTimeout(()=>x.classList.remove("vu"),3000);}
+function coranPlein(on,parRetour){const b=document.body;if(on===b.classList.contains("coran-plein"))return;b.classList.toggle("coran-plein",on);let x=$("#cpX");
+ if(on){const v=document.querySelector("#versets .verset.actif,#juzV .verset.actif");if(!x){x=document.createElement("button");x.id="cpX";x.type="button";x.setAttribute("aria-label","Quitter le plein écran");x.innerHTML=PE_IC[1];x.onclick=e=>{e.stopPropagation();coranPlein(false);};b.appendChild(x);}
+  try{history.pushState({cp:1},"",location.href);}catch(e){}
   requestAnimationFrame(()=>{if(v)v.scrollIntoView({block:"center"});else scrollTo(0,0);});}
- else if(x)x.remove();
+ else{clearTimeout(CP_T);if(x)x.remove();if(!parRetour&&history.state&&history.state.cp){try{history.back();}catch(e){}}}
  if(typeof lecPos==="function")lecPos();
  if(window.Capacitor)return;const d=document;
  try{if(on&&!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});else if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});}catch(e){}}
+document.addEventListener("click",e=>{if(!document.body.classList.contains("coran-plein"))return;const x=$("#cpX");if(x&&e.target.closest&&e.target.closest("#cpX"))return;
+ if(x&&!x.classList.contains("vu")){e.preventDefault();e.stopPropagation();}cpMontre();},true);
+addEventListener("popstate",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false,true);});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("coran-plein"))coranPlein(false);});
-addEventListener("hashchange",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false);});
+addEventListener("hashchange",()=>{if(document.body.classList.contains("coran-plein"))coranPlein(false,true);});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("coran-plein"))coranPlein(false);});
 
 /* Écran toujours allumé pendant la lecture (21/12) : PDF ou texte à lire ouvert = l'écran ne s'éteint pas.
@@ -9053,6 +9061,7 @@ function majRetour(){const b=document.getElementById("btnRetour");if(!b)return;c
 new MutationObserver(majRetour).observe(document.getElementById("app"),{childList:true});
 addEventListener("hashchange",majRetour);
 function fermeDessus(){
+ if(document.body.classList.contains("coran-plein")){coranPlein(false);return true;}
  const z=document.querySelector(".zv .zv-x");if(z){z.click();return true;}
  if(document.querySelector(".livre-ov.ouvert")){fermeLivre();return true;}
  const m=[...document.querySelectorAll(".modale")].pop();
