@@ -8460,7 +8460,7 @@ async function carteLue(c){const z=$("#crtZ");if(!z)return;
   const tete=`${avatar(m||{nom:"?"},"crt-av")}<b>${esc(m?m.nom:"Carte inconnue")}</b><small class="muted">${esc(c)}${m&&m.kurel?" · "+esc(nomsKurel(m.kurel)):""}</small>`;
   const suite=`<button class="btn btn-ligne btn-p" type="button" onclick="scannerQR()">${ico("carte",16)} Carte suivante</button>`;
   if(!m){z.innerHTML=`${tete}<p class="muted" style="margin:0">Ce n° n'est pas dans le registre.</p>${suite}`;return;}
-  if(dej){z.innerHTML=`${tete}<span class="crt-ok">${ico("check",16)} Déjà présent · ${fmtJ(d)}</span>${suite}`;return;}
+  if(dej){z.innerHTML=`${tete}<p class="crt-ok">${ico("check",18)} Déjà présent · ${fmtJ(d)}</p>${suite}`;return;}
   if(!se){z.innerHTML=`${tete}<p class="muted" style="margin:0">Le dahira du jour n'est pas encore ouvert.</p><button class="btn btn-or btn-p" type="button" onclick="carteOuvre('${esc(c)}')">${ico("agenda",16)} Ouvrir le dahira du jour</button>`;return;}
   z.innerHTML=`${tete}<button class="btn btn-or" type="button" onclick="cartePresent('${esc(c)}',this)">${ico("check",18)} Présent · ${fmtJ(d)}</button>${suite}`;}
  catch(e){z.innerHTML=`<p class="note">${esc(msgFs(e.message))}</p>`;}}
@@ -8468,7 +8468,7 @@ async function carteOuvre(c){const d=isoJ();try{await tokFb();await fsSet(`/sean
 async function cartePresent(c,b){const d=isoJ(),m=(BU.reg||[]).find(x=>x.carte===c);b.disabled=true;
  try{await tokFb();const o={carte:c,nom:m?m.nom:"",le:new Date().toISOString(),mode:"bureau",par:COMPTE.uid};await fsSet(`/seances/${d}/presents/${encodeURIComponent(c)}`,o);
   if(PRS.p[d]&&!PRS.p[d].some(z=>z.id===c))PRS.p[d].push({id:c,...o});try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}
-  b.outerHTML=`<span class="crt-ok">${ico("check",16)} Présent · ${fmtJ(d)}</span>`;}
+  b.outerHTML=`<p class="crt-ok">${ico("check",18)} Présent · ${fmtJ(d)}</p>`;}
  catch(e){b.disabled=false;toast(msgFs(e.message));}}
 document.head.insertAdjacentHTML("beforeend",`<style id="mxc-css">
 .mxc{position:relative;border-radius:22px;padding:18px 18px 16px;background:linear-gradient(155deg,#14493F,#0C2E2A 55%,#08201D);border:1px solid rgba(199,172,115,.42);box-shadow:0 18px 40px rgba(0,0,0,.28);display:grid;grid-template-columns:1fr auto;grid-template-areas:"h h" "m q";gap:16px 14px;overflow:hidden}
@@ -8480,7 +8480,7 @@ document.head.insertAdjacentHTML("beforeend",`<style id="mxc-css">
 .mxc-id b{font-size:1.08rem;line-height:1.25}.mxc-id em{font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--or);font-size:.88rem}.mxc-id i{font-style:normal;font-size:.78rem;color:var(--doux)}
 .mxc-qr{grid-area:q;align-self:end;width:122px;height:122px;padding:9px;border-radius:16px;background:#fff;border:0;cursor:pointer;display:grid;place-items:center}.mxc-qr span{display:block;width:100%}.mxc-qr svg{display:block;width:100%;height:auto}
 .mxc-hl{color:#0C2E2A;font-size:.7rem;line-height:1.3}.mxc-n{margin:0;font-size:.88rem}
-.crt-av{width:72px;height:72px;font-size:1.4rem}.crt-ok{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(178,208,198,.16);color:#B2D0C6;font-weight:600}
+.crt-av{width:72px;height:72px;font-size:1.4rem}p.crt-ok{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border-radius:999px;background:rgba(178,208,198,.14);border:1px solid rgba(178,208,198,.35);color:#B2D0C6;font-weight:600;box-shadow:none}
 @media (max-width:360px){.mxc-qr{width:104px;height:104px}}
 </style>`);
 function route(){const yG=GARDE?window.scrollY:0;
