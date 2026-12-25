@@ -4917,7 +4917,7 @@ function corpsEssai(o=ongletK){
  if(o==="coran"){if(vueEs.coran==="texte"){lecKC="texte";return segEs("coran")+corpsCoranTxt();}
   const G=groupesCP(),E=[...new Set(CORAN_PDF.map(p=>p.e))],nb=e=>G.filter(V=>V.some(v=>v.e===e)).length;
   return segEs("coran")+`<div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher un Coran en PDF" placeholder="Rechercher" value="${esc(fCP)}" oninput="filtreCP(this.value)"></div>
-  <div class="chips" style="margin-bottom:12px"${G.length<=4?" hidden":""}><button type="button" class="chip" aria-pressed="${!ecrCP}" onclick="ecrCP='';ici()">Tous · ${G.length}</button>${E.map((e,k)=>`<button type="button" class="chip" aria-pressed="${ecrCP===e}" onclick="puceCP(${k})">${esc(e)} · ${nb(e)}</button>`).join("")}</div>
+  <div class="chips" style="margin-bottom:12px"${G.length<=4||E.every(e=>nb(e)<2)?" hidden":""}><button type="button" class="chip" aria-pressed="${!ecrCP}" onclick="ecrCP='';ici()">Tous · ${G.length}</button>${E.map((e,k)=>`<button type="button" class="chip" aria-pressed="${ecrCP===e}" onclick="puceCP(${k})">${esc(e)} · ${nb(e)}</button>`).join("")}</div>
   <div id="listeCP">${listeCP()}</div>`;}
  if(o==="xas"){if(vueEs.xas==="texte")return segEs("xas")+corpsXasTxt();
   const G=groupesEs(),nb=k=>G.filter(V=>V.some(v=>k==="son"?v.son:ecrDe(v)===k)).length;
@@ -4966,7 +4966,7 @@ let XBT=0;function xbInit(){clearInterval(XBT);const r=document.getElementById("
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drous"],["ecouter","Écouter"],["rep","Répétition"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap">${titreMod("Xassidas")}${ongletsMod(T,ongletX,"vaX")}</div></section>
   <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre">${pmI("b_rep","ban-m")}</a><div style="margin-top:12px">${carteRepLibre()}</div>`:`${(setTimeout(xbInit,60),banXas())}<div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
-const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `${repEcoute(true)}<div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
+const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `${repEcoute(true)}<div class="stack" style="gap:10px">${recitOrdre().map(([o,i])=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p>`;};
 PAGES["al-quran"]=()=>{const T=[["lire","Lire"],["ecouter","Écouter"]];
@@ -8479,6 +8479,10 @@ const LISTES={
 /* Photos des récitateurs envoyées par le Dahira : assets/recit/<code>.jpg */
 const PHOTOS_R=["husr","basit","minsh","afs","sds","maher","ajm"];
 const RECIT=[["husr","Mahmoud Khalil Al-Hussary","https://server13.mp3quran.net/husr/"],["basit","Abdul Basit Abdul Samad","https://server7.mp3quran.net/basit/"],["minsh","Mohamed Siddiq Al-Minshawi","https://server10.mp3quran.net/minsh/"],["afs","Mishary Rashid Alafasy","https://server8.mp3quran.net/afs/"],["sds","Abdul Rahman As-Soudais","https://server11.mp3quran.net/sds/"],["shur","Saoud Ash-Shuraim","https://server7.mp3quran.net/shur/"],["maher","Maher Al-Muaiqly","https://server12.mp3quran.net/maher/"],["s_gmd","Saad Al-Ghamdi","https://server7.mp3quran.net/s_gmd/"],["ajm","Ahmed Al-Ajmi","https://server10.mp3quran.net/ajm/"],["yasser","Yasser Ad-Dosari","https://server11.mp3quran.net/yasser/"]] /* les 10 récitateurs les plus célèbres */.map(([c,n,s])=>({c,n,r:"Hafs · murattal",s,l:null,ph:PHOTOS_R.includes(c)?`assets/recit/${c}.jpg`:""}));
+/* 25/12 : récitations en Warsh (la lecture du Dahira), serveurs mp3quran.net ; ajoutées à la fin pour garder les numéros des listes, montrées en premier */
+[["husr_w","Mahmoud Khalil Al-Hussary","https://cdn.mp3quran.net/audio/mahmoud-husary/r3/","husr"],["dosari_w","Ibrahim Ad-Dosari","https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/",""],["jazairi_w","Yassin Al-Jazairi","https://cdn.mp3quran.net/audio/yassen-jazairi/r1/",""]]
+ .forEach(([c,n,s,ph])=>RECIT.push({c,n,r:"Warsh · murattal",s,l:null,ph:ph&&PHOTOS_R.includes(ph)?`assets/recit/${ph}.jpg`:""}));
+const recitOrdre=()=>RECIT.map((o,i)=>[o,i]).sort((a,b)=>(/warsh/i.test(b[0].r)-/warsh/i.test(a[0].r))||a[1]-b[1]);
 const initiales=n=>n.split(/[\s-]+/).filter(w=>w&&/^[A-ZÀ-Ý]/.test(w)&&!/^(Al|As|Ash|Ad|Ar|An|Abou|Abu)$/.test(w)).slice(0,2).map(w=>w[0]).join("");
 function listeRecit(o,cle){const k=cle||"qrx"+norm(o.c+o.r).replace(/[^a-z0-9]/g,"").slice(0,24);
  LISTES[k]={cat:"#coran-audio",genre:"Écouter le Coran",titre:o.n,voix:o.n,photo:o.ph||"assets/kaggu/coran_couv.jpg",eb:"Récitation",unite:"sourates",lbl:o.r,qr:1,desc:o.r+".",
@@ -8500,7 +8504,7 @@ function autresRecit(){return "";if(!RECIT_API)return "";const q=norm(fRec),L=RE
   <div class="champ-r">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher un récitateur" placeholder="Nom du récitateur" value="${esc(fRec)}" oninput="fRec=this.value;$('#listeAR').innerHTML=autresRecit().split('<!--L-->')[1]"></div>
   <!--L--><div class="stack" id="listeAR" style="gap:10px;margin-top:12px">${L.map(o=>carteRecit(o,"#ecoute-"+listeRecit(o))).join("")}</div><!--L-->`;}
 PAGES["coran-audio"]=()=>{setTimeout(chargeRecit,0);return `${entete("t-coran","Écouter","Le Coran",`${RECIT.length} récitateurs, sourate par sourate. La lecture continue quand vous changez de page.`,`<img class="ic-tete" src="assets/icones/coran_casque.webp" alt="">`,"#al-quran")}
- <div class="wrap"><div class="stack" style="gap:10px">${RECIT.map((o,i)=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
+ <div class="wrap"><div class="stack" style="gap:10px">${recitOrdre().map(([o,i])=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p></div>${pied()}`;};
 const P=$("#pod");let cur={k:null,i:-1},vitesse=1,glisse=false,dernierSave=0;
