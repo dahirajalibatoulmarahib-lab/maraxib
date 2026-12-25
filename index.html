@@ -195,6 +195,17 @@ body.nav-cache .fab-plus{bottom:calc(16px + env(safe-area-inset-bottom))}
 body.avec-mini .fab-plus{bottom:calc(166px + env(safe-area-inset-bottom))}body.avec-mini.nav-cache .fab-plus{bottom:calc(96px + env(safe-area-inset-bottom))}
 body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.livre-ov.ouvert) .fab-plus,body:has(.zv) .fab-plus{display:none}
 @media (min-width:900px){.fab-plus{bottom:24px!important;right:24px}}
+.rq2{display:flex;flex-direction:column;gap:6px;padding:2px 2px 6px}
+.rq2-cherche{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--doux);text-decoration:none;font-size:.86rem;margin-bottom:6px}.rq2-cherche svg{color:#D0B987}
+.rq2-h{margin:10px 4px 4px;font:600 .68rem var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#C7AC73}
+.rq2-top{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px 2px}.rq2-top::-webkit-scrollbar{display:none}
+.rq2-top a{flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid rgba(199,172,115,.45);background:rgba(199,172,115,.08);color:#F1EADB;text-decoration:none;font-size:.8rem;white-space:nowrap}.rq2-top a svg{color:#D0B987}
+.rq2-l{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.rq2-l a{display:flex;align-items:center;gap:10px;padding:12px 12px;min-width:0;color:#EDE6D6;text-decoration:none;font-size:.84rem;border-top:1px solid rgba(255,255,255,.07);border-left:1px solid rgba(255,255,255,.07)}
+.rq2-l a:nth-child(-n+2){border-top:0}.rq2-l a:nth-child(odd){border-left:0}
+.rq2-l a svg{flex:none;color:#D0B987}.rq2-l a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq2-l a:active,.rq2-top a:active{background:rgba(199,172,115,.14)}
+.rq2-acc{align-self:center;display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--doux);font-size:.8rem;text-decoration:none}
 .rq-h{margin:6px 2px 8px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or2,#D0B987)}
 .rq-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .rq-v a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(208,185,135,.16),rgba(208,185,135,.05));border:1px solid rgba(208,185,135,.3);text-align:center}
@@ -2105,6 +2116,20 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .dh-chif div{padding:10px 6px;border-radius:16px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(208,185,135,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .dh-chif b{display:block;font-size:1.35rem;color:var(--or);line-height:1.1}
 .dh-chif small{display:block;font-size:.66rem;line-height:1.25;color:#E0E7E5;margin-top:3px}
+.ad-fin{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:16px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(208,185,135,.14),rgba(208,185,135,.04));border:1px solid rgba(208,185,135,.45)}
+.ad-f-lg{flex:none;display:flex;flex-direction:column;gap:4px}.ad-f-lg img{width:22px;height:22px;border-radius:6px;display:block}
+.ad-f-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ad-f-t small{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+.ad-f-t b{font-size:1.05rem;color:#fff;line-height:1.2}.ad-f-t b i{font-style:normal;font-weight:400;font-size:.76rem;color:var(--doux)}
+.ad-f-t em{font-style:normal;font-size:.74rem;color:var(--or)}.ad-fin.ok .ad-f-t em{color:#B2D0C6}
+.ad-f-b{flex:none;padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,#D6C296,#B2924E);color:#0B2D27;font-weight:700;font-size:.8rem}
+.ad-fin.ok .ad-f-b{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(208,185,135,.5)}
+.dh-fin .dh-hero{min-height:0}.dh-fin .dh-c{padding-top:70px;padding-bottom:14px}
+.dh-fin .dh-c h1{font-size:1.55rem}.dh-fin .dh-lieu{font-size:.8rem}
+.dh-fin .dh-chif{display:flex;gap:6px;margin-top:10px}
+.dh-fin .dh-chif div{flex:1;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:6px 4px;border-radius:12px}
+.dh-fin .dh-chif b{display:inline;font-size:.95rem}.dh-fin .dh-chif small{display:inline;margin:0;font-size:.64rem}
+.dh-fin .resp-mini{margin-top:12px;gap:10px}.dh-fin .resp-mini img{width:40px;height:40px}.dh-fin .resp-mini b{font-size:.92rem}.dh-fin .resp-mini small{font-size:.72rem}
 .ad-vedette{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;text-decoration:none;color:inherit;background:linear-gradient(150deg,rgba(208,185,135,.22),rgba(208,185,135,.06));border:1.5px solid #D0B987;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ad-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ad-eb{color:var(--or);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -2701,7 +2726,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .acc-fin .jg-c.jv::before,.acc-fin .jg-c.jv .jv-fond,.acc-fin .jg-c.jv>small{display:none}
 .acc-fin .jg-c.jv .jv-top{display:contents}
 .acc-fin .jg-c.jv .jv-logo{grid-area:l;width:30px!important;height:30px!important;border-radius:9px}
-.acc-fin .jg-c.jv .jv-logo img,.acc-fin .jg-c.jv .jv-logo svg{max-width:18px!important;max-height:18px!important}
+.acc-fin .jg-c.jv .jv-logo{display:grid;place-items:center;overflow:hidden}.acc-fin .jg-c.jv .jv-logo .pm{width:18px!important;height:18px!important;font-size:18px!important}
 .acc-fin .jg-c.jv .jv-pct{grid-area:p;padding:2px 6px;font-size:.64rem}
 .acc-fin .jg-c.jv>b{grid-area:t;font-size:.84rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-fin .jg-c.jv>em{grid-area:e;margin:0!important;font-size:.66rem!important}.acc-fin .jg-c.jv>em b{font-size:inherit!important}
@@ -3062,6 +3087,10 @@ const ICONS = {
   kurel:'<circle cx="12" cy="7.5" r="2.3"/><circle cx="5.5" cy="10" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M8.2 17.5a3.8 3.8 0 0 1 7.6 0"/><path d="M2 20a3.5 3.5 0 0 1 6.3-2.1"/><path d="M22 20a3.5 3.5 0 0 0-6.3-2.1"/>',
   stats:'<path d="M4 20.5h16"/><path d="M7 17v-4.5"/><path d="M12 17V7"/><path d="M17 17v-7.5"/>',
   nouveau:'<path d="M11 3.5l1.7 4.3 4.3 1.7-4.3 1.7L11 15.5l-1.7-4.3L5 9.5l4.3-1.7z"/><path d="M18 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>',
+  alif:'<path d="M3.5 19 8.5 5l5 14"/><path d="M5.3 14h6.4"/><circle cx="17.3" cy="15.8" r="2.9"/><path d="M20.2 12.6V19"/>',
+  trophee:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.2a3 3 0 0 0 3 4.2M16 6h2.8a3 3 0 0 1-3 4.2"/><path d="M12 13v4M8.5 20.5h7M10 17h4"/>',
+  chemin:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
+  zikr:'<path d="M15 3.6a8.4 8.4 0 1 0 5.6 13.6A7 7 0 0 1 15 3.6z"/><path d="M18.2 3.2l.6 1.4 1.5.2-1.1 1 .3 1.5-1.3-.8-1.3.8.3-1.5-1.1-1 1.5-.2z"/>',
   lettre:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.2 7.2 12 13l7.8-5.8"/>',
   userplus:'<circle cx="9.5" cy="8" r="3.3"/><path d="M3 20a6.5 6.5 0 0 1 13 0"/><path d="M19 7.5v6M16 10.5h6"/>',
   wirdm:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M13.8 6.5a2.6 2.6 0 1 0 1.9 4.4 2.1 2.1 0 0 1-1.9-4.4z"/>',
@@ -3411,7 +3440,7 @@ function blocPriereApp3(){const m=mCarte(),p=prochaine3(m),pv=(()=>{let q=null;f
   </div></div></section>`;}
 setInterval(()=>{const e=$("#resteS3");if(e)e.textContent=hmsP(prochaine3(mCarte()).reste*60);},1000);
 /* Rubriques : ronds fins avec leur nom */
-const RUB_ACC=[["#wird","chapelet","Wird"],["#zikrs","etoile","Zikrs"],["#horaires","horloge","Horaires"],["#calendrier","agenda","Programme"],["#ziar","minaret","Grande Ziar"],["#plus","grille","Plus"]];
+const RUB_ACC=[["#wird","chapelet","Wird"],["#zikrs","zikr","Zikrs"],["#horaires","horloge","Horaires"],["#calendrier","agenda","Programme"],["#ziar","minaret","Grande Ziar"],["#plus","grille","Plus"]];
 const blocRubriques=()=>`<section class="rub" aria-labelledby="rbT"><h2 id="rbT" class="rub-t">Rubriques</h2><nav class="rub-l">${RUB_ACC.map(([h,i,t])=>`<a class="rub-c" href="${h}"><span>${ico(i,26)}</span><small>${t}</small></a>`).join("")}</nav></section>`;
 const CHAPELET_SVG=(()=>{let c="";const N=33,cx=100,cy=70,rx=62,ry=50;for(let i=0;i<N;i++){const t=Math.PI/2+(i+.5)/N*2*Math.PI,x=cx+rx*Math.cos(t),y=cy+ry*Math.sin(t);if(Math.abs(Math.cos(t))<.09&&Math.sin(t)>0)continue;c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6" fill="url(#gP)"/>`;}
  [0,1,2].forEach(k=>c+=`<circle cx="100" cy="${(128+k*12).toFixed(1)}" r="${k===0?7.5:5.6}" fill="url(#gP)"/>`);
@@ -6762,12 +6791,11 @@ function blocGrandsRdv(){const L=grandsRdv();if(!L.length)return "";
  <div class="ann-pts" aria-hidden="true">${L.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;}
 /* Adiya mensuel mis en avant sur la page du Dahira */
 function blocAdiyaDahira(){const c=moisListe()[0],ok=AD[c.c];
- return `<a class="ad-vedette${ok?" ok":""}" href="#adiya"><span class="ad-h"><span class="ad-eb">Adiya mensuel · obligatoire</span><span class="ad-logos"><img src="assets/paiement/wave.png" alt="Wave" width="28" height="28"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="28" height="28"></span></span>
-  <span class="ad-m"><b>${ADIYA.montant}</b><small>par mois et par membre</small></span>
-  <span class="ad-etat">${ok?`✓ ${c.t} : envoyé par ${esc(ok.moyen)}`:`${c.t} : pas encore envoyé`}</span>
-  <span class="ad-btn">${ok?"Voir mes adiyas":"Payer mon adiya maintenant"} ${chev()}</span></a>`;}
+ return `<a class="ad-fin${ok?" ok":""}" href="#adiya"><span class="ad-f-lg"><img src="assets/paiement/wave.png" alt="Wave" width="22" height="22"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="22" height="22"></span>
+  <span class="ad-f-t"><small>Adiya mensuel · obligatoire</small><b>${ADIYA.montant}<i> / mois</i></b><em>${ok?`${c.t} : envoyé ✓`:`${c.t} : pas encore envoyé`}</em></span>
+  <span class="ad-f-b">${ok?"Voir":"Payer"}</span></a>`;}
 const DAHIRA_CHIF=[["1999","Fondation"],["200+","Membres"],["6","Commissions"]];
-PAGES.dahira=()=>`<div class="mono">
+PAGES.dahira=()=>`<div class="mono dh-fin">
  <section class="dh-hero"><img class="dh-ph" src="assets/dahira/photos/lecture_rue.webp" alt="Les talibés du Dahira lisent les xassidas, à Pikine"><span class="dh-g"></span>
   <div class="wrap dh-c"><span class="eyebrow">Notre Dahira</span><h1>Jalibatoul Marahib</h1><p class="dh-lieu">Touba Pikine · fondé en 1999</p>
    <div class="dh-chif">${DAHIRA_CHIF.map(([b,t])=>`<div><b>${b}</b><small>${t}</small></div>`).join("")}</div></div></section>
@@ -9799,8 +9827,8 @@ function retourApp(){if(fermeDessus())return;
 window.addEventListener("hashchange",route);
 {let pgT=0;const pgM=()=>{pgT=0;const L=document.querySelectorAll("#app img.rp-p"),e=document.getElementById("pgCompte");if(!e)return;if(L.length<2){e.hidden=true;return;}const m=innerHeight/2;let k=-1;L.forEach((im,i)=>{const r=im.getBoundingClientRect();if(r.height>40&&r.top<=m&&r.bottom>m)k=i;});if(k<0)return;e.textContent=(k+1)+" / "+L.length;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800);};addEventListener("scroll",()=>{if(!pgT)pgT=requestAnimationFrame(pgM);},{passive:true,capture:true});addEventListener("hashchange",()=>{const e=document.getElementById("pgCompte");if(e)e.hidden=true;});}
 /* ===== Bouton + (accès rapide) : toutes les rubriques, et les plus visitées par ce téléphone (djm-visites) ===== */
-const RQ=[["#lire","lettre","Apprendre à lire"],["#genie","etoile","Génie en herbe"],["#lecons","livre","Leçons"],["#farata","mains","Farata"],["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
- ["#zikrs","etoile","Zikrs"],["#wird","chapelet","Chapelet"],["#dahira","dahira","Dahira"],["#medias","medias","Médias"],
+const RQ=[["#lire","alif","Apprendre à lire"],["#genie","trophee","Génie en herbe"],["#lecons","livre","Leçons"],["#farata","mains","Farata"],["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
+ ["#zikrs","zikr","Zikrs"],["#wird","chapelet","Chapelet"],["#dahira","dahira","Dahira"],["#medias","medias","Médias"],
  ["#ziar","minaret","Grande Ziar"],["#grands-jours","agenda","Grands jours"],
  ["#programme","reveil","Mon programme"],["#favoris","coeur","Favoris"],["#parcours","chemin","Mon parcours"],["#hors-ligne","dl","Hors ligne"],
  ["#compte","compte","Mon compte"],["#cherche","loupe","Rechercher"],["#parametres","reglages","Paramètres"],["#accueil","accueil","Accueil"]];
@@ -9810,7 +9838,14 @@ function rqCompte(){const k=rqCle(location.hash);if(!k||k==="#accueil")return;tr
 function rqTop(){let V={};try{V=JSON.parse(localStorage.getItem("djm-visites")||"{}");}catch(e){}
  const T=Object.keys(V).filter(k=>V[k]>=2&&RQ.some(([r])=>r===k)).sort((a,b)=>V[b]-V[a]).slice(0,4);
  for(const d of ["#wird-mahfouz","#horaires","#les-xassidas","#al-quran"])if(T.length<4&&!T.includes(d))T.push(d);return T.map(k=>RQ.find(([r])=>r===k));}
-function ouvrirRapide(){const f="onclick=\"this.closest('.modale').remove()\"",ici_=rqCle(location.hash);
+const RQ_GR=[["Prier",["#wird-mahfouz","#horaires","#zikrs","#wird","#programme"]],["Lire et écouter",["#les-xassidas","#al-quran","#medias","#favoris","#hors-ligne"]],["Apprendre",["#lire","#farata","#lecons","#genie"]],["Dahira",["#dahira","#ziar","#grands-jours"]],["Moi",["#compte","#parcours","#parametres"]]];
+const RQ_NV=(()=>{try{if(/[?&]menu=nv/.test(location.search))localStorage.setItem("djm-menu-nv","1");return localStorage.getItem("djm-menu-nv")==="1";}catch(e){return false;}})();
+function ouvrirRapide2(){const f="onclick=\"this.closest('.modale').remove()\"",ici_=rqCle(location.hash),R=h=>RQ.find(([r])=>r===h),top=rqTop().filter(Boolean),vus=new Set(top.map(x=>x[0]));
+ feuille(`<div class="rq2"><a class="rq2-cherche" href="#cherche" ${f}>${ico("loupe",18)}<span>Rechercher dans l'appli</span></a>
+ <div class="rq2-h">Les plus visitées</div><div class="rq2-top">${top.map(([h,i,t])=>`<a href="${h}" ${f}>${ico(i,18)}<span>${t}</span></a>`).join("")}</div>
+ ${RQ_GR.map(([g,L])=>{const X=L.filter(h=>!vus.has(h)&&h!==ici_).map(R).filter(Boolean);return X.length?`<div class="rq2-h">${g}</div><div class="rq2-l">${X.map(([h,i,t])=>`<a href="${h}" ${f}>${ico(i,19)}<span>${t}</span></a>`).join("")}</div>`:"";}).join("")}
+ ${ici_!=="#accueil"?`<a class="rq2-acc" href="#accueil" ${f}>${ico("accueil",16)} Accueil</a>`:""}</div>`,"rq-f rq2-f");}
+function ouvrirRapide(){if(RQ_NV)return ouvrirRapide2();const f="onclick=\"this.closest('.modale').remove()\"",ici_=rqCle(location.hash);
  feuille(`<div class="rq-h">Les plus visitées</div><div class="rq-v">${rqTop().map(([h,i,t])=>`<a href="${h}" ${f}><span>${ico(i,24)}</span><small>${t}</small></a>`).join("")}</div>
  <div class="rq-h">Toutes les rubriques</div><div class="rq-g">${RQ.filter(([h])=>h!==ici_).map(([h,i,t])=>`<a href="${h}" ${f}><span>${ico(i,22)}</span><small>${t}</small></a>`).join("")}</div>`,"rq-f");}
 addEventListener("hashchange",rqCompte);
