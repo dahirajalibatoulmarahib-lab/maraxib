@@ -195,6 +195,20 @@ body.nav-cache .fab-plus{bottom:calc(16px + env(safe-area-inset-bottom))}
 body.avec-mini .fab-plus{bottom:calc(166px + env(safe-area-inset-bottom))}body.avec-mini.nav-cache .fab-plus{bottom:calc(96px + env(safe-area-inset-bottom))}
 body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.livre-ov.ouvert) .fab-plus,body:has(.zv) .fab-plus{display:none}
 @media (min-width:900px){.fab-plus{bottom:24px!important;right:24px}}
+.nf{margin-top:12px;padding:14px 16px 12px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(199,172,115,.35)}
+.nf-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nf-h span{font:600 .66rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#C7AC73}
+.nf-h a{display:flex;align-items:center;gap:2px;font-size:.7rem;color:var(--doux);text-decoration:none}.nf-h a svg{width:13px;height:13px}
+.nf-c{display:flex;align-items:baseline;gap:12px;margin:8px 0 10px}
+.nf-rk{font-size:2rem;font-weight:600;line-height:1;color:#fff;letter-spacing:-.02em}.nf-rk small{margin-left:5px;font-size:.76rem;font-weight:500;color:var(--doux);letter-spacing:0}
+.nf-q{font-size:.86rem;color:#E9E2D2}
+.nf-s{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.08)}
+.nf-s li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.84rem;color:#F1EADB}
+.nf-s em{flex:none;font-style:normal;font-size:.76rem;color:#C7AC73;font-variant-numeric:tabular-nums}
+.nf-ap{margin:10px 0 0;font-size:.8rem;line-height:1.5;color:#E9E2D2}
+.nf-bf{margin:8px 0 0;padding-left:10px;border-left:2px solid rgba(199,172,115,.6);font-size:.76rem;line-height:1.5;color:var(--doux);font-style:italic}
+.nf-n{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit}
+.nf-n span{flex:none;font-size:.7rem;color:#C7AC73;text-transform:uppercase;letter-spacing:.1em}.nf-n b{flex:1;min-width:0;font-size:.8rem;font-weight:500;color:#E9E2D2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nf-n svg{width:14px;height:14px;color:var(--or)}
 .ot{margin-top:14px}.ot .ac-h{margin-bottom:8px}.ot .ac-h h2{font-size:1.08rem}
 .ot-l{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.ot-l::-webkit-scrollbar{display:none}
 .ot-c{flex:none;width:118px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:10px 10px 9px;border-radius:14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(199,172,115,.3)}
@@ -3481,17 +3495,25 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
 /* Outils du Dahira sur une seule ligne de l'Accueil (25/12, sa demande) : ajouter ici les prochains outils [lien, icône, nom, sous-titre] */
 const OUTILS=[["#kourel","direct","Kourel en direct","Tous sur la même page"],["#rep-choix","repetition","Répétition","PDF et son, A-B"],["#doll-xassida","doc","Doll Xassida","Ton recueil en PDF"],["#genie","trophee","Génie en herbe","Le jeu du Dahira"]];
 const blocOutils=()=>`<section class="ot" aria-labelledby="otT"><div class="ac-h"><h2 id="otT">Outils</h2></div><div class="ot-l">${OUTILS.map(([h,i,t,st])=>`<a class="ot-c" href="${h}"><span class="ot-i">${ico(i,20)}</span><b>${t}</b><small>${st}</small></a>`).join("")}</div></section>`;
+/* Nafila du jour écrite directement sur l'Accueil (25/12, sa demande) : textes de XA (Xurratul Ayni) sans changement */
+function blocNafila(){const j=jourJ(),x=XA.semaine[j];if(!x)return "";const J=x.jour,N=x.nuit;
+ return `<section class="nf" aria-labelledby="nfT"><div class="nf-h"><span id="nfT">Nafila du jour · ${esc(x.j)}</span><a href="#nafila-jour-${j}">Xurratul Ayni ${icoFl}</a></div>
+ <div class="nf-c">${J.rk?`<b class="nf-rk">${J.rk}<small>rakas</small></b>`:""}<span class="nf-q">${esc(J.q)}</span></div>
+ ${J.s&&J.s.length?`<ol class="nf-s">${J.s.map(([t,n])=>`<li><span>${esc(t)}</span><em>${n>1?"× "+n:"1 fois"}</em></li>`).join("")}</ol>`:""}
+ ${J.ap?`<p class="nf-ap">${esc(J.ap)}</p>`:""}
+ ${J.bf?`<p class="nf-bf">${esc(J.bf)}</p>`:""}
+ <a class="nf-n" href="#nafila-jour-${j}"><span>Cette nuit</span><b>${N.rk?N.rk+" rakas · ":""}${esc(N.q)}</b>${icoFl}</a></section>`;}
 const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
 const accueil5=()=>`<div class="mono acc-fin">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
+ ${blocNafila()}
  ${blocOutils()}
  ${blocMonProg()}
- ${blocJang().replace(/Jàng <small[^<]*<\/small>/,"Apprendre").replace(/<a class="jg-gn[\s\S]*?<\/a>/,"")}
  ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
 </div>
-<div class="wrap">${blocDuJour()}</div>
+<div class="wrap">${blocDuJour().replace(/<a class="dj-l" href="#nafila-jour-[\s\S]*?<\/a>/,"")}</div>
 <div class="wrap">${titreBloc("À ne pas manquer")}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
 </div>${pied(true)}`;
 PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono acc-fin">${blocPriereApp()}
