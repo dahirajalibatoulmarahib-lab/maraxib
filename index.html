@@ -195,30 +195,25 @@ body.nav-cache .fab-plus{bottom:calc(16px + env(safe-area-inset-bottom))}
 body.avec-mini .fab-plus{bottom:calc(166px + env(safe-area-inset-bottom))}body.avec-mini.nav-cache .fab-plus{bottom:calc(96px + env(safe-area-inset-bottom))}
 body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.livre-ov.ouvert) .fab-plus,body:has(.zv) .fab-plus{display:none}
 @media (min-width:900px){.fab-plus{bottom:24px!important;right:24px}}
-.nf{position:relative;margin-top:12px;padding:16px 16px 6px;border-radius:20px;background:#11221F;border:1px solid rgba(199,172,115,.28);box-shadow:0 10px 28px rgba(0,0,0,.22)}
-.nf-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.nf-h span{font:600 .64rem var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#C7AC73}
-.nf-h a{display:flex;align-items:center;gap:2px;font-size:.7rem;color:rgba(237,229,212,.6);text-decoration:none}.nf-h a svg{width:13px;height:13px}
-.nf-top{display:flex;align-items:center;gap:14px;margin:14px 0 16px}
-.nf-rk{flex:none;width:62px;height:62px;border-radius:50%;border:1px solid rgba(199,172,115,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.nf-rk b{font-size:1.55rem;font-weight:600;color:#fff}.nf-rk small{margin-top:3px;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:#C7AC73}
-.nf-q{min-width:0;display:flex;flex-direction:column;gap:3px}
-.nf-q small{display:flex;align-items:center;gap:4px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(237,229,212,.55)}
-.nf-q span{font-size:.98rem;font-weight:500;color:#F6F2E9;line-height:1.3}
-.nf-lb{margin:0 0 6px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(199,172,115,.85)}
-.nf-s{list-style:none;margin:0 0 14px;padding:0}
-.nf-s li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.nf-s li:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
-.nf-no{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(199,172,115,.14);color:#D6C296;font-size:.74rem;font-weight:600;display:flex;align-items:center;justify-content:center}
-.nf-pt{flex:none;width:6px;height:6px;margin:0 9px;border-radius:50%;background:#C7AC73}
-.nf-t{flex:1;min-width:0;font-size:.86rem;line-height:1.4;color:#EDE5D4}
-.nf-x{flex:none;min-width:44px;text-align:right;font-size:.92rem;font-weight:600;color:#D6C296;font-variant-numeric:tabular-nums}.nf-x small{margin-right:1px;font-size:.7rem;font-weight:500;opacity:.7}
-.nf-ap{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.04)}
-.nf-ap p:last-child{margin:0;font-size:.84rem;line-height:1.55;color:#F6F2E9}
-.nf-bf{margin:0 0 12px;padding-left:11px;border-left:2px solid rgba(199,172,115,.5);font-size:.78rem;line-height:1.55;color:rgba(237,229,212,.66);font-style:italic}
-.nf-n{display:flex;align-items:center;gap:11px;margin:0 -16px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.07);text-decoration:none;color:inherit}
-.nf-ni{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(199,172,115,.12);color:#D6C296;display:flex;align-items:center;justify-content:center}
-.nf-nt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.nf-nt small{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(199,172,115,.85)}
-.nf-nt b{font-size:.82rem;font-weight:500;color:#EDE5D4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nf-n>svg{width:15px;height:15px;color:rgba(237,229,212,.5)}
+.nf{margin-top:12px;padding:12px 14px 4px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(199,172,115,.3)}
+.nf-h{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding-bottom:10px}
+.nf-rk{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(199,172,115,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.nf-rk b{font-size:1.1rem;font-weight:600;color:#fff}.nf-rk small{margin-top:2px;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:#C7AC73}
+.nf-ti{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nf-ti small{font:600 .6rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#C7AC73}
+.nf-ti b{font-size:.9rem;font-weight:500;color:#F4EEE1;line-height:1.3}
+.nf-h>svg{flex:none;width:15px;height:15px;color:rgba(233,226,210,.45)}
+.nf-s{list-style:none;margin:0;padding:0}
+.nf-s li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
+.nf-no{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(199,172,115,.15);color:#E3C98E;font-size:.66rem;font-weight:600;display:grid;place-items:center}
+.nf-pt{flex:none;width:5px;height:5px;margin:0 7px;border-radius:50%;background:#C7AC73}
+.nf-t{flex:1;min-width:0;font-size:.8rem;line-height:1.35;color:#EDE6D6}
+.nf-x{flex:none;font-size:.8rem;font-weight:600;color:#E3C98E;font-variant-numeric:tabular-nums}
+.nf-ap{margin:0;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:.78rem;line-height:1.45;color:#EDE6D6}
+.nf-ap small{display:block;margin-bottom:1px;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(199,172,115,.9)}
+.nf-bf{margin:0 0 8px;padding-left:9px;border-left:2px solid rgba(199,172,115,.45);font-size:.72rem;line-height:1.45;color:rgba(233,226,210,.6);font-style:italic}
+.nf-n{display:flex;align-items:center;gap:8px;padding:9px 0 8px;border-top:1px solid rgba(255,255,255,.07);text-decoration:none;color:#D9D1BF;font-size:.74rem}
+.nf-n svg{flex:none;color:#C7AC73}.nf-n span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nf-n small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#C7AC73;margin-right:3px}
 .ot{margin-top:14px}.ot .ac-h{margin-bottom:8px}.ot .ac-h h2{font-size:1.08rem}
 .ot-l{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.ot-l::-webkit-scrollbar{display:none}
 .ot-c{flex:none;width:118px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:10px 10px 9px;border-radius:14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(199,172,115,.3)}
@@ -3508,28 +3503,28 @@ const blocOutils=()=>`<section class="ot" aria-labelledby="otT"><div class="ac-h
 /* Nafila du jour écrite directement sur l'Accueil (25/12, sa demande) : textes de XA (Xurratul Ayni) sans changement */
 function blocNafila(){const j=jourJ(),x=XA.semaine[j];if(!x)return "";const J=x.jour,N=x.nuit;
  const S=J.s||[],parRk=S.some(([t])=>/^\d+(re|e) raka : /.test(t));
- const lig=S.map(([t,n],i)=>{const m=t.match(/^(\d+)(?:re|e) raka : (.*)$/);
-  return `<li>${m?`<span class="nf-no">${m[1]}</span>`:`<span class="nf-pt"></span>`}<span class="nf-t">${esc(m?m[2]:t)}</span><span class="nf-x">${n>1?`<small>×</small>${n}`:`1 fois`}</span></li>`;}).join("");
+ const lig=S.map(([t,n])=>{const m=t.match(/^(\d+)(?:re|e) raka : (.*)$/);
+  return `<li>${m?`<span class="nf-no">${m[1]}</span>`:`<span class="nf-pt"></span>`}<span class="nf-t">${esc(m?m[2]:t)}</span><span class="nf-x">${n>1?`×${n}`:`1 fois`}</span></li>`;}).join("");
  const ap=J.ap?J.ap.replace(/^Après le salam : /,""):"";
  return `<section class="nf" aria-labelledby="nfT">
- <header class="nf-h"><span id="nfT">Naafila · ${esc(x.j)}</span><a href="#nafila-jour-${j}">Xurratul Ayni ${icoFl}</a></header>
- <div class="nf-top">${J.rk?`<div class="nf-rk"><b>${J.rk}</b><small>rakas</small></div>`:""}<div class="nf-q"><small>${ico("horloge",13)} Moment</small><span>${esc(J.q)}</span></div></div>
- ${lig?`<p class="nf-lb">${parRk?"Raka par raka":"Dans chaque raka"}</p><ol class="nf-s">${lig}</ol>`:""}
- ${ap?`<div class="nf-ap"><p class="nf-lb">Après le salam</p><p>${esc(ap)}</p></div>`:""}
+ <a class="nf-h" href="#nafila-jour-${j}"><span class="nf-rk"><b>${J.rk||"·"}</b>${J.rk?`<small>rakas</small>`:""}</span><span class="nf-ti"><small id="nfT">Naafila du ${esc(x.j.toLowerCase())}</small><b>${esc(J.q)}</b></span>${icoFl}</a>
+ ${lig?`<ol class="nf-s" aria-label="${parRk?"Raka par raka":"Dans chaque raka"}">${lig}</ol>`:""}
+ ${ap?`<p class="nf-ap"><small>Après le salam</small>${esc(ap)}</p>`:""}
  ${J.bf?`<p class="nf-bf">${esc(J.bf)}</p>`:""}
- <a class="nf-n" href="#nafila-jour-${j}"><span class="nf-ni">${ico("lune",15)}</span><span class="nf-nt"><small>Cette nuit</small><b>${N.rk?N.rk+" rakas · ":""}${esc(N.q)}</b></span>${icoFl}</a></section>`;}
+ <a class="nf-n" href="#nafila-jour-${j}">${ico("lune",14)}<span><small>Cette nuit</small> ${N.rk?N.rk+" rakas · ":""}${esc(N.q)}</span></a></section>`;}
 const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
 const accueil5=()=>`<div class="mono acc-fin">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
+ ${titreBloc("À ne pas manquer")}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}
  ${blocNafila()}
  ${blocOutils()}
  ${blocMonProg()}
  ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
 </div>
 <div class="wrap">${blocDuJour().replace(/<a class="dj-l" href="#nafila-jour-[\s\S]*?<\/a>/,"")}</div>
-<div class="wrap">${titreBloc("À ne pas manquer")}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
+<div class="wrap"><section id="dirAcc" class="da"></section></div>
 </div>${pied(true)}`;
 PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono acc-fin">${blocPriereApp()}
 <div class="wrap">
