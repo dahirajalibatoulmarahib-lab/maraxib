@@ -195,6 +195,12 @@ body.nav-cache .fab-plus{bottom:calc(16px + env(safe-area-inset-bottom))}
 body.avec-mini .fab-plus{bottom:calc(166px + env(safe-area-inset-bottom))}body.avec-mini.nav-cache .fab-plus{bottom:calc(96px + env(safe-area-inset-bottom))}
 body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.livre-ov.ouvert) .fab-plus,body:has(.zv) .fab-plus{display:none}
 @media (min-width:900px){.fab-plus{bottom:24px!important;right:24px}}
+.ot{margin-top:14px}.ot .ac-h{margin-bottom:8px}.ot .ac-h h2{font-size:1.08rem}
+.ot-l{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.ot-l::-webkit-scrollbar{display:none}
+.ot-c{flex:none;width:118px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:10px 10px 9px;border-radius:14px;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(199,172,115,.3)}
+.ot-i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px;color:#D0B987;background:rgba(199,172,115,.12)}
+.ot-c b{font-size:.82rem;line-height:1.2;color:#fff}.ot-c small{font-size:.68rem;color:var(--doux);line-height:1.25}
+.ot-c:active{background:rgba(199,172,115,.14)}
 .rq2{display:flex;flex-direction:column;gap:6px;padding:2px 2px 6px}
 .rq2-cherche{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--doux);text-decoration:none;font-size:.86rem;margin-bottom:6px}.rq2-cherche svg{color:#D0B987}
 .rq2-h{margin:10px 4px 4px;font:600 .68rem var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#C7AC73}
@@ -3472,17 +3478,20 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
   ${c("#farata","farata","Farata","Laab · Julli",fF,nF,1)}
  </div><a class="jg-gn jv-gn" href="#genie"><span class="jv-logo jv-lg-p">${pmI("m_genie")}</span><span><b>Génie en herbe</b><small>Le jeu du Dahira · histoire, xassidas, leçons, lecture, culture islamique</small></span>${ico("droite",18)}</a></section>`;}
 /* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
+/* Outils du Dahira sur une seule ligne de l'Accueil (25/12, sa demande) : ajouter ici les prochains outils [lien, icône, nom, sous-titre] */
+const OUTILS=[["#kourel","direct","Kourel en direct","Tous sur la même page"],["#rep-choix","repetition","Répétition","PDF et son, A-B"],["#doll-xassida","doc","Doll Xassida","Ton recueil en PDF"],["#genie","trophee","Génie en herbe","Le jeu du Dahira"]];
+const blocOutils=()=>`<section class="ot" aria-labelledby="otT"><div class="ac-h"><h2 id="otT">Outils</h2></div><div class="ot-l">${OUTILS.map(([h,i,t,st])=>`<a class="ot-c" href="${h}"><span class="ot-i">${ico(i,20)}</span><b>${t}</b><small>${st}</small></a>`).join("")}</div></section>`;
 const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
 const accueil5=()=>`<div class="mono acc-fin">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
+ ${blocOutils()}
  ${blocMonProg()}
- ${blocJang().replace(/Jàng <small[^<]*<\/small>/,"Apprendre")}
+ ${blocJang().replace(/Jàng <small[^<]*<\/small>/,"Apprendre").replace(/<a class="jg-gn[\s\S]*?<\/a>/,"")}
  ${blocReprise()?`<div style="margin-top:12px">${blocReprise()}</div>`:""}
 </div>
 <div class="wrap">${blocDuJour()}</div>
-<div class="wrap">${blocHx()}</div>
 <div class="wrap">${titreBloc("À ne pas manquer")}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}<section id="dirAcc" class="da"></section></div>
 </div>${pied(true)}`;
 PAGES.accueil=()=>RANG_NV?accueil5():`<div class="mono acc-fin">${blocPriereApp()}
