@@ -476,6 +476,22 @@ html.pm-nacre .perle:not(.marque){background:radial-gradient(circle at 34% 28%,r
 html.pm-cristal .perle:not(.marque){background:radial-gradient(circle at 34% 26%,#fff 0 5%,rgba(255,255,255,0) 16%),conic-gradient(from 10deg,rgba(255,255,255,.35),rgba(255,255,255,0) 12%,rgba(0,0,0,.25) 25%,rgba(255,255,255,.3) 37%,rgba(0,0,0,.2) 50%,rgba(255,255,255,.35) 62%,rgba(0,0,0,.25) 75%,rgba(255,255,255,.3) 87%,rgba(255,255,255,.35)),radial-gradient(circle at 45% 40%,var(--p1),var(--p2) 45%,var(--p3) 85%,var(--p4))}
 html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,0,.45),inset 3px 3px 6px rgba(255,255,255,.3),0 8px 14px rgba(0,0,0,.45)}
 .reg-t{display:flex;align-items:center;gap:8px;margin:26px 0 8px;font-size:1.05rem;color:var(--or)}
+.rs{display:flex;flex-direction:column;gap:14px;padding:4px 2px}
+.rs-h{display:flex;flex-direction:column;gap:2px;padding:6px 2px 12px}.rs-h b{font:600 1.05rem var(--f-ui);color:#fff}.rs-h small{color:var(--doux);font-size:.8rem}
+.rs-l{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.rs-l span{display:flex;flex-direction:column;gap:2px;min-width:0}.rs-l b{font:600 .92rem var(--f-ui);color:#fff}.rs-l small{color:var(--doux);font-size:.78rem}
+.rs-l input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;transition:background .2s}
+.rs-l input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.rs-l input:checked{background:#C7AC73}.rs-l input:checked::after{transform:translateX(18px)}
+.rs-coupe{border-color:rgba(199,172,115,.35)}
+.rs-b{display:flex;flex-direction:column;gap:8px}.rs-t{font:600 .74rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--or);display:flex;justify-content:space-between}.rs-t b{color:#fff;letter-spacing:0}
+.rs-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rs-2{grid-template-columns:1fr 1fr}
+.rs-c{min-height:40px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#E8E2D4;font:500 .8rem var(--f-ui);cursor:pointer}
+.rs-c[aria-pressed="true"]{background:rgba(199,172,115,.16);border-color:rgba(199,172,115,.7);color:var(--or)}
+.rs-ess{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rs-ess .btn{justify-content:center}
+.rs-ouvre{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(199,172,115,.35);color:inherit;cursor:pointer}
+.rs-ouvre>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}.rs-ouvre b{font:600 .95rem var(--f-ui);color:#fff}.rs-ouvre small{color:var(--doux);font-size:.8rem}
+.rs-ouvre svg:last-child{width:18px;height:18px;color:var(--or)}.rs-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(199,172,115,.14);color:var(--or)}
 .reg-chap>.btn{margin:8px 16px 16px}
 .ap-perles{display:flex;justify-content:center;align-items:center;gap:6px;padding:18px 0 14px;border-bottom:1px solid var(--ligne)}
 .ap-perles .perle{position:static;transform:none!important;width:34px;height:34px}
@@ -3881,20 +3897,57 @@ const zCur=()=>listeZ().find(z=>z.id===W.cur)||ZIKRS[0];
 const tourW=()=>W.obj===99||W.obj===33?33:(W.obj>0&&W.obj<=100?W.obj:100);
 const cleJour=t=>new Date(t).toISOString().slice(0,10);
 let AC=null;
+const SON_T=[["bois","Bois"],["ebene","Ébène"],["ambre","Ambre"],["pierre","Pierre"],["cristal","Cristal"],["clic","Compteur"],["goutte","Goutte"],["cloche","Clochette"],["doux","Feutré"]];
+const SON_F=[["carillon","Carillon"],["cloche","Cloche"],["gong","Gong doux"],["double","Deux notes"]];
+const SON_V=[[10,"Légère"],[20,"Moyenne"],[35,"Forte"]];
 function sonPerle(fin){
   if(W.son==="muet"||!(W.vol>0))return;
+  if(!fin&&W.mode==="tour")return;
   try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();}
   if(AC.state==="suspended")AC.resume();
-  const c=AC,t=c.currentTime,P=W.son==="pierre"?{f:3300,b:4300,q:7}:W.son==="cristal"?{f:5200,b:6400,q:11}:{f:1850,b:2500,q:3.2};
+  const c=AC,t=c.currentTime;
   const V=c.createGain();V.gain.value=Math.min(1,Math.max(0,(W.vol??70)/100));V.connect(c.destination);
-  const choc=(t0,f,g,d)=>{const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*.62,t0+d);k.gain.setValueAtTime(g,t0);k.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(k);k.connect(V);o.start(t0);o.stop(t0+d+.02);};
-  const bruit=(t0,f,q,g,d)=>{const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*d)),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
-   const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;const k=c.createGain();k.gain.value=g;s.connect(bp);bp.connect(k);k.connect(V);s.start(t0);};
-  /* deux perles qui s'entrechoquent : deux petits chocs très rapprochés */
-  bruit(t,P.b,P.q,.9,.03);choc(t,P.f,.32,.035);bruit(t+.017,P.b*1.07,P.q,.42,.024);choc(t+.017,P.f*1.09,.14,.03);
-  if(fin&&W.fin!==false){choc(t+.06,392,.22,.7);choc(t+.06,588,.1,.8);}
+  const choc=(t0,f,g,d,ty="sine",f2=.62)=>{const o=c.createOscillator(),k=c.createGain();o.type=ty;o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*f2,t0+d);k.gain.setValueAtTime(g,t0);k.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(k);k.connect(V);o.start(t0);o.stop(t0+d+.02);};
+  const bruit=(t0,f,q,g,d,ty="bandpass")=>{const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*d)),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
+   const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type=ty;bp.frequency.value=f;bp.Q.value=q;const k=c.createGain();k.gain.value=g;s.connect(bp);bp.connect(k);k.connect(V);s.start(t0);};
+  const cloche=(t0,f,g,d)=>[[1,1],[2.76,.45],[5.4,.2],[8.93,.08]].forEach(([m,a])=>choc(t0,f*m,g*a,d*(1.1-m/12),"sine",.999));
+  const perles=P=>{bruit(t,P.b,P.q,.9*(P.g||1),.03);choc(t,P.f,.32*(P.g||1),.035);bruit(t+.017,P.b*1.07,P.q,.42*(P.g||1),.024);choc(t+.017,P.f*1.09,.14*(P.g||1),.03);};
+  const ty=W.son;
+  if(!(fin&&W.mode==="tour")){
+   if(ty==="pierre")perles({f:3300,b:4300,q:7});
+   else if(ty==="cristal")perles({f:5200,b:6400,q:11});
+   else if(ty==="ebene")perles({f:1250,b:1700,q:2.6,g:1.1});
+   else if(ty==="ambre")perles({f:2450,b:3100,q:5,g:.8});
+   else if(ty==="clic"){bruit(t,3800,1.2,.7,.012,"highpass");choc(t,1900,.18,.012,"square",.9);bruit(t+.05,2600,1.4,.35,.012,"highpass");choc(t+.05,1400,.08,.012,"square",.9);}
+   else if(ty==="goutte"){const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(1700,t+.06);k.gain.setValueAtTime(.0001,t);k.gain.exponentialRampToValueAtTime(.5,t+.008);k.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(k);k.connect(V);o.start(t);o.stop(t+.16);}
+   else if(ty==="cloche")cloche(t,1760,.16,.45);
+   else if(ty==="doux"){choc(t,190,.55,.09,"sine",.7);bruit(t,600,.8,.35,.05,"lowpass");}
+   else perles({f:1850,b:2500,q:3.2});}
+  if(fin&&W.fin!==false){const t1=t+(W.mode==="tour"?0:.06),f=W.finT||"carillon";
+   if(f==="cloche")cloche(t1,523,.3,1.6);
+   else if(f==="gong"){choc(t1,98,.5,2.2,"sine",.98);choc(t1,147,.22,1.8,"sine",.99);choc(t1,262,.08,1.2,"sine",.99);}
+   else if(f==="double"){choc(t1,880,.2,.35,"sine",.999);choc(t1+.16,1175,.2,.5,"sine",.999);}
+   else{choc(t1,392,.22,.7);choc(t1,588,.1,.8);}}
   }catch(e){}
 }
+function vibreP(fin,obj){try{if(!navigator.vibrate)return;if(obj){navigator.vibrate([220,90,220]);return;}if(!W.vib)return;const d=W.vibF||10;navigator.vibrate(fin?[d*2.5,45,d*2.5]:d);}catch(e){}}
+function reglSonCorps(){const lab=(SON_T.find(x=>x[0]===W.son)||["muet","Silencieux"])[1];
+ return `<div class="rs" id="regSon">
+ <label class="rs-l rs-coupe"><span><b>Son du chapelet</b><small>${W.son==="muet"?"Coupé":esc(lab)+" · "+(W.vol??70)+" %"}</small></span><input type="checkbox" ${W.son!=="muet"?"checked":""} onchange="regSon('son',this.checked?(W.sonAv&&W.sonAv!=='muet'?W.sonAv:'bois'):'muet')"></label>
+ <div class="rs-b"><span class="rs-t">Type de son</span><div class="rs-g">${SON_T.map(([v,l])=>`<button type="button" class="rs-c" aria-pressed="${W.son===v}" onclick="regSon('son','${v}')">${l}</button>`).join("")}</div></div>
+ <div class="rs-b"><span class="rs-t">Volume <b id="volVal">${W.vol??70} %</b></span><input class="vol" type="range" min="0" max="100" step="5" value="${W.vol??70}" aria-label="Volume du son" oninput="volPerle(this.value)" onchange="volPerle(this.value,1)"></div>
+ <div class="rs-b"><span class="rs-t">Quand sonner</span><div class="rs-g rs-2">${[["chaque","À chaque perle"],["tour","Fin de tour seulement"]].map(([v,l])=>`<button type="button" class="rs-c" aria-pressed="${(W.mode||"chaque")===v}" onclick="regSon('mode','${v}')">${l}</button>`).join("")}</div></div>
+ <label class="rs-l"><span><b>Son de fin de tour</b><small>À chaque tour complet et à l'objectif</small></span><input type="checkbox" ${W.fin!==false?"checked":""} onchange="regSon('fin',this.checked)"></label>
+ ${W.fin!==false?`<div class="rs-b"><div class="rs-g">${SON_F.map(([v,l])=>`<button type="button" class="rs-c" aria-pressed="${(W.finT||"carillon")===v}" onclick="regSon('finT','${v}')">${l}</button>`).join("")}</div></div>`:""}
+ <label class="rs-l"><span><b>Vibration</b><small>À chaque perle, sur téléphone</small></span><input type="checkbox" ${W.vib?"checked":""} onchange="regSon('vib',this.checked)"></label>
+ ${W.vib?`<div class="rs-b"><div class="rs-g rs-3">${SON_V.map(([v,l])=>`<button type="button" class="rs-c" aria-pressed="${(W.vibF||10)===v}" onclick="regSon('vibF',${v})">${l}</button>`).join("")}</div></div>`:""}
+ <div class="rs-ess"><button class="btn btn-ligne" type="button" onclick="essaiSon(0)">${ico("play",16)} Une perle</button><button class="btn btn-ligne" type="button" onclick="essaiSon(1)">${ico("play",16)} Fin de tour</button></div></div>`;}
+function essaiSon(f){const m=W.mode;if(!f)W.mode="chaque";sonPerle(!!f);W.mode=m;vibreP(!!f);}
+function regSon(k,v){if(k==="son"&&W.son!=="muet")W.sonAv=W.son;W[k]=v;sauveW();
+ if(k==="son"&&v!=="muet")essaiSon(0);else if(k==="finT")essaiSon(1);else if(k==="vibF"||k==="vib"&&v)vibreP(false);else if(k==="mode")essaiSon(v==="tour"?1:0);
+ const e=$("#regSon");if(e)e.outerHTML=reglSonCorps();if(typeof majWM==="function"&&$("#wmSon"))majWM();const r=$("#rsResume");if(r)r.textContent=resumeSon();}
+const resumeSon=()=>W.son==="muet"?"Son coupé":(SON_T.find(x=>x[0]===W.son)||["","Bois"])[1]+" · "+(W.vol??70)+" %"+(W.mode==="tour"?" · fin de tour":"")+(W.vib?" · vibration":"");
+function reglSon(){feuille(`<div class="rs-h"><b>Réglage du son</b><small>Chapelet du Wird et des zikrs</small></div>${reglSonCorps()}`,"rs-f");}
 const NB_P=18,ESP=52,GAP=86,SAG=.00032;
 const posP=i=>{const c=NB_P/2,x=(i-c)*ESP+(i>=c?GAP/2:-GAP/2);return [x,SAG*x*x];};
 function filPath(){let d="";for(let x=-700;x<=700;x+=20)d+=(d?"L":"M")+(x+700)+","+(SAG*x*x).toFixed(1);return d;}
@@ -3940,7 +3993,7 @@ function perle(e){
   const k=cleJour(Date.now());W.jours[k]=(W.jours[k]||0)+1;
   const finTour=n%tourW()===0,finObj=W.obj>0&&n===W.obj;
   sonPerle(finTour||finObj);
-  try{if(navigator.vibrate){if(finObj)navigator.vibrate([220,90,220]);else if(W.vib)navigator.vibrate(finTour?[25,45,25]:10);}}catch(e){}
+  vibreP(finTour,finObj);
   if(finObj){const q=sessionFaite();toast(q?`Session du ${q==="m"?"matin":"soir"} accomplie, qu'Allah l'accepte`:"Objectif atteint, qu'Allah l'accepte");
    bloqueW=now+1800;const F=$("#kzFin");if(F){F.innerHTML=`<b>${W.obj}</b><small>Objectif atteint</small>`;F.classList.add("on");}
    setTimeout(()=>{W.n[W.cur]=0;sauveW();majWird(false);const F=$("#kzFin");if(F)F.classList.remove("on");},1800);}
@@ -3979,11 +4032,7 @@ function regChapHTML(){return `<div class="reg-chap" id="regChap">
  ${apercuPerles()}
  <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Matière des perles</b><small>Pour tous les chapelets du site</small></span><div class="row" style="gap:6px">${PERLE_M.map(([v,l])=>`<button class="chip" aria-pressed="${W.perleM===v}" onclick="regPerle('perleM','${v}')">${l}</button>`).join("")}</div></div>
  <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Couleur des perles</b><small>${esc((PERLE_C.find(x=>x[0]===W.perleC)||PERLE_C[0])[1])}</small></span><div class="row" style="gap:8px">${PERLE_C.map(([v,l,c])=>`<button class="pastille${W.perleC===v?" on":""}" type="button" title="${l}" aria-label="${l}" aria-pressed="${W.perleC===v}" onclick="regPerle('perleC','${v}')" style="background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 45%,${c[3]})"></button>`).join("")}</div></div>
- <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Son des perles</b><small>Le bruit à chaque perle égrenée</small></span><div class="row" style="gap:6px">${[["bois","Bois"],["pierre","Pierre"],["cristal","Cristal"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="regPerle('son','${v}')">${l}</button>`).join("")}</div></div>
- <div class="ligne" style="flex-wrap:wrap"><span class="mid"><b>Volume du son</b><small>Glissez pour baisser ou monter · <b id="volVal">${W.vol??70} %</b></small></span><input class="vol" type="range" min="0" max="100" step="5" value="${W.vol??70}" aria-label="Volume du son des perles" oninput="volPerle(this.value)" onchange="volPerle(this.value,1)"></div>
- <label class="ligne" style="cursor:pointer"><span class="mid"><b>Son de fin de tour</b><small>Un son plus long à chaque tour complet et à l'objectif</small></span><input type="checkbox" ${W.fin!==false?"checked":""} onchange="regPerle('fin',this.checked)" style="width:24px;height:24px;accent-color:#C7AC73"></label>
- <label class="ligne" style="cursor:pointer"><span class="mid"><b>Vibration</b><small>Une petite vibration à chaque perle (téléphone)</small></span><input type="checkbox" ${W.vib?"checked":""} onchange="regPerle('vib',this.checked)" style="width:24px;height:24px;accent-color:#C7AC73"></label>
- <button class="btn btn-ligne" type="button" style="margin-top:6px" onclick="sonPerle(false)">${ico("son",16)} Écouter un essai</button></div>`;}
+ ${reglSonCorps()}</div>`;}
 /* Grande Ziar 2026 : 26 décembre 2026, Touba Darou Minam, compte à rebours J- */
 const ZIAR={date:Date.UTC(2026,11,26),jourTxt:"Samedi 26 décembre 2026",lieu:"Touba Darou Minam",
  /* Départ de Pikine : vendredi 25/12 à 20 h (Ousmane, 22/12) ; heure de Dakar = UTC */
@@ -4587,7 +4636,7 @@ PAGES.chapelet=()=>{const z=zCur();
   <div class="stack" style="gap:8px"><span class="eyebrow">Objectif</span><div class="row" style="gap:6px">${[[33,"33"],[99,"99"],[100,"100"],[1000,"1 000"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.obj===v}" onclick="objW(${v})">${l}</button>`).join("")}<button class="chip" aria-pressed="${W.obj>0&&![33,99,100,1000].includes(W.obj)}" onclick="objAutre()">${W.obj>0&&![33,99,100,1000].includes(W.obj)?W.obj:"Mon nombre"}</button><button class="chip" aria-pressed="${!(W.obj>0)}" onclick="objW(0)">Libre</button></div>
   <form class="obj-f" id="objF" hidden onsubmit="objVal(event)"><input id="objIn" type="number" inputmode="numeric" min="1" max="100000" placeholder="Ex. 313" aria-label="Mon objectif"><button class="btn btn-or" type="submit">Valider</button></form>
   <p class="note" style="margin:0">${W.obj>0?`À ${W.obj}, le chapelet vibre, s'arrête un instant et repart à zéro.`:"Libre : vous comptez sans limite."}</p></div>
-  <div class="stack" style="gap:8px"><span class="eyebrow">Son du chapelet</span><div class="row" style="gap:6px">${[["bois","Perles en bois"],["pierre","Perles en pierre"],["muet","Silencieux"]].map(([v,l])=>`<button class="chip" aria-pressed="${W.son===v}" onclick="sonW('${v}')">${l}</button>`).join("")}<button class="chip" aria-pressed="${W.vib}" onclick="vibW()">${ico("vibre",16)} Vibration</button></div><a class="lien-or" href="#parametres" style="font-size:.85rem">Couleur des perles, volume et autres réglages →</a></div>
+  <button type="button" class="rs-ouvre" onclick="reglSon()"><span class="rs-ic">${ico("son",20)}</span><span><b>Réglage du son</b><small id="rsResume">${resumeSon()}</small></span>${icoFl}</button><a class="lien-or" href="#parametres" style="font-size:.85rem">Couleur et matière des perles →</a>
   <div class="card stack"><div class="row" style="justify-content:space-between"><span class="eyebrow">Ma semaine</span><span class="note">perles égrenées par jour</span></div><div class="semaine" id="wSem">${semaineHTML()}</div></div>
   <a class="btn btn-doux" href="#programme">${ico("reveil",16)} Programmer mes heures de zikr</a>
   ${z.perso?`<button class="btn btn-ligne" type="button" onclick="supprimeZ()">Retirer ce zikr</button>`:""}
@@ -7000,7 +7049,7 @@ function lectureWM(cle){const nom=NOM_WM[cle];WM.cle=cle;WM.S=etapesWM(cle);
  const B=Array.from({length:NB_P},(_,i)=>{const [x,y]=posP(i);return `<span class="perle" style="transform:translate(${x}px,${y}px)"></span>`;}).join("");
  return `<div class="wm-lect${WMP[cle]&&WM_MONO?" mono":""}" id="wmL">
   <div class="wm-top"><a class="wm-ib" href="#wird-choix" aria-label="Retour au choix du wird">${ico("gauche",22)}</a><b>${nom} · Ma'houz</b><button class="wm-ib" type="button" aria-label="Aide" onclick="ouvreAide('wird-chapelet')">${AIDE_SVG}</button></div>
-  <div class="wm-row"><button class="wm-ib" type="button" id="wmSon" onclick="sonWMt()" aria-label="Son du chapelet">${ico("son",20)}</button><span class="wm-pill">${nom}</span><span class="wm-pg" id="wmPg"></span></div>
+  <div class="wm-row"><button class="wm-ib" type="button" id="wmSon" onclick="sonWMt()" aria-label="Réglage du son">${ico("son",20)}</button><span class="wm-pill">${nom}</span><span class="wm-pg" id="wmPg"></span></div>
   <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button>${WMP[cle]?`<button class="wm-ib wm-mono" type="button" id="wmMono" aria-pressed="${WM_MONO}" onclick="monoWM()" aria-label="Lire en une seule couleur"><i></i></button>`:""}</div>
   <div class="wm-zone wm-zf" id="wmZone"><div class="wm-f" id="wmF"><small class="wm-lb" id="wmLb"></small><p class="wm-tx" id="wmTx"></p></div></div>
   <div class="wm-cpt"><button class="wm-fl" type="button" onclick="pasWM(-1)" aria-label="Formule précédente">«</button><span class="wm-n"><b id="wmN">00</b><i id="wmT">/1</i></span><button class="wm-fl" type="button" onclick="pasWM(1)" aria-label="Formule suivante">»</button><button class="wm-raz" type="button" onclick="razWM(this)" aria-label="Tout remettre à zéro">${ico("reset",18)}</button></div>
@@ -7025,7 +7074,7 @@ function majWM(){const s=WM.S[WM.i];if(!s||!$("#wmL"))return;const ar=WM.v==="ar
 let dWM=0;
 function egreneWM(){const now=performance.now();if(now-dWM<90)return;dWM=now;const s=WM.S[WM.i];if(!s)return;const id=idWM(s);let v=WMC[id]||0;
  if(v>=s.n){pasWM(1,true);return;}
- v++;WMC[id]=v;sauveWM();const fin=v>=s.n;sonPerle(fin);try{if(W.vib&&navigator.vibrate)navigator.vibrate(fin?[25,45,25]:10);}catch(e){}
+ v++;WMC[id]=v;sauveWM();const fin=v>=s.n;sonPerle(fin);vibreP(fin);
  const P=$("#wmP");if(P){P.classList.add("glisse");P.querySelectorAll(".perle").forEach((e,i)=>{const [x,y]=posP(i+1);e.style.transform=`translate(${x}px,${y}px)`;});
   setTimeout(()=>{P.classList.remove("glisse");P.querySelectorAll(".perle").forEach((e,i)=>{const [x,y]=posP(i);e.style.transform=`translate(${x}px,${y}px)`;});},165);}
  majWM();
@@ -7033,7 +7082,7 @@ function egreneWM(){const now=performance.now();if(now-dWM<90)return;dWM=now;con
 function pasWM(d,auto){if(d>0&&!auto){const s=WM.S[WM.i];if(s&&(WMC[idWM(s)]||0)<s.n){toast(s.n>1?"Égrène d'abord les "+s.n+" répétitions":"Égrène d'abord cette formule");return;}}const j=WM.i+d;if(j<0||j>=WM.S.length){toast(j<0?"Début du wird":"Fin du wird");return;}WM.i=j;try{localStorage.setItem("djm-wm-f-"+WM.cle,String(j));}catch(e){}majWM();}
 let razA=0;
 function razWM(b){if(b&&Date.now()-razA>3000){razA=Date.now();b.classList.add("arme");toast("Touchez encore ↺ pour tout remettre à zéro");setTimeout(()=>b.classList.remove("arme"),3000);return;}razA=0;if(b)b.classList.remove("arme");WM.S.forEach(s=>delete WMC[idWM(s)]);sauveWM();WM.i=0;try{localStorage.setItem("djm-wm-f-"+WM.cle,"0");}catch(e){}majWM();toast("Compteurs remis à zéro");}
-function sonWMt(){W.son=W.son==="muet"?"bois":"muet";sauveW();majWM();toast(W.son==="muet"?"Chapelet silencieux":"Son du chapelet activé");}
+function sonWMt(){reglSon();}
 addEventListener("resize",()=>{if($("#wmL"))tailleWM();});
 /* « À savoir sur le wird » : cartes numérotées, chevron (textes du livret inchangés) */
 const savoirWM2=()=>`<div class="wm-savoir v2"><span class="wm-s2-eb">À savoir</span>${WIRD.sections.map((x,i)=>`<details class="wm-sec2"><summary><i class="wm-s2-n">${pad2(i+1)}</i><b>${x.t}</b><span class="wm-s2-ch" aria-hidden="true"></span></summary><div class="wm-corps">${x.h}</div></details>`).join("")}
