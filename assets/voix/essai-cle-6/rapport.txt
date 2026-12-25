@@ -1,0 +1,3 @@
+cle: absente
+francais-1: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Neither authorization header nor xi-api-key received, please provide one.","status":"needs_authorization","request_id":"a63f4b8b75070d29931e595fb2be73eb"}}
+francais-2: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Neither authorization header nor xi-api-key received, please provide one.","status":"needs_authorization","request_id":"24b1b881ec71f90613fc3e748aff39d5"}}
