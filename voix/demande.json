@@ -1,4 +1,15 @@
-{"lot":"essai-cle-5","items":[
- {"id":"francais-1","model":"eleven_multilingual_v2","text":"Bienvenue dans le cours Apprendre à lire."},
- {"id":"francais-2","model":"eleven_multilingual_v2","text":"Écoute bien, puis répète la lettre."}
-]}
+{
+ "lot": "essai-cle-6",
+ "items": [
+  {
+   "id": "francais-1",
+   "model": "eleven_multilingual_v2",
+   "text": "Bienvenue dans le cours Apprendre à lire."
+  },
+  {
+   "id": "francais-2",
+   "model": "eleven_multilingual_v2",
+   "text": "Écoute bien, puis répète la lettre."
+  }
+ ]
+}
