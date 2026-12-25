@@ -2697,7 +2697,15 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .acc-fin .ac-h{margin-bottom:10px}.acc-fin .ac-h h2{font-size:1.08rem}
 .acc-fin .section.jg,.acc-fin .dj-rail{padding-top:18px}
 .acc-fin .jg-g{gap:8px}
-.acc-fin .jg-c.jv{padding:10px 12px;border-radius:16px;box-shadow:none}
+.acc-fin .jg-c.jv{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"l t p" "l e e" "b b b";column-gap:9px;row-gap:1px;align-items:center;padding:8px 10px;border-radius:14px;box-shadow:none;min-height:0}
+.acc-fin .jg-c.jv::before,.acc-fin .jg-c.jv .jv-fond,.acc-fin .jg-c.jv>small{display:none}
+.acc-fin .jg-c.jv .jv-top{display:contents}
+.acc-fin .jg-c.jv .jv-logo{grid-area:l;width:30px!important;height:30px!important;border-radius:9px}
+.acc-fin .jg-c.jv .jv-logo img,.acc-fin .jg-c.jv .jv-logo svg{max-width:18px!important;max-height:18px!important}
+.acc-fin .jg-c.jv .jv-pct{grid-area:p;padding:2px 6px;font-size:.64rem}
+.acc-fin .jg-c.jv>b{grid-area:t;font-size:.84rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-fin .jg-c.jv>em{grid-area:e;margin:0!important;font-size:.66rem!important}.acc-fin .jg-c.jv>em b{font-size:inherit!important}
+.acc-fin .jg-c.jv .jv-bar{grid-area:b;height:3px!important;margin-top:6px!important}
 .acc-fin .jv-top{margin-bottom:4px}
 .acc-fin .jv-logo{width:38px;height:38px;border-radius:12px}.acc-fin .jv-logo svg,.acc-fin .jv-logo img{max-width:22px;max-height:22px}
 .acc-fin .jg-c.jv b{font-size:.94rem}.acc-fin .jg-c small{font-size:.72rem}
