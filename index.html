@@ -8062,9 +8062,12 @@ async function majPush(){if(!NT.push||!pushPossible())return;try{const reg=await
    Les notifications du téléphone (Android, iPhone) sont programmées aux mêmes heures : elles arrivent aussi ici. */
 const BX_CAT={rappel:["Mes rappels","reveil"],priere:["Prière","minaret"],dahira:["Dahira","dahira"],direct:["En direct","direct"],nouv:["Nouveautés","etoile"],compte:["Mon compte","compte"]};
 let BX={L:[],sync:0,vus:{},dz:0};try{const x=JSON.parse(localStorage.getItem("djm-boite")||"null");if(x)BX={...BX,...x};}catch(e){}
+/* 25/12 : titres sans emoji (l'icône de la catégorie suffit) ; un seul « en direct » par chaîne et par jour */
+const sansEmoji=t=>String(t||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"");
+try{const vu=new Set();BX.L=BX.L.filter(x=>{x.t=sansEmoji(x.t);if(x.c!=="direct")return true;const k=String(x.id).split("|")[1]+"|"+new Date(x.at).toISOString().slice(0,10);if(vu.has(k))return false;vu.add(k);return true;});}catch(e){}
 const sauveBX=()=>{try{localStorage.setItem("djm-boite",JSON.stringify(BX));}catch(e){}};
 let BXF="tout";
-function boiteAjoute(id,c,t,b,h,at){if(BX.L.some(x=>x.id===id))return false;if(NT.boite&&NT.boite[c]===false)return false;
+function boiteAjoute(id,c,t,b,h,at){t=sansEmoji(t);if(BX.L.some(x=>x.id===id))return false;if(NT.boite&&NT.boite[c]===false)return false;
  BX.L.unshift({id,c,t,b:b||"",h:h||"",at:at||Date.now(),lu:false});BX.L.sort((a,z)=>z.at-a.at);BX.L=BX.L.slice(0,120);return true;}
 function majCloche(){const n=BX.L.filter(x=>!x.lu).length,e=$("#bxN");if(e){e.hidden=!n;e.textContent=n>9?"9+":n;}const b=$("#btnBoite");if(b)b.classList.toggle("on",n>0);}
 async function boiteSync(){const now=Date.now(),prem=!BX.sync;
@@ -8078,7 +8081,7 @@ async function boiteSync(){const now=Date.now(),prem=!BX.sync;
  BX.sync=now;
  NOUV_ACC.forEach(n=>{const k="n|"+n.h;if(!BX.vus[k]){BX.vus[k]=1;if(!prem)boiteAjoute(k,"nouv","✨ "+n.t,"Nouveau dans l'appli",n.h);}});
  sauveBX();majCloche();
- if(!(NT.boite&&NT.boite.direct===false)&&typeof chargeDirect==="function"){try{const dd=await chargeDirect();chainesDirect(dd).filter(c=>c.live&&c.live.id).forEach(c=>boiteAjoute("dl|"+c.h+"|"+c.live.id,"direct","🔴 "+c.nom+" en direct",c.live.t||"","#direct"));sauveBX();majCloche();}catch(e){}}
+ if(!(NT.boite&&NT.boite.direct===false)&&typeof chargeDirect==="function"){try{const dd=await chargeDirect();chainesDirect(dd).filter(c=>c.live&&c.live.id).forEach(c=>boiteAjoute("dl|"+c.h+"|"+cleJour(now),"direct","🔴 "+c.nom+" en direct",c.live.t||"","#direct"));sauveBX();majCloche();}catch(e){}}
  if(typeof COMPTE!=="undefined"&&COMPTE&&now-(BX.dz||0)>15*6e4&&!(NT.boite&&NT.boite.dahira===false)){BX.dz=now;sauveBX();
   try{await tokFb();const lim=now-14*864e5;
    const [A,S,E]=await Promise.all([chargeAnnonces().catch(()=>[]),fsQuery("sondages","cible","tous").catch(()=>[]),fsList("evenements").catch(()=>[])]);
