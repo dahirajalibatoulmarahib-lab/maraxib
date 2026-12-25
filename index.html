@@ -6576,7 +6576,7 @@ function grandsRdv(){const t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),L=[];
  return L.sort((a,b)=>a.j-b.j);}
 function blocGrandsRdv(){const L=grandsRdv();if(!L.length)return "";
  return `<div class="ann-z"><div class="ann" id="ann" aria-roledescription="carrousel" aria-label="Grands rendez-vous">${L.map((x,i)=>`<${x.h?`a href="${x.h}"`:"div"} class="an${i?"":" an-or"}"><img class="an-ph" src="${x.ph}" alt="" loading="${i?"lazy":"eager"}"><span class="an-g"></span>
-  <span class="an-m"><b>${x.j?"J-"+x.j:"J"}</b><small>${x.j?"jours":"aujourd'hui"}</small></span>
+  <span class="an-m"><b>${x.j?"J-"+x.j:"J"}</b>${x.j===1?"<small>demain</small>":x.j?"":"<small>aujourd'hui</small>"}</span>
   <span class="an-c"><span class="an-eb">${esc(x.eb)}</span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></${x.h?"a":"div"}>`).join("")}</div>
  <div class="ann-pts" aria-hidden="true">${L.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;}
 /* Adiya mensuel mis en avant sur la page du Dahira */
@@ -6595,7 +6595,7 @@ PAGES.dahira=()=>`<div class="mono">
 ${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira","","userplus")}</div>`}
  <div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div>
  <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
- <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px"><img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">${blocRdv()}<div id="ptDah" style="width:100%"></div><button class="btn btn-ligne btn-p" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner ma présence</button></div>${dernierResume()}</div>
+ <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px">${new Date(rdv().iso+"T00:00:00Z").getUTCDay()===0?`<img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">`:""}${blocRdv()}<div id="ptDah" style="width:100%"></div><button class="btn btn-ligne btn-p" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner ma présence</button></div>${dernierResume()}</div>
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","#grands-jours")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Répétition des kurels</h2><a href="#repetition">Le calendrier</a></div>${repKurels()}<div class="stack" style="gap:8px;margin-top:12px">${porte("#kourel","","repetition","Répétition en direct","Lancer · Rejoindre par QR")}${porte("#kourel-prestation","","micro","Prestation en direct","Ouverte à tous")}</div><a class="lj-barre" href="#coran-semaine" style="--lc:#0F3A32;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
  <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${GROUPES_A.map(G=>barreL(G.tout,artsDe(G.k).length+" textes",G.t,"",G.pic)).join("")}</div></div>
