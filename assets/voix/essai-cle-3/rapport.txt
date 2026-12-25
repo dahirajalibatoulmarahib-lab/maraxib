@@ -1,0 +1,6 @@
+cle: presente
+secrets visibles: ANDROID_KEY_PASSWORD, CLOUDFLARE_API_TOKEN, ELEVENLABS_API_KEY, github_token
+variables visibles: 
+declenche par: push (dahirajalibatoulmarahib-lab)
+francais-1: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"1d36cb5d58c4dfb55f0986ac2799e1c2"}}
+francais-2: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"fbb5f2578bffcad0eea5e7ad1fcf94f4"}}
