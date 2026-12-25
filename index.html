@@ -3504,7 +3504,7 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
 /* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
 /* Outils du Dahira sur une seule ligne de l'Accueil (25/12, sa demande) : ajouter ici les prochains outils [lien, icône, nom, sous-titre] */
 const OUTILS=[["#kourel","direct","Kourel en direct","Tous sur la même page"],["#rep-choix","repetition","Répétition","PDF et son, A-B"],["#doll-xassida","doc","Doll Xassida","Ton recueil en PDF"],["#genie","trophee","Génie en herbe","Le jeu du Dahira"]];
-const blocOutils=()=>`<section class="ot" aria-labelledby="otT"><div class="ac-h"><h2 id="otT">Outils</h2></div><div class="ot-l">${OUTILS.map(([h,i,t,st])=>`<a class="ot-c" href="${h}"><span class="ot-i">${ico(i,20)}</span><b>${t}</b><small>${st}</small></a>`).join("")}</div></section>`;
+const blocOutils=()=>`<section class="ot" aria-labelledby="otT"><div class="ac-h"><h2 id="otT">Nouveautés</h2></div><div class="ot-l">${OUTILS.map(([h,i,t,st])=>`<a class="ot-c" href="${h}"><span class="ot-i">${ico(i,20)}</span><b>${t}</b><small>${st}</small></a>`).join("")}</div></section>`;
 /* Nafila du jour écrite directement sur l'Accueil (25/12, sa demande) : textes de XA (Xurratul Ayni) sans changement */
 function blocNafila(){const j=jourJ(),x=XA.semaine[j];if(!x)return "";const J=x.jour,N=x.nuit;
  const S=J.s||[],parRk=S.some(([t])=>/^\d+(re|e) raka : /.test(t));
