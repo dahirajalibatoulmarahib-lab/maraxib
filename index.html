@@ -250,6 +250,43 @@ body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.liv
 .mini .barre{position:absolute;left:14px;right:14px;bottom:4px;height:2px;margin:0}
 @media (min-width:900px){.mini{left:auto;right:24px;bottom:24px;width:380px}}
 body.avec-mini main{padding-bottom:180px}
+/* Lecteur « Cercle » (26/12, choix d'Ousmane) : photo ronde dans un anneau de progression laiton qu'on peut faire glisser, commandes en icônes, fond réglable (photo du son floutée, Grande Mosquée ou uni) */
+.cx{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;border:1px solid var(--trait);background:var(--fond,#1B3732)}
+.cx-fond{position:absolute;inset:-40px;z-index:-2;background-size:cover;background-position:center;transition:background-image .6s}
+.cx-fond.photo{filter:blur(34px) brightness(.42) saturate(1.15)}.cx-fond.mosquee{inset:0;filter:brightness(.3) saturate(.9)}.cx-fond.uni{display:none}
+.cx::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,28,25,.15),rgba(12,28,25,.6))}
+.cx-haut{align-self:stretch;display:flex;align-items:center;gap:8px}
+.cx-n{flex:1;font-size:.82rem;color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-b{width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:var(--perle);display:grid;place-items:center;cursor:pointer;flex:none}.cx-b.or{color:var(--or)}
+.cx-anneau{--p:0;position:relative;width:min(76vw,300px);aspect-ratio:1;margin:14px auto 0;border-radius:50%;background:conic-gradient(var(--or) calc(var(--p)*360deg),rgba(255,255,255,.12) 0);display:grid;place-items:center;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cx-disque{width:calc(100% - 8px);aspect-ratio:1;border-radius:50%;background:#14302B;display:grid;place-items:center}
+.cx-disque>*{width:calc(100% - 26px)!important;height:auto!important;aspect-ratio:1;border-radius:50%!important;object-fit:cover;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);border:0!important}
+.cx-pt{position:absolute;inset:0;transform:rotate(calc(var(--p)*360deg));pointer-events:none}
+.cx-pt::after{content:"";position:absolute;left:50%;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--perle);box-shadow:0 0 0 4px rgba(199,172,115,.35)}
+.cx-t{display:flex;align-items:baseline;gap:6px;margin-top:20px;font-variant-numeric:tabular-nums}
+.cx-t>span:first-child{font-size:2.1rem;font-weight:300;letter-spacing:-.02em;line-height:1}
+.cx-d{font-size:.85rem;color:var(--doux)}
+.cx-titre{margin:10px 0 0;font-size:1.22rem;line-height:1.25;font-weight:600;text-align:center;color:var(--perle)}
+.cx-voix{margin-top:3px;font-size:.82rem;color:var(--doux);text-align:center}
+.cx-seek{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cx-ctrl{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.cx-i{width:50px;height:50px;border:none;background:none;color:var(--perle);display:grid;place-items:center;cursor:pointer;border-radius:50%}.cx-i.p15{color:var(--doux)}
+.cx-play{width:76px;height:76px;border-radius:50%;border:1.5px solid var(--or);background:rgba(199,172,115,.14);color:var(--or);display:grid;place-items:center;cursor:pointer}
+.cx-opt{align-self:stretch;display:flex;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.cx-o{position:relative;min-width:46px;height:44px;border:none;background:none;color:var(--doux);font:600 .88rem "Poppins",sans-serif;display:grid;place-items:center;cursor:pointer;border-radius:14px}
+.cx-o[aria-pressed="true"]{color:var(--or)}
+.cx-o[data-n]:not([data-n=""])::after,.cx-o[data-m]:not([data-m=""])::after{content:attr(data-n) attr(data-m);position:absolute;top:3px;right:2px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--or);color:#102622;font:700 .6rem/16px "Poppins",sans-serif;text-align:center}
+.cx button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mini{left:50%;right:auto;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100% - 24px));height:62px;box-sizing:border-box;gap:10px;padding:6px 6px 6px 6px;border-radius:31px;background:rgba(14,32,29,.96);border:1px solid rgba(199,172,115,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mini .mini-z{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:var(--perle)}
+.mini-r{--p:0;flex:none;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--or) calc(var(--p)*360deg),rgba(255,255,255,.14) 0);display:grid;place-items:center}
+.mini .mini-r img{width:42px;height:42px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.mini-tx{min-width:0;display:flex;flex-direction:column}
+.mini-p{flex:none;width:46px;height:46px;border-radius:50%;border:none;background:var(--or);color:#102622;display:grid;place-items:center;cursor:pointer}
+.mini .mini-x{width:30px;height:30px;border-color:rgba(255,255,255,.18)}
+@media (min-width:900px){.mini{left:auto;right:24px;transform:none;width:360px}}
+@media (orientation:landscape) and (max-height:620px){.mini{transform:none}}
+@media (prefers-reduced-motion:reduce){.cx-fond{transition:none}}
 .prog-pod{width:100%;accent-color:#C7AC73;height:28px;margin:0}
 .ep{width:100%;background:none;border:none;border-top:1px solid var(--ligne);font:inherit;text-align:left;cursor:pointer}
 .ep.actif{background:rgba(199,172,115,.09)}
@@ -8765,6 +8802,13 @@ const PREFS={scale:1,calme:false,contraste:false,lc:false};
 function chargePrefs(){try{Object.assign(PREFS,JSON.parse(localStorage.getItem("djm-prefs")||"{}"));}catch(e){}PREFS.lc=false;appliquePrefs();}
 function appliquePrefs(){document.documentElement.style.setProperty("--scale",PREFS.scale);document.body.classList.toggle("calme",!!PREFS.calme);document.body.classList.toggle("contraste",!!PREFS.contraste);document.body.classList.toggle("lec-clair",!!PREFS.lc);try{localStorage.setItem("djm-prefs",JSON.stringify(PREFS));}catch(e){}}
 /* Thème : couleurs de l'application choisies par chacun (moteur dans <script id="theme-perso">) */
+ICONS.alea='<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>';
+ICONS.r15='<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/><text x="12.4" y="15.3" font-size="7" font-weight="600" font-family="Poppins,sans-serif" text-anchor="middle" fill="currentColor" stroke="none">15</text>';
+ICONS.a15='<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5V8h-4.5"/><text x="11.6" y="15.3" font-size="7" font-weight="600" font-family="Poppins,sans-serif" text-anchor="middle" fill="currentColor" stroke="none">15</text>';
+ICONS.precx='<path d="M6.5 5.5v13" stroke-width="2.2"/><path d="M18 5.5v13L8.5 12z" fill="currentColor" stroke="none"/>';
+ICONS.suivx='<path d="M17.5 5.5v13" stroke-width="2.2"/><path d="M6 5.5v13l9.5-6.5z" fill="currentColor" stroke="none"/>';
+ICONS.boucle='<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>';
+ICONS.suivre='<path d="M3 6h14M3 12h10M3 18h8"/><path d="M16 14.5v6l5-3z" fill="currentColor"/>';
 ICONS.palette='<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';
 const TH_F=[["","Vert MaraXib","#1B3732"],["#4A1C24","Rouge"],["#4A1D3A","Rose"],["#2E1F4A","Violet"],["#1C2E4D","Bleu"],["#3D2A1E","Marron"],["#1E3F26","Vert"],["#161616","Noir"]];
 const TH_A=[["","Or","#C7AC73"],["#F4F1E8","Blanc"],["#F590B8","Rose"],["#FF6B6B","Rouge"],["#FFA552","Orange"],["#7DB4FF","Bleu"],["#98C2B1","Vert"],["#C3A0FF","Violet"]];
@@ -8903,11 +8947,26 @@ const sauveLect=()=>{try{localStorage.setItem("djm-lect",JSON.stringify(LECT));}
 const REP_T=["Répéter : non","Répéter : la piste","Répéter : toute la liste"];
 let minFin=0,minT=null;const MIN_V=[0,15,30,60];
 function aleaPod(b){LECT.alea=!LECT.alea;sauveLect();if(b){b.setAttribute("aria-pressed",LECT.alea);}toast(LECT.alea?"Lecture aléatoire activée":"Lecture dans l'ordre");}
-function repPod(b){LECT.rep=(LECT.rep+1)%3;sauveLect();if(b){b.textContent=REP_T[LECT.rep];b.setAttribute("aria-pressed",LECT.rep>0);}}
+function repPod(b){LECT.rep=(LECT.rep+1)%3;sauveLect();if(b){if(b.classList.contains("cx-o")){b.setAttribute("aria-label",REP_T[LECT.rep]);b.dataset.n=LECT.rep===1?"1":"";toast(REP_T[LECT.rep]);}else b.textContent=REP_T[LECT.rep];b.setAttribute("aria-pressed",LECT.rep>0);}}
+const minLbl=(b,nv)=>{if(b.classList.contains("cx-o")){b.dataset.m=nv?String(nv):"";b.setAttribute("aria-label",nv?`Arrêt dans ${nv} min`:"Minuterie");}else b.textContent=nv?`Arrêt dans ${nv} min`:"Minuterie";};
 function minuteriePod(b){const v0=minFin&&b?+b.dataset.v||0:0;
  const nv=MIN_V[(MIN_V.indexOf(v0)+1)%MIN_V.length];clearTimeout(minT);minFin=0;
- if(nv){minFin=Date.now()+nv*6e4;minT=setTimeout(()=>{P.pause();minFin=0;toast("Minuterie : lecture arrêtée");const x=$("#minP");if(x){x.textContent="Minuterie";x.dataset.v=0;x.setAttribute("aria-pressed",false);}},nv*6e4);}
- if(b){b.dataset.v=nv;b.textContent=nv?`Arrêt dans ${nv} min`:"Minuterie";b.setAttribute("aria-pressed",!!nv);}toast(nv?`La lecture s'arrêtera dans ${nv} minutes`:"Minuterie désactivée");}
+ if(nv){minFin=Date.now()+nv*6e4;minT=setTimeout(()=>{P.pause();minFin=0;toast("Minuterie : lecture arrêtée");const x=$("#minP");if(x){minLbl(x,0);x.dataset.v=0;x.setAttribute("aria-pressed",false);}},nv*6e4);}
+ if(b){b.dataset.v=nv;minLbl(b,nv);b.setAttribute("aria-pressed",!!nv);}toast(nv?`La lecture s'arrêtera dans ${nv} minutes`:"Minuterie désactivée");}
+/* Fond du lecteur (LECT.fond) : "photo" = photo du son en cours, très floutée ; "mosquee" = Grande Mosquée, une image par piste ; "uni" = fond vert */
+const FOND_MOSQ=["assets/hero_mosquee.jpg","assets/histoire/touba_mosquee.webp","assets/ziar/mosquee_touba.webp","assets/histoire/touba_mosquee2.webp"];
+const FOND_T={photo:"Photo du son, floutée",mosquee:"Grande Mosquée",uni:"Uni"};
+function fondUrl(L,p,i){const m=LECT.fond||"photo";return m==="uni"?"":m==="mosquee"?FOND_MOSQ[i%FOND_MOSQ.length]:(L.photo||p.img||"");}
+function majFond(L,p,i){const fd=$("#cxFond");if(!fd)return;const m=LECT.fond||"photo",u=fondUrl(L,p,i);fd.className="cx-fond "+m;if(fd.dataset.u!==u){fd.dataset.u=u;fd.style.backgroundImage=u?`url("${u}")`:"none";}}
+function fondP(){modale("Fond du lecteur",`<div class="fine">${Object.entries(FOND_T).map(([v,t])=>`<button type="button" class="ligne" style="width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer" onclick="LECT.fond='${v}';sauveLect();document.querySelectorAll('.modale').forEach(m=>m.remove());document.body.classList.remove('verrou');const fd=$('#cxFond');if(fd)fd.dataset.u='-';majPod()"><span class="mid"><b>${t}</b></span>${(LECT.fond||"photo")===v?`<span class="val" style="color:var(--or)">${ico("check",18)}</span>`:""}</button>`).join("")}</div>`);}
+function cxTire(e,k){const r=e.currentTarget,b=r.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ const ang=ev=>{const x=ev.clientX-cx,y=ev.clientY-cy;return{f:(Math.atan2(x,-y)/(2*Math.PI)+1)%1,d:Math.hypot(x,y)};};
+ const a0=ang(e);if(a0.d<b.width/2-34){basculePod(k);return;}
+ const i=cur.k===k?cur.i:(posLues(k).der||0),dur=()=>(cur.k===k&&P.duration)||LISTES[k].pistes[i].d||0;
+ e.preventDefault();try{r.setPointerCapture(e.pointerId);}catch(x){}glisse=true;let f=a0.f;
+ const mv=ev=>{f=ang(ev).f;r.style.setProperty("--p",f);const t=$("#podT");if(t)t.textContent=hms(f*dur());};
+ const fin=ok=>{r.removeEventListener("pointermove",mv);glisse=false;if(ok){if(cur.k!==k)charger(k,i);P.currentTime=f*dur();}majPod();};
+ mv(e);r.addEventListener("pointermove",mv);r.addEventListener("pointerup",()=>fin(true),{once:true});r.addEventListener("pointercancel",()=>fin(false),{once:true});}
 function suivantAuto(){const N=LISTES[cur.k].pistes.length;
  if(LECT.rep===1){P.currentTime=0;jouerPod();return;}
  let n=LECT.alea&&N>1?(cur.i+1+Math.floor(Math.random()*(N-1)))%N:cur.i+1;
@@ -8937,7 +8996,7 @@ function majPod(){
   const k=pageK();
   if(k&&LISTES[k]){const L=LISTES[k],ici=cur.k===k,i=ici?cur.i:(posLues(k).der||0),p=L.pistes[i],joue=ici&&!P.paused,d=(ici&&P.duration)||p.d,t=ici?P.currentTime:(posLues(k)[i]||0);
     const img=$("#podImg");if(img&&!img.src.endsWith(p.img))img.src=p.img;
-    const eb=$("#podEb");if(eb)eb.textContent=L.photo?`Piste ${i+1} / ${L.pistes.length}`:p.t;const tt0=$("#podTitre");if(tt0)tt0.textContent=L.photo?p.t:L.titre;
+    const eb=$("#podEb");if(eb)eb.textContent=$("#cxRing")?`${i+1} / ${L.pistes.length}`:L.photo?`Piste ${i+1} / ${L.pistes.length}`:p.t;const rg=$("#cxRing");if(rg&&!glisse)rg.style.setProperty("--p",d?Math.min(1,t/d):0);majFond(L,p,i);const tt0=$("#podTitre");if(tt0)tt0.textContent=L.photo||$("#cxRing")?p.t:L.titre;
     const sk=$("#podSeek");if(sk&&!glisse){sk.max=Math.floor(d);sk.value=Math.floor(t);}
     const tt=$("#podT");if(tt)tt.textContent=hms(t);const dd=$("#podD");if(dd)dd.textContent=hms(d);
     const pb=$("#podPlay");if(pb){pb.innerHTML=ico(joue?"pause":"play",28);pb.setAttribute("aria-label",joue?"Pause":"Écouter");}
@@ -8946,7 +9005,7 @@ function majPod(){
       const pr=a?t:(pos[n]||0),dn=L.pistes[n].d||(a?d:0),mb=e.querySelector(".mb i");if(mb)mb.style.width=(dn?Math.min(100,pr/dn*100):0)+"%";});}
   const mi=$("#mini"),vis=!!cur.k&&cur.k!==k;mi.hidden=!vis;document.body.classList.toggle("avec-mini",vis);
   if(vis){const L=LISTES[cur.k],p=L.pistes[cur.i],joue=!P.paused,t=P.readyState?P.currentTime:(posLues(cur.k)[cur.i]||0),d=P.duration||p.d||0;
-    mi.innerHTML=`<img src="${L.photo||p.img}" alt="" style="${L.photo?"width:44px;aspect-ratio:1;border-radius:50%":""}"><a href="#ecoute-${cur.k}"><span class="mini-eb">${joue?"En écoute":"Reprendre l'écoute"}</span><b>${esc(p.t)} · ${esc(L.titre)}</b><small>${hms(t)}${d?" / "+hms(d):""}</small></a><button class="ico" style="background:var(--or);color:#0C2E2A;border:none" aria-label="${joue?"Pause":"Reprendre l'écoute"}" onclick="basculePod()">${ico(joue?"pause":"play",20)}</button><button class="mini-x" type="button" aria-label="Fermer le lecteur" onclick="fermeLecteur()">×</button><div class="barre"><i style="width:${d?Math.min(100,t/d*100):0}%"></i></div>`;}
+    mi.innerHTML=`<a class="mini-z" href="#ecoute-${cur.k}"><span class="mini-r" style="--p:${d?Math.min(1,t/d).toFixed(4):0}"><img src="${L.photo||p.img}" alt=""></span><span class="mini-tx"><b>${esc(p.t)}</b><small>${hms(t)}${d?" / "+hms(d):""}</small></span></a><button class="mini-p" type="button" aria-label="${joue?"Pause":"Reprendre l'écoute"}" onclick="basculePod()">${ico(joue?"pause":"play",20)}</button><button class="mini-x" type="button" aria-label="Fermer le lecteur" onclick="fermeLecteur()">×</button>`;}
 }
 addEventListener("pagehide",()=>savePos());document.addEventListener("visibilitychange",()=>{if(document.hidden)savePos();});
 /* Mes playlists (25/12) : chacun crée ses playlists de sons (kourels, podcasts, Coran), les renomme, les met en favori,
@@ -9032,22 +9091,22 @@ function pageListe(k){
  const L=LISTES[k];if(/^pl_/.test(k)&&(!L||!L.pistes.length))return plVide(k.slice(3));if(!L||!L.pistes||!L.pistes.length)return PAGES.medias();
  const PX=L.pl&&plDe(L.pl);
  const ici=cur.k===k,i=ici?cur.i:(posLues(k).der||0),p=L.pistes[i],pos=posLues(k),N=L.pistes.length;
- const visuel=PX?`<div class="pochette">${plMos(PX,"grand")}<span class="eyebrow" style="font-size:.64rem">Playlist</span><b style="font-size:1.1rem">${esc(L.titre)}</b></div>`:L.photo?`<div class="pochette"><img class="rond" src="${L.photo}" alt="${esc(L.titre)}"><span class="eyebrow" style="font-size:.64rem">${L.eb||MAG}</span><b style="font-size:1.1rem">${esc(L.titre)}</b></div>`
-   :`<img id="podImg" src="${p.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">`;
+ const disque=PX?plMos(PX,"grand"):L.photo?`<img src="${L.photo}" alt="${esc(L.titre)}">`:`<img id="podImg" src="${p.img}" alt="">`,fd=fondUrl(L,p,i);
  return `${entete("t-mos",L.genre,esc(L.titre),(L.qr?`${L.desc} ${N} sourates.`:`${L.desc} ${N} ${L.photo?"xassidas":"parties"} · ${dureeTxt(dureeTot(k))}.`),L.ar?`<p class="ar" lang="ar" style="font-size:1.6rem;color:var(--or);line-height:1.6">${L.ar}</p>`:"",L.cat)}
  <div class="wrap">${hlListe("e"+k)?`<div class="row" style="justify-content:center;margin:0 0 12px">${hlBtn("e"+k)}</div>`:""}<div class="grille grille-2" style="align-items:start">
-  <div class="card stack colle">${visuel}
-   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div style="min-width:0"><span class="eyebrow" id="podEb">${L.photo?`Piste ${i+1} / ${N}`:p.t}</span><b style="display:block" id="podTitre">${esc(L.photo?p.t:L.titre)}</b><small class="muted">${esc(L.voix)}</small></div>
-    <button class="chip" type="button" aria-label="Vitesse de lecture" onclick="vitessePod(this)">${vitesse.toString().replace(".",",")}×</button></div>
-   <div><input type="range" id="podSeek" class="prog-pod" min="0" max="${p.d}" value="${pos[i]||0}" step="1" aria-label="Position dans la piste"
+  <div class="cx colle"><div class="cx-fond ${LECT.fond||"photo"}" id="cxFond" data-u="${fd}" style="background-image:${fd?`url('${fd}')`:"none"}" aria-hidden="true"></div>
+   <div class="cx-haut"><span class="cx-n" id="podEb">${i+1} / ${N}</span><button class="cx-b" type="button" aria-label="Fond du lecteur" onclick="fondP()">${ico("image",19)}</button>${PX?"":`<button class="cx-b or" type="button" aria-label="Ajouter à une playlist" onclick="plAjout([plPiste('${k}',cur.k==='${k}'?cur.i:${i})])">${ico("plus",20)}</button>`}</div>
+   <div class="cx-anneau" id="cxRing" style="--p:${p.d?Math.min(1,(pos[i]||0)/p.d).toFixed(4):0}" onpointerdown="cxTire(event,'${k}')"><div class="cx-disque">${disque}</div><span class="cx-pt"></span></div>
+   <div class="cx-t"><span id="podT">${hms(pos[i]||0)}</span><span class="cx-d">/ <span id="podD">${hms(p.d)}</span></span></div>
+   <h2 class="cx-titre" id="podTitre">${esc(p.t)}</h2><small class="cx-voix">${esc(L.voix)}</small>
+   <input type="range" id="podSeek" class="cx-seek" min="0" max="${p.d}" value="${pos[i]||0}" step="1" aria-label="Position dans la piste"
      oninput="glisse=true;$('#podT').textContent=hms(this.value)" onchange="glisse=false;if(cur.k!=='${k}'){charger('${k}',${i});}P.currentTime=+this.value;">
-    <div class="row" style="justify-content:space-between;font-size:.78rem;font-variant-numeric:tabular-nums"><span id="podT">${hms(pos[i]||0)}</span><span id="podD">${hms(p.d)}</span></div></div>
-   <div class="ctrl"><button class="ico" aria-label="Piste précédente" onclick="partiePod(-1,'${k}')">${ico("gauche",20)}</button><button class="ico" aria-label="Reculer de 15 secondes" onclick="sautPod(-15)" style="font-size:.72rem;font-weight:600">−15</button>
-    <button class="gros" id="podPlay" aria-label="Écouter" onclick="basculePod('${k}')">${ico("play",28)}</button>
-    <button class="ico" aria-label="Avancer de 15 secondes" onclick="sautPod(15)" style="font-size:.72rem;font-weight:600">+15</button><button class="ico" aria-label="Piste suivante" onclick="partiePod(1,'${k}')">${ico("droite",20)}</button></div>
-   <div class="row" style="gap:6px;justify-content:center"><button class="chip" type="button" aria-pressed="${LECT.alea}" onclick="aleaPod(this)">Aléatoire</button><button class="chip" type="button" aria-pressed="${LECT.rep>0}" onclick="repPod(this)">${REP_T[LECT.rep]}</button><button class="chip" id="minP" type="button" data-v="${minFin?Math.round((minFin-Date.now())/6e4):0}" aria-pressed="${!!minFin}" onclick="minuteriePod(this)">${minFin?"Arrêt dans "+Math.max(1,Math.round((minFin-Date.now())/6e4))+" min":"Minuterie"}</button>${PX?"":`<button class="chip" type="button" onclick="plAjout([plPiste('${k}',cur.k==='${k}'?cur.i:${i})])">${ico("plus",16)} Playlist</button>`}</div>
-   </div>
-  <div><div class="section-tete" style="margin-top:4px"><div class="stack" style="gap:4px"><span class="eyebrow">${L.photo?esc(L.lbl||"Playlist"):"Intégral"}</span><h2>${PX?pl(N,"son"):L.photo?`Les ${N} ${L.unite||"xassidas"}`:`Les ${N} parties`}</h2></div>${PLED&&PX&&PLED===PX.id?"":selBtn()}</div>
+   <div class="cx-ctrl"><button class="cx-i p15" type="button" aria-label="Reculer de 15 secondes" onclick="sautPod(-15)">${ico("r15",28)}</button><button class="cx-i" type="button" aria-label="Piste précédente" onclick="partiePod(-1,'${k}')">${ico("precx",28)}</button>
+    <button class="cx-play" type="button" id="podPlay" aria-label="Écouter" onclick="basculePod('${k}')">${ico("play",30)}</button>
+    <button class="cx-i" type="button" aria-label="Piste suivante" onclick="partiePod(1,'${k}')">${ico("suivx",28)}</button><button class="cx-i p15" type="button" aria-label="Avancer de 15 secondes" onclick="sautPod(15)">${ico("a15",28)}</button></div>
+   <div class="cx-opt"><button class="cx-o" type="button" aria-label="Vitesse de lecture" onclick="vitessePod(this)">${vitesse.toString().replace(".",",")}×</button><button class="cx-o" type="button" aria-label="Aléatoire" aria-pressed="${LECT.alea}" onclick="aleaPod(this)">${ico("alea",21)}</button><button class="cx-o" type="button" aria-label="${REP_T[LECT.rep]}" aria-pressed="${LECT.rep>0}" data-n="${LECT.rep===1?"1":""}" onclick="repPod(this)">${ico("boucle",21)}</button><button class="cx-o" id="minP" type="button" data-v="${minFin?Math.round((minFin-Date.now())/6e4):0}" data-m="${minFin?Math.max(1,Math.round((minFin-Date.now())/6e4)):""}" aria-label="${minFin?"Arrêt dans "+Math.max(1,Math.round((minFin-Date.now())/6e4))+" min":"Minuterie"}" aria-pressed="${!!minFin}" onclick="minuteriePod(this)">${ico("lune",21)}</button><button class="cx-o" type="button" aria-label="À suivre" onclick="document.getElementById('cxListe').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})">${ico("suivre",21)}</button></div>
+  </div>
+  <div id="cxListe"><div class="section-tete" style="margin-top:4px"><div class="stack" style="gap:4px"><span class="eyebrow">${L.photo?esc(L.lbl||"Playlist"):"Intégral"}</span><h2>${PX?pl(N,"son"):L.photo?`Les ${N} ${L.unite||"xassidas"}`:`Les ${N} parties`}</h2></div>${PLED&&PX&&PLED===PX.id?"":selBtn()}</div>
    ${PX?plActions(PX):""}${PX&&PLED===PX.id?plEdition(PX):`<div class="fine">${L.pistes.map((q,n)=>`<button class="ligne ep" data-i="${n}" data-pk="${k}|${n}" onclick="${plTap(k,n)}basculePod('${k}',${n})">${L.photo?`<span class="num">${n+1}</span>`:`<img src="${q.img}" alt="" loading="lazy">`}<span class="mid"><b>${esc(q.t)}</b><small>${q.s||hms(q.d)}</small><div class="mb"><i style="width:${q.d?Math.min(100,(pos[n]||0)/q.d*100):0}%"></i></div></span><span class="etat">${ico("play",20)}</span></button>`).join("")}</div>`}</div>
  </div></div>${pied()}`;
 }
