@@ -6725,7 +6725,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.cont
    Un toucher sur le PDF les fait revenir, ils repartent seuls après 3,5 s (ou au toucher suivant). Le double-tap reste le zoom. */
 let PE_T=0;
 function peCache(on){const b=document.body;clearTimeout(PE_T);b.classList.toggle("pe-cache",!!on);
- if(on){let vu=0;try{vu=localStorage.getItem("djm-pe-aide")==="1";localStorage.setItem("djm-pe-aide","1");}catch(e){}if(!vu)setTimeout(()=>toast("Touchez pour les commandes · appui long à droite : luminosité"),350);}}
+ if(on){let vu=0;try{vu=localStorage.getItem("djm-pe-aide")==="1";localStorage.setItem("djm-pe-aide","1");}catch(e){}if(!vu)setTimeout(()=>toast("Touchez pour les commandes · appui long à gauche : luminosité"),350);}}
 function peMontre(v){const b=document.body;if(!b.classList.contains("pdf-plein"))return;clearTimeout(PE_T);b.classList.toggle("pe-cache",!v);if(v)PE_T=setTimeout(()=>b.classList.add("pe-cache"),3500);}
 {let px=0,py=0,pt=0,att=0;
  document.addEventListener("pointerdown",e=>{LUM.fait=0;const b=document.body;if(!b.classList.contains("pdf-plein"))return;
@@ -6735,7 +6735,7 @@ function peMontre(v){const b=document.body;if(!b.classList.contains("pdf-plein")
   if(d>10||t>350||LUM.fait){LUM.fait=0;return;}
   if(att){clearTimeout(att);att=0;return;}/* deuxième tap : c'est le zoom, on ne touche à rien */
   att=setTimeout(()=>{att=0;peMontre(b.classList.contains("pe-cache"));},300);},true);}
-/* Luminosité au doigt (comme ReadEra) : appui sur la partie droite du PDF, puis glisser vers le haut (plus clair) ou le bas (plus sombre).
+/* Luminosité au doigt (comme ReadEra) : appui sur la partie gauche du PDF (choix d'Ousmane 26/12), puis glisser vers le haut (plus clair) ou le bas (plus sombre).
    Un voile sombre posé sur l'écran pendant la lecture ; réglage gardé sur le téléphone (djm-pdf-lum). Un glissé rapide fait toujours défiler. */
 const LUM={v:1,fait:0};try{const x=parseFloat(localStorage.getItem("djm-pdf-lum"));if(x>=.1&&x<=1)LUM.v=x;}catch(e){}
 function lumEl(){let v=$("#lumV");if(!v){v=document.createElement("div");v.id="lumV";v.setAttribute("aria-hidden","true");document.body.appendChild(v);
@@ -6745,7 +6745,7 @@ function lumIndic(montre){const i=$("#lumI");if(!i)return;i.querySelector("i").s
 function attacheLum(Z){if(!Z||Z._lum)return;Z._lum=1;let x0=0,y0=0,v0=1,arme=0,actif=0,tm=0;
  const fin=()=>{clearTimeout(tm);if(actif){try{localStorage.setItem("djm-pdf-lum",LUM.v.toFixed(2));}catch(e){}setTimeout(()=>lumIndic(false),700);}arme=actif=0;};
  Z.addEventListener("touchstart",e=>{fin();if(e.touches.length!==1)return;const t=e.touches[0],r=Z.getBoundingClientRect(),g=Math.max(r.left,0),dr=Math.min(r.right,innerWidth);
-  if(t.clientX<dr-(dr-g)*.28)return;x0=t.clientX;y0=t.clientY;v0=LUM.v;arme=1;
+  if(t.clientX>g+(dr-g)*.28)return;x0=t.clientX;y0=t.clientY;v0=LUM.v;arme=1;
   tm=setTimeout(()=>{if(!arme)return;actif=1;LUM.fait=1;lumEl();lumIndic(true);try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}},320);},{passive:true});
  Z.addEventListener("touchmove",e=>{if(!arme)return;const t=e.touches[0];if(e.touches.length!==1){fin();return;}
   if(!actif){if(Math.hypot(t.clientX-x0,t.clientY-y0)>8){arme=0;clearTimeout(tm);}return;}
@@ -6760,7 +6760,7 @@ body.pe-cache.pdf-plein .rp{opacity:0;pointer-events:none;transform:translateY(1
 body.pdf-plein .rp-zoom{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .rp-zoom img.rp-p,.rp-zoom .mu-page{-webkit-touch-callout:none}
 #lumV{position:fixed;inset:0;z-index:2000;background:#000;opacity:0;pointer-events:none;transition:opacity .08s linear}
-#lumI{position:fixed;right:max(16px,env(safe-area-inset-right));top:50%;z-index:2001;transform:translate(8px,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:99px;background:rgba(12,24,22,.82);border:1px solid rgba(214,194,150,.35);color:#D6C296;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+#lumI{position:fixed;left:max(16px,env(safe-area-inset-left));top:50%;z-index:2001;transform:translate(-8px,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:99px;background:rgba(12,24,22,.82);border:1px solid rgba(214,194,150,.35);color:#D6C296;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 #lumI.vu{opacity:1;transform:translate(0,-50%)}
 #lumI .lum-t{position:relative;width:3px;height:120px;border-radius:3px;background:rgba(214,194,150,.22);overflow:hidden}
 #lumI .lum-t i{position:absolute;left:0;right:0;bottom:0;background:#D6C296;border-radius:3px}
