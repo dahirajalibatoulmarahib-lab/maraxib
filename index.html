@@ -4724,8 +4724,7 @@ function pageGDL(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#lecons-${k}" class="lien-or">← ${esc(t.t)}</a>
   <span class="gd-eb" style="margin-top:14px">Leçon ${n} sur ${L.length}</span><h1 class="gd-h">${esc(l.t)}</h1>
   <p class="zc-intro">${esc(l.r)}</p>
-  ${gdCourt(l)}
-  <p class="gd-src">Sources : ${l.src.map(([b,i])=>b==="jawhar"?`<span>${esc(GD.livres[b])}, leçon ${i}</span>`:`<a href="#jang-${b}-${i}">${esc(GD.livres[b])}, leçon ${i}</a>`).join(" · ")}</p>
+  ${(()=>{const tx=gdCourt(l)+`<p class="gd-src">Sources : ${l.src.map(([b,i])=>b==="jawhar"?`<span>${esc(GD.livres[b])}, leçon ${i}</span>`:`<a href="#jang-${b}-${i}">${esc(GD.livres[b])}, leçon ${i}</a>`).join(" · ")}</p>`;return window.MARA_LECONS&&MARA_LECONS[k+"-"+n]?maraBloc(k+"-"+n,tx):tx;})()}
   <div class="gd-nav"><button type="button" class="${f?"on":""}" onclick="luGD('${k}',${n},this)">${f?"✓ Leçon lue":"Marquer comme lue"}</button></div>
   <div class="gd-nav">${n>1?`<a href="#lecons-${k}-${n-1}">← Leçon ${n-1}</a>`:`<a href="#lecons-${k}">Sommaire</a>`}${n<L.length?`<a class="gd-suiv" href="#lecons-${k}-${n+1}">Leçon ${n+1} →</a>`:`<a class="gd-suiv" href="#lecons-${k}">Sommaire</a>`}</div></div>${pied()}`;}
 /* Les farata : parcours pas à pas (la purification, puis la prière), à partir des Leçons (Tazawwud, Jawharu Nafis). Une leçon, puis un petit test ; la leçon suivante s'ouvre quand le test est réussi (sauf pour l'administrateur, qui passe librement pour contrôler). */
@@ -4783,8 +4782,8 @@ function pageFT(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k)
  const l=L[n-1],w=FT_WO[k+"-"+n],wo=FT_LG==="wo"&&w;if(!ftOk(k,n)){FT[k+"-"+n]={d:new Date().toISOString().slice(0,10)};ftSauve();}
  return `${entete("t-mos",FT_WT[k]+" · "+n+" / "+L.length,(()=>{const h=w&&(w.t||(w.f&&w.f.length&&w.f[0][0])||(w.g&&w.g.length&&w.g[0][0]));return h?`${esc(h.charAt(0).toUpperCase()+h.slice(1))}<small class="ft-tr">${esc(l.t)}</small>`:esc(l.t);})(),"","","#farata")}
  <div class="wrap etroit"><div class="ft-haut"><div class="gd-prog" aria-label="Leçon ${n} sur ${L.length}"><i style="width:${Math.round(n*100/L.length)}%"></i></div>${ftChoix()}</div>
-  <article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
-  ${FT_ILL[k+"-"+n]?ftPos(FT_ILL[k+"-"+n]):""}${ftCorps(k,n,l)}</article>
+  ${(()=>{const tx=`<article class="ft-carte">${wo?"":`<p class="ft-r1">${ftMc(l.r)}</p>`}
+  ${FT_ILL[k+"-"+n]?ftPos(FT_ILL[k+"-"+n]):""}${ftCorps(k,n,l)}</article>`;return window.MARA_LECONS&&MARA_LECONS[k+"-"+n]?maraBloc(k+"-"+n,tx):tx;})()}
   ${(()=>{const j=FT_K.indexOf(k),pk=n>1?[k,n-1]:j>0?[FT_K[j-1],(GD.lecons[FT_K[j-1]]||[]).length]:null,sk=n<L.length?[k,n+1]:j<FT_K.length-1?[FT_K[j+1],1]:null,nom=sk?(sk[0]===k?"Leçon "+sk[1]:FT_WT[sk[0]]+" · leçon 1"):"";
    return `<nav class="ft-nav">${pk?`<a href="#farata-${pk[0]}-${pk[1]}">← ${pk[0]===k?"Leçon "+pk[1]:FT_WT[pk[0]]}</a>`:`<a href="#farata">← Farata</a>`}${sk?`<a class="ft-sv" href="#farata-${sk[0]}-${sk[1]}">${nom} →</a>`:`<a class="ft-sv" href="#farata-examen">Examen final →</a>`}</nav>`;})()}
  </div>${pied()}`;}
@@ -11096,7 +11095,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-t�
 #gesteR.pret{background:var(--or);color:#142926}</style>`);
 </script>
 <script src="assets/assistant/assistant.js?v=3" defer></script>
-<script src="assets/mara-julli/julli.js?v=1" defer></script>
+<script src="assets/mara-julli/julli.js?v=2" defer></script>
 <script>
 /* ===== Génie en herbe du Dahira (en ligne pour tous depuis le 22/12/2026, banque publiée avec l'accord d'Ousmane) =====
    Banque : assets/jeu/banque.json (322 questions sourcées). Les bonnes réponses n'y sont pas en clair : hachage SHA-256 (k),
