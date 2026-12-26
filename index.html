@@ -2846,6 +2846,14 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .drm-an::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--nuit)}
 .drm-an>*{position:relative;font-size:.85rem}.drm-l.fini .drm-an{color:var(--or)}
 .drm-vide{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:none;border:1px dashed var(--trait);color:var(--doux);font:inherit;font-size:.9rem;text-align:left;cursor:pointer}.drm-vide svg{color:var(--or);flex:none}
+.dr-fl{display:none}
+body.pdf-plein .dr-fl{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;z-index:96;right:max(14px,env(safe-area-inset-right));bottom:calc(var(--rp-h,0px) + env(safe-area-inset-bottom) + 14px);transition:opacity .22s ease,transform .22s ease}
+body.pe-cache.pdf-plein .dr-fl{opacity:0;pointer-events:none;transform:translateY(14px)}
+.dr-fl-p{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--or);background:rgba(17,34,31,.92);color:var(--perle);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease}
+.dr-fl-p:active{transform:scale(.92)}
+.dr-fl-p b{font-size:1.35rem;font-weight:600;line-height:1}.dr-fl-p small{font-size:.66rem;color:var(--doux);line-height:1}
+.dr-fl-p.fini{background:var(--or);color:#0C2E2A}
+.dr-fl-m{width:36px;height:36px;border-radius:50%;border:1px solid rgba(214,194,150,.45);background:rgba(17,34,31,.92);color:#D6C296;font:600 .78rem/1 var(--f-ui);cursor:pointer}
 .dr-aj{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}.dr-aj svg:last-child{margin-left:auto;color:var(--or);flex:none}#drSheet .es-boite{overflow-x:hidden}#drSheet .champ-r{margin-bottom:4px}
 </style>
 
@@ -5181,17 +5189,21 @@ function drCompteur(k,t,haut){const e=drE(k,t),fini=e.obj>0&&e.n>=e.obj,autre=e.
 </section>`;}
 function drPilule(o){const k=drCleO(o),e=DR.x[k];const txt=e&&(e.obj>0||e.n>0)?(e.obj>0?`${e.n} / ${e.obj}`:`${e.n}`):"Compter";
  return `<button type="button" class="dr-pil" onclick="drVa()">${ico("chapelet",15)} <span id="drPilT">${txt}</span></button>`;}
+/* Plein écran (26/12, Ousmane) : la perle du drouss revient avec les autres commandes au toucher (à droite, à hauteur des pages) */
+function drFlIn(e){const f=e.obj>0&&e.n>=e.obj;return `${e.n>0&&!f?`<button type="button" class="dr-fl-m" onclick="drMoins()" aria-label="Retirer une lecture">−1</button>`:""}<button type="button" class="dr-fl-p${f?" fini":""}" onclick="drPlus()" aria-label="${f?"Objectif atteint":"Lecture terminée : compter une lecture"}">${f?ico("check",24):`<b>${e.n}</b>${e.obj>0?`<small>/ ${e.obj}</small>`:""}`}</button>`;}
+function drFlottant(k,t){return `<div class="dr-fl" id="drFl" role="group" aria-label="Drouss">${drFlIn(drE(k,t))}</div>`;}
+const drPE=()=>{try{if(document.body.classList.contains("pdf-plein")&&typeof peMontre==="function")peMontre(true);}catch(x){}};
 function drVa(){const z=document.getElementById("drZ");if(z){z.scrollIntoView({behavior:"smooth",block:"center"});return;}
  const m=location.hash.match(/^#xassida-([a-z0-9-]+?)(?:-p\d+)?$/),x=m&&KHASSAIDES.find(k=>k.id===m[1]);if(x)location.hash="#xassida-"+x.id+"-p"+x.p.length;}
-function drMaj(){const z=document.getElementById("drZ");if(!z)return;const k=z.dataset.k,h=z.dataset.h,e=DR.x[k];z.outerHTML=drCompteur(k,e&&e.t,h);
+function drMaj(){const z=document.getElementById("drZ");if(!z)return;const k=z.dataset.k,h=z.dataset.h,e=DR.x[k];z.outerHTML=drCompteur(k,e&&e.t,h);const fl=document.getElementById("drFl");if(fl&&e)fl.innerHTML=drFlIn(e);
  const p=document.getElementById("drPilT");if(p&&e)p.textContent=e.obj>0?`${e.n} / ${e.obj}`:e.n>0?String(e.n):"Compter";}
 const drCur=()=>{const z=document.getElementById("drZ");return z?{k:z.dataset.k,h:z.dataset.h,e:DR.x[z.dataset.k]}:null;};
-function drPlus(){const c=drCur();if(!c)return;const e=c.e;if(e.obj>0&&e.n>=e.obj){toast("Touchez Recommencer pour un nouveau tour");return;}
+function drPlus(){const c=drCur();if(!c)return;drPE();const e=c.e;if(e.obj>0&&e.n>=e.obj){toast("Touchez Recommencer pour un nouveau tour");return;}
  e.n++;e.tot=(e.tot||0)+1;e.d=Date.now();drSauve();
  const fini=e.obj>0&&e.n>=e.obj;try{navigator.vibrate&&navigator.vibrate(fini?[40,60,40,60,120]:25);}catch(x){}
  drMaj();toast(fini?"Objectif atteint · qu'Allah l'accepte":e.obj>0?`${e.n} sur ${e.obj}`:`${e.n}`);
  if(!fini&&c.h){setTimeout(()=>{const t=document.querySelector(c.h);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},900);}}
-function drMoins(){const c=drCur();if(!c||!c.e.n)return;c.e.n--;c.e.tot=Math.max(0,(c.e.tot||0)-1);drSauve();drMaj();}
+function drMoins(){const c=drCur();if(!c||!c.e.n)return;drPE();c.e.n--;c.e.tot=Math.max(0,(c.e.tot||0)-1);drSauve();drMaj();}
 function drZero(){const c=drCur();if(!c)return;c.e.n=0;drSauve();drMaj();}
 function drObj(v){const c=drCur();if(!c)return;c.e.obj=v;if(v>0)c.e.prog=true;drSauve();drMaj();if(v>0)toast("Ajouté à Mon drouss");}
 function drAutre(){const f=document.getElementById("drF");if(f){f.hidden=!f.hidden;if(!f.hidden)document.getElementById("drIn").focus();}}
@@ -5221,7 +5233,7 @@ function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-x
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
  if(o.son)setTimeout(()=>initLs(i),0);
- return `${entete("t-xassidas","Drouss",esc(o.t),"",drPilule(o),"#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${api}${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${drCompteur(drCleO(o),o.t,"#xpPages")}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
+ return `${entete("t-xassidas","Drouss",esc(o.t),"",drPilule(o),"#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${api}${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${drCompteur(drCleO(o),o.t,"#xpPages")}${drFlottant(drCleO(o),o.t)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
 /* Lecteur simple (18/12) : pour écouter une xassida avec son PDF, sans les outils de répétition.
    Titre, temps, barre, précédent / lecture / stop / suivant. La barre du haut se glisse pour le réduire.
    Le lecteur de répétition (A, B, Key, vitesse…) reste dans Répétition libre et dans la répétition des kurels. */
