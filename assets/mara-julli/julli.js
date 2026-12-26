@@ -7,7 +7,7 @@
    Mots : leçons de l'appli (guide.json ; FT_WO = Xam say farata, Tasawudus Sixaar) et hadiths de l'appli (h7, h17) pour l'arabe.
    Rien n'est inventé : sans texte dans les ressources (tachahhoud, formule du salam), rien n'est affiché. */
 (function () {
-  const V = "3", D = "assets/mara-julli/";
+  const V = "4", D = "assets/mara-julli/";
   // f : image ; w, h : taille de l'image ; k : échelle de la planche ; px : centre (pieds) dans l'image
   const P = {
     debout: { f: "p07", w: 198, h: 403, k: 1.37, px: 97 }, kabbar: { f: "p04", w: 221, h: 556, k: 1, px: 128 },
@@ -110,7 +110,7 @@
   // Pages de leçon : les gestes de Mara, puis le texte sous « Voir plus »
   window.maraBloc = (cle, texte) => { const L = MARA_LECONS[cle]; if (!L) return ""; return fil(L, "o") + `<details class="mj-plus"><summary>Voir plus · lire la leçon</summary>${texte || ""}</details>`; };
   PAGES["mara-julli"] = () => `<div class="mf" style="padding-bottom:0"><a href="#lecons-priere" class="lien-or">← La prière</a></div>` +
-    fil(JULLI) + `<a class="mf-lien" href="#lecons-priere-5">Les farata de la prière, un par un →</a>` + (typeof pied === "function" ? pied() : "");
+    `<div class="mf" style="padding-bottom:0"><b style="font:700 22px Poppins,system-ui,sans-serif;color:#f5efe2">Faratay julli</b><small style="color:#a9b8b1;margin-top:-12px">Les 15 Actes Obligatoires de la prière, un par un</small></div>` + fil(MARA_LECONS["priere-5"], "o") + `<a class="mf-lien" href="#lecons-priere-5">Lire la leçon des farata →</a>` + (typeof pied === "function" ? pied() : "");
   // Ouverture directe d'une page servie avant ce fichier : on la redessine
   const h = location.hash.slice(1), m = h.match(/^(?:lecons|farata)-([a-z]+-\d+)$/);
   if ((h === "mara-julli" || (m && MARA_LECONS[m[1]])) && typeof route === "function") route();
