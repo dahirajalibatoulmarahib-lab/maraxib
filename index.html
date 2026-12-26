@@ -4416,7 +4416,7 @@ function prepaZHTML(){const n=PREPA_Z.filter(([k])=>PZ[k]).length;
   <p class="note">${n===PREPA_Z.length?"Tout est prêt, qu'Allah accepte votre ziar.":""}</p></div>`;}
 
 /* Mon programme : cycles de zikr, apprentissage et lecture du Coran, lecture des xassidas, avec rappels */
-const TYPES_P={wird:{t:"Wird · zikr",i:"chapelet",lien:"#wird"},apprendre:{t:"Apprendre le Coran",i:"coran",lien:"#coran"},coran:{t:"Lire le Coran",i:"livre",lien:"#coran"},xassida:{t:"Lire les xassidas",i:"xassidas",lien:"#xassidas"},repetition:{t:"Répétition",i:"repetition",lien:"#rep-choix"}};
+const TYPES_P={wird:{t:"Wird · zikr",i:"chapelet",lien:"#wird"},apprendre:{t:"Apprendre le Coran",i:"coran",lien:"#coran"},coran:{t:"Lire le Coran",i:"livre",lien:"#coran"},xassida:{t:"Drouss",i:"xassidas",lien:"#xassidas"},repetition:{t:"Répétition",i:"repetition",lien:"#rep-choix"}};
 const JOURS_C=["D","L","M","M","J","V","S"],JOURS_L=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 let PR={items:[],faits:{},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-prog")||"null");if(x)PR={...PR,...x};}catch(e){}
@@ -4430,10 +4430,10 @@ const titreP=it=>{const S=it.sourate?SOURATES[it.sourate-1]:null;
  if(it.type==="wird")return "Wird : "+((listeZ().find(z=>z.id===it.zikr)||{}).tl||"zikr");
  if(it.type==="apprendre")return S?`Apprendre : sourate ${S.nom}${versetsTxt(it)}`:TYPES_P.apprendre.t;
  if(it.type==="coran")return S?`Lire : sourate ${S.nom}${versetsTxt(it)}`:TYPES_P.coran.t;
- return it.xassida?"Xassida : "+it.xassida:TYPES_P.xassida.t;};
+ return it.xassida?"Drouss : "+it.xassida+(it.lim>1?" · "+it.lim+" fois":""):TYPES_P.xassida.t;};
 function duJour(){const d=jourAuj(),k=cleJour(Date.now());return PR.items.filter(it=>it.actif&&it.jours.includes(d)).sort((a,b)=>minutes(a.h)-minutes(b.h)).map(it=>({...it,fait:!!PR.faits[it.id+"|"+k]}));}
 function prochainP(){const d=new Date(),m=d.getUTCHours()*60+d.getUTCMinutes();return duJour().find(it=>!it.fait&&minutes(it.h)>=m)||null;}
-let typeF="wird",joursF=[0,1,2,3,4,5,6];
+let typeF="wird",joursF=[0,1,2,3,4,5,6],limF=0;
 function formP(){return `<form class="card stack" id="pForm" onsubmit="ajouteP(event)" style="display:none">
   <span class="eyebrow">Nouveau rendez-vous</span>
   <div class="row" style="gap:6px" id="pTypes">${Object.entries(TYPES_P).map(([k,v])=>`<button type="button" class="chip" aria-pressed="${k===typeF}" onclick="typeP('${k}')">${ico(v.i,16)} ${v.t}</button>`).join("")}</div>
@@ -4455,7 +4455,8 @@ function choixP(){
  if(typeF==="repetition")return `<div class="row" style="gap:6px" id="pRsrc">${[["x","Xassida"],["c","Sourate"],["m","Mes fichiers"]].map(([k,t])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===repS}" onclick="repSrc('${k}')">${t}</button>`).join("")}</div><div id="pRz" class="stack" style="gap:12px">${repZone()}</div>`;
  if(typeF==="wird")return `<div class="champ"><label for="pZikr">Quel wird ?</label><select id="pZikr">${listeZ().map(z=>`<option value="${z.id}">${esc(z.tl)}</option>`).join("")}</select></div>`;
  if(typeF==="xassida")return `<div class="champ"><label for="pX">Quelle xassida ?</label><select id="pX" onchange="$('#pXa').style.display=this.value==='autre'?'':'none'">${XAS_CHOIX().map(t=>`<option>${esc(t)}</option>`).join("")}<option value="autre">Autre xassida…</option></select></div>
-  <div class="champ" id="pXa" style="display:none"><label for="pXt">Nom de la xassida</label><input id="pXt" placeholder="Ex. : Jazboul Qouloub"></div>`;
+  <div class="champ" id="pXa" style="display:none"><label for="pXt">Nom de la xassida</label><input id="pXt" placeholder="Ex. : Jazboul Qouloub"></div>
+  <div class="champ"><label>Lim · nombre de lectures</label><div class="row" id="pLim" style="gap:6px">${[[0,"1 fois"],[3,"3"],[7,"7"],[11,"11"],[28,"28"],[33,"33"]].map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${limF===v}" onclick="limF=${v};this.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===this))">${l}</button>`).join("")}</div></div>`;
  return `<div class="champ"><label for="pS">Quelle sourate ?</label><select id="pS" onchange="majVersetsP()">${SOURATES.map(x=>`<option value="${x.n}">${x.n}. ${esc(x.nom)} (${x.v} versets)</option>`).join("")}</select></div>
   <div class="row" style="gap:12px"><div class="champ" style="flex:1"><label for="pVd">Du verset</label><input id="pVd" type="number" inputmode="numeric" min="1" max="7" placeholder="1"></div>
    <div class="champ" style="flex:1"><label for="pVf">Au verset</label><input id="pVf" type="number" inputmode="numeric" min="1" max="7" placeholder="7"></div></div>
@@ -4473,7 +4474,7 @@ async function ajouteP(ev){ev.preventDefault();const h=$("#pH").value;if(!h){toa
   else{const fp=$("#pRp").files[0],fs=$("#pRs2").files[0];if(!fp&&!fs){toast("Choisissez un PDF ou un son");return;}
    try{if(fp)await idbMet("pg-"+it.id+"-pdf",fp);if(fs)await idbMet("pg-"+it.id+"-son",fs);}catch(e){toast("Fichier non enregistré sur ce téléphone");return;}
    it.rep.t=nomF(fp)||nomF(fs);it.rep.pdf=!!fp;it.rep.son=!!fs;}}
- else if(typeF==="xassida"){it.xassida=$("#pX").value==="autre"?$("#pXt").value.trim():$("#pX").value;if(!it.xassida){toast("Indiquez le nom de la xassida");return;}}
+ else if(typeF==="xassida"){it.xassida=$("#pX").value==="autre"?$("#pXt").value.trim():$("#pX").value;if(!it.xassida){toast("Indiquez le nom de la xassida");return;}if(limF>1)it.lim=limF;}
  else{it.sourate=+$("#pS").value;const S=SOURATES[it.sourate-1],vd=parseInt($("#pVd").value)||0,vf=parseInt($("#pVf").value)||0;
   if(vd||vf){const a=Math.max(1,Math.min(vd||1,S.v)),b=Math.max(a,Math.min(vf||S.v,S.v));it.vd=a;it.vf=b;}}
  PR.items.push(it);
@@ -4491,7 +4492,9 @@ async function commencerP(id){const it=PR.items.find(x=>x.id===id);if(!it)return
   if(location.hash==="#rep-moi-0")ici();else location.hash="#rep-moi-0";return;}
  if(it.type==="wird"){if(it.zikr){W.cur=it.zikr;sauveW();}location.hash="#wird";return;}
  if(it.type!=="xassida"){location.hash=it.sourate?"#sourate-"+it.sourate:"#coran";return;}
- const n=norm(it.xassida||""),K=KHASSAIDES.find(x=>norm(x.t)===n);if(K){location.hash="#xassida-"+K.id;return;}
+ const n=norm(it.xassida||""),K=KHASSAIDES.find(x=>norm(x.t)===n);
+ if(it.lim>1&&typeof drE==="function"){const k=K?"x:"+K.id:"t:"+n,e=drE(k,it.xassida);if(e.obj!==it.lim||!e.prog){e.obj=it.lim;e.prog=true;if(e.n>=e.obj)e.n=0;}e.d=Date.now();drSauve();location.hash=drLien(k);return;}
+ if(K){location.hash="#xassida-"+K.id;return;}
  location.hash="#xassidas";}
 function sonRappel(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();}const c=AC,t=c.currentTime;
  [[523.25,0],[659.25,.18],[783.99,.36]].forEach(([f,d])=>{const o=c.createOscillator(),k=c.createGain();o.type="sine";o.frequency.value=f;k.gain.setValueAtTime(.0001,t+d);k.gain.exponentialRampToValueAtTime(.2,t+d+.02);k.gain.exponentialRampToValueAtTime(.0001,t+d+.9);o.connect(k);k.connect(c.destination);o.start(t+d);o.stop(t+d+1);});}catch(e){}}
@@ -5210,7 +5213,7 @@ function drAutre(){const f=document.getElementById("drF");if(f){f.hidden=!f.hidd
 function drAutreVal(ev){ev.preventDefault();const v=Math.round(+document.getElementById("drIn").value);if(v>0&&v<=10000)drObj(v);}
 /* Mon drouss : la liste de ses xassidas avec leur nombre de lectures */
 const drProg=()=>Object.entries(DR.x).filter(([k,e])=>e.prog&&e.obj>0).sort((a,b)=>(b[1].d||0)-(a[1].d||0));
-function drMonBloc(){const L=drProg();
+function drMonBloc(){const L=drProg();if(!L.length)return "";
  return `<section class="drm"><div class="drm-tete"><h2>Mes lim</h2><span class="row" style="gap:6px">${L.length?`<button type="button" class="ico drm-b" aria-pressed="${DR_EDIT}" aria-label="Modifier mes lim" onclick="DR_EDIT=!DR_EDIT;ici()">${ico("crayon",17)}</button>`:""}<button type="button" class="ico drm-b" aria-label="Créer un lim" onclick="drAjout()">${ico("plus",18)}</button></span></div>
  ${L.length?`<div class="drm-liste">${L.map(([k,e])=>{const f=e.n>=e.obj,pc=Math.min(100,Math.round(e.n/e.obj*100));return `<div class="drm-l${f?" fini":""}"><a href="${drLien(k)}"><span class="drm-an" style="--p:${pc}">${f?ico("check",16):`<b>${e.n}</b>`}</span><span class="sr-m"><b>${esc(e.t)}</b><small>${e.n} / ${e.obj}</small></span>${DR_EDIT?"":chev()}</a>${DR_EDIT?`<button type="button" class="ico drm-b" aria-label="Retirer ${esc(e.t)}" data-k="${esc(k)}" onclick="drRetire(this.dataset.k)">${ico("corbeille",17)}</button>`:""}</div>`;}).join("")}</div>`
  :`<button type="button" class="drm-vide" onclick="drAjout()"><span class="drm-vi">${ico("chapelet",26)}</span><span class="drm-vt"><b>Créer un lim</b><small>Un xassida, un nombre : 3, 7, 28…</small></span>${ico("plus",20)}</button>`}</section>`;}
@@ -6779,7 +6782,7 @@ function peCache(on){const b=document.body;clearTimeout(PE_T);b.classList.toggle
 function peMontre(v){const b=document.body;if(!b.classList.contains("pdf-plein"))return;clearTimeout(PE_T);b.classList.toggle("pe-cache",!v);if(v)PE_T=setTimeout(()=>b.classList.add("pe-cache"),3500);}
 {let px=0,py=0,pt=0,att=0;
  document.addEventListener("pointerdown",e=>{LUM.fait=0;const b=document.body;if(!b.classList.contains("pdf-plein"))return;
-  if(e.target.closest&&e.target.closest(".rp-zb,.rp-pnav,.rp,.toast")){if(!b.classList.contains("pe-cache"))peMontre(true);return;}
+  if(e.target.closest&&e.target.closest(".rp-zb,.rp-pnav,.rp,.toast,.dl-lim")){if(!b.classList.contains("pe-cache"))peMontre(true);return;}
   if(!(e.target.closest&&e.target.closest("#rpPE")))return;px=e.clientX;py=e.clientY;pt=Date.now();},true);
  document.addEventListener("pointerup",e=>{const b=document.body;if(!pt||!b.classList.contains("pdf-plein"))return;const d=Math.hypot(e.clientX-px,e.clientY-py),t=Date.now()-pt;pt=0;
   if(d>10||t>350||LUM.fait){LUM.fait=0;return;}
@@ -11398,6 +11401,6 @@ addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInter
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
 if(/^#genie/.test(location.hash))route();
 </script>
-<script src="assets/js/doll.js?v=4"></script>
+<script src="assets/js/doll.js?v=5"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ window.blocDoll=function(){
  const cartes=DL.map(d=>{const L=xasDe(d),c=couvDe(L[0]);return `<a class="dl-c${d.id===NOUVEAU?" dl-neuf":""}" href="#doll-${d.id}"><span class="lc-couv dl-cv">${c?`<img src="${c}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${L.length}</i></span><b>${esc(d.n)}</b></a>`;}).join("");
  NOUVEAU="";
  return `<section class="dl-rec"><div class="dl-rt"><span class="eyebrow">Recueils</span>${DL.length?`<small>${DL.length}</small>`:""}</div>
- <div class="dl-rail"><a class="dl-c dl-plus" href="#doll-xassida" aria-label="Créer un Doll Xassida"><span class="dl-pc">${icd("plus",30)}</span><b>Doll Xassida</b></a>${cartes}</div></section>`;};
+ <div class="dl-rail"><a class="dl-c dl-plus" href="#doll-xassida" aria-label="Créer un Doll Xassida"><span class="dl-pc">${icd("plus",30)}</span><b>Doll Xassida</b></a><button type="button" class="dl-c dl-plus dl-bt" onclick="drAjout()" aria-label="Créer un lim"><span class="dl-pc">${ico("chapelet",30)}</span><b>Lim</b></button>${cartes}</div></section>`;};
 
 /* Choisir les xassidas */
 /* Même nom, plusieurs PDF : on précise l'écriture (Arabe, Wolof…) comme dans Drous */
@@ -36,7 +36,7 @@ function grille(){const q=norm(FQ),L=tous().filter(p=>!q||norm(p.t).includes(q))
  return L.length?`<div class="lc-grille lc-petit dl-g">${L.map(p=>{const k=cleX(p),n=SEL.indexOf(k)+1;
   return `<button type="button" class="lc-carte dl-x${n?" on":""}" data-k="${esc(k)}" onclick="dollCoche(this)" aria-pressed="${!!n}"><span class="lc-couv">${couvDe(p)?`<img src="${couvDe(p)}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="dl-rond">${n||""}</i></span><b>${esc(p.t)}</b>${versionDe(p)?`<small>${esc(versionDe(p))}</small>`:""}</button>`;}).join("")}</div>`
   :`<p class="muted centre" style="padding:24px 0">Aucune xassida</p>`;}
-function barre(){const n=SEL.length;return `<div class="dl-barre${n?" on":""}" id="dlBarre"><span><b>${n}</b> xassida${n>1?"s":""}${n?` · ${pg(nbP(SEL.map(parCle).filter(Boolean)))}`:""}</span><button type="button" class="btn btn-or" ${n?"":"disabled"} onclick="dollNom()">Suivant</button></div>`;}
+function barre(){const n=SEL.length;return `<div class="dl-barre${n?" on":""}" id="dlBarre"><span><b>${n}</b> xassida${n>1?"s":""}${n?` · ${pg(nbP(SEL.map(parCle).filter(Boolean)))}`:""}</span><button type="button" class="btn btn-or" ${n?"":"disabled"} onclick="dollLim()">Suivant</button></div>`;}
 PAGES["doll-xassida"]=()=>`<div class="env-sobre"><section class="tete-k"><div class="wrap"><div class="dl-hero"><span class="dl-pc">${icd("plus",28)}</span><div><h1>Doll Xassida</h1><p>Un seul PDF</p></div></div></div></section>
  <div class="wrap" style="padding-top:14px;padding-bottom:150px"><div class="champ-r" style="margin-bottom:12px">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher une xassida" placeholder="Rechercher" value="${esc(FQ)}" oninput="dollCherche(this.value)"></div>
  <div id="dlG">${grille()}</div></div>${barre()}</div>`;
@@ -45,6 +45,28 @@ window.dollCoche=b=>{const k=b.dataset.k,i=SEL.indexOf(k);if(i<0)SEL.push(k);els
  document.querySelectorAll(".dl-x").forEach(e=>{const n=SEL.indexOf(e.dataset.k)+1;e.classList.toggle("on",!!n);e.setAttribute("aria-pressed",String(!!n));e.querySelector(".dl-rond").textContent=n||"";});
  $("#dlBarre").outerHTML=barre();};
 window.dollVersDrous=()=>{try{ongletX="drous";vueEs.xas="pdf";}catch(e){}};
+
+/* Lim du Doll (26/12, Ousmane) : pour chaque xassida, combien de fois la lire ; à la lecture, on la relit autant de fois avant de passer à la suivante */
+let LIMS={};
+const limLigne=(k,i)=>{const p=parCle(k),v=LIMS[k]||1;return `<div class="dl-ll"><span class="dl-lt">${esc(p?p.t:k)}</span><span class="dl-st"><button type="button" onclick="dollLimV(${i},-1)" aria-label="Moins">−</button><b>${v}</b><button type="button" onclick="dollLimV(${i},1)" aria-label="Plus">+</button></span></div>`;};
+window.dollLim=()=>{if(!SEL.length)return;Object.keys(LIMS).forEach(k=>{if(!SEL.includes(k))delete LIMS[k];});
+ const m=document.createElement("div");m.className="modale es-feuille";m.id="dlLimF";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Lim");
+ m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><h3>Lim</h3><p>Combien de fois lire chaque xassida</p><div id="dlLimL">${SEL.map(limLigne).join("")}</div><button type="button" class="btn btn-or" style="width:100%;margin-top:14px" onclick="document.getElementById('dlLimF').remove();dollNom()">Suivant</button></div>`;
+ document.body.appendChild(m);};
+window.dollLimV=(i,d)=>{const k=SEL[i];if(!k)return;LIMS[k]=Math.max(1,Math.min(99,(LIMS[k]||1)+d));const L=$("#dlLimL");if(L)L.innerHTML=SEL.map(limLigne).join("");};
+/* Où on en est dans chaque Doll (djm-doll-lim : { id : { rang : lectures faites } }) */
+let LN={};try{LN=JSON.parse(localStorage.getItem("djm-doll-lim")||"{}")||{};}catch(e){LN={};}
+const sauveLN=()=>{try{localStorage.setItem("djm-doll-lim",JSON.stringify(LN));}catch(e){}};
+const limDe=(d,p)=>{const r=d.r||{};return r[cleX(p)]||1;};
+const blocLim=(d,j,r)=>{const n=Math.min(((LN[d.id]||{})[j])||0,r),f=n>=r;return `<div class="dl-lim${f?" fini":""}" id="dlL${j}"><div class="dl-lp">${Array.from({length:Math.min(r,33)},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
+ <button type="button" class="dl-lb" onclick="dollLimFait('${d.id}',${j},${r})" aria-label="${f?"Lim terminé":"Lecture terminée"}">${f?ico("check",22):`<b>${n}</b><small>/ ${r}</small>`}</button>
+ <span class="dl-lx">${f?"Lim terminé":"Lecture terminée"}</span>${n?`<button type="button" class="dl-lz" onclick="dollLimZero('${d.id}',${j},${r})">${ico("reset",13)} Recommencer</button>`:""}</div>`;};
+window.dollLimFait=(id,j,r)=>{const d=DL.find(x=>x.id===id);if(!d)return;LN[id]=LN[id]||{};const n=(LN[id][j]||0);if(n>=r){toast("Lim terminé · touchez Recommencer");return;}
+ LN[id][j]=n+1;sauveLN();const e=$("#dlL"+j);if(e)e.outerHTML=blocLim(d,j,r);const f=n+1>=r;
+ try{navigator.vibrate&&navigator.vibrate(f?[40,60,40,60,120]:25);}catch(x){}
+ toast(f?`${r} / ${r} · qu'Allah l'accepte`:`${n+1} / ${r} · encore une fois`);
+ setTimeout(()=>{if(!f)dollVa(j);else if($("#dlS"+(j+1)))dollVa(j+1);},800);};
+window.dollLimZero=(id,j,r)=>{const d=DL.find(x=>x.id===id);if(!d||!LN[id])return;LN[id][j]=0;sauveLN();const e=$("#dlL"+j);if(e)e.outerHTML=blocLim(d,j,r);};
 
 /* Nom du Doll */
 function boiteNom(titre,val,ok){const m=document.createElement("div");m.className="modale dl-mod";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",titre);
@@ -55,7 +77,7 @@ function boiteNom(titre,val,ok){const m=document.createElement("div");m.classNam
   const go=()=>{const v=I.value.trim().slice(0,MAXN);if(!v){I.focus();return;}fin(v);};m.querySelector(".dl-ok").onclick=go;I.addEventListener("keydown",e=>{if(e.key==="Enter")go();if(e.key==="Escape")fin(null);});});}
 function nomLibre(){let n=DL.length+1;while(DL.some(d=>d.n==="Doll "+n))n++;return "Doll "+n;}
 window.dollNom=async()=>{if(!SEL.length)return;const n=await boiteNom("Nom du Doll",nomLibre(),"Créer");if(!n)return;
- const d={id:Date.now().toString(36),n,x:SEL.slice(),t:Date.now()};
+ const d={id:Date.now().toString(36),n,x:SEL.slice(),t:Date.now()};const R={};SEL.forEach(k=>{if((LIMS[k]||1)>1)R[k]=LIMS[k];});if(Object.keys(R).length)d.r=R;LIMS={};
  const ok=await garde(xasDe(d));DL.unshift(d);sauve();enregistre(d);SEL=[];FQ="";NOUVEAU=d.id;
  if(!ok)toast("Doll prêt · pages gardées à la prochaine connexion");
  dollVersDrous();location.hash="#les-xassidas";setTimeout(()=>{const e=document.querySelector(".dl-rec");if(e)e.scrollIntoView({behavior:"smooth",block:"center"});},250);};
@@ -73,9 +95,9 @@ async function garde(L){if(!("caches" in window))return true;
 /* Lire le Doll d'un trait */
 function pageDoll(id){const d=DL.find(x=>x.id===id);if(!d){location.replace("#les-xassidas");return "";}
  const L=xasDe(d);let k=0;
- const pgs=L.map((p,j)=>`<div class="dl-sep" id="dlS${j}"><span>${j+1}</span>${esc(p.t)}${versionDe(p)?` · ${esc(versionDe(p))}`:""}</div>`+pagesDe(p).map(u=>`<img class="rp-p" src="${u}" alt="${esc(p.t)}" loading="${k++<2?"eager":"lazy"}">`).join("")).join("");
+ const pgs=L.map((p,j)=>{const r=limDe(d,p);return `<div class="dl-sep" id="dlS${j}"><span>${j+1}</span>${esc(p.t)}${versionDe(p)?` · ${esc(versionDe(p))}`:""}${r>1?`<em class="dl-sx">${r} fois</em>`:""}</div>`+pagesDe(p).map(u=>`<img class="rp-p" src="${u}" alt="${esc(p.t)}" loading="${k++<2?"eager":"lazy"}">`).join("")+(r>1?blocLim(d,j,r):"");}).join("");
  return `${entete("t-xassidas","Doll Xassida",esc(d.n),"","","#les-xassidas")}<div class="wrap etroit stack" style="gap:12px">
- <div class="chips dl-som">${L.map((p,j)=>`<button type="button" class="chip" onclick="dollVa(${j})">${j+1} · ${esc(p.t)}</button>`).join("")}</div>
+ <div class="chips dl-som">${L.map((p,j)=>`<button type="button" class="chip" onclick="dollVa(${j})">${j+1} · ${esc(p.t)}${limDe(d,p)>1?` · ${limDe(d,p)}×`:""}</button>`).join("")}</div>
  ${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">—</p>`}</div>`)}
  <div class="dl-act"><button type="button" class="btn btn-ligne" onclick="dollPdf('${d.id}',this)">${icd("dl",17)} PDF</button>${navigator.share?`<button type="button" class="btn btn-ligne" onclick="dollPdf('${d.id}',this,1)">${icd("part",17)} Partager</button>`:""}<button type="button" class="ico" onclick="dollRenomme('${d.id}')" aria-label="Renommer">${icd("crayon",18)}</button><button type="button" class="ico" onclick="dollSup('${d.id}')" aria-label="Supprimer">${icd("poub",18)}</button></div>
  </div>${pied()}`;}
@@ -140,6 +162,16 @@ document.head.insertAdjacentHTML("beforeend",`<style id="doll-css">
 .dl-g .lc-carte b{font-size:.72rem;padding:0 2px}
 .dl-x.on{background:none}.dl-x.on .lc-couv{outline-color:var(--or)}
 .dl-choix [aria-label="Toutes les rubriques"]{display:none!important}
+.dl-bt{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:center}
+.dl-ll{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--ligne)}.dl-lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.dl-st{display:flex;align-items:center;gap:4px;flex:none}.dl-st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--trait);background:rgba(255,255,255,.05);color:var(--or);font:600 1.1rem/1 var(--f-ui);cursor:pointer}.dl-st b{min-width:30px;text-align:center;font-size:1rem}
+.dl-sx{margin-left:6px;font-style:normal;font-size:.7rem;font-weight:600;color:#06393D;background:var(--or);border-radius:99px;padding:2px 8px}
+.dl-lim{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px auto 18px;padding:16px 14px;max-width:420px;border-radius:20px;border:1px solid var(--trait);background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.dl-lp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px}.dl-lp i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(199,172,115,.35)}.dl-lp i.on{background:radial-gradient(circle at 35% 30%,#efdcae,var(--or) 55%,#8f7744);box-shadow:none}
+.dl-lb{width:84px;height:84px;border-radius:50%;border:1.5px solid var(--or);background:radial-gradient(circle at 50% 35%,rgba(199,172,115,.16),rgba(199,172,115,.04) 70%);color:var(--perle);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.dl-lb:active{transform:scale(.93)}.dl-lb b{font-size:1.8rem;font-weight:600;line-height:1}.dl-lb small{font-size:.72rem;color:var(--doux)}
+.dl-lim.fini .dl-lb{background:var(--or);color:#0C2E2A}
+.dl-lx{font-size:.8rem;color:var(--doux)}.dl-lz{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--ligne);color:var(--doux);border-radius:99px;padding:5px 12px;font:inherit;font-size:.78rem;cursor:pointer}
 </style>`);
 const marque=()=>document.body.classList.toggle("dl-choix",location.hash==="#doll-xassida");addEventListener("hashchange",marque);marque();
 /* la page a pu être affichée avant ce fichier */
