@@ -2845,7 +2845,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .drm-an{--p:0;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--or) calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative}
 .drm-an::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--nuit)}
 .drm-an>*{position:relative;font-size:.85rem}.drm-l.fini .drm-an{color:var(--or)}
-.drm-vide{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:none;border:1px dashed var(--trait);color:var(--doux);font:inherit;font-size:.9rem;text-align:left;cursor:pointer}.drm-vide svg{color:var(--or);flex:none}
+.drm-vide{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(199,172,115,.16),rgba(199,172,115,.04));border:1px solid rgba(199,172,115,.45);color:var(--perle);font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.22)}.drm-vide>svg{color:var(--or);flex:none;margin-left:auto}.drm-vi{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--or);border:1px solid rgba(199,172,115,.5)}.drm-vt{display:flex;flex-direction:column;gap:2px}.drm-vt b{font-weight:600;font-size:1rem}.drm-vt small{color:var(--doux);font-size:.8rem}
 .dr-fl{display:none}
 body.pdf-plein .dr-fl{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;z-index:96;right:max(14px,env(safe-area-inset-right));bottom:calc(var(--rp-h,0px) + env(safe-area-inset-bottom) + 14px);transition:opacity .22s ease,transform .22s ease}
 body.pe-cache.pdf-plein .dr-fl{opacity:0;pointer-events:none;transform:translateY(14px)}
@@ -3578,7 +3578,7 @@ function blocJang(){let E={},fF=0;try{E=JSON.parse(localStorage.getItem("djm-lir
  </div><a class="jg-gn jv-gn" href="#genie"><span class="jv-logo jv-lg-p">${pmI("m_genie")}</span><span><b>Génie en herbe</b><small>Le jeu du Dahira · histoire, xassidas, leçons, lecture, culture islamique</small></span>${ico("droite",18)}</a></section>`;}
 /* Aperçu du nouveau rangement de l'Accueil (?rangement=nouveau) : 5 blocs */
 /* Outils du Dahira sur une seule ligne de l'Accueil (25/12, sa demande) : ajouter ici les prochains outils [lien, icône, nom, sous-titre] */
-const OUTILS=[["#kourel","direct","Kourel en direct","Tous sur la même page"],["#kourels-sons","casque","Kourels","Leurs xassidas en son"],["#podcast","micro","Podcasts","Waxtaan en wolof"],["#rep-choix","repetition","Répétition","PDF et son, A-B"],["#doll-xassida","doc","Doll Xassida","Ton recueil en PDF"],["#genie","trophee","Génie en herbe","Le jeu du Dahira"]];
+const OUTILS=[["#lim","chapelet","Créer un lim","Compter ses drouss"],["#kourel","direct","Kourel en direct","Tous sur la même page"],["#kourels-sons","casque","Kourels","Leurs xassidas en son"],["#podcast","micro","Podcasts","Waxtaan en wolof"],["#rep-choix","repetition","Répétition","PDF et son, A-B"],["#doll-xassida","doc","Doll Xassida","Ton recueil en PDF"],["#genie","trophee","Génie en herbe","Le jeu du Dahira"]];
 const blocOutils=()=>`<section class="ot" aria-labelledby="otT"><div class="ac-h"><h2 id="otT">Nouveautés</h2></div><div class="ot-l">${OUTILS.map(([h,i,t,st])=>`<a class="ot-c" href="${h}"><span class="ot-i">${ico(i,20)}</span><b>${t}</b><small>${st}</small></a>`).join("")}</div></section>`;
 /* Nafila du jour écrite directement sur l'Accueil (25/12, sa demande) : textes de XA (Xurratul Ayni) sans changement */
 function blocNafila(){const j=jourJ(),x=XA.semaine[j];if(!x)return "";const J=x.jour,N=x.nuit;
@@ -5179,7 +5179,7 @@ function drLien(k){const T=xasPdfTri();let i=-1;
 const drPerles=e=>e.obj>0&&e.obj<=33?`<div class="dr-perles" aria-hidden="true">${Array.from({length:e.obj},(_,k)=>`<i class="${k<e.n?"on":""}${k===e.n-1?" der":""}"></i>`).join("")}</div>`:e.obj>0?`<div class="dr-barre" aria-hidden="true"><i style="width:${Math.min(100,Math.round(e.n/e.obj*100))}%"></i></div>`:"";
 function drCompteur(k,t,haut){const e=drE(k,t),fini=e.obj>0&&e.n>=e.obj,autre=e.obj>0&&!DR_OBJ.includes(e.obj);
  return `<section class="dr" id="drZ" data-k="${esc(k)}" data-h="${haut||""}">
- <div class="dr-tete"><span class="eyebrow">Drouss</span><span class="dr-c">${e.obj>0?`<b>${e.n}</b> / ${e.obj}`:`<b>${e.n}</b>`}</span></div>
+ <div class="dr-tete"><span class="eyebrow">Lim</span><span class="dr-c">${e.obj>0?`<b>${e.n}</b> / ${e.obj}`:`<b>${e.n}</b>`}</span></div>
  ${drPerles(e)}
  <button type="button" class="dr-perle${fini?" fini":""}" onclick="drPlus()" aria-label="${fini?"Objectif atteint":"Lecture terminée : compter une lecture"}">${fini?ico("check",34):`<b>${e.n}</b>`}</button>
  <p class="dr-lab">${fini?"Objectif atteint":"Lecture terminée"}</p>
@@ -5191,7 +5191,7 @@ function drPilule(o){const k=drCleO(o),e=DR.x[k];const txt=e&&(e.obj>0||e.n>0)?(
  return `<button type="button" class="dr-pil" onclick="drVa()">${ico("chapelet",15)} <span id="drPilT">${txt}</span></button>`;}
 /* Plein écran (26/12, Ousmane) : la perle du drouss revient avec les autres commandes au toucher (à droite, à hauteur des pages) */
 function drFlIn(e){const f=e.obj>0&&e.n>=e.obj;return `${e.n>0&&!f?`<button type="button" class="dr-fl-m" onclick="drMoins()" aria-label="Retirer une lecture">−1</button>`:""}<button type="button" class="dr-fl-p${f?" fini":""}" onclick="drPlus()" aria-label="${f?"Objectif atteint":"Lecture terminée : compter une lecture"}">${f?ico("check",24):`<b>${e.n}</b>${e.obj>0?`<small>/ ${e.obj}</small>`:""}`}</button>`;}
-function drFlottant(k,t){return `<div class="dr-fl" id="drFl" role="group" aria-label="Drouss">${drFlIn(drE(k,t))}</div>`;}
+function drFlottant(k,t){return `<div class="dr-fl" id="drFl" role="group" aria-label="Lim">${drFlIn(drE(k,t))}</div>`;}
 const drPE=()=>{try{if(document.body.classList.contains("pdf-plein")&&typeof peMontre==="function")peMontre(true);}catch(x){}};
 function drVa(){const z=document.getElementById("drZ");if(z){z.scrollIntoView({behavior:"smooth",block:"center"});return;}
  const m=location.hash.match(/^#xassida-([a-z0-9-]+?)(?:-p\d+)?$/),x=m&&KHASSAIDES.find(k=>k.id===m[1]);if(x)location.hash="#xassida-"+x.id+"-p"+x.p.length;}
@@ -5205,22 +5205,23 @@ function drPlus(){const c=drCur();if(!c)return;drPE();const e=c.e;if(e.obj>0&&e.
  if(!fini&&c.h){setTimeout(()=>{const t=document.querySelector(c.h);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},900);}}
 function drMoins(){const c=drCur();if(!c||!c.e.n)return;drPE();c.e.n--;c.e.tot=Math.max(0,(c.e.tot||0)-1);drSauve();drMaj();}
 function drZero(){const c=drCur();if(!c)return;c.e.n=0;drSauve();drMaj();}
-function drObj(v){const c=drCur();if(!c)return;c.e.obj=v;if(v>0)c.e.prog=true;drSauve();drMaj();if(v>0)toast("Ajouté à Mon drouss");}
+function drObj(v){const c=drCur();if(!c)return;c.e.obj=v;if(v>0)c.e.prog=true;drSauve();drMaj();if(v>0)toast("Ajouté à mes lim");}
 function drAutre(){const f=document.getElementById("drF");if(f){f.hidden=!f.hidden;if(!f.hidden)document.getElementById("drIn").focus();}}
 function drAutreVal(ev){ev.preventDefault();const v=Math.round(+document.getElementById("drIn").value);if(v>0&&v<=10000)drObj(v);}
 /* Mon drouss : la liste de ses xassidas avec leur nombre de lectures */
 const drProg=()=>Object.entries(DR.x).filter(([k,e])=>e.prog&&e.obj>0).sort((a,b)=>(b[1].d||0)-(a[1].d||0));
 function drMonBloc(){const L=drProg();
- return `<section class="drm"><div class="drm-tete"><h2>Mon drouss</h2><span class="row" style="gap:6px">${L.length?`<button type="button" class="ico drm-b" aria-pressed="${DR_EDIT}" aria-label="Modifier Mon drouss" onclick="DR_EDIT=!DR_EDIT;ici()">${ico("crayon",17)}</button>`:""}<button type="button" class="ico drm-b" aria-label="Ajouter un xassida à Mon drouss" onclick="drAjout()">${ico("plus",18)}</button></span></div>
+ return `<section class="drm"><div class="drm-tete"><h2>Mes lim</h2><span class="row" style="gap:6px">${L.length?`<button type="button" class="ico drm-b" aria-pressed="${DR_EDIT}" aria-label="Modifier mes lim" onclick="DR_EDIT=!DR_EDIT;ici()">${ico("crayon",17)}</button>`:""}<button type="button" class="ico drm-b" aria-label="Créer un lim" onclick="drAjout()">${ico("plus",18)}</button></span></div>
  ${L.length?`<div class="drm-liste">${L.map(([k,e])=>{const f=e.n>=e.obj,pc=Math.min(100,Math.round(e.n/e.obj*100));return `<div class="drm-l${f?" fini":""}"><a href="${drLien(k)}"><span class="drm-an" style="--p:${pc}">${f?ico("check",16):`<b>${e.n}</b>`}</span><span class="sr-m"><b>${esc(e.t)}</b><small>${e.n} / ${e.obj}</small></span>${DR_EDIT?"":chev()}</a>${DR_EDIT?`<button type="button" class="ico drm-b" aria-label="Retirer ${esc(e.t)}" data-k="${esc(k)}" onclick="drRetire(this.dataset.k)">${ico("corbeille",17)}</button>`:""}</div>`;}).join("")}</div>`
- :`<button type="button" class="drm-vide" onclick="drAjout()">${ico("chapelet",20)}<span>Choisir ses xassidas et le nombre de lectures</span></button>`}</section>`;}
+ :`<button type="button" class="drm-vide" onclick="drAjout()"><span class="drm-vi">${ico("chapelet",26)}</span><span class="drm-vt"><b>Créer un lim</b><small>Un xassida, un nombre : 3, 7, 28…</small></span>${ico("plus",20)}</button>`}</section>`;}
+PAGES.lim=()=>{ongletX="drous";location.replace("#les-xassidas");setTimeout(drAjout,450);return "";};
 function drRetire(k){const e=DR.x[k];if(!e)return;e.prog=false;drSauve();if(!drProg().length)DR_EDIT=false;ici();}
 function drChoix(){const S=new Set(),R=[];groupesEs().forEach(V=>{const k=drCleO(V[0]);if(!S.has(k)){S.add(k);R.push([k,V[0].t,V[0].pages&&V[0].pages.n?V[0].pages.dir+"/p01.webp":""]);}});
  KHASSAIDES.forEach(x=>{const k="x:"+x.id;if(!S.has(k)){S.add(k);R.push([k,x.t,""]);}});return R;}
 function drListeAj(){const q=norm(fDr),R=drChoix().filter(([k,t])=>!q||norm(t).includes(q)).slice(0,80);
  return R.length?R.map(([k,t,im])=>`<button type="button" class="es-ligne dr-aj" data-k="${esc(k)}" onclick="drAjoute(this.dataset.k)"><span class="es-mini">${im?`<img src="${im}" alt="" loading="lazy">`:""}</span><span class="sr-m"><b>${esc(t)}</b></span>${ico("plus",18)}</button>`).join(""):`<p class="muted centre">Aucun xassida</p>`;}
-function drAjout(){fDr="";const m=document.createElement("div");m.className="modale es-feuille";m.id="drSheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Ajouter à Mon drouss");
- m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><h3>Ajouter à Mon drouss</h3>
+function drAjout(){fDr="";const m=document.createElement("div");m.className="modale es-feuille";m.id="drSheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Créer un lim");
+ m.innerHTML=`<div class="es-fond" onclick="this.parentNode.remove()"></div><div class="es-boite"><span class="es-poignee"></span><h3>Créer un lim</h3>
  <div class="dr-obj" id="drAjObj" role="group" aria-label="Nombre de lectures" style="justify-content:flex-start;margin:6px 0 12px">${[1,...DR_OBJ].map(v=>`<button type="button" class="chip" aria-pressed="${DR_AJ===v}" onclick="DR_AJ=${v};this.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===this))">${v} fois</button>`).join("")}</div>
  <div class="champ-r">${ico("loupe",20)}<input class="recherche" type="search" aria-label="Rechercher un xassida" placeholder="Rechercher" oninput="fDr=this.value;document.getElementById('drAjL').innerHTML=drListeAj()"></div>
  <div id="drAjL">${drListeAj()}</div></div>`;
