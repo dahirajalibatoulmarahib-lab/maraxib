@@ -7584,7 +7584,7 @@ const XY_DEF=[
  ["Keur Gou Mak","À Diourbel : Serigne Touba y passe quinze ans à prier, méditer et écrire.","#mouridisme-serigne-touba"],
  ["Talaatay","Le mardi, dédié à Mame Cheikh Ibrahima Fall.","#histoire-daara"],
  ["Laylatoul Qadr","La nuit du destin : chaque année, le Dahira la célèbre à Pikine.","#laylatoul-qadr"]];
-const XY_M={xassida:["Ban xassida ?","Dans quelle xassida se trouve ce bayit ?","xassidas"],baat:["Baat bi","Quel mot correspond à cette définition ?","lettre"],general:["Quiz général","Le mouridisme, de 1883 à aujourd'hui","khalifes"]};
+const XY_M={xassida:["Ban xassida ?","Dans quelle xassida se trouve ce bayit ?","xassidas"],baat:["Baat bi","Quel mot correspond à cette définition ?","lecon"],general:["Quiz général","Le mouridisme, de 1883 à aujourd'hui","khalifes"]};
 const XY_NB=10;
 let XY={m:"",Q:[],i:0,ok:0,rep:[]};
 const xyEtat=()=>{try{return JSON.parse(localStorage.getItem("djm-xy")||"{}");}catch(e){return {};}};
@@ -7648,7 +7648,7 @@ async function xyDepart(m){const z=$("#xyZ");if(!z)return;XY={m,Q:[],i:0,ok:0,re
 function xyPose(){const z=$("#xyZ");if(!z)return;if(XY.i>=XY.Q.length)return xyFin();const q=XY.Q[XY.i];
  z.innerHTML=`<div class="gn-haut"><span>${XY.i+1} / ${XY.Q.length}</span><span class="gn-pts">${XY.ok} ✓</span></div>
  <div class="gn-tps"><i style="width:${Math.round(XY.i*100/XY.Q.length)}%;animation:none"></i></div>
- <section class="lr-glass gn-q"><p class="gn-k">${XY_M[XY.m][0]}</p><b>${esc(q.q)}</b>${q.ext}
+ <section class="lr-glass gn-q"><b>${esc(q.q)}</b>${q.ext}
   <div class="gn-rs">${q.ch.map((c,j)=>`<button type="button" class="ft-r" onclick="xyRep(${j})">${esc(c)}</button>`).join("")}</div>
   <div id="xyApres" class="stack" style="gap:8px"></div><div id="xySuite"></div></section>
  <a class="btn gn-q2" href="#mouridisme">Quitter</a>`;window.scrollTo(0,0);}
