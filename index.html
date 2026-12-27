@@ -2440,7 +2440,7 @@ body.zc-uni{background:var(--fond)!important;background-image:none!important}bod
 .zc-bas small{font-size:.78rem;color:var(--b2)}
 .zc-fl{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(199,172,115,.14);border:1px solid rgba(199,172,115,.35);color:var(--or)}
 .zc-fl svg{width:18px;height:18px}
-.zc-tete{position:relative;margin:4px 0 16px;border-radius:24px;overflow:hidden;aspect-ratio:2.1/1;background:#0C1816 center/cover no-repeat;border:1px solid var(--vb)}
+.zc-tete{display:block;position:relative;margin:4px 0 16px;border-radius:24px;overflow:hidden;aspect-ratio:2.1/1;background:#0C1816 center/cover no-repeat;border:1px solid var(--vb)}
 .zc-tete::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,24,22,.05) 30%,rgba(12,24,22,.85))}
 .zc-tete div{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;display:flex;flex-direction:column;gap:3px}
 .zc-tete b{font:700 1.6rem/1.1 var(--f-ui);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
@@ -2903,6 +2903,13 @@ body.pe-cache.pdf-plein .dr-fl{opacity:0;pointer-events:none;transform:translate
 .xy-bs{margin-left:auto;font-style:normal;font-size:.74rem;color:var(--or);border:1px solid rgba(208,185,135,.45);border-radius:999px;padding:2px 8px}.xy-bs+svg{margin-left:6px!important}
 .xy-def{margin:10px 0 4px;padding:14px 16px;border-radius:16px;border-left:3px solid var(--or);background:rgba(255,255,255,.05);font-size:1.02rem;line-height:1.5}
 .xy-im{margin:10px 0 4px}
+.gd-hero{position:relative;display:flex;align-items:stretch;margin:16px 0 18px;border-radius:20px;overflow:hidden;border:1px solid rgba(199,172,115,.55);background:radial-gradient(120% 120% at 85% 40%,#174d3e 0%,#0a2521 60%,#061512 100%);text-decoration:none;color:inherit;min-height:190px}
+.gd-hero-t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 0 18px 18px;z-index:1}
+.gd-hero-eb{font:600 10.5px Poppins,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c7ac73}
+.gd-hero b{font:700 24px/1.15 Poppins,system-ui,sans-serif;color:#f5efe2}.gd-hero small{font-size:13px;color:#a9b8b1;line-height:1.35}
+.gd-hero-bt{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:8px;padding:8px 14px;border-radius:20px;background:#c7ac73;color:#0a2521;font:600 13px Poppins,system-ui,sans-serif}
+.gd-hero img{height:190px;width:auto;align-self:flex-end;margin-right:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.gd-bad{display:inline-block;margin:4px 0 2px;font:600 10px Poppins,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#c7ac73;border:1px solid rgba(199,172,115,.5);border-radius:9px;padding:1px 7px}
 </style>
 
 <style id="design-2027">
@@ -4813,8 +4820,8 @@ function pageGD(k){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#lecons" class="lien-or">← Leçons</a>
   ${gdCouv(t,"zc-tete",`<div><b>${esc(t.t)}</b><small>${L.length} leçons${lu?` · ${lu} lue${lu>1?"s":""}`:""}</small></div>`)}
   <div class="gd-prog" aria-label="${lu} leçons lues sur ${L.length}"><i style="width:${Math.round(lu*100/L.length)}%"></i></div>
-  ${k==="priere"?`<a href="#mara-julli" style="display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border:1px solid rgba(199,172,115,.5);border-radius:16px;background:rgba(199,172,115,.07);text-decoration:none;color:inherit"><img src="assets/assistant/g-visage.webp" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--or)"><span style="flex:1"><strong style="display:block">Mara te montre la prière</strong><small style="opacity:.75">Les 15 farata, un par un</small></span><span class="zc-fl">${icoFl}</span></a>`:""}
-  <div class="gd-liste">${L.map((l,i)=>`<a class="gd-l${gdLu(k,i+1)?" lu":""}" href="#lecons-${k}-${i+1}"><span class="zc-n">${gdLu(k,i+1)?"✓":i+1}</span><span><strong>Leçon ${i+1} · ${esc(l.t)}</strong><small>${esc(l.r)}</small></span><span class="zc-fl">${icoFl}</span></a>`).join("")}</div>${FT_K.includes(k)?`<div style="margin-top:16px">${exfCarte("farata")}</div>`:""}</div>${pied()}`;}
+  ${k==="priere"?`<a href="#mara-julli" class="gd-hero"><span class="gd-hero-t"><span class="gd-hero-eb">Avec Mara</span><b>Faratay julli</b><small>Les 15 farata de la prière, geste par geste</small><span class="gd-hero-bt">Commencer ${icoFl}</span></span><img src="assets/mara-julli/p04.webp?v=3" alt="Mara au kàbbar" loading="lazy"></a>`:""}
+  <div class="gd-liste">${L.map((l,i)=>`<a class="gd-l${gdLu(k,i+1)?" lu":""}" href="#lecons-${k}-${i+1}"><span class="zc-n">${gdLu(k,i+1)?"✓":i+1}</span><span><strong>Leçon ${i+1} · ${esc(l.t)}</strong>${(()=>{const M=window.MARA_LECONS&&MARA_LECONS[k+"-"+(i+1)];return M?`<em class="gd-bad">${M.motion?"En images":"Avec Mara"}</em>`:"";})()}<small>${esc(l.r)}</small></span><span class="zc-fl">${icoFl}</span></a>`).join("")}</div>${FT_K.includes(k)?`<div style="margin-top:16px">${exfCarte("farata")}</div>`:""}</div>${pied()}`;}
 function luGD(k,n,b){const c=k+"-"+n;if(GD_LU[c])delete GD_LU[c];else GD_LU[c]=1;gdSauve();b.classList.toggle("on",!!GD_LU[c]);b.textContent=GD_LU[c]?"✓ Leçon lue":"Marquer comme lue";}
 function pageGDL(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return pageGD(k);
  const l=L[n-1],f=GD_LU[k+"-"+n];
@@ -11398,6 +11405,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-t�
 </script>
 <script src="assets/assistant/assistant.js?v=4" defer></script>
 <script src="assets/mara-julli/julli.js?v=4" defer></script>
+<script src="assets/mara-julli/motion.js?v=2" defer></script>
 <script>
 /* ===== Génie en herbe du Dahira (en ligne pour tous depuis le 22/12/2026, banque publiée avec l'accord d'Ousmane) =====
    Banque : assets/jeu/banque.json (322 questions sourcées). Les bonnes réponses n'y sont pas en clair : hachage SHA-256 (k),
