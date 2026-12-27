@@ -394,7 +394,7 @@ function aller(h,msg){if(msg)dit(msg,"montre");setTimeout(()=>{ferme();if(locati
 let QZ=null;
 G.gxQuiz=async()=>{const h=hAct(),m=h.match(/^lecons-(purification|priere)-(\d+)$/);
  if(!m){const f=h.match(/^farata-([a-z]+)-(\d+)$/);if(f){aller(`#farata-${f[1]}-${f[2]}-test`,"Le test de cette leçon est prêt.");return;}const l=h.match(/^lire-(\d+-\d+)$/);if(l){aller(`#lire-${l[1]}-test`,"Le test de cette leçon est prêt.");return;}
-  dit("Ouvre une leçon, puis demande-moi le quiz.","reflechit");ajoute(groupe("",[ligne({t:"Leçons",ic:"livre",h:"#lecons"}),ligne({t:"Farata",ic:"livre",h:"#farata"})]));return;}
+  dit("Ouvre une leçon, puis demande-moi le quiz.","reflechit");ajoute(groupe("",[ligne({t:"Leçons",ic:"livre",h:"#lecons"})]));return;}
  try{if(!GD)await textes();const Q=ftQuestions(m[1],+m[2]).slice(0,3);if(!Q.length)throw 0;
   QZ={Q,r:[]};M.classList.add("gx-plein");vide();dit(`Petit quiz : <b>${Q.length} questions</b> sur cette leçon.`,"montre");
   ajoute(Q.map((x,i)=>`<div class="gx-q" id="gxq${i}"><b>${i+1}. ${E(cap2(x.q.replace(/^[^·]+· /,"")))}</b>${x.ch.map((c,j)=>`<button type="button" onclick="gxRep(${i},${j},this)">${E(c)}</button>`).join("")}</div>`).join(""));setTimeout(haut,60);}
@@ -524,16 +524,16 @@ function bulle(t,s,act){arreteBulle();const b=q$("#btnAide");if(!b||document.que
 /* ---------- 1. Mots wolof tapés ou dits ---------- */
 const ftS=k=>{try{return ftSuiv(k)||1;}catch(e){return 1;}};
 const WOLOF=[
- [/\b(njapp|njaap|wudu|woudou)\b/,()=>"#farata-purification-4","Njàpp : les obligations de l'ablution"],
- [/\b(sangu set|sangou set|sangu|sangou|cangaay)\b/,()=>"#farata-purification-10","Sangu set : le grand bain"],
- [/\b(tiim|tayammum|tayamoum)\b/,()=>"#farata-purification-12","Tiim : le tayammum"],
- [/\b(laab|lab|laap)\b/,()=>"#farata-purification-"+ftS("purification"),"Laab : la purification"],
- [/\b(julli|juli|jullit|diouli|dioulli)\b/,()=>"#farata-priere-"+ftS("priere"),"Julli : la prière"],
+ [/\b(njapp|njaap|wudu|woudou)\b/,()=>"#lecons-purification-4","Njàpp : les obligations de l'ablution"],
+ [/\b(sangu set|sangou set|sangu|sangou|cangaay)\b/,()=>"#lecons-purification-10","Sangu set : le grand bain"],
+ [/\b(tiim|tayammum|tayamoum)\b/,()=>"#lecons-purification-12","Tiim : le tayammum"],
+ [/\b(laab|lab|laap)\b/,()=>"#lecons-purification-"+ftS("purification"),"Laab : la purification"],
+ [/\b(julli|juli|jullit|diouli|dioulli)\b/,()=>"#lecons-priere-"+ftS("priere"),"Julli : la prière"],
  [/\b(waxtu|waxtu yi|waxtou)\b/,()=>"#horaires","Waxtu yi : les heures de prière"],
  [/^(xassidas?|xasidas?|xasaid|xasaayid|khassidas?|qasidas?)$/,()=>"#les-xassidas","Xassidas"],
  [/^(teere|tere|teere yi|jang yi|jang|diang|diangue)$/,()=>"#jang","Téere : les livres de Serigne Touba"],
  [/^(alxuraan|alxuran|alxurane|al xuraan|xuraan)$/,()=>"#al-quran","Al-Qur'an"],
- [/^(farata|faratay)$/,()=>"#farata","Farata"],
+ [/^(farata|faratay)$/,()=>"#lecons","Leçons"],
  [/^(kurels?|kourels?|kurell)$/,()=>"#repetition","Kurel"],
  [/^(ziaar|ziarra|ziyaara)$/,()=>"#ziar","Grande Ziar"],
  [/^(waaxtaan|waxtaan|waxtane)$/,()=>"#calendrier","Programme du Dahira"],
