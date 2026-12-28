@@ -133,8 +133,12 @@ const STYLE={version:8,
    paint:{"text-color":"rgba(208,185,135,.9)","text-halo-color":"rgba(0,0,0,.6)","text-halo-width":1.2}}
  ]};
 
+const dbg=m=>{if(!/[?&]debug/.test(location.search))return;let d=$("dbg");if(!d){d=document.createElement("pre");d.id="dbg";d.style.cssText="position:fixed;top:90px;left:8px;right:8px;z-index:9;font:11px monospace;color:#fc8;background:#000a;white-space:pre-wrap;max-height:40vh;overflow:auto";document.body.appendChild(d);}d.textContent+=m+"\n";};
+window.addEventListener("error",e=>dbg("JS "+e.message));
+try{const c=document.createElement("canvas");dbg("webgl2:"+!!c.getContext("webgl2")+" webgl:"+!!c.getContext("webgl"));}catch(e){dbg("gl? "+e);}
 const map=new maplibregl.Map({container:"carte",style:STYLE,center:[24,8],zoom:1.15,pitch:0,bearing:0,attributionControl:{compact:true},maxPitch:70,fadeDuration:200});
 window.__map=map;
+map.on("error",e=>dbg("MAP "+(e.error&&e.error.message||e.error||e)));map.on("load",()=>dbg("load ok"));map.on("idle",()=>dbg("idle z="+map.getZoom().toFixed(1)));
 
 /* Repères */
 function repere(lngLat,nom,sous,photo){const e=document.createElement("div");e.className="mk";
