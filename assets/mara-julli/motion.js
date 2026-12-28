@@ -120,6 +120,66 @@
 
   MARA_LECONS["priere-3"] = { motion: moments };
 
+  // ---------- Julli · leçon 2 : les conditions de la prière (5 de nécessité, 5 de validité) ----------
+  // Une petite icône animée par condition (traits qui se dessinent), et deux rangées de 5 cases qui se remplissent.
+  const T = 'fill="none" stroke="#e2c47e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  const IC = {
+    islam: `<path class="dr" pathLength="1" ${T} d="M60 92h80M70 92V62M130 92V62M70 62q30-40 60 0M100 22v-10"/><circle class="po" cx="100" cy="30" r="3" fill="#e2c47e"/>`,
+    puberte: `<g class="gr"><circle cx="100" cy="34" r="9" ${T}/><path ${T} d="M100 44v30M86 56h28M100 74l-11 20M100 74l11 20"/></g><path ${T} stroke-opacity=".35" d="M60 96h80"/>`,
+    raison: `<path class="dr" pathLength="1" ${T} d="M78 92V74q-16-6-16-26a38 38 0 0 1 76 0q0 12-6 16l6 10h-8v18z"/><circle class="po" cx="104" cy="44" r="6" fill="#e2c47e"/>`,
+    heure: `<circle cx="100" cy="56" r="34" ${T}/><path ${T} d="M100 26v6M100 80v6M70 56h6M124 56h6"/><g class="ai"><path ${T} d="M100 56V32"/></g><path ${T} d="M100 56l14 8"/>`,
+    appel: `<circle cx="100" cy="56" r="7" fill="#e2c47e"/><circle class="on1" cx="100" cy="56" r="18" ${T}/><circle class="on2" cx="100" cy="56" r="30" ${T}/><circle class="on3" cx="100" cy="56" r="42" ${T}/>`,
+    hadath: `<path class="gt" ${T} fill="rgba(226,196,126,.15)" d="M100 18q-16 22-16 34a16 16 0 0 0 32 0q0-12-16-34z"/><ellipse class="on1" cx="100" cy="94" rx="20" ry="4" ${T}/><ellipse class="on2" cx="100" cy="94" rx="36" ry="7" ${T}/>`,
+    khabath: `<g class="s1"><path ${T} d="M34 44l12-10h16l12 10-8 8v38H42V52z"/></g><g class="s2"><circle cx="100" cy="36" r="8" ${T}/><path ${T} d="M100 44v26M88 54h24M100 70l-9 20M100 70l9 20"/></g><g class="s3"><path ${T} d="M136 90l8-30h28l8 30z"/></g>`,
+    awra: `<circle cx="100" cy="24" r="9" ${T}/><path class="dr" pathLength="1" ${T} fill="rgba(226,196,126,.12)" d="M86 36h28l8 60H78z"/>`,
+    kaaba: `<rect x="128" y="40" width="30" height="30" rx="2" fill="#0c1a16" stroke="#e2c47e" stroke-width="2"/><path d="M128 48h30" stroke="#e2c47e" stroke-width="2"/><circle cx="72" cy="56" r="30" ${T}/><g class="ai2"><path d="M72 56l26 0" stroke="#e2c47e" stroke-width="3" stroke-linecap="round"/><path d="M72 56l-14 0" stroke="rgba(226,196,126,.4)" stroke-width="3" stroke-linecap="round"/></g><circle cx="72" cy="56" r="3" fill="#e2c47e"/>`,
+    parole: `<path ${T} d="M62 30h76a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H96l-16 14V74H62a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z"/><path class="dr" pathLength="1" ${T} d="M60 86L140 22"/>`,
+  };
+  const CONDS = [
+    { g: 0, ic: "islam", t: "La profession certaine de la Soumission à DIEU (Islâm)" },
+    { g: 0, ic: "puberte", t: "La puberté" },
+    { g: 0, ic: "raison", t: "La raison" },
+    { g: 0, ic: "heure", t: "Entrer dans l'heure fixée" },
+    { g: 0, ic: "appel", t: "Être atteint par l'Appel de l'Effaceur des péchés", ex: "En l'occurrence l'Envoyé (de DIEU)" },
+    { g: 1, ic: "hadath", t: "La pureté dite de « Hadath »", w: "Am sangou sét · Am ndiappou" },
+    { g: 1, ic: "khabath", t: "La pureté dite de « Khabath »", ex: "Sur les vêtements, le corps et le lieu de prière", w: "Barap bou laap" },
+    { g: 1, ic: "awra", t: "Couvrir ses parties intimes", ex: "Chez l'homme, les parties honteuses sont, celles comprises entre le nombril et les genoux. Quant à la femme, toutes les parties de son corps sont considérées comme honteuses, aux yeux du savant sauf ce qui est mis en exception, à savoir: les mains et le visage.", w: "Moure sa awra" },
+    { g: 1, ic: "kaaba", t: "Se tourner vers la Kaaba", w: "Dioublou Khibla" },
+    { g: 1, ic: "parole", t: "S'abstenir de toute parole et de tout acte étranger à la prière" },
+  ];
+  const GR = ["Les conditions qui se rapportent à sa nécessité", "Les conditions de la prière"];
+  const css2 = `.mo-ic{display:block;width:100%;height:auto}
+.mo-ic .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:moDr 3.6s ease-in-out infinite}@keyframes moDr{0%{stroke-dashoffset:1}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.mo-ic .po{animation:moPo 3.6s ease-in-out infinite}@keyframes moPo{0%,35%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.mo-ic .gr{transform-origin:100px 96px;animation:moGr 3.6s ease-in-out infinite}@keyframes moGr{0%{transform:scale(.55)}50%,90%{transform:scale(1)}100%{transform:scale(.55)}}
+.mo-ic .ai{transform-origin:100px 56px;animation:moAi 3.6s linear infinite}@keyframes moAi{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.mo-ic .ai2{transform-origin:72px 56px;animation:moAi2 3.6s ease-in-out infinite}@keyframes moAi2{0%{transform:rotate(-140deg)}55%,90%{transform:rotate(0)}100%{transform:rotate(-140deg)}}
+.mo-ic .on1,.mo-ic .on2,.mo-ic .on3{opacity:0;animation:moOn 2.4s ease-out infinite}.mo-ic .on2{animation-delay:.4s}.mo-ic .on3{animation-delay:.8s}@keyframes moOn{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.mo-ic .gt{animation:moGt 2.4s ease-in infinite}@keyframes moGt{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}70%,100%{transform:translateY(0);opacity:1}}
+.mo-ic .s1,.mo-ic .s2,.mo-ic .s3{opacity:.25;animation:moS 3.6s ease-in-out infinite}.mo-ic .s2{animation-delay:.6s}.mo-ic .s3{animation-delay:1.2s}@keyframes moS{0%{opacity:.25}20%,60%{opacity:1}80%,100%{opacity:.25}}
+.mo-rg{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:0 16px 14px}
+.mo-rg span{font:600 10.5px Poppins,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#a9b8b1}
+.mo-rg div{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.mo-rg i{height:9px;border-radius:5px;border:1px solid rgba(199,172,115,.5);transition:background .4s,box-shadow .4s}
+.mo-rg i.ok{background:rgba(199,172,115,.45)}.mo-rg i.on{background:#e2c47e;box-shadow:0 0 10px rgba(226,196,126,.7)}`;
+  function conditions() {
+    const S2 = { i: 0 };
+    const rend = () => {
+      const c = CONDS[S2.i], $ = id => document.getElementById(id); if (!$("cdC")) return;
+      $("cdI").innerHTML = `<svg class="mo-ic" viewBox="0 0 200 110" aria-hidden="true">${IC[c.ic]}</svg>`;
+      $("cdC").innerHTML = `<div><span class="mo-n">${S2.i + 1} / ${CONDS.length}</span></div><div class="mo-fr" style="margin-top:8px">${GR[c.g]}</div><div class="mo-wo" style="display:block;margin-top:4px;font-size:19px">${c.t}</div>${c.ex ? `<div class="mo-d">${c.ex}</div>` : ""}${c.w ? `<div class="mo-w" lang="wo">${c.w}</div>` : ""}`;
+      document.querySelectorAll("#cdR i").forEach((e, j) => e.className = j === S2.i ? "on" : j < S2.i ? "ok" : "");
+      $("cdP").disabled = S2.i === 0; $("cdS").textContent = S2.i === CONDS.length - 1 ? "Recommencer" : "Suivant →";
+      document.querySelectorAll("#cdD i").forEach((p, j) => p.className = j === S2.i ? "on" : "");
+    };
+    setTimeout(() => { const $ = id => document.getElementById(id); if (!$("cdC")) return; rend(); $("cdP").onclick = () => { S2.i = Math.max(0, S2.i - 1); rend(); }; $("cdS").onclick = () => { S2.i = (S2.i + 1) % CONDS.length; rend(); }; document.querySelectorAll("#cdR i").forEach((e, j) => e.onclick = () => { S2.i = j; rend(); }); }, 0);
+    return `<style>${css}${css2}</style><div class="mo"><div class="mo-sc" style="background:radial-gradient(120% 90% at 50% 35%,#14402f 0%,#0a2521 55%,#05120e 100%)"><div id="cdI" style="padding:18px 30px 6px"></div>
+<div class="mo-rg" id="cdR"><span>Nécessité</span><div>${"<i></i>".repeat(5)}</div><span>Validité</span><div>${"<i></i>".repeat(5)}</div></div></div>
+<div class="mo-c" id="cdC" aria-live="polite"></div>
+<div class="mo-bt"><button type="button" id="cdP">← Avant</button><span id="cdD"></span><button type="button" class="mo-sv" id="cdS">Suivant →</button></div>
+<p class="mo-src">Tazawwud · Xam say farata</p></div>`;
+  }
+  MARA_LECONS["priere-2"] = { motion: conditions };
+
   const ancien = window.maraBloc;
   window.maraBloc = (cle, texte) => { const L = MARA_LECONS[cle]; if (L && L.motion) return L.motion() + `<details class="mj-plus"><summary>Voir plus · lire la leçon</summary>${texte || ""}</details>`; return ancien(cle, texte); };
 
