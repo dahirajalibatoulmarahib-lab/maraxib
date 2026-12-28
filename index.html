@@ -6343,7 +6343,7 @@ PAGES["podcast-abdourahmane"]=()=>`${entete("t-mos","Podcast · en wolof",esc(PO
  <div class="wrap stack" style="gap:12px">${POD_SAM.livres.map(k=>{const L=LISTES[k];return `<a class="carte-ecoute" href="#ecoute-${k}"><img src="${L.pistes[0].img}" alt=""><span class="mid"><span class="eyebrow" style="font-size:.64rem">${L.ar?`<span lang="ar" dir="rtl">${L.ar}</span>`:"Livre"}</span><b>${esc(L.titre)}</b><small>${L.pistes.length} parties · ${dureeTxt(dureeTot(k))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("play",20)}</span></a>`;}).join("")}</div>${pied()}`;
 /* En direct : chaînes YouTube choisies par le Dahira. Le service Cloudflare (PUSH_API + "/yt") dit qui est en direct
    et donne les dernières vidéos ; lecture dans l'appli avec le lecteur officiel YouTube. */
-const DIRECT_CH=[["alkhadimiyyahtv","Al Khadimiyyah TV"],["bichritv","Bichri TV"],["xassidalyrics","Xassida Lyrics"]];
+const DIRECT_CH=[["maraxibdigital","MaraXib Digital"],["alkhadimiyyahtv","Al Khadimiyyah TV"],["bichritv","Bichri TV"],["xassidalyrics","Xassida Lyrics"]];
 let YTD=null,YTD_T=0;
 async function chargeDirect(){
  if(YTD&&Date.now()-YTD_T<120000)return YTD;

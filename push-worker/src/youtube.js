@@ -1,7 +1,7 @@
 /* MaraXib · « En direct » : état des chaînes YouTube choisies par le Dahira.
    GET /yt → { t, ch:[{ h, id, nom, img, embed, live:{id,titre}|null, v:[{id,t,d}] }] }
    Lecture des pages publiques de YouTube (pas de clé), gardée 4 minutes dans KV pour ne pas solliciter YouTube à chaque ouverture. */
-export const CHAINES_YT = ["alkhadimiyyahtv", "bichritv", "xassidalyrics"];
+export const CHAINES_YT = ["maraxibdigital", "alkhadimiyyahtv", "bichritv", "xassidalyrics"];
 const DUREE = 4 * 60 * 1000;
 const ENTETES = { "accept-language": "fr-FR,fr;q=0.9", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", cookie: "CONSENT=YES+cb; SOCS=CAI" };
 let MEM = null;
