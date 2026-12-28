@@ -7,7 +7,7 @@
    Mots : leçons de l'appli (guide.json ; FT_WO = Xam say farata, Tasawudus Sixaar) et hadiths de l'appli (h7, h17) pour l'arabe.
    Rien n'est inventé : sans texte dans les ressources (tachahhoud, formule du salam), rien n'est affiché. */
 (function () {
-  const V = "7", D = "assets/mara-julli/";
+  const V = "8", D = "assets/mara-julli/";
   // f : image ; w, h : taille de l'image ; k : échelle de la planche ; px : centre (pieds) dans l'image
   const P = {
     debout: { f: "p07", w: 198, h: 403, k: 1.37, px: 97 }, kabbar: { f: "p04", w: 221, h: 556, k: 1, px: 128 },
@@ -101,7 +101,8 @@
       g("siggi", "Siggi ca rukoo ba", "Le relèvement qui la suit", { n: "5" }),
       g("sujood", "Sujood ci jë bi", "La prosternation sur le front", { n: "6" }),
       g("assis", "Siggi ca sujood ba", "Le redressement qui la suit", { n: "6" }),
-      g("siggi", "Yamoo gi ak dal gi", "L'équilibre du corps et les pauses marquées", { n: "7" }),
+      g("siggi", "Yamoo gi", "L'équilibre du corps", { n: "7" }),
+      g(["rukoo", "sujood"], "Dal gi", "Les pauses marquées", { n: "7" }),
       g(ORDRE, "Toftale gi", "Le respect de l'ordre des Obligations", { n: "8" }),
       g("salam", "Sëlmël bi", "Le salut final", { n: "9" }),
       g("taaya", "Jataayub sëlmël bi", "La position assise pour prononcer le salut", { n: "10" }),
