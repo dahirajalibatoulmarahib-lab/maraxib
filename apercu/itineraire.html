@@ -199,6 +199,7 @@ async function film(){const j=++jeton,ok=()=>j===jeton;
 }
 
 map.on("load",async()=>{
+ document.querySelectorAll(".maplibregl-ctrl-attrib").forEach(e=>e.classList.remove("maplibregl-compact-show"));
  mDep=repere(DEP,"Pikine","Départ");mArr=repere(ARR,"Touba","Grande Mosquée","../assets/ziar/mosquee_touba.webp");
  ROUTE=await trajet();DIST=[0];for(let i=1;i<ROUTE.length;i++)DIST.push(DIST[i-1]+hav(ROUTE[i-1],ROUTE[i]));
  map.getSource("route").setData({type:"Feature",geometry:{type:"LineString",coordinates:ROUTE}});
