@@ -18,12 +18,13 @@ import { KAMILS } from "./kamils.js";
 import { XAS_PAGES } from "./xaspdf.js";
 import { KOURELS } from "./kourels.js";
 import { XAS_SITE, XAS_SITE_COMMIT } from "./xaspdf_site.js";
-import { ALBUMS_PH } from "./albums.js";
+import { ALBUMS_PH, ALBUMS_TG } from "./albums.js";
 
 const SITE = "https://maraxibdigital.com/";
 const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4", bin: "application/octet-stream", webp: "image/webp", jpg: "image/jpeg", pdf: "application/pdf" };
 const PAR_MINUTE = 5; // par passage (toutes les 2 minutes)
 const BRANCHE_ALB = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/albums-photos/";
+const BRANCHE_ALB_TG = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/album-photos-v1/assets/dahira/album/";
 const BRANCHE_TG = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/sons-telegram/";
 const DEPOT = `https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/${XAS_SITE_COMMIT}/assets/xassidas_pdf/`;
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
@@ -41,6 +42,7 @@ const TOUS = [
   ...KOURELS.map((k) => ({ k, src: BRANCHE_TG + k })),
   ...XAS_SITE.map((k) => ({ k, src: DEPOT + k.slice("xaspdf/".length) })),
   ...ALBUMS_PH.map((k) => ({ k, src: BRANCHE_ALB + k })),
+  ...ALBUMS_TG.map((k) => ({ k, src: BRANCHE_ALB_TG + k.slice("albums/telegram/".length) })),
 ];
 const SOURCE = new Map(TOUS.map((x) => [x.k, x.src]));
 const typeDe = (k) => TYPES[k.split(".").pop()] || "audio/mpeg";
@@ -89,7 +91,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], kamils: [n("kamils/"), KAMILS.length], xaspdf: [n("xaspdf/"), XAS_PAGES.length + XAS_SITE.length], kourels: [n("kourels/"), KOURELS.length], albums: [n("albums/"), ALBUMS_PH.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], kamils: [n("kamils/"), KAMILS.length], xaspdf: [n("xaspdf/"), XAS_PAGES.length + XAS_SITE.length], kourels: [n("kourels/"), KOURELS.length], albums: [n("albums/"), ALBUMS_PH.length + ALBUMS_TG.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
