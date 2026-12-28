@@ -1289,7 +1289,21 @@ input[type=time]{color-scheme:dark}
 .zm-vide{margin:0;display:flex;align-items:center;gap:8px;color:var(--doux);font-size:.9rem}
 .zm-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zm-bt .btn{min-height:44px;justify-content:center}
 .zm-mini{min-height:34px;padding:0 12px;font-size:.82rem;flex:none}
-.it-carte{border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}.it-svg{display:block;width:100%;height:auto;font-family:Poppins,system-ui,sans-serif}
+.it-carte{border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.it-gl{position:relative;height:min(68vh,560px);background:#020605;border:1px solid rgba(199,172,115,.35)}
+.it-gl .itg-m{position:absolute;inset:0;background:radial-gradient(1px 1px at 14% 20%,#fff9,transparent 60%),radial-gradient(1px 1px at 70% 14%,#fff8,transparent 60%),radial-gradient(1.5px 1.5px at 42% 34%,#fffa,transparent 60%),radial-gradient(1px 1px at 86% 46%,#fff7,transparent 60%),radial-gradient(1px 1px at 24% 66%,#fff6,transparent 60%),radial-gradient(1.5px 1.5px at 62% 80%,#fff8,transparent 60%),radial-gradient(120% 80% at 50% 45%,#0a1a17 0%,#020605 70%)}
+.it-gl .itg-cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;padding:11px 14px;border-radius:18px;background:rgba(10,26,23,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);pointer-events:none}
+.it-gl .itg-cap b{display:block;font-size:1.05rem;font-weight:600;line-height:1.25;transition:opacity .35s}.it-gl .itg-cap small{display:block;font-size:.78rem;color:var(--doux);min-height:1.1em;transition:opacity .35s}
+.it-gl .itg-cap i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.it-gl .itg-cap i u{display:block;height:100%;width:0;background:linear-gradient(90deg,#C7AC73,#D0B987)}
+.it-gl .itg-km{position:absolute;left:10px;top:10px;z-index:2;font-size:.75rem;color:#D0B987;padding:5px 10px;border-radius:999px;background:rgba(10,26,23,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.it-gl .itg-km:empty{display:none}
+.it-gl .itg-rv{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(10,26,23,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#F6F7F7;display:grid;place-items:center;cursor:pointer}
+.it-gl .itg-rv svg{width:17px;height:17px}
+.itg-mk{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}.itg-mk.vu{opacity:1;transform:none}
+.itg-mk .pt{width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid #C7AC73;box-shadow:0 0 0 6px rgba(199,172,115,.22)}
+.itg-mk .nom{padding:5px 10px;border-radius:10px;background:rgba(8,22,20,.8);font-size:12px;font-weight:500;white-space:nowrap;border:1px solid rgba(199,172,115,.35);color:#F6F7F7;font-family:Poppins,system-ui,sans-serif}.itg-mk .nom small{display:block;font-size:10.5px;color:#D0B987;font-weight:400}
+.itg-mk img{width:120px;height:88px;border-radius:13px;object-fit:cover;border:2px solid #D0B987;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.it-gl .maplibregl-ctrl-attrib{background:rgba(8,22,20,.5)!important;color:#C3D2D0!important;font-size:10px}.it-gl .maplibregl-ctrl-attrib a{color:#C3D2D0!important}
+.it-gl .maplibregl-ctrl-bottom-right{bottom:auto;top:52px}.it-svg{display:block;width:100%;height:auto;font-family:Poppins,system-ui,sans-serif}
 .it-tr,.it-glow{stroke-dasharray:1;stroke-dashoffset:1;animation:itTr 5s cubic-bezier(.45,0,.55,1) .4s forwards}
 @keyframes itTr{to{stroke-dashoffset:0}}
 .it-n1,.it-lb{opacity:0;animation:itIn .5s ease 2.2s forwards}.it-fin{opacity:0;animation:itIn .6s ease 5.3s forwards}
@@ -4476,15 +4490,85 @@ function carteItin(){const I=ITIN;
  <g transform="translate(22 22)"><rect width="300" height="225" rx="18" fill="rgba(6,25,24,.92)"/><g clip-path="url(#itC2)"><path d="${I.sl}" fill="#134D42"/><path d="${I.sb}" fill="none" stroke="rgba(199,172,115,.8)" stroke-width="1.6"/><path d="${I.srt}" fill="none" stroke="#D0B987" stroke-width="5" stroke-linecap="round"/></g>
   <rect width="300" height="225" rx="18" fill="none" stroke="rgba(199,172,115,.6)" stroke-width="2"/><text x="205" y="118" text-anchor="middle" font-weight="800" font-size="22" fill="#F6F7F7">SÉNÉGAL</text></g></g>
  <rect x="1.5" y="1.5" width="977" height="717" rx="33" fill="none" stroke="rgba(199,172,115,.75)" stroke-width="3"/></svg>`;}
+/* Itinéraire sur le globe (MapLibre 5.24.2, gratuit) : globe vu de l'espace, plongée sur le départ, trajet en or, arrivée.
+   Fonds : satellite Sentinel-2 cloudless 2016 (EOX, CC BY 4.0) + OpenFreeMap (OSM). Trajet routier : OSRM au 1er affichage, gardé sur le téléphone. */
+const GLOBE_V="5.24.2";let GLOBE_P=null;
+function globeLib(){if(window.maplibregl)return Promise.resolve();if(GLOBE_P)return GLOBE_P;
+ GLOBE_P=new Promise((ok,ko)=>{const l=document.createElement("link");l.rel="stylesheet";l.href=`assets/js/maplibre-${GLOBE_V}/maplibre-gl.css`;document.head.appendChild(l);
+  const sc=document.createElement("script");sc.src=`assets/js/maplibre-${GLOBE_V}/maplibre-gl.js`;sc.onload=()=>ok();sc.onerror=()=>{GLOBE_P=null;ko();};document.head.appendChild(sc);});return GLOBE_P;}
+function globeOk(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"));}catch(_){return false;}}
+const GLOBE_STYLE=()=>({version:8,projection:{type:"globe"},glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+ sky:{"sky-color":"#0b2a33","horizon-color":"#5f8f8a","fog-color":"#0b1f1c","sky-horizon-blend":0.6,"horizon-fog-blend":0.5,"fog-ground-blend":0.9,"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,5,1,7,0]},
+ sources:{sat:{type:"raster",tileSize:256,maxzoom:14,tiles:["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"],attribution:'<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX (Copernicus Sentinel 2016)'},
+  omt:{type:"vector",url:"https://tiles.openfreemap.org/planet"},route:{type:"geojson",lineMetrics:true,data:{type:"FeatureCollection",features:[]}},bus:{type:"geojson",data:{type:"FeatureCollection",features:[]}}},
+ layers:[{id:"fond",type:"background",paint:{"background-color":"#10231F"}},
+  {id:"eau",type:"fill",source:"omt","source-layer":"water",paint:{"fill-color":"#06120F"}},
+  {id:"sat",type:"raster",source:"sat",paint:{"raster-brightness-max":0.78,"raster-saturation":-0.25,"raster-contrast":0.08,"raster-fade-duration":250}},
+  {id:"frontiere",type:"line",source:"omt","source-layer":"boundary",filter:["==",["get","admin_level"],2],paint:{"line-color":"rgba(208,185,135,.45)","line-width":["interpolate",["linear"],["zoom"],2,0.6,8,1.2]}},
+  {id:"routes",type:"line",source:"omt","source-layer":"transportation",minzoom:6,filter:["match",["get","class"],["motorway","trunk","primary"],true,false],paint:{"line-color":"rgba(246,247,247,.32)","line-width":["interpolate",["linear"],["zoom"],6,0.4,12,1.6,15,3]}},
+  {id:"rues",type:"line",source:"omt","source-layer":"transportation",minzoom:12,filter:["match",["get","class"],["secondary","tertiary","minor"],true,false],paint:{"line-color":"rgba(246,247,247,.16)","line-width":["interpolate",["linear"],["zoom"],12,0.4,16,1.6]}},
+  {id:"tr-halo",type:"line",source:"route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],5,6,12,14],"line-blur":6,"line-opacity":0.5,"line-gradient":["step",["line-progress"],"rgba(0,0,0,0)",0,"rgba(0,0,0,0)"]}},
+  {id:"tr",type:"line",source:"route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],5,2.5,12,5],"line-gradient":["step",["line-progress"],"rgba(0,0,0,0)",0,"rgba(0,0,0,0)"]}},
+  {id:"bus",type:"circle",source:"bus",paint:{"circle-radius":7,"circle-color":"#fff","circle-stroke-color":"#C7AC73","circle-stroke-width":3}},
+  {id:"pays",type:"symbol",source:"omt","source-layer":"place",minzoom:3,maxzoom:7,filter:["==",["get","class"],"country"],layout:{"text-field":["coalesce",["get","name:fr"],["get","name"]],"text-font":["Noto Sans Regular"],"text-size":12},paint:{"text-color":"rgba(246,247,247,.75)","text-halo-color":"rgba(0,0,0,.6)","text-halo-width":1.2}},
+  {id:"villes",type:"symbol",source:"omt","source-layer":"place",minzoom:6.5,filter:["match",["get","class"],["city","town"],true,false],layout:{"text-field":["coalesce",["get","name:fr"],["get","name"]],"text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],7,11,12,14]},paint:{"text-color":"rgba(246,247,247,.85)","text-halo-color":"rgba(0,0,0,.65)","text-halo-width":1.3}},
+  {id:"quartiers",type:"symbol",source:"omt","source-layer":"place",minzoom:11.5,filter:["match",["get","class"],["suburb","quarter","neighbourhood","village"],true,false],layout:{"text-field":["coalesce",["get","name:fr"],["get","name"]],"text-font":["Noto Sans Regular"],"text-size":11.5},paint:{"text-color":"rgba(208,185,135,.9)","text-halo-color":"rgba(0,0,0,.6)","text-halo-width":1.2}}]});
+/* cfg : {dep:[lng,lat], arr:[lng,lat], depNom, depSous, arrNom, arrSous, photo, cle (clé du trajet gardé), secours:[[lng,lat]…], textes:{route, routeSous, arrivee, arriveeSous}} */
+async function globeItin(box,cfg,repli){
+ if(!box||!globeOk()){if(box&&repli)box.outerHTML=repli();return;}
+ try{await globeLib();}catch(_){if(repli&&box.isConnected)box.outerHTML=repli();return;}
+ if(!box.isConnected)return;
+ const reduit=matchMedia("(prefers-reduced-motion: reduce)").matches,q=k=>box.querySelector(k);
+ const map=new maplibregl.Map({container:q(".itg-m"),style:GLOBE_STYLE(),center:[24,8],zoom:1.15,attributionControl:{compact:true},maxPitch:70,fadeDuration:200,cooperativeGestures:true,
+  locale:{"CooperativeGesturesHandler.MobileHelpText":"Deux doigts pour bouger la carte","CooperativeGesturesHandler.WindowsHelpText":"Ctrl + molette pour zoomer","CooperativeGesturesHandler.MacHelpText":"⌘ + molette pour zoomer"}});
+ const vivant=()=>box.isConnected;
+ const mk=(ll,nom,sous,photo)=>{const e=document.createElement("div");e.className="itg-mk";e.innerHTML=(photo?`<img src="${photo}" alt="">`:"")+`<div class="nom">${esc(nom)}${sous?`<small>${esc(sous)}</small>`:""}</div><div class="pt"></div>`;new maplibregl.Marker({element:e,anchor:"bottom"}).setLngLat(ll).addTo(map);return e;};
+ const hav=(a,b)=>{const r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x));};
+ async function trajet(){try{const g=JSON.parse(localStorage.getItem(cfg.cle)||"null");if(g&&g.length>10)return g;}catch(_){}
+  try{const c=new AbortController();setTimeout(()=>c.abort(),6000);const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${cfg.dep.join(",")};${cfg.arr.join(",")}?overview=full&geometries=geojson`,{signal:c.signal});
+   const g=(await r.json()).routes[0].geometry.coordinates;try{localStorage.setItem(cfg.cle,JSON.stringify(g));}catch(_){}return g;}catch(_){return cfg.secours||[cfg.dep,cfg.arr];}}
+ const dire=(b,s)=>{const B=q(".itg-cap b"),S=q(".itg-cap small");B.style.opacity=S.style.opacity=0;setTimeout(()=>{B.textContent=b;S.textContent=s||"\u00a0";B.style.opacity=S.style.opacity=1;},reduit?0:300);};
+ const vide=["step",["line-progress"],"rgba(0,0,0,0)",0,"rgba(0,0,0,0)"];
+ const trace=p=>{map.setPaintProperty("tr","line-gradient",p<=0?vide:["step",["line-progress"],"#EEE5D0",p,"rgba(0,0,0,0)"]);map.setPaintProperty("tr-halo","line-gradient",p<=0?vide:["step",["line-progress"],"#C7AC73",p,"rgba(0,0,0,0)"]);};
+ const attendre=ms=>new Promise(r=>setTimeout(r,reduit?0:ms)),fin=()=>new Promise(r=>map.once("moveend",r));
+ let R=null,D=[0],jeton=0,mD,mA;
+ const point=t=>{const d=t*D[D.length-1];let i=1;while(i<D.length-1&&D[i]<d)i++;const a=R[i-1],b=R[i],f=(d-D[i-1])/((D[i]-D[i-1])||1);return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];};
+ const T=cfg.textes||{};
+ async function film(){const j=++jeton,ok=()=>j===jeton&&vivant();
+  map.stop();trace(0);map.getSource("bus").setData({type:"FeatureCollection",features:[]});mD.classList.remove("vu");mA.classList.remove("vu");q(".itg-cap u").style.width="0%";box.querySelector(".itg-km").textContent="";
+  dire(cfg.titre||"",T.espace||"");map.jumpTo({center:[24,8],zoom:1.15,pitch:0,bearing:0});
+  map.easeTo({center:[cfg.dep[0]+3,cfg.dep[1]-2],zoom:1.6,duration:reduit?0:3000,easing:t=>t*(2-t)});await fin();if(!ok())return;
+  dire(T.pays||"",cfg.depNom);map.flyTo({center:cfg.dep,zoom:13.2,pitch:52,bearing:18,duration:reduit?0:5200,curve:1.55,essential:true});await fin();if(!ok())return;
+  mD.classList.add("vu");dire(T.depart||cfg.depNom,cfg.depSous);await attendre(1800);if(!ok())return;
+  const bb=R.reduce((x,c)=>x.extend(c),new maplibregl.LngLatBounds(R[0],R[0]));
+  map.fitBounds(bb,{padding:{top:70,bottom:120,left:30,right:30},pitch:38,bearing:8,duration:reduit?0:2600});await fin();if(!ok())return;
+  dire(T.route||"En route",T.routeSous);const tot=D[D.length-1],du=reduit?1:6500,t0=performance.now();
+  await new Promise(res=>{const f=now=>{if(!ok())return res();const t=Math.min(1,(now-t0)/du),e=t<.5?2*t*t:1-(-2*t+2)**2/2;
+   trace(e);map.getSource("bus").setData({type:"Point",coordinates:point(e)});q(".itg-cap u").style.width=(e*100)+"%";box.querySelector(".itg-km").textContent=Math.round(e*tot)+" km";
+   t<1?requestAnimationFrame(f):res();};requestAnimationFrame(f);});if(!ok())return;
+  map.getSource("bus").setData({type:"FeatureCollection",features:[]});
+  map.flyTo({center:cfg.arr,zoom:14.6,pitch:58,bearing:-24,duration:reduit?0:3800,curve:1.3,essential:true});await fin();if(!ok())return;
+  mA.classList.add("vu");dire(T.arrivee||cfg.arrNom,T.arriveeSous||cfg.arrSous);if(!reduit)map.easeTo({bearing:12,duration:14000,easing:t=>t});}
+ map.on("load",async()=>{box.querySelectorAll(".maplibregl-ctrl-attrib").forEach(e=>e.classList.remove("maplibregl-compact-show"));
+  mD=mk(cfg.dep,cfg.depNom,"Départ");mA=mk(cfg.arr,cfg.arrNom,cfg.arrSous,cfg.photo);
+  R=await trajet();for(let i=1;i<R.length;i++)D.push(D[i-1]+hav(R[i-1],R[i]));if(!vivant())return;
+  map.getSource("route").setData({type:"Feature",geometry:{type:"LineString",coordinates:R}});film();});
+ q(".itg-rv").onclick=film;
+ const net=()=>{if(!vivant()){window.removeEventListener("hashchange",net);jeton++;try{map.remove();}catch(_){}}};setTimeout(()=>window.addEventListener("hashchange",net),0);
+}
+const ITIN_GLOBE={dep:[-17.3925,14.755],arr:[-15.8753,14.8614],depNom:"Pikine",depSous:"Chez Diawrigne Abdou Niane · vendredi 25 décembre, 20 h",arrNom:"Touba",arrSous:"Grande Mosquée",photo:"assets/ziar/mosquee_touba.webp",cle:"itin-ziar-v1",titre:"Grande Ziar 2026",
+ secours:[[-17.3925,14.755],[-17.33,14.742],[-17.25,14.735],[-17.18,14.722],[-17.08,14.74],[-16.96,14.775],[-16.86,14.79],[-16.70,14.79],[-16.50,14.78],[-16.30,14.79],[-16.12,14.82],[-15.98,14.845],[-15.8753,14.8614]],
+ textes:{espace:"Touba Pikine",pays:"Sénégal",depart:"Départ · Pikine",route:"En route vers Touba",routeSous:"Autoroute à péage, puis Ila Touba",arrivee:"Arrivée · Touba",arriveeSous:"Grande Mosquée de Touba"}};
+const boiteGlobe=()=>`<div class="it-carte it-gl" id="itGl"><div class="itg-m"></div><button class="itg-rv" type="button" aria-label="Revoir le trajet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><span class="itg-km"></span><div class="itg-cap"><b>&nbsp;</b><small>&nbsp;</small><i><u></u></i></div></div>`;
 PAGES["ziar-itineraire"]=()=>{const I=ITIN;
  return `${entete("t-mos","Grande Ziar 2026","L'itinéraire","")}
  <div class="wrap stack" style="gap:16px">
   <div class="it-dh"><img src="assets/logo_dahira.png" alt="" width="44" height="44"><b>Dahira Jalibatoul Marahib Touba Pikine</b></div>
-  <div class="it-carte">${carteItin()}</div>
+  ${boiteGlobe()}
   <div class="it-et">${I.etapes.map(([k,v,f],i)=>`<div class="it-e${i===0||i===1||i===4?" or":""}"><i></i>${i===4?`<img class="it-ph" src="assets/ziar/mosquee_touba.webp" alt="La Grande Mosquée de Touba" loading="lazy">`:""}<span><small>${k}</small><b>${esc(v)}</b>${f?`<em class="it-f">${esc(f)}</em>`:""}</span></div>`).join("")}</div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="it-ch">${I.depart?"Départ · "+esc(I.depart):"Heure de départ bientôt"}</span></div>
   <div class="zm-bt"><a class="btn btn-or" href="${itinZ()}" target="_blank" rel="noopener">${ico("lieu",16)} Ouvrir dans Maps</a><button class="btn btn-ligne" type="button" onclick="visuelItin()">${ico("partage",16)} Le visuel</button></div>
- </div>${pied()}`;};
+ </div>${pied()}${(setTimeout(()=>globeItin(document.getElementById("itGl"),ITIN_GLOBE,()=>`<div class="it-carte">${carteItin()}</div>`),0),"")}`;};
 function visuelItin(){modale("Itinéraire · Grande Ziar",`<video src="assets/ziar/itineraire_bus.mp4?v=15" poster="assets/ziar/itineraire_bus.jpg?v=8" controls playsinline style="width:auto;max-width:100%;max-height:58vh;display:block;margin:0 auto;border-radius:14px"></video>`,
  `<button class="btn btn-or" type="button" onclick="telecharger('assets/ziar/itineraire_bus.mp4?v=15','itineraire_grande_ziar.mp4',this)">${ico("dl",16)} Vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger('assets/ziar/itineraire_bus.jpg','itineraire_grande_ziar.jpg',this)">${ico("dl",16)} Image</button>`);}
 function blocZiarMode(){const j=ziarJ();if(j<0)return "";setTimeout(majZiarC,0);
