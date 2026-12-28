@@ -7132,7 +7132,7 @@ ${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre"
    Ancien album Telegram (945 photos, 2022-2026) gardé dans la branche album-photos-v1 : pas remis en ligne sans le oui d'Ousmane. */
 const ALBUMS=[
  {id:"grande-ziar-2026",t:"Grande Ziar",s:"Auprès du Khalife général des Mourides",d:"2026-12-26",l:"Touba Darou Minam",th:"ziar",cov:"02",g:["Préparatifs"],p:[["01",0,"f"],["02",0,"h"],["03",0,"f"],["04",0,"f"],["05",0,"h"],["06",0,"f"],["07",0,"f"],["08",0,"h"],["09",0,"f"],["10",0,"h"],["11",0,"f"],["12",0,"h"],["13",0,"f"],["14",0,"f"],["15",0,"h"],["16",0,"h"],["17",0,"f"],["18",0,"f"],["19",0,"h"]]}];
-const ALB_TH=[["","Tout"],["ziar","Ziar"],["magal","Magal"],["lq","Laylatoul Qadr"],["kourel","Kourels"],["dahira","Dahira"],["conf","Causeries"]],ALB_GE=[["","Tous"],["h","Hommes"],["f","Femmes"]],
+const ALB_TH=[["","Tout"],["ziar","Ziar"],["magal","Magal"],["lq","Laylatoul Qadr"],["kourel","Kourels"],["dahira","Dahira"],["conf","Causeries"]],ALB_GE=[["","Tous"],["h","Góor Yàlla yi"],["f","Yaay Faal yi"]],
  ALB_MOIS=["","janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 var ALB={a:"",th:"",pt:-1,ge:""};
 const albA=id=>ALBUMS.find(A=>A.id===id);
@@ -7813,7 +7813,7 @@ function vueResume(r){if(dr("presences")&&!PRS.ok&&!PRS.en)chargePres();const R=
  return `<div class="bu-stats">${voit?t(tot,"membres au registre")+t(actifs.length,"comptes activés"):""}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas reçus · "+mo.t):""}${voit||peut.kurels(r)?KURELS.map(z=>t(BU.reg.filter(x=>dansKurel(x.kurel,z.k)).length||BU.m.filter(x=>dansKurel(x.kurel,z.k)).length,"membres · "+z.n)).join(""):""}${peut.kurels(r)&&BU.m.some(x=>x.demandeKurel&&!x.kurel)?t(BU.m.filter(x=>x.demandeKurel&&!x.kurel).length,"demandes de kurel"):""}</div>
  ${tableauBord(r)}
  ${dr("presences")&&PRS.ok&&PRS.s.length?blocAppeler(3):""}
- ${voit&&H+F?`<div class="card stack" style="gap:10px;margin-top:12px"><span class="eyebrow">Baye Fall · Yaye Fall</span><div class="bu-genre"><span style="flex:${H}"><b>${H}</b> Baye Fall</span><span style="flex:${F}"><b>${F}</b> Yaye Fall</span></div></div>`:""}
+ ${voit&&H+F?`<div class="card stack" style="gap:10px;margin-top:12px"><span class="eyebrow">Góor Yàlla yi · Yaay Faal yi</span><div class="bu-genre"><span style="flex:${H}"><b>${H}</b> Góor Yàlla yi</span><span style="flex:${F}"><b>${F}</b> Yaay Faal yi</span></div></div>`:""}
  ${voit&&CL.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Membres par commission</span>${CL.map(([k,n])=>barre(k,n,mx,k==="Sans commission"?"doux":"")).join("")}</div>`:""}
  ${voit&&R.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Comptes dans l'application</span>${barre("Activés",actifs.length,tot)}${barre("Pas encore connectés",Math.max(0,tot-actifs.length),tot,"doux")}</div>`:""}
  ${peut.ad(r)&&actifs.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Adiya · ${mo.t}</span>${barre("Reçus",v,actifs.length)}${barre("À vérifier",A.filter(a=>a.statut==="declare").length,actifs.length)}${barre("Pas encore envoyé",Math.max(0,actifs.length-A.length),actifs.length,"doux")}<b style="color:#D0B987">${montantF(v)} reçus</b></div>`:""}`;}
@@ -7860,7 +7860,7 @@ const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6p
  <div class="champ"><label>Prénom et nom</label><input name="nom" value="${esc(nom||"")}" required></div>
  <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Téléphone</label><input name="tel" inputmode="tel" value="${esc(tel||"")}" required></div>
  <div class="champ" style="flex:1;min-width:130px"><label>N° de carte</label><input name="carte" value="${procCarte()}" required></div></div>
- <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Genre</label><select name="genre"><option value="Masculin">Baye Fall</option><option value="Féminin">Yaye Fall</option></select></div>
+ <div class="row" style="gap:8px"><div class="champ" style="flex:1;min-width:130px"><label>Genre</label><select name="genre"><option value="Masculin">Góor Yàlla yi</option><option value="Féminin">Yaay Faal yi</option></select></div>
  <div class="champ" style="flex:1;min-width:130px"><label>Commission</label><select name="commission"><option value="">Aucune</option>${["Culturelle","Culturelle (Kourel)","Organisation","Finance","Secrétariat général et communication","Féminine","Sociale","Sonorisation","Comptabilité matière"].map(c=>`<option>${c}</option>`).join("")}</select></div></div>
  <div class="champ"><label>Kurel</label><select name="kurel"><option value="">Aucun</option>${KURELS.map(z=>`<option value="${z.k}">${z.n}</option>`).join("")}<option value="kurel-1 kurel-2">Les deux kurels</option></select></div>
  ${COMPTE.r!=="admin"?"":`<div class="champ"><label>Fonction dans le bureau</label><select name="role">${["membre",...Object.keys(ROLES).filter(k=>k!=="membre")].map(k=>`<option value="${k}">${k==="membre"?"Membre (pas dans le bureau)":ROLES[k]}</option>`).join("")}</select></div>`}
