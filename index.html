@@ -8676,6 +8676,7 @@ const BL_MOTIV=["Chaque prière à l'heure est une barké pour toute ta journée
 /* conclusion + conseils + motivation */
 function blConclusion(R){const C=[];let ton="",titre="",txt="";
  if(R.dus===0&&R.prog.dus===0&&R.rep.dus===0)return {ton:"",titre:"Pas encore de bilan",txt:"Coche tes prières dans Heures de prière et programme ton wird, tes drouss et tes répétitions.",C:[],m:BL_MOTIV[0]};
+ if(R.dus&&!R.o&&!R.tard&&!R.mq&&!R.prog.faits&&!R.rep.faits)return {ton:"",titre:"Aucune prière cochée",txt:"Coche ✓ après chaque prière : ton bilan se fera tout seul.",C:[NT.prieres&&NT.prieres.on?"Touche « Oui » quand Mara te demande « As-tu prié ? ».":"Active « As-tu prié ? » dans Notifications."],m:BL_MOTIV[6]};
  if(R.pcO!==null){if(R.pcO>=90){ton="or";titre="Machallah";txt=R.pcO+" % de tes prières à l'heure.";}
   else if(R.pcO>=70){ton="bon";titre="Bien, encore un effort";txt=R.pcO+" % de tes prières à l'heure.";}
   else if(R.pcO>=40){ton="moyen";titre="Tes prières glissent hors de l'heure";txt="Seulement "+R.pcO+" % à l'heure.";}
