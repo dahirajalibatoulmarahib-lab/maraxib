@@ -4,6 +4,7 @@
    Branché sur maraBloc (julli.js) : MARA_LECONS[cle] = { motion: fonction } */
 (function () {
   if (!window.MARA_LECONS || !window.maraBloc) return;
+  const D = "assets/mara-julli/";
 
   // ---------- Julli · leçon 3 : les moments de la prière ----------
   // Ordre du jour (comme la liste wolof). a0 → a1 : course du soleil pendant l'étape (degrés ; 90 = zénith, 0 = couchant, négatif = sous l'horizon).
@@ -179,6 +180,69 @@
 <p class="mo-src">Tazawwud · Xam say farata</p></div>`;
   }
   MARA_LECONS["priere-2"] = { motion: conditions };
+
+  // petit moteur d'étapes : la scène change selon l'étape, la personne passe avec ← →
+  function etapes(id, L, scene, maj, src) {
+    const S = { i: 0 };
+    const rend = () => { const $ = x => document.getElementById(id + x); if (!$("C")) return; const c = L[S.i];
+      $("C").innerHTML = `<div><span class="mo-n">${S.i + 1} / ${L.length}</span></div>${c.g ? `<div class="mo-fr" style="margin-top:8px">${c.g}</div>` : ""}<div class="mo-wo" style="display:block;margin-top:4px;font-size:19px">${c.t}</div>${c.ex ? `<div class="mo-d">${c.ex}</div>` : ""}${c.w ? `<div class="mo-w" lang="wo">${c.w}</div>` : ""}`;
+      $("P").disabled = S.i === 0; $("S").textContent = S.i === L.length - 1 ? "Recommencer" : "Suivant →"; maj(S.i, $("Sc")); };
+    setTimeout(() => { const $ = x => document.getElementById(id + x); if (!$("C")) return; rend(); $("P").onclick = () => { S.i = Math.max(0, S.i - 1); rend(); }; $("S").onclick = () => { S.i = (S.i + 1) % L.length; rend(); }; }, 0);
+    return `<style>${css}${css2}${css3}</style><div class="mo"><div class="mo-sc" id="${id}Sc" style="background:radial-gradient(120% 90% at 50% 35%,#14402f 0%,#0a2521 55%,#05120e 100%)">${scene}</div>
+<div class="mo-c" id="${id}C" aria-live="polite"></div>
+<div class="mo-bt"><button type="button" id="${id}P">← Avant</button><button type="button" class="mo-sv" id="${id}S">Suivant →</button></div>
+<p class="mo-src">${src}</p></div>`;
+  }
+  const css3 = `.sw{position:relative;height:210px}
+.sw-l{position:absolute;left:6%;right:6%;top:150px;height:2px;background:rgba(199,172,115,.45)}
+.sw-k{position:absolute;top:160px;transform:translateX(-50%);font:600 11px Poppins,system-ui,sans-serif;color:#e9e1cf;border:1px solid rgba(199,172,115,.55);border-radius:10px;padding:3px 9px;background:#0a2521;white-space:nowrap}
+.sw-k.sl{color:#0a2521;background:#c7ac73;border-color:#c7ac73}
+.sw-m{position:absolute;top:104px;width:78px;margin-left:-39px;transition:left .9s cubic-bezier(.4,0,.2,1),opacity .6s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.sw-s{position:absolute;left:50%;top:18px;transform:translateX(-50%);font:700 44px/1 Poppins,system-ui,sans-serif;color:#e2c47e;transition:opacity .4s}
+.sw-f{position:absolute;top:84px;font:600 11px Poppins,system-ui,sans-serif;color:#c7ac73;transform:translateX(-50%);transition:left .9s cubic-bezier(.4,0,.2,1)}
+.sc7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:22px 10px 10px;align-items:end}
+.sc7 figure{margin:0;text-align:center;opacity:.28;transition:opacity .5s,transform .5s}.sc7 figure.on{opacity:1;transform:translateY(-6px)}.sc7 figure.ok{opacity:.55}
+.sc7 svg{width:100%;height:auto;display:block}.sc7 figcaption{font:700 11px Poppins,system-ui,sans-serif;color:#c7ac73;margin-top:4px}
+.sc7-g{display:grid;grid-template-columns:4fr 3fr;gap:4px;padding:0 10px 14px;font:600 10px Poppins,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#a9b8b1;text-align:center}
+.sc7-g span{border-top:1px solid rgba(199,172,115,.45);padding-top:6px}`;
+
+  // ---------- Julli · leçon 14 : les deux prosternations de l'oubli ----------
+  const SAHW = [
+    { t: "S'il y a eu un ajout", ex: "Après le salut final", w: "Bo yoké si djouli bi, dangua wara soudiote bakhda salam.", s: "+", av: 0 },
+    { t: "S'il y a eu une diminution", ex: "Avant le salut final", w: "Bo wagné, wala nga boolé yokou ak wagni, dangua wara soudiote khabla salam.", s: "−", av: 1 },
+    { t: "S'il y a eu à la fois une diminution et un ajout", ex: "Avant le salut final", w: "Bo wagné, wala nga boolé yokou ak wagni, dangua wara soudiote khabla salam.", s: "+ −", av: 1 },
+  ].map(x => ({ ...x, g: "Les deux prosternations de l'oubli se font" }));
+  const oubli = () => etapes("sw", SAHW, `<div class="sw"><div class="sw-s" id="swG">+</div><div class="sw-l"></div>
+<span class="sw-k" style="left:18%">Taaya ju mujj</span><span class="sw-k sl" style="left:58%">Sëlmël bi</span>
+<img class="sw-m" id="swM1" src="${D}p08.webp?v=3" alt="" style="left:84%"><img class="sw-m" id="swM2" src="${D}p08.webp?v=3" alt="" style="left:96%;width:0;opacity:0">
+<span class="sw-f" id="swF" style="left:84%">2 sujood</span></div>`, (i, sc) => {
+    const c = SAHW[i], $ = x => document.getElementById(x); if (!$("swM1")) return;
+    $("swG").textContent = c.s; $("swM1").style.left = c.av ? "38%" : "84%"; $("swF").style.left = c.av ? "38%" : "84%";
+    $("swM1").animate([{ transform: "translateY(0)" }, { transform: "translateY(-10px)" }, { transform: "translateY(0)" }], { duration: 900, easing: "ease-in-out" });
+  }, "Jawharu Nafis · Xam say farata");
+  MARA_LECONS["priere-14"] = { motion: oubli };
+
+  // ---------- Julli · leçon 10 : les sept cas ----------
+  const F = 'fill="none" stroke="#e2c47e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const MUR = `<path d="M8 10v74" stroke="rgba(199,172,115,.6)" stroke-width="4"/>`;
+  const POS = [
+    `<circle cx="30" cy="14" r="6" ${F}/><path ${F} d="M30 21v30M20 32h20M30 51l-7 30M30 51l7 30"/>`,
+    `${MUR}<circle cx="24" cy="14" r="6" ${F}/><path ${F} d="M22 21l-2 30M12 30l-4 6M20 51l-5 30M20 51l7 30"/>`,
+    `<circle cx="28" cy="36" r="6" ${F}/><path ${F} d="M28 43v22h18v16M20 54h16"/>`,
+    `${MUR}<circle cx="18" cy="36" r="6" ${F}/><path ${F} d="M16 43v22h18v16M12 52l-4 4"/>`,
+    `<circle cx="10" cy="66" r="6" ${F}/><path ${F} d="M17 70h40M30 70l-4 -8M44 70l4 -8"/><path d="M4 80h52" stroke="rgba(199,172,115,.5)" stroke-width="2"/>`,
+    `<circle cx="50" cy="66" r="6" ${F}/><path ${F} d="M43 70H3M30 70l4 -8M16 70l-4 -8"/><path d="M4 80h52" stroke="rgba(199,172,115,.5)" stroke-width="2"/>`,
+    `<circle cx="10" cy="72" r="6" ${F}/><path ${F} d="M17 74h40M50 74v-10"/><path d="M4 80h52" stroke="rgba(199,172,115,.5)" stroke-width="2"/>`,
+  ];
+  const G1 = "Les quatre cas obligatoires, dans l'ordre", G2 = "Celui qui en est incapable prie, de préférence dans cet ordre";
+  const CAS = [
+    { t: "La station debout sans appui", g: G1, w: "Nga takhaw té bagna diapandou" }, { t: "La station debout avec appui", g: G1, w: "Nga takhaw diapandou" },
+    { t: "La position assise sans appui", g: G1, w: "Nga tok té bagna diapandou" }, { t: "La position assise avec appui", g: G1, w: "Nga tok diapandou" },
+    { t: "Couché sur le côté droit", g: G2, w: "Nga teude sissa ndaydior" }, { t: "Couché sur le côté gauche", g: G2, w: "Nga teude sissa thiamongne" }, { t: "Sur le dos", g: G2, w: "Nga teude sissa guinaw" },
+  ];
+  const septCas = () => etapes("c7", CAS, `<div class="sc7">${POS.map((s, i) => `<figure><svg viewBox="0 0 60 88" aria-hidden="true">${s}</svg><figcaption>${i + 1}</figcaption></figure>`).join("")}</div><div class="sc7-g"><span>Obligatoires · 1 à 4</span><span>Si incapable · 5 à 7</span></div>`,
+    (i, sc) => sc.querySelectorAll("figure").forEach((f, j) => f.className = j === i ? "on" : j < i ? "ok" : ""), "Jawharu Nafis · Xam say farata");
+  MARA_LECONS["priere-10"] = { motion: septCas };
 
   const ancien = window.maraBloc;
   window.maraBloc = (cle, texte) => { const L = MARA_LECONS[cle]; if (L && L.motion) return L.motion() + `<details class="mj-plus"><summary>Voir plus · lire la leçon</summary>${texte || ""}</details>`; return ancien(cle, texte); };
