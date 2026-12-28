@@ -1,15 +1,11 @@
 {
- "lot": "essai-cle-6",
+ "lot": "mara-essai-1",
  "items": [
-  {
-   "id": "francais-1",
-   "model": "eleven_multilingual_v2",
-   "text": "Bienvenue dans le cours Apprendre à lire."
-  },
-  {
-   "id": "francais-2",
-   "model": "eleven_multilingual_v2",
-   "text": "Écoute bien, puis répète la lettre."
-  }
+  {"id": "fr-1-yeene", "model": "eleven_multilingual_v2", "text": "Notre formulation de l'intention. La règle de la formulation de l'intention consiste en ce qu'elle se fasse au moment du Takbîr de la sacralisation."},
+  {"id": "fr-2-kabbar", "model": "eleven_multilingual_v2", "text": "La formule de sacralisation. Allâhu Akbar."},
+  {"id": "fr-3-taxaw", "model": "eleven_multilingual_v2", "text": "La station debout qui l'accompagne."},
+  {"id": "wo-1-farata", "model": "eleven_v4", "language": "wo", "text": "Faratay julli : yeene, kàbbarub armal ba, taxaw ngir kàbbar ko."},
+  {"id": "wo-2-laab", "model": "eleven_v4", "language": "wo", "text": "Laab moom lu war la, ci alxuran ak sunna ak dajeg boroom xam-xam yi."},
+  {"id": "wo-3-julli", "model": "eleven_v4", "language": "wo", "text": "Julli du mat mukk lu dul dafa ànd ak lab."}
  ]
 }
