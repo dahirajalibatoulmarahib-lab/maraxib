@@ -3514,6 +3514,7 @@ const AIDES=[
  [h=>h==="programme","Mon programme",()=>[["Les rappels","Quand le site est ouvert, il vous prévient à l'heure dite, avec un son doux."],["Site fermé","Ajoutez votre programme à l'agenda de votre téléphone."]]],
  [h=>h==="adhan","Notifications et Adhan",()=>[["Android (appli)","L'Adhan joue à l'heure, appli fermée et écran verrouillé. Bouton « Arrêter » dans la notification. Après un redémarrage, tout se reprogramme seul."],["Si rien ne sonne","Réglez les lignes marquées « Régler » : heure exacte, batterie sans restriction, volume des alarmes. Tecno, Infinix, itel, Xiaomi : activez aussi le démarrage auto."],["Silencieux","Avec « Respecter silencieux », le téléphone en silencieux ou Ne pas déranger ne joue pas l'Adhan : vibreur ou notification seulement."],["iPhone","Apple ne laisse pas un site jouer l'Adhan appli fermée : la notification arrive à l'heure avec le son d'Apple. L'Adhan complet joue quand l'appli est ouverte à l'écran."]]],
  [h=>h==="notifications","Notifications",()=>[["Site fermé","Ajoutez les rappels à l'agenda du téléphone : heures de prière de la semaine, beuyit et verset du jour pour 30 jours."],["Application fermée","L'appel sonne même application fermée. Si rien ne sonne, retirez l'application des économies de batterie."],["iPhone","<a class=\"lien-or\" href=\"#guide-iphone\">Guide pas à pas : installer et autoriser</a>"]]],
+ [h=>h==="bilan","Mon bilan",()=>[["Non cochée","L'heure est passée sans ✓ : pas priée, ou oubli de cocher. Dis-le en un toucher."],["Le soir","À 22 h, le bilan du jour arrive. L'heure se change dans Notifications."]]],
  [h=>h==="statistiques","Vos statistiques",()=>[["Ce qui est compté","Le chapelet compte chaque perle touchée, le programme compte les rendez-vous cochés « fait »."],["Jour actif","Un jour est actif dès qu'il y a l'un des deux, ou une leçon de lecture réussie."]]],
  [h=>h==="ziar","La Grande Ziar",()=>[["Les affiches","Glissez pour voir les affiches, touchez-en une pour l'agrandir."],["Ma préparation","Cochez au fur et à mesure : votre liste reste sur votre téléphone."]]],
  [h=>h==="mes-wirds","Vos zikrs",()=>[["Compter un zikr","Touchez le nombre pour commencer au chapelet."],["Lire un zikr","Touchez le nom pour voir le texte et les bienfaits."]]],
@@ -3675,7 +3676,7 @@ ${blocReprise()?`<div class="wrap section" style="padding-top:26px">${blocRepris
 </div>${pied(true)}`;
 
 PAGES.plus=()=>{const G=[["Pratique",[["#wird","chapelet","Zikr","Chapelet · zikrs recommandés"],["#horaires","horloge","Horaires et Qibla","Heures de prière"],["#programme","reveil","Mon programme","Rappels"],["#favoris","etoile","Mes favoris","Beuyits et versets"]]],
- ["Moi",[["#compte","compte","Mon compte","Carte de membre"],["#parcours","chemin","Mon parcours","Prières · leçons · xassidas"],["#statistiques","stats","Mes statistiques","Jour après jour"],["#notifications","cloche","Notifications","Du jour · prières"],["#parametres","reglages","Paramètres","Texte · affichage"]]],
+ ["Moi",[["#compte","compte","Mon compte","Carte de membre"],["#parcours","chemin","Mon parcours","Prières · leçons · xassidas"],["#statistiques","stats","Mes statistiques","Jour après jour"],["#bilan","lune","Mon bilan","Prières · conseils"],["#notifications","cloche","Notifications","Du jour · prières"],["#parametres","reglages","Paramètres","Texte · affichage"]]],
  ["Dahira",[["#mouridisme","minaret","Xam Yoonu Murid","Histoire du mouridisme"],["#ziar","minaret","Grande Ziar 2026","26 décembre · Touba"],["#grands-jours","agenda","Les grands jours","Magal, Laylatoul Qadr"],["#rejoindre","userplus","Rejoindre","S'inscrire au Dahira"],["https://github.com/dahirajalibatoulmarahib-lab/maraxib/releases/latest/download/maraxib.apk","dl","Application Android","Appel à la prière"]].concat(estBureau()?[["#bureau","cadenas","Espace bureau","Selon votre fonction"]]:[])]];
  return `${entete("t-mos","Toutes les rubriques","Plus","")}
  <div class="wrap">${G.map(([g,L])=>`<h2 class="plus-h">${g}</h2><div class="fine plus-g">${L.map(([h,i,t,st])=>`<a class="ligne" href="${h}"><span class="pic">${ico(i,22)}</span><span class="mid"><b>${t}</b><small>${st}</small></span>${chev()}</a>`).join("")}</div>`).join("")}</div>${pied()}`;};
@@ -3774,7 +3775,7 @@ async function hlTout(){for(const k of Object.keys(HL))await hlRetire(k);}
 /* ===== Recherche partout : rubriques, xassidas, Coran, sons, leçons, livres, articles, beuyits ; membres pour le bureau ===== */
 let qG="",IDX_G=null,REG_G=null;
 const nG=t=>sansAcc(String(t||"")).replace(/kh/g,"x").replace(/ou/g,"u").replace(/dj/g,"j").replace(/q/g,"k").replace(/([aeiu])\1+/g,"$1").replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
-const RUBR_G=[["#wird-mahfouz","Wird Ma'houz","wirdm","Chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#wird","Wird · zikrs recommandés","chapelet","Zikr · chapelet · kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#lecons","Leçons","livre","Laab · Julli · farata · purification · prière"],["#mara-julli","Mara montre la prière","livre","Julli geste par geste"],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#kourel","Kourel en direct","kurel","Lancer · QR"],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#grands-jours","Les grands jours","agenda","Magal · Kazu Rajab · Laylatoul Qadr · calendrier"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","Xam Yoonu Murid","minaret","Histoire du mouridisme"],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#parcours","Mon parcours","chemin","Progrès · leçons finies"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
+const RUBR_G=[["#wird-mahfouz","Wird Ma'houz","wirdm","Chaque jour"],["#horaires","Heures de prière","horloge","Qibla"],["#ziar","Grande Ziar","minaret","Ziarra"],["#wird","Wird · zikrs recommandés","chapelet","Zikr · chapelet · kurus"],["#lire","Apprendre à lire","livre","Lettres · alphabet"],["#lecons","Leçons","livre","Laab · Julli · farata · purification · prière"],["#mara-julli","Mara montre la prière","livre","Julli geste par geste"],["#jang","Livres de Serigne Touba","livre","Jawharu · Tazawwud"],["#rep-choix","Répétition libre","repetition",""],["#kourel","Kourel en direct","kurel","Lancer · QR"],["#repetition","Répétition des kurels","kurel",""],["#calendrier","Programme du Dahira","agenda","Activités"],["#grands-jours","Les grands jours","agenda","Magal · Kazu Rajab · Laylatoul Qadr · calendrier"],["#medias","Médias","casque","Podcasts · vidéos"],["#podcast","Podcast","casque",""],["#coran","Le Coran","coran","114 sourates · 30 juz"],["#coran-audio","Écouter le Coran","casque","Récitateurs"],["#mushaf","Coran Kamil Darou Minam","coran","Mushaf"],["#mouridisme","Xam Yoonu Murid","minaret","Histoire du mouridisme"],["#nafila","Nafila du Ramadan","lune",""],["#xurratul-ayni","Nafila de la semaine","lune","Khuratul Ayni"],["#laylatoul-qadr","Laylatoul Qadr","lune",""],["#adiya","Adiya","monnaie","Cotisation"],["#rejoindre","Rejoindre le Dahira","dahira","Adhésion · inscription"],["#favoris","Mes favoris","etoile",""],["#statistiques","Mes statistiques","stats",""],["#bilan","Mon bilan","lune","Prières à l'heure · conseils"],["#notifications","Notifications","cloche","Rappels"],["#parametres","Paramètres","reglages","Taille du texte · fond"],["#hors-ligne","Hors ligne","dl","Sans internet · télécharger"],["#parcours","Mon parcours","chemin","Progrès · leçons finies"],["#compte","Mon compte","compte","Connexion · carte de membre"],["#bureau","Espace bureau","compte",""]];
 async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.push({g,t,s:s||"",h,i,ar:ar||"",k:nG(t+" "+(s||"")),ka:ar?sansHar(ar):""});
  RUBR_G.forEach(([h,t,i,s])=>add("Rubriques",t,s,h,i));
  KHASSAIDES.forEach(x=>add("Xassidas",x.t,"Texte · "+x.nb+" beuyits","#xassida-"+x.id,"xassidas",x.a));
@@ -3971,6 +3972,7 @@ PAGES.statistiques=()=>{const a=aujUTC(),D=Array.from({length:perST},(_,i)=>acti
   cartes=carteST("etoile","Meilleure série",`${meilleureSerie()}<small> jours</small>`,"sur les 4 derniers mois")+carteST("livre","Lecture Warsh",`${nl}<small> leçon${nl>1?"s":""}</small>`,jl+" jour"+(jl>1?"s":"")+" d'étude");}
  return `${entete("t-mos","Mon suivi","Statistiques","Vos efforts au fil des jours. Ces chiffres restent sur votre téléphone.")}
  <div class="wrap etroit stack" style="gap:16px">
+  ${blMini()}
   <div class="seg-k st-seg" role="group" aria-label="Choisir les statistiques">${T.map(([k,l])=>`<button type="button" aria-pressed="${ongST===k}" onclick="ongletST('${k}')">${l}</button>`).join("")}</div>
   <div class="card st-graph">${g}</div>
   <div class="st-grid">${cartes}</div>
@@ -4989,7 +4991,7 @@ function spJour(j){const S=lireSuivi(),t=aujUTC()-j*864e5,e=document.getElementB
  document.querySelectorAll(".sj").forEach(x=>x.classList.toggle("sel",+x.dataset.j===j));}
 function carteSuivi(){const S=lireSuivi(),now=Date.now(),a0=aujUTC(),d0=cleJour(a0);
  const btn=SUIVI_P.map(p=>{const w=spFen(a0,p),r=(S.j[d0]||{})[p];let c,b;
-  if(r){c=r.a?"ok":"tard";b="✓ "+spHm(r.t);}else if(now<w.deb){c="";b=spHm(w.deb);}else if(now<=w.fin){c="cours";b=spDuree((w.fin-now)/6e4);}else{c="rate";b="✗";}
+  if(r){c=r.a?"ok":"tard";b=r.m?"✓":"✓ "+spHm(r.t);}else if(now<w.deb){c="";b=spHm(w.deb);}else if(now<=w.fin){c="cours";b=spDuree((w.fin-now)/6e4);}else{c="rate";b="✗";}
   return `<button type="button" class="sp ${c}" onclick="basculeSuivi('${p}')" aria-label="${p}"><small>${p}</small><b>${b}</b></button>`;}).join("");
  const deb=S.deb?Date.parse(S.deb+"T00:00:00Z"):null;
  if(deb===null)return `<div class="card stack suivi" id="suiviP"><span class="eyebrow">Mes prières à l'heure</span><div class="sps">${btn}</div><p class="sp-vide">Touchez une prière faite ✓</p></div>`;
@@ -5036,7 +5038,7 @@ if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.Lo
  if(ev.actionId==="non")return;setTimeout(()=>versSuivi(x.p,x.d,ev.actionId==="oui"),ev.actionId==="oui"?0:900);});}catch(e){}}
 /* site et iPhone : depuis la notification (lien ?prie=… ou message du service worker) */
 if(!estNatif()){try{const q=new URLSearchParams(location.search),p=q.get("prie"),d=q.get("j");if(p&&d){history.replaceState(null,"",location.pathname+(location.hash||"#horaires"));setTimeout(()=>versSuivi(p,d,q.get("ok")==="1"),1800);}}catch(e){}
- try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const x=e.data||{};if(x.suivi&&x.d)versSuivi(x.suivi,x.d,!!x.ok);});}catch(e){}}
+ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const x=e.data||{};if(x.suivi&&x.d)versSuivi(x.suivi,x.d,!!x.ok);else if(typeof x.lien==="string"&&/^#[a-z-]+$/.test(x.lien))location.hash=x.lien;});}catch(e){}}
 
 /* Qibla premium (21/12) : cadran gradué, Kaaba au bout de l'aiguille, boussole du téléphone. Aperçu : ?qibla=nouveau */
 function qiblaKm(){const r=Math.PI/180,la1=14.7547*r,lo1=-17.3906*r,la2=21.4225*r,lo2=39.8262*r,a=Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2;return Math.round(6371*2*Math.asin(Math.sqrt(a))/10)*10;}
@@ -5082,7 +5084,7 @@ ${HORAIRES.video?` <div class="card stack centre"><span class="eyebrow">La vidé
   <video controls playsinline preload="none" poster="\${HORAIRES.affiche}" src="\${HORAIRES.video}" style="width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid var(--ligne)"></video>
   <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)">Télécharger la vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)">Télécharger l'affiche</button></div>
   </div>`:`<div class="card stack centre"><span class="eyebrow">Horaires du jour</span><p class="note" style="margin:0">Calculées chaque jour pour Pikine, calées sur les affiches du Dahira.</p></div>`}</div>
- <div class="section">${carteSuivi()}</div>
+ <div class="section">${carteSuivi()}<div style="margin-top:12px">${blMini()}</div></div>
  <div class="section">${carteQibla(q)}</div>
  </div>${pied()}`;};
 
@@ -8644,6 +8646,124 @@ try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT
 NT.adhan=Object.assign({mode:"complet",son:"adhan",avant:true,silencieux:true},NT.adhan||{});
 if(!NT.hadith)NT.hadith={on:true,h:"07:00"};
 const sauveNT=()=>{try{localStorage.setItem("djm-notif",JSON.stringify(NT));}catch(e){}};
+/* ===== Mon bilan : conclusion, conseils et motivation tirés des prières, du programme et des répétitions (tout reste sur le téléphone) ===== */
+let perBL=7,jourBL=0;
+const blPc=(a,b)=>b?Math.round(a*100/b):null;
+const blListe=l=>l.length>2?l.slice(0,-1).join(", ")+" et "+l[l.length-1]:l.join(" et ");
+/* prières d'un jour : à l'heure, en retard, non cochées (pas priée ou oubli de cocher), manquées (dites « pas priée ») */
+function blPrieres(t,S,now){const z=spInfo(t,S,now),N=(S.non||{})[cleJour(t)]||{};
+ return {o:z.o,tard:z.tard,nc:z.rate.filter(p=>!N[p]),mq:z.rate.filter(p=>N[p]),cours:z.cours,avenir:z.avenir,dus:z.o.length+z.tard.length+z.rate.length};}
+/* programme d'un jour : rendez-vous (wird, Coran, drouss) et répétitions, séparés */
+function blProg(t,now){const d=new Date(t).getUTCDay(),k=cleJour(t),fin=t+864e5,r={prog:{dus:0,faits:0,avenir:0,rates:[]},rep:{dus:0,faits:0,avenir:0,rates:[]}};PR.ign=PR.ign||{};
+ PR.items.filter(it=>it.actif&&it.jours.includes(d)&&creeP(it)<fin).forEach(it=>{const z=it.type==="repetition"?r.rep:r.prog,c=it.id+"|"+k,deb=t+minutes(it.h)*6e4,fn=deb+(it.d||30)*6e4;
+  if(PR.faits[c]){z.dus++;z.faits++;}else if(fn>now)z.avenir++;else{z.dus++;if(!PR.ign[c])z.rates.push({it,c});}});return r;}
+/* totaux sur une période */
+function blPeriode(n){const S=lireSuivi(),now=Date.now(),a0=aujUTC(),deb=S.deb?Date.parse(S.deb+"T00:00:00Z"):null,R={n,o:0,tard:0,nc:0,mq:0,dus:0,pp:{},prog:{dus:0,faits:0},rep:{dus:0,faits:0},jours5:0,joursP:0};
+ SUIVI_P.forEach(p=>R.pp[p]=[0,0]);
+ for(let j=0;j<n;j++){const t=a0-j*864e5;
+  if(deb!==null&&t>=deb){const b=blPrieres(t,S,now);R.joursP++;R.o+=b.o.length;R.tard+=b.tard.length;R.nc+=b.nc.length;R.mq+=b.mq.length;R.dus+=b.dus;if(b.o.length===5)R.jours5++;
+   SUIVI_P.forEach(p=>{if(b.o.includes(p)){R.pp[p][0]++;R.pp[p][1]++;}else if(b.tard.includes(p)||b.nc.includes(p)||b.mq.includes(p))R.pp[p][1]++;});}
+  const g=blProg(t,now);["prog","rep"].forEach(k=>{R[k].dus+=g[k].dus;R[k].faits+=g[k].faits;});}
+ R.pcO=blPc(R.o,R.dus);R.pcF=blPc(R.o+R.tard,R.dus);R.pcP=blPc(R.prog.faits,R.prog.dus);R.pcR=blPc(R.rep.faits,R.rep.dus);
+ let f=null;SUIVI_P.forEach(p=>{const [a,b]=R.pp[p];if(b>=2){const v=a/b;if(!f||v<f.v)f={p,v:Math.round(v*100)};}});R.faible=f;return R;}
+const BL_CONSEIL_P={Fadiar:"Fadiar : dors plus tôt et garde l'Adhan du Fadiar activé.",Tisbar:"Tisbar : prévois ta pause au travail à l'heure de Tisbar.",Takous:"Takous : prie dès l'appel, l'heure passe vite.",Timis:"Timis est court : arrête tout dès le coucher du soleil.","Guéé":"Guéé : prie avant de dîner ou de sortir."};
+const BL_MOTIV=["Chaque prière à l'heure est une barké pour toute ta journée.","Jëf jël : celui qui agit récolte. Continue.","Un petit effort chaque jour vaut mieux qu'un grand effort une seule fois.","Le murid tient d'abord ses rendez-vous avec Allah.","Demain est une nouvelle chance : vise 5 sur 5 à l'heure.","Ton kourel compte sur toi : chaque répétition renforce le groupe.","La régularité fait le murid : peu, mais chaque jour."];
+/* conclusion + conseils + motivation */
+function blConclusion(R){const C=[];let ton="",titre="",txt="";
+ if(R.dus===0&&R.prog.dus===0&&R.rep.dus===0)return {ton:"",titre:"Pas encore de bilan",txt:"Coche tes prières dans Heures de prière et programme ton wird, tes drouss et tes répétitions.",C:[],m:BL_MOTIV[0]};
+ if(R.pcO!==null){if(R.pcO>=90){ton="or";titre="Machallah";txt=R.pcO+" % de tes prières à l'heure.";}
+  else if(R.pcO>=70){ton="bon";titre="Bien, encore un effort";txt=R.pcO+" % de tes prières à l'heure.";}
+  else if(R.pcO>=40){ton="moyen";titre="Tes prières glissent hors de l'heure";txt="Seulement "+R.pcO+" % à l'heure.";}
+  else{ton="faible";titre="Tes prières ont besoin de toi";txt="Seulement "+R.pcO+" % à l'heure.";}}
+ else{titre="Ton programme";txt="Coche aussi tes prières pour un bilan complet.";}
+ if(R.faible&&R.faible.v<70)C.push(BL_CONSEIL_P[R.faible.p]);
+ if(R.nc>=2)C.push(R.nc+" prières non cochées : coche ✓ juste après la prière"+(NT.prieres&&NT.prieres.on?".":", et active « As-tu prié ? » dans Notifications."));
+ if(R.tard>=2&&R.tard>=R.o/3)C.push("Tu pries souvent en retard : prie dès l'appel, avant toute autre chose.");
+ if(R.pcP!==null&&R.pcP<60)C.push("Programme tenu à "+R.pcP+" % : garde moins de rendez-vous, mais tiens-les.");
+ if(R.pcR!==null&&R.pcR<60)C.push("Répétitions tenues à "+R.pcR+" % : choisis une heure où tu es libre.");
+ if(!PR.items.some(it=>it.actif))C.push("Programme ton wird et tes drouss : tu recevras un rappel à l'heure.");
+ if(!C.length&&R.pcO!==null&&R.pcO>=90)C.push(R.jours5+" jour"+(R.jours5>1?"s":"")+" à 5 sur 5 : garde ce rythme.");
+ const m=ton==="or"?BL_MOTIV[(jourAn()+3)%BL_MOTIV.length]:R.pcR!==null&&R.pcR<60?BL_MOTIV[5]:BL_MOTIV[jourAn()%BL_MOTIV.length];
+ return {ton,titre,txt,C:C.slice(0,3),m};}
+/* une phrase pour un jour (notification, feuille du soir) */
+function blPhrase(t){const S=lireSuivi(),now=Date.now(),b=blPrieres(t,S,now),g=blProg(t,now),q=[];
+ if(S.deb&&b.dus){q.push(b.o.length+"/"+(b.dus+b.cours.length+b.avenir.length)+" à l'heure");if(b.tard.length)q.push(b.tard.length+" en retard");if(b.nc.length)q.push(b.nc.length+" non cochée"+(b.nc.length>1?"s":""));}
+ if(g.prog.dus)q.push("programme "+g.prog.faits+"/"+g.prog.dus);if(g.rep.dus)q.push("répétition "+g.rep.faits+"/"+g.rep.dus);return q.join(" · ");}
+function blMarque(d,p,k){const S=lireSuivi(),t=Date.parse(d+"T00:00:00Z"),w=spFen(t,p);
+ if(k==="non"){(S.non=S.non||{})[d]=S.non[d]||{};S.non[d][p]=1;ecrireSuivi(S);toast(p+" : noté. Demain, vise-la à l'heure");}
+ else{marquePriere(d,p,k==="o"?w.fin:w.fin+6e4);const S2=lireSuivi();if(S2.j[d]&&S2.j[d][p])S2.j[d][p].m=1;if(S2.non&&S2.non[d])delete S2.non[d][p];ecrireSuivi(S2);toast(p+" ✓ Qu'Allah l'accepte");}
+ ici();}
+const blPill=(p,c,l)=>`<span class="bl-p ${c}"><small>${p}</small><b>${l}</b></span>`;
+function blJourHTML(j){const S=lireSuivi(),now=Date.now(),t=aujUTC()-j*864e5,d=cleJour(t),b=blPrieres(t,S,now),g=blProg(t,now),D=new Date(t);
+ const nom=j===0?"Aujourd'hui":j===1?"Hier":JOURS_L[D.getUTCDay()];
+ const pills=SUIVI_P.map(p=>b.o.includes(p)?blPill(p,"ok","✓"):b.tard.includes(p)?blPill(p,"tard","✓"):b.mq.includes(p)?blPill(p,"rate","✗"):b.nc.includes(p)?blPill(p,"nc","?"):b.cours.includes(p)?blPill(p,"cours",spDuree((spFen(t,p).fin-now)/6e4)):blPill(p,"",spHm(spFen(t,p).deb))).join("");
+ const tot=b.dus+b.cours.length+b.avenir.length;
+ let msg;if(!S.deb)msg="Coche tes prières dans Heures de prière.";
+ else if(b.o.length===5)msg="5 sur 5 à l'heure. Machallah !";
+ else if(!b.dus)msg="La journée commence : vise "+(b.cours[0]||b.avenir[0]||"Fadiar")+" à l'heure.";
+ else if(b.nc.length)msg="As-tu prié "+blListe(b.nc)+" ? Coche ci-dessous.";
+ else if(b.mq.length||b.tard.length){const p=b.mq[0]||b.tard[0];msg=(j===0?"Demain":"Aujourd'hui")+", vise "+p+" à l'heure.";}
+ else msg=b.cours.length?b.cours[0]+" : il te reste "+spDuree((spFen(t,b.cours[0]).fin-now)/6e4)+".":"Tout est à l'heure jusqu'ici. Continue.";
+ const nc=j<=1?b.nc.map(p=>`<div class="bl-nc"><span><b>${p}</b><small>non cochée</small></span><span class="bl-nb"><button type="button" onclick="blMarque('${d}','${p}','o')">À l'heure</button><button type="button" onclick="blMarque('${d}','${p}','t')">En retard</button><button type="button" class="x" onclick="blMarque('${d}','${p}','non')">Pas priée</button></span></div>`).join(""):"";
+ const lp=(ic,t2,z)=>z.dus||z.avenir?`<div class="bl-lg"><span class="bl-li">${ico(ic,17)}</span><span class="mid"><b>${t2}</b><small>${z.dus?z.faits+" / "+z.dus+" tenu"+(z.faits>1?"s":""):"à venir"}${z.avenir&&z.dus?" · "+z.avenir+" à venir":""}</small></span>${z.dus?`<b class="bl-pc">${blPc(z.faits,z.dus)} %</b>`:""}</div>${j<=1?z.rates.slice(0,3).map(r=>`<div class="bl-nc"><span><b>${esc(titreP(r.it))}</b><small>prévu à ${hFr(r.it.h)}</small></span><span class="bl-nb"><button type="button" onclick="rattrapeP('${r.c}')">Fait</button><button type="button" class="x" onclick="ignoreP('${r.c}')">Pas fait</button></span></div>`).join(""):""}`:"";
+ return `<div class="card bl-j"><div class="bl-jh"><div><span class="eyebrow">${nom}</span><b class="bl-jv">${S.deb&&b.dus?b.o.length+"<small> / "+tot+" à l'heure</small>":"—"}</b></div>${anneau(S.deb?Math.round(b.o.length*100/5):0,"minaret")}</div>
+ <div class="bl-ps">${pills}</div><p class="bl-msg">${msg}</p>${nc}${lp("reveil","Mon programme",g.prog)}${lp("repetition","Répétitions",g.rep)}</div>`;}
+function blBilanHTML(){const R=blPeriode(perBL),K=blConclusion(R);
+ const col=(v,l)=>`<div class="bl-s"><b>${v===null?"—":v+"<span> %</span>"}</b><small>${l}</small></div>`;
+ return `<div class="card bl-c ${K.ton}"><div class="bl-ch"><span class="eyebrow">Mes ${perBL} derniers jours</span><div class="st-per" role="group" aria-label="Période"><button type="button" aria-pressed="${perBL===7}" onclick="perBL=7;ici()">7 j</button><button type="button" aria-pressed="${perBL===30}" onclick="perBL=30;ici()">30 j</button></div></div>
+ <b class="bl-t">${K.titre}</b><p class="bl-tx">${K.txt}</p>
+ <div class="bl-sr">${col(R.pcO,"prières à l'heure")}${col(R.pcP,"programme tenu")}${col(R.pcR,"répétitions")}</div>
+ ${R.dus?`<p class="bl-det">${R.o} à l'heure · ${R.tard} en retard · ${R.nc} non cochée${R.nc>1?"s":""}${R.mq?" · "+R.mq+" manquée"+(R.mq>1?"s":""):""}</p>`:""}
+ ${K.C.length?`<ul class="bl-cs">${K.C.map(c=>`<li>${c}</li>`).join("")}</ul>`:""}<p class="bl-m">${K.m}</p></div>`;}
+PAGES.bilan=()=>{const J=[0,1].map(j=>`<button type="button" aria-pressed="${jourBL===j}" onclick="jourBL=${j};ici()">${j?"Hier":"Aujourd'hui"}</button>`).join("");
+ return `${entete("t-mos","Mon suivi","Mon bilan","")}
+ <div class="wrap etroit stack" style="gap:16px">
+  <div class="seg-k" role="group" aria-label="Jour" style="margin:0">${J}</div>
+  ${blJourHTML(jourBL)}
+  ${blBilanHTML()}
+  <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-doux btn-p" href="#horaires">${ico("minaret",16)} Heures de prière</a><a class="btn btn-doux btn-p" href="#programme">${ico("reveil",16)} Mon programme</a><a class="btn btn-doux btn-p" href="#statistiques">${ico("stats",16)} Statistiques</a></div>
+ </div>${pied()}`;};
+/* petite carte qui mène au bilan (statistiques, heures de prière) */
+function blMini(){const R=blPeriode(7),K=blConclusion(R),p=blPhrase(aujUTC());
+ return `<a class="card bl-mini ${K.ton}" href="#bilan"><span class="bl-li">${ico("lune",18)}</span><span class="mid"><b>Mon bilan · ${K.titre}</b><small>${p||K.txt}</small></span>${chev()}</a>`;}
+/* le soir (heure choisie, 22 h par défaut) ou le lendemain matin : la feuille « Bilan du jour », une fois par jour */
+if(!NT.bilan)NT.bilan={on:true,h:"22:00"};
+function blFeuille(){try{if(!NT.bilan||!NT.bilan.on)return;const S=lireSuivi();if(!S.deb&&!PR.items.some(it=>it.actif))return;
+ const now=Date.now(),a0=aujUTC(),hb=a0+minutes(NT.bilan.h)*6e4,vu=localStorage.getItem("djm-bilan-vu")||"";let t=null;
+ if(now>=hb)t=a0;else if(now<a0+12*36e5)t=a0-864e5;if(t===null||vu===cleJour(t))return;
+ if(location.hash==="#bilan"){localStorage.setItem("djm-bilan-vu",cleJour(t));return;}
+ if(document.querySelector(".modale,[role=dialog]")){setTimeout(blFeuille,4000);return;}
+ localStorage.setItem("djm-bilan-vu",cleJour(t));const R=blPeriode(7),K=blConclusion(R),ph=blPhrase(t);
+ modale(t===a0?"Bilan du jour":"Bilan d'hier",`<div class="stack" style="gap:10px;text-align:center"><div style="color:var(--or);line-height:1">${ico("lune",34)}</div><b style="font-size:1.15rem">${K.titre}</b>${ph?`<p class="muted" style="margin:0">${ph}</p>`:""}${K.C[0]?`<p style="margin:0;font-size:.92rem">${K.C[0]}</p>`:""}<p class="bl-m" style="margin:0">${K.m}</p></div>`,`<a class="btn btn-or" href="#bilan" onclick="fermeM(this.closest('.modale'))">Voir mon bilan</a>`);}catch(e){}}
+setTimeout(blFeuille,6000);setInterval(blFeuille,60000);
+document.head.insertAdjacentHTML("beforeend",`<style>
+.bl-j,.bl-c{display:flex;flex-direction:column;gap:12px;padding:18px}
+.bl-jh,.bl-ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bl-jh>div{display:flex;flex-direction:column;gap:2px}.bl-jv{font-size:1.7rem;font-weight:700;line-height:1.1;color:#fff}.bl-jv small{font-size:.85rem;font-weight:500;opacity:.8}
+.bl-ps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bl-p{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;border:1px solid var(--ligne);background:var(--verre)}
+.bl-p small{font-size:.66rem;color:var(--doux)}.bl-p b{font-size:.8rem;font-weight:600;white-space:nowrap}
+.bl-p.ok{background:#2C5951;border-color:#2C5951}.bl-p.tard{background:#9F8141;border-color:#9F8141}.bl-p.ok small,.bl-p.tard small{color:#fff}
+.bl-p.nc{border-color:rgba(214,194,150,.7)}.bl-p.nc b{color:var(--or)}.bl-p.rate b{color:#EC8A78}.bl-p.cours{box-shadow:inset 0 0 0 1px var(--or)}.bl-p.cours b{color:var(--or)}
+.bl-msg{margin:0;font-size:.9rem;color:var(--or)}
+.bl-nc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--ligne)}
+.bl-nc>span:first-child{display:flex;flex-direction:column;min-width:0}.bl-nc b{font-size:.88rem}.bl-nc small{font-size:.72rem;color:var(--doux)}
+.bl-nb{display:flex;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.bl-nb button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 10px;font:600 .72rem var(--f-ui,inherit);cursor:pointer}
+.bl-nb button:first-child{background:#fff;color:var(--vert);border-color:#fff}.bl-nb button.x{color:var(--doux)}
+.bl-lg{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--ligne)}
+.bl-li{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--or)}
+.bl-lg .mid,.bl-mini .mid{flex:1;min-width:0;display:flex;flex-direction:column}.bl-lg small,.bl-mini small{font-size:.74rem;color:var(--doux)}.bl-pc{color:var(--or);font-size:1rem}
+.bl-t{font-size:1.25rem;color:#fff;line-height:1.2}.bl-c.or .bl-t{color:var(--or)}.bl-c.faible .bl-t{color:#F3B3A4}
+.bl-tx{margin:-6px 0 0;font-size:.88rem;color:var(--doux)}
+.bl-sr{display:flex;gap:8px;border-top:1px solid var(--ligne);padding-top:12px}
+.bl-s{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}.bl-s b{font-size:1.4rem;font-weight:700;color:var(--or);line-height:1.1}.bl-s b span{font-size:.8rem;color:var(--doux);font-weight:500}.bl-s small{font-size:.68rem;color:var(--doux)}
+.bl-det{margin:0;font-size:.76rem;color:var(--doux);text-align:center}
+.bl-cs{margin:0;padding:12px 0 0;list-style:none;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--ligne)}
+.bl-cs li{position:relative;padding-left:16px;font-size:.88rem;line-height:1.4}.bl-cs li:before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+.bl-m{margin:0;font-size:.85rem;color:var(--or);font-style:italic}
+.bl-mini{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit}.bl-mini b{font-size:.92rem}
+</style>`);
 /* Heures de prière même site fermé (iPhone, navigateurs) : service d'envoi Cloudflare (dossier push-worker) */
 const PUSH_API="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev";
 /* Sons hébergés dans Cloudflare R2 (bucket maraxib-medias), servis par le service : clé podcast/… ou khutbas-rafahi/… */
@@ -8729,11 +8849,11 @@ const carteBoite=()=>`<div class="card stack" style="gap:12px"><span class="eyeb
 /* Rappels choisis : Wird (chaque jour) et Kourel (jours choisis), à l'heure que chacun règle */
 const RAPP_T={wird:["Mara · Wird","C'est l'heure de ton Wird"],kurel:["Kourel","C'est l'heure de la répétition du kourel"]};
 const masqueJ=L=>L.reduce((m,d)=>m|(1<<d),0);
-function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);
+function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.bilan&&NT.bilan.on)o.push(["b",minutes(NT.bilan.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);
  PR.items.filter(it=>it.actif&&it.jours.length).slice(0,10).forEach(it=>o.push(["p",minutes(it.h),masqueJ(it.jours)]));return o;}
 function kurelJourNT(d){const j=NT.kurel.jours;NT.kurel.jours=j.includes(d)?j.filter(x=>x!==d):[...j,d];sauveNT();ici();planifieNatif();majPush();}
 const carteRappels=()=>`<div class="card stack" style="gap:16px"><span class="eyebrow">Mes rappels</span>${ligneNT("wird","chapelet","Wird","Chaque jour")}${ligneNT("kurel","kurel","Kourel",NT.kurel.jours.length?joursTxt(NT.kurel.jours):"Choisissez le jour")}
- ${NT.kurel.on?`<div class="jours" style="padding-left:58px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" aria-pressed="${NT.kurel.jours.includes(d)}" aria-label="${JOURS_L[d]}" onclick="kurelJourNT(${d})">${JOURS_C[d]}</button>`).join("")}</div>`:""}</div>`;
+ ${NT.kurel.on?`<div class="jours" style="padding-left:58px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" aria-pressed="${NT.kurel.jours.includes(d)}" aria-label="${JOURS_L[d]}" onclick="kurelJourNT(${d})">${JOURS_C[d]}</button>`).join("")}</div>`:""}${ligneNT("bilan","lune","Bilan du jour","Chaque soir · prières, programme, répétitions")}</div>`;
 async function coupePush(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(PUSH_API+"/desabonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe();}}catch(e){}
  NT.push=false;sauveNT();toast("Appel désactivé sur ce téléphone");ici();}
 let SON_PRIERE="assets/audio/adhan.mp3"; /* son des heures de prière : à recevoir (ex. "assets/audio/priere.mp3") */
@@ -8758,13 +8878,14 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  if(NT.hadith.on&&NT.hadith.h===hh&&fois("hadith")){let c="";try{c=(await hadithPour()).t;}catch(e){}notifier("Hadith du jour",c);}
  if(!NT.push){if(NT.wird.on&&NT.wird.h===hh&&fois("wird"))notifier(...RAPP_T.wird);
   if(NT.kurel.on&&NT.kurel.jours.includes(d.getUTCDay())&&NT.kurel.h===hh&&fois("kurel"))notifier(...RAPP_T.kurel);}
+ if(NT.bilan&&NT.bilan.on&&!NT.push&&!estNatif()&&NT.bilan.h===hh&&fois("bilan"))notifier("🌙 Mara · Bilan du jour",blPhrase(aujUTC())||"Ton bilan t'attend");
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
  if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(!NT.prieres.quelles.includes(p))return;
   if(h===hh&&fois("a-"+p)){if(!NT.push)notifier(p+" · "+hFr(h),"C'est l'heure de la prière · "+HORAIRES.lieu);jouerSonPriere();}
   if(NT.adhan.avant&&!NT.push&&avantP(h)===hh&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);sonRappel();}});}
 setInterval(verifNotifs,20000);
-function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres"||((k==="wird"||k==="kurel")&&NT[k].on));if(k==="prieres"||k==="wird"||k==="kurel")majPush();}
-function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();if(k==="wird"||k==="kurel")majPush();}}
+function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres"||((k==="wird"||k==="kurel"||k==="bilan")&&NT[k].on));if(k==="prieres"||k==="wird"||k==="kurel"||k==="bilan")majPush();}
+function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();if(k==="wird"||k==="kurel"||k==="bilan")majPush();}}
 function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();majPush();}
 async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",esc2=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
@@ -10445,6 +10566,7 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   /* beuyit, verset et hadith du jour pour les 7 prochains jours */
   const jr=[];for(let j=0;j<7;j++){const t=a0+j*864e5,quand=h=>{const [H,M]=h.split(":").map(Number);return t+(H*60+M)*6e4;};
    if(NT.wird.on&&quand(NT.wird.h)>now+3e4)jr.push({id:1000+j*10+4,title:RAPP_T.wird[0],body:RAPP_T.wird[1],channelId:"rappels",...ic,extra:{lien:"#wird"},schedule:{at:new Date(quand(NT.wird.h)),allowWhileIdle:true}});
+   if(NT.bilan&&NT.bilan.on&&quand(NT.bilan.h)>now+3e4)jr.push({id:1000+j*10+6,title:"🌙 Mara · Bilan du jour",body:"Tes prières, ton programme et tes répétitions de la journée",channelId:"rappels",...ic,extra:{lien:"#bilan"},schedule:{at:new Date(quand(NT.bilan.h)),allowWhileIdle:true}});
    if(NT.kurel.on&&NT.kurel.jours.includes(new Date(t).getUTCDay())&&quand(NT.kurel.h)>now+3e4)jr.push({id:1000+j*10+5,title:RAPP_T.kurel[0],body:RAPP_T.kurel[1],channelId:"rappels",...ic,extra:{lien:"#repetition"},schedule:{at:new Date(quand(NT.kurel.h)),allowWhileIdle:true}});
    if(NT.verset.on&&quand(NT.verset.h)>now+3e4){const v=versetJour(t);jr.push({id:1000+j*10+1,title:"Verset du jour",body:v.fr+" (sourate "+v.nom+", verset "+v.a+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.verset.h)),allowWhileIdle:true}});}
    if(NT.bayit.on&&quand(NT.bayit.h)>now+3e4){try{const b=await texteBayit(t);if(b)jr.push({id:1000+j*10+2,title:"Beuyit du jour",body:b.fr+" (extrait de "+b.x+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.bayit.h)),allowWhileIdle:true}});}catch(e){}}

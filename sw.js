@@ -25,12 +25,12 @@ self.addEventListener('fetch',e=>{
 self.addEventListener('notificationclick',e=>{e.notification.close();const x=e.notification.data||{};
  if(x.type==='suivi'&&e.action==='non')return;
  const s=x.type==='suivi'?{suivi:x.p,d:x.d,ok:e.action==='oui'}:null;
- const url=s?'./?prie='+encodeURIComponent(s.suivi)+'&j='+s.d+(s.ok?'&ok=1':'')+'#horaires':'./';
- e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){if(s)c.postMessage(s);return c.focus();}}return self.clients.openWindow(url);}));});
+ const lien=typeof x.lien==='string'&&/^#[a-z-]+$/.test(x.lien)?x.lien:'';const url=s?'./?prie='+encodeURIComponent(s.suivi)+'&j='+s.d+(s.ok?'&ok=1':'')+'#horaires':'./'+lien;
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){if(s)c.postMessage(s);else if(lien)c.postMessage({lien});return c.focus();}}return self.clients.openWindow(url);}));});
 // Heures de prière même application fermée (iPhone, navigateurs) : alerte envoyée par le service push-worker
 const PUSH_API='https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev';
 self.addEventListener('push',e=>{e.waitUntil((async()=>{let d={};try{if(e.data)d=e.data.json();}catch(_){}
  if(!d.titre&&PUSH_API){try{let q='';try{const sb=await self.registration.pushManager.getSubscription();if(sb)q='?e='+encodeURIComponent(sb.endpoint);}catch(_){}d=await (await fetch(PUSH_API+'/maintenant'+q,{cache:'no-store'})).json();}catch(_){}}
  const su=d.type==='suivi'&&d.p;
  await self.registration.showNotification(d.titre||'Heure de prière',{body:d.corps||'L\'appel à la prière',icon:'./assets/icons/icon-192.png',badge:'./assets/icons/icon-192.png',tag:su?'suivi-'+d.p:d.type==='rappel'?'rappel':'priere',renotify:true,vibrate:[300,150,300,150,600],
-  data:su?{type:'suivi',p:d.p,d:d.d}:{},actions:su?[{action:'oui',title:'✅ Oui, j\'ai prié'},{action:'non',title:'⏳ Pas encore'}]:[]});})());});
+  data:su?{type:'suivi',p:d.p,d:d.d}:(typeof d.lien==='string'&&/^#[a-z-]+$/.test(d.lien)?{lien:d.lien}:{}),actions:su?[{action:'oui',title:'✅ Oui, j\'ai prié'},{action:'non',title:'⏳ Pas encore'}]:[]});})());});
