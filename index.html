@@ -146,6 +146,7 @@ main{padding-bottom:100px;min-height:70vh}
 .programme span{flex:1;border-bottom:1px dotted rgba(255,255,255,.3);transform:translateY(-4px)}
 .programme em{font-style:normal}
 .rdv-lieu{display:block;color:var(--pale);font-size:.92rem;text-align:center;max-width:32ch}
+.rdv-it{min-height:40px;padding:0 18px;font-size:.88rem;gap:6px;margin-top:4px}
 .rdv-lieu svg{display:inline-block;vertical-align:-3px;margin-right:4px;color:var(--or)}
 
 /* Verset et bayit */
@@ -3473,7 +3474,7 @@ const aVenir=()=>DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).filt
 function rdv(){
   const auj=aujUTC(),p=aVenir()[0];
   const cible=p?p.t:auj+((7-new Date().getUTCDay())%7)*864e5,j=Math.round((cible-auj)/864e5);
-  return {date:dateFr(cible),iso:new Date(cible).toISOString().slice(0,10),lieu:p?p.lieu:"",repere:(p&&p.repere)||"",heure:(p&&p.heure)||"",programme:(p&&p.programme)||[],affiche:(p&&p.affiche)||"",titre:(p&&p.titre)||"",hote:(p&&p.hote)||"",lien:(p&&p.lien)||"",quand:j===0?"Aujourd'hui":j===1?"Demain":"Dans "+j+" jours"};
+  return {date:dateFr(cible),iso:new Date(cible).toISOString().slice(0,10),lieu:p?p.lieu:"",repere:(p&&p.repere)||"",heure:(p&&p.heure)||"",programme:(p&&p.programme)||[],affiche:(p&&p.affiche)||"",maps:(p&&p.maps)||"",titre:(p&&p.titre)||"",hote:(p&&p.hote)||"",lien:(p&&p.lien)||"",quand:j===0?"Aujourd'hui":j===1?"Demain":"Dans "+j+" jours"};
 }
 
 /* Lecteur audio Al-Fâtiha */
@@ -3503,6 +3504,7 @@ function blocRdv(prog=true){
   const r=rdv();
   return `<div class="rdv">${r.hote?avHote(r.hote,72):""}<span class="quand">${r.quand}</span>${r.titre?`<b style="color:var(--or)">${esc(r.titre)}</b>`:""}<b class="rdv-date">${r.date}${r.heure?" · "+esc(r.heure):""}</b>
    ${r.lieu?`<span class="rdv-lieu">${ico("pin",18)}${esc(r.lieu)}${r.repere?`<br><small class="muted">${esc(r.repere)}</small>`:""}</span>`:`<span class="rdv-lieu">Lieu annoncé dans la semaine</span>`}
+   ${r.maps?`<a class="btn btn-ligne rdv-it" href="${esc(r.maps)}" target="_blank" rel="noopener">${ico("lieu",16)} Itinéraire</a>`:""}
    ${prog&&r.programme.length?`<div class="programme">${r.programme.map(([h,t])=>`<div><b>${esc(h)}</b><span></span><em>${esc(t)}</em></div>`).join("")}</div>`:""}</div>`;
 }
 let cibleVerset=0;
@@ -7187,7 +7189,7 @@ ${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre"
  <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","#grands-jours")}${blocGrandsRdv()}</div>
  <div class="section"><div class="ac-h"><h2>Kourels</h2></div>${barreImg("#kourels","assets/dahira/photos/kurel_cercle.webp","Répétition · Kourel en direct · Écouter","Kurel 1 et Kurel 2")}<a class="lj-barre" href="#coran-semaine" style="--lc:#0F3A32;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
  ${albBande()}
- <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${barreL("#histoire-daara","Depuis 1999 à Pikine","L'histoire du Dahira","","dahira")}${barreL("#mouridisme","Histoire du mouridisme","Xam Yoonu Murid","","minaret")}</div></div>
+ <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${barreL("#histoire-daara","Depuis 1999 à Pikine","L'histoire du Dahira","","dahira")}</div></div>
  </div></div>${pied()}`;
 /* Albums photos du Dahira : un album par événement. Photos sur Cloudflare R2 (worker) :
    albums/<id>/f/<n>.jpg = photo d'origine, albums/<id>/t/<n>.webp = miniature ; anciennes photos du canal Telegram (2022-2026) : albums/telegram/f/<n>.webp et t/<n>.webp.
@@ -9318,7 +9320,7 @@ function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,ta
  const titre=x.titre?esc(x.titre):x.hote?esc(nomsHote(x.hote).join(" & ")):"Dahira";
  const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.annuel?"Chaque année":"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
  const d=new Date(x.t);
- return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
+ return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>${x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:""}`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
 function listeProg(){const L=DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
  const mois=t=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
  const grp=arr=>{const G=[];arr.forEach(x=>{const m=mois(x.t);let g=G.find(z=>z.m===m);if(!g)G.push(g={m,l:[]});g.l.push(x);});return G;};
