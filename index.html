@@ -7301,9 +7301,9 @@ const ALBUMS=[
 const ALB_TH=[["","Tout"],["ziar","Ziar"],["magal","Magal"],["lq","Laylatoul Qadr"],["kourel","Kourels"],["dahira","Dahira"],["sortie","Sorties"],["conf","Causeries"]],ALB_GE=[["","Tous"],["h","Góor Yàlla yi"],["f","Yaay Faal yi"]],
  ALB_MOIS=["","janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 var ALB={a:"",th:"",pt:-1,ge:""};
-/* Style d'affichage : grille (actuel), bento, immersif, magazine. Essai : ?alb=<style> dans l'adresse (gardé sur le téléphone). */
-const ALB_STYLES=["grille","bento","immersif","magazine"],ALB_DEF="grille";
-var ALB_ST=(()=>{try{const q=new URLSearchParams(location.search).get("alb");if(ALB_STYLES.includes(q)){localStorage.setItem("djm-alb-st",q);return q;}const v=localStorage.getItem("djm-alb-st");return ALB_STYLES.includes(v)?v:ALB_DEF;}catch(e){return ALB_DEF;}})();
+/* Style d'affichage : Bento, choisi par Ousmane le 28/12 (grille, immersif et magazine gardés pour l'essai : ?alb=<style> dans l'adresse, non gardé). */
+const ALB_STYLES=["grille","bento","immersif","magazine"],ALB_DEF="bento";
+var ALB_ST=(()=>{try{localStorage.removeItem("djm-alb-st");const q=new URLSearchParams(location.search).get("alb");return ALB_STYLES.includes(q)?q:ALB_DEF;}catch(e){return ALB_DEF;}})();
 const albA=id=>ALBUMS.find(A=>A.id===id);
 const albSrc=(A,n,g)=>sonR2(`albums/${A.src||A.id}/${g?"f/"+n+"."+(A.fx||"jpg"):"t/"+n+".webp"}`);
 const albDate=d=>{const[y,m,j]=d.split("-");return(+j?+j+" ":"")+ALB_MOIS[+m]+" "+y;};
