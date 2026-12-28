@@ -7,7 +7,7 @@
    Mots : leçons de l'appli (guide.json ; FT_WO = Xam say farata, Tasawudus Sixaar) et hadiths de l'appli (h7, h17) pour l'arabe.
    Rien n'est inventé : sans texte dans les ressources (tachahhoud, formule du salam), rien n'est affiché. */
 (function () {
-  const V = "6", D = "assets/mara-julli/";
+  const V = "7", D = "assets/mara-julli/";
   // f : image ; w, h : taille de l'image ; k : échelle de la planche ; px : centre (pieds) dans l'image
   const P = {
     debout: { f: "p07", w: 198, h: 403, k: 1.37, px: 97 }, kabbar: { f: "p04", w: 221, h: 556, k: 1, px: 128 },
@@ -77,6 +77,21 @@
       g("debout", "Réciter la Fâtiha avant les autres sourates", "Parmi les Actes Traditionnels de la prière", { tag: "s", n: "+" }),
       g("sujood", "Poser au sol le nez, les paumes, les genoux et la pointe des pieds dans la prosternation", "Parmi les Actes Traditionnels de la prière", { tag: "s", n: "+" }),
     ],
+    // Julli · leçon 7 : les Actes Méritoires (Jawharu Nafis ; wolof : Xam say farata, là où la liste le donne), puis ce qui est blâmable
+    "priere-7": [
+      g("kabbar", "Lever les mains jusqu'aux oreilles au Takbîr de sacralisation", "Le fait de lever les deux mains jusqu’à hauteur des oreilles (au moment de dire Allahou Akbar)", { tag: "m", ...AK }),
+      g("siggi", "La formule de louange après le relèvement de la génuflexion", "Allahouma Rabana walakal hamdou", { tag: "m" }),
+      g("debout", "Dire « Âmîn »", "Dire amine après avoir récité fatiha (s)", { tag: "m", ex: "L'imam seulement quand il récite à voix basse" }),
+      g("rukoo", "La glorification (Tasbîh) dans la génuflexion", "Wormal soudiotes yi ak roukos yi", { tag: "m", ar: "سبحان ربي العظيم", tr: "Soubhana Rabiyal hazim" }),
+      g("sujood", "L'invocation dans la prosternation", "Parmi les Actes Méritoires de la prière", { tag: "m" }),
+      g("debout", "De longues sourates au Subh", "Tari saar bou goude boudé djouli souba", { tag: "m", de: "", ex: "Un peu plus courtes au Zhuhr, courtes à l'Asr et au Maghrib, moyennes à l'Ishâ" }),
+      g("debout", "Une première sourate plus longue que la seconde", "1er saar bi na gueuneu goudou 2eme saar bi pour chaque wakhtou.", { tag: "m" }),
+      g("debout", "Le qunût, à voix basse, dans la deuxième rak'a du Subh", "Khounod (pour djouli souba)", { tag: "m" }),
+      g("taaya", "L'invocation qui termine le deuxième Tashahhud", "Le fait d’ajouter l’invocation qui termine le dernier taya", { tag: "m" }),
+      g("salam", "Tourner la tête vers la droite au salut final", "Commencer par la droite pour le seulmeule", { tag: "m" }),
+      g("taaya", "Remuer l'index pendant le Tashahhud", "Yeungueul nank sa baarame pour taya de la droite vers la gauche", { tag: "m" }),
+      { liste: 1, wo: "Il est blâmable, en priant", fr: "Jawharu Nafis", n: "!", l: [["De se tenir sur un pied", "Sauf pour une longue station debout"], ["De joindre les pieds"], ["De mettre un objet dans la bouche"], ["De se retourner"], ["De fermer les yeux", "Sauf excuse valable"], ["De dire la hawqala, la basmala ou la hasbala dans la prière obligatoire"], ["D'avoir sur soi ou autour de soi ce qui distrait"], ["De penser aux choses de ce monde"]] },
+    ],
     "priere-8": [
       g("debout", "Yeene gu leer", "L'intention, distinctement formulée"),
       g("kabbar", "Kàbbarub armal ba", "Le Takbîr de sacralisation", AK),
@@ -101,8 +116,9 @@
 .mf-sc svg.mf-tp{position:absolute;left:7%;right:7%;bottom:14px;width:86%;height:56px}
 .mf-sc img{position:absolute;bottom:34px;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .mf-c.vu .mf-sc img{opacity:1;transform:none}
-.mf-lg .mf-sc{height:368px}.mf-lg2 .mf-sc{height:400px}.mf-strip{position:absolute;left:8px;right:8px;bottom:34px;top:62px;display:flex;align-items:flex-end;justify-content:space-around}
+.mf-lg .mf-sc{height:368px}.mf-lg2 .mf-sc{height:400px}.mf-lg3 .mf-sc{height:436px}.mf-strip{position:absolute;left:8px;right:8px;bottom:34px;top:62px;display:flex;align-items:flex-end;justify-content:space-around}
 .mf-strip img{position:static}
+.mf-hd2{position:static;padding:14px 14px 4px}.mf-li ol{margin:0;padding:4px 16px 14px 40px;color:#c7ac73}.mf-li li{padding:7px 0;border-top:1px solid rgba(199,172,115,.15)}.mf-li li b{display:block;font:500 14px/1.4 Poppins,system-ui,sans-serif;color:#f1ead9}.mf-li li small{display:block;font-size:12px;color:#a9b8b1;margin-top:2px}
 .mf-c.vu .mf-a{animation:mfA 6.5s ease-in-out infinite}.mf-c.vu .mf-b{animation:mfB 6.5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes mfA{0%,14%{opacity:1}24%,92%{opacity:0}100%{opacity:1}}
 @keyframes mfB{0%,14%{opacity:0;transform:translateY(2px)}24%{opacity:1;transform:none}60%{opacity:1;transform:scale(1.008)}92%{opacity:1;transform:none}100%{opacity:0}}
@@ -130,9 +146,10 @@
   const DE = { kabbar: "debout", rukoo: "debout", siggi: "rukoo", sujood: "siggi", assis: "sujood", taaya: "assis", salam: "taaya" };
   const ani = (de, n) => img(de).replace("<img ", '<img class="mf-a" ') + img(n).replace("<img ", '<img class="mf-b" ');
   function carte(x, i, tag) {
+    if (x.liste) return `<article class="mf-c mf-li vu"><div class="mf-hd mf-hd2"><span class="mf-n">${esc(x.n || i + 1)}</span><div><b>${esc(x.wo)}</b><small>${esc(x.fr)}</small></div></div><ol>${x.l.map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</li>`).join("")}</ol></article>`;
     const de = x.de !== undefined ? x.de : DE[x.p];
     const sc = Array.isArray(x.p) ? `<div class="mf-strip" style="--n:${x.p.length}">${x.p.map((n, j) => img(n, ECH * 0.42, false).replace("<img ", `<img style="--j:${j}" `)).join("")}</div>` : de ? ani(de, x.p) : img(x.p).replace("<img ", '<img class="mf-r" ');
-    const lg = (x.wo + " " + x.fr).length > 64 ? (x.wo + " " + x.fr).length > 100 ? " mf-lg2" : " mf-lg" : "";
+    const ln = (x.wo + " " + x.fr).length, lg = ln > 150 ? " mf-lg3" : ln > 100 ? " mf-lg2" : ln > 64 ? " mf-lg" : "";
     return `<article class="mf-c${lg}"><div class="mf-sc">${TAPIS}${sc}<div class="mf-hd"><span class="mf-n">${esc(x.n || i + 1)}</span><div><b>${esc(x.wo)}</b><small>${esc(x.fr)}</small></div></div></div>
     ${(x.tag || tag) || x.ex || x.ar ? `<div class="mf-tx">${(x.tag || tag) ? `<span class="mf-tag">${TAGS[x.tag || tag]}</span>` : ""}${x.ex ? `<p class="mf-ex">${esc(x.ex)}</p>` : ""}${x.ar ? `<div class="mf-ar">${esc(x.ar)}</div><div class="mf-tr">${esc(x.tr)}</div>` : ""}</div>` : ""}</article>`;
   }
