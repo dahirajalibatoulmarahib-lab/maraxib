@@ -5269,10 +5269,16 @@ function drAutreVal(ev){ev.preventDefault();const v=Math.round(+document.getElem
 /* Mon drouss : la liste de ses xassidas avec leur nombre de lectures */
 const drProg=()=>Object.entries(DR.x).filter(([k,e])=>e.prog&&e.obj>0).sort((a,b)=>(b[1].d||0)-(a[1].d||0));
 function drMonBloc(){const L=drProg();if(!L.length)return "";
- return `<section class="drm"><div class="drm-tete"><h2>Mes lim</h2><span class="row" style="gap:6px">${L.length?`<button type="button" class="ico drm-b" aria-pressed="${DR_EDIT}" aria-label="Modifier mes lim" onclick="DR_EDIT=!DR_EDIT;ici()">${ico("crayon",17)}</button>`:""}<button type="button" class="ico drm-b" aria-label="Créer un lim" onclick="drAjout()">${ico("plus",18)}</button></span></div>
+ return `<section class="drm"><div class="drm-tete"><h2>Mes lim</h2><span class="row" style="gap:6px">${L.length?`<button type="button" class="ico drm-b" aria-pressed="${DR_EDIT}" aria-label="Modifier mes lim" onclick="DR_EDIT=!DR_EDIT;ici()">${ico("crayon",17)}</button>`:""}</span></div>
  ${L.length?`<div class="drm-liste">${L.map(([k,e])=>{const f=e.n>=e.obj,pc=Math.min(100,Math.round(e.n/e.obj*100));return `<div class="drm-l${f?" fini":""}"><a href="${drLien(k)}"><span class="drm-an" style="--p:${pc}">${f?ico("check",16):`<b>${e.n}</b>`}</span><span class="sr-m"><b>${esc(e.t)}</b><small>${e.n} / ${e.obj}</small></span>${DR_EDIT?"":chev()}</a>${DR_EDIT?`<button type="button" class="ico drm-b" aria-label="Retirer ${esc(e.t)}" data-k="${esc(k)}" onclick="drRetire(this.dataset.k)">${ico("corbeille",17)}</button>`:""}</div>`;}).join("")}</div>`
  :`<button type="button" class="drm-vide" onclick="drAjout()"><span class="drm-vi">${ico("chapelet",26)}</span><span class="drm-vt"><b>Créer un lim</b><small>Un xassida, un nombre : 3, 7, 28…</small></span>${ico("plus",20)}</button>`}</section>`;}
-PAGES.lim=()=>{ongletX="drous";location.replace("#les-xassidas");setTimeout(drAjout,450);return "";};
+/* Module Lim (28/12, Ousmane) : tous les lims créés sont rangés ici ; on y entre par la tuile Lim de Recueils (onglet Drouss) */
+PAGES.lim=()=>{const L=drProg(),fin=L.filter(([k,e])=>e.n>=e.obj).length;
+ return `${entete("t-xassidas","Drouss","Lim",L.length?`${L.length} lim${L.length>1?"s":""}${fin?` · ${fin} terminé${fin>1?"s":""}`:""}`:"","","#les-xassidas")}
+ <div class="wrap etroit stack" style="gap:16px">
+  <button type="button" class="drm-vide" onclick="drAjout()"><span class="drm-vi">${ico("chapelet",26)}</span><span class="drm-vt"><b>Créer un lim</b><small>Un xassida, un nombre : 3, 7, 28…</small></span>${ico("plus",20)}</button>
+  ${L.length?drMonBloc():""}
+ </div>${pied()}`;};
 function drRetire(k){const e=DR.x[k];if(!e)return;e.prog=false;drSauve();if(!drProg().length)DR_EDIT=false;ici();}
 function drChoix(){const S=new Set(),R=[];groupesEs().forEach(V=>{const k=drCleO(V[0]);if(!S.has(k)){S.add(k);R.push([k,V[0].t,V[0].pages&&V[0].pages.n?V[0].pages.dir+"/p01.webp":""]);}});
  KHASSAIDES.forEach(x=>{const k="x:"+x.id;if(!S.has(k)){S.add(k);R.push([k,x.t,""]);}});return R;}
@@ -5386,7 +5392,7 @@ let XBT=0;function xbInit(){clearInterval(XBT);const r=document.getElementById("
  XBT=setInterval(()=>{if(!document.body.contains(r)){clearInterval(XBT);return;}if(Date.now()-tch<8000||document.hidden)return;const k=(cur()+1)%XB.length;r.scrollTo({left:k*r.firstElementChild.offsetWidth,behavior:"smooth"});},5500);}
 PAGES["les-xassidas"]=()=>{const T=[["drous","Drouss"],["ecouter","Écouter"],["rep","Répétition"],["xam","Téere Xam-xam yi"]];
  return `<div class="env-sobre"><section class="tete-k"><div class="wrap">${titreMod("Xassidas")}${ongletsMod(T,ongletX,"vaX")}</div></section>
-  <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre">${pmI("b_rep","ban-m")}</a><div style="margin-top:12px">${carteRepLibre()}</div>`:`${(setTimeout(xbInit,60),banXas())}<div>${ongletX==="drous"?drMonBloc()+corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
+  <div class="wrap" style="padding-top:18px">${ongletX==="rep"?`<a class="rep-ill" href="#rep-choix" aria-label="Répétition libre">${pmI("b_rep","ban-m")}</a><div style="margin-top:12px">${carteRepLibre()}</div>`:`${(setTimeout(xbInit,60),banXas())}<div>${ongletX==="drous"?corpsEssai("xas"):ongletX==="ecouter"?corpsEcouterX():corpsEssai("xam")}</div>`}${lienStats("Mes lectures et mon programme")}</div></div>${pied()}`;};
 const corpsEcouterQ=()=>{setTimeout(chargeRecit,0);return `${repEcoute(true)}<div class="stack" style="gap:10px">${recitOrdre().map(([o,i])=>carteRecit(o,"#ecoute-qr"+i)).join("")}</div>
  <div id="autresR">${autresRecit()}</div>
  <p class="note" style="margin-top:16px">Récitations : bibliothèque sonore <a class="lien-or" href="https://mp3quran.net">mp3quran.net</a>, écoutées en ligne.</p>`;};
@@ -10100,7 +10106,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;try{if(SELP.on&&!document.querySelector("[data-pk]")){SELP.on=false;SELP.m.clear();}if(!/^ecoute-pl_/.test(h))PLED="";plMarque();plBarre();}catch(e){}
   if(page==="accueil"){rangeeDirect();kdAccueil();hxInit();ptRemplir("ptAcc");}else if(page==="dahira"&&h==="dahira")ptRemplir("ptDah");else if(page==="medias"&&h==="medias")pointDirect();
-  const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias","podcast-rafahi":"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas"}[page]??page;
+  const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias","podcast-rafahi":"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas",lim:"les-xassidas"}[page]??page;
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;
@@ -11591,6 +11597,6 @@ addEventListener("hashchange",()=>{if(!/^#genie/.test(location.hash)){clearInter
 /* la page a pu être affichée avant que ce bloc soit lu : on la redessine */
 if(/^#genie/.test(location.hash))route();
 </script>
-<script src="assets/js/doll.js?v=6"></script>
+<script src="assets/js/doll.js?v=7"></script>
 </body>
 </html>

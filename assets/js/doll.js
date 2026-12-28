@@ -27,7 +27,7 @@ window.blocDoll=function(){
  const cartes=DL.map(d=>{const L=xasDe(d),c=couvDe(L[0]);return `<a class="dl-c${d.id===NOUVEAU?" dl-neuf":""}" href="#doll-${d.id}"><span class="lc-couv dl-cv">${c?`<img src="${c}" alt="" loading="lazy" style="object-position:50% 0">`:`<span class="couv-x"><span class="orn-t">۞</span></span>`}<i class="lc-badge">${L.length}</i></span><b>${esc(d.n)}</b></a>`;}).join("");
  NOUVEAU="";
  return `<section class="dl-rec"><div class="dl-rt"><span class="eyebrow">Recueils</span>${DL.length?`<small>${DL.length}</small>`:""}</div>
- <div class="dl-rail"><a class="dl-c dl-plus" href="#doll-xassida" aria-label="Créer un Doll Xassida"><span class="dl-pc">${icd("plus",30)}</span><b>Doll Xassida</b></a><button type="button" class="dl-c dl-plus dl-bt" onclick="drAjout()" aria-label="Créer un lim"><span class="dl-pc">${ico("chapelet",30)}</span><b>Lim</b></button>${cartes}</div></section>`;};
+ <div class="dl-rail"><a class="dl-c dl-plus" href="#doll-xassida" aria-label="Créer un Doll Xassida"><span class="dl-pc">${icd("plus",30)}</span><b>Doll Xassida</b></a>${(()=>{const n=typeof drProg==="function"?drProg().length:0;return `<a class="dl-c dl-plus dl-lim-t" href="#lim" aria-label="Lim${n?", "+n+" créés":""}"><span class="dl-pc">${ico("chapelet",30)}${n?`<i class="dl-nb">${n}</i>`:""}</span><b>Lim</b></a>`;})()}${cartes}</div></section>`;};
 
 /* Choisir les xassidas */
 /* Même nom, plusieurs PDF : on précise l'écriture (Arabe, Wolof…) comme dans Drous */
@@ -162,6 +162,7 @@ document.head.insertAdjacentHTML("beforeend",`<style id="doll-css">
 .dl-g .lc-carte b{font-size:.72rem;padding:0 2px}
 .dl-x.on{background:none}.dl-x.on .lc-couv{outline-color:var(--or)}
 .dl-choix [aria-label="Toutes les rubriques"]{display:none!important}
+.dl-lim-t .dl-pc{position:relative}.dl-nb{position:absolute;right:6px;bottom:6px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--or);color:#06393D;font-style:normal;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center}
 .dl-bt{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:center}
 .dl-ll{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--ligne)}.dl-lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
 .dl-st{display:flex;align-items:center;gap:4px;flex:none}.dl-st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--trait);background:rgba(255,255,255,.05);color:var(--or);font:600 1.1rem/1 var(--f-ui);cursor:pointer}.dl-st b{min-width:30px;text-align:center;font-size:1rem}
