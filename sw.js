@@ -24,6 +24,10 @@ self.addEventListener('fetch',e=>{
 // Toucher une notification : ouvrir l'application ; « as-tu prié ? » : cocher (bouton Oui) ou demander dans l'application
 self.addEventListener('notificationclick',e=>{e.notification.close();const x=e.notification.data||{};
  if(x.type==='suivi'&&e.action==='non')return;
+ /* « Oui, j'ai prié » : noté sans ouvrir l'appli ; la page le recopie à la prochaine ouverture */
+ if(x.type==='suivi'&&e.action==='oui'&&x.p&&x.d){e.waitUntil((async()=>{try{const c=await caches.open('djm-attente');await c.put(new Request('./attente/'+encodeURIComponent(x.p)+'/'+x.d),new Response(JSON.stringify({p:x.p,d:x.d,t:Date.now()}),{headers:{'content-type':'application/json'}}));}catch(_){}
+  try{const l=await self.clients.matchAll({type:'window',includeUncontrolled:true});l.forEach(c=>c.postMessage({attente:1}));}catch(_){}
+  await self.registration.showNotification('✅ '+x.p+' noté',{body:'Machallah, qu\'Allah l\'accepte',icon:'./assets/icons/icon-192.png',badge:'./assets/icons/icon-192.png',tag:'suivi-'+x.p,silent:true});})());return;}
  const s=x.type==='suivi'?{suivi:x.p,d:x.d,ok:e.action==='oui'}:null;
  const lien=typeof x.lien==='string'&&/^#[a-z-]+$/.test(x.lien)?x.lien:'';const url=s?'./?prie='+encodeURIComponent(s.suivi)+'&j='+s.d+(s.ok?'&ok=1':'')+'#horaires':'./'+lien;
  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){if(s)c.postMessage(s);else if(lien)c.postMessage({lien});return c.focus();}}return self.clients.openWindow(url);}));});
