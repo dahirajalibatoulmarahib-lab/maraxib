@@ -9,6 +9,7 @@
           videos/<chemin>.mp4              (anciennes vidéos de assets/)
           telegram/<auteur>/<son>.mp3      (drouss, raajas, wolofal des chaînes Telegram ; source : branche sons-telegram du dépôt)
           kourels/<kourel>/<événement>/<son>.mp3 et kourels/<kourel>/img/*.webp (Médias · Kourels, publics ; source : branche sons-telegram)
+          albums/<album>/f/<n>.jpg et t/<n>.webp (albums photos du Dahira ; source : branche albums-photos)
           kurel/<kurel>/<son>.mp3          (sons des kurels, RÉSERVÉS aux membres : jamais lus par /son, seulement par /kurel-son avec un compte autorisé) */
 import { KHUTBAS_RAF } from "./khutbas.js";
 import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
@@ -17,10 +18,12 @@ import { KAMILS } from "./kamils.js";
 import { XAS_PAGES } from "./xaspdf.js";
 import { KOURELS } from "./kourels.js";
 import { XAS_SITE, XAS_SITE_COMMIT } from "./xaspdf_site.js";
+import { ALBUMS_PH } from "./albums.js";
 
 const SITE = "https://maraxibdigital.com/";
-const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4", bin: "application/octet-stream", webp: "image/webp", pdf: "application/pdf" };
+const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4", bin: "application/octet-stream", webp: "image/webp", jpg: "image/jpeg", pdf: "application/pdf" };
 const PAR_MINUTE = 5; // par passage (toutes les 2 minutes)
+const BRANCHE_ALB = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/albums-photos/";
 const BRANCHE_TG = "https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/sons-telegram/";
 const DEPOT = `https://raw.githubusercontent.com/dahirajalibatoulmarahib-lab/maraxib/${XAS_SITE_COMMIT}/assets/xassidas_pdf/`;
 const drive = (id) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
@@ -37,6 +40,7 @@ const TOUS = [
   ...XAS_PAGES.map((k) => ({ k, src: BRANCHE_TG + k })),
   ...KOURELS.map((k) => ({ k, src: BRANCHE_TG + k })),
   ...XAS_SITE.map((k) => ({ k, src: DEPOT + k.slice("xaspdf/".length) })),
+  ...ALBUMS_PH.map((k) => ({ k, src: BRANCHE_ALB + k })),
 ];
 const SOURCE = new Map(TOUS.map((x) => [x.k, x.src]));
 const typeDe = (k) => TYPES[k.split(".").pop()] || "audio/mpeg";
@@ -69,7 +73,7 @@ export async function lireSon(req, env, chemin, autorise = false) {
 
 async function dejaCopies(env) {
   const faits = new Set();
-  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/", "kurel/", "kamils/", "xaspdf/", "kourels/"]) {
+  for (const prefix of ["podcast/", "khutbas-rafahi/", "videos/", "telegram/", "kurel/", "kamils/", "xaspdf/", "kourels/", "albums/"]) {
     let curseur;
     do {
       const l = await env.R2.list({ prefix, cursor: curseur, limit: 1000 });
@@ -85,7 +89,7 @@ export async function etatCopie(env) {
   const f = await dejaCopies(env);
   const n = (p) => TOUS.filter((x) => x.k.startsWith(p) && f.has(x.k)).length;
   return { r2: true, faits: TOUS.filter((x) => f.has(x.k)).length, total: TOUS.length,
-    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], kamils: [n("kamils/"), KAMILS.length], xaspdf: [n("xaspdf/"), XAS_PAGES.length + XAS_SITE.length], kourels: [n("kourels/"), KOURELS.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
+    podcast: [n("podcast/"), SONS_SITE.length], khutbas: [n("khutbas-rafahi/"), KHUTBAS_RAF.length], videos: [n("videos/"), VIDEOS_SITE.length], telegram: [n("telegram/"), SONS_TELEGRAM.length], kurel: [n("kurel/"), SONS_KUREL.length], kamils: [n("kamils/"), KAMILS.length], xaspdf: [n("xaspdf/"), XAS_PAGES.length + XAS_SITE.length], kourels: [n("kourels/"), KOURELS.length], albums: [n("albums/"), ALBUMS_PH.length], retires_encore: RETIRES.filter((k) => f.has(k)).length };
 }
 
 /* Copie d'un son précis, avec le détail (pour vérifier depuis l'essai du déploiement). */
