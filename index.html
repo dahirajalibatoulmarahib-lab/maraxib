@@ -7827,18 +7827,33 @@ function vueIns(r){const L=BU.ins.filter(i=>i.statut==="nouvelle"),V=BU.ins.filt
 const msgBienvenue=n=>`Bienvenue au Dahira Jalibatoul Marahib, ${n.nom}.\nVotre carte de membre : ${n.carte}\nConnexion : https://maraxibdigital.com/#compte avec votre téléphone et ce numéro de carte.`;
 function blocAjout(){const n=BU.nouv;if(n)return `<div class="card bu-nv"><span class="pic">${ico("check",22)}</span><b>${esc(n.nom)}</b><small class="muted">${esc(n.carte)}${n.kurel?" · "+esc(nomsKurel(n.kurel)):""}</small>
  <div class="row" style="gap:8px"><a class="btn btn-or btn-p" href="${lienWa(n.tel)}?text=${encodeURIComponent(msgBienvenue(n))}" target="_blank" rel="noopener">${ico("bulle",16)} Envoyer sa carte</a><button class="btn btn-ligne btn-p" type="button" onclick="BU.nouv=null;dessineBureau();formCompte('nouveau')">${ico("userplus",16)} Un autre</button></div></div>`;
- return `<div class="stack" style="gap:8px"><button class="bu-add" type="button" onclick="formCompte('nouveau')">${ico("userplus",18)} Nouveau membre</button>${COMPTE&&COMPTE.r==="admin"?`<label class="btn btn-ligne btn-p" style="align-self:flex-start">${ico("dl",16)} Importer un lot de cartes<input type="file" hidden onchange="importLot(this)"></label>`:""}<div id="fc-nouveau"></div></div>`;}
-/* Lot de cartes préparé par le Secrétariat (fichier .json) : chaque membre avec téléphone entre au registre ; les cartes déjà présentes sont gardées telles quelles */
-function importLot(inp){const f=inp.files[0];inp.value="";if(!f||!COMPTE||COMPTE.r!=="admin")return;const rd=new FileReader();
- rd.onload=async()=>{let L=[];try{L=JSON.parse(rd.result).membres||[];}catch(e){}if(!Array.isArray(L)||!L.length){toast("Fichier de lot non reconnu");return;}
-  let a=0,d=0,s=0;toast("Import en cours…");
-  for(const m of L){const tel=telNorm(m.tel),carte=carteNorm(m.carte),nom=String(m.nom||"").trim().slice(0,80);
-   if(!nom||tel.length<11||!carte){s++;continue;}if(BU.reg.some(x=>x.carte===carte)){d++;continue;}
-   const o={nom,tel,carte,role:"membre",genre:/^f/i.test(m.genre||"")?"Féminin":/^m/i.test(m.genre||"")?"Masculin":"",commission:String(m.commission||"").slice(0,80),profession:String(m.profession||"").slice(0,80)};
-   if(typeof m.photo==="string"&&m.photo.length<=200000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.photo))o.photo=m.photo;
-   try{await fsSet(`/registre/${carte}_${tel}`,o);BU.reg.push(o);a++;}catch(e){s++;}}
-  toast(`${a} ajouté${a>1?"s":""} au registre`+(d?` · ${d} déjà présent${d>1?"s":""}`:"")+(s?` · ${s} sans téléphone ou refusé${s>1?"s":""}`:""));await chargeBureau();};
- rd.readAsText(f);}
+ return `<div class="stack" style="gap:8px"><button class="bu-add" type="button" onclick="formCompte('nouveau')">${ico("userplus",18)} Nouveau membre</button>${COMPTE&&COMPTE.r==="admin"?`<label class="btn btn-ligne btn-p" style="align-self:flex-start">${ico("dl",16)} Importer le registre<input type="file" hidden accept=".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onchange="importLot(this)"></label><small class="muted">Google Sheets, feuille Membres : Télécharger en .csv ou .xlsx, puis importer ici.</small>`:""}<div id="fc-nouveau"></div></div>`;}
+/* Registre des membres : la feuille « Membres » du Google Sheets (.csv ou .xlsx) ou un lot de cartes (.json).
+   Nouveau n° de carte : il entre au registre (même sans téléphone, il pourra activer son compte quand le numéro sera ajouté).
+   Carte déjà présente : nom, genre, commission et profession suivent la feuille ; le téléphone arrive s'il manquait. Rien n'est supprimé. */
+function csvLignes(t){const L=[];let r=[],c="",q=false;t=String(t).replace(/^\uFEFF/,"");
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+  else if(ch==='"')q=true;else if(ch===","||ch===";"){r.push(c);c="";}else if(ch==="\n"){r.push(c);L.push(r);r=[];c="";}else if(ch!=="\r")c+=ch;}
+ if(c||r.length){r.push(c);L.push(r);}return L;}
+function lotDeLignes(L){const n=v=>norm(String(v||"")).replace(/[^a-z]/g,"");const h=L.findIndex(r=>r.some(v=>n(v).includes("membre"))&&r.some(v=>/telephone/.test(n(v))));if(h<0)return [];
+ const H=L[h].map(n),col=f=>H.findIndex(f),cC=col(v=>/^nmembre|^numero|^carte$|^ncarte/.test(v)),cP=col(v=>v==="prenom"),cN=col(v=>v==="nom"),cG=col(v=>v==="genre"),cCo=col(v=>v.startsWith("commission")),cPr=col(v=>v.startsWith("profession")),cT=col(v=>/telephone/.test(v));
+ return L.slice(h+1).map(r=>({carte:r[cC],nom:[r[cP],r[cN]].filter(Boolean).join(" "),genre:r[cG],commission:r[cCo],profession:r[cPr],tel:r[cT]})).filter(m=>String(m.carte||"").trim());}
+let XLSXL=null;const chargeXlsx=()=>XLSXL||(XLSXL=new Promise((ok,ko)=>{const s=document.createElement("script");s.src="assets/js/xlsx.full.min.js";s.onload=()=>ok(window.XLSX);s.onerror=()=>{XLSXL=null;ko();};document.head.appendChild(s);}));
+async function lireLot(f){if(/\.xlsx?$/i.test(f.name)){const X=await chargeXlsx(),wb=X.read(await f.arrayBuffer(),{type:"array"});const ws=wb.Sheets[wb.SheetNames.find(x=>/membres/i.test(x))||wb.SheetNames[0]];return lotDeLignes(X.utils.sheet_to_json(ws,{header:1,raw:false,defval:""}));}
+ const t=await f.text();if(/^\s*[{[]/.test(t)){const j=JSON.parse(t);return Array.isArray(j)?j:(j.membres||[]);}return lotDeLignes(csvLignes(t));}
+async function importLot(inp){const f=inp.files[0];inp.value="";if(!f||!COMPTE||COMPTE.r!=="admin")return;let L=[];try{L=await lireLot(f);}catch(e){}
+ if(!Array.isArray(L)||!L.length){toast("Fichier non reconnu : feuille Membres (.csv, .xlsx) ou lot (.json)");return;}
+ let a=0,u=0,d=0,s=0;toast("Import en cours…");const gen=v=>/^f/i.test(v||"")?"Féminin":/^m/i.test(v||"")?"Masculin":"";
+ for(const m of L){const carte=carteNorm(m.carte),nom=String(m.nom||"").replace(/\s+/g," ").trim().slice(0,80),t0=telNorm(m.tel),tel=t0.length>=11&&t0.length<=15?t0:"";
+  if(!nom||!carte){s++;continue;}
+  const o={nom,genre:gen(m.genre),commission:String(m.commission||"").trim().slice(0,80),profession:String(m.profession||"").trim().slice(0,80)};
+  const ph=typeof m.photo==="string"&&m.photo.length<=200000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.photo)?m.photo:"";
+  const x=BU.reg.find(z=>z.carte===carte);
+  try{if(!x){const N={...o,tel,carte,role:"membre"};if(ph)N.photo=ph;await fsSet(`/registre/${carte}_${tel}`,N);BU.reg.push({id:`${carte}_${tel}`,...N});a++;continue;}
+   if(!x.tel&&tel&&!x.uid){const N={...x,...o,tel};delete N.id;if(ph&&!N.photo)N.photo=ph;await fsSet(`/registre/${carte}_${tel}`,N);await fsReq("DELETE",`/registre/${x.id}`);Object.assign(x,N,{id:`${carte}_${tel}`});u++;continue;}
+   const ch={};["nom","genre","commission","profession"].forEach(k=>{if(o[k]&&o[k]!==(x[k]||""))ch[k]=o[k];});if(ph&&!x.photo)ch.photo=ph;
+   if(Object.keys(ch).length){await fsMaj(`/registre/${x.id}`,ch);Object.assign(x,ch);u++;}else d++;}catch(e){s++;}}
+ toast(`${a} ajouté${a>1?"s":""}`+(u?` · ${u} mis à jour`:"")+(d?` · ${d} inchangé${d>1?"s":""}`:"")+(s?` · ${s} refusé${s>1?"s":""}`:""));await chargeBureau();}
 const nomsKurel=k=>KURELS.filter(z=>String(k||"").split(/[ ,]+/).includes(z.k)).map(z=>z.n).join(" · ");
 function procCarte(){let mx=0;BU.reg.concat(BU.m).forEach(x=>{const k=String(x.carte||"").match(/(\d{1,4})$/);if(k)mx=Math.max(mx,+k[1]);});return "JMTP-2026-"+String(mx+1).padStart(4,"0");}
 const formC=(id,nom,tel)=>`<form class="stack bu-f" style="gap:8px;margin-top:6px" onsubmit="creerCompte(event,'${id}')" novalidate>

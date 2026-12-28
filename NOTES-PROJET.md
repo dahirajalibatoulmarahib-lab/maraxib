@@ -72,6 +72,7 @@ Source de chaque point entre crochets :
 ## 4. État du travail
 
 ### Fait et en ligne depuis le 11/12 [dépôt, `git log`]
+- 28/12 : Espace bureau > Membres > « Importer le registre » lit la feuille Membres du Google Sheets (.csv ou .xlsx, SheetJS en local `assets/js/xlsx.full.min.js`) ou un lot .json. Nouvelle carte = ajoutée (même sans téléphone, fiche `carte_`), carte présente = nom/genre/commission/profession suivent la feuille, téléphone ajouté s'il manquait (la fiche passe à `carte_tel`). Rien n'est supprimé. Cause des 73 : lot 5 jamais importé + l'ancien import refusait les membres sans téléphone. [dépôt]
 - 11/12 : base Firebase (inscriptions, registre, espace bureau par fonction, adiya, code personnel), activation du compte depuis le registre, connexion par empreinte / Face ID, espace bureau, Répétition libre, nouvelles icônes, zikrs recommandés.
 - 14/12 : Wird Mahfouz formule par formule (Khafif 23, Kamil 29, Khatim 16), police arabe AAL Maghribi grasse (`aalmaghribi-v2`), présentation des xassidas comme le modèle « Jawâbu », zoom limité aux textes et PDF.
 - 15/12 : domaine maraxibdigital.com (`63bad48`), clé Android privée et icône (`0d86482`, APK bloquée, voir 2), notifications Android (`d2dd39c`), icône partout (`ba5c32b`), 153 xassidas en PDF (`57b302a`, `1572641`).
