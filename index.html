@@ -975,7 +975,7 @@ body.avec-mini .bk-flot{bottom:calc(166px + env(safe-area-inset-bottom))} @media
 /* Listes des sourates et des juz : nom en français d'un côté, calligraphie arabe de l'autre */
 .seg-k{display:flex;gap:4px;padding:4px;margin:4px 0 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--ligne)}
 .seg-k button{flex:1;padding:9px 0;border:0;border-radius:999px;background:none;color:var(--doux);font:600 .92rem "Poppins",sans-serif;cursor:pointer}
-.seg-k button[aria-pressed="true"]{background:#fff;color:#22443F;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.st-seg button{font-size:.8rem}.seg-k button[aria-pressed="true"]{background:#fff;color:#22443F;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .sr-liste .sre{gap:12px;padding:14px 18px;min-height:76px}
 .sr-liste .sre .sr-n{width:auto;min-width:24px;height:auto;background:none;font-size:1.08rem;font-weight:700;color:#22443F;align-self:flex-start;margin-top:2px}
 .sr-liste .sr-m b{font-size:1.02rem;font-weight:700;color:#22443F;white-space:normal}
@@ -3976,18 +3976,21 @@ function blocStats(){const a=aujUTC(),J=actiJour(a),M=manques(),sr=serieST(),act
   <a class="st-c" href="#statistiques" onclick="ongST='regularite'"><span class="st-t">Régularité</span><b class="st-v">${sr}<small> jour${sr>1?"s":""}</small></b><small>de suite · ${act7}/7 cette semaine</small><span class="st-pied">${badgeST(act7/7*100)}${anneau(act7/7*100,"agenda")}</span></a>
   <a class="st-c" href="#lire"><span class="st-t">Lecture Warsh</span><b class="st-v">${nl}${tl?`<small> / ${tl}</small>`:""}</b><small>leçon${nl>1?"s":""} réussie${nl>1?"s":""}</small><span class="st-pied">${badgeST(tl?nl/tl*100:0)}${anneau(tl?nl/tl*100:0,"livre")}</span></a>
  </div></section>`;}
-let ongST="chapelet",perST=7;
+let ongST="prieres",perST=7;
 function ongletST(o){ongST=o;ici();}
 function periodeST(n){perST=n;ici();}
 function barresST(D,val,lib){const mx=Math.max(1,...D.map(val)),n=D.length;
  return `<div class="st-bars${n>7?" fin":""}">${D.map((x,i)=>{const v=val(x),h=v>0?Math.max(10,v/mx*100):4,auj=i===n-1;return `<div class="st-bar${auj?" auj":""}${v>0?"":" zero"}" title="${esc(lib(x))}"><i style="height:${h.toFixed(1)}%"></i><small>${n>7?(i%5===4||auj?new Date(x.t).getUTCDate():""):STJ[new Date(x.t).getUTCDay()]}</small></div>`;}).join("")}</div>`;}
 PAGES.statistiques=()=>{const a=aujUTC(),D=Array.from({length:perST},(_,i)=>actiJour(a-(perST-1-i)*864e5)),M=manques(),E=lireE(),nl=Object.values(E).filter(v=>v&&v.ok).length,jl=new Set(Object.values(E).filter(v=>v&&v.ok).map(cleLire)).size;
- const T=[["chapelet","Chapelet"],["programme","Programme"],["regularite","Régularité"]];let g="",cartes="";
- if(ongST==="chapelet"){const tot=D.reduce((s,x)=>s+x.perles,0),ses=D.reduce((s,x)=>s+x.ses,0),best=D.reduce((b,x)=>x.perles>b.perles?x:b,D[0]);
-  g=`<div class="st-gt"><div><b class="st-gv">${tot.toLocaleString("fr-FR")}</b><small>perles · ${perST} derniers jours</small></div>${perBtn()}</div>${barresST(D,x=>x.perles,x=>x.perles+" perles")}`;
+ const T=[["prieres","Prières"],["chapelet","Chapelet"],["programme","Programme"],["regularite","Régularité"]];let g="",cartes="";const SJ=seriesJours(perST);
+ if(ongST==="prieres"){const R=blPeriode(perST);
+  g=`<div class="st-gt"><div><b class="st-gv">${R.pcO===null?"—":R.pcO+"<small> %</small>"}</b><small>prières à l'heure · ${perST} derniers jours</small></div>${perBtn()}</div>${courbe(SJ.pri,{max:100,unit:"%",titre:"Prières à l'heure"})}`;
+  cartes=carteST("check","À l'heure",String(R.o),R.tard+" en retard")+carteST("minaret","Non cochées",String(R.nc),R.faible?"la plus difficile : "+R.faible.p:"coche ✓ après la prière")+carteST("etoile","Jours 5 sur 5",String(R.jours5),"à l'heure")+carteST("lune","Mon bilan",`<a class="lien-or" href="#bilan" style="font-size:1rem">Ouvrir →</a>`,"objectif et conseils");}
+ else if(ongST==="chapelet"){const tot=D.reduce((s,x)=>s+x.perles,0),ses=D.reduce((s,x)=>s+x.ses,0),best=D.reduce((b,x)=>x.perles>b.perles?x:b,D[0]);
+  g=`<div class="st-gt"><div><b class="st-gv">${tot.toLocaleString("fr-FR")}</b><small>perles · ${perST} derniers jours</small></div>${perBtn()}</div>${courbe(SJ.per,{unit:"perles",titre:"Perles"})}`;
   cartes=carteST("chapelet","Sessions matin et soir",`${ses}<small> / ${perST*2}</small>`,W.obj>0?"objectif : "+W.obj+" par session":"choisissez un objectif dans le chapelet")+carteST("etoile","Meilleur jour",best&&best.perles?best.perles.toLocaleString("fr-FR"):"—",best&&best.perles?JOURS_L[new Date(best.t).getUTCDay()]+" "+new Date(best.t).getUTCDate()+" "+MOIS_L[new Date(best.t).getUTCMonth()]:"aucune perle comptée");}
  else if(ongST==="programme"){const pv=D.reduce((s,x)=>s+x.prevus,0),ft=D.reduce((s,x)=>s+x.faits,0),tx=pv?Math.round(ft/pv*100):0;
-  g=`<div class="st-gt"><div><b class="st-gv">${pv?tx+" %":"—"}</b><small>${pv?"rendez-vous tenus · "+ft+" sur "+pv:"aucun rendez-vous programmé"}</small></div>${perBtn()}</div>${barresST(D,x=>x.prevus?x.faits/x.prevus*100:0,x=>x.prevus?x.faits+" / "+x.prevus:"rien de prévu")}`;
+  g=`<div class="st-gt"><div><b class="st-gv">${pv?tx+" %":"—"}</b><small>${pv?"rendez-vous tenus · "+ft+" sur "+pv:"aucun rendez-vous programmé"}</small></div>${perBtn()}</div>${courbe(SJ.prog,{max:100,unit:"%",titre:"Programme tenu"})}${SJ.rep.some(x=>x.v!==null)?`<div style="margin-top:14px"><small class="st-t">Répétitions tenues</small>${courbe(SJ.rep,{max:100,unit:"%",titre:"Répétitions"})}</div>`:""}`;
   cartes=carteST("reveil","Rendez-vous programmés",String(PR.items.filter(x=>x.actif).length),"actifs dans Mon programme")+carteST("check","À rattraper",String(M.length),M.length?"sur les 7 derniers jours":"rien à rattraper, qu'Allah accepte");}
  else{const act=D.filter(x=>x.actif).length;
   g=`<div class="st-gt"><div><b class="st-gv">${serieST()}<small> jour${serieST()>1?"s":""} de suite</small></b><small>${act} jour${act>1?"s":""} actif${act>1?"s":""} sur ${perST}</small></div>${perBtn()}</div>
@@ -4996,7 +4999,7 @@ function marquePriere(d,p,ts){const S=lireSuivi(),t=Date.parse(d+"T00:00:00Z"),w
 function basculeSuivi(p){const S=lireSuivi(),t=aujUTC(),d=cleJour(t),w=spFen(t,p),r=(S.j[d]||{})[p];
  if(r){delete S.j[d][p];ecrireSuivi(S);if(estNatif())planifieNatif(false);}
  else{if(Date.now()<w.deb){toast(p+" : "+spHm(w.deb));return;}marquePriere(d,p,Date.now());}
- const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();}
+ if(location.hash==="#horaires"||location.hash==="#bilan"){ici();return;}const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();}
 function spInfo(t,S,now){const R=S.j[cleJour(t)]||{},z={o:[],tard:[],rate:[],cours:[],avenir:[]};
  SUIVI_P.forEach(p=>{const w=spFen(t,p),r=R[p];if(r)(r.a?z.o:z.tard).push(p);else if(now<w.deb)z.avenir.push(p);else if(now>w.fin)z.rate.push(p);else z.cours.push(p);});z.fait=z.o.length+z.tard.length;return z;}
 const spPl=(l,m)=>(l.length>2?l.length:l.join(", "))+" "+m+(l.length>1?"s":"");
@@ -5051,15 +5054,21 @@ function demandeSuivi(p,d){if(!SUIVI_P.includes(p)||!/^\d{4}-\d\d-\d\d$/.test(d)
  document.body.appendChild(m);document.body.classList.add("verrou");const f=()=>{m.remove();document.body.classList.remove("verrou");};
  m.querySelector("[data-oui]").onclick=()=>{marquePriere(d,p,Date.now());f();toast(p+" ✓ Machallah");const c=document.getElementById("suiviP");if(c)c.outerHTML=carteSuivi();};
  m.querySelector("[data-non]").onclick=f;m.addEventListener("click",e=>{if(e.target===m)f();});}
+var VIS_T=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")VIS_T=Date.now();});
 function versSuivi(p,d,ok){if(ok){if(SUIVI_P.includes(p)&&/^\d{4}-\d\d-\d\d$/.test(d)&&Date.parse(d+"T00:00:00Z")>=aujUTC()-2*864e5){marquePriere(d,p,Date.now());toast(p+" ✓ Machallah");}}
  const aff=()=>{const c=document.getElementById("suiviP");if(c){c.outerHTML=carteSuivi();const n=document.getElementById("suiviP");if(n)n.scrollIntoView({block:"center"});}if(!ok)demandeSuivi(p,d);};
  if(location.hash==="#horaires")aff();else{location.hash="#horaires";setTimeout(aff,500);}}
 /* réponse depuis la notification (Oui / Pas encore / toucher), même si l'application était fermée */
 if(estNatif()){try{const L=window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(L&&L.addListener)L.addListener("localNotificationActionPerformed",ev=>{const n=ev&&ev.notification,x=n&&n.extra;if(x&&typeof x.lien==="string"&&/^#[a-z-]+$/.test(x.lien)){location.hash=x.lien;return;}if(!x||!x.p||!x.d)return;
- if(ev.actionId==="non")return;setTimeout(()=>versSuivi(x.p,x.d,ev.actionId==="oui"),ev.actionId==="oui"?0:900);});}catch(e){}}
+ if(ev.actionId==="non")return;
+ if(ev.actionId==="oui"&&(performance.now()<8000||Date.now()-VIS_T<2500)){try{if(SUIVI_P.includes(x.p)&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&!(lireSuivi().j[x.d]||{})[x.p])marquePriere(x.d,x.p,Date.now());const A=window.Capacitor.Plugins.App;if(A&&A.minimizeApp){toast(x.p+" ✓ Machallah");setTimeout(()=>A.minimizeApp().catch(()=>{}),700);return;}}catch(e){}}
+ setTimeout(()=>versSuivi(x.p,x.d,ev.actionId==="oui"),ev.actionId==="oui"?0:900);});}catch(e){}}
 /* site et iPhone : depuis la notification (lien ?prie=… ou message du service worker) */
 if(!estNatif()){try{const q=new URLSearchParams(location.search),p=q.get("prie"),d=q.get("j");if(p&&d){history.replaceState(null,"",location.pathname+(location.hash||"#horaires"));setTimeout(()=>versSuivi(p,d,q.get("ok")==="1"),1800);}}catch(e){}
- try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const x=e.data||{};if(x.suivi&&x.d)versSuivi(x.suivi,x.d,!!x.ok);else if(typeof x.lien==="string"&&/^#[a-z-]+$/.test(x.lien))location.hash=x.lien;});}catch(e){}}
+ /* « Oui, j'ai prié » touché dans la notification : le service worker le garde, la page le recopie dès qu'elle est ouverte */
+async function suiviAttente(){try{if(!("caches" in window))return;const c=await caches.open("djm-attente"),K=await c.keys();let n=0;for(const k of K){try{const x=await (await c.match(k)).json();if(SUIVI_P.includes(x.p)&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&!(lireSuivi().j[x.d]||{})[x.p]){marquePriere(x.d,x.p,+x.t||Date.now());n++;}}catch(e){}await c.delete(k);}if(n&&(location.hash==="#horaires"||location.hash==="#bilan"||location.hash==="#statistiques"))ici();}catch(e){}}
+setTimeout(suiviAttente,1200);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")suiviAttente();});
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.attente){suiviAttente();return;}const x=e.data||{};if(x.suivi&&x.d)versSuivi(x.suivi,x.d,!!x.ok);else if(typeof x.lien==="string"&&/^#[a-z-]+$/.test(x.lien))location.hash=x.lien;});}catch(e){}}
 
 /* Qibla premium (21/12) : cadran gradué, Kaaba au bout de l'aiguille, boussole du téléphone. Aperçu : ?qibla=nouveau */
 function qiblaKm(){const r=Math.PI/180,la1=14.7547*r,lo1=-17.3906*r,la2=21.4225*r,lo2=39.8262*r,a=Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2;return Math.round(6371*2*Math.asin(Math.sqrt(a))/10)*10;}
@@ -5100,14 +5109,18 @@ function qbBoussole(b){if(qbH){qbStop();b.classList.remove("on");const D=documen
  else if(typeof DeviceOrientationEvent!=="undefined")go();else toast("Boussole indisponible sur ce téléphone");}
 addEventListener("hashchange",qbStop);
 PAGES.horaires=()=>{const q=qiblaDeg();return `${entete("t-mos",HORAIRES.lieu,"Horaires de prière",HORAIRES.periode,`<img class="ic-tete" src="assets/icones/homme_priere.webp" alt="">`)}
- <div class="wrap"><div class="grille grille-2" style="margin-top:6px">${blocPriere("sans-marge")}
-${HORAIRES.video?` <div class="card stack centre"><span class="eyebrow">La vidéo de la semaine</span>
-  <video controls playsinline preload="none" poster="\${HORAIRES.affiche}" src="\${HORAIRES.video}" style="width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid var(--ligne)"></video>
-  <div class="row" style="justify-content:center"><button class="btn btn-or" type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)">Télécharger la vidéo</button><button class="btn btn-ligne" type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)">Télécharger l'affiche</button></div>
-  </div>`:`<div class="card stack centre"><span class="eyebrow">Horaires du jour</span><p class="note" style="margin:0">Calculées chaque jour pour Pikine, calées sur les affiches du Dahira.</p></div>`}</div>
- <div class="section">${carteSuivi()}<div style="margin-top:12px">${blMini()}</div></div>
- <div class="section">${carteQibla(q)}</div>
+ <div class="wrap etroit stack" style="gap:14px;margin-top:6px">${blocPriere("sans-marge")}
+ ${carteObjectif()}
+ ${carteSuivi()}
+ ${carteHierAuj()}
+ ${blocEvolution(7)}
+ ${blMini()}
+ ${HORAIRES.affiche||HORAIRES.video?`<div class="hz-vis"><span class="hz-t">${ico("partage",15)} Visuel de la semaine</span><span class="hz-b">${HORAIRES.affiche?`<button type="button" onclick="partageFichier(HORAIRES.affiche,this)" aria-label="Partager l'affiche">${ico("partage",15)}</button><button type="button" onclick="telecharger(HORAIRES.affiche,HORAIRES.affiche.split('/').pop(),this)" aria-label="Télécharger l'affiche">${ico("dl",15)}</button>`:""}${HORAIRES.video?`<button type="button" onclick="telecharger(HORAIRES.video,HORAIRES.video.split('/').pop(),this)" aria-label="Télécharger la vidéo">${ico("play",15)}</button>`:""}</span></div>`:""}
+ ${carteQibla(q)}
  </div>${pied()}`;};
+/* partager un fichier du site (affiche) : partage du téléphone, sinon téléchargement */
+async function partageFichier(url,b){try{const r=await fetch(url),bl=await r.blob(),f=new File([bl],url.split("/").pop(),{type:bl.type||"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}catch(e){if(e&&e.name==="AbortError")return;}telecharger(url,url.split("/").pop(),b);}
+document.head.insertAdjacentHTML("beforeend",`<style>.hz-vis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-radius:999px;border:1px solid var(--ligne);background:var(--verre)}.hz-t{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--doux)}.hz-b{display:flex;gap:6px}.hz-b button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(214,194,150,.45);background:none;color:var(--or);display:grid;place-items:center;cursor:pointer}</style>`);
 
 /* Téere Xam-xam yi : les livres de science, en bibliothèque. cache:1 = version en français seul, retirée de l'affichage le 23/12/2026 (demande d'Ousmane) ; fichiers et pages gardés pour les leçons. Titres arabes tirés des PDF reçus (Tazawwud) et du texte (Kun Katiman). */
 const TEERE=[{h:"#jang-jawhar",cache:1,fr:"Jawharu Nafis",sous:"Le joyau précieux",c:"#154138",ph:"assets/kaggu/serigne_touba.jpg",pos:"50% 3%",ar:""},
@@ -7812,6 +7825,7 @@ function vueResume(r){if(dr("presences")&&!PRS.ok&&!PRS.en)chargePres();const R=
  const voit=peut.mem(r);
  return `<div class="bu-stats">${voit?t(tot,"membres au registre")+t(actifs.length,"comptes activés"):""}${peut.ins(r)?t(BU.ins.filter(i=>i.statut==="nouvelle").length,"inscriptions à traiter"):""}${peut.ad(r)?t(v+" / "+actifs.length,"adiyas reçus · "+mo.t):""}${voit||peut.kurels(r)?KURELS.map(z=>t(BU.reg.filter(x=>dansKurel(x.kurel,z.k)).length||BU.m.filter(x=>dansKurel(x.kurel,z.k)).length,"membres · "+z.n)).join(""):""}${peut.kurels(r)&&BU.m.some(x=>x.demandeKurel&&!x.kurel)?t(BU.m.filter(x=>x.demandeKurel&&!x.kurel).length,"demandes de kurel"):""}</div>
  ${tableauBord(r)}
+ ${peut.ad(r)?courbeAdiya(actifs.length):""}
  ${dr("presences")&&PRS.ok&&PRS.s.length?blocAppeler(3):""}
  ${voit&&H+F?`<div class="card stack" style="gap:10px;margin-top:12px"><span class="eyebrow">Góor Yàlla yi · Yaay Faal yi</span><div class="bu-genre"><span style="flex:${H}"><b>${H}</b> Góor Yàlla yi</span><span style="flex:${F}"><b>${F}</b> Yaay Faal yi</span></div></div>`:""}
  ${voit&&CL.length?`<div class="card stack" style="gap:8px;margin-top:12px"><span class="eyebrow">Membres par commission</span>${CL.map(([k,n])=>barre(k,n,mx,k==="Sans commission"?"doux":"")).join("")}</div>`:""}
@@ -8761,7 +8775,10 @@ PAGES.bilan=()=>{const J=[0,1].map(j=>`<button type="button" aria-pressed="${jou
  return `${entete("t-mos","Mon suivi","Mon bilan","")}
  <div class="wrap etroit stack" style="gap:16px">
   <div class="seg-k" role="group" aria-label="Jour" style="margin:0">${J}</div>
+  ${jourBL===0?carteObjectif():""}
   ${blJourHTML(jourBL)}
+  ${carteHierAuj()}
+  ${blocEvolution(perBL)}
   ${blBilanHTML()}
   <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-doux btn-p" href="#horaires">${ico("minaret",16)} Heures de prière</a><a class="btn btn-doux btn-p" href="#programme">${ico("reveil",16)} Mon programme</a><a class="btn btn-doux btn-p" href="#statistiques">${ico("stats",16)} Statistiques</a></div>
  </div>${pied()}`;};
@@ -8805,6 +8822,123 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .bl-cs li{position:relative;padding-left:16px;font-size:.88rem;line-height:1.4}.bl-cs li:before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--or)}
 .bl-m{margin:0;font-size:.85rem;color:var(--or);font-style:italic}
 .bl-mini{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit}.bl-mini b{font-size:.92rem}
+</style>`);
+/* ===== Courbes d'évolution : une ligne fine dorée, aire légère, repère au toucher (statistiques, bilan, adiya) ===== */
+const CRB={};let crbN=0;
+/* P : [{l:"lun. 3", c:"3", v:nombre|null}] ; o : {max, unit, titre} */
+function courbe(P,o={}){const id="crb"+(++crbN),W=320,H=150,g=30,d=10,h=12,b=22,iw=W-g-d,ih=H-h-b,n=P.length;
+ const vals=P.map(p=>p.v).filter(v=>v!==null&&v!==undefined),max=o.max||Math.max(1,...vals)*1.15,X=i=>g+(n>1?i*iw/(n-1):iw/2),Y=v=>h+ih-(v/max)*ih;
+ CRB[id]={P,o,X,Y,W,H};
+ const pts=P.map((p,i)=>p.v===null||p.v===undefined?null:[X(i),Y(p.v)]);
+ /* courbe lisse (monotone) par morceaux, coupée là où il n'y a pas de donnée */
+ const morceaux=[];let cur=[];pts.forEach(q=>{if(q)cur.push(q);else if(cur.length){morceaux.push(cur);cur=[];}});if(cur.length)morceaux.push(cur);
+ const lisse=L=>{if(L.length===1)return `M${L[0][0]},${L[0][1]}`;let s=`M${L[0][0].toFixed(1)},${L[0][1].toFixed(1)}`;
+  const m=L.map((q,i)=>{const a=L[i-1],c=L[i+1];if(!a||!c)return 0;const d1=(q[1]-a[1])/(q[0]-a[0]),d2=(c[1]-q[1])/(c[0]-q[0]);return d1*d2<=0?0:(d1+d2)/2;});
+  for(let i=0;i<L.length-1;i++){const a=L[i],c=L[i+1],dx=(c[0]-a[0])/3;s+=` C${(a[0]+dx).toFixed(1)},${(a[1]+m[i]*dx).toFixed(1)} ${(c[0]-dx).toFixed(1)},${(c[1]-m[i+1]*dx).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;}return s;};
+ const ligne=morceaux.map(lisse).join(" "),aire=morceaux.filter(L=>L.length>1).map(L=>lisse(L)+` L${L[L.length-1][0].toFixed(1)},${h+ih} L${L[0][0].toFixed(1)},${h+ih} Z`).join(" ");
+ const gr=[0,.5,1].map(f=>{const v=max*f,y=Y(v);return `<line x1="${g}" x2="${W-d}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="crb-g"/><text x="${g-6}" y="${(y+3).toFixed(1)}" text-anchor="end" class="crb-y">${o.unit==="%"?Math.round(v):v>=1000?Math.round(v/100)/10+"k":Math.round(v)}</text>`;}).join("");
+ const pas=Math.max(1,Math.ceil(n/6)),xl=P.map((p,i)=>(i%pas===0&&n-1-i>=pas/2)||i===n-1?`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" class="crb-x">${esc(p.c)}</text>`:"").join("");
+ const li=[...pts].reverse().find(q=>q),lv=P[pts.lastIndexOf(li)];
+ const fin=li?`<circle cx="${li[0].toFixed(1)}" cy="${li[1].toFixed(1)}" r="4.5" class="crb-pt"/><text x="${Math.min(W-d-2,Math.max(g+12,li[0])).toFixed(1)}" y="${Math.max(10,li[1]-10).toFixed(1)}" text-anchor="${li[0]>W-40?"end":"middle"}" class="crb-v">${fmtCrb(lv.v,o)}</text>`:"";
+ const resume=(o.titre||"Évolution")+" : "+P.filter(p=>p.v!==null&&p.v!==undefined).map(p=>p.l+" "+fmtCrb(p.v,o)).join(", ");
+ return `<div class="crb" id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(resume)}" onpointermove="crbMove(event,'${id}')" onpointerdown="crbMove(event,'${id}')" onpointerleave="crbFin('${id}')">
+  <defs><linearGradient id="${id}a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C7AC73" stop-opacity=".28"/><stop offset="1" stop-color="#C7AC73" stop-opacity="0"/></linearGradient></defs>
+  ${gr}${vals.length?`<path d="${aire}" fill="url(#${id}a)"/><path d="${ligne}" class="crb-l"/>`:`<text x="${g+iw/2}" y="${h+ih/2}" text-anchor="middle" class="crb-x">Pas encore de données</text>`}${fin}${xl}
+  <line class="crb-h" x1="0" x2="0" y1="${h}" y2="${h+ih}" visibility="hidden"/><circle class="crb-hp" r="4.5" visibility="hidden"/>
+ </svg><div class="crb-tip" hidden></div></div>`;}
+const fmtCrb=(v,o)=>v===null||v===undefined?"—":o.unit==="%"?Math.round(v)+" %":o.unit==="F"?fF(v):Math.round(v).toLocaleString("fr-FR")+(o.unit?" "+o.unit:"");
+function crbMove(e,id){const C=CRB[id],z=document.getElementById(id);if(!C||!z)return;const s=z.querySelector("svg"),r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*C.W,n=C.P.length;
+ let i=0,bd=1e9;for(let k=0;k<n;k++){const dd=Math.abs(C.X(k)-x);if(dd<bd){bd=dd;i=k;}}const p=C.P[i],hl=s.querySelector(".crb-h"),hp=s.querySelector(".crb-hp"),t=z.querySelector(".crb-tip"),xi=C.X(i);
+ hl.setAttribute("x1",xi);hl.setAttribute("x2",xi);hl.setAttribute("visibility","visible");
+ if(p.v!==null&&p.v!==undefined){hp.setAttribute("cx",xi);hp.setAttribute("cy",C.Y(p.v));hp.setAttribute("visibility","visible");}else hp.setAttribute("visibility","hidden");
+ t.textContent="";const bv=document.createElement("b");bv.textContent=fmtCrb(p.v,C.o);const sm=document.createElement("small");sm.textContent=p.l+(p.s?" · "+p.s:"");t.append(bv,sm);t.hidden=false;
+ const px=xi/C.W*r.width;t.style.left=Math.min(r.width-t.offsetWidth/2-2,Math.max(t.offsetWidth/2+2,px))+"px";}
+function crbFin(id){const z=document.getElementById(id);if(!z)return;z.querySelectorAll(".crb-h,.crb-hp").forEach(x=>x.setAttribute("visibility","hidden"));const t=z.querySelector(".crb-tip");if(t)t.hidden=true;}
+/* carte : titre, valeur du moment, écart avec la période d'avant, courbe */
+function carteCourbe(ic,titre,val,ecart,P,o){const e=ecart===null||ecart===undefined||isNaN(ecart)?"":`<span class="crb-e ${ecart>0?"up":ecart<0?"dn":""}">${ecart>0?"↑ +":ecart<0?"↓ ":"= "}${ecart?Math.abs(ecart)<1?ecart.toFixed(1):Math.round(ecart):0}${o.unit==="%"?" pts":""}</span>`;
+ return `<div class="card crb-c"><div class="crb-ct"><span class="crb-i">${ico(ic,16)}</span><span class="crb-tt">${titre}</span>${e}</div><b class="crb-big">${val}</b>${courbe(P,{...o,titre})}</div>`;}
+/* séries par jour pour les n derniers jours (prières à l'heure, programme, répétitions, chapelet) */
+function seriesJours(n){const S=lireSuivi(),now=Date.now(),a0=aujUTC(),deb=S.deb?Date.parse(S.deb+"T00:00:00Z"):null,R={pri:[],prog:[],rep:[],per:[]};
+ for(let i=n-1;i>=0;i--){const t=a0-i*864e5,D=new Date(t),l=STJ[D.getUTCDay()]+" "+D.getUTCDate()+" "+["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][D.getUTCMonth()],c=n>7?String(D.getUTCDate()):STJ[D.getUTCDay()];
+  let v=null,s="";if(deb!==null&&t>=deb){const b=blPrieres(t,S,now);if(b.dus){v=b.o.length*100/b.dus;s=b.o.length+"/"+b.dus+" à l'heure";}}R.pri.push({l,c,v,s});
+  const g=blProg(t,now);R.prog.push({l,c,v:g.prog.dus?g.prog.faits*100/g.prog.dus:null,s:g.prog.dus?g.prog.faits+"/"+g.prog.dus:""});R.rep.push({l,c,v:g.rep.dus?g.rep.faits*100/g.rep.dus:null,s:g.rep.dus?g.rep.faits+"/"+g.rep.dus:""});
+  R.per.push({l,c,v:W.jours[cleJour(t)]||0});}
+ return R;}
+const moyC=L=>{const v=L.map(p=>p.v).filter(x=>x!==null&&x!==undefined);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+/* évolution sur la période + écart avec la période d'avant */
+function blocEvolution(n){const A=seriesJours(n*2),cut=x=>x.slice(n),avant=x=>x.slice(0,n),ec=k=>{const a=moyC(cut(A[k])),b=moyC(avant(A[k]));return a!==null&&b!==null?a-b:null;},RP=blPeriode(n),f=k=>{const m=k==="pri"?RP.pcO:k==="prog"?RP.pcP:RP.pcR;return m===null?"—":m+"<small> %</small>";};
+ const hasR=A.rep.some(p=>p.v!==null),hasP=A.prog.some(p=>p.v!==null);
+ return `<div class="crb-z"><div class="ac-h" style="margin:4px 0 0"><h2>Mon évolution</h2><span class="dj-d">${n} jours</span></div>
+ ${carteCourbe("minaret","Prières à l'heure",f("pri"),ec("pri"),cut(A.pri),{max:100,unit:"%"})}
+ ${hasP?carteCourbe("reveil","Mon programme",f("prog"),ec("prog"),cut(A.prog),{max:100,unit:"%"}):""}
+ ${hasR?carteCourbe("repetition","Répétitions",f("rep"),ec("rep"),cut(A.rep),{max:100,unit:"%"}):""}</div>`;}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.crb{position:relative;margin-top:4px}.crb svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.crb-g{stroke:rgba(255,255,255,.08);stroke-width:1}.crb-y,.crb-x{fill:var(--doux);font-size:9.5px;font-family:var(--f-ui,inherit)}
+.crb-l{fill:none;stroke:#C7AC73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crb-pt,.crb-hp{fill:#C7AC73;stroke:var(--vert,#163430);stroke-width:2}.crb-v{fill:#fff;font-size:11px;font-weight:600;font-family:var(--f-ui,inherit)}
+.crb-h{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:2 3}
+.crb-tip{position:absolute;top:-6px;transform:translate(-50%,-100%);pointer-events:none;background:#0E2421;border:1px solid rgba(214,194,150,.4);border-radius:10px;padding:5px 9px;display:flex;flex-direction:column;align-items:center;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.crb-tip[hidden]{display:none}.crb-tip b{font-size:.86rem;color:#fff}.crb-tip small{font-size:.66rem;color:var(--doux)}
+.crb-z{display:flex;flex-direction:column;gap:12px}
+.crb-c{display:flex;flex-direction:column;gap:2px;padding:16px 16px 10px}
+.crb-ct{display:flex;align-items:center;gap:8px}.crb-i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--or)}
+.crb-tt{flex:1;font-size:.8rem;color:var(--b2,var(--doux))}
+.crb-e{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--doux)}.crb-e.up{color:#9FD4BD}.crb-e.dn{color:#F0B2A3}
+.crb-big{font-size:1.6rem;font-weight:700;color:#fff;line-height:1.1;margin:6px 0 0}.crb-big small{font-size:.85rem;font-weight:500;opacity:.75}
+</style>`);
+/* ===== Objectif du jour : faire mieux qu'hier (prière visée, heure à battre) ===== */
+const spDelai=(t,p,r)=>r&&!r.m&&r.t?Math.max(0,Math.round((r.t-spFen(t,p).deb)/6e4)):null;
+function objectifPour(t){const S=lireSuivi(),now=Date.now(),th=t-864e5,dh=cleJour(th),Rh=S.j[dh]||{},bh=blPrieres(th,S,now),R7=blPeriode(7);
+ const nh=bh.o.length,cible=Math.min(5,nh+1),O={cible,nh,L:[],titre:""};
+ const vise=[...bh.nc,...bh.mq,...bh.tard][0]||(R7.faible&&R7.faible.v<100?R7.faible.p:"");
+ O.titre=nh>=5?"Garder 5 sur 5 à l'heure":"Faire mieux qu'hier : "+cible+" sur 5 à l'heure";
+ if(vise)O.L.push(bh.nc.includes(vise)||bh.mq.includes(vise)?vise+" : hier non faite. Aujourd'hui, à l'heure.":bh.tard.includes(vise)?vise+" : hier en retard. Aujourd'hui, dès l'appel.":vise+" : ta prière la plus difficile. Vise-la à l'heure.");
+ /* la prière faite le plus tard après l'appel hier : l'heure à battre */
+ let pire=null;SUIVI_P.forEach(p=>{const dl=spDelai(th,p,Rh[p]);if(dl!==null&&dl>=10&&(!pire||dl>pire.dl))pire={p,dl,h:spHm(Rh[p].t)};});
+ if(pire&&pire.p!==vise)O.L.push(pire.p+" : hier à "+pire.h+". Aujourd'hui, avant "+pire.h+".");
+ const g=blProg(th,now);if(g.prog.rates.length||g.rep.rates.length){const r=(g.rep.rates[0]||g.prog.rates[0]);O.L.push(titreP(r.it)+" : hier manqué. Aujourd'hui à "+hFr(r.it.h)+".");}
+ if(!O.L.length&&nh>=5)O.L.push("Hier, 5 sur 5 à l'heure. Machallah, garde ce rythme.");
+ return O;}
+function carteObjectif(){const a0=aujUTC(),O=objectifPour(a0),b=blPrieres(a0,lireSuivi(),Date.now()),ok=b.o.length>=O.cible;
+ return `<div class="card ob-c${ok?" ok":""}"><div class="ob-h"><span class="ob-i">${ico(ok?"check":"etoile",18)}</span><span class="mid"><small class="eyebrow">Objectif du jour</small><b>${ok?"Objectif atteint, Machallah":O.titre}</b></span><span class="ob-n"><b>${b.o.length}</b>/${O.cible}</span></div>
+ <span class="ob-bar"><i style="width:${Math.min(100,Math.round(b.o.length*100/Math.max(1,O.cible)))}%"></i></span>${O.L.length?`<ul class="ob-l">${O.L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;}
+/* tableau hier / aujourd'hui, prière par prière, et courbe du délai après l'appel */
+function carteHierAuj(){const S=lireSuivi(),now=Date.now(),a0=aujUTC(),ah=a0-864e5,R0=S.j[cleJour(a0)]||{},Rh=S.j[cleJour(ah)]||{},b0=blPrieres(a0,S,now),bh=blPrieres(ah,S,now);
+ const cel=(t,p,r,b)=>{if(r)return `<span class="hj ${r.a?"ok":"tard"}">${r.m?"✓":spHm(r.t)}</span>`;if(b.mq.includes(p)||b.nc.includes(p))return `<span class="hj non">✗</span>`;return `<span class="hj vide">·</span>`;};
+ const fl=p=>{const a=spDelai(a0,p,R0[p]),h=spDelai(ah,p,Rh[p]);if(a===null||h===null)return "";return a<h?`<span class="hj-f up">↑</span>`:a>h?`<span class="hj-f dn">↓</span>`:`<span class="hj-f">=</span>`;};
+ const rows=SUIVI_P.map(p=>`<tr><th scope="row">${p}</th><td>${cel(ah,p,Rh[p],bh)}</td><td>${cel(a0,p,R0[p],b0)}</td><td>${fl(p)}</td></tr>`).join("");
+ const P=[],Q=[];SUIVI_P.forEach(p=>{P.push({l:p,c:p.slice(0,3),v:spDelai(a0,p,R0[p]),s:"aujourd'hui"});Q.push({l:p,c:p.slice(0,3),v:spDelai(ah,p,Rh[p]),s:"hier"});});
+ const any=P.some(x=>x.v!==null)||Q.some(x=>x.v!==null);
+ return `<div class="card hj-c"><span class="eyebrow">Hier et aujourd'hui</span>
+ <table class="hj-t"><thead><tr><th></th><th>Hier</th><th>Aujourd'hui</th><th></th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><th>À l'heure</th><td>${bh.o.length}/5</td><td>${b0.o.length}/5</td><td>${b0.o.length>bh.o.length?`<span class="hj-f up">↑</span>`:b0.o.length<bh.o.length&&!b0.cours.length&&!b0.avenir.length?`<span class="hj-f dn">↓</span>`:""}</td></tr></tfoot></table>
+ ${any?`<div class="hj-lg"><span><i class="or"></i>Aujourd'hui</span><span><i class="gr"></i>Hier</span><small>minutes après l'appel</small></div>${courbe2(P,Q)}`:""}</div>`;}
+/* deux lignes : aujourd'hui (or, plein) et hier (gris, pointillé) */
+function courbe2(P,Q){const W=320,H=120,g=30,d=12,h=12,b=20,iw=W-g-d,ih=H-h-b,n=P.length,vals=[...P,...Q].map(x=>x.v).filter(v=>v!==null),max=Math.max(30,...vals)*1.15,X=i=>g+i*iw/(n-1),Y=v=>h+ih-v/max*ih;
+ const chemin=L=>{let s="",on=false;L.forEach((x,i)=>{if(x.v===null){on=false;return;}s+=(on?" L":" M")+X(i).toFixed(1)+","+Y(x.v).toFixed(1);on=true;});return s;};
+ const pts=(L,c)=>L.map((x,i)=>x.v===null?"":`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3.5" class="${c}"><title>${esc(x.l)} · ${x.s} · ${x.v} min</title></circle>`).join("");
+ const gr=[0,.5,1].map(f=>{const y=Y(max*f);return `<line x1="${g}" x2="${W-d}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="crb-g"/><text x="${g-6}" y="${(y+3).toFixed(1)}" text-anchor="end" class="crb-y">${Math.round(max*f)}</text>`;}).join("");
+ return `<div class="crb"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Minutes après l'appel, hier et aujourd'hui">${gr}<path d="${chemin(Q)}" class="hj-lh"/><path d="${chemin(P)}" class="crb-l"/>${pts(Q,"hj-ph")}${pts(P,"crb-pt")}${P.map((x,i)=>`<text x="${X(i).toFixed(1)}" y="${H-5}" text-anchor="middle" class="crb-x">${x.c}</text>`).join("")}</svg></div>`;}
+if(!NT.objectif)NT.objectif={on:true,h:"06:00"};
+function texteObjectif(t){const O=objectifPour(t);return O.titre+(O.L[0]?" · "+O.L[0]:"");}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.ob-c{display:flex;flex-direction:column;gap:10px;padding:16px;border-color:rgba(199,172,115,.5)!important}
+.ob-h{display:flex;align-items:center;gap:12px}.ob-h .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ob-h b{font-size:.98rem;line-height:1.3}
+.ob-i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#D6C296,#B99A55);color:var(--vert)}
+.ob-n{font-size:.85rem;color:var(--doux)}.ob-n b{font-size:1.5rem;color:var(--or)}
+.ob-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.ob-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B99A55,#D6C296)}
+.ob-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.ob-l li{font-size:.86rem;line-height:1.4;padding-left:14px;position:relative}.ob-l li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+.ob-c.ok .ob-bar i{background:#7FC0A6}
+.hj-c{display:flex;flex-direction:column;gap:10px;padding:16px}
+.hj-t{width:100%;border-collapse:collapse;font-size:.86rem}.hj-t th,.hj-t td{padding:8px 4px;border-bottom:1px solid var(--ligne);text-align:center}
+.hj-t thead th{font-size:.7rem;font-weight:500;color:var(--doux);letter-spacing:.04em}.hj-t tbody th,.hj-t tfoot th{text-align:left;font-weight:600}.hj-t tfoot th,.hj-t tfoot td{border-bottom:0;color:var(--or);font-weight:600}
+.hj{display:inline-block;min-width:52px;padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:.8rem}
+.hj.ok{background:#2C5951;color:#fff}.hj.tard{background:#9F8141;color:#fff}.hj.non{color:#EC8A78}.hj.vide{color:var(--doux)}
+.hj-f{font-weight:700;color:var(--doux)}.hj-f.up{color:#9FD4BD}.hj-f.dn{color:#F0B2A3}
+.hj-lg{display:flex;gap:14px;align-items:center;font-size:.74rem;color:var(--doux)}.hj-lg span{display:inline-flex;align-items:center;gap:6px;color:#fff}.hj-lg small{margin-left:auto}
+.hj-lg i{width:14px;height:0;border-top:2px solid #C7AC73}.hj-lg i.gr{border-top:2px dashed rgba(255,255,255,.55)}
+.hj-lh{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.6;stroke-dasharray:4 4}.hj-ph{fill:#7d8b89;stroke:var(--vert,#163430);stroke-width:2}
 </style>`);
 /* Heures de prière même site fermé (iPhone, navigateurs) : service d'envoi Cloudflare (dossier push-worker) */
 const PUSH_API="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev";
@@ -8891,11 +9025,11 @@ const carteBoite=()=>`<div class="card stack" style="gap:12px"><span class="eyeb
 /* Rappels choisis : Wird (chaque jour) et Kourel (jours choisis), à l'heure que chacun règle */
 const RAPP_T={wird:["Mara · Wird","C'est l'heure de ton Wird"],kurel:["Kourel","C'est l'heure de la répétition du kourel"]};
 const masqueJ=L=>L.reduce((m,d)=>m|(1<<d),0);
-function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.bilan&&NT.bilan.on)o.push(["b",minutes(NT.bilan.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);
+function rappelsPush(){const o=[];if(NT.wird.on)o.push(["w",minutes(NT.wird.h),127]);if(NT.bilan&&NT.bilan.on)o.push(["b",minutes(NT.bilan.h),127]);if(NT.objectif&&NT.objectif.on)o.push(["o",minutes(NT.objectif.h),127]);if(NT.kurel.on&&NT.kurel.jours.length)o.push(["k",minutes(NT.kurel.h),masqueJ(NT.kurel.jours)]);
  PR.items.filter(it=>it.actif&&it.jours.length).slice(0,10).forEach(it=>o.push(["p",minutes(it.h),masqueJ(it.jours)]));return o;}
 function kurelJourNT(d){const j=NT.kurel.jours;NT.kurel.jours=j.includes(d)?j.filter(x=>x!==d):[...j,d];sauveNT();ici();planifieNatif();majPush();}
 const carteRappels=()=>`<div class="card stack" style="gap:16px"><span class="eyebrow">Mes rappels</span>${ligneNT("wird","chapelet","Wird","Chaque jour")}${ligneNT("kurel","kurel","Kourel",NT.kurel.jours.length?joursTxt(NT.kurel.jours):"Choisissez le jour")}
- ${NT.kurel.on?`<div class="jours" style="padding-left:58px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" aria-pressed="${NT.kurel.jours.includes(d)}" aria-label="${JOURS_L[d]}" onclick="kurelJourNT(${d})">${JOURS_C[d]}</button>`).join("")}</div>`:""}${ligneNT("bilan","lune","Bilan du jour","Chaque soir · prières, programme, répétitions")}</div>`;
+ ${NT.kurel.on?`<div class="jours" style="padding-left:58px">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" aria-pressed="${NT.kurel.jours.includes(d)}" aria-label="${JOURS_L[d]}" onclick="kurelJourNT(${d})">${JOURS_C[d]}</button>`).join("")}</div>`:""}${ligneNT("objectif","etoile","Objectif du jour","Chaque matin · faire mieux qu'hier")}${ligneNT("bilan","lune","Bilan du jour","Chaque soir · prières, programme, répétitions")}</div>`;
 async function coupePush(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(PUSH_API+"/desabonner",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe();}}catch(e){}
  NT.push=false;sauveNT();toast("Appel désactivé sur ce téléphone");ici();}
 let SON_PRIERE="assets/audio/adhan.mp3"; /* son des heures de prière : à recevoir (ex. "assets/audio/priere.mp3") */
@@ -8920,14 +9054,15 @@ async function verifNotifs(){const d=new Date(),hh=String(d.getUTCHours()).padSt
  if(NT.hadith.on&&NT.hadith.h===hh&&fois("hadith")){let c="";try{c=(await hadithPour()).t;}catch(e){}notifier("Hadith du jour",c);}
  if(!NT.push){if(NT.wird.on&&NT.wird.h===hh&&fois("wird"))notifier(...RAPP_T.wird);
   if(NT.kurel.on&&NT.kurel.jours.includes(d.getUTCDay())&&NT.kurel.h===hh&&fois("kurel"))notifier(...RAPP_T.kurel);}
+ if(NT.objectif&&NT.objectif.on&&!NT.push&&!estNatif()&&NT.objectif.h===hh&&fois("objectif"))notifier("🎯 Mara · Objectif du jour",texteObjectif(aujUTC()));
  if(NT.bilan&&NT.bilan.on&&!NT.push&&!estNatif()&&NT.bilan.h===hh&&fois("bilan"))notifier("🌙 Mara · Bilan du jour",blPhrase(aujUTC())||"Ton bilan t'attend");
  if(NT.verset.on&&NT.verset.h===hh&&fois("verset")){const v=versetJour();notifier("Verset du jour",v.fr+" (sourate "+v.nom+", verset "+v.a+")");}
  if(NT.prieres.on&&!estNatif())HORAIRES.liste.forEach(([p,h])=>{if(!NT.prieres.quelles.includes(p))return;
   if(h===hh&&fois("a-"+p)){if(!NT.push)notifier(p+" · "+hFr(h),"C'est l'heure de la prière · "+HORAIRES.lieu);jouerSonPriere();}
   if(NT.adhan.avant&&!NT.push&&avantP(h)===hh&&fois("p-"+p)){notifier(p+" dans "+AVANCE_PRIERE+" minutes","Prière à "+hFr(h)+" · "+HORAIRES.lieu);sonRappel();}});}
 setInterval(verifNotifs,20000);
-function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres"||((k==="wird"||k==="kurel"||k==="bilan")&&NT[k].on));if(k==="prieres"||k==="wird"||k==="kurel"||k==="bilan")majPush();}
-function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();if(k==="wird"||k==="kurel"||k==="bilan")majPush();}}
+function basculeNT(k){NT[k].on=!NT[k].on;sauveNT();ici();planifieNatif(k==="prieres"||((k==="wird"||k==="kurel"||k==="bilan"||k==="objectif")&&NT[k].on));if(k==="prieres"||k==="wird"||k==="kurel"||k==="bilan"||k==="objectif")majPush();}
+function heureNT(k,v){if(v){NT[k].h=v;sauveNT();toast("Heure enregistrée");planifieNatif();if(k==="wird"||k==="kurel"||k==="bilan"||k==="objectif")majPush();}}
 function priereNT(p){const q=NT.prieres.quelles;NT.prieres.quelles=q.includes(p)?q.filter(x=>x!==p):[...q,p];sauveNT();ici();planifieNatif();majPush();}
 async function agendaNT(b){b.disabled=true;const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",esc2=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dahira Jalibatoul Marahib//Notifications//FR","X-WR-CALNAME:Dahira Jalibatoul Marahib"];
@@ -9050,11 +9185,20 @@ function prevenirAD(ev){ev.preventDefault();const nm=$("#adNom").value.trim();if
  window.open("https://wa.me/"+ADIYA.wa+"?text="+encodeURIComponent(txt),"_blank","noopener");route();}
 function blocAdiyaAccueil(){const c=moisListe()[0];
  return `<a class="card acc-prog" href="#adiya"><span class="pic">${ico("monnaie",22)}</span><span class="mid" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><small class="eyebrow">Adiya mensuel</small><b>${AD[c.c]?"✓ "+c.t+" : envoyé":new Date().getUTCDate()>=25?"⏰ Fin du mois : adiya de "+c.t:ADIYA.montant+" pour "+c.t}</b></span><img src="assets/paiement/wave.png" alt="Wave" width="26" height="26" style="border-radius:7px"><img src="assets/paiement/orange_money.png" alt="Orange Money" width="26" height="26" style="border-radius:7px">${chev()}</a>`;}
+/* adiya : évolution des 6 derniers mois (bureau) et mes 12 derniers mois (membre) */
+function courbeAdiya(nAct){const L=moisListe().slice().reverse(),P=L.map(m=>{const A=BU.ad.filter(a=>a.mois===m.c),v=A.filter(a=>a.statut==="valide").length;return {l:m.t,c:m.t.slice(0,3),v,s:A.length-v?(A.length-v)+" à vérifier":""};}),d=P[P.length-1].v,av=P[P.length-2].v;
+ return `<div style="margin-top:12px">${carteCourbe("monnaie","Adiya reçus par mois",d+"<small> / "+nAct+"</small>",d-av,P,{unit:"",max:Math.max(1,nAct,...P.map(x=>x.v)),titre:"Adiya reçus"})}</div>`;}
+function mesAdiyas12(){const n=new Date(),M=[];for(let k=11;k>=0;k--){const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-k,1));M.push({c:moisCle(d.getUTCFullYear(),d.getUTCMonth()),t:MOIS_L[d.getUTCMonth()].slice(0,1).toUpperCase()});}
+ const ok=M.filter(m=>AD[m.c]).length;let serie=0;for(let i=M.length-1;i>=0;i--){if(AD[M[i].c])serie++;else if(i<M.length-1)break;}
+ return `<div class="card stack" style="gap:12px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="eyebrow">Mes 12 derniers mois</span><b style="color:var(--or)">${ok}<small class="muted"> / 12</small></b></div>
+ <div class="ad12">${M.map(m=>`<span class="${AD[m.c]?"on":""}" title="${esc(moisTxt(m.c))}"><i></i><small>${m.t}</small></span>`).join("")}</div>${serie>1?`<small class="muted">${serie} mois de suite, qu'Allah te le rende en barké.</small>`:""}</div>`;}
+document.head.insertAdjacentHTML("beforeend",`<style>.ad12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.ad12 span{display:flex;flex-direction:column;align-items:center;gap:4px}.ad12 i{width:100%;max-width:20px;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(214,194,150,.35)}.ad12 .on i{background:linear-gradient(180deg,#D6C296,#B99A55);border-color:transparent}.ad12 small{font-size:.6rem;color:var(--doux)}</style>`);
 PAGES.adiya=()=>{const L=moisListe(),c=L[0],an=new Date().getUTCFullYear();
  return `${entete("t-dim","Commission finance","Adiya mensuel","L'adiya mensuel est obligatoire pour chaque membre : 1 000 F par mois, envoyés à la commission finance par Wave ou Orange Money.")}
  <div class="wrap stack" style="gap:16px">
   <div class="card stack centre" style="gap:12px"><span class="eyebrow">${c.t}</span><div class="montant"><b>${ADIYA.montant}</b><small class="muted">par mois</small></div>
    ${AD[c.c]?`<span class="etat fait" style="border-radius:999px;padding:6px 14px;background:rgba(199,172,115,.2);color:var(--or)">✓ Envoyé par ${esc(AD[c.c].moyen)}</span>`:""}</div>
+
   <div class="card stack" style="gap:10px"><span class="eyebrow">Envoyez à</span>
    <b style="font-size:1.1rem">${ADIYA.nom}</b><small class="muted" style="margin-top:-6px">${ADIYA.role}</small>
    <span class="num-tel">${ADIYA.tel}</span>
@@ -10609,6 +10753,7 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   /* beuyit, verset et hadith du jour pour les 7 prochains jours */
   const jr=[];for(let j=0;j<7;j++){const t=a0+j*864e5,quand=h=>{const [H,M]=h.split(":").map(Number);return t+(H*60+M)*6e4;};
    if(NT.wird.on&&quand(NT.wird.h)>now+3e4)jr.push({id:1000+j*10+4,title:RAPP_T.wird[0],body:RAPP_T.wird[1],channelId:"rappels",...ic,extra:{lien:"#wird"},schedule:{at:new Date(quand(NT.wird.h)),allowWhileIdle:true}});
+   if(NT.objectif&&NT.objectif.on&&quand(NT.objectif.h)>now+3e4){const prem=!jr.some(x=>x.id%10===7);let corps="Fais mieux qu'hier : ouvre ton bilan";if(prem){try{corps=texteObjectif(t);}catch(e){}}jr.push({id:1000+j*10+7,title:"🎯 Mara · Objectif du jour",body:corps,channelId:"rappels",...ic,extra:{lien:"#bilan"},schedule:{at:new Date(quand(NT.objectif.h)),allowWhileIdle:true}});}
    if(NT.bilan&&NT.bilan.on&&quand(NT.bilan.h)>now+3e4)jr.push({id:1000+j*10+6,title:"🌙 Mara · Bilan du jour",body:"Tes prières, ton programme et tes répétitions de la journée",channelId:"rappels",...ic,extra:{lien:"#bilan"},schedule:{at:new Date(quand(NT.bilan.h)),allowWhileIdle:true}});
    if(NT.kurel.on&&NT.kurel.jours.includes(new Date(t).getUTCDay())&&quand(NT.kurel.h)>now+3e4)jr.push({id:1000+j*10+5,title:RAPP_T.kurel[0],body:RAPP_T.kurel[1],channelId:"rappels",...ic,extra:{lien:"#repetition"},schedule:{at:new Date(quand(NT.kurel.h)),allowWhileIdle:true}});
    if(NT.verset.on&&quand(NT.verset.h)>now+3e4){const v=versetJour(t);jr.push({id:1000+j*10+1,title:"Verset du jour",body:v.fr+" (sourate "+v.nom+", verset "+v.a+")",channelId:"rappels",...ic,schedule:{at:new Date(quand(NT.verset.h)),allowWhileIdle:true}});}
