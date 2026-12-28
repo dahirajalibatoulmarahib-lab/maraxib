@@ -7,7 +7,7 @@
    Mots : leçons de l'appli (guide.json ; FT_WO = Xam say farata, Tasawudus Sixaar) et hadiths de l'appli (h7, h17) pour l'arabe.
    Rien n'est inventé : sans texte dans les ressources (tachahhoud, formule du salam), rien n'est affiché. */
 (function () {
-  const V = "5", D = "assets/mara-julli/";
+  const V = "6", D = "assets/mara-julli/";
   // f : image ; w, h : taille de l'image ; k : échelle de la planche ; px : centre (pieds) dans l'image
   const P = {
     debout: { f: "p07", w: 198, h: 403, k: 1.37, px: 97 }, kabbar: { f: "p04", w: 221, h: 556, k: 1, px: 128 },
@@ -103,6 +103,13 @@
 .mf-c.vu .mf-sc img{opacity:1;transform:none}
 .mf-lg .mf-sc{height:368px}.mf-lg2 .mf-sc{height:400px}.mf-strip{position:absolute;left:8px;right:8px;bottom:34px;top:62px;display:flex;align-items:flex-end;justify-content:space-around}
 .mf-strip img{position:static}
+.mf-c.vu .mf-a{animation:mfA 6.5s ease-in-out infinite}.mf-c.vu .mf-b{animation:mfB 6.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes mfA{0%,14%{opacity:1}24%,92%{opacity:0}100%{opacity:1}}
+@keyframes mfB{0%,14%{opacity:0;transform:translateY(2px)}24%{opacity:1;transform:none}60%{opacity:1;transform:scale(1.008)}92%{opacity:1;transform:none}100%{opacity:0}}
+.mf-c.vu .mf-r{animation:mfR 4.5s ease-in-out infinite;transform-origin:50% 100%}@keyframes mfR{0%,100%{transform:none}50%{transform:scale(1.01)}}
+.mf-c.vu .mf-strip img{animation:mfS calc(var(--n) * 1.6s) ease-in-out infinite;animation-delay:calc(var(--j) * 1.6s);opacity:.35}
+@keyframes mfS{0%{opacity:.35;transform:none}10%,30%{opacity:1;transform:translateY(-4px)}45%,100%{opacity:.35;transform:none}}
+@media (prefers-reduced-motion:reduce){.mf-c.vu .mf-a{animation:none;opacity:0}.mf-c.vu .mf-b{animation:none;opacity:1}.mf-c.vu .mf-r,.mf-c.vu .mf-strip img{animation:none;opacity:1}}
 .mf-hd{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:flex-start}
 .mf-n{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;border:1px solid #c7ac73;color:#c7ac73;font:700 12.5px Poppins,system-ui,sans-serif;background:rgba(5,18,14,.4)}
 .mf-hd b{display:block;font:700 20px/1.15 Poppins,system-ui,sans-serif;color:#f5efe2}.mf-hd b::first-letter{text-transform:uppercase}.mf-hd small{display:block;font-size:12px;color:#a9b8b1;margin-top:3px;line-height:1.3}
@@ -119,8 +126,12 @@
   const img = (n, ech = ECH, centre = true) => { const p = P[n], s = ech * p.k, w = Math.round(p.w * s), h = Math.round(p.h * s);
     return `<img src="${D}${p.f}.webp?v=${V}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"${centre ? ` style="left:calc(50% - ${Math.round(p.px * s)}px)"` : ""}>`; };
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Le geste s'anime dans sa carte (demande d'Ousmane, 28/12) : Mara part de la position d'avant, fait le geste, le tient, puis recommence.
+  const DE = { kabbar: "debout", rukoo: "debout", siggi: "rukoo", sujood: "siggi", assis: "sujood", taaya: "assis", salam: "taaya" };
+  const ani = (de, n) => img(de).replace("<img ", '<img class="mf-a" ') + img(n).replace("<img ", '<img class="mf-b" ');
   function carte(x, i, tag) {
-    const sc = Array.isArray(x.p) ? `<div class="mf-strip">${x.p.map(n => img(n, ECH * 0.42, false)).join("")}</div>` : img(x.p);
+    const de = x.de !== undefined ? x.de : DE[x.p];
+    const sc = Array.isArray(x.p) ? `<div class="mf-strip" style="--n:${x.p.length}">${x.p.map((n, j) => img(n, ECH * 0.42, false).replace("<img ", `<img style="--j:${j}" `)).join("")}</div>` : de ? ani(de, x.p) : img(x.p).replace("<img ", '<img class="mf-r" ');
     const lg = (x.wo + " " + x.fr).length > 64 ? (x.wo + " " + x.fr).length > 100 ? " mf-lg2" : " mf-lg" : "";
     return `<article class="mf-c${lg}"><div class="mf-sc">${TAPIS}${sc}<div class="mf-hd"><span class="mf-n">${esc(x.n || i + 1)}</span><div><b>${esc(x.wo)}</b><small>${esc(x.fr)}</small></div></div></div>
     ${(x.tag || tag) || x.ex || x.ar ? `<div class="mf-tx">${(x.tag || tag) ? `<span class="mf-tag">${TAGS[x.tag || tag]}</span>` : ""}${x.ex ? `<p class="mf-ex">${esc(x.ex)}</p>` : ""}${x.ar ? `<div class="mf-ar">${esc(x.ar)}</div><div class="mf-tr">${esc(x.tr)}</div>` : ""}</div>` : ""}</article>`;
