@@ -12,6 +12,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET'||(!r.url.startsWith(self.location.origin)&&!r.url.startsWith(PUSH_API+'/son/')))return; // sons R2 (podcasts, khutbas) : lus hors ligne s'ils ont été gardés
   // Page : toujours la version en ligne d'abord (mises à jour immédiates), sinon copie hors ligne
   // (cache:'no-cache' : le téléphone redemande toujours au serveur si la page a changé, sans garder une vieille copie 10 minutes)
+  if(r.mode==='navigate'&&new URL(r.url).pathname.startsWith('/apercu/'))return; // aperçus : jamais rangés à la place de l'appli
   if(r.mode==='navigate'){e.respondWith(fetch(r.url,{cache:'no-cache',credentials:'include'}).then(res=>res.redirected?fetch(r):res).catch(()=>fetch(r)).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));}return res;}).catch(()=>caches.match('./index.html')));return;}
   // Images, PDF : copie locale d'abord, puis en ligne
   // Sons gardés hors ligne : répondre aussi aux demandes par morceaux (Range) des lecteurs audio
