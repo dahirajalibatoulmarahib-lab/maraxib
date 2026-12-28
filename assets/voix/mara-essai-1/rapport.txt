@@ -1,0 +1,7 @@
+cle: presente
+fr-1-yeene: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"b81ca278320920b296ac1f18c2e1c90b"}}
+fr-2-kabbar: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"03b3495b2c70262e66767db6f0992dc9"}}
+fr-3-taxaw: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"3d117d11e2e9111df844166f3569a551"}}
+wo-1-farata: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"9b77e289b27fbdbc131705afd0a066a2"}}
+wo-2-laab: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"dbcb6006037977156e1237b9823ef5d6"}}
+wo-3-julli: erreur 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"582081cf9b48fa0ef5f292d6840aab8f"}}
