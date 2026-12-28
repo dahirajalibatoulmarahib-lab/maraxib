@@ -7,7 +7,7 @@
    Mots : leçons de l'appli (guide.json ; FT_WO = Xam say farata, Tasawudus Sixaar) et hadiths de l'appli (h7, h17) pour l'arabe.
    Rien n'est inventé : sans texte dans les ressources (tachahhoud, formule du salam), rien n'est affiché. */
 (function () {
-  const V = "4", D = "assets/mara-julli/";
+  const V = "5", D = "assets/mara-julli/";
   // f : image ; w, h : taille de l'image ; k : échelle de la planche ; px : centre (pieds) dans l'image
   const P = {
     debout: { f: "p07", w: 198, h: 403, k: 1.37, px: 97 }, kabbar: { f: "p04", w: 221, h: 556, k: 1, px: 128 },
@@ -53,6 +53,30 @@
       g("taaya", "jataayub sëlmël bi", "La position assise du salut final"),
     ],
     // Julli · leçon 8 : les Obligations selon Al-Akhdari (Jawharu Nafis ; wolof : traduction MaraXib déjà dans l'appli)
+    // Julli · leçon 6 : les 18 sunna (« HAYUN »), dans l'ordre de la liste wolof (Xam say farata) ; français : Tazawwud, mot pour mot
+    "priere-6": [
+      g("debout", "liqaam", "L'appel renouvelé à la prière (Iqâma)", { tag: "s" }),
+      g("debout", "saar wi ci ginaaw faatiya", "La Sourate qui suit la récitation de la Sourate Mère (Fâtiha)", { tag: "s" }),
+      g("debout", "taxaw gi gay taxaw di ko jàng", "Notre station debout lors de sa récitation", { tag: "s" }),
+      g("debout", "birël fi mu ware", "La récitation à haute voix", { tag: "s", ex: "Partout où elles conviennent" }),
+      g("debout", "yalu fi mu ware", "Et celle à voix basse", { tag: "s", ex: "Partout où elles conviennent" }),
+      g(["rukoo", "sujood", "assis"], "kàbbar bu dul bu njëkk bi", "Tous les Takbîr, sauf le premier", { tag: "s", ex: "Celui de la sacralisation", ...AK }),
+      g("taaya", "taaya ju njëkk", "Les deux Professions de Foi (Tashahhud) · la première", { tag: "s" }),
+      g("taaya", "taaya ju mujj", "Les deux Professions de Foi (Tashahhud) · la seconde", { tag: "s" }),
+      g("taaya", "julli gi ngay julli ci yonant bi ca taaya ju mujj ja", "Cette prière sur le Prophète ne figure que dans la seconde Profession de Foi (Tashahhud)", { tag: "s" }),
+      g("assis", "jataayub taaya ju njëkk ja", "Les positions assises du premier et du second Tashahhud · le premier", { tag: "s" }),
+      g("assis", "jataayub taaya ju mujj ja", "Les positions assises du premier et du second Tashahhud · le second", { tag: "s" }),
+      g(["rukoo", "sujood"], "li dolliku ci dal gi ngay dal", "L'observance d'un instant de pause en plus dans toute posture", { tag: "s" }),
+      g("salam", "li dolliku ci sëlmël bi", "Un instant consécutif au salut final et de même durée que lui", { tag: "s" }),
+      g("salam", "birël sëlmëlub farata ba", "La prononciation audible", { tag: "s", ex: "Caractérisant le salut de la désacralisation qui parachève la prière" }),
+      g("salam", "delloo sëlmël Imaam", "Notre salut en réponse à l'officiant (l'Imâm)", { tag: "s" }),
+      g("salam", "delloo ko ki ci sa wet", "Ou celui rendu à un autre", { tag: "s" }),
+      g("debout", "xerawlug maamoom bu imam dee birël", "Le mutisme du fidèle qui prie derrière l'officiant", { tag: "s", ex: "Quand celui-ci récite audiblement" }),
+      g("debout", "am saatir", "L'objet symbolique (Sitr)", { tag: "s", ex: "Que l'on pose devant soi pour délimiter le sanctuaire. A l'usage de l'orant isolé et de l'officiant, mais le fidèle priant sous une direction, se suffit de l'Imâm (comme Sitr)." }),
+      g("siggi", "Sami'a Llâhu liman hamidah", "Parmi les Actes Traditionnels de la prière", { tag: "s", n: "+", ar: "سمع الله لمن حمده", tr: "Sami'a Llâhu liman hamidah" }),
+      g("debout", "Réciter la Fâtiha avant les autres sourates", "Parmi les Actes Traditionnels de la prière", { tag: "s", n: "+" }),
+      g("sujood", "Poser au sol le nez, les paumes, les genoux et la pointe des pieds dans la prosternation", "Parmi les Actes Traditionnels de la prière", { tag: "s", n: "+" }),
+    ],
     "priere-8": [
       g("debout", "Yeene gu leer", "L'intention, distinctement formulée"),
       g("kabbar", "Kàbbarub armal ba", "Le Takbîr de sacralisation", AK),
@@ -77,7 +101,7 @@
 .mf-sc svg.mf-tp{position:absolute;left:7%;right:7%;bottom:14px;width:86%;height:56px}
 .mf-sc img{position:absolute;bottom:34px;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .mf-c.vu .mf-sc img{opacity:1;transform:none}
-.mf-strip{position:absolute;left:8px;right:8px;bottom:34px;top:62px;display:flex;align-items:flex-end;justify-content:space-around}
+.mf-lg .mf-sc{height:368px}.mf-lg2 .mf-sc{height:400px}.mf-strip{position:absolute;left:8px;right:8px;bottom:34px;top:62px;display:flex;align-items:flex-end;justify-content:space-around}
 .mf-strip img{position:static}
 .mf-hd{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:flex-start}
 .mf-n{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;border:1px solid #c7ac73;color:#c7ac73;font:700 12.5px Poppins,system-ui,sans-serif;background:rgba(5,18,14,.4)}
@@ -97,8 +121,9 @@
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function carte(x, i, tag) {
     const sc = Array.isArray(x.p) ? `<div class="mf-strip">${x.p.map(n => img(n, ECH * 0.42, false)).join("")}</div>` : img(x.p);
-    return `<article class="mf-c"><div class="mf-sc">${TAPIS}${sc}<div class="mf-hd"><span class="mf-n">${esc(x.n || i + 1)}</span><div><b>${esc(x.wo)}</b><small>${esc(x.fr)}</small></div></div></div>
-    ${tag || x.ex || x.ar ? `<div class="mf-tx">${tag ? `<span class="mf-tag">${TAGS[tag]}</span>` : ""}${x.ex ? `<p class="mf-ex">${esc(x.ex)}</p>` : ""}${x.ar ? `<div class="mf-ar">${esc(x.ar)}</div><div class="mf-tr">${esc(x.tr)}</div>` : ""}</div>` : ""}</article>`;
+    const lg = (x.wo + " " + x.fr).length > 64 ? (x.wo + " " + x.fr).length > 100 ? " mf-lg2" : " mf-lg" : "";
+    return `<article class="mf-c${lg}"><div class="mf-sc">${TAPIS}${sc}<div class="mf-hd"><span class="mf-n">${esc(x.n || i + 1)}</span><div><b>${esc(x.wo)}</b><small>${esc(x.fr)}</small></div></div></div>
+    ${(x.tag || tag) || x.ex || x.ar ? `<div class="mf-tx">${(x.tag || tag) ? `<span class="mf-tag">${TAGS[x.tag || tag]}</span>` : ""}${x.ex ? `<p class="mf-ex">${esc(x.ex)}</p>` : ""}${x.ar ? `<div class="mf-ar">${esc(x.ar)}</div><div class="mf-tr">${esc(x.tr)}</div>` : ""}</div>` : ""}</article>`;
   }
   function fil(L, tag) { setTimeout(observe, 0); return `<style>${css}</style><div class="mf">${L.map((x, i) => carte(x, i, tag)).join("")}<p class="mf-src">${SRC}</p></div>`; }
   function observe() {
