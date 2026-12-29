@@ -2953,6 +2953,7 @@ button.km-j{cursor:pointer}
 .dr-bas{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:4px}
 .dr-mini{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--ligne);color:var(--doux);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
 .dr-tot{font-size:.76rem;color:var(--doux);opacity:.8}
+.pt-rang{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pt-rang .dr-pil{align-self:auto}
 .dr-pil{display:inline-flex;align-items:center;gap:6px;margin-top:8px;align-self:flex-start;background:rgba(199,172,115,.1);border:1px solid var(--trait);color:var(--or);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .drm{margin:0 0 18px}
 .drm-tete{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.drm-tete h2{margin:0;font-size:1.05rem;font-weight:600}
@@ -5477,12 +5478,20 @@ function drAjout(){fDr="";const m=document.createElement("div");m.className="mod
 function drAjoute(k){const t=(drChoix().find(r=>r[0]===k)||[0,""])[1],e=drE(k,t);e.t=t||e.t;e.obj=DR_AJ;e.prog=true;if(e.n>=e.obj)e.n=0;e.d=Date.now();drSauve();
  const m=document.getElementById("drSheet");if(m)m.remove();toast(`${t} · ${DR_AJ} fois`);ici();}
 
+/* Liens de partage (29/12, idée Kaggu) : une page par xassida (maraxibdigital.com/x/<dossier>/ pour un PDF, /t/<id>/ pour un texte),
+   avec le nom de la xassida dans l'aperçu WhatsApp, qui ouvre la xassida dans l'appli. Pages créées par apercu-partage (dossiers x/ et t/). */
+const xSlug=p=>((p.pages&&p.pages.dir)||p.pdf||"").split("/").pop().replace(/\.pdf$/,"");
+async function partageLien(t,chemin){const url=SITE_URL+chemin;
+ try{if(navigator.share){await navigator.share({title:t,text:t,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ try{await navigator.clipboard.writeText(t+"\n"+url);toast("Lien copié, collez-le dans WhatsApp");}catch(e){toast(url);}}
+const partPil=(t,chemin)=>`<button type="button" class="dr-pil pt-pil" onclick="partageLien(this.dataset.t,this.dataset.c)" data-t="${esc(t)}" data-c="${esc(chemin)}" aria-label="Partager">${ico("partage",15)} <span>Partager</span></button>`;
+const pilules=(...b)=>`<div class="pt-rang">${b.join("")}</div>`;
 function pageXasPdf(i){const o=avecSon(xasPdfTri()[i]);if(!o)return PAGES["les-xassidas"]();
  const api=o.xas&&VERS_PDF[o.xas]&&o.pages&&o.pages.dir.split("/").pop()===VERS_PDF[o.xas].pdf?`<div class="seg-k seg-fin" role="group" aria-label="Affichage" style="width:100%;margin:0 auto"><button type="button" aria-pressed="true">PDF</button><button type="button" aria-pressed="false" onclick="location.hash='#xassida-${o.xas}'">API</button></div>`:"";
  const pgs=o.pages&&o.pages.n?Array.from({length:o.pages.n},(_,k)=>`<img class="rp-p" src="${o.pages.dir}/p${String(k+(o.pages.d||1)).padStart(2,"0")}.webp" alt="Page ${k+(o.pages.d||1)}" loading="${k<2?"eager":"lazy"}">`).join(""):"";
  if(!pgs&&o.pdf)setTimeout(()=>pdfEnImages(o.pdf,"#xpPages"),0);
  if(o.son)setTimeout(()=>initLs(i),0);
- return `${entete("t-xassidas","Drouss",esc(o.t),"",drPilule(o),"#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${api}${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${drCompteur(drCleO(o),o.t,"#xpPages")}${drFlottant(drCleO(o),o.t)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
+ return `${entete("t-xassidas","Drouss",esc(o.t),"",pilules(drPilule(o),partPil(o.t,"x/"+xSlug(o)+"/")),"#les-xassidas")}<div class="wrap etroit stack" style="gap:12px${o.son?";padding-bottom:var(--rp-h,200px)":""}">${api}${zoneZoom(`<div class="rp-pages" id="xpPages">${pgs||`<p class="muted centre">Ouverture du PDF…</p>`}</div>`)}${drCompteur(drCleO(o),o.t,"#xpPages")}${drFlottant(drCleO(o),o.t)}${o.pdf?`<div class="row" style="justify-content:center"><button class="btn btn-ligne" type="button" onclick="telecharger('${o.pdf}','${esc(o.t).replace(/'/g,"")}.pdf',this)">Télécharger le PDF</button>${hlBtn("x"+i)}</div>`:`<div class="row" style="justify-content:center">${hlBtn("x"+i)}</div>`}</div>${o.son?lecteurSimple(o):""}${pied()}`;}
 /* Lecteur simple (18/12) : pour écouter une xassida avec son PDF, sans les outils de répétition.
    Titre, temps, barre, précédent / lecture / stop / suivant. La barre du haut se glisse pour le réduire.
    Le lecteur de répétition (A, B, Key, vitesse…) reste dans Répétition libre et dans la répétition des kurels. */
@@ -6496,7 +6505,7 @@ function pageXassida(id,pi){const x=KHASSAIDES.find(k=>k.id===id);if(!x)return P
  const nav=multi?`<div class="parts" role="navigation" aria-label="Parties">${x.p.map((_,i)=>`<a class="chip" href="#xassida-${x.id}-p${i+1}" aria-pressed="${i+1===pi}">${i+1}</a>`).join("")}</div>`:"";
  const bas=multi?`<div class="row" style="justify-content:space-between;margin-top:20px">${pi>1?`<a class="btn btn-ligne" href="#xassida-${x.id}-p${pi-1}">← Partie ${pi-1}</a>`:"<span></span>"}${pi<x.p.length?`<a class="btn btn-or" href="#xassida-${x.id}-p${pi+1}">Partie ${pi+1} →</a>`:""}</div>`:"";
  XAS_COUR.id=x.id;XAS_COUR.n=n;XAS_COUR.t=x.t+(multi?" · partie "+pi:"");setTimeout(()=>chargeXas(n),0);
- return `${entete("t-xassidas","Drouss",esc(x.t),`${multi?"Partie "+pi+" sur "+x.p.length+" · ":""}${x.nb} bayts${multi?" au total":""}`,drPilule({xas:x.id,t:x.t}),"#xassidas")}
+ return `${entete("t-xassidas","Drouss",esc(x.t),`${multi?"Partie "+pi+" sur "+x.p.length+" · ":""}${x.nb} bayts${multi?" au total":""}`,pilules(drPilule({xas:x.id,t:x.t}),partPil(x.t,"t/"+x.id+"/")),"#xassidas")}
  <div class="wrap etroit">${nav}<div class="row" id="modeX" role="group" aria-label="Mode de lecture" style="gap:6px;justify-content:center;margin-top:10px"><button class="chip" type="button" aria-pressed="${!arSeul}" onclick="modeXas(false)">Avec traduction</button><button class="chip" type="button" aria-pressed="${arSeul}" onclick="modeXas(true)">Arabe seul</button></div>
  <p class="note centre" style="margin:8px 0 0"><a class="lien-or" href="#signes-warsh">Comment lire les signes : voyelles, chadda, hamza…</a></p>
  ${VERS_PDF[x.id]?`<div class="seg-k seg-fin" role="group" aria-label="Affichage" style="margin:12px auto 0"><button type="button" aria-pressed="false" onclick="location.hash='#xpdf-${xasPdfTri().findIndex(p=>p.pages&&p.pages.dir.split("/").pop()===VERS_PDF[x.id].pdf)}'">PDF</button><button type="button" aria-pressed="true">API</button></div>`:pdfDeXas(x)?`<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-ligne" href="#xpdf-${xasPdfTri().findIndex(p=>p.xas===x.id||norm(p.t)===norm(x.t))}">${ico("livre",16)} ${(XAS_PDF.find(p=>p.xas===x.id||norm(p.t)===norm(x.t))||{}).son?"PDF et son":"PDF"}</a></div>`:""}
@@ -9825,7 +9834,7 @@ function pageListe(k){
  const PX=L.pl&&plDe(L.pl);
  const ici=cur.k===k,i=ici?cur.i:(posLues(k).der||0),p=L.pistes[i],pos=posLues(k),N=L.pistes.length;
  const disque=PX?plMos(PX,"grand"):L.photo?`<img src="${L.photo}" alt="${esc(L.titre)}">`:`<img id="podImg" src="${p.img}" alt="">`,fd=fondUrl(L,p,i);
- return `${entete("t-mos",L.genre,esc(L.titre),(L.qr?`${L.desc} ${N} sourates.`:`${L.desc} ${N} ${L.photo?"xassidas":"parties"} · ${dureeTxt(dureeTot(k))}.`),L.ar?`<p class="ar" lang="ar" style="font-size:1.6rem;color:var(--or);line-height:1.6">${L.ar}</p>`:"",L.cat)}
+ return `${entete("t-mos",L.genre,esc(L.titre),(L.qr?`${L.desc} ${N} sourates.`:`${L.desc} ${N} ${L.photo?"xassidas":"parties"} · ${dureeTxt(dureeTot(k))}.`),(L.ar?`<p class="ar" lang="ar" style="font-size:1.6rem;color:var(--or);line-height:1.6">${L.ar}</p>`:"")+(/^pl_/.test(k)?"":pilules(partPil(L.titre,"#ecoute-"+k))),L.cat)}
  <div class="wrap">${hlListe("e"+k)?`<div class="row" style="justify-content:center;margin:0 0 12px">${hlBtn("e"+k)}</div>`:""}<div class="grille grille-2" style="align-items:start">
   ${lecteurCarte(k,L,p,i,N,pos,PX,disque,fd)}
   <div id="cxListe"><div class="section-tete" style="margin-top:4px"><div class="stack" style="gap:4px"><span class="eyebrow">${L.photo?esc(L.lbl||"Playlist"):"Intégral"}</span><h2>${PX?pl(N,"son"):L.photo?`Les ${N} ${L.unite||"xassidas"}`:`Les ${N} parties`}</h2></div>${PLED&&PX&&PLED===PX.id?"":selBtn()}</div>
@@ -10669,6 +10678,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   if($("#livreOv"))fermeLivre();
   document.querySelectorAll(".modale").forEach(m=>m.remove());document.body.classList.remove("verrou");
   const h=(location.hash||"#accueil").slice(1);let page=h,html;
+  if(/^x-[a-z0-9_]+$/.test(h)){const i=xasPdfTri().findIndex(p=>xSlug(p)===h.slice(2));location.replace(i<0?"#les-xassidas":"#xpdf-"+i);return;}
   if(h==="farata"||/^farata-[a-z]+-\d+(-test)?$/.test(h)){location.replace("#"+h.replace(/^farata/,"lecons").replace(/-test$/,""));return;}
   if(h==="accueil"&&COMPTE&&!NV.d&&!NV.vu){NV.vu=1;nvSauve();location.replace("#niveau");return;}
   if(new RegExp("^("+EDS_RE+")(-\\d+)?$").test(h))ED=MU_EDS[h.split("-")[0]];
