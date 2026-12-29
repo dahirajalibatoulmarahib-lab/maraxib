@@ -8122,12 +8122,12 @@ async function refuserIns(id){try{await fsMaj("/inscriptions/"+id,{statut:"refus
 const photoSure=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v||""))||/^assets\/[\w./-]+$/.test(String(v||""));
 const avatar=(x,cl="")=>x&&photoSure(x.photo)?`<img class="bu-av ${cl}" src="${esc(x.photo)}" alt="">`:`<span class="bu-av bu-ini ${cl}">${esc(String(x&&x.nom||"?").split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</span>`;
 function vueMem(r){const comptes={};BU.m.forEach(x=>comptes[x.carte]=x);const q=BU.q.toLowerCase(),fk=BU.fk||"";
- const L=(BU.reg.length?BU.reg:BU.m.map(x=>({nom:x.nom,carte:x.carte,tel:x.tel,role:x.role})))
+ const L0=(BU.reg.length?BU.reg:BU.m.map(x=>({nom:x.nom,carte:x.carte,tel:x.tel,role:x.role})))
   .map(x=>({...x,cpt:comptes[x.carte],photo:(comptes[x.carte]&&comptes[x.carte].photo)||x.photo}))
   .filter(x=>!q||(x.nom+" "+x.carte+" "+(x.commission||"")).toLowerCase().includes(q))
-  .filter(x=>!fk||dansKurel((x.cpt&&x.cpt.kurel)||x.kurel,fk));
+  ;const NC={};L0.forEach(x=>commsDe(x.commission).forEach(k=>NC[k]=(NC[k]||0)+1));const CH=[...COMMS,"Responsable moral","Sans commission","Autre"].filter(k=>NC[k]);const L=L0.filter(x=>!fk||commsDe(x.commission).includes(fk));
  return `<div class="champ"><input type="search" placeholder="Rechercher un membre" value="${esc(BU.q)}" oninput="BU.q=this.value;clearTimeout(window._bq);window._bq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
- <div class="chips" style="margin-top:8px">${[["","Tous"],...KURELS.map(z=>[z.k,z.n])].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${fk===k}" onclick="BU.fk='${k}';dessineBureau()">${t}</button>`).join("")}</div>
+ <div class="chips" style="margin-top:8px">${[["","Tous"],...CH.map(k=>[k,k])].map(([k,t])=>`<button type="button" class="chip" aria-pressed="${fk===k}" data-k="${esc(k)}" onclick="BU.fk=this.dataset.k;dessineBureau()">${esc(t)}${k?` · ${NC[k]}`:""}</button>`).join("")}</div>
  <small class="muted">${L.length} membre${L.length>1?"s":""}</small>
  <div class="fine" style="margin-top:8px">${L.map(x=>{const c=x.cpt,ro=(c&&c.role)||x.role||"membre";return `<div class="ligne bu-l">
   ${peut.memG(r)?`<label class="bu-avl" title="Changer la photo">${avatar(x)}<input type="file" accept="image/*" hidden onchange="photoMembre(this,'${x.carte}','${x.tel}','${c?c.id:""}')"></label>`:avatar(x)}
