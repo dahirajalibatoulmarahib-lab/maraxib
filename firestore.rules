@@ -487,6 +487,53 @@ service cloud.firestore {
       }
     }
 
+    // Coran en direct (25/12) : un Kamil à plusieurs. N'importe qui lance la séance, sans compte, et donne un juz à chacun.
+    // Les participants rejoignent sans compte, avec leur nom ; chacun garde une clé secrète sur son téléphone (la base n'en connaît que l'empreinte h)
+    // et seul le téléphone à qui le juz est donné peut le cocher « lu ».
+    // Le responsable garde aussi une clé sur son téléphone :
+    // le document ne garde que l'empreinte h de la clé suivante ; chaque action du responsable montre la clé k
+    // et pose une nouvelle empreinte, dans le même envoi groupé que ses changements de juz.
+    function kmDoc(code) { return /databases/$(database)/documents/kamil/$(code); }
+    function kmChef(code) {
+      return getAfter(kmDoc(code)).data.h != get(kmDoc(code)).data.h
+        && hashing.sha256(getAfter(kmDoc(code)).data.k).toHexString().lower() == get(kmDoc(code)).data.h;
+    }
+    match /kamil/{code} {
+      allow get: if true;
+      allow create: if code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['t', 'parN', 'ed', 'debut', 'h', 'k'])
+        && texte(request.resource.data.t, 80) && texte(request.resource.data.parN, 60) && texte(request.resource.data.debut, 40)
+        && request.resource.data.ed in ['mushaf', 'mushafw', 'diouki', 'kdiagne', 'kxadim', 'kahad', 'kfallou', 'kbousso']
+        && request.resource.data.h is string && request.resource.data.h.matches('^[0-9a-f]{64}$')
+        && request.resource.data.k == '';
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['k', 'h'])
+        && request.resource.data.k is string && request.resource.data.k.size() >= 20 && request.resource.data.k.size() <= 80
+        && hashing.sha256(request.resource.data.k).toHexString().lower() == resource.data.h
+        && request.resource.data.h is string && request.resource.data.h.matches('^[0-9a-f]{64}$')
+        && request.resource.data.h != resource.data.h;
+      match /gens/{id} {
+        allow read: if true;
+        allow create: if id.matches('^[a-z0-9]{8,30}$') && exists(kmDoc(code))
+          && request.resource.data.keys().hasOnly(['nom', 'le', 'h'])
+          && texte(request.resource.data.nom, 40) && request.resource.data.nom.size() > 0 && texte(request.resource.data.le, 40)
+          && request.resource.data.h is string && request.resource.data.h.matches('^[0-9a-f]{64}$');
+      }
+      match /juz/{n} {
+        allow read: if true;
+        allow create, update: if kmChef(code) && n.matches('^(0[1-9]|[12][0-9]|30)$')
+          && request.resource.data.keys().hasOnly(['n', 'a', 'nom', 'fait', 'faitLe'])
+          && request.resource.data.n == int(n) && texte(request.resource.data.a, 30) && texte(request.resource.data.nom, 40)
+          && request.resource.data.fait is bool && texte(request.resource.data.faitLe, 40);
+        allow update: if resource.data.fait == false && resource.data.a != ''
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fait', 'faitLe', 'k'])
+          && request.resource.data.fait == true && texte(request.resource.data.faitLe, 40)
+          && request.resource.data.k is string && request.resource.data.k.size() >= 20 && request.resource.data.k.size() <= 80
+          && hashing.sha256(request.resource.data.k).toHexString().lower()
+             == get(/databases/$(database)/documents/kamil/$(code)/gens/$(resource.data.a)).data.h;
+        allow delete: if kmChef(code);
+      }
+    }
+
     // Tout le reste est fermé.
     match /{document=**} {
       allow read, write: if false;
