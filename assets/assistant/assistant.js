@@ -268,9 +268,9 @@ let DER_MOI=null;
 function ajoute(html){const c=C();if(!c)return;c.insertAdjacentHTML("beforeend",html);requestAnimationFrame(()=>{const m=DER_MOI&&DER_MOI.isConnected?DER_MOI:null;c.scrollTop=m?Math.max(0,m.offsetTop-c.offsetTop-6):c.scrollHeight;});}
 function haut(){const c=C();if(c)c.scrollTop=0;}
 let dernierDit="";
-function dit(html,ex){const txt=html.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();dernierDit=txt;sansAcc();ajoute(`<div class="gx-msg"><img class="gx-mav" src="${IMG.v}" alt=""><div class="gx-mt">${html}</div></div>`);if(ex)expr(ex);if(lsG("gx-voix",false))dis(txt);}
-function sansAcc(){const a=q$("#gxC .gx-acc");if(a)a.remove();}
-function moi(t){const c=C();if(!c)return;sansAcc();c.insertAdjacentHTML("beforeend",`<div class="gx-moi">${E(t)}</div>`);DER_MOI=c.lastElementChild;ajoute("");}
+function dit(html,ex){const txt=html.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();dernierDit=txt;oteAcc();ajoute(`<div class="gx-msg"><img class="gx-mav" src="${IMG.v}" alt=""><div class="gx-mt">${html}</div></div>`);if(ex)expr(ex);if(lsG("gx-voix",false))dis(txt);}
+function oteAcc(){const a=q$("#gxC .gx-acc");if(a)a.remove();}
+function moi(t){const c=C();if(!c)return;oteAcc();c.insertAdjacentHTML("beforeend",`<div class="gx-moi">${E(t)}</div>`);DER_MOI=c.lastElementChild;ajoute("");}
 const chip=(t,act,ic,or)=>`<button type="button" class="gx-ch${or?" or":""}" onclick="${E(act)}">${ic?icoG(ic,16):""}${E(t)}</button>`;
 const ligne=(o)=>{const ic=o.ic||"droite";const attr=o.h?`href="${E(o.h)}" onclick="${E((o.clic?o.clic+";":"")+"gxFerme()")}"`:`onclick="${E(o.js)}"`;
  return `<${o.h?"a":"button type=\"button\""} class="gx-l${o.live?" live":""}" ${attr}><span class="gx-pic">${o.live?'<i class="pt-live"></i>':icoG(ic,20)}</span><span class="gx-mid"><b>${E(o.t)}</b>${o.s?`<small>${E(o.s)}</small>`:""}</span><span class="gx-fl">${icoG("droite",18)}</span></${o.h?"a":"button"}>`;};
