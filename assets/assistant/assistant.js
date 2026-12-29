@@ -140,6 +140,59 @@ document.head.insertAdjacentHTML("beforeend",`<style id="gx-css">
 .gx-intro .gx-grand img{width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:gxSalue 1.6s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){.gx-av *,.gx-av,.gx-b,.gx-msg,.gx-moi,.gx-tour .gx-spot,.gx-intro img,#btnAide.gx-btn{animation:none!important;transition:none!important}}
 @media (min-width:700px){.gx-b{border-radius:26px;margin-bottom:18px;border-bottom:1px solid rgba(236,196,98,.38)}}
+/* ===== Discussion moderne, proposition A (29/12/2026) ===== */
+.gx-b{height:100vh;height:100dvh;max-width:none;border-radius:0;border:0;background:#062a2c;box-shadow:none}
+.gx-poig{display:none}
+.gx-tete{padding:calc(8px + env(safe-area-inset-top)) 6px 8px 16px;gap:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.gx-tete .gx-av{width:36px;height:36px}
+.gx-tete .gx-av .gx-r{padding:1px}
+.gx-tete .gx-av .gx-i{inset:1.5px}
+.gx-tete .gx-av .gx-pts{right:-10px;top:-6px;padding:4px 5px}
+.gx-tete .gx-id b{font:600 .98rem var(--f-ui,system-ui);letter-spacing:0}
+.gx-tete .gx-id small{display:flex;align-items:center;gap:5px;font-size:.72rem;color:#9DB5AF;letter-spacing:0;text-transform:none}
+.gx-tete .gx-id small::before{content:"";width:6px;height:6px;border-radius:50%;background:#5FC48A}
+.gx-ib{width:44px;height:44px;background:transparent;border:0;color:#C9D6D2}
+.gx-ib[aria-pressed="true"]{background:rgba(226,190,106,.16);color:#E2BE6A;border:0}
+.gx-corps{padding:18px 16px 10px;gap:14px}
+.gx-msg{background:none;color:var(--perle,#F3F1EA);border-radius:0;padding:0;display:flex;gap:10px;align-items:flex-start;max-width:100%;font:400 .95rem/1.55 var(--f-ui,system-ui)}
+.gx-msg b{color:#f6dd96;font-weight:600}
+.gx-mav{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:#fbfaf6}
+.gx-msg+.gx-msg .gx-mav{visibility:hidden}
+.gx-mt{flex:1;min-width:0;padding-top:1px}
+.gx-moi{background:#1d4f4f;border:0;border-radius:18px 18px 4px 18px;padding:10px 14px;font:400 .93rem/1.45 var(--f-ui,system-ui);max-width:78%}
+.gx-corps>.gx-g,.gx-corps>.gx-chips,.gx-corps>.gx-pas,.gx-corps>.gx-ok,.gx-corps>.gx-q{margin-left:36px}
+.gx-l{background:#0b3739;border-color:rgba(255,255,255,.08);min-height:56px}
+.gx-l .gx-pic{background:#123f40;color:#E2BE6A;border-radius:10px}
+.gx-g>h3{color:#9DB5AF;font-weight:600}
+.gx-pas{background:#0b3739;border-color:rgba(255,255,255,.08)}
+.gx-q{background:#0b3739}
+.gx-ch{background:#0f3f41;border:0;font-weight:500;min-height:36px}
+.gx-ch.or{background:#0f3f41;border:0;color:#E2BE6A}
+.gx-acc{margin:auto 0;display:flex;flex-direction:column;gap:24px;padding:6px 0}
+.gx-acc-h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.gx-acc-p{width:92px;height:92px;border-radius:50%;padding:3px;border:1px solid rgba(226,190,106,.55);box-sizing:border-box}
+.gx-acc-p img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;display:block;background:#fbfaf6}
+.gx-acc h2{margin:0;font:600 1.4rem/1.3 var(--f-ui,system-ui);letter-spacing:-.01em;color:var(--perle,#F3F1EA)}
+.gx-acc-h p{margin:0;font-size:.9rem;color:#9DB5AF}
+.gx-tu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gx-tu button{min-height:78px;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:#0b3739;color:var(--perle,#F3F1EA);text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:8px;font:500 .9rem/1.3 var(--f-ui,system-ui);cursor:pointer}
+.gx-tu button svg{color:#E2BE6A}
+.gx-dir{display:flex;flex-direction:column;gap:8px}
+.gx-dir[hidden]{display:none}
+.gx-dir h3{margin:0;font:600 .68rem var(--f-ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#9DB5AF}
+.gx-dir .gx-ch{background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--perle,#F3F1EA)}
+.gx-sug{flex:none;padding:8px 12px 0}
+.gx-sug:empty{display:none}
+.gx-sug .gx-chips{padding:0}
+.gx-saisie{border-top:0;background:transparent;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+.gx-cap{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:56px;border-radius:28px;background:#0d3d3f;border:1px solid rgba(255,255,255,.09);padding:0 6px 0 18px}
+.gx-cap:focus-within{border-color:rgba(226,190,106,.5)}
+.gx-cap input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:400 16px var(--f-ui,system-ui)}
+.gx-cap input::placeholder{color:rgba(245,248,246,.5)}
+.gx-mic{width:44px;height:44px;background:transparent;color:#C9D6D2}
+.gx-mic.ecoute{background:rgba(226,190,106,.2);color:#E2BE6A}
+.gx-env{width:44px;height:44px;border:0;background:#E2BE6A;color:#062a2c}
+@media (min-width:700px){.gx-b{height:min(90dvh,800px);max-width:560px;border-radius:26px;border:1px solid rgba(236,196,98,.3)}}
 </style>`);
 
 /* ---------- Médaillon ---------- */
@@ -178,13 +231,15 @@ function ouvre(texte){if(M){if(texte)traite(texte);return;}arreteBulle();
  const v=document.body.classList.contains("verrou");
  M=document.createElement("div");M.className="modale gx-m";M.id="gxM";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");M.setAttribute("aria-label",GX_NOM);
  M.innerHTML=`<div class="gx-b"><button type="button" class="gx-poig" aria-label="Fermer" data-fermer2></button>
-  <div class="gx-tete">${avatar()}<span class="gx-id"><b>${E(GX_NOM)}</b><small>Ton guide MaraXib</small></span>
+  <div class="gx-tete">${avatar()}<span class="gx-id"><b>${E(GX_NOM)}</b><small>En ligne</small></span>
    ${PEUT_DIRE?`<button type="button" class="gx-ib" id="gxVoix" aria-pressed="${!!lsG("gx-voix",false)}" aria-label="Lire mes réponses à voix haute">${icoG("son",18)}</button>`:""}
-   <button type="button" class="gx-ib" data-fermer aria-label="Fermer">✕</button></div>
+   <button type="button" class="gx-ib" id="gxNouv" aria-label="Nouvelle discussion"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+   <button type="button" class="gx-ib" data-fermer aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="gx-corps" id="gxC" aria-live="polite"></div>
-  <form class="gx-saisie" id="gxF"><label>${icoG("loupe",18)}<input id="gxQ" type="text" enterkeyhint="send" autocomplete="off" placeholder="Demande : Wird, leçon ablutions, julli…" aria-label="Ta demande à Mara"></label>
+  <div class="gx-sug" id="gxS"></div>
+  <form class="gx-saisie" id="gxF"><div class="gx-cap"><input id="gxQ" type="text" enterkeyhint="send" autocomplete="off" placeholder="Demande à Mara" aria-label="Ta demande à Mara">
    ${PEUT_ECOUTER?`<button type="button" class="gx-mic" id="gxMic" aria-label="Parler au guide">${icoG("micro",20)}</button>`:""}
-   <button type="submit" class="gx-env" aria-label="Envoyer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>`;
+   <button type="submit" class="gx-env" aria-label="Envoyer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form></div>`;
  document.body.appendChild(M);document.body.classList.add("verrou");
  const fin=()=>{if(!M)return;try{if(RECO)RECO.abort();}catch(e){}taisToi();M.remove();M=null;document.removeEventListener("keydown",kd);if(!v&&!document.querySelector(".modale,.zv,.livre-ov.ouvert"))document.body.classList.remove("verrou");};
  const kd=e=>{if(e.key==="Escape")fin();};document.addEventListener("keydown",kd);
@@ -199,6 +254,8 @@ function ouvre(texte){if(M){if(texte)traite(texte);return;}arreteBulle();
  const vb=q$("#gxVoix");if(vb)vb.onclick=()=>{const on=vb.getAttribute("aria-pressed")!=="true";vb.setAttribute("aria-pressed",on);lsS("gx-voix",on);if(!on)taisToi();else dis(dernierDit||"Je lirai mes réponses à voix haute.");};
  q$("#gxF").onsubmit=e=>{e.preventDefault();const i=q$("#gxQ"),t=i.value.trim();if(!t)return;i.value="";i.blur();traite(t);};
  const mb=q$("#gxMic");if(mb)mb.onclick=ecoute;
+ q$("#gxNouv").onclick=()=>{taisToi();accueilGuide();};
+ majSug();
  if(texte)traite(texte);else accueilGuide();
  /* garder les textes dans le téléphone pour chercher sans internet */
  setTimeout(()=>{textes().catch(()=>{});},1200);}
@@ -211,8 +268,9 @@ let DER_MOI=null;
 function ajoute(html){const c=C();if(!c)return;c.insertAdjacentHTML("beforeend",html);requestAnimationFrame(()=>{const m=DER_MOI&&DER_MOI.isConnected?DER_MOI:null;c.scrollTop=m?Math.max(0,m.offsetTop-c.offsetTop-6):c.scrollHeight;});}
 function haut(){const c=C();if(c)c.scrollTop=0;}
 let dernierDit="";
-function dit(html,ex){const txt=html.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();dernierDit=txt;ajoute(`<div class="gx-msg">${html}</div>`);if(ex)expr(ex);if(lsG("gx-voix",false))dis(txt);}
-function moi(t){const c=C();if(!c)return;c.insertAdjacentHTML("beforeend",`<div class="gx-moi">${E(t)}</div>`);DER_MOI=c.lastElementChild;ajoute("");}
+function dit(html,ex){const txt=html.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();dernierDit=txt;sansAcc();ajoute(`<div class="gx-msg"><img class="gx-mav" src="${IMG.v}" alt=""><div class="gx-mt">${html}</div></div>`);if(ex)expr(ex);if(lsG("gx-voix",false))dis(txt);}
+function sansAcc(){const a=q$("#gxC .gx-acc");if(a)a.remove();}
+function moi(t){const c=C();if(!c)return;sansAcc();c.insertAdjacentHTML("beforeend",`<div class="gx-moi">${E(t)}</div>`);DER_MOI=c.lastElementChild;ajoute("");}
 const chip=(t,act,ic,or)=>`<button type="button" class="gx-ch${or?" or":""}" onclick="${E(act)}">${ic?icoG(ic,16):""}${E(t)}</button>`;
 const ligne=(o)=>{const ic=o.ic||"droite";const attr=o.h?`href="${E(o.h)}" onclick="${E((o.clic?o.clic+";":"")+"gxFerme()")}"`:`onclick="${E(o.js)}"`;
  return `<${o.h?"a":"button type=\"button\""} class="gx-l${o.live?" live":""}" ${attr}><span class="gx-pic">${o.live?'<i class="pt-live"></i>':icoG(ic,20)}</span><span class="gx-mid"><b>${E(o.t)}</b>${o.s?`<small>${E(o.s)}</small>`:""}</span><span class="gx-fl">${icoG("droite",18)}</span></${o.h?"a":"button"}>`;};
@@ -256,22 +314,25 @@ function aujourdHui(){const L=[];const auj=typeof aujUTC==="function"?aujUTC():D
 
 /* ---------- Accueil du guide ---------- */
 const PREMIERE=!lsG("gx-vu",false);
-function accueilGuide(){vide();const h=hAct(),pr=(()=>{try{return prenomA();}catch(e){return "";}})();
- const tH=new Date().getUTCHours(),sal=tH<12?"Bonjour":tH<18?"Bon après-midi":"Bonsoir";
- dit(`As-salâmu ʿalaykum${pr?" "+E(pr):""} ! ${PREMIERE?`Je suis ${E(GX_NOM)}, ton guide. `:""}Écris ou dis-moi ce que tu cherches.`,"salue");lsS("gx-vu",true);
- const ch=[];
+function chipsContexte(){const h=hAct(),ch=[];
  const mo=moment();mo.forEach(x=>ch.push(`<a class="gx-ch or" href="${x.h}" onclick="gxFerme()">${icoG(x.ic,16)}${E(x.t)}</a>`));
+ if(/^xassida-/.test(h))ch.push(chip("Expliquer ce beuyit","gxExplique(0)","livre",1),chip("Mémoriser","gxMemo(0)","repetition"));
  if(typeof aideDe==="function"&&aideDe(h))ch.push(chip("Aide de cette page","gxAidePage()","info",!mo.length));
  if(/^lecons-(purification|priere)-\d+$/.test(h))ch.push(chip("Petit quiz","gxQuiz()","check",1));
  if(aReprendre().length)ch.push(chipQ("Reprendre","play"));
  ch.push(chipQ("Aujourd'hui","agenda"));
  ch.push(chip("Ma semaine","gxSemaine()","stats"));
- if(/^xassida-/.test(h))ch.unshift(chip("Expliquer ce beuyit","gxExplique(0)","livre",1),chip("Mémoriser","gxMemo(0)","repetition"));
- ch.push(chip("Visite guidée","gxVisite()","oeil"));
  if(PEUT_DIRE&&document.querySelector("#app .gd-pts,#app .ft-carte,#app .bk-txt,#app .zc-intro"))ch.push(chipQ("Lis la page","son","Lire la page"));
- ajoute(`<div class="gx-chips">${ch.join("")}</div>`);
- ajoute(groupe("Exemples",[["Wird Ma'houz","wirdm"],["Leçon ablutions","livre"],["Mets la sourate Yâ-Sîn","coran"],["Programme mon Wird à 6 h","reveil"],["Itinéraire Ziar","minaret"]].map(([t,i])=>ligneQ(t,i))));
- lives().then(L=>{if(!M||!L.length)return;const c=C().querySelector(".gx-chips");if(c)c.insertAdjacentHTML("afterbegin",L.map(x=>`<button type="button" class="gx-ch or" onclick="${E(x.js)}"><i class="pt-live"></i>${E(x.t)}</button>`).join(""));});
+ ch.push(chip("Visite guidée","gxVisite()","oeil"));
+ return ch;}
+function majSug(){const s=q$("#gxS");if(!s)return;try{s.innerHTML=`<div class="gx-chips">${chipsContexte().join("")}</div>`;}catch(e){s.innerHTML="";}}
+function accueilGuide(){vide();const pr=(()=>{try{return prenomA();}catch(e){return "";}})();
+ const T=[["Wird Ma'houz","Wird Ma'houz","wirdm"],["Sourate Yâ-Sîn","Mets la sourate Yâ-Sîn","coran"],["Leçon : ablutions","Leçon ablutions","livre"],["Rappel du Wird à 6 h","Programme mon Wird à 6 h","reveil"]];
+ ajoute(`<div class="gx-acc"><div class="gx-acc-h"><span class="gx-acc-p"><img src="${IMG.v}" alt="${E(GX_NOM)}"></span><h2>As-salâmu ʿalaykum${pr?", "+E(pr):""}</h2><p>${PREMIERE?`Je suis ${E(GX_NOM)}, ton guide.`:"Je t'écoute."}</p></div>
+  <div class="gx-tu">${T.map(([l,q,ic])=>`<button type="button" data-q="${E(q)}" onclick="gxDemande(this.dataset.q)">${icoG(ic,20)}<span>${E(l)}</span></button>`).join("")}</div>
+  <div class="gx-dir" hidden><h3>En direct</h3><div class="gx-chips"></div></div></div>`);
+ expr("salue");lsS("gx-vu",true);majSug();haut();
+ lives().then(L=>{if(!M||!L.length)return;const d=q$("#gxC .gx-dir");if(!d)return;d.querySelector(".gx-chips").innerHTML=L.map(x=>`<button type="button" class="gx-ch" onclick="${E(x.js)}"><i class="pt-live"></i>${E(x.t)}</button>`).join("");d.hidden=false;});
  setTimeout(()=>{const i=q$("#gxQ");if(i&&matchMedia("(pointer:fine)").matches)i.focus();},350);}
 
 /* ---------- Aide de la page ---------- */
@@ -423,7 +484,8 @@ G.gxStop=()=>{taisToi();expr("");};
 
 /* ---------- Traitement d'une demande ---------- */
 let dernierQ="";
-async function traite(q){q=String(q||"").trim();if(!q)return;dernierQ=q;M&&M.classList.remove("gx-plein");moi(q);expr("reflechit");
+async function traite(q){try{await traite0(q);}finally{majSug();}}
+async function traite0(q){q=String(q||"").trim();if(!q)return;dernierQ=q;M&&M.classList.remove("gx-plein");moi(q);expr("reflechit");
  const t=gN(q);
  try{
  if(/^(as )?salam|^assalam|^salut|^bonjour|^bonsoir|^salamaleykum|^asalaa?m/.test(t)&&t.split(" ").length<=4){dit("Wa ʿalaykum as-salâm ! Que puis-je faire pour toi ?","salue");return;}
