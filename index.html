@@ -7311,21 +7311,44 @@ function blocAdiyaDahira(){const c=moisListe()[0],ok=AD[c.c];
   <span class="ad-f-t"><small>Adiya mensuel · obligatoire</small><b>${ADIYA.montant}<i> / mois</i></b><em>${ok?`${c.t} : envoyé ✓`:`${c.t} : pas encore envoyé`}</em></span>
   <span class="ad-f-b">${ok?"Voir":"Payer"}</span></a>`;}
 const DAHIRA_CHIF=[["1999","Fondation"],["200+","Membres"],["6","Commissions"]];
-PAGES.dahira=()=>`<div class="mono dh-fin">
- <section class="dh-hero"><img class="dh-ph" src="assets/dahira/photos/lecture_rue.webp" alt="Les talibés du Dahira lisent les xassidas, à Pikine"><span class="dh-g"></span>
-  <div class="wrap dh-c"><span class="eyebrow">Notre Dahira</span><h1>Jalibatoul Marahib</h1><p class="dh-lieu">Touba Pikine · fondé en 1999</p>
-   <div class="dh-chif">${DAHIRA_CHIF.map(([b,t])=>`<div><b>${b}</b><small>${t}</small></div>`).join("")}</div></div></section>
- <div class="wrap">
-
-${COMPTE?"":`<div class="section" style="padding-top:16px">${barreL("#rejoindre","Adhésion","Rejoindre le Dahira","","userplus")}</div>`}
- <div class="resp-mini"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne" width="480" height="589"><span><small>Sous la responsabilité morale de</small><b>Dieuwrine Ibrahima Diagne</b></span></div>
- <div class="section" style="padding-top:18px">${blocAdiyaDahira()}</div>
- <div class="section bloc-j">${titreJour("agenda","Prochain Dahira","#calendrier")}<div class="centre stack" style="gap:12px">${new Date(rdv().iso+"T00:00:00Z").getUTCDay()===0?`<img class="signature" src="assets/signature_dimanche.png" alt="Dahira Dimanche" style="width:200px">`:""}${blocRdv()}<div id="ptDah" style="width:100%"></div><button class="btn btn-ligne btn-p" type="button" onclick="scannerQR()">${ico("grille",16)} Scanner ma présence</button></div>${dernierResume()}</div>
- <div class="section bloc-j">${titreJour("etoile","Les grands rendez-vous","#grands-jours")}${blocGrandsRdv()}</div>
- <div class="section"><div class="ac-h"><h2>Kourels</h2></div>${barreImg("#kourels","assets/dahira/photos/kurel_cercle.webp","Répétition · Kourel en direct · Écouter","Kurel 1 et Kurel 2")}<a class="lj-barre" href="#coran-semaine" style="--lc:#0F3A32;margin-top:12px"><span class="pic">${ico("coran",22)}</span><span class="lj-mid"><span class="lj-eb">Chaque semaine · un juz chacun</span><b>Coran de la semaine</b></span>${chev()}</a></div>
- ${albBande()}
- <div class="section"><div class="ac-h"><h2>À lire</h2></div><div class="stack" style="gap:10px">${barreL("#histoire-daara","Depuis 1999 à Pikine","L'histoire du Dahira","","dahira")}</div></div>
+/* Page Dahira refaite le 29/12 (audit validé par Ousmane) : 6 blocs, pointage d'arrivée en tête, titres en wolof simple */
+const dhT=(t,l)=>`<div class="dh2-t"><h2>${t}</h2>${l?`<a href="${l}">Lépp</a>`:""}</div>`;
+const dhL=(h,ic,t,s)=>`<a class="dh2-l" href="${h}"><span class="dh2-i">${ico(ic,20)}</span><span class="mid"><b>${t}</b>${s?`<small>${s}</small>`:""}</span>${chev()}</a>`;
+const dhB=(f,ic,t,s)=>`<button type="button" class="dh2-l" onclick="${f}"><span class="dh2-i">${ico(ic,20)}</span><span class="mid"><b>${t}</b>${s?`<small>${s}</small>`:""}</span>${chev()}</button>`;
+const dhTu=(h,ic,t,s,c="")=>`<a class="dh2-tu" href="${h}"><span class="dh2-i">${ico(ic,20)}</span><b>${t}</b><small class="${c}">${s}</small></a>`;
+function blocMoiDahira(){if(!COMPTE)return `<div class="dh2-l2">${barreL("#rejoindre","Bokk ci Dahira bi","Rejoindre le Dahira","","userplus")}${barreL("#compte","Membre bu am kart","Se connecter","","compte")}</div>`;
+ const c=moisListe()[0],ok=AD[c.c];setTimeout(compteAnnonces,0);
+ return `<div class="dh2-g4">${dhTu("#adiya","monnaie","Adiya",ok?"✓ "+c.t.split(" ")[0]:"À envoyer",ok?"ok":"att")}${COMPTE.c?dhTu("#ma-carte","carte","Sama kart","QR"):""}${dhTu("#ma-presence","check","Teewaay","Mes dahiras")}${dhTu("#annonces","cloche","Yégle yi",ANN_N?ANN_N+" bu bees":"Bureau bi",ANN_N?"or":"")}</div><a class="dh2-plus" href="#compte">Cotisations · sondages · documents ${ico("droite",14)}</a>`;}
+function blocXew(){const L=grandsRdv().slice(0,3);if(!L.length)return "";
+ return `<div class="dh2-x">${L.map(x=>{const ph=/phare/i.test(x.eb),t=ph?x.t:x.eb;return `<${x.h?`a href="${x.h}"`:"div"} class="dh2-xr"><b class="dh2-j">${x.j?"J-"+x.j:"Tey"}</b><span class="mid"><b>${esc(t)}</b><small>${esc(x.s)}</small></span></${x.h?"a":"div"}>`;}).join("")}</div>`;}
+function blocNataal(){const L=[...ALBUMS].sort((x,y)=>y.d.localeCompare(x.d));
+ return `${dernierResume()}${L.length?`<div class="alb-bd">${L.slice(0,8).map(A=>albOv(A)).join("")}</div>`:""}`;}
+function dhBureau(){feuille(`<span class="eyebrow">Dahira bi</span><h3 style="margin:4px 0 14px">Bureau bi</h3>
+ <div class="dh2-resp"><img src="assets/dahira/photos/ibrahima_diagne.jpg" alt="Dieuwrine Ibrahima Diagne"><span><small>Responsable moral</small><b>Dieuwrine Ibrahima Diagne</b></span></div>
+ <span class="eyebrow" style="display:block;margin:16px 0 6px">${COMMISSIONS.length} commissions</span>
+ <div class="fine">${COMMISSIONS.map((c,i)=>`<div class="ligne"><span class="pic">${ico(ICO_COM[i],18)}</span><span class="mid"><b>${esc(c)}</b></span></div>`).join("")}</div>`);}
+function dhJokkoo(){feuille(`<span class="eyebrow">Dahira bi</span><h3 style="margin:4px 0 14px">Jokkoo ak bureau bi</h3>
+ <div class="stack" style="gap:10px"><a class="btn btn-or" href="tel:+221788245197">${ico("tel",16)} 78 824 51 97</a><a class="btn btn-ligne" href="tel:+221771477998">${ico("tel",16)} 77 147 79 98</a><a class="btn btn-ligne" href="mailto:Dahirajalibatoulmarahib@gmail.com">Dahirajalibatoulmarahib@gmail.com</a></div>`);}
+PAGES.dahira=()=>`<div class="mono dh2"><div class="wrap">
+ <header class="dh2-h"><h1>Dahira Jalibatoul Marahib</h1><span>Touba Pikine · 1999</span></header>
+ <section class="dh2-s">${dhT("Dahira bu ci topp","")}<div class="dh2-c">${blocRdv()}<div id="ptDah">${ptFerme(true)}</div><a class="dh2-pg" href="#calendrier">${ico("agenda",16)} Programme bi</a></div></section>
+ <section class="dh2-s">${dhT("Sama wàll","")}${blocMoiDahira()}</section>
+ <section class="dh2-s">${dhT("Liggéey yi","")}<div class="dh2-li">${dhL("#kourels","kurel","Kourels","Kurel 1 · Kurel 2 · direct · répétition")}${dhL("#coran-semaine","coran","Kamil ayu-bés bi","Benn juz ku nekk")}</div></section>
+ <section class="dh2-s">${dhT("Xew-xew yi","#grands-jours")}${blocXew()}</section>
+ <section class="dh2-s">${dhT("Nataal ak wideo","#albums")}${blocNataal()}</section>
+ <section class="dh2-s">${dhT("Dahira bi","")}<div class="dh2-li">${dhB("dhBureau()","dahira","Bureau bi","Dieuwrine Ibrahima Diagne · "+COMMISSIONS.length+" commissions")}${dhL("#histoire-daara","horloge","Taarix","Depuis 1999 · 200+ membres")}${dhB("dhJokkoo()","tel","Jokkoo ak bureau bi","78 824 51 97 · 77 147 79 98")}</div></section>
  </div></div>${pied()}`;
+document.head.insertAdjacentHTML("beforeend",`<style id="dh2-css">.dh2-h{padding:20px 0 2px}.dh2-h h1{margin:0;font-size:1.35rem;font-weight:600;line-height:1.25}.dh2-h span{font-size:.68rem;letter-spacing:.18em;color:var(--or);text-transform:uppercase}
+.dh2-s{margin-top:24px}.dh2-s:last-child{margin-bottom:10px}.dh2-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.dh2-t h2{margin:0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);font-weight:500}.dh2-t a{font-size:.8rem;color:var(--or);text-decoration:none}
+.dh2-c{background:var(--carte);border:1px solid var(--ligne);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}.dh2-c .rdv{max-width:none;background:none;border:0;padding:4px 2px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dh2-pg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.82rem;color:var(--or);text-decoration:none;padding:8px;border:1px solid var(--ligne);border-radius:12px}
+.dh2-g4{display:flex;gap:8px}.dh2-tu{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;background:var(--carte);border:1px solid var(--ligne);color:var(--perle);text-decoration:none;text-align:center}.dh2-tu .dh2-i{color:var(--or);display:flex}.dh2-tu b{font-size:.78rem;font-weight:500}.dh2-tu small{font-size:.66rem;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dh2-tu small.att{color:#E8A48B}.dh2-tu small.ok{color:#9FD3B5}.dh2-tu small.or{color:var(--or)}
+.dh2-plus{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:8px;font-size:.76rem;color:var(--doux);text-decoration:none}.dh2-l2{display:flex;flex-direction:column;gap:10px}
+.dh2-li{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;overflow:hidden}.dh2-l{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;color:var(--perle);text-decoration:none;background:none;border:0;border-bottom:1px solid var(--ligne);font:inherit;text-align:left;cursor:pointer}.dh2-l:last-child{border-bottom:0}.dh2-l .dh2-i{color:var(--or);display:flex}.dh2-l .mid{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}.dh2-l .mid b{font-size:.92rem;font-weight:500}.dh2-l small{font-size:.76rem;color:var(--doux)}
+.dh2-x{display:flex;flex-direction:column;gap:8px}.dh2-xr{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--ligne);border-radius:16px;color:var(--perle);text-decoration:none}.dh2-j{width:50px;flex:none;text-align:center;color:var(--or);font-weight:600}.dh2-xr .mid{display:flex;flex-direction:column;gap:1px;min-width:0}.dh2-xr .mid b{font-size:.9rem;font-weight:500}.dh2-xr small{font-size:.75rem;color:var(--doux)}
+.dh2 .alb-bd{margin-top:10px}.dh2 .alb-bd .alb-ov{width:34%;aspect-ratio:1/1;border-radius:14px}.dh2 .alb-ov .tx i,.dh2 .alb-ov .tx small{display:none}.dh2 .alb-ov .tx b{font-size:.78rem}
+a.pt-c{text-decoration:none}.pt-f{border-style:dashed;background:none}.pt-f .mid small{color:var(--doux)}.pt-qr{display:block;margin:8px auto 0;background:none;border:0;color:var(--doux);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}
+.dh2-resp{display:flex;align-items:center;gap:12px}.dh2-resp img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%}.dh2-resp span{display:flex;flex-direction:column}.dh2-resp small{color:var(--doux);font-size:.76rem}</style>`);
 /* Albums photos du Dahira : un album par événement. Photos sur Cloudflare R2 (worker) :
    albums/<id>/f/<n>.jpg = photo d'origine, albums/<id>/t/<n>.webp = miniature ; anciennes photos du canal Telegram (2022-2026) : albums/telegram/f/<n>.webp et t/<n>.webp.
    Album : {id, t:titre, s:sous-titre, d:"AAAA-MM-JJ" (JJ=00 si jour inconnu), l:lieu, th:thème (ALB_TH), cov:n° de couverture, src/fx:dossier et format des grandes photos, g:[noms des parties], p:[[n°, n° de partie, genre "h"|"f"|""]]} */
@@ -8156,7 +8179,7 @@ function vuePres(){if(!PRS.ok){if(!PRS.en)chargePres();return `<p class="muted c
   ${cur.id===auj?`<button class="bu-add" type="button" onclick="scannerQR()">${ico("carte",18)} Scanner les cartes</button>`:""}
   <div class="row" style="gap:8px">${cur.ouvert?`<button class="btn btn-or btn-p" type="button" style="flex:1" onclick="voirQR('${cur.id}')">${ico("grille",16)} QR d'entrée</button><button class="btn btn-ligne btn-p" type="button" onclick="ouvreSeance('${cur.id}',false)">Fermer</button>`:`<button class="btn btn-ligne btn-p" type="button" style="flex:1" onclick="ouvreSeance('${cur.id}',true)">Rouvrir le QR</button>`}</div>
   <div class="champ"><input type="search" placeholder="Rechercher" value="${esc(PRS.q)}" oninput="PRS.q=this.value;clearTimeout(window._pq);window._pq=setTimeout(()=>{dessineBureau();const e=document.querySelector('#bCorps input[type=search]');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}},250)"></div>
-  <div class="bu-drl" style="border:0;padding:0">${L.map(m=>{const z=P.find(y=>y.id===m.carte);return `<label class="bu-drc">${avatar(m)}<span class="mid">${esc(m.nom)}${z&&z.mode==="qr"?` <small class="bu-ok">QR</small>`:z&&z.mode==="bouton"?` <small class="bu-ok">Pointage</small>`:""}</span><input type="checkbox"${z?" checked":""} onchange="cocherPres('${cur.id}','${m.carte}',this)"><i class="bu-sw" aria-hidden="true"></i></label>`;}).join("")}</div></div>`
+  <div class="bu-drl" style="border:0;padding:0">${L.map(m=>{const z=P.find(y=>y.id===m.carte);return `<label class="bu-drc">${avatar(m)}<span class="mid">${esc(m.nom)}${z&&z.mode==="qr"?` <small class="bu-ok">QR${ptH(z.le)}</small>`:z&&z.mode==="bouton"?` <small class="bu-ok">Pointage${ptH(z.le)}</small>`:""}</span><input type="checkbox"${z?" checked":""} onchange="cocherPres('${cur.id}','${m.carte}',this)"><i class="bu-sw" aria-hidden="true"></i></label>`;}).join("")}</div></div>`
  :`<p class="muted centre">Aucun dahira enregistré.</p>`}
  ${blocAppeler(3)}
  ${PRS.s.length?`<div class="card stack" style="gap:8px"><span class="eyebrow">Présence par membre · ${PRS.s.filter(x=>x.date<auj||(x.date===auj&&!x.ouvert)).length} dahiras</span>${M.slice().sort((a,b)=>(T[b.carte].n-T[a.carte].n)||String(a.nom).localeCompare(String(b.nom),"fr")).map(m=>`<button type="button" class="bu-bar bu-bar-b" onclick="presMembre('${esc(m.carte)}')" aria-label="Présences de ${esc(m.nom)}"><span class="bu-bl">${esc(m.nom)}</span><span class="bu-bv"><i style="width:${T[m.carte].tot?Math.round(T[m.carte].n/T[m.carte].tot*100):0}%"></i></span><b>${T[m.carte].n}/${T[m.carte].tot}</b></button>`).join("")}<small class="muted">Touche un membre pour voir ses dahiras, présent ou absent.</small></div>`:""}
@@ -8169,11 +8192,16 @@ document.head.insertAdjacentHTML("beforeend",`<style id="pres-css">.bu-bar-b{wid
 /* Pointage (25/12, demande d'Ousmane) : quand le bureau a ouvert le dahira du jour, chaque membre connecté touche « Je suis présent ».
    La présence va dans seances/{jour}/presents/{carte} (mode « bouton »), comme le QR ; le bureau la voit dans ses statistiques. */
 async function ptEtat(){if(!COMPTE||!COMPTE.c)return null;try{await tokFb();const d=isoJ(),x=await fsGet(`/seances/${d}`).catch(()=>null);if(!x||!x.ouvert)return null;
-  const moi=await fsGet(`/seances/${d}/presents/${encodeURIComponent(COMPTE.c)}`).catch(()=>null);return {d,t:x.titre||"Dahira",deja:!!moi};}catch(e){return null;}}
+  const moi=await fsGet(`/seances/${d}/presents/${encodeURIComponent(COMPTE.c)}`).catch(()=>null);return {d,t:x.titre||"Dahira",deja:!!moi,le:moi&&moi.le||""};}catch(e){return null;}}
 async function ptRemplir(id){const z=$("#"+id);if(!z)return;const e=await ptEtat();const y=$("#"+id);if(!y)return;
- if(!e){y.innerHTML="";return;}
- y.innerHTML=e.deja?`<div class="pt-c pt-ok"><span class="pic pres-ok">${ico("check",22)}</span><span class="mid"><b>Présent · ${fmtJ(e.d)}</b><small>${esc(e.t)} · Barakallahou fikoum</small></span></div>`
-  :`<button type="button" class="pt-c pt-b" onclick="pointer('${e.d}',this)"><span class="pic">${ico("check",22)}</span><span class="mid"><b>Je suis présent</b><small>${esc(e.t)} · ${fmtJ(e.d)}</small></span></button>`;}
+ if(!e){y.innerHTML=id==="ptDah"?ptFerme():"";return;}
+ const hm=e.le?new Date(e.le).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Dakar"}).replace(":"," h "):"";
+ y.innerHTML=e.deja?`<div class="pt-c pt-ok"><span class="pic pres-ok">${ico("check",22)}</span><span class="mid"><b>Teew nga${hm?" · arrivé à "+hm:""}</b><small>${esc(e.t)} · ${fmtJ(e.d)} · Barakallahou fikoum</small></span></div>`
+  :`<button type="button" class="pt-c pt-b" onclick="pointer('${e.d}',this)"><span class="pic">${ico("horloge",22)}</span><span class="mid"><b>Pointage d'arrivée</b><small>Maa ngi fi · ${esc(e.t)} · ${fmtJ(e.d)}</small></span></button>${id==="ptDah"?`<button type="button" class="pt-qr" onclick="scannerQR()">ou scanner le QR de l'entrée</button>`:""}`;}
+const ptH=le=>le?" · "+new Date(le).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Dakar"}):"";
+/* Page Dahira : pointage visible même fermé (sinon personne ne sait qu'il existe) */
+function ptFerme(att){if(!COMPTE)return `<a class="pt-c pt-f" href="#compte"><span class="pic">${ico("horloge",22)}</span><span class="mid"><b>Pointage d'arrivée</b><small>Connecte-toi pour pointer ta présence</small></span></a>`;
+ return `<div class="pt-c pt-f"><span class="pic">${ico("horloge",22)}</span><span class="mid"><b>Pointage d'arrivée</b><small>${att?"…":"Ubbeegul ba léegi · bés dahira bi lay ubbeeku"}</small></span></div>`;}
 async function pointer(d,b){if(!COMPTE){location.hash="compte";return;}if(b)b.disabled=true;
  try{await tokFb();await fsReq("PATCH",`/seances/${d}/presents/${encodeURIComponent(COMPTE.c)}?currentDocument.exists=false`,fsEnc({carte:COMPTE.c,nom:COMPTE.n||"",le:new Date().toISOString(),mode:"bouton",par:COMPTE.uid}));
   try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}toast("Présence enregistrée");}
