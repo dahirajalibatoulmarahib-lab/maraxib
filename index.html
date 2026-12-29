@@ -6745,7 +6745,7 @@ const vitTxt=v=>"x"+v.toFixed(2).replace(".",",");
 const keyTxt=k=>"Key "+(k>=0?"+":"")+k;
 const tpsF=t=>isFinite(t)&&t>=0?tps(t)+"."+Math.floor((t%1)*10):"—";
 function lecteurRep(o,src,i){const nom=String(o.t||"son").replace(/[^\w\- ]+/g," ").trim()||"son";
- return `<div class="rp rp2${RPR.mini?" reduit":""}" id="rp"><audio id="rpA" data-ks="${o.son||""}" src="${sonSrc(o.son)}" preload="metadata"></audio>
+ return `<div class="rp rp2${RPR.mini?" reduit":""}" id="rp"><audio id="rpA" data-ks="${o.son||""}" data-t="${esc(o.t||"")}" src="${sonSrc(o.son)}" preload="metadata"></audio>
  <button type="button" class="rp2-poig" id="rpPoig" aria-label="Glisser vers le bas pour réduire le lecteur, vers le haut pour l'agrandir"><i></i></button>
  <div class="rp2-outils">
   <label class="rp2-o" aria-label="Ouvrir un son du téléphone">${rpi("dossier")}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.amr" hidden onchange="moiFichier(this,'son')"></label>
@@ -6815,6 +6815,12 @@ function poigRep(){const P=$("#rpPoig");if(!P)return;let y0=null,dy=0;
  P.addEventListener("pointermove",e=>{if(y0!==null)dy=e.clientY-y0;});
  const fin=()=>{if(y0===null)return;P.classList.remove("tire");y0=null;if(dy>25)miniRep(true);else if(dy<-25)miniRep(false);else miniRep();};
  P.addEventListener("pointerup",fin);P.addEventListener("pointercancel",()=>{P.classList.remove("tire");y0=null;});}
+/* Écran verrouillé / notification : titre du son et boutons (lecture, pause, ±5 s, passage précédent / suivant). */
+function msRep(A){try{if(!("mediaSession" in navigator))return;const ms=navigator.mediaSession;
+ ms.metadata=new MediaMetadata({title:A.dataset.t||"Répétition",artist:"Répétition · MaraXib",album:"Dahira Jalibatoul Marahib",artwork:[{src:"apple-touch-icon.png",sizes:"180x180",type:"image/png"}]});
+ ms.playbackState="playing";
+ const H={play:()=>{if(A.paused)jouerRep();},pause:()=>A.pause(),stop:()=>stopRep(),seekbackward:()=>sautRep(-5),seekforward:()=>sautRep(5),previoustrack:()=>RP.b!==null?decaleRep(-1):sautRep(-5),nexttrack:()=>RP.b!==null?decaleRep(1):sautRep(5)};
+ for(const [k,f] of Object.entries(H))try{ms.setActionHandler(k,f);}catch(e){}}catch(e){}}
 function hauteurRep(){const R=$("#rp");if(R)document.documentElement.style.setProperty("--rp-h",(R.offsetHeight+24)+"px");}
 function suiteRep(){RPR.suite=!RPR.suite;if(RPR.suite)RPR.rep1=false;rpSave();majCotes();toast(RPR.suite?"Lecture à la suite : le son suivant démarre tout seul":"Lecture à la suite arrêtée");}
 function rep1Rep(){RPR.rep1=!RPR.rep1;if(RPR.rep1)RPR.suite=false;rpSave();majCotes();toast(RPR.rep1?"Le son recommence à la fin":"Répétition du son arrêtée");}
@@ -6826,16 +6832,29 @@ function initRep(){const A=$("#rpA");if(!A)return;const S=$("#rpS");
   $("#rpF").style.width=(d?t/d*100:0)+"%";const Z=$("#rpZ");
   if((RP.a!==null||RP.b!==null)&&d){const a=debRep(),b=RP.b!==null?RP.b:Math.max(t,a);Z.style.left=(a/d*100)+"%";Z.style.width=(Math.max(0,b-a)/d*100)+"%";Z.style.display="block";Z.classList.toggle("off",!RP.on);}else Z.style.display="none";
   const MA=$("#rpMA"),MB=$("#rpMB");if(MA){MA.hidden=RP.a===null||!d;if(d&&RP.a!==null)MA.style.left=(RP.a/d*100)+"%";}if(MB){MB.hidden=RP.b===null||!d;if(d&&RP.b!==null)MB.style.left=(RP.b/d*100)+"%";}};
- const boucle=()=>{if(!$("#rpA"))return;if(RP.on&&RP.b!==null&&!A.paused&&A.currentTime>=RP.b){A.currentTime=debRep();RP.n++;txtRep();}maj();if(!A.paused)requestAnimationFrame(boucle);};
+ /* Boucle A-B : l'image (requestAnimationFrame) s'arrête quand l'écran s'éteint ou qu'on sort de l'appli.
+    La fin B est donc aussi surveillée par un minuteur réglé sur le temps qui reste (un son qui joue n'est pas ralenti en arrière-plan)
+    et à chaque « timeupdate » : la boucle tient toute la journée, écran éteint. */
+ const finB=()=>{if(!document.contains(A)||A.paused||!RP.on||RP.b===null)return false;if(A.currentTime>=RP.b-.02&&!RP.saut){RP.saut=1;try{A.currentTime=debRep();RP.n++;txtRep();}finally{RP.saut=0;}return true;}return false;};
+ const planB=()=>{clearTimeout(RP.tB);if(!document.contains(A)||A.paused)return;finB();let ms=1000;
+  if(RP.on&&RP.b!==null){const r=(RP.b-A.currentTime)/(A.playbackRate||1);if(r>0)ms=Math.max(15,Math.min(1000,r*1000-8));else ms=15;}
+  RP.tB=setTimeout(planB,ms);};
+ RP.planB=planB;
+ const boucle=()=>{if(!$("#rpA"))return;finB();maj();if(!A.paused&&!document.hidden)requestAnimationFrame(boucle);};
  RP.maj=maj;glisseRep(A,maj);
  const cleS=A.getAttribute("src"),lit=()=>{try{return JSON.parse(localStorage.getItem("djm-pos-son")||"{}");}catch(e){return {};}};let dS=0;
  const garde=(f)=>{const n=Date.now();if(!f&&n-dS<3000)return;dS=n;const o=lit(),d=A.duration||0,t=A.currentTime||0;if(d&&t>d-3)delete o[cleS];else if(t>2)o[cleS]=Math.floor(t);try{localStorage.setItem("djm-pos-son",JSON.stringify(o));}catch(e){}};
  let auto=false;try{auto=sessionStorage.getItem("rp-auto")==="1";sessionStorage.removeItem("rp-auto");}catch(e){}
  A.addEventListener("loadedmetadata",()=>{const t=auto?0:(lit()[cleS]||0);if(t>2&&(!A.duration||t<A.duration-3)){try{A.currentTime=t;}catch(e){}toast("Reprise à "+tps(t));}appliqueRep();maj();},{once:true});
- A.addEventListener("loadedmetadata",maj);A.addEventListener("timeupdate",()=>{maj();garde();});A.addEventListener("pause",()=>garde(true));A.addEventListener("seeked",()=>{maj();garde(true);});
+ A.addEventListener("loadedmetadata",maj);A.addEventListener("timeupdate",()=>{finB();if(!document.hidden)maj();garde();});["seeked","ratechange"].forEach(ev=>A.addEventListener(ev,planB));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.contains(A)&&!A.paused)requestAnimationFrame(boucle);});A.addEventListener("pause",()=>garde(true));A.addEventListener("seeked",()=>{maj();garde(true);});
  const quitte=()=>garde(true);addEventListener("pagehide",quitte);document.addEventListener("visibilitychange",()=>{if(document.hidden)garde(true);});addEventListener("hashchange",quitte,{once:true});
- A.addEventListener("play",()=>{$("#rpP").innerHTML=ico("pause",28);$("#rpP").setAttribute("aria-label","Pause");requestAnimationFrame(boucle);});
- A.addEventListener("pause",()=>{const P=$("#rpP");if(P){P.innerHTML=ico("play",28);P.setAttribute("aria-label","Lecture");}});
+ A.addEventListener("play",()=>{$("#rpP").innerHTML=ico("pause",28);$("#rpP").setAttribute("aria-label","Pause");requestAnimationFrame(boucle);planB();msRep(A);});
+ A.addEventListener("pause",()=>{clearTimeout(RP.tB);const P=$("#rpP");if(P){P.innerHTML=ico("play",28);P.setAttribute("aria-label","Lecture");}try{if("mediaSession" in navigator)navigator.mediaSession.playbackState="paused";}catch(e){}});
+ /* Son des kurels : le lien d'accès dure environ une heure. Si le téléphone redemande le son après (longue écoute en boucle), on reprend le lien et la lecture au même endroit. */
+ A.addEventListener("error",()=>{const ks=A.dataset.ks,t=A.currentTime||0,j=!A.paused||RP.on;if(!/\/kurel-son\//.test(ks||"")||A._rel>3||!COMPTE)return;A._rel=(A._rel||0)+1;
+  tokFb().then(()=>{A.src=sonSrc(ks);A.addEventListener("loadedmetadata",()=>{try{A.currentTime=t;}catch(e){}if(j)A.play().catch(()=>{});},{once:true});A.load();}).catch(()=>{});});
+ A.addEventListener("playing",()=>{A._rel=0;});
  A.addEventListener("ended",()=>{if(RP.on&&RP.b!==null){A.currentTime=debRep();RP.n++;txtRep();A.play();}else if(RPR.rep1){A.currentTime=0;A.play();}else if(RPR.suite)suivRep(true);});
  S.addEventListener("input",()=>{RP.glisse=true;const d=A.duration||0;if(d)A.currentTime=S.value/1000*d;});
  S.addEventListener("change",()=>{RP.glisse=false;});
@@ -6882,7 +6901,7 @@ function txtRep(){const BA=$("#rpBA"),BB=$("#rpBB"),AB=$("#rpAB"),I=$("#rpInfo")
  BA.textContent=RP.a!==null?"A  "+tpsF(RP.a):"A";BB.textContent=RP.b!==null?"B  "+tpsF(RP.b):"B";BA.classList.toggle("on",RP.a!==null);BB.classList.toggle("on",RP.b!==null);
  AB.classList.toggle("on",RP.on&&RP.b!==null);AB.setAttribute("aria-pressed",RP.on&&RP.b!==null);
  if(I){if(!I.dataset.t)I.dataset.t=I.textContent;I.textContent=RP.on&&RP.b!==null?`↻ ${tps(debRep())} → ${tps(RP.b)}${RP.n?" · "+RP.n+" fois":""}`:RP.a!==null&&RP.b===null?`A à ${tps(RP.a)} · touchez B à la fin du passage`:I.dataset.t;I.classList.toggle("or",RP.a!==null||RP.b!==null);}
- if(RP.maj)RP.maj();}
+ if(RP.maj)RP.maj();if(RP.planB)RP.planB();}
 /* Liste de lecture : les sons de la même liste (xassidas de l'application ou programme du kurel) */
 function listeDeRep(src){if(src==="x")return libXas().map((p,k)=>({...avecSon(p),k}));if(src==="moi")return [];return progK(src).L.map(z=>({...z,k:z.i2}));}
 function allerRep(k,auto){if(auto){try{sessionStorage.setItem("rp-auto","1");}catch(e){}}location.hash="#rep-"+RP.src+"-"+k;}
@@ -9771,7 +9790,7 @@ P.addEventListener("error",()=>{if(/^https?:/.test(P.currentSrc||P.src))toast(TE
 P.addEventListener("timeupdate",()=>{const now=Date.now();if(now-dernierSave>5000){dernierSave=now;savePos();}majPod();});
 ["play","pause","loadedmetadata"].forEach(ev=>P.addEventListener(ev,()=>{if(ev==="pause")savePos();majPod();}));
 P.addEventListener("ended",()=>{const o=posLues();if(o[cur.k]){o[cur.k][cur.i]=0;try{localStorage.setItem("djm-ecoute",JSON.stringify(o));}catch(e){}}suivantAuto();majPod();});
-try{if("mediaSession" in navigator){const ms=navigator.mediaSession;ms.setActionHandler("play",()=>jouerPod());ms.setActionHandler("pause",()=>P.pause());ms.setActionHandler("seekbackward",()=>sautPod(-15));ms.setActionHandler("seekforward",()=>sautPod(15));ms.setActionHandler("previoustrack",()=>partiePod(-1));ms.setActionHandler("nexttrack",()=>partiePod(1));}}catch(e){}
+const msPod=()=>{try{if("mediaSession" in navigator){const ms=navigator.mediaSession;ms.setActionHandler("play",()=>jouerPod());ms.setActionHandler("pause",()=>P.pause());ms.setActionHandler("seekbackward",()=>sautPod(-15));ms.setActionHandler("seekforward",()=>sautPod(15));ms.setActionHandler("previoustrack",()=>partiePod(-1));ms.setActionHandler("nexttrack",()=>partiePod(1));try{ms.setActionHandler("stop",null);}catch(e){}}}catch(e){}};msPod();P.addEventListener("play",msPod);
 function ensHTML(k,L,i){const n=L.pistes.slice(i+1,i+4);return n.length?`<span>Ensuite</span>${n.map((q,j)=>`<button type="button" onclick="basculePod('${k}',${i+1+j})"><span>${esc(q.t)}</span><span>${hms(q.d)}</span></button>`).join("")}`:"";}
 function lecteurCarte(k,L,p,i,N,pos,PX,disque,fd){const st=LST_T[LECT.style]?LECT.style:"cercle",p0=p.d?Math.min(1,(pos[i]||0)/p.d).toFixed(4):0,mn=minFin?Math.max(1,Math.round((minFin-Date.now())/6e4)):"";
  const B={r15:`<button class="cx-i p15" type="button" aria-label="Reculer de 15 secondes" onclick="sautPod(-15)">${ico("r15",28)}</button>`,a15:`<button class="cx-i p15" type="button" aria-label="Avancer de 15 secondes" onclick="sautPod(15)">${ico("a15",28)}</button>`,
