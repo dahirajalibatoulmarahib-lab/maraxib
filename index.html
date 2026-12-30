@@ -3007,6 +3007,16 @@ body.pe-cache.pdf-plein .dr-fl{opacity:0;pointer-events:none;transform:translate
 .wx-fr .ic-b{flex:none;margin-top:-2px}
 .sf-fr b{display:block;line-height:1.45}.sf-fr .wo-l{margin-top:4px}
 .sv-in{margin-top:12px!important}.sv-in .frise p{text-align:left}
+/* Tarikh > Taarixu Yonent bi ﷺ : beuyits dans la carte « Les grandes dates » */
+.ty-l{display:flex;flex-direction:column;gap:14px}
+.ty-v{padding:0 0 14px;border-bottom:1px solid rgba(199,172,115,.22)}
+.ty-v:last-child{border-bottom:0;padding-bottom:2px}
+.ty-v:not(.ok){min-height:90px}
+.ty-ar{display:flex;flex-direction:column;align-items:center;gap:0;font-family:"AAL Maghribi","Scheherazade New","KFGQPC Warsh","Amiri Quran",serif;font-size:clamp(1.45rem,6vw,1.85rem);line-height:2;color:#fff;text-align:center}
+.sv-c p.ty-tr{margin:4px 0 0;font-size:.86rem;font-weight:600;line-height:1.45;color:#94BCB6;text-align:center}
+.sv-c p.ty-fr{margin:6px 0 0;font-size:.92rem;line-height:1.55;color:#E6EAE9;text-align:left}
+.ty-src{display:inline-block;margin-top:6px;font:500 .72rem/1.3 var(--f-ui);color:var(--or);text-decoration:none}
+.ty-src::after{content:" ›"}
 </style>
 
 <style id="design-2027">
@@ -6549,6 +6559,29 @@ PAGES.tarikh=()=>`${entete("t-mos","Médiathèque","Tarikh","","","#medias")}
   <div class="fine">${ligneP("minaret","Xam Yoonu Murid","Histoire du mouridisme",'href="#mouridisme"')}${ligneP("etoile","Cheikh Ahmadou Bamba","Sa vie, son enseignement",'href="#mouridisme-serigne-touba"')}${ligneP("compte","Mame Cheikh Ibrahima Fall","Sa vie",'href="#mouridisme-cheikh-ibra"')}${ligneP("bulle","Wax Mame Cheikh","Ses paroles en wolof",'href="#wax-cif"')}${ligneP("chemin","Les khalifes de Serigne Touba","Les 8 khalifes",'href="#mouridisme-khalifes"')}${ligneP("dahira","Taarix Dahira bi","Jalibatoul Marahib depuis 1999",'href="#histoire-daara"')}</div>
   <div class="card stack" style="gap:6px"><span class="eyebrow">Bientôt</span><b>Histoire de l'islam, du Prophète (PSL) et de ses khalifes</b><small class="muted">Tirée des écrits de Serigne Touba : la naissance du Prophète, sa description, ses batailles.</small></div>
  </div>${pied()}`;
+/* Tarikh > Taarixu Yonent bi ﷺ (30/12, demande d'Ousmane) : PAGE D'ESSAI CACHÉE (#essai-yonent-bi), pas encore reliée au Tarikh.
+   Chaque partie ne reprend que des beuyits des xassidas de Serigne Touba : arabe, transcription et traduction lus tels quels
+   dans assets/xassidas/N.json (rien n'est retapé). v:[[n° du fichier, n° du beuyit],...]. Les dates de la frise viennent de la Sîra connue. */
+const TY=[
+ {h:"Bés yu mag yi",frise:[["570","Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko."],["570 · 12 Rabīʿ al-Awwal","Juddu Yonent bi ﷺ ci Makka."],["Laata gàddaay ga","Isrāʾ ak Miʿrāj : Yonent bi ﷺ yéeg na asamaan."],["622 · an 1 H","Gàddaay ga : Yonent bi ﷺ gàddaay na Madiina."],["624 · an 2 H","Xareb Badr."],["Ginnaaw Yonent bi ﷺ","Ñeenti xalifa yi : Abū Bakr, ʿUmar, ʿUthmān, ʿAlī."]]},
+ {h:"Laata Aadama",v:[[63,9],[117,30],[63,26]]},
+ {h:"Atum Ñey yi",v:[[64,43],[64,44],[64,45]]},
+ {h:"Juddu Yonent bi ﷺ",v:[[63,33],[63,36],[63,40],[63,41],[63,42]]},
+ {h:"Melokaanu Yonent bi ﷺ",v:[[64,12],[64,15],[64,16],[64,19]]},
+ {h:"Kéemaan yi",v:[[64,36],[64,37],[64,39],[116,44]]},
+ {h:"Wahy bi",v:[[13,7],[66,19],[66,24]]},
+ {h:"Isrāʾ ak Miʿrāj",v:[[66,8],[66,9],[116,19],[66,15],[66,16]]},
+ {h:"Gàddaay ga",v:[[95,7],[64,46],[64,47],[64,48],[64,49]]},
+ {h:"Xareb Badr",v:[[65,12],[65,14],[65,21],[65,22],[65,23],[117,5]]},
+ {h:"Ñeenti xalifa yi",v:[[115,20],[115,21],[115,22],[115,23],[65,29]]}];
+function tyCartes(){return TY.map(c=>c.frise?{h:c.h,b:[],extra:`<ol class="frise">${c.frise.map(([d,t])=>`<li><b>${esc(d)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`}
+ :{h:c.h,b:[],extra:`<div class="ty-l">${c.v.map(([n,i])=>`<div class="ty-v" data-n="${n}" data-i="${i}"></div>`).join("")}</div>`});}
+async function tyCharge(){for(const e of document.querySelectorAll(".ty-v:not(.ok)")){const n=+e.dataset.n,i=+e.dataset.i;
+ try{const d=await bayt(n),B=d.b[i-1],m=xDePart(n);if(!B)continue;e.classList.add("ok");
+  e.innerHTML=`<div class="ty-ar" lang="ar" dir="rtl">${B.a.map(h=>`<span>${esc(h)}</span>`).join("")}</div><p class="ty-tr">${esc(B.tr.join(" · "))}</p>${B.fr?`<p class="ty-fr">${esc(B.fr)}</p>`:""}${m?`<a class="ty-src" href="${lienX(m)}" onclick="cibleBayt=${i}">${esc(m.x.t)}${m.x.p.length>1?" · partie "+m.pi:""} · beuyit ${i}</a>`:""}`;}catch(err){}}}
+PAGES["essai-yonent-bi"]=()=>{setTimeout(tyCharge,30);return `<div class="mono">${entete("","Tarikh","Taarixu Yonent bi ﷺ","","","#tarikh")}
+ <div class="wrap">${fluxSV(tyCartes(),{k:"Taarixu Yonent bi ﷺ",s:"Ci xassiday Serigne Touba"})}
+ <p class="note muted" style="margin:16px 4px 0;font-size:.78rem">Beuyit yépp, ci xassiday Serigne Touba lañu leen jële, ni ñu nekke ci appli bi.</p></div></div>${pied()}`;};
 PAGES.podcast=()=>`${entete("t-mos","Médiathèque","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
  <div class="wrap stack" style="gap:12px">${(()=>{const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0),d=K.reduce((a,k)=>a+dureeTot(k),0);return `<a class="carte-ecoute" href="#podcast-abdourahmane"><img src="${POD_SAM.photo}" alt="${esc(POD_SAM.titre)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(POD_SAM.titre)}</b><small>${K.length} livres · ${n} parties · ${dureeTxt(d)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`;})()}${RAFAHI_ON?`<a class="carte-ecoute" href="#ecoute-raf_tout"><img src="assets/img/serigne_rafahi_carte.jpg" alt="Serigne Ahmadou Rafahi Mbacké"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Khutbas · en wolof</span><b>Serigne Ahmadou Rafahi Mbacké</b><small>${KH_RAF.length} khutbas · ${dureeTxt(KH_RAF.reduce((t,x)=>t+x[1],0))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`:""}${TG_AUT.map((n,a)=>{const S=tgSons(a);return `<a class="carte-ecoute" href="#ecoute-tga_${a}"><img src="${TG_PH[a]?TG_PH[a][0]:"assets/icons/icon-192.png"}" alt="${esc(n)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(n)}</b><small>${S.length} sons · ${dureeTxt(S.reduce((t,x)=>t+x[2],0))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`;}).join("")}
 ${WAXTAAN_ON?`<div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
