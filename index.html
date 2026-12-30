@@ -8087,7 +8087,7 @@ async function chargeBureau(){const z=$("#bZone");if(!z)return;BU.err="";
 const ICO_B={ann:"cloche",exp:"dl",ins:"lettre",mem:"compte",ad:"monnaie",pres:"agenda",cor:"coran",fin:"stock",grp:"kurel",com:"bulle",rep:"repetition",dr:"cadenas"};
 function ongletB(o){if(o!==BU.o)try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}BU.o=o;BU.nouv=null;BU.repOk=0;PRS.ok=0;CS.ok=0;FI.ok=0;CO.ok=0;CO.c="";dessineBureau();}
 function dessineBureau(){const z=$("#bZone");if(!z||!BU.ok)return;const r=COMPTE.r;
- const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["fin","Finance",dr("fin")],["grp","Cotisations",GRPS.some(g=>dr(g.d))],["com","Commissions",estBureau()],["ann","Annonces",dr("annonces")],["exp","Exports",["membres","adiya","adiyaV","presences","fin"].some(dr)],["rep","Répétition",dr("envoi")],["dr","Rôles",peut.droits(r)]].filter(x=>x[2]);
+ const ong=[["resume","Résumé",true],["ins","Inscriptions",peut.ins(r)],["mem","Membres",peut.mem(r)||peut.kurels(r)],["ad","Adiya",peut.ad(r)],["pres","Présences",dr("presences")],["cor","Coran",dr("coran")],["fin","Finance",dr("fin")],["grp","Cotisations",GRPS.some(g=>dr(g.d))],["com","Commissions",estBureau()],["ann","Annonces",dr("annonces")],["exp","Exports",COMPTE.r==="admin"||["membres","adiya","adiyaV","presences","fin"].some(dr)],["rep","Répétition",dr("envoi")],["dr","Rôles",peut.droits(r)]].filter(x=>x[2]);
  if(!ong.find(x=>x[0]===BU.o))BU.o="resume";
  const nIns=BU.ins.filter(i=>i.statut==="nouvelle").length;
  z.innerHTML=`<div class="bu-moi">${COMPTE.ph?`<img class="mc-ini mc-ph" src="${COMPTE.ph}" alt="">`:`<span class="mc-ini">${esc(initialesC())}</span>`}<span><b>${esc(COMPTE.n||"")}</b><small>${esc(ROLES[r]||"")}</small></span></div>
@@ -8616,7 +8616,25 @@ async function chargeDocsTous(){const z=$("#dcZ");if(!z)return;try{await tokFb()
 function journal(t,txt){if(!COMPTE)return;tokFb().then(()=>fsAdd("journal",{t,txt:String(txt||"").slice(0,200),par:COMPTE.uid,nom:COMPTE.n||"",le:new Date().toISOString()})).catch(()=>{});}
 /* Exports : chaque liste en Excel (fichier .csv) ou en PDF (page à imprimer) */
 const EXP=[["mem","Membres",()=>dr("membres")],["ad","Adiya du mois",()=>dr("adiya")||dr("adiyaV")],["pres","Présences",()=>dr("presences")],["cot","Cotisations",()=>dr("fin")],["caisse","Caisse",()=>dr("fin")]];
-function vueExp(){return `<div class="stack" style="gap:12px"><div class="card fi-l">${EXP.filter(x=>x[2]()).map(([k,t])=>`<div class="fi-m"><div class="fi-mt"><span class="fi-ic co-d">${ico("dl",16)}</span><span class="mid"><b>${t}</b>${k==="ad"?`<small>${moisTxt(BU.mois||moisListe()[0].c)}</small>`:""}</span>
+/* Sauvegarde complète de la base (administrateur) : un fichier JSON à garder en lieu sûr, qui permet de tout retrouver en cas de problème */
+const SV_TOP=["membres","registre","inscriptions","adiya","seances","coran","campagnes","caisse","taches","demandes","docs","annonces","sondages","evenements","journal","voix","titresSons","kamil","kdirect","duels","jeuScores"];
+const SV_SOUS={seances:["presents"],coran:["juz"],campagnes:["versements","parts"],docs:["f"],sondages:["votes"],evenements:["rsvp"],kamil:["juz","gens"],kdirect:["ici"]};
+const svDerniere=()=>{try{return localStorage.getItem("djm-sauvegarde")||"";}catch(e){return "";}};
+function blocSauvegarde(){if(!(COMPTE&&COMPTE.r==="admin"))return "";const d=svDerniere(),j=d?Math.floor((Date.now()-Date.parse(d))/864e5):-1;
+ return `<div class="card stack" style="gap:10px"><div class="row" style="gap:12px;align-items:center"><span class="fi-ic co-d">${ico("cadenas",16)}</span><span class="mid" style="flex:1;min-width:0"><b>Sauvegarde complète</b><small class="muted" style="display:block">${d?`Dernière sauvegarde ${j<1?"aujourd'hui":j===1?"hier":"il y a "+j+" jours"} sur ce téléphone`:"Aucune sauvegarde sur ce téléphone"}</small></span></div>
+ ${j<0||j>7?`<small style="color:var(--or)">Fais une sauvegarde chaque semaine.</small>`:""}<button class="btn btn-or" type="button" onclick="sauvegardeTout(this)">${ico("dl",16)} Sauvegarder toute la base</button><small class="muted">Le fichier contient les numéros et les comptes des membres : garde-le dans ton Drive privé, ne le partage pas.</small></div>`;}
+async function sauvegardeTout(b){if(!(COMPTE&&COMPTE.r==="admin"))return;const t0=b.innerHTML;b.disabled=true;const out={app:"MaraXib",le:new Date().toISOString(),par:COMPTE.uid,collections:{},erreurs:{}};let n=0;
+ const lis=async ch=>{try{const L=await fsList(ch);out.collections[ch]=L;n+=L.length;b.textContent=`Lecture… ${n} fiches`;return L;}catch(e){out.erreurs[ch]=String(e.message||e).slice(0,120);return [];}};
+ try{await tokFb();
+  for(const c of SV_TOP){const L=await lis(c);for(const sc of SV_SOUS[c]||[])for(const d of L)await lis(`${c}/${d.id}/${sc}`);}
+  for(const z of KURELS)await lis(`kurels/${z.k}/reps`);
+  for(const [c] of COMS)await lis(`com/${c}/fil`);
+  try{out.collections["config"]=[fsDec(await fsReq("GET","/config/roles"))];}catch(e){out.erreurs["config/roles"]=String(e.message||e).slice(0,120);}
+  const d=isoJ();await fichierExp(new Blob([JSON.stringify(out)],{type:"application/json"}),`sauvegarde-maraxib-${d}.json`);
+  try{localStorage.setItem("djm-sauvegarde",new Date().toISOString());}catch(e){}
+  toast(`Sauvegarde prête : ${n} fiches${Object.keys(out.erreurs).length?" ("+Object.keys(out.erreurs).length+" parties non lues)":""}`);journal("sauvegarde",n+" fiches");dessineBureau();}
+ catch(e){toast(msgFs(e.message));}b.disabled=false;b.innerHTML=t0;}
+function vueExp(){return `<div class="stack" style="gap:12px">${blocSauvegarde()}<div class="card fi-l">${EXP.filter(x=>x[2]()).map(([k,t])=>`<div class="fi-m"><div class="fi-mt"><span class="fi-ic co-d">${ico("dl",16)}</span><span class="mid"><b>${t}</b>${k==="ad"?`<small>${moisTxt(BU.mois||moisListe()[0].c)}</small>`:""}</span>
   <button class="btn btn-doux btn-p" type="button" onclick="exporter('${k}','csv',this)">Excel</button><button class="btn btn-ligne btn-p" type="button" onclick="exporter('${k}','pdf',this)">PDF</button></div></div>`).join("")}</div>
  <small class="muted centre">Excel : le fichier s'ouvre dans Excel ou Google Sheets.</small></div>`;}
 async function donneesExp(k){const ok=v=>v==null?"":String(v);
