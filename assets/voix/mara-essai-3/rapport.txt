@@ -1,0 +1,4 @@
+cle: presente
+voix-1-george: erreur 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 10000. You have 10 credits remaining, while 40 credits are required for this request.","status":"quota_exceeded","request_id":"fb40a666140f29c7777fce7b89dbcec3"}}
+voix-2-bill: erreur 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 10000. You have 10 credits remaining, while 40 credits are required for this request.","status":"quota_exceeded","request_id":"b981ca5073aead81b42256faf322d648"}}
+voix-3-eric: erreur 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 10000. You have 10 credits remaining, while 40 credits are required for this request.","status":"quota_exceeded","request_id":"e181e0a36a5d67243acdf8cde192a087"}}
