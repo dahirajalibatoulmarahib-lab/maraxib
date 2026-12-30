@@ -3496,11 +3496,15 @@ const mmss=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+":"+String(t%
 const aujUTC=()=>{const n=new Date();return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());};
 const JOURS_WO=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const dateFr=t=>{const d=new Date(t);return JOURS_WO[d.getUTCDay()]+" "+new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long",timeZone:"UTC"}).format(d);};
+/* Itinéraire (29/12) : le lien Maps du dahira s'il existe, sinon une recherche Google Maps sur le lieu annoncé */
+const mapsDe=x=>x.maps||(x.lieu?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.lieu+(x.repere?", "+x.repere:"")+", Sénégal"):"");
+const dhNom=x=>x.titre?x.titre:x.hote?"Dahira chez "+nomsHote(x.hote).join(" & "):"Dahira";
+const dhLieu=x=>[x.lieu,x.heure].filter(Boolean).join(" · ")||"Lieu annoncé dans la semaine";
 const aVenir=()=>DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).filter(x=>x.t>=aujUTC()).sort((a,b)=>a.t-b.t);
 function rdv(){
   const auj=aujUTC(),p=aVenir()[0];
   const cible=p?p.t:auj+((7-new Date().getUTCDay())%7)*864e5,j=Math.round((cible-auj)/864e5);
-  return {date:dateFr(cible),iso:new Date(cible).toISOString().slice(0,10),lieu:p?p.lieu:"",repere:(p&&p.repere)||"",heure:(p&&p.heure)||"",programme:(p&&p.programme)||[],affiche:(p&&p.affiche)||"",maps:(p&&p.maps)||"",titre:(p&&p.titre)||"",hote:(p&&p.hote)||"",lien:(p&&p.lien)||"",quand:j===0?"Aujourd'hui":j===1?"Demain":"Dans "+j+" jours"};
+  return {date:dateFr(cible),iso:new Date(cible).toISOString().slice(0,10),lieu:p?p.lieu:"",repere:(p&&p.repere)||"",heure:(p&&p.heure)||"",programme:(p&&p.programme)||[],affiche:(p&&p.affiche)||"",maps:(p&&mapsDe(p))||"",titre:(p&&p.titre)||"",hote:(p&&p.hote)||"",lien:(p&&p.lien)||"",quand:j===0?"Aujourd'hui":j===1?"Demain":"Dans "+j+" jours"};
 }
 
 /* Lecteur audio Al-Fâtiha */
@@ -9239,6 +9243,8 @@ async function boiteSync(){const now=Date.now(),prem=!BX.sync;
  NOUV_ACC.forEach(n=>{const k="n|"+n.h;if(!BX.vus[k]){BX.vus[k]=1;if(!prem)boiteAjoute(k,"nouv",n.t,"Nouveau dans l'appli",n.h);}});
  sauveBX();majCloche();
  if(!(NT.boite&&NT.boite.direct===false)&&typeof chargeDirect==="function"){try{const dd=await chargeDirect();chainesDirect(dd).filter(c=>c.live&&c.live.id).forEach(c=>boiteAjoute("dl|"+c.h+"|"+cleJour(now),"direct",c.nom+" en direct",c.live.t||"","#direct"));sauveBX();majCloche();}catch(e){}}
+ /* Rappel la veille du prochain dahira (29/12), pour tout le monde dès 18 h */
+ if(!(NT.boite&&NT.boite.dahira===false)){const p=aVenir()[0];if(p){const veille=p.t-864e5+18*36e5;if(now>=veille&&now<p.t+864e5)boiteAjoute("rdvd|"+p.date,"dahira",(now<p.t?"Ëllëg : ":"Tey : ")+dhNom(p),dhLieu(p),"#dahira",veille);}}
  if(typeof COMPTE!=="undefined"&&COMPTE&&now-(BX.dz||0)>15*6e4&&!(NT.boite&&NT.boite.dahira===false)){BX.dz=now;sauveBX();
   try{await tokFb();const lim=now-14*864e5;
    const [A,S,E]=await Promise.all([chargeAnnonces().catch(()=>[]),fsQuery("sondages","cible","tous").catch(()=>[]),fsList("evenements").catch(()=>[])]);
@@ -9483,10 +9489,10 @@ function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,ta
  const titre=x.titre?esc(x.titre):x.hote?esc(nomsHote(x.hote).join(" & ")):"Dahira";
  const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.annuel?"Chaque année":"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
  const d=new Date(x.t);
- return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>${x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:""}`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
+ return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>${mapsDe(x)?`<a class="chip" href="${mapsDe(x)}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:""}`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
 PAGES["grands-jours"]=()=>PAGES.calendrier();
 /* Agenda unique (29/12, choix d'Ousmane) : les grands jours qui ne sont pas dans DAHIRAS (Ziar, Laylatoul Qadr, Grand Magal) entrent dans la même liste */
-function gjAgenda(){return grandsJours().filter(x=>x.ic!=="magal"||!x.nuit&&!DAHIRAS.some(z=>Date.parse(z.date+"T00:00:00Z")===x.d)).map(x=>({date:new Date(x.d).toISOString().slice(0,10),titre:x.t,lieu:x.lieu,lien:/^#/.test(x.h||"")?x.h:"",repere:[x.nuit,x.conf===false?"à confirmer":""].filter(Boolean).join(" · "),gj:1}));}
+function gjAgenda(){return grandsJours().filter(x=>!DAHIRAS.some(z=>Date.parse(z.date+"T00:00:00Z")===x.d)).map(x=>({date:new Date(x.d).toISOString().slice(0,10),titre:x.t,lieu:x.lieu,lien:/^#/.test(x.h||"")?x.h:"",repere:[x.nuit,x.conf===false?"à confirmer":""].filter(Boolean).join(" · "),gj:1}));}
 function listeProg(){const L=DAHIRAS.map(x=>({...x})).concat(gjAgenda()).map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
  const mois=t=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
  const grp=arr=>{const G=[];arr.forEach(x=>{const m=mois(x.t);let g=G.find(z=>z.m===m);if(!g)G.push(g={m,l:[]});g.l.push(x);});return G;};
@@ -11162,6 +11168,7 @@ async function planifieNatif2(demande){if(!estNatif())return;const L=window.Capa
   PR.items.filter(it=>it.actif).slice(0,40).forEach((it,ix)=>{for(let j=0;j<7;j++){const t=a0+j*864e5;if(!it.jours.includes(new Date(t).getUTCDay()))continue;const [H,M]=it.h.split(":").map(Number),at=t+(H*60+M)*6e4;
    if(at>now+3e4)jr.push({id:8000+ix*10+j,title:"⏰ Mara · "+titreP(it),body:"C'est l'heure",channelId:"rappels",...ic,extra:{lien:"#programme"},schedule:{at:new Date(at),allowWhileIdle:true}});}});
   [["09:00","Ziar : départ ce soir à 20 h"],["18:00","Ziar : départ dans 2 h"]].forEach(([h,t],i)=>{const at=Date.UTC(2026,11,25)+minutes(h)*6e4;if(at>now+3e4)jr.push({id:7990+i,title:t,body:"Pikine → Touba Darou Minam",channelId:"rappels",...ic,extra:{lien:"#ziar-itineraire"},schedule:{at:new Date(at),allowWhileIdle:true}});});
+  aVenir().slice(0,2).forEach((x,i)=>{const at=x.t-864e5+19*36e5;if(at>now+3e4)jr.push({id:7980+i,title:"Ëllëg : "+dhNom(x),body:dhLieu(x),channelId:"rappels",...ic,extra:{lien:"#dahira"},schedule:{at:new Date(at),allowWhileIdle:true}});});
   if(jr.length)await L.schedule({notifications:jr});
   if(COMPTE||AD.nom){const ra=[],n0=new Date();for(let k=0;k<2;k++){const y=n0.getUTCFullYear(),m=n0.getUTCMonth()+k,d=new Date(Date.UTC(y,m,1)),cle=moisCle(d.getUTCFullYear(),d.getUTCMonth());if(AD[cle])continue;
     const fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();[25,fin].forEach((j,i)=>{const at=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),j,19,0);if(at>now+3e4)ra.push({id:idRappelAd(cle,i),title:"Adiya de "+moisTxt(cle),body:ADIYA.montant+" à envoyer à "+ADIYA.nom+" (Wave ou Orange Money)",channelId:"rappels",...ic,extra:{lien:"#adiya"},schedule:{at:new Date(at),allowWhileIdle:true}});});}
