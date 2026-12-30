@@ -3,11 +3,12 @@ const CACHE='maraxib-v13';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json','./assets/icons/icon-192.png?v=2'])));self.skipWaiting();});
 // Seules les anciennes copies du site sont effacées : sons et mushafs téléchargés restent
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^maraxib-v\d+$/.test(x)&&x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
+// Styles (assets/css/app.css) et données (assets/js/donnees.js) : hors ligne, la dernière copie gardée sert même si ?v= a changé
 // Textes (json, js, css, txt) : version en ligne d'abord (même que la page), copie locale si pas de réseau ou réseau trop lent
 const TXT=/\.(json|js|css|txt|html)$/i;
-function enLigne(r){return new Promise(ok=>{let fini=false;const t=setTimeout(()=>{if(!fini)caches.match(r).then(m=>{if(m&&!fini){fini=true;ok(m);}});},4000);
+function enLigne(r){return new Promise(ok=>{let fini=false;const t=setTimeout(()=>{if(!fini)caches.match(r).then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>{if(m&&!fini){fini=true;ok(m);}});},4000);
  fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}if(!fini){fini=true;clearTimeout(t);ok(res);}})
- .catch(()=>caches.match(r).then(m=>{if(!fini){fini=true;clearTimeout(t);ok(m||Response.error());}}));});}
+ .catch(()=>caches.match(r).then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>{if(!fini){fini=true;clearTimeout(t);ok(m||Response.error());}}));});}
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET'||(!r.url.startsWith(self.location.origin)&&!r.url.startsWith(PUSH_API+'/son/')))return; // sons R2 (podcasts, khutbas) : lus hors ligne s'ils ont été gardés
   // Page : toujours la version en ligne d'abord (mises à jour immédiates), sinon copie hors ligne

@@ -22,6 +22,12 @@ Source de chaque point entre crochets :
 - **Nouveau PDF : ne plus l'ajouter dans `assets/`.** Le mettre sur la branche `sons-telegram` (dossier `xaspdf/`), l'ajouter à `push-worker/src/xaspdf.js`, puis `XP(...)` dans `index.html`.
 - Kourel en direct : `firestore.rules` (kdDir) accepte aussi ces adresses R2. Règles à republier dans la console Firebase après chaque changement.
 
+## ⚠️ Depuis le 31/12/2026 : index.html est découpé (à lire avant toute modification)
+- **Styles du `<head>`** : dans `assets/css/app.css` (plus dans des `<style>` de index.html). Les chemins d'images et de polices y commencent par `../../assets/`. Une règle qui utilise `url(#…)` (dégradé SVG de la page) reste dans `<style id="css-svg">` de index.html.
+- **Grosses données fixes** (JOUR, KOURELS_SONS, WMF, KH_RAF, NAFILA, KHASSAIDES, FT_WO, MOURID, SAVIEZ, WIRD, TG_SONS, KHATIM, XA, WAX_CIF) : dans `assets/js/donnees.js`, chargé juste avant le script principal. Dans index.html, une ligne `/* X : dans assets/js/donnees.js */` marque leur ancienne place.
+- **Après chaque modification de l'un de ces deux fichiers, changer `?v=` dans index.html** (`app.css?v=…`, `donnees.js?v=…`), sinon les téléphones gardent l'ancienne version jusqu'à 10 minutes.
+- Pourquoi : chaque mise à jour retéléchargeait 2 Mo ; la page fait maintenant 1,4 Mo et les deux fichiers restent sur le téléphone tant qu'ils ne changent pas.
+
 ## 1. Hébergement
 
 - **Le site est sur GitHub Pages, pas sur OVH.** Dépôt `dahirajalibatoulmarahib-lab/maraxib`, branche `main`, racine du dépôt. [dépôt + notes]
