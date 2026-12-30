@@ -1,6 +1,8 @@
 {
- "lot": "mara-essai-2",
+ "lot": "mara-essai-3",
  "items": [
-  {"id": "fr-1-yeene", "model": "eleven_multilingual_v2", "voice": "nPczCjzI2devNBz1zQrb", "text": "Notre formulation de l'intention. La règle de la formulation de l'intention consiste en ce qu'elle se fasse au moment du Takbîr de la sacralisation."}
+  {"id": "voix-1-george", "model": "eleven_v3", "voice": "JBFqnCBsd6RMkjVDRZzb", "text": "[warmly] La prière ne se réalise jamais sans elle."},
+  {"id": "voix-2-bill", "model": "eleven_v3", "voice": "pqHfZKP75CvOlQylNhV4", "text": "[warmly] La prière ne se réalise jamais sans elle."},
+  {"id": "voix-3-eric", "model": "eleven_v3", "voice": "cjVigY5qzO86Huf0OWal", "text": "[warmly] La prière ne se réalise jamais sans elle."}
  ]
 }
