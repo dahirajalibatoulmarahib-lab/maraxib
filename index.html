@@ -7282,7 +7282,7 @@ const dateGJ=t=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",mo
 function majReb(){document.querySelectorAll("[data-reb]").forEach(e=>{let r=Math.max(0,+e.dataset.reb-Date.now());const v=[Math.floor(r/864e5),Math.floor(r%864e5/36e5),Math.floor(r%36e5/6e4),Math.floor(r%6e4/1e3)];
  e.querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(2,"0"));});}
 setInterval(majReb,1000);
-PAGES["grands-jours"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
+PAGES["grands-jours-ancien"]=()=>{const L=grandsJours(),a=L[0];setTimeout(majReb,0);
  const conf=x=>x.conf===false?`<i class="gj-cf">à confirmer</i>`:"";
  return `${entete("t-mos","Dahira","Les grands jours","")}
  <div class="wrap stack" style="gap:14px">
@@ -7331,10 +7331,10 @@ function dhJokkoo(){feuille(`<span class="eyebrow">Dahira bi</span><h3 style="ma
  <div class="stack" style="gap:10px"><a class="btn btn-or" href="tel:+221788245197">${ico("tel",16)} 78 824 51 97</a><a class="btn btn-ligne" href="tel:+221771477998">${ico("tel",16)} 77 147 79 98</a><a class="btn btn-ligne" href="mailto:Dahirajalibatoulmarahib@gmail.com">Dahirajalibatoulmarahib@gmail.com</a></div>`);}
 PAGES.dahira=()=>`<div class="mono dh2"><div class="wrap">
  <header class="dh2-h"><h1>Dahira Jalibatoul Marahib</h1><span>Touba Pikine · 1999</span></header>
- <section class="dh2-s">${dhT("Dahira bu ci topp","")}<div class="dh2-c">${blocRdv()}<div id="ptDah">${ptFerme(true)}</div><a class="dh2-pg" href="#calendrier">${ico("agenda",16)} Programme bi</a></div></section>
+ <section class="dh2-s">${dhT("Dahira bu ci topp","")}<div class="dh2-c">${blocRdv()}<div id="ptDah">${ptFerme(true)}</div></div></section>
  <section class="dh2-s">${dhT("Sama wàll","")}${blocMoiDahira()}</section>
  <section class="dh2-s">${dhT("Liggéey yi","")}<div class="dh2-li">${dhL("#kourels","kurel","Kourels","Kurel 1 · Kurel 2 · direct · répétition")}${dhL("#coran-semaine","coran","Kamil ayu-bés bi","Benn juz ku nekk")}</div></section>
- <section class="dh2-s">${dhT("Xew-xew yi","#grands-jours")}${blocXew()}</section>
+ <section class="dh2-s">${dhT("Xew-xew yi","#calendrier")}${blocXew()}</section>
  <section class="dh2-s">${dhT("Nataal ak wideo","#albums")}${blocNataal()}</section>
  <section class="dh2-s">${dhT("Dahira bi","")}<div class="dh2-li">${dhB("dhBureau()","dahira","Bureau bi","Dieuwrine Ibrahima Diagne · "+COMMISSIONS.length+" commissions")}${dhL("#histoire-daara","horloge","Taarix","Depuis 1999 · 200+ membres")}${dhB("dhJokkoo()","tel","Jokkoo ak bureau bi","78 824 51 97 · 77 147 79 98")}</div></section>
  </div></div>${pied()}`;
@@ -9484,13 +9484,16 @@ function ligneProg(x){const passe=x.t<aujUTC(),pro=!passe&&x.date===rdv().iso,ta
  const sous=[x.titre&&x.hote?esc(x.hote):"",x.titre&&!x.hote&&x.lieu?esc(x.lieu):"",x.annuel?"Chaque année":"",x.repere?esc(x.repere):"",x.heure?esc(x.heure):""].filter(Boolean).join(" · ");
  const d=new Date(x.t);
  return `<${tag} class="ligne lp${pro?" lp-pro":""}" ${x.lien?`href="${x.lien}"`:""} style="${passe?"opacity:.5":""}"><span class="lp-j"><b>${d.getUTCDate()}</b><small>${JOURS_WO[d.getUTCDay()].slice(0,3)}</small></span>${vis}<span class="mid"><b>${titre}</b>${sous?`<small>${sous}</small>`:""}</span>${passe?(x.video?`<button type="button" class="chip" onclick="event.preventDefault();voirResume(${DAHIRAS.findIndex(z=>z.date===x.date)})" style="flex:none">${ico("play",14)}</button>`:""):pro?`<small class="lp-tag">Prochain</small>${x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:""}`:x.maps?`<a class="chip" href="${x.maps}" target="_blank" rel="noopener" style="flex:none" aria-label="Itinéraire" onclick="event.stopPropagation()">${ico("lieu",14)}</a>`:x.lien?chev():""}</${tag}>`;}
-function listeProg(){const L=DAHIRAS.map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
+PAGES["grands-jours"]=()=>PAGES.calendrier();
+/* Agenda unique (29/12, choix d'Ousmane) : les grands jours qui ne sont pas dans DAHIRAS (Ziar, Laylatoul Qadr, Grand Magal) entrent dans la même liste */
+function gjAgenda(){return grandsJours().filter(x=>x.ic!=="magal"||!x.nuit&&!DAHIRAS.some(z=>Date.parse(z.date+"T00:00:00Z")===x.d)).map(x=>({date:new Date(x.d).toISOString().slice(0,10),titre:x.t,lieu:x.lieu,lien:/^#/.test(x.h||"")?x.h:"",repere:[x.nuit,x.conf===false?"à confirmer":""].filter(Boolean).join(" · "),gj:1}));}
+function listeProg(){const L=DAHIRAS.map(x=>({...x})).concat(gjAgenda()).map(x=>({...x,t:Date.parse(x.date+"T00:00:00Z")})).sort((a,b)=>a.t-b.t),auj=aujUTC();
  const mois=t=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t));
  const grp=arr=>{const G=[];arr.forEach(x=>{const m=mois(x.t);let g=G.find(z=>z.m===m);if(!g)G.push(g={m,l:[]});g.l.push(x);});return G;};
  const av=L.filter(x=>x.t>=auj),pa=L.filter(x=>x.t<auj);
  return `${grp(av).map(g=>`<div class="stack" style="gap:8px"><span class="eyebrow" style="text-transform:capitalize">${g.m}</span><div class="fine">${g.l.map(ligneProg).join("")}</div></div>`).join("")}
   ${pa.length?`<details class="lp-passes"><summary>Dates passées · ${pa.length}</summary><div class="fine" style="margin-top:8px">${pa.slice().reverse().map(ligneProg).join("")}</div></details>`:""}`;}
-PAGES.calendrier=()=>`${entete("t-dim","Daara Jalibatoul Marahib","Programme des activités",PROG_TITRE,"","#dahira")}
+PAGES.calendrier=()=>`${entete("t-dim","Dahira","Xew-xew yi",PROG_TITRE,"","#dahira")}
  <div class="wrap stack" style="gap:16px">
   <div class="card stack centre" style="gap:10px"><span class="eyebrow">Prochain rendez-vous</span>${blocRdv(false)}</div>
   ${listeProg()}
@@ -10973,7 +10976,7 @@ window.addEventListener("hashchange",route);
 /* ===== Bouton + (accès rapide) : toutes les rubriques, et les plus visitées par ce téléphone (djm-visites) ===== */
 const RQ=[["#lire","alif","Apprendre à lire"],["#genie","trophee","Quiz"],["#lecons","mains","Leçons"],["#wird-mahfouz","wirdm","Wird Ma'houz"],["#les-xassidas","xassidas","Xassidas"],["#al-quran","coran","Al-Qur'an"],["#horaires","horloge","Horaires · Qibla"],
  ["#wird","chapelet","Wird · zikrs"],["#dahira","dahira","Dahira"],["#medias","medias","Médias"],
- ["#ziar","minaret","Grande Ziar"],["#grands-jours","agenda","Grands jours"],
+ ["#ziar","minaret","Grande Ziar"],["#calendrier","agenda","Xew-xew yi"],
  ["#programme","reveil","Mon programme"],["#favoris","coeur","Favoris"],["#parcours","chemin","Mon parcours"],["#hors-ligne","dl","Hors ligne"],
  ["#compte","compte","Mon compte"],["#cherche","loupe","Rechercher"],["#parametres","reglages","Paramètres"],["#accueil","accueil","Accueil"]];
 function rqCle(h){if(!h||h==="#")return "#accueil";if(/^#(essai-)?zikrs/.test(h))return "#wird";if(/^#(xpdf|xassida|ecouter?-|kaggu|rep)/.test(h))return "#les-xassidas";if(/^#(sourate|juz|coran)/.test(h))return "#al-quran";if(/^#(ecoute-|podcast)/.test(h))return "#medias";
@@ -10982,7 +10985,7 @@ function rqCompte(){const k=rqCle(location.hash);if(!k||k==="#accueil")return;tr
 function rqTop(){let V={};try{V=JSON.parse(localStorage.getItem("djm-visites")||"{}");}catch(e){}
  const T=Object.keys(V).filter(k=>V[k]>=2&&RQ.some(([r])=>r===k)).sort((a,b)=>V[b]-V[a]).slice(0,4);
  for(const d of ["#wird-mahfouz","#horaires","#les-xassidas","#al-quran"])if(T.length<4&&!T.includes(d))T.push(d);return T.map(k=>RQ.find(([r])=>r===k));}
-const RQ_GR=[["Prier",["#wird-mahfouz","#horaires","#wird","#programme"]],["Lire et écouter",["#les-xassidas","#al-quran","#medias","#favoris","#hors-ligne"]],["Apprendre",["#lire","#lecons","#genie"]],["Dahira",["#dahira","#ziar","#grands-jours"]],["Moi",["#compte","#parcours","#parametres"]]];
+const RQ_GR=[["Prier",["#wird-mahfouz","#horaires","#wird","#programme"]],["Lire et écouter",["#les-xassidas","#al-quran","#medias","#favoris","#hors-ligne"]],["Apprendre",["#lire","#lecons","#genie"]],["Dahira",["#dahira","#ziar","#calendrier"]],["Moi",["#compte","#parcours","#parametres"]]];
 const RQ_NV=(()=>{try{if(/[?&]menu=nv/.test(location.search))localStorage.setItem("djm-menu-nv","1");return localStorage.getItem("djm-menu-nv")==="1";}catch(e){return false;}})();
 function ouvrirRapide2(){const f="onclick=\"this.closest('.modale').remove()\"",ici_=rqCle(location.hash),R=h=>RQ.find(([r])=>r===h),top=rqTop().filter(Boolean),vus=new Set(top.map(x=>x[0]));
  feuille(`<div class="rq2"><a class="rq2-cherche" href="#cherche" ${f}>${ico("loupe",18)}<span>Rechercher dans l'appli</span></a>
