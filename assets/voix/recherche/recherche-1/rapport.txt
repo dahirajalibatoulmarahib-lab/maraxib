@@ -1,0 +1,7 @@
+language=fr&gender=male&use_cases=narrative_story -> 200
+language=fr&gender=male&use_cases=informative_educational -> 200
+language=fr&gender=female&use_cases=narrative_story -> 200
+language=fr&gender=female&use_cases=informative_educational -> 200
+language=fr&search=emotional -> 200
+language=fr&search=warm -> 200
+voix trouvees: 529
