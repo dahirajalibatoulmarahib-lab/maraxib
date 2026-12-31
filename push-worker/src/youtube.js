@@ -89,7 +89,7 @@ export function lirePlaylist(html) {
     const d = (bout.match(/"text":"(\d{1,2}(?::\d{2}){1,2})"/) || [])[1];
     const s = d ? d.split(":").reduce((a, x) => a * 60 + +x, 0) : 0;
     let n = 0;
-    for (const m of bout.slice(0, 30000).matchAll(/"content":"((?:[^"\\]|\\.)*)"/g)) { const x = deJson(m[1]); if (/vue|view/i.test(x)) { n = vues(x); break; } }
+    for (const m of bout.slice(0, 30000).matchAll(/"content":"((?:[^"\\]|\\.)*)"/g)) { const x = deJson(m[1]).replace(/[\u00a0\u202f]/g, " ").trim(); if (/^\d[\d .,]*\s*(k|K|M|Md|B)?\s*(de\s+)?(vues?|views?)?$/.test(x)) { n = vues(x); break; } }
     vus.add(id); v.push({ id, t: deJson(t), s, n });
   }
   return v;
@@ -102,7 +102,7 @@ export async function diagPlaylist(l) {
 }
 export async function playlistYoutube(env, l) {
   if (!PL_OK.has(l)) return null;
-  const k = "ytpl2:" + l, now = Date.now();
+  const k = "ytpl3:" + l, now = Date.now();
   const c = await env.KV.get(k, "json").catch(() => null);
   if (c && now - c.t < DUREE_PL) return c;
   const html = await texte(`https://www.youtube.com/playlist?list=${l}&hl=fr`);

@@ -3397,11 +3397,12 @@ const mxPlRangs=()=>`<div class="mx-pl" id="mxPop"></div>`+MX_PLG.map(([g,t,h],i
  return `<div class="mx-pl${i?" mx-vo":""}"><div class="mx-plt"><h3 class="mx-plh">${t}</h3>${h?`<a href="${h}" class="mx-tout">Par kourel${ico("droite",15)}</a>`:""}</div><div class="mx-rail">${L.map(mxPlCarte).join("")}</div></div>`;}).join("");
 /* Vidéos d'une playlist, lues par le service Cloudflare (/ytpl) et gardées le temps de la visite */
 const PLV={};
-async function plCharge(l){if(PLV[l])return PLV[l];try{const c=sessionStorage.getItem("ytpl2-"+l);if(c){PLV[l]=JSON.parse(c);return PLV[l];}}catch(e){}
- try{const r=await fetch(PUSH_API+"/ytpl?l="+encodeURIComponent(l));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.v)&&d.v.length){PLV[l]=d;try{sessionStorage.setItem("ytpl2-"+l,JSON.stringify(d));}catch(e){}return d;}}}catch(e){}return null;}
+async function plCharge(l){if(PLV[l])return PLV[l];try{const c=sessionStorage.getItem("ytpl3-"+l);if(c){PLV[l]=JSON.parse(c);return PLV[l];}}catch(e){}
+ try{const r=await fetch(PUSH_API+"/ytpl?l="+encodeURIComponent(l));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.v)&&d.v.length){PLV[l]=d;try{sessionStorage.setItem("ytpl3-"+l,JSON.stringify(d));}catch(e){}return d;}}}catch(e){}return null;}
 const dureeYT=s=>{if(!s)return "";const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`;};
 const lecteurYT=(z,id)=>`<div id="dj-${z}"><button type="button" class="dir-pv" onclick="joueYT('${z}','${id}',true)" aria-label="Regarder"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>`;
-const listeYT=(z,V)=>`<div class="dir-liste">${V.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${z}','${x.id}',true)"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b><small>${[x.ev?esc(x.ev):"",dureeYT(x.s)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
+const aideHD=`<p class="muted" style="margin:0;font-size:.8rem">Meilleure image : touchez ⚙ dans le lecteur, puis Qualité, puis 1080p.</p>`;
+const listeYT=(z,V)=>aideHD+`<div class="dir-liste">${V.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${z}','${x.id}',true)"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b><small>${[x.ev?esc(x.ev):"",dureeYT(x.s)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
 /* Kourels repérés dans le titre des vidéos (titre sans accents, en minuscules) */
 const KO_VID=[["nurud-darayni","Nûrud Dârayni",/\bn(u|ou)+r?(u|ou)?d?\s*d+a+r+a*y?ni/],["mafatihul-bichri","Mafatihul Bichri",/mafatih\w*\s*bi\w*ri/],["asna-khadim","Asnâ Khadim",/asna\s*kh?adim/],
  ["serigne-saliou","Serigne Saliou Mbacké",/s(er|e)?igne\s*saliou/],["wakeur-serigne-massamba","Wakeur Serigne Massamba",/mass?amba/],["abdul-ahad","Cheikh Abdul Ahad Mbacké",/abd[ou]u?l?\s*ah?ad/],
@@ -3491,7 +3492,7 @@ const stripYT=c=>c.v.length?`<div class="dir-v">${c.v.slice(0,8).map(x=>`<button
 function joueYT(h,id,emb){
  if(!emb){window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener");return;}
  const z=document.getElementById("dj-"+h);if(!z)return;
- z.innerHTML=`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+ z.innerHTML=`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&vq=hd1080" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
  z.scrollIntoView({behavior:"smooth",block:"center"});}
 const heroLive=c=>`<section class="dir-hero"><div class="dir-ht">${avDirect(c)}<span class="mid"><span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span><b>${esc(c.nom)}</b></span>${ytLogo(16)}</div>
   <div id="dj-${c.h}"><button type="button" class="dir-pv" onclick="joueYT('${c.h}','${c.live.id}',${c.embed})" aria-label="Regarder le direct"><img src="https://i.ytimg.com/vi/${c.live.id}/hqdefault_live.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${c.live.id}/hqdefault.jpg'" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>
@@ -3512,14 +3513,14 @@ function pageChaine(h){const c=chaineDe(YTD,h);if(!DIRECT_CH.some(x=>x[0]===h))r
 /* Accueil : seulement les directs en cours ; un toucher lance le direct */
 function regardeLive(h){const c=chaineDe(YTD,h);if(!c||!c.live)return;
  if(!c.embed){window.open("https://www.youtube.com/watch?v="+c.live.id,"_blank","noopener");return;}
- modale(`<span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span> · ${esc(c.nom)}`,`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${c.live.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${c.live.titre?`<p class="dir-titre">${esc(c.live.titre)}</p>`:""}`);}
+ modale(`<span class="dir-badge"><i class="pt-live"></i>EN DIRECT</span> · ${esc(c.nom)}`,`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${c.live.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&vq=hd1080" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${c.live.titre?`<p class="dir-titre">${esc(c.live.titre)}</p>`:""}`);}
 const carteDirAcc=c=>`<button type="button" class="da-c da-live" onclick="regardeLive('${c.h}')" aria-label="Regarder ${esc(c.nom)} en direct">
  <span class="da-img"><img src="https://i.ytimg.com/vi/${c.live.id}/mqdefault.jpg" alt="" loading="lazy"><span class="da-lv"><i class="pt-live"></i>LIVE</span><span class="da-pl">${ico("play",16)}</span></span>
  <span class="da-n">${avDirect(c)}<b>${esc(c.nom.replace(/ International - HD$/,""))}</b></span></button>`;
 /* Accueil : un discours du Khalife Général sorti ces 5 derniers jours sur une des chaînes choisies passe en grand (demande d'Ousmane, 31/12) */
 const RE_KHALIFE=/mountakha/i,RE_DISC=/discours|khutba|xutba|message|adresse|wax|ndigal|appel/i;
 function discoursKhalife(d){let B=null;chainesDirect(d).forEach(c=>c.v.forEach(x=>{if(!x.d||!RE_KHALIFE.test(x.t)||!RE_DISC.test(x.t))return;if(Date.now()-new Date(x.d+"T12:00:00Z")>5*864e5)return;if(!B||x.d>B.x.d)B={c,x};}));return B;}
-function regardeYT(id,titre){modale(`<span class="dir-badge dir-pm">À regarder</span>`,`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="dir-titre">${esc(titre)}</p>`);}
+function regardeYT(id,titre){modale(`<span class="dir-badge dir-pm">À regarder</span>`,`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&vq=hd1080" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="dir-titre">${esc(titre)}</p>`);}
 function poseDiscours(d){if((location.hash||"#accueil")!=="#accueil")return;const B=discoursKhalife(d);let z=$("#discAcc");if(!B){if(z)z.remove();return;}
  if(!z){const ref=$("#app .wm-une")||$("#app .wrap");if(!ref)return;ref.insertAdjacentHTML(ref.classList.contains("wm-une")?"afterend":"afterbegin",`<section id="discAcc"></section>`);z=$("#discAcc");}
  const t=B.x.t.replace(/'/g,"’");z.innerHTML=`<button type="button" class="mx-une disc-acc" onclick="regardeYT('${B.x.id}',this.dataset.t)" data-t="${esc(t)}"><img src="https://i.ytimg.com/vi/${B.x.id}/hqdefault.jpg" alt=""><span class="mx-une-t"><span class="mx-eb">À regarder · Discours du Khalife Général</span><b>${esc(B.x.t)}</b><small>${esc(B.c.nom)} · ${B.x.d.split("-").reverse().join("/")}</small></span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></button>`;}
