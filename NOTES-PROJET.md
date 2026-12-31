@@ -28,6 +28,9 @@ Source de chaque point entre crochets :
 - **Après chaque modification de l'un de ces deux fichiers, changer `?v=` dans index.html** (`app.css?v=…`, `donnees.js?v=…`), sinon les téléphones gardent l'ancienne version jusqu'à 10 minutes.
 - Pourquoi : chaque mise à jour retéléchargeait 2 Mo ; la page fait maintenant 1,4 Mo et les deux fichiers restent sur le téléphone tant qu'ils ne changent pas.
 
+## Boutons Télécharger / Partager (31/12/2026, Ousmane)
+- Plus de gros bouton « Télécharger… » : partout deux petites icônes rondes, Télécharger puis Partager. Utiliser `icAct(jsTélécharger, jsPartager, libellé?)` ou `icFich('url','nom', libellé?)` (index.html, juste avant `telecharger`), style `.ic-act` dans app.css. Partage = `partageFichier(url,bouton,nom)` (partage du téléphone, sinon téléchargement) ; visuel dessiné = `cvAct(canvas,nom,'dl'|'pt',bouton)`.
+
 ## 1. Hébergement
 
 - **Le site est sur GitHub Pages, pas sur OVH.** Dépôt `dahirajalibatoulmarahib-lab/maraxib`, branche `main`, racine du dépôt. [dépôt + notes]

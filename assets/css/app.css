@@ -3304,3 +3304,14 @@ body.verrou .bord-gl,body.glisse .bord-gl{display:none}
 @media (max-width:380px){.ae-it span{display:none}}
 .lp-af{flex:none;width:34px;height:42px;padding:0;margin:0;border:1px solid rgba(199,172,115,.55);border-radius:7px;overflow:hidden;background:#11221F;cursor:pointer}
 .lp-af img{display:block;width:100%;height:100%;object-fit:cover}
+/* Télécharger · Partager : deux petites icônes discrètes (31/12/2026) */
+.ic-act{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap}
+.ic-act.g{justify-content:flex-start}
+.ic-act .ic-b{width:42px;height:42px;margin:0;border:1px solid rgba(214,194,150,.32);background:rgba(255,255,255,.035);color:var(--or);transition:background .2s ease,transform .15s ease,border-color .2s ease}
+.ic-act .ic-b:active{transform:scale(.93);background:rgba(214,194,150,.14);border-color:rgba(214,194,150,.55)}
+.ic-act .ic-b:disabled{opacity:.45;cursor:default}
+.ic-act .ic-lb{font:500 .76rem var(--f-ui);letter-spacing:.02em;color:var(--doux,rgba(255,255,255,.6));margin-right:2px}
+.acts-j>.ic-b{width:38px;height:38px;margin:0;border-color:rgba(214,194,150,.32)}
+.hz-b button{width:38px;height:38px;border-color:rgba(214,194,150,.32)}
+.dl-puces .chip{color:var(--or);border-color:rgba(214,194,150,.3);background:transparent}
+.dl-puces .chip svg{opacity:.85}
