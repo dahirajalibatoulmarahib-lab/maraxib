@@ -98,7 +98,7 @@ export async function diagPlaylist(l) {
   if (!PL_OK.has(l)) return null;
   const html = await texte(`https://www.youtube.com/playlist?list=${l}&hl=fr`);
   const n = (m) => html.split(m).length - 1;
-  return { taille: html.length, pvr: n('"playlistVideoRenderer"'), lockup: n('"lockupViewModel"'), vid: n('"videoId":"'), consent: n("consent.youtube"), titre: prend(html, /<title>([^<]*)<\/title>/), n: lirePlaylist(html).length, premier: lirePlaylist(html)[0] || null, ex: (html.split('"lockupViewModel":{')[1] || "").slice(0, 1200) };
+  return { taille: html.length, pvr: n('"playlistVideoRenderer"'), lockup: n('"lockupViewModel"'), vid: n('"videoId":"'), consent: n("consent.youtube"), titre: prend(html, /<title>([^<]*)<\/title>/), n: lirePlaylist(html).length, premier: lirePlaylist(html)[0] || null, contenus: [...((html.split('"lockupViewModel":{')[2] || "").slice(0, 30000).matchAll(/"(content|text|simpleText|accessibilityText|label)":"((?:[^"\\]|\\.){1,120})"/g))].map((m) => m[1] + "=" + deJson(m[2])).slice(0, 60) };
 }
 export async function playlistYoutube(env, l) {
   if (!PL_OK.has(l)) return null;
