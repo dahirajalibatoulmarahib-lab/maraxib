@@ -1,29 +1,17 @@
 {
-  "lot": "mara-voix-1",
+  "lot": "mara-clone-1",
   "items": [
     {
-      "id": "seny",
-      "voice": "Lh7TnIXqMEb0Y9PSWvyX",
+      "id": "fr-purification-1",
+      "voice": "nom:Mara",
       "model": "eleven_v3",
-      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
+      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. La purification est de deux sortes. La purification du « Hadath » : c'est sortir de l'état qui demande les ablutions ou le grand bain. Et la purification du « Khabath » : c'est enlever la saleté sur les vêtements, le corps et le lieu de prière. Chacune se fait avec une eau pure, qui purifie."
     },
     {
-      "id": "isaiah",
-      "voice": "Z22NM9TdziT8BZRBeFRJ",
+      "id": "wo-purification-1",
+      "voice": "nom:Mara",
       "model": "eleven_v3",
-      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
-    },
-    {
-      "id": "martin-dore",
-      "voice": "MLSP9AmMu35LPluu0Mpu",
-      "model": "eleven_v3",
-      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
-    },
-    {
-      "id": "helene",
-      "voice": "U4AxuVeulHujg1T0s0YI",
-      "model": "eleven_v3",
-      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
+      "text": "Laab moom lu war la, ci alxuran ak sunna ak dajeg boroom xam-xam yi. Julli du mat mukk lu dul dafa ànd ak lab. Laap nak ñaari xaaj la : laap si am toj, ak laap si sobe."
     }
   ]
 }
