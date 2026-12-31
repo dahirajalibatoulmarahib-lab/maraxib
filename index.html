@@ -3341,17 +3341,8 @@ async function chargeXas(n){const e=$("#xasCorps");if(!e)return;
 const porte=(href,img,icone,titre,sous,extra="",clic="")=>`<a class="porte-m" href="${href}" ${clic?`onclick="${clic}"`:""}><span class="tj-badge" aria-hidden="true">${FOND_BADGE}${icone.startsWith("assets/")?`<img class="tj-img" src="${icone}" alt="">`:`<span class="ic">${ico(icone,20)}</span>`}</span><span class="mid"><b>${titre}</b><small>${sous}</small></span>${extra}${chev()}</a>`;
 /* Revue 21/12 : « Reprendre » la dernière écoute, et numéro de page des PDF */
 function repEcoute(qr){try{const o=JSON.parse(localStorage.getItem("djm-encours")||"null");if(!o||!LISTES[o.k]||/^rm_/.test(o.k)||!!LISTES[o.k].qr!==qr)return "";const L=LISTES[o.k],p=L.pistes[o.i];if(!p)return "";return `<div style="margin-bottom:14px">${barreL("#ecoute-"+o.k,"Reprendre · "+esc(L.titre),esc(p.t))}</div>`;}catch(e){return "";}}
-PAGES.medias=()=>`<div class="env-sobre"><section class="tete-k"><div class="wrap"><h1>Médiathèque</h1></div></section>
- <div class="wrap" style="padding-top:18px">${repEcoute(false)}<div class="choix-kaggu">
-  ${porte("#tarikh","","livre","Tarikh","Mouridisme · Serigne Touba · Mame Cheikh · khalifes")}
-  ${porte("#podcast","assets/medias/podcast.jpg","micro","Podcast","Khutbas, livres et waxtaan en wolof")}
-  ${porte("#direct","assets/medias/direct.jpg","direct","Vidéos · en direct","Al Khadimiyyah · Bichri TV · Xassida Lyrics",`<span id="pDirect" class="dir-badge dir-pm" hidden><i class="pt-live"></i>LIVE</span>`)}
-  ${porte("#kourels-sons","","kurel","Kourels","Les sons des kourels, rangés par événement")}
-  ${porte("#playlists","","pl","Mes playlists",PLS.length?`${pl(PLS.length,"playlist")}${PLS.some(x=>x.f)?" · "+pl(PLS.filter(x=>x.f).length,"favorite"):""}`:"Vos sons, dans l'ordre que vous voulez")}
-  ${SONS_RAMADAN.length?porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour"):""}
- </div></div></div>${pied()}`;
 /* Médiathèque refaite (31/12, demande d'Ousmane : séparer sons, podcasts et histoires, élégant, avec des photos).
-   PAGE D'ESSAI CACHÉE #essai-mediatheque : la vraie page #medias ne change pas tant qu'il n'a pas validé. Photos réduites dans assets/medias/m/. */
+   Validée par Ousmane le 31/12 : remplace l'ancienne page #medias (onglets Tout, Sons, Podcasts, Tarikh, Vidéos). Photos réduites dans assets/medias/m/. */
 let MXC="tout";
 function mxFiltre(c){MXC=c;document.querySelectorAll(".mx-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.c===c?"true":"false"));
  document.querySelectorAll(".mx-sec").forEach(x=>x.hidden=c!=="tout"&&x.dataset.c!==c);}
@@ -3372,7 +3363,7 @@ function mxPodcasts(){const C=[];const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LIST
 const MX_TARIKH=[["#mouridisme","tarikh_touba","Xam Yoonu Murid","Taarixu yoonu murid"],["#mouridisme-serigne-touba","tarikh_st","Cheikh Ahmadou Bamba","Sa vie"],["#mouridisme-cheikh-ibra","tarikh_cif","Mame Cheikh Ibrahima Fall","Sa vie"],["#wax-cif","tarikh_wax","Wax Mame Cheikh","Ses paroles en wolof"],["#mouridisme-khalifes","tarikh_khalifes","Les khalifes","Les 8 khalifes"],["#histoire-daara","tarikh_dahira","Taarix Dahira bi","Depuis 1999"]];
 const mxTarikh=()=>`<section class="mx-sec" data-c="tarikh">${mxTete("Tarikh","#tarikh")}<div class="mx-rail">${MX_TARIKH.map(([h,i,t,s])=>mxCarte(h,`assets/medias/m/${i}.webp`,t,s,"pt")).join("")}</div></section>`;
 const mxVideos=()=>`<section class="mx-sec" data-c="videos">${mxTete("Vidéos","")}<a class="mx-une mx-v" href="#direct"><img src="assets/medias/direct.jpg" alt="" loading="lazy"><span class="mx-une-t"><span class="mx-eb">En direct et en replay</span><b>Al Khadimiyyah · Bichri TV</b><small>Xassida Lyrics et les chaînes mourides</small></span><span id="pDirect" class="dir-badge dir-pm mx-live" hidden><i class="pt-live"></i>LIVE</span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></a></section>`;
-PAGES["essai-mediatheque"]=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);},0);const T=[["tout","Tout"],["sons","Sons"],["podcasts","Podcasts"],["tarikh","Tarikh"],["videos","Vidéos"]];
+PAGES.medias=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);},0);const T=[["tout","Tout"],["sons","Sons"],["podcasts","Podcasts"],["tarikh","Tarikh"],["videos","Vidéos"]];
  return `<div class="env-sobre mx"><section class="tete-k"><div class="wrap"><h1>Médiathèque</h1><div class="onglets-k mx-tabs" role="tablist">${T.map(([c,t])=>`<button type="button" role="tab" data-c="${c}" aria-selected="${MXC===c}" onclick="mxFiltre('${c}')">${t}</button>`).join("")}</div></div></section>
  <div class="wrap" style="padding-top:18px">${repEcoute(false)}${mxUne()}${mxSons()}${mxPodcasts()}${mxTarikh()}${mxVideos()}</div></div>${pied()}`;};
 /* Médiathèque > Tarikh (29/12, demande d'Ousmane) : toutes les histoires au même endroit. Histoire de l'islam et du Prophète (PSL) : à venir, tirée des écrits de Serigne Touba. */

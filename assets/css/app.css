@@ -3212,7 +3212,7 @@ body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .rq2-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:rgba(199,172,115,.14);color:var(--or);font:600 .95rem var(--f-ui)}
 .rq2-mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.rq2-mt b{font-size:.98rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq2-mt small{font-size:.78rem;color:var(--doux)}
 
-/* Médiathèque refaite (essai #essai-mediatheque, 31/12) */
+/* Médiathèque refaite (page #medias, 31/12) */
 .mx-tabs{overflow-x:auto;scrollbar-width:none;margin-bottom:4px}.mx-tabs::-webkit-scrollbar{display:none}
 .mx-tabs button{flex:1 0 auto;padding:0 14px}
 .mx-une{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:16/10;margin:0 0 30px;color:#fff;text-decoration:none;background:#0d2420;box-shadow:0 12px 30px rgba(0,0,0,.3)}
