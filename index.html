@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-kazu" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-ty" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3477,16 +3477,28 @@ PAGES.medias=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);popRemplir();},0);
 /* Médiathèque > Tarikh (29/12, demande d'Ousmane) : toutes les histoires au même endroit. Histoire de l'islam et du Prophète (PSL) : à venir, tirée des écrits de Serigne Touba. */
 PAGES.tarikh=()=>`${entete("t-mos","Médiathèque","Tarikh","","","#medias")}
  <div class="wrap stack" style="gap:16px">
-  <div class="fine">${ligneP("minaret","Xam Yoonu Murid","Histoire du mouridisme",'href="#mouridisme"')}${ligneP("etoile","Cheikh Ahmadou Bamba","Sa vie, son enseignement",'href="#mouridisme-serigne-touba"')}${ligneP("compte","Mame Cheikh Ibrahima Fall","Sa vie",'href="#mouridisme-cheikh-ibra"')}${ligneP("bulle","Wax Mame Cheikh","Ses paroles en wolof",'href="#wax-cif"')}${ligneP("chemin","Les khalifes de Serigne Touba","Les 8 khalifes",'href="#mouridisme-khalifes"')}${ligneP("dahira","Taarix Dahira bi","Jalibatoul Marahib depuis 1999",'href="#histoire-daara"')}</div>
-  <div class="card stack" style="gap:6px"><span class="eyebrow">Bientôt</span><b>Histoire de l'islam, du Prophète (PSL) et de ses khalifes</b><small class="muted">Tirée des écrits de Serigne Touba : la naissance du Prophète, sa description, ses batailles.</small></div>
+  <div class="fine">${ligneP("lune","Taarixu Yonent bi ﷺ","Ci xassiday Serigne Touba",'href="#yonent-bi"')}${ligneP("minaret","Xam Yoonu Murid","Histoire du mouridisme",'href="#mouridisme"')}${ligneP("etoile","Cheikh Ahmadou Bamba","Sa vie, son enseignement",'href="#mouridisme-serigne-touba"')}${ligneP("compte","Mame Cheikh Ibrahima Fall","Sa vie",'href="#mouridisme-cheikh-ibra"')}${ligneP("bulle","Wax Mame Cheikh","Ses paroles en wolof",'href="#wax-cif"')}${ligneP("chemin","Les khalifes de Serigne Touba","Les 8 khalifes",'href="#mouridisme-khalifes"')}${ligneP("dahira","Taarix Dahira bi","Jalibatoul Marahib depuis 1999",'href="#histoire-daara"')}</div>
  </div>${pied()}`;
-/* Tarikh > Taarixu Yonent bi ﷺ (30/12, demande d'Ousmane) : PAGE D'ESSAI CACHÉE (#essai-yonent-bi), pas encore reliée au Tarikh.
+/* Tarikh > Taarixu Yonent bi ﷺ (30-31/12, demande d'Ousmane) : #yonent-bi, relié au Tarikh le 31/12 après vérification (réponse ChatGPT contrôlée).
    Chaque partie ne reprend que des beuyits des xassidas de Serigne Touba : arabe, transcription et traduction lus tels quels
    dans assets/xassidas/N.json (rien n'est retapé). v:[[n° du fichier, n° du beuyit],...]. Les dates de la frise viennent de la Sîra connue. */
 const TY=[
- {h:"Bés yu mag yi",frise:[["570","Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko."],["570 · 12 Rabīʿ al-Awwal","Juddu Yonent bi ﷺ ci Makka."],["Laata gàddaay ga","Isrāʾ ak Miʿrāj : Yonent bi ﷺ yéeg na asamaan."],["622 · an 1 H","Gàddaay ga : Yonent bi ﷺ gàddaay na Madiina."],["624 · an 2 H","Xareb Badr."],["Ginnaaw Yonent bi ﷺ","Ñeenti xalifa yi : Abū Bakr, ʿUmar, ʿUthmān, ʿAlī."]]},
+ {h:"Bés yu mag yi",frise:[["vers 570","Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko.","Coran 105"],
+  ["vers 570 · 12 Rabīʿ al-Awwal (ni ñu ko nettalee)","Juddu Yonent bi ﷺ ci Makka.","Sîra d'Ibn Hishām"],
+  ["vers 595","Sëy ak Soxna Xadiija.","Sîra d'Ibn Hishām"],
+  ["vers 610","Wahy bu njëkk ba, ci xunti Ḥirāʾ.","Coran 96:1-5 · Bukhārī 3"],
+  ["vers 619","Atum naqar wi : Soxna Xadiija ak Abū Ṭālib dellu nañu ci Yàlla.","Sîra d'Ibn Hishām"],
+  ["Laata gàddaay ga","Isrāʾ ak Miʿrāj : Yonent bi ﷺ dem na Al-Aqsa, ba noppi yéeg asamaan.","Coran 17:1 · 53:13-18"],
+  ["622 · an 1 H","Gàddaay ga : Yonent bi ﷺ jóge na Makka dem Madiina.","Coran 9:40"],
+  ["624 · an 2 H","Xareb Badr, ci weeru Ramadaan.","Coran 8:9-12"],
+  ["625 · an 3 H","Xareb Uḥud.","Coran 3:121-175"],
+  ["627 · an 5 H","Xareb Xandaq (Fossé).","Coran 33:9-27"],
+  ["628 · an 6 H","Kóllëreg Ḥudaybiyya.","Coran 48:1 · 48:18"],
+  ["630 · an 8 H","Fatḥ Makka : Yonent bi ﷺ dellu na Makka.","Coran 110"],
+  ["632 · an 10 H","Aj bu mujj ba (Ḥajj al-Wadāʿ).","Coran 5:3"],
+  ["632 · an 11 H","Yonent bi ﷺ dellu na ci Yàlla, ci Madiina.","Coran 3:144"]]},
  {h:"Laata Aadama",v:[[63,9],[117,30],[63,26]]},
- {h:"Atum Ñey yi",v:[[64,43],[64,44],[64,45]]},
+ {h:"Atum Ñey yi",v:[[64,43],[64,45]]},
  {h:"Juddu Yonent bi ﷺ",v:[[63,33],[63,36],[63,40],[63,41],[63,42]]},
  {h:"Melokaanu Yonent bi ﷺ",v:[[64,12],[64,15],[64,16],[64,19]]},
  {h:"Kéemaan yi",v:[[64,36],[64,37],[64,39],[116,44]]},
@@ -3494,15 +3506,16 @@ const TY=[
  {h:"Isrāʾ ak Miʿrāj",v:[[66,8],[66,9],[116,19],[66,15],[66,16]]},
  {h:"Gàddaay ga",v:[[95,7],[64,46],[64,47],[64,48],[64,49]]},
  {h:"Xareb Badr",v:[[65,12],[65,14],[65,21],[65,22],[65,23],[117,5]]},
- {h:"Ñeenti xalifa yi",v:[[115,20],[115,21],[115,22],[115,23],[65,29]]}];
-function tyCartes(){return TY.map(c=>c.frise?{h:c.h,b:[],extra:`<ol class="frise">${c.frise.map(([d,t])=>`<li><b>${esc(d)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`}
- :{h:c.h,b:[],extra:`<div class="ty-l">${c.v.map(([n,i])=>`<div class="ty-v" data-n="${n}" data-i="${i}"></div>`).join("")}</div>`});}
+ {h:"Ñeenti xalifa yi",frise:[["632 – 634","Abū Bakr aṣ-Ṣiddīq."],["634 – 644","ʿUmar ibn al-Khaṭṭāb."],["644 – 656","ʿUthmān ibn ʿAffān."],["656 – 661","ʿAlī ibn Abī Ṭālib."]],v:[[115,20],[115,21],[115,22],[115,23],[65,29]]}];
+function tyCartes(){return TY.map(c=>({h:c.h,b:[],extra:(c.frise?`<ol class="frise">${c.frise.map(([d,t,src])=>`<li><b>${esc(d)}</b><p>${esc(t)}</p>${src?`<small class="ty-fs">${esc(src)}</small>`:""}</li>`).join("")}</ol>`:"")
+ +(c.v?`<div class="ty-l"${c.frise?' style="margin-top:14px"':""}>${c.v.map(([n,i])=>`<div class="ty-v" data-n="${n}" data-i="${i}"></div>`).join("")}</div>`:"")}));}
 async function tyCharge(){for(const e of document.querySelectorAll(".ty-v:not(.ok)")){const n=+e.dataset.n,i=+e.dataset.i;
  try{const d=await bayt(n),B=d.b[i-1],m=xDePart(n);if(!B)continue;e.classList.add("ok");
   e.innerHTML=`<div class="ty-ar" lang="ar" dir="rtl">${B.a.map(h=>`<span>${esc(h)}</span>`).join("")}</div><p class="ty-tr">${esc(B.tr.join(" · "))}</p>${B.fr?`<p class="ty-fr">${esc(B.fr)}</p>`:""}${m?`<a class="ty-src" href="${lienX(m)}" onclick="cibleBayt=${i}">${esc(m.x.t)}${m.x.p.length>1?" · partie "+m.pi:""} · beuyit ${i}</a>`:""}`;}catch(err){}}}
-PAGES["essai-yonent-bi"]=()=>{setTimeout(tyCharge,30);return `<div class="mono">${entete("","Tarikh","Taarixu Yonent bi ﷺ","","","#tarikh")}
+PAGES["yonent-bi"]=()=>{setTimeout(tyCharge,30);return `<div class="mono">${entete("","Tarikh","Taarixu Yonent bi ﷺ","","","#tarikh")}
  <div class="wrap">${fluxSV(tyCartes(),{k:"Taarixu Yonent bi ﷺ",s:"Ci xassiday Serigne Touba"})}
  <p class="note muted" style="margin:16px 4px 0;font-size:.78rem">Beuyit yépp, ci xassiday Serigne Touba lañu leen jële, ni ñu nekke ci appli bi.</p></div></div>${pied()}`;};
+PAGES["essai-yonent-bi"]=()=>{location.replace("#yonent-bi");return "";};
 PAGES.podcast=()=>`${entete("t-mos","Médiathèque","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
  <div class="wrap stack" style="gap:12px">${(()=>{const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0),d=K.reduce((a,k)=>a+dureeTot(k),0);return `<a class="carte-ecoute" href="#podcast-abdourahmane"><img src="${POD_SAM.photo}" alt="${esc(POD_SAM.titre)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(POD_SAM.titre)}</b><small>${K.length} livres · ${n} parties · ${dureeTxt(d)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`;})()}${RAFAHI_ON?`<a class="carte-ecoute" href="#ecoute-raf_tout"><img src="assets/img/serigne_rafahi_carte.jpg" alt="Serigne Ahmadou Rafahi Mbacké"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Khutbas · en wolof</span><b>Serigne Ahmadou Rafahi Mbacké</b><small>${KH_RAF.length} khutbas · ${dureeTxt(KH_RAF.reduce((t,x)=>t+x[1],0))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`:""}${TG_AUT.map((n,a)=>{const S=tgSons(a);return `<a class="carte-ecoute" href="#ecoute-tga_${a}"><img src="${TG_PH[a]?TG_PH[a][0]:"assets/icons/icon-192.png"}" alt="${esc(n)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(n)}</b><small>${S.length} sons · ${dureeTxt(S.reduce((t,x)=>t+x[2],0))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`;}).join("")}
 ${WAXTAAN_ON?`<div class="stack" style="gap:4px;margin-top:18px"><span class="eyebrow">Podcast · audio</span><h2 style="margin:0;font-size:1.3rem">Waxtaan Daara</h2><p class="muted" style="margin:0;font-size:.88rem">Les causeries données après le Daara.</p></div>
