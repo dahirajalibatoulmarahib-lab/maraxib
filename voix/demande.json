@@ -1,8 +1,29 @@
 {
- "lot": "mara-essai-3",
- "items": [
-  {"id": "voix-1-george", "model": "eleven_v3", "voice": "JBFqnCBsd6RMkjVDRZzb", "text": "[warmly] La prière ne se réalise jamais sans elle."},
-  {"id": "voix-2-bill", "model": "eleven_v3", "voice": "pqHfZKP75CvOlQylNhV4", "text": "[warmly] La prière ne se réalise jamais sans elle."},
-  {"id": "voix-3-eric", "model": "eleven_v3", "voice": "cjVigY5qzO86Huf0OWal", "text": "[warmly] La prière ne se réalise jamais sans elle."}
- ]
+  "lot": "mara-voix-1",
+  "items": [
+    {
+      "id": "seny",
+      "voice": "Lh7TnIXqMEb0Y9PSWvyX",
+      "model": "eleven_v3",
+      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
+    },
+    {
+      "id": "isaiah",
+      "voice": "Z22NM9TdziT8BZRBeFRJ",
+      "model": "eleven_v3",
+      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
+    },
+    {
+      "id": "martin-dore",
+      "voice": "MLSP9AmMu35LPluu0Mpu",
+      "model": "eleven_v3",
+      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
+    },
+    {
+      "id": "helene",
+      "voice": "U4AxuVeulHujg1T0s0YI",
+      "model": "eleven_v3",
+      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle."
+    }
+  ]
 }
