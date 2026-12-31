@@ -3284,3 +3284,6 @@ body.verrou .bord-gl,body.glisse .bord-gl{display:none}
 .film-v{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(5,10,9,.96);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .film-v video{max-width:100%;max-height:100%;width:auto;height:100%;background:#000}
 .film-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:1rem}
+.film-vis{display:block;width:100%;padding:0;margin:0 0 12px;border:1px solid rgba(199,172,115,.3);border-radius:20px;overflow:hidden;background:#11241F;cursor:pointer;aspect-ratio:2/1;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.film-vis img{display:block;width:100%;height:100%;object-fit:cover}
+.film-vis:active{transform:scale(.99)}

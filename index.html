@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-film" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-film2" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -562,11 +562,7 @@ const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
 /* ===== Film du Dahira : Vlog de la Grande Ziar 2026 (mis en avant 31/12) ===== */
 const FILM_DAH={t:"Vlog de la Grande Ziar 2026",st:"Daara Jalibatoul Marahib · Touba Darou Minam",d:"4 min",img:"assets/dahira/vlog_ziar_2026.jpg",src:["https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/dahira/vlog_ziar_2026.mp4","assets/dahira/vlog_ziar_2026.mp4"]};
-const blocFilm=()=>`<button type="button" class="film-c" onclick="filmOuvre()" aria-label="Regarder le ${FILM_DAH.t}">
- <span class="film-f" style="background-image:url(${FILM_DAH.img})"></span>
- <img class="film-p" src="${FILM_DAH.img}" alt="" loading="lazy">
- <span class="film-t"><span class="film-e">Film du Dahira</span><b>${FILM_DAH.t}</b><small>${FILM_DAH.st}</small>
- <span class="film-b"><span class="film-play">${ico("play",16)}</span>Regarder · ${FILM_DAH.d}</span></span></button>`;
+const blocFilm=()=>`<button type="button" class="film-vis" onclick="filmOuvre()" aria-label="Regarder le ${FILM_DAH.t}"><img src="assets/dahira/vlog_ziar_2026_visuel.jpg" alt="${FILM_DAH.t} · ${FILM_DAH.st}" width="1600" height="800" loading="lazy"></button>`;
 function filmOuvre(){if($("#filmV"))return;document.body.insertAdjacentHTML("beforeend",`<div id="filmV" class="film-v" role="dialog" aria-label="${FILM_DAH.t}">
  <button type="button" class="film-x" onclick="filmFerme()" aria-label="Fermer">✕</button>
  <video controls autoplay playsinline preload="auto" poster="${FILM_DAH.img}">${FILM_DAH.src.map(u=>`<source src="${u}" type="video/mp4">`).join("")}</video></div>`);
