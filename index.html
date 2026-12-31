@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=28ddd218" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=ea556e0b" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3359,7 +3359,7 @@ const mxTete=(t,h)=>`<div class="mx-h"><h2>${t}</h2>${h?`<a href="${h}" class="m
 const mxCarte=(href,img,t,s,cls="",clic="")=>`<a class="mx-c ${cls}" href="${href}"${clic?` onclick="${clic}"`:""}><span class="mx-ph"><img src="${img}" alt="" loading="lazy"></span><b>${t}</b><small>${s}</small></a>`;
 const mxLigne=(href,img,icone,t,s)=>`<a class="mx-l" href="${href}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="mx-ic">${ico(icone,24)}</span>`}<span class="mid"><b>${t}</b><small>${s}</small></span>${chev()}</a>`;
 function mxUne(){let B=null;KOURELS_SONS.forEach(K=>K.ev.forEach((e,i)=>{if(!B||(e[2]||"")>(B[1][2]||""))B=[K,e,i];}));if(!B)return "";const[K,e,i]=B;
- return `<a class="mx-une mx-sec" data-c="sons" href="#ecoute-ko_${K.id}_${i}" onclick="listeKo('${K.id}',${i})"><img src="${sonR2(e[3]||K.img)}" alt=""><span class="mx-une-t"><span class="mx-eb">Nouveau · ${esc(K.court)}</span><b>${esc(e[0])}</b><small>${pl(e[4].length,"son")} · ${dureeTxt(koDur(e[4]))}</small></span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></a>`;}
+ return `<a class="mx-nv mx-sec" data-c="sons" href="#ecoute-ko_${K.id}_${i}" onclick="listeKo('${K.id}',${i})"><span class="mx-nv-ph"><img src="${sonR2(e[3]||K.img)}" alt=""></span><span class="mx-nv-b"><span class="mid"><span class="mx-eb">Nouveau · ${esc(K.court)}</span><b>${esc(e[0])}</b><small>${pl(e[4].length,"son")} · ${dureeTxt(koDur(e[4]))}</small></span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></span></a>`;}
 function mxSons(){const ko=KOURELS_SONS.map(K=>{const n=K.ev.reduce((t,e)=>t+e[4].length,0);return mxCarte("#kourel-"+K.id,K.img,esc(K.court),pl(n,"son"),"rd");}).join("");
  return `<section class="mx-sec" data-c="sons">${mxTete("Sons","#kourels-sons")}<div class="mx-rail">${ko}</div><div class="mx-lignes">
  ${SONS_RAMADAN.length?mxLigne("#ramadan-sons","assets/medias/kourels.jpg","","Sons du Ramadan","Les kourels, jour par jour"):""}
