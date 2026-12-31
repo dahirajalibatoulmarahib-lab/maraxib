@@ -73,6 +73,12 @@ export function lirePlaylist(html) {
   }
   return v;
 }
+export async function diagPlaylist(l) {
+  if (!PL_OK.has(l)) return null;
+  const html = await texte(`https://www.youtube.com/playlist?list=${l}&hl=fr`);
+  const n = (m) => html.split(m).length - 1;
+  return { taille: html.length, pvr: n('"playlistVideoRenderer"'), lockup: n('"lockupViewModel"'), vid: n('"videoId":"'), consent: n("consent.youtube"), titre: prend(html, /<title>([^<]*)<\/title>/), debut: html.slice(0, 200) };
+}
 export async function playlistYoutube(env, l) {
   if (!PL_OK.has(l)) return null;
   const k = "ytpl:" + l, now = Date.now();

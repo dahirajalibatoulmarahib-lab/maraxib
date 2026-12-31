@@ -10,7 +10,7 @@
      gardés dans cfg:rappels { clé: { e, r } } pour éviter de lister KV chaque minute
    - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
      puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
-import { etatYoutube, playlistYoutube } from "./youtube.js";
+import { etatYoutube, playlistYoutube, diagPlaylist } from "./youtube.js";
 import { lireSon, lireKurel, etatCopie, copieSuivante, copieUne } from "./r2.js";
 const SITE = "https://maraxibdigital.com/";
 const ORIGINES = ["https://maraxibdigital.com", "https://www.maraxibdigital.com", "https://dahirajalibatoulmarahib-lab.github.io"];
@@ -248,6 +248,7 @@ export default {
         return new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=120", ...cors(req, true) } });
       }
       if (chemin === "/ytpl" && req.method === "GET") {
+        if (url.searchParams.get("diag")) return json(req, await diagPlaylist(url.searchParams.get("l") || ""), 200, true);
         const d = await playlistYoutube(env, url.searchParams.get("l") || "");
         if (!d) return json(req, { erreur: "playlist inconnue" }, 404, true);
         return new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800", ...cors(req, true) } });
