@@ -71,13 +71,24 @@ export function lirePlaylist(html) {
     if (!t) continue;
     vus.add(id); v.push({ id, t: deJson(t), s: s ? +s : 0 });
   }
+  if (v.length) return v;
+  /* Nouvelle page YouTube (2026) : chaque vidéo est un « lockupViewModel » */
+  for (const bout of html.split('"lockupViewModel":{').slice(1)) {
+    const id = (bout.match(/"contentId":"([\w-]{11})"/) || [])[1];
+    if (!id || vus.has(id) || !/"contentType":"LOCKUP_CONTENT_TYPE_VIDEO"/.test(bout.slice(0, 20000))) continue;
+    const t = (bout.match(/"title":\{"content":"((?:[^"\\]|\\.)*)"/) || [])[1];
+    if (!t) continue;
+    const d = (bout.match(/"text":"(\d{1,2}(?::\d{2}){1,2})"/) || [])[1];
+    const s = d ? d.split(":").reduce((a, x) => a * 60 + +x, 0) : 0;
+    vus.add(id); v.push({ id, t: deJson(t), s });
+  }
   return v;
 }
 export async function diagPlaylist(l) {
   if (!PL_OK.has(l)) return null;
   const html = await texte(`https://www.youtube.com/playlist?list=${l}&hl=fr`);
   const n = (m) => html.split(m).length - 1;
-  return { taille: html.length, pvr: n('"playlistVideoRenderer"'), lockup: n('"lockupViewModel"'), vid: n('"videoId":"'), consent: n("consent.youtube"), titre: prend(html, /<title>([^<]*)<\/title>/), debut: html.slice(0, 200) };
+  return { taille: html.length, pvr: n('"playlistVideoRenderer"'), lockup: n('"lockupViewModel"'), vid: n('"videoId":"'), consent: n("consent.youtube"), titre: prend(html, /<title>([^<]*)<\/title>/), n: lirePlaylist(html).length, premier: lirePlaylist(html)[0] || null, ex: (html.split('"lockupViewModel":{')[1] || "").slice(0, 1200) };
 }
 export async function playlistYoutube(env, l) {
   if (!PL_OK.has(l)) return null;
