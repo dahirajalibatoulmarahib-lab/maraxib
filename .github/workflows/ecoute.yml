@@ -51,9 +51,13 @@ jobs:
             jq -n --rawfile b /tmp/son.b64 --arg m "$mime" --arg t "$consigne" \
               '{contents:[{parts:[{inline_data:{mime_type:$m,data:($b|rtrimstr("\n"))}},{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
             for model in $models; do
+             for essai in 1 2 3 4; do
               code=$(curl -s -o /tmp/rep.json -w "%{http_code}" -X POST \
                 "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent" \
                 -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @/tmp/req.json)
+              [ "$code" = "503" ] || [ "$code" = "429" ] || break
+              sleep 30
+             done
               [ "$code" = "200" ] && break
               echo "($model : erreur $code $(jq -r '.error.message // empty' /tmp/rep.json | head -c 200))" >> "$rapport"
             done

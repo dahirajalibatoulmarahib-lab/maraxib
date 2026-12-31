@@ -1,8 +1,7 @@
 {
- "lot": "ecoute-lire-1",
+ "lot": "ecoute-lire-2",
  "model": [
-  "gemini-3-pro",
-  "gemini-3-pro-preview",
+  "gemini-3.1-pro-preview",
   "gemini-3.5-flash"
  ],
  "items": [
@@ -47,24 +46,6 @@
    "son": "assets/audio/lire/mots.mp3",
    "langue": "arabe",
    "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : mots arabes simples. Il doit contenir, dans cet ordre, ces 52 éléments : 1. يَدٌ ; 2. وَلَدٌ ; 3. وَرْدَةٌ ; 4. يَمِينٌ ; 5. وَڧْتٌ ; 6. وَجْهٌ ; 7. كَأْسٌ ; 8. رَأْسٌ ; 9. سَمَاءٌ ; 10. مَاءٌ ; 11. حَائِطٌ ; 12. سُؤَالٌ ; 13. بَابٌ ; 14. دَارٌ ; 15. ذَهَبٌ ; 16. مَنْزِلٌ ; 17. مِڢْتَاحٌ ; 18. ذُبَابَةٌ ; 19. تُڢَّاحَةٌ ; 20. أُمٌّ ; 21. جَدِّي ; 22. رَبِّي ; 23. مُحَمَّدٌ ; 24. مُعَلِّمٌ ; 25. ڧَمَرٌ ; 26. رَجُلٌ ; 27. ڧَلَمٌ ; 28. جَمَلٌ ; 29. شَجَرٌ ; 30. سَمَكٌ ; 31. كِتَابٌ ; 32. تُرَابٌ ; 33. نُورٌ ; 34. دِينٌ ; 35. كَبِيرٌ ; 36. صَغِيرٌ ; 37. جَمِيلٌ ; 38. كَلْبٌ ; 39. شَمْسٌ ; 40. نَجْمٌ ; 41. ڧَلْبٌ ; 42. بَحْرٌ ; 43. عِلْمٌ ; 44. صَبْرٌ ; 45. جَدٌّ ; 46. عَمٌّ ; 47. حَڧٌّ ; 48. حَبٌّ ; 49. خَيْرٌ ; 50. بَيْتٌ ; 51. يَوْمٌ ; 52. نَوْمٌ. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 52, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-stop",
-   "son": "assets/audio/lire/stop.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : mots arabes lus avec arrêt (waqf) sur la dernière lettre. Il doit contenir, dans cet ordre, ces 8 éléments : 1. bâb ; 2. dâr ; 3. kitâb ; 4. kalb ; 5. chams ; 6. najm ; 7. bahr ; 8. jadd. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 8, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-expl",
-   "son": "assets/audio/lire/expl.mp3",
-   "langue": "français et arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh). Ce son vient d'un cours pour débutants : une explication courte pour chacune des 28 lettres arabes, dans l'ordre de l'alphabet. Écoute et réponds en français, court : 1) Langue parlée et résumé en une ligne. 2) Les lettres, syllabes ou mots arabes mal prononcés : à quel moment (minute:seconde), ce que tu entends, la bonne prononciation et la raison. Ne liste pas ce qui est correct. 3) Les erreurs d'explication (fausses règles). 4) Qualité du son. 5) Bilan : note de justesse sur 10."
-  },
-  {
-   "id": "lire-expl2",
-   "son": "assets/audio/lire/expl2.mp3",
-   "langue": "français et arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh). Ce son vient d'un cours pour débutants : les explications des leçons 4-1 à 4-4 et 5-1 à 5-4 (yâ' et wâw consonnes, hamza, lettre doublée, lire un mot, sons longs, soukoûn, chadda). Écoute et réponds en français, court : 1) Langue parlée et résumé en une ligne. 2) Les lettres, syllabes ou mots arabes mal prononcés : à quel moment (minute:seconde), ce que tu entends, la bonne prononciation et la raison. Ne liste pas ce qui est correct. 3) Les erreurs d'explication (fausses règles). 4) Qualité du son. 5) Bilan : note de justesse sur 10."
   }
  ]
 }
