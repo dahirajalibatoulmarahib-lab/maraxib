@@ -1,51 +1,37 @@
 {
- "lot": "ecoute-lire-2",
- "model": [
-  "gemini-3.1-pro-preview",
-  "gemini-3.5-flash"
- ],
- "items": [
-  {
-   "id": "lire-lettres",
-   "son": "assets/audio/lire/lettres.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : les 28 lettres de l'alphabet arabe, prononcées seules. Il doit contenir, dans cet ordre, ces 28 éléments : 1. ا ; 2. ب ; 3. ت ; 4. ث ; 5. ج ; 6. ح ; 7. خ ; 8. د ; 9. ذ ; 10. ر ; 11. ز ; 12. س ; 13. ش ; 14. ص ; 15. ض ; 16. ط ; 17. ظ ; 18. ع ; 19. غ ; 20. ڢ ; 21. ڧ ; 22. ك ; 23. ل ; 24. م ; 25. ن ; 26. ه ; 27. و ; 28. ي. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 28, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-voy",
-   "son": "assets/audio/lire/voy.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : syllabes avec voyelles brèves (fatha, kasra, damma). Il doit contenir, dans cet ordre, ces 84 éléments : 1. أَ ; 2. إِ ; 3. أُ ; 4. بَ ; 5. بِ ; 6. بُ ; 7. تَ ; 8. تِ ; 9. تُ ; 10. ثَ ; 11. ثِ ; 12. ثُ ; 13. جَ ; 14. جِ ; 15. جُ ; 16. حَ ; 17. حِ ; 18. حُ ; 19. خَ ; 20. خِ ; 21. خُ ; 22. دَ ; 23. دِ ; 24. دُ ; 25. ذَ ; 26. ذِ ; 27. ذُ ; 28. رَ ; 29. رِ ; 30. رُ ; 31. زَ ; 32. زِ ; 33. زُ ; 34. سَ ; 35. سِ ; 36. سُ ; 37. شَ ; 38. شِ ; 39. شُ ; 40. صَ ; 41. صِ ; 42. صُ ; 43. ضَ ; 44. ضِ ; 45. ضُ ; 46. طَ ; 47. طِ ; 48. طُ ; 49. ظَ ; 50. ظِ ; 51. ظُ ; 52. عَ ; 53. عِ ; 54. عُ ; 55. غَ ; 56. غِ ; 57. غُ ; 58. ڢَ ; 59. ڢِ ; 60. ڢُ ; 61. ڧَ ; 62. ڧِ ; 63. ڧُ ; 64. كَ ; 65. كِ ; 66. كُ ; 67. لَ ; 68. لِ ; 69. لُ ; 70. مَ ; 71. مِ ; 72. مُ ; 73. نَ ; 74. نِ ; 75. نُ ; 76. هَ ; 77. هِ ; 78. هُ ; 79. وَ ; 80. وِ ; 81. وُ ; 82. يَ ; 83. يِ ; 84. يُ. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 84, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-long",
-   "son": "assets/audio/lire/long.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : syllabes avec voyelles longues (aa, ii, ou). Il doit contenir, dans cet ordre, ces 84 éléments : 1. آ ; 2. إِي ; 3. أُو ; 4. بَا ; 5. بِي ; 6. بُو ; 7. تَا ; 8. تِي ; 9. تُو ; 10. ثَا ; 11. ثِي ; 12. ثُو ; 13. جَا ; 14. جِي ; 15. جُو ; 16. حَا ; 17. حِي ; 18. حُو ; 19. خَا ; 20. خِي ; 21. خُو ; 22. دَا ; 23. دِي ; 24. دُو ; 25. ذَا ; 26. ذِي ; 27. ذُو ; 28. رَا ; 29. رِي ; 30. رُو ; 31. زَا ; 32. زِي ; 33. زُو ; 34. سَا ; 35. سِي ; 36. سُو ; 37. شَا ; 38. شِي ; 39. شُو ; 40. صَا ; 41. صِي ; 42. صُو ; 43. ضَا ; 44. ضِي ; 45. ضُو ; 46. طَا ; 47. طِي ; 48. طُو ; 49. ظَا ; 50. ظِي ; 51. ظُو ; 52. عَا ; 53. عِي ; 54. عُو ; 55. غَا ; 56. غِي ; 57. غُو ; 58. ڢَا ; 59. ڢِي ; 60. ڢُو ; 61. ڧَا ; 62. ڧِي ; 63. ڧُو ; 64. كَا ; 65. كِي ; 66. كُو ; 67. لَا ; 68. لِي ; 69. لُو ; 70. مَا ; 71. مِي ; 72. مُو ; 73. نَا ; 74. نِي ; 75. نُو ; 76. هَا ; 77. هِي ; 78. هُو ; 79. وَا ; 80. وِي ; 81. وُو ; 82. يَا ; 83. يِي ; 84. يُو. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 84, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-tan",
-   "son": "assets/audio/lire/tan.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : syllabes avec tanwîn (an, in, oun). Il doit contenir, dans cet ordre, ces 84 éléments : 1. أً ; 2. أٍ ; 3. أٌ ; 4. بً ; 5. بٍ ; 6. بٌ ; 7. تً ; 8. تٍ ; 9. تٌ ; 10. ثً ; 11. ثٍ ; 12. ثٌ ; 13. جً ; 14. جٍ ; 15. جٌ ; 16. حً ; 17. حٍ ; 18. حٌ ; 19. خً ; 20. خٍ ; 21. خٌ ; 22. دً ; 23. دٍ ; 24. دٌ ; 25. ذً ; 26. ذٍ ; 27. ذٌ ; 28. رً ; 29. رٍ ; 30. رٌ ; 31. زً ; 32. زٍ ; 33. زٌ ; 34. سً ; 35. سٍ ; 36. سٌ ; 37. شً ; 38. شٍ ; 39. شٌ ; 40. صً ; 41. صٍ ; 42. صٌ ; 43. ضً ; 44. ضٍ ; 45. ضٌ ; 46. طً ; 47. طٍ ; 48. طٌ ; 49. ظً ; 50. ظٍ ; 51. ظٌ ; 52. عً ; 53. عٍ ; 54. عٌ ; 55. غً ; 56. غٍ ; 57. غٌ ; 58. ڢً ; 59. ڢٍ ; 60. ڢٌ ; 61. ڧً ; 62. ڧٍ ; 63. ڧٌ ; 64. كً ; 65. كٍ ; 66. كٌ ; 67. لً ; 68. لٍ ; 69. لٌ ; 70. مً ; 71. مٍ ; 72. مٌ ; 73. نً ; 74. نٍ ; 75. نٌ ; 76. هً ; 77. هٍ ; 78. هٌ ; 79. وً ; 80. وٍ ; 81. وٌ ; 82. يً ; 83. يٍ ; 84. يٌ. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 84, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-souk",
-   "son": "assets/audio/lire/souk.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : syllabes avec soukoûn (voyelle puis lettre sans voyelle). Il doit contenir, dans cet ordre, ces 81 éléments : 1. أَبْ ; 2. إِبْ ; 3. أُبْ ; 4. أَتْ ; 5. إِتْ ; 6. أُتْ ; 7. أَثْ ; 8. إِثْ ; 9. أُثْ ; 10. أَجْ ; 11. إِجْ ; 12. أُجْ ; 13. أَحْ ; 14. إِحْ ; 15. أُحْ ; 16. أَخْ ; 17. إِخْ ; 18. أُخْ ; 19. أَدْ ; 20. إِدْ ; 21. أُدْ ; 22. أَذْ ; 23. إِذْ ; 24. أُذْ ; 25. أَرْ ; 26. إِرْ ; 27. أُرْ ; 28. أَزْ ; 29. إِزْ ; 30. أُزْ ; 31. أَسْ ; 32. إِسْ ; 33. أُسْ ; 34. أَشْ ; 35. إِشْ ; 36. أُشْ ; 37. أَصْ ; 38. إِصْ ; 39. أُصْ ; 40. أَضْ ; 41. إِضْ ; 42. أُضْ ; 43. أَطْ ; 44. إِطْ ; 45. أُطْ ; 46. أَظْ ; 47. إِظْ ; 48. أُظْ ; 49. أَعْ ; 50. إِعْ ; 51. أُعْ ; 52. أَغْ ; 53. إِغْ ; 54. أُغْ ; 55. أَڢْ ; 56. إِڢْ ; 57. أُڢْ ; 58. أَڧْ ; 59. إِڧْ ; 60. أُڧْ ; 61. أَكْ ; 62. إِكْ ; 63. أُكْ ; 64. أَلْ ; 65. إِلْ ; 66. أُلْ ; 67. أَمْ ; 68. إِمْ ; 69. أُمْ ; 70. أَنْ ; 71. إِنْ ; 72. أُنْ ; 73. أَهْ ; 74. إِهْ ; 75. أُهْ ; 76. أَوْ ; 77. إِوْ ; 78. أُوْ ; 79. أَيْ ; 80. إِيْ ; 81. أُيْ. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 81, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-chad",
-   "son": "assets/audio/lire/chad.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : syllabes avec chadda (lettre doublée). Il doit contenir, dans cet ordre, ces 81 éléments : 1. أَبَّ ; 2. إِبِّ ; 3. أُبُّ ; 4. أَتَّ ; 5. إِتِّ ; 6. أُتُّ ; 7. أَثَّ ; 8. إِثِّ ; 9. أُثُّ ; 10. أَجَّ ; 11. إِجِّ ; 12. أُجُّ ; 13. أَحَّ ; 14. إِحِّ ; 15. أُحُّ ; 16. أَخَّ ; 17. إِخِّ ; 18. أُخُّ ; 19. أَدَّ ; 20. إِدِّ ; 21. أُدُّ ; 22. أَذَّ ; 23. إِذِّ ; 24. أُذُّ ; 25. أَرَّ ; 26. إِرِّ ; 27. أُرُّ ; 28. أَزَّ ; 29. إِزِّ ; 30. أُزُّ ; 31. أَسَّ ; 32. إِسِّ ; 33. أُسُّ ; 34. أَشَّ ; 35. إِشِّ ; 36. أُشُّ ; 37. أَصَّ ; 38. إِصِّ ; 39. أُصُّ ; 40. أَضَّ ; 41. إِضِّ ; 42. أُضُّ ; 43. أَطَّ ; 44. إِطِّ ; 45. أُطُّ ; 46. أَظَّ ; 47. إِظِّ ; 48. أُظُّ ; 49. أَعَّ ; 50. إِعِّ ; 51. أُعُّ ; 52. أَغَّ ; 53. إِغِّ ; 54. أُغُّ ; 55. أَڢَّ ; 56. إِڢِّ ; 57. أُڢُّ ; 58. أَڧَّ ; 59. إِڧِّ ; 60. أُڧُّ ; 61. أَكَّ ; 62. إِكِّ ; 63. أُكُّ ; 64. أَلَّ ; 65. إِلِّ ; 66. أُلُّ ; 67. أَمَّ ; 68. إِمِّ ; 69. أُمُّ ; 70. أَنَّ ; 71. إِنِّ ; 72. أُنُّ ; 73. أَهَّ ; 74. إِهِّ ; 75. أُهُّ ; 76. أَوَّ ; 77. إِوِّ ; 78. أُوُّ ; 79. أَيَّ ; 80. إِيِّ ; 81. أُيُّ. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 81, et note de justesse sur 10."
-  },
-  {
-   "id": "lire-mots",
-   "son": "assets/audio/lire/mots.mp3",
-   "langue": "arabe",
-   "consigne": "Tu es un professeur de lecture du Coran (lecture Warsh d'après Nâfi', écriture maghrébine : ڢ = fâ', ڧ = qâf). Ce son vient d'un cours pour débutants : mots arabes simples. Il doit contenir, dans cet ordre, ces 52 éléments : 1. يَدٌ ; 2. وَلَدٌ ; 3. وَرْدَةٌ ; 4. يَمِينٌ ; 5. وَڧْتٌ ; 6. وَجْهٌ ; 7. كَأْسٌ ; 8. رَأْسٌ ; 9. سَمَاءٌ ; 10. مَاءٌ ; 11. حَائِطٌ ; 12. سُؤَالٌ ; 13. بَابٌ ; 14. دَارٌ ; 15. ذَهَبٌ ; 16. مَنْزِلٌ ; 17. مِڢْتَاحٌ ; 18. ذُبَابَةٌ ; 19. تُڢَّاحَةٌ ; 20. أُمٌّ ; 21. جَدِّي ; 22. رَبِّي ; 23. مُحَمَّدٌ ; 24. مُعَلِّمٌ ; 25. ڧَمَرٌ ; 26. رَجُلٌ ; 27. ڧَلَمٌ ; 28. جَمَلٌ ; 29. شَجَرٌ ; 30. سَمَكٌ ; 31. كِتَابٌ ; 32. تُرَابٌ ; 33. نُورٌ ; 34. دِينٌ ; 35. كَبِيرٌ ; 36. صَغِيرٌ ; 37. جَمِيلٌ ; 38. كَلْبٌ ; 39. شَمْسٌ ; 40. نَجْمٌ ; 41. ڧَلْبٌ ; 42. بَحْرٌ ; 43. عِلْمٌ ; 44. صَبْرٌ ; 45. جَدٌّ ; 46. عَمٌّ ; 47. حَڧٌّ ; 48. حَبٌّ ; 49. خَيْرٌ ; 50. بَيْتٌ ; 51. يَوْمٌ ; 52. نَوْمٌ. Écoute très attentivement et réponds en français, court : 1) Les éléments mal prononcés : numéro, élément attendu, ce que tu entends, et la raison (point de sortie de la lettre, voyelle, longueur, emphase, chadda, tanwîn, arrêt). Ne liste pas ceux qui sont corrects. 2) Les éléments manquants, en trop ou dans le désordre. 3) Qualité du son (bruit, coupures, volume). 4) Bilan : nombre d'éléments mal prononcés sur 52, et note de justesse sur 10."
-  }
- ]
+  "lot": "ecoute-voix-1",
+  "model": [
+    "gemini-3.1-pro-preview",
+    "gemini-3.5-flash"
+  ],
+  "items": [
+    {
+      "id": "seny",
+      "son": "assets/voix/mara-voix-1/seny.mp3",
+      "langue": "français",
+      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
+      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
+    },
+    {
+      "id": "isaiah",
+      "son": "assets/voix/mara-voix-1/isaiah.mp3",
+      "langue": "français",
+      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
+      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
+    },
+    {
+      "id": "martin-dore",
+      "son": "assets/voix/mara-voix-1/martin-dore.mp3",
+      "langue": "français",
+      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
+      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
+    },
+    {
+      "id": "helene",
+      "son": "assets/voix/mara-voix-1/helene.mp3",
+      "langue": "français",
+      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
+      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
+    }
+  ]
 }
