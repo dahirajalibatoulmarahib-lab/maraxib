@@ -35,6 +35,12 @@ jobs:
           for i in $(seq 0 $((n-1))); do
             id=$(jq -r ".items[$i].id" voix/demande.json)
             voice=$(jq -r ".items[$i].voice // \"JBFqnCBsd6RMkjVDRZzb\"" voix/demande.json)
+            case "$voice" in nom:*)
+              nom="${voice#nom:}"
+              voice=$(curl -s "https://api.elevenlabs.io/v1/voices" -H "xi-api-key: $ELEVENLABS_API_KEY" | jq -r --arg n "$nom" '[.voices[]? | select((.name|ascii_downcase)==($n|ascii_downcase))][0].voice_id // empty')
+              echo "$id: voix « $nom » -> ${voice:-introuvable}" >> "$rapport"
+              [ -z "$voice" ] && continue;;
+            esac
             body=$(jq -c ".items[$i] | {text, model_id: (.model // \"eleven_multilingual_v2\")} + (if .language then {language_code: .language} else {} end)" voix/demande.json)
             code=$(curl -s -o "$out/$id.mp3" -w "%{http_code}" -X POST \
               "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
