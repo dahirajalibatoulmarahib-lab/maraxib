@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl3" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl4" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3402,13 +3402,13 @@ async function plCharge(l){if(PLV[l])return PLV[l];try{const c=sessionStorage.ge
 const dureeYT=s=>{if(!s)return "";const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`;};
 const lecteurYT=(z,id)=>`<div id="dj-${z}"><button type="button" class="dir-pv" onclick="joueYT('${z}','${id}',true)" aria-label="Regarder"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>`;
 const aideHD=`<p class="muted" style="margin:0;font-size:.8rem">Meilleure image : touchez ⚙ dans le lecteur, puis Qualité, puis 1080p.</p>`;
-const listeYT=(z,V)=>aideHD+`<div class="dir-liste">${V.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${z}','${x.id}',true)"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b><small>${[x.ev?esc(x.ev):"",dureeYT(x.s)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
+const listeYT=(z,V)=>aideHD+`<div class="dir-liste">${V.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${z}','${x.id}',true)"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b><small>${[x.n?vuesTxt(x.n):"",x.ev?esc(x.ev):"",dureeYT(x.s)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
 /* Kourels repérés dans le titre des vidéos (titre sans accents, en minuscules) */
 const KO_VID=[["nurud-darayni","Nûrud Dârayni",/\bn(u|ou)+r?(u|ou)?d?\s*d+a+r+a*y?ni/],["mafatihul-bichri","Mafatihul Bichri",/mafatih\w*\s*bi\w*ri/],["asna-khadim","Asnâ Khadim",/asna\s*kh?adim/],
  ["serigne-saliou","Serigne Saliou Mbacké",/s(er|e)?igne\s*saliou/],["wakeur-serigne-massamba","Wakeur Serigne Massamba",/mass?amba/],["abdul-ahad","Cheikh Abdul Ahad Mbacké",/abd[ou]u?l?\s*ah?ad/],
  ["serigne-mahib","Serigne Mahib",/serigne\s*mahib/],["naylul-maram","Naylul Maram",/naylul\s*maram/],["mashrabu-safi","Kurel Mashrabu Safi",/k(u|ou)rel\s*mach?s?h?rabu?s?\s*safi/],["tuut-tank","Tuut Tank (HTDKH)",/\bt(u|o)+u?t+\s*t?[aq]n+k|\btuk\s*tank/],["htdkh","HTDKH · Darou Khoudoss",/htdkh|darou?\s*kh?ou?do?u?ss/]];
 async function koVideos(){const P=MX_PL.filter(p=>p.g==="ko"),R=await Promise.all(P.map(p=>plCharge(p.list)));const T={};KO_VID.forEach(k=>T[k[0]]=[]);const vus=new Set();
- R.forEach((d,i)=>{if(!d)return;d.v.forEach(x=>{if(vus.has(x.id))return;const n=sansAcc(x.t),k=KO_VID.find(k=>k[2].test(n));if(k){vus.add(x.id);T[k[0]].push({...x,ev:P[i].t});}});});return T;}
+ R.forEach((d,i)=>{if(!d)return;d.v.forEach(x=>{if(vus.has(x.id))return;const n=sansAcc(x.t),k=KO_VID.find(k=>k[2].test(n));if(k){vus.add(x.id);T[k[0]].push({...x,ev:P[i].t});}});});Object.values(T).forEach(L=>L.sort((a,b)=>(b.n||0)-(a.n||0)));return T;}
 /* Les prestations des kourels les plus regardées sur YouTube (vues depuis toujours), proposées en premier (demande d'Ousmane, 31/12) */
 const vuesTxt=n=>n>=1e6?`${String(Math.round(n/1e5)/10).replace(".",",")} M de vues`:n>=1e3?`${Math.round(n/1e3)} k vues`:`${n} vues`;
 async function koPop(max=12){const P=MX_PL.filter(p=>p.g==="ko"),R=await Promise.all(P.map(p=>plCharge(p.list))),vus=new Set(),A=[];
