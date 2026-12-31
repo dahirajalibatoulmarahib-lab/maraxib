@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl2" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl3" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3393,12 +3393,12 @@ const MX_PL=[
 const MX_PLG=[["ko","Kourels","#videos-kourels"],["di","Discours de Serigne Mountakha"],["in","Infos"],["ms","Al Mashrabu Safi"],["xa","Xassidas et Coran"]];
 const mxPlCarte=p=>mxCarte("#video-"+p.id,`https://i.ytimg.com/vi/${p.img}/hqdefault.jpg`,esc(p.t),`${esc(p.s)} · ${esc(p.par)}`,"lg");
 /* Onglet Tout : seulement les kourels ; onglet Vidéos : un rang par thème */
-const mxPlRangs=()=>MX_PLG.map(([g,t,h],i)=>{const L=MX_PL.filter(p=>p.g===g);if(!L.length)return "";
+const mxPlRangs=()=>`<div class="mx-pl" id="mxPop"></div>`+MX_PLG.map(([g,t,h],i)=>{const L=MX_PL.filter(p=>p.g===g);if(!L.length)return "";
  return `<div class="mx-pl${i?" mx-vo":""}"><div class="mx-plt"><h3 class="mx-plh">${t}</h3>${h?`<a href="${h}" class="mx-tout">Par kourel${ico("droite",15)}</a>`:""}</div><div class="mx-rail">${L.map(mxPlCarte).join("")}</div></div>`;}).join("");
 /* Vidéos d'une playlist, lues par le service Cloudflare (/ytpl) et gardées le temps de la visite */
 const PLV={};
-async function plCharge(l){if(PLV[l])return PLV[l];try{const c=sessionStorage.getItem("ytpl-"+l);if(c){PLV[l]=JSON.parse(c);return PLV[l];}}catch(e){}
- try{const r=await fetch(PUSH_API+"/ytpl?l="+encodeURIComponent(l));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.v)&&d.v.length){PLV[l]=d;try{sessionStorage.setItem("ytpl-"+l,JSON.stringify(d));}catch(e){}return d;}}}catch(e){}return null;}
+async function plCharge(l){if(PLV[l])return PLV[l];try{const c=sessionStorage.getItem("ytpl2-"+l);if(c){PLV[l]=JSON.parse(c);return PLV[l];}}catch(e){}
+ try{const r=await fetch(PUSH_API+"/ytpl?l="+encodeURIComponent(l));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.v)&&d.v.length){PLV[l]=d;try{sessionStorage.setItem("ytpl2-"+l,JSON.stringify(d));}catch(e){}return d;}}}catch(e){}return null;}
 const dureeYT=s=>{if(!s)return "";const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`;};
 const lecteurYT=(z,id)=>`<div id="dj-${z}"><button type="button" class="dir-pv" onclick="joueYT('${z}','${id}',true)" aria-label="Regarder"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>`;
 const listeYT=(z,V)=>`<div class="dir-liste">${V.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${z}','${x.id}',true)"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b><small>${[x.ev?esc(x.ev):"",dureeYT(x.s)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
@@ -3408,14 +3408,20 @@ const KO_VID=[["nurud-darayni","Nûrud Dârayni",/\bn(u|ou)+r?(u|ou)?d?\s*d+a+r+
  ["serigne-mahib","Serigne Mahib",/serigne\s*mahib/],["htdkh","Darou Khoudoss (HTDKH)",/htdkh|darou?\s*kh?ou?do?u?ss/]];
 async function koVideos(){const P=MX_PL.filter(p=>p.g==="ko"),R=await Promise.all(P.map(p=>plCharge(p.list)));const T={};KO_VID.forEach(k=>T[k[0]]=[]);const vus=new Set();
  R.forEach((d,i)=>{if(!d)return;d.v.forEach(x=>{if(vus.has(x.id))return;const n=sansAcc(x.t),k=KO_VID.find(k=>k[2].test(n));if(k){vus.add(x.id);T[k[0]].push({...x,ev:P[i].t});}});});return T;}
+/* Les prestations des kourels les plus regardées sur YouTube (vues depuis toujours), proposées en premier (demande d'Ousmane, 31/12) */
+const vuesTxt=n=>n>=1e6?`${String(Math.round(n/1e5)/10).replace(".",",")} M de vues`:n>=1e3?`${Math.round(n/1e3)} k vues`:`${n} vues`;
+async function koPop(max=12){const P=MX_PL.filter(p=>p.g==="ko"),R=await Promise.all(P.map(p=>plCharge(p.list))),vus=new Set(),A=[];
+ R.forEach((d,i)=>{if(d)d.v.forEach(x=>{if(!x.n||vus.has(x.id))return;vus.add(x.id);A.push({...x,ev:P[i].t});});});return A.sort((a,b)=>b.n-a.n).slice(0,max);}
+const carteVid=x=>`<a class="mx-c lg" href="https://www.youtube.com/watch?v=${x.id}" onclick="regardeYT('${x.id}',this.dataset.t);return false" data-t="${esc(x.t)}"><span class="mx-ph"><img src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" loading="lazy"></span><b class="mx-2l">${esc(x.t)}</b><small>${vuesTxt(x.n)} · ${esc(x.ev)}</small></a>`;
+async function popRemplir(){const z=$("#mxPop");if(!z)return;const L=await koPop();if(!L.length){z.remove();return;}z.innerHTML=`<div class="mx-plt"><h3 class="mx-plh">Les plus regardées</h3></div><div class="mx-rail">${L.map(carteVid).join("")}</div>`;}
 let KO_ONG="kourel";
 function koOng(o){KO_ONG=o;document.querySelectorAll(".ko-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.o===o?"true":"false"));document.querySelectorAll(".ko-z").forEach(z=>z.hidden=z.dataset.o!==o);}
-PAGES["videos-kourels"]=()=>{setTimeout(async()=>{koOng(KO_ONG);const T=await koVideos(),z=$("#koNoms");if(!z||location.hash!=="#videos-kourels")return;
+PAGES["videos-kourels"]=()=>{setTimeout(async()=>{koOng(KO_ONG);popRemplir();const T=await koVideos(),z=$("#koNoms");if(!z||location.hash!=="#videos-kourels")return;
   const L=KO_VID.filter(k=>T[k[0]].length);z.innerHTML=L.length?`<div class="fine">${L.map(k=>`<a class="ligne lp" href="#videos-kourel-${k[0]}"><span class="dir-av dir-av0">${esc(initiales(k[1])||k[1][0])}</span><span class="mid"><b>${k[1]}</b><small>${pl(T[k[0]].length,"vidéo")}</small></span>${chev()}</a>`).join("")}</div>`:`<p class="muted centre" style="padding:24px 0">Impossible de charger les vidéos pour le moment.</p>`;},0);
  const P=MX_PL.filter(p=>p.g==="ko");
  return `${entete("t-mos","Médiathèque · Vidéos","Kourels en vidéo","Les prestations des kourels, par kourel ou par événement.","","#medias")}
  <div class="wrap stack mx" style="gap:16px"><div class="onglets-k ko-tabs" role="tablist"><button type="button" role="tab" data-o="kourel" onclick="koOng('kourel')">Par kourel</button><button type="button" role="tab" data-o="evenement" onclick="koOng('evenement')">Par événement</button></div>
- <div class="ko-z" data-o="kourel" id="koNoms"><p class="muted centre" style="padding:24px 0">Chargement des vidéos…</p></div>
+ <div class="mx-pl" id="mxPop" style="margin-top:0"></div><div class="ko-z" data-o="kourel" id="koNoms"><p class="muted centre" style="padding:24px 0">Chargement des vidéos…</p></div>
  <div class="ko-z mx-lignes" data-o="evenement" hidden>${P.map(p=>`<a class="mx-l" href="#video-${p.id}"><img src="https://i.ytimg.com/vi/${p.img}/mqdefault.jpg" alt="" loading="lazy" style="aspect-ratio:16/9;width:96px;height:auto;object-fit:cover"><span class="mid"><b>${esc(p.t)}</b><small>${esc(p.s)} · ${esc(p.par)}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;};
 KO_VID.forEach(([slug,nom])=>{PAGES["videos-kourel-"+slug]=()=>{setTimeout(async()=>{const T=await koVideos(),z=$("#koZone");if(!z||location.hash!=="#videos-kourel-"+slug)return;const V=T[slug]||[];
   z.innerHTML=V.length?lecteurYT("kv",V[0].id)+listeYT("kv",V):`<p class="muted centre" style="padding:24px 0">Impossible de charger les vidéos pour le moment.</p>`;},0);
@@ -3426,7 +3432,7 @@ MX_PL.forEach(p=>{PAGES["video-"+p.id]=()=>{setTimeout(async()=>{const d=await p
  <p class="muted" style="margin:0;font-size:.86rem">Touchez l'icône de liste dans le lecteur pour choisir une vidéo.</p></div>
  <a class="dir-ouvre" href="https://www.youtube.com/playlist?list=${p.list}" target="_blank" rel="noopener">${ytLogo(12)} Ouvrir sur YouTube · ${esc(p.par)}</a></div>${pied()}`;};});
 const mxVideos=()=>`<section class="mx-sec" data-c="videos">${mxTete("Vidéos","")}<a class="mx-une mx-v" href="#direct"><img src="assets/medias/direct.jpg" alt="" loading="lazy"><span class="mx-une-t"><span class="mx-eb">En direct et en replay</span><b>Al Khadimiyyah · Bichri TV · Al Mouridiyyah</b><small>Xassida Lyrics et les chaînes mourides</small></span><span id="pDirect" class="dir-badge dir-pm mx-live" hidden><i class="pt-live"></i>LIVE</span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></a>${mxPlRangs()}</section>`;
-PAGES.medias=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);},0);const T=[["tout","Tout"],["sons","Sons"],["podcasts","Podcasts"],["tarikh","Tarikh"],["videos","Vidéos"]];
+PAGES.medias=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);popRemplir();},0);const T=[["tout","Tout"],["sons","Sons"],["podcasts","Podcasts"],["tarikh","Tarikh"],["videos","Vidéos"]];
  return `<div class="env-sobre mx"><section class="tete-k"><div class="wrap"><h1>Médiathèque</h1><div class="onglets-k mx-tabs" role="tablist">${T.map(([c,t])=>`<button type="button" role="tab" data-c="${c}" aria-selected="${MXC===c}" onclick="mxFiltre('${c}')">${t}</button>`).join("")}</div></div></section>
  <div class="wrap" style="padding-top:18px">${repEcoute(false)}${mxUne()}${mxSons()}${mxPodcasts()}${mxTarikh()}${mxVideos()}</div></div>${pied()}`;};
 /* Médiathèque > Tarikh (29/12, demande d'Ousmane) : toutes les histoires au même endroit. Histoire de l'islam et du Prophète (PSL) : à venir, tirée des écrits de Serigne Touba. */
