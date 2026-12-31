@@ -1,0 +1,49 @@
+# Cherche des voix dans la bibliothèque ElevenLabs (ne coûte aucun crédit) et télécharge leurs extraits.
+# voix/recherche.json : {"lot":"recherche-1","max":12,"requetes":["language=fr&gender=male&use_cases=narrative_story"]}
+# Résultat : assets/voix/recherche/<lot>/liste.json + extraits mp3
+name: Recherche voix ElevenLabs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "voix/recherche.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recherche:
+    runs-on: ubuntu-latest
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chercher
+        run: |
+          lot=$(jq -r '.lot' voix/recherche.json); max=$(jq -r '.max // 12' voix/recherche.json)
+          out="assets/voix/recherche/$lot"; mkdir -p "$out"; echo '[]' > /tmp/tout.json
+          jq -r '.requetes[]' voix/recherche.json | while read -r q; do
+            code=$(curl -s -o /tmp/r.json -w "%{http_code}" "https://api.elevenlabs.io/v1/shared-voices?page_size=100&$q" -H "xi-api-key: $ELEVENLABS_API_KEY")
+            echo "$q -> $code" >> "$out/rapport.txt"
+            if [ "$code" = "200" ]; then
+              jq --arg q "$q" '[.voices[] | {voice_id, public_owner_id, name, gender, age, accent, language, locale, descriptive, use_case, category, description: (.description // "" | .[0:300]), preview_url, usage_1y: .usage_character_count_1y, cloned: .cloned_by_count, free: .free_users_allowed, requete: $q}]' /tmp/r.json > /tmp/p.json
+              jq -s '.[0] + .[1] | unique_by(.voice_id)' /tmp/tout.json /tmp/p.json > /tmp/t2.json && mv /tmp/t2.json /tmp/tout.json
+            else
+              head -c 300 /tmp/r.json >> "$out/rapport.txt"; echo >> "$out/rapport.txt"
+            fi
+          done
+          cp /tmp/tout.json "$out/liste.json"
+          echo "voix trouvees: $(jq length "$out/liste.json")" >> "$out/rapport.txt"
+          jq -r --argjson m "$max" '.[0:$m][] | select(.preview_url != null) | "\(.voice_id) \(.preview_url)"' "$out/liste.json" | while read -r id url; do
+            curl -s -L -o "$out/$id.mp3" "$url" || rm -f "$out/$id.mp3"
+          done
+          cat "$out/rapport.txt"
+      - name: Enregistrer
+        run: |
+          git config user.name "MaraXib Digital"
+          git config user.email "noreply@anthropic.com"
+          git add assets/voix/recherche
+          git commit -m "Recherche voix : $(jq -r '.lot' voix/recherche.json)" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

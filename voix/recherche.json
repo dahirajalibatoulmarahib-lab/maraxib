@@ -1,0 +1,12 @@
+{
+ "lot": "recherche-1",
+ "max": 0,
+ "requetes": [
+  "language=fr&gender=male&use_cases=narrative_story",
+  "language=fr&gender=male&use_cases=informative_educational",
+  "language=fr&gender=female&use_cases=narrative_story",
+  "language=fr&gender=female&use_cases=informative_educational",
+  "language=fr&search=emotional",
+  "language=fr&search=warm"
+ ]
+}
