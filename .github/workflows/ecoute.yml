@@ -1,0 +1,69 @@
+# Gemini écoute des sons (voix de Mara, traductions) et donne son avis.
+# Il faut le secret GEMINI_API_KEY (Settings > Secrets and variables > Actions).
+# voix/ecoute.json : {"lot":"ecoute-1","model":"gemini-2.5-flash","items":[{"id":"...","son":"assets/voix/.../x.mp3","texte":"texte attendu","langue":"français"}]}
+# Rapport : assets/voix/ecoute/<lot>.md
+name: Ecoute Gemini
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "voix/ecoute.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecoute
+  cancel-in-progress: false
+
+jobs:
+  ecoute:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Faire écouter par Gemini
+        run: |
+          lot=$(jq -r '.lot' voix/ecoute.json)
+          model=$(jq -r '.model // "gemini-2.5-flash"' voix/ecoute.json)
+          mkdir -p assets/voix/ecoute
+          rapport="assets/voix/ecoute/$lot.md"
+          echo "# Écoute Gemini : $lot ($model)" > "$rapport"
+          if [ -z "$GEMINI_API_KEY" ]; then echo "cle: absente" >> "$rapport"; cat "$rapport"; exit 0; fi
+          echo "cle: presente" >> "$rapport"
+          n=$(jq '.items|length' voix/ecoute.json)
+          for i in $(seq 0 $((n-1))); do
+            id=$(jq -r ".items[$i].id" voix/ecoute.json)
+            son=$(jq -r ".items[$i].son" voix/ecoute.json)
+            texte=$(jq -r ".items[$i].texte // \"\"" voix/ecoute.json)
+            langue=$(jq -r ".items[$i].langue // \"français\"" voix/ecoute.json)
+            echo "" >> "$rapport"; echo "## $id" >> "$rapport"; echo "Son : $son" >> "$rapport"
+            if [ ! -f "$son" ]; then echo "son introuvable" >> "$rapport"; continue; fi
+            case "$son" in *.wav) mime=audio/wav;; *.ogg) mime=audio/ogg;; *.m4a) mime=audio/mp4;; *) mime=audio/mp3;; esac
+            base64 -w0 "$son" > /tmp/son.b64
+            consigne="Tu es un correcteur exigeant de voix off pour une application d'enseignement religieux mouride (Sénégal). Langue attendue : $langue. Texte que la voix devait dire : « $texte ». Écoute le son et réponds en français, court, avec ces rubriques : 1) Transcription exacte de ce que tu entends. 2) Écarts avec le texte attendu (mots oubliés, ajoutés, changés). 3) Mots mal prononcés, en particulier les mots arabes ou wolof, avec la bonne prononciation. 4) Clarté, naturel et émotion (note sur 10 pour chacun). 5) Corrections conseillées (texte à modifier, réglages de voix)."
+            jq -n --rawfile b /tmp/son.b64 --arg m "$mime" --arg t "$consigne" \
+              '{contents:[{parts:[{inline_data:{mime_type:$m,data:($b|rtrimstr("\n"))}},{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
+            code=$(curl -s -o /tmp/rep.json -w "%{http_code}" -X POST \
+              "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent" \
+              -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @/tmp/req.json)
+            if [ "$code" = "200" ]; then
+              jq -r '[.candidates[0].content.parts[]?.text // empty]|join("\n")' /tmp/rep.json >> "$rapport"
+            else
+              echo "erreur $code $(jq -r '.error.message // empty' /tmp/rep.json | head -c 400)" >> "$rapport"
+            fi
+          done
+          rm -f /tmp/son.b64 /tmp/req.json /tmp/rep.json
+          cat "$rapport"
+
+      - name: Enregistrer
+        run: |
+          git config user.name "MaraXib Digital"
+          git config user.email "noreply@anthropic.com"
+          git add assets/voix/ecoute
+          git commit -m "Écoute Gemini : $(jq -r '.lot' voix/ecoute.json)" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

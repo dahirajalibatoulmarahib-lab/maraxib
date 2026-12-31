@@ -1,0 +1,7 @@
+{
+ "lot": "ecoute-1",
+ "model": "gemini-2.5-flash",
+ "items": [
+  {"id": "mara-essai-2-fr", "son": "assets/voix/mara-essai-2/fr-1-yeene.mp3", "langue": "français", "texte": "Notre formulation de l'intention. La règle de la formulation de l'intention consiste en ce qu'elle se fasse au moment du Takbîr de la sacralisation."}
+ ]
+}
