@@ -37,7 +37,9 @@ jobs:
             voice=$(jq -r ".items[$i].voice // \"JBFqnCBsd6RMkjVDRZzb\"" voix/demande.json)
             case "$voice" in nom:*)
               nom="${voice#nom:}"
-              voice=$(curl -s "https://api.elevenlabs.io/v1/voices" -H "xi-api-key: $ELEVENLABS_API_KEY" | jq -r --arg n "$nom" '[.voices[]? | select((.name|ascii_downcase)==($n|ascii_downcase))][0].voice_id // empty')
+              curl -s "https://api.elevenlabs.io/v1/voices?show_legacy=true" -H "xi-api-key: $ELEVENLABS_API_KEY" > /tmp/voix.json
+              voice=$(jq -r --arg n "$nom" '[.voices[]? | select((.name|ascii_downcase|ltrimstr(" ")|rtrimstr(" ")) | startswith($n|ascii_downcase))][0].voice_id // empty' /tmp/voix.json)
+              [ -z "$voice" ] && echo "voix du compte (hors bibliothèque): $(jq -r '[.voices[]? | select(.category != "premade") | "\(.name) [\(.category)]"] | join(" ; ")' /tmp/voix.json) $(jq -r '.detail.message // empty' /tmp/voix.json)" >> "$rapport"
               echo "$id: voix « $nom » -> ${voice:-introuvable}" >> "$rapport"
               [ -z "$voice" ] && continue;;
             esac
