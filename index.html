@@ -1820,7 +1820,7 @@ function pageGD(k){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L
  return `<div class="wrap etroit" style="padding-top:14px"><a href="#lecons" class="lien-or">← Leçons</a>
   ${gdCouv(t,"zc-tete",`<div><b>${esc(t.t)}</b><small>${L.length} leçons${lu?` · ${lu} lue${lu>1?"s":""}`:""}</small></div>`)}
   <div class="gd-prog" aria-label="${lu} leçons lues sur ${L.length}"><i style="width:${Math.round(lu*100/L.length)}%"></i></div>
-  ${k==="priere"?`<a href="#mara-julli" class="gd-hero"><span class="gd-hero-t"><span class="gd-hero-eb">Avec Mara</span><b>Faratay julli</b><small>Les 15 farata de la prière, geste par geste</small><span class="gd-hero-bt">Commencer ${icoFl}</span></span><img src="assets/mara-julli/p04.webp?v=3" alt="Mara au kàbbar" loading="lazy"></a>`:""}
+  ${k==="priere"?`<a href="#mara-julli" class="gd-hero"><span class="gd-hero-t"><span class="gd-hero-eb">Avec Mara</span><b>Faratay julli yi</b><small>Les 15 farata de la prière, geste par geste</small><span class="gd-hero-bt">Commencer ${icoFl}</span></span><img src="assets/mara-julli/p04.webp?v=3" alt="Mara au kàbbar" loading="lazy"></a>`:""}
   <div class="gd-liste">${L.map((l,i)=>`<a class="gd-l${gdLu(k,i+1)?" lu":""}" href="#lecons-${k}-${i+1}"><span class="zc-n">${gdLu(k,i+1)?"✓":i+1}</span><span><strong>Leçon ${i+1} · ${esc(l.t)}</strong>${(()=>{const M=window.MARA_LECONS&&MARA_LECONS[k+"-"+(i+1)];return M?`<em class="gd-bad">${M.motion?"En images":"Avec Mara"}</em>`:"";})()}<small>${esc(l.r)}</small></span><span class="zc-fl">${icoFl}</span></a>`).join("")}</div>${FT_K.includes(k)?`<div style="margin-top:16px">${exfCarte("farata")}</div>`:""}</div>${pied()}`;}
 function luGD(k,n,b){const c=k+"-"+n;if(GD_LU[c])delete GD_LU[c];else GD_LU[c]=1;gdSauve();b.classList.toggle("on",!!GD_LU[c]);b.textContent=GD_LU[c]?"✓ Leçon lue":"Marquer comme lue";}
 function pageGDL(k,n){if(!GD)return gdCharge();const t=GD.themes.find(x=>x.k===k),L=GD.lecons[k];if(!t||!L||!L[n-1])return pageGD(k);
@@ -3378,7 +3378,7 @@ function mxPodcasts(){const C=[];const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LIST
  if(RAFAHI_ON)C.push(mxCarte("#ecoute-raf_tout","assets/img/serigne_rafahi_carte.jpg","Serigne Ahmadou Rafahi Mbacké",`Khutbas · ${pl(KH_RAF.length,"son")}`,"lg"));
  TG_AUT.forEach((t,a)=>{const S=tgSons(a);C.push(mxCarte("#ecoute-tga_"+a,TG_PH[a]?TG_PH[a][0]:"assets/icons/icon-192.png",esc(t),`${pl(S.length,"son")} · ${dureeTxt(S.reduce((x,y)=>x+y[2],0))}`,"lg"));});
  return `<section class="mx-sec" data-c="podcasts">${mxTete("Podcasts","#podcast")}<div class="mx-rail">${C.join("")}</div></section>`;}
-const MX_TARIKH=[["#mouridisme","tarikh_touba","Xam Yoonu Murid","Taarixu yoonu murid"],["#mouridisme-serigne-touba","tarikh_st","Cheikh Ahmadou Bamba","Sa vie"],["#mouridisme-cheikh-ibra","tarikh_cif","Mame Cheikh Ibrahima Fall","Sa vie"],["#wax-cif","tarikh_wax","Wax Mame Cheikh","Ses paroles en wolof"],["#mouridisme-khalifes","tarikh_khalifes","Les khalifes","Les 8 khalifes"],["#histoire-daara","tarikh_dahira","Taarix Dahira bi","Depuis 1999"]];
+const MX_TARIKH=[["#mouridisme","tarikh_touba","Xam Yoonu Murid","Taarixu yoonu murid"],["#mouridisme-serigne-touba","tarikh_st","Cheikh Ahmadou Bamba","Sa vie"],["#mouridisme-cheikh-ibra","tarikh_cif","Mame Cheikh Ibrahima Fall","Sa vie"],["#wax-cif","tarikh_wax","Wax Mame Cheikh","Ses paroles en wolof"],["#mouridisme-khalifes","tarikh_khalifes","Les khalifes","Les 8 khalifes"],["#histoire-daara","tarikh_dahira","Taarixu Dahira bi","Depuis 1999"]];
 const mxTarikh=()=>`<section class="mx-sec" data-c="tarikh">${mxTete("Tarikh","#tarikh")}<div class="mx-rail">${MX_TARIKH.map(([h,i,t,s])=>mxCarte(h,`assets/medias/m/${i}.webp`,t,s,"pt")).join("")}</div></section>`;
 /* Playlists YouTube ajoutées par Ousmane (31/12) : une page par playlist, lecteur officiel YouTube (playlist complète dans le lecteur). */
 const MX_PL=[
@@ -3477,49 +3477,49 @@ PAGES.medias=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);popRemplir();},0);
 /* Médiathèque > Tarikh (29/12, demande d'Ousmane) : toutes les histoires au même endroit. Histoire de l'islam et du Prophète (PSL) : à venir, tirée des écrits de Serigne Touba. */
 PAGES.tarikh=()=>`${entete("t-mos","Médiathèque","Tarikh","","","#medias")}
  <div class="wrap stack" style="gap:16px">
-  <div class="fine">${ligneP("lune","Taarixu Yonent bi ﷺ","Ci xassiday Serigne Touba",'href="#yonent-bi"')}${ligneP("minaret","Xam Yoonu Murid","Histoire du mouridisme",'href="#mouridisme"')}${ligneP("etoile","Cheikh Ahmadou Bamba","Sa vie, son enseignement",'href="#mouridisme-serigne-touba"')}${ligneP("compte","Mame Cheikh Ibrahima Fall","Sa vie",'href="#mouridisme-cheikh-ibra"')}${ligneP("bulle","Wax Mame Cheikh","Ses paroles en wolof",'href="#wax-cif"')}${ligneP("chemin","Les khalifes de Serigne Touba","Les 8 khalifes",'href="#mouridisme-khalifes"')}${ligneP("dahira","Taarix Dahira bi","Jalibatoul Marahib depuis 1999",'href="#histoire-daara"')}</div>
+  <div class="fine">${ligneP("lune","Taarixu Yonent bi ﷺ","Ci xassiday Serigne Touba",'href="#yonent-bi"')}${ligneP("minaret","Xam Yoonu Murid","Histoire du mouridisme",'href="#mouridisme"')}${ligneP("etoile","Cheikh Ahmadou Bamba","Sa vie, son enseignement",'href="#mouridisme-serigne-touba"')}${ligneP("compte","Mame Cheikh Ibrahima Fall","Sa vie",'href="#mouridisme-cheikh-ibra"')}${ligneP("bulle","Wax Mame Cheikh","Ses paroles en wolof",'href="#wax-cif"')}${ligneP("chemin","Les khalifes de Serigne Touba","Les 8 khalifes",'href="#mouridisme-khalifes"')}${ligneP("dahira","Taarixu Dahira bi","Jalibatoul Marahib depuis 1999",'href="#histoire-daara"')}</div>
  </div>${pied()}`;
 /* Tarikh > Taarixu Yonent bi ﷺ (30-31/12, demande d'Ousmane) : #yonent-bi, relié au Tarikh le 31/12 après vérification (réponse ChatGPT contrôlée).
    Chaque partie ne reprend que des beuyits des xassidas de Serigne Touba : arabe, transcription et traduction lus tels quels
    dans assets/xassidas/N.json (rien n'est retapé). v:[[n° du fichier, n° du beuyit],...]. Les dates de la frise viennent de la Sîra connue. */
 const TY=[
- {h:"Bés yu mag yi",frise:[["vers 570","Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko.","Coran 105"],
+ {h:"Bés yu am solo yi",frise:[["vers 570","Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko.","Coran 105"],
   ["vers 570 · 12 Rabīʿ al-Awwal (ni ñu ko nettalee)","Juddu Yonent bi ﷺ ci Makka.","Sîra d'Ibn Hishām"],
-  ["vers 595","Sëy ak Soxna Xadiija.","Sîra d'Ibn Hishām"],
+  ["vers 595","Sëyug Yonent bi ﷺ ak Soxna Xadiija.","Sîra d'Ibn Hishām"],
   ["vers 610","Wahy bu njëkk ba, ci xunti Ḥirāʾ.","Coran 96:1-5 · Bukhārī 3"],
-  ["vers 619","Atum naqar wi : Soxna Xadiija ak Abū Ṭālib dellu nañu ci Yàlla.","Sîra d'Ibn Hishām"],
-  ["Laata gàddaay ga","Isrāʾ ak Miʿrāj : Yonent bi ﷺ dem na Al-Aqsa, ba noppi yéeg asamaan.","Coran 17:1 · 53:13-18"],
+  ["vers 619","Atum tiis bi : Soxna Xadiija ak Abū Ṭālib dellu nañu ci Yàlla.","Sîra d'Ibn Hishām"],
+  ["Laata gàddaay ga","Isrāʾ ak Miʿrāj : Yonent bi ﷺ dem na Al-Aqsa, ba noppi yéeg ci asamaan yi.","Coran 17:1 · 53:13-18"],
   ["622 · an 1 H","Gàddaay ga : Yonent bi ﷺ jóge na Makka dem Madiina.","Coran 9:40"],
   ["624 · an 2 H","Xareb Badr, ci weeru Ramadaan.","Coran 8:9-12"],
   ["625 · an 3 H","Xareb Uḥud.","Coran 3:121-175"],
-  ["627 · an 5 H","Xareb Xandaq (Fossé).","Coran 33:9-27"],
-  ["628 · an 6 H","Kóllëreg Ḥudaybiyya.","Coran 48:1 · 48:18"],
+  ["627 · an 5 H","Xareb Xandaq.","Coran 33:9-27"],
+  ["628 · an 6 H","Kóllëre gi ñu fasoon ci Ḥudaybiyya.","Coran 48:1 · 48:18"],
   ["630 · an 8 H","Fatḥ Makka : Yonent bi ﷺ dellu na Makka.","Coran 110"],
   ["632 · an 10 H","Aj bu mujj ba (Ḥajj al-Wadāʿ).","Coran 5:3"],
   ["632 · an 11 H","Yonent bi ﷺ dellu na ci Yàlla, ci Madiina.","Coran 3:144"]]},
- {h:"Laata Aadama",v:[[63,9],[117,30],[63,26]]},
+ {h:"Laata sosug Aadama",v:[[63,9],[117,30],[63,26]]},
  {h:"Atum Ñey yi",v:[[64,43],[64,45]]},
  {h:"Juddu Yonent bi ﷺ",v:[[63,33],[63,36],[63,40],[63,41],[63,42]]},
- {h:"Melokaanu Yonent bi ﷺ",v:[[64,12],[64,15],[64,16],[64,19]]},
+ {h:"Ni Yonent bi ﷺ meloon",v:[[64,12],[64,15],[64,16],[64,19]]},
  {h:"Kéemaan yi",v:[[64,36],[64,37],[64,39],[116,44]]},
  {h:"Wahy bi",v:[[13,7],[66,19],[66,24]]},
  {h:"Isrāʾ ak Miʿrāj",v:[[66,8],[66,9],[116,19],[66,15],[66,16]]},
- {h:"Gàddaay ga",v:[[95,7],[64,46],[64,47],[64,48],[64,49]]},
+ {h:"Gàddaayu Yonent bi ﷺ",v:[[95,7],[64,46],[64,47],[64,48],[64,49]]},
  {h:"Xareb Badr",v:[[65,12],[65,14],[65,21],[65,22],[65,23],[117,5]]},
  {h:"Ñeenti xalifa yi",frise:[["632 – 634","Abū Bakr aṣ-Ṣiddīq."],["634 – 644","ʿUmar ibn al-Khaṭṭāb."],["644 – 656","ʿUthmān ibn ʿAffān."],["656 – 661","ʿAlī ibn Abī Ṭālib."]],v:[[115,20],[115,21],[115,22],[115,23],[65,29]]}];
 /* Bouton de langue (31/12, demande d'Ousmane) : Wolof · Français · Arabe. Les beuyits n'ont pas de traduction wolof : en wolof, ils gardent la traduction française de l'appli. */
 let TY_LG="wo";try{TY_LG=localStorage.getItem("djm-ty-lg")||(LG_M==="fr"?"fr":"wo");}catch(e){}
-const TY_FR={"Bés yu mag yi":"Les grandes dates","Laata Aadama":"Avant Adam","Atum Ñey yi":"L'année de l'Éléphant","Juddu Yonent bi ﷺ":"La naissance du Prophète ﷺ","Melokaanu Yonent bi ﷺ":"La description du Prophète ﷺ","Kéemaan yi":"Les miracles","Wahy bi":"La Révélation","Isrāʾ ak Miʿrāj":"Le Voyage nocturne et l'Ascension","Gàddaay ga":"L'Hégire","Xareb Badr":"La bataille de Badr","Ñeenti xalifa yi":"Les quatre khalifes",
+const TY_FR={"Bés yu am solo yi":"Les grandes dates","Laata sosug Aadama":"Avant Adam","Atum Ñey yi":"L'année de l'Éléphant","Juddu Yonent bi ﷺ":"La naissance du Prophète ﷺ","Ni Yonent bi ﷺ meloon":"La description du Prophète ﷺ","Kéemaan yi":"Les miracles","Wahy bi":"La Révélation","Isrāʾ ak Miʿrāj":"Le Voyage nocturne et l'Ascension","Gàddaayu Yonent bi ﷺ":"L'Hégire","Xareb Badr":"La bataille de Badr","Ñeenti xalifa yi":"Les quatre khalifes",
  "vers 570 · 12 Rabīʿ al-Awwal (ni ñu ko nettalee)":"vers 570 · 12 Rabīʿ al-Awwal (selon la tradition)","Laata gàddaay ga":"Avant l'Hégire",
  "Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko.":"L'année de l'Éléphant : Abraha marche sur la Kaaba pour la détruire.",
  "Juddu Yonent bi ﷺ ci Makka.":"Naissance du Prophète ﷺ à La Mecque.",
- "Sëy ak Soxna Xadiija.":"Mariage avec Khadīja.",
+ "Sëyug Yonent bi ﷺ ak Soxna Xadiija.":"Mariage avec Khadīja.",
  "Wahy bu njëkk ba, ci xunti Ḥirāʾ.":"Première révélation, dans la grotte de Ḥirāʾ.",
- "Atum naqar wi : Soxna Xadiija ak Abū Ṭālib dellu nañu ci Yàlla.":"L'année de la tristesse : Khadīja et Abū Ṭālib sont rappelés à Dieu.",
- "Isrāʾ ak Miʿrāj : Yonent bi ﷺ dem na Al-Aqsa, ba noppi yéeg asamaan.":"Isrāʾ et Miʿrāj : le Prophète ﷺ va à Al-Aqsa, puis monte aux cieux.",
+ "Atum tiis bi : Soxna Xadiija ak Abū Ṭālib dellu nañu ci Yàlla.":"L'année de la tristesse : Khadīja et Abū Ṭālib sont rappelés à Dieu.",
+ "Isrāʾ ak Miʿrāj : Yonent bi ﷺ dem na Al-Aqsa, ba noppi yéeg ci asamaan yi.":"Isrāʾ et Miʿrāj : le Prophète ﷺ va à Al-Aqsa, puis monte aux cieux.",
  "Gàddaay ga : Yonent bi ﷺ jóge na Makka dem Madiina.":"L'Hégire : le Prophète ﷺ quitte La Mecque pour Médine.",
  "Xareb Badr, ci weeru Ramadaan.":"La bataille de Badr, au mois de Ramadan.",
- "Xareb Uḥud.":"La bataille de Uḥud.","Xareb Xandaq (Fossé).":"La bataille du Fossé (Khandaq).","Kóllëreg Ḥudaybiyya.":"Le traité de Ḥudaybiyya.",
+ "Xareb Uḥud.":"La bataille de Uḥud.","Xareb Xandaq.":"La bataille du Fossé (Khandaq).","Kóllëre gi ñu fasoon ci Ḥudaybiyya.":"Le traité de Ḥudaybiyya.",
  "Fatḥ Makka : Yonent bi ﷺ dellu na Makka.":"La conquête de La Mecque : le Prophète ﷺ y retourne.",
  "Aj bu mujj ba (Ḥajj al-Wadāʿ).":"Le pèlerinage d'adieu (Ḥajj al-Wadāʿ).",
  "Yonent bi ﷺ dellu na ci Yàlla, ci Madiina.":"Le Prophète ﷺ est rappelé à Dieu, à Médine."};
@@ -4320,9 +4320,9 @@ const dhT=(t,l)=>`<div class="dh2-t"><h2>${t}</h2>${l?`<a href="${l}">Lépp</a>`
 const dhL=(h,ic,t,s)=>`<a class="dh2-l" href="${h}"><span class="dh2-i">${ico(ic,20)}</span><span class="mid"><b>${t}</b>${s?`<small>${s}</small>`:""}</span>${chev()}</a>`;
 const dhB=(f,ic,t,s)=>`<button type="button" class="dh2-l" onclick="${f}"><span class="dh2-i">${ico(ic,20)}</span><span class="mid"><b>${t}</b>${s?`<small>${s}</small>`:""}</span>${chev()}</button>`;
 const dhTu=(h,ic,t,s,c="")=>`<a class="dh2-tu" href="${h}"><span class="dh2-i">${ico(ic,20)}</span><b>${t}</b><small class="${c}">${s}</small></a>`;
-function blocMoiDahira(){if(!COMPTE)return `<div class="dh2-l2">${barreL("#rejoindre","Bokk ci Dahira bi","Rejoindre le Dahira","","userplus")}${barreL("#compte","Membre bu am kart","Se connecter","","compte")}</div>`;
+function blocMoiDahira(){if(!COMPTE)return `<div class="dh2-l2">${barreL("#rejoindre","Bokk ci Dahira bi","Rejoindre le Dahira","","userplus")}${barreL("#compte","Am naa kart","Se connecter","","compte")}</div>`;
  const c=moisListe()[0],ok=AD[c.c];setTimeout(compteAnnonces,0);
- return `<div class="dh2-g4">${dhTu("#adiya","monnaie","Adiya",ok?"✓ "+c.t.split(" ")[0]:"À envoyer",ok?"ok":"att")}${COMPTE.c?dhTu("#ma-carte","carte","Sama kart","QR"):""}${dhTu("#ma-presence","check","Teewaay","Mes dahiras")}${dhTu("#annonces","cloche","Yégle yi",ANN_N?ANN_N+" bu bees":"Bureau bi",ANN_N?"or":"")}</div><a class="dh2-plus" href="#compte">Cotisations · sondages · documents ${ico("droite",14)}</a>`;}
+ return `<div class="dh2-g4">${dhTu("#adiya","monnaie","Adiya",ok?"✓ "+c.t.split(" ")[0]:"À envoyer",ok?"ok":"att")}${COMPTE.c?dhTu("#ma-carte","carte","Sama kart","QR"):""}${dhTu("#ma-presence","check","Sama teew","Mes dahiras")}${dhTu("#annonces","cloche","Yégle yi",ANN_N?ANN_N+" yégle yu bees":"Bureau bi",ANN_N?"or":"")}</div><a class="dh2-plus" href="#compte">Cotisations · sondages · documents ${ico("droite",14)}</a>`;}
 function blocXew(){const L=grandsRdv().slice(0,3);if(!L.length)return "";
  return `<div class="dh2-x">${L.map(x=>{const ph=/phare/i.test(x.eb),t=ph?x.t:x.eb;return `<${x.h?`a href="${x.h}"`:"div"} class="dh2-xr"><b class="dh2-j">${x.j?"J-"+x.j:"Tey"}</b><span class="mid"><b>${esc(t)}</b><small>${esc(x.s)}</small></span></${x.h?"a":"div"}>`;}).join("")}</div>`;}
 function blocNataal(){const L=[...ALBUMS].sort((x,y)=>y.d.localeCompare(x.d));
@@ -4336,12 +4336,12 @@ function dhJokkoo(){feuille(`<span class="eyebrow">Dahira bi</span><h3 style="ma
 PAGES.dahira=()=>`<div class="mono dh2"><div class="wrap">
  <header class="dh2-h"><h1>Dahira Jalibatoul Marahib</h1><span>Touba Pikine · 1999</span></header>
  <section class="dh2-s">${blocFilm()}</section>
- <section class="dh2-s">${dhT("Dahira bu ci topp","")}<div class="dh2-c">${blocRdv()}<div id="ptDah">${ptFerme(true)}</div></div></section>
+ <section class="dh2-s">${dhT("Dahira biy ñëw","")}<div class="dh2-c">${blocRdv()}<div id="ptDah">${ptFerme(true)}</div></div></section>
  <section class="dh2-s">${dhT("Sama wàll","")}${blocMoiDahira()}</section>
- <section class="dh2-s">${dhT("Liggéey yi","")}<div class="dh2-li">${dhL("#kourels","kurel","Kourels","Kurel 1 · Kurel 2 · direct · répétition")}${dhL("#coran-semaine","coran","Kamil ayu-bés bi","Benn juz ku nekk")}</div></section>
+ <section class="dh2-s">${dhT("Liggéey yi","")}<div class="dh2-li">${dhL("#kourels","kurel","Kourels","Kurel 1 · Kurel 2 · direct · répétition")}${dhL("#coran-semaine","coran","Kamilu ayu-bés bi","Benn juz ci ku nekk")}</div></section>
  <section class="dh2-s">${dhT("Xew-xew yi","#calendrier")}${blocXew()}</section>
  <section class="dh2-s">${dhT("Nataal ak wideo","#albums")}${blocNataal()}</section>
- <section class="dh2-s">${dhT("Dahira bi","")}<div class="dh2-li">${dhB("dhBureau()","dahira","Bureau bi","Dieuwrine Ibrahima Diagne · "+COMMISSIONS.length+" commissions")}${dhL("#histoire-daara","horloge","Taarix","Depuis 1999 · 200+ membres")}${dhB("dhJokkoo()","tel","Jokkoo ak bureau bi","78 824 51 97 · 77 147 79 98")}</div></section>
+ <section class="dh2-s">${dhT("Dahira bi","")}<div class="dh2-li">${dhB("dhBureau()","dahira","Bureau bi","Dieuwrine Ibrahima Diagne · "+COMMISSIONS.length+" commissions")}${dhL("#histoire-daara","horloge","Taarixu Dahira bi","Depuis 1999 · 200+ membres")}${dhB("dhJokkoo()","tel","Jokkoo ak bureau bi","78 824 51 97 · 77 147 79 98")}</div></section>
  </div></div>${pied()}`;
 document.head.insertAdjacentHTML("beforeend",`<style id="dh2-css">.dh2-h{padding:20px 0 2px}.dh2-h h1{margin:0;font-size:1.35rem;font-weight:600;line-height:1.25}.dh2-h span{font-size:.68rem;letter-spacing:.18em;color:var(--or);text-transform:uppercase}
 .dh2-s{margin-top:24px}.dh2-s:last-child{margin-bottom:10px}.dh2-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.dh2-t h2{margin:0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);font-weight:500}.dh2-t a{font-size:.8rem;color:var(--or);text-decoration:none}
@@ -5212,7 +5212,7 @@ async function ptRemplir(id){const z=$("#"+id);if(!z)return;const e=await ptEtat
 const ptH=le=>le?" · "+new Date(le).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Dakar"}):"";
 /* Page Dahira : pointage visible même fermé (sinon personne ne sait qu'il existe) */
 function ptFerme(att){if(!COMPTE)return `<a class="pt-c pt-f" href="#compte"><span class="pic">${ico("horloge",22)}</span><span class="mid"><b>Pointage d'arrivée</b><small>Connecte-toi pour pointer ta présence</small></span></a>`;
- return `<div class="pt-c pt-f"><span class="pic">${ico("horloge",22)}</span><span class="mid"><b>Pointage d'arrivée</b><small>${att?"…":"Ubbeegul ba léegi · bés dahira bi lay ubbeeku"}</small></span></div>`;}
+ return `<div class="pt-c pt-f"><span class="pic">${ico("horloge",22)}</span><span class="mid"><b>Pointage d'arrivée</b><small>${att?"…":"Ubbeegul ba léegi · dina ubbeeku bésu dahira bi"}</small></span></div>`;}
 async function pointer(d,b){if(!COMPTE){location.hash="compte";return;}if(b)b.disabled=true;
  const S=PT_S[d];if(S){const m=await maPosition();if(!m){toast("Autorise la localisation pour pointer : le pointage se fait sur place");if(b)b.disabled=false;return;}
   const dist=distM(S,m);if(dist-Math.min(m.acc||0,150)>PT_RAYON){toast("Tu n'es pas au lieu du dahira (à "+(dist>=1000?(dist/1000).toFixed(1)+" km":Math.round(dist)+" m")+"). Pointe une fois sur place.");if(b)b.disabled=false;return;}}
@@ -6611,7 +6611,7 @@ const ligneP=(ic,t,sub,attr,val="")=>`<${attr.startsWith("href")?"a":"button typ
 function tailleDonnees(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("djm-"))n+=(k.length+(localStorage.getItem(k)||"").length)*2;}}catch(e){}return n;}
 const koFr=n=>n<1024?n+" o":(n/1024).toLocaleString("fr-FR",{maximumFractionDigits:n<102400?1:0})+" Ko";
 /* Menus et boutons en wolof : seuls les libellés courts listés dans TR_WO changent (texte exact) ; le reste du contenu reste tel quel. */
-const TR_WO={"Événements": "Xew-xew yi", "Annonces": "Yégle yi", "Heures de prière": "Waxtu julli yi", "Les grands jours": "Bés yu mag yi", "Rechercher": "Seet", "Écouter": "Déglu", "Lire": "Jàng", "Partager": "Séddoo", "Documents du Dahira": "Kayiti Dahira bi"};
+const TR_WO={"Événements": "Xew-xew yi", "Annonces": "Yégle yi", "Heures de prière": "Waxtu julli yi", "Les grands jours": "Bés yu am solo yi", "Rechercher": "Seet", "Écouter": "Déglu", "Lire": "Jàng", "Partager": "Séddoo", "Documents du Dahira": "Kayiti Dahira bi"};
 let LG_M="fr";try{LG_M=localStorage.getItem("djm-langue-menus")==="wo"?"wo":"fr";}catch(e){}
 const TR_SEL=".nav-bas span,.tete-page h1,.tete-page .eyebrow,.plus-h,.reg-t,.lp .mid>b,.bu-tu>span,.btn,.chip,.mxc-id small,.eyebrow,.cg-g h2";
 function trWo(rac){if(LG_M!=="wo")return;(rac||document).querySelectorAll(TR_SEL).forEach(e=>{
