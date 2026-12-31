@@ -3287,3 +3287,17 @@ body.verrou .bord-gl,body.glisse .bord-gl{display:none}
 .film-vis{display:block;width:100%;padding:0;margin:0 0 12px;border:1px solid rgba(199,172,115,.3);border-radius:20px;overflow:hidden;background:#11241F;cursor:pointer;aspect-ratio:2/1;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .film-vis img{display:block;width:100%;height:100%;object-fit:cover}
 .film-vis:active{transform:scale(.99)}
+/* 31/12 : affiche d'un événement (Kazu Rajab) dans « À ne pas manquer » et dans le programme */
+.ae{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px;border-radius:18px;border:1px solid rgba(199,172,115,.45);background:linear-gradient(100deg,#1B3732,#11221F)}
+.ae-l{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;margin:0;border:0;background:none;color:var(--perle);font:inherit;text-align:left;cursor:pointer}
+.ae-im{flex:none;width:64px;height:80px;object-fit:cover;border-radius:10px;border:1px solid rgba(199,172,115,.5);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.ae-m{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ae-j{align-self:flex-start;padding:1px 9px;border-radius:999px;background:linear-gradient(180deg,#D6C296,#B99A55);color:#11221F;font-size:.72rem;font-weight:700;margin-bottom:2px}
+.ae-m b{font-size:.98rem;line-height:1.25}
+.ae-m small{color:var(--perle);opacity:.78;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ae-m .ae-d{color:var(--or);opacity:1}
+.ae-l:active{transform:scale(.99)}
+.ae-it{padding:0 10px}
+@media (max-width:380px){.ae-it span{display:none}}
+.lp-af{flex:none;width:34px;height:42px;padding:0;margin:0;border:1px solid rgba(199,172,115,.55);border-radius:7px;overflow:hidden;background:#11221F;cursor:pointer}
+.lp-af img{display:block;width:100%;height:100%;object-fit:cover}
