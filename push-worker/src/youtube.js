@@ -1,7 +1,7 @@
 /* MaraXib · « En direct » : état des chaînes YouTube choisies par le Dahira.
    GET /yt → { t, ch:[{ h, id, nom, img, embed, live:{id,titre}|null, v:[{id,t,d}] }] }
    Lecture des pages publiques de YouTube (pas de clé), gardée 4 minutes dans KV pour ne pas solliciter YouTube à chaque ouverture. */
-export const CHAINES_YT = ["maraxibdigital", "alkhadimiyyahtv", "bichritv", "xassidalyrics", "almouridiyyah_tv_officiel"];
+export const CHAINES_YT = ["maraxibdigital", "alkhadimiyyahtv", "bichritv", "xassidalyrics", "almouridiyyah_tv_officiel", "albururmedia"];
 const DUREE = 4 * 60 * 1000;
 const ENTETES = { "accept-language": "fr-FR,fr;q=0.9", "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", cookie: "CONSENT=YES+cb; SOCS=CAI" };
 let MEM = null;
@@ -57,6 +57,7 @@ export const PL_OK = new Set([
   "PL0C8anFCOv2Enky-ZzDBWO0lRU2WJRd-3", "PLNT-khEesjbAWwdIlK1SoTQQ-kVGYDDXK", "PLJ_Lwffodalc", "PLxQr6yxuwaIKrM4-Fm4NY8gdvxJfF-_C9",
   "PLxQr6yxuwaIIM4uHOv6iAr-Olehy9WRFU", "PL0C8anFCOv2GrPP7uuKIg9baX4k7ZfLk9", "PL1P1K77yadOzu1DBKC35hYVgc6OxAmUYF", "PLcgH7HfPmGjA",
   "PLKaI0eIrLDgSW_JZJJUSvpl5i-Adc_3XE", "PLWDj6GXTixd5wOHxykudGm6bJtrw05aNW", "PLW0thgytuZ_4",
+  "PLM0PLeWZR69c", "PLedG6KJmTslAOj7STHsBTwRcAQ4iu_dKU", "PLedG6KJmTslAAtPlbv9EboiO8cWCauRwr", "PLedG6KJmTslB-3ipQq1XMV_OeT5pgknd9", "PLedG6KJmTslC5pkHrvDbTYS2LJB-7fb-2", "PLedG6KJmTslD0_QyzcSvHhhXRbLr_jPC9", "PLedG6KJmTslB49Vf-iCNsVeTwzHr-Lp3m", "PLaoeN55UPlMI", "PLedG6KJmTslD8j6ph1bPkPCN8xu8YgODf", "PLedG6KJmTslCWYrnsumX8DnJ2Dxa_Owu7", "PLUoFHgIISUgE", "PLfsCt7qy9KOM", "PLxQr6yxuwaIIRJ5umdcP9sOY6RoqXTcev", "PLxQr6yxuwaIL9PxoBPba5HbB6QyK14iZO", "PLedG6KJmTslCzdtVUBOpEq35StTOuuotZ", "PL0C8anFCOv2G9Pebpgxn_ETPFe99KBrUa", "PL1P1K77yadOzZSSjD2Bg7_sMYu2VGR66t", "PL1P1K77yadOxkxR3qUAmn18-U6fz_A4Yx", "PLxQr6yxuwaIKLhCqYcHJlayt_2hggGzg-",
   "PL0C8anFCOv2FZSnDXMnrTy78017fN1kMb", "PLxQr6yxuwaIKag-6LYzsYbta1y5BSwyQr", "PL1P1K77yadOyb51BqyDgktzc-DwgVyfDD", "PLxQr6yxuwaIKf2jwDn6wXt4EAyyIVHMSq"
 ]);
 const DUREE_PL = 6 * 3600 * 1000;
