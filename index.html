@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl4" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl5" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -7941,16 +7941,21 @@ function retourApp(){if(GL.actif)return;if(fermeDessus())return;
 (function(){let ok=false;try{ok=matchMedia("(pointer:coarse)").matches&&(navigator.standalone===true||estNatif()||matchMedia("(display-mode: standalone)").matches);}catch(e){}if(!ok)return;
  const dessus=()=>document.querySelector(".modale,.zv,.livre-ov.ouvert,.cx-plein,.wm-lect")||document.body.classList.contains("coran-plein");
  let s=null;
- addEventListener("touchstart",e=>{s=null;if(GL.actif||e.touches.length!==1)return;const t=e.touches[0];if(t.clientX>24)return;
+ /* bandes invisibles aux deux bords : le geste marche aussi au-dessus des PDF et des vidéos (31/12, demande d'Ousmane) */
+ ["bord-g","bord-d"].forEach(c=>{const b=document.createElement("div");b.className="bord-gl "+c;b.setAttribute("aria-hidden","true");document.body.appendChild(b);});document.body.classList.add("gl-ok");
+ addEventListener("touchstart",e=>{s=null;if(GL.actif||e.touches.length!==1)return;const t=e.touches[0],B=28;
+  /* bord droit : glisser vers la gauche revient aussi en arrière */
+  if(t.clientX>=innerWidth-B){if(dessus()||hAct()!=="accueil")s={x0:t.clientX,y0:t.clientY,simple:true,droite:true};return;}
+  if(t.clientX>B)return;
   if(dessus()){s={x0:t.clientX,y0:t.clientY,simple:true};return;}
   if(hAct()==="accueil")return;s={x0:t.clientX,y0:t.clientY,ok:false,p:0,vx:0,tx:performance.now(),xx:t.clientX};},{passive:true});
  addEventListener("touchmove",e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x0,dy=Math.abs(t.clientY-s.y0);
-  if(s.simple){if(dy>30&&dy>dx)s=null;return;}
+  if(s.simple){const ax=Math.abs(dx);if(dy>30&&dy>ax){s=null;return;}if(ax>10&&ax>dy&&e.cancelable)e.preventDefault();return;}
   if(!s.ok){if(dy>12&&dy>dx){s=null;return;}if(dx<10)return;s.ok=true;glDebut();}
   if(e.cancelable)e.preventDefault();const n=performance.now();s.vx=(t.clientX-s.xx)/Math.max(1,n-s.tx);s.tx=n;s.xx=t.clientX;
   s.p=Math.max(0,Math.min(1,dx/innerWidth));glPose(s.p);},{passive:false});
  addEventListener("touchend",e=>{if(!s)return;const z=s;s=null;const dx=e.changedTouches[0].clientX-z.x0;
-  if(z.simple){if(dx>70)retourApp();return;}if(!z.ok)return;
+  if(z.simple){if(z.droite?dx<-70:dx>70)retourApp();return;}if(!z.ok)return;
   if(z.p>.33||(z.vx>.45&&z.p>.08))glVa(z.p);else glAnnule(z.p);},{passive:true});
  addEventListener("touchcancel",()=>{if(s&&s.ok)glAnnule(s.p);s=null;},{passive:true});})();
 window.addEventListener("hashchange",route);

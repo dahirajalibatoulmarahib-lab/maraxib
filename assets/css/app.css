@@ -3265,3 +3265,8 @@ body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .mx-2l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #mxPop:empty{display:none}
 .ko-z[hidden],.mx-lignes[hidden]{display:none!important}
+/* Retour en glissant depuis un bord : bandes invisibles au-dessus des PDF et vidéos */
+.bord-gl{display:none;position:fixed;top:72px;bottom:96px;width:16px;z-index:70;background:transparent;touch-action:pan-y}
+.bord-g{left:0}.bord-d{right:0}
+body.gl-ok.a-retour .bord-gl{display:block}
+body.verrou .bord-gl,body.glisse .bord-gl{display:none}
