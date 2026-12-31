@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=27f7c6a3" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=28ddd218" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3350,6 +3350,31 @@ PAGES.medias=()=>`<div class="env-sobre"><section class="tete-k"><div class="wra
   ${porte("#playlists","","pl","Mes playlists",PLS.length?`${pl(PLS.length,"playlist")}${PLS.some(x=>x.f)?" · "+pl(PLS.filter(x=>x.f).length,"favorite"):""}`:"Vos sons, dans l'ordre que vous voulez")}
   ${SONS_RAMADAN.length?porte("#ramadan-sons","assets/medias/kourels.jpg","lune","Sons du Ramadan","Les kourels, année par année et jour par jour"):""}
  </div></div></div>${pied()}`;
+/* Médiathèque refaite (31/12, demande d'Ousmane : séparer sons, podcasts et histoires, élégant, avec des photos).
+   PAGE D'ESSAI CACHÉE #essai-mediatheque : la vraie page #medias ne change pas tant qu'il n'a pas validé. Photos réduites dans assets/medias/m/. */
+let MXC="tout";
+function mxFiltre(c){MXC=c;document.querySelectorAll(".mx-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.c===c?"true":"false"));
+ document.querySelectorAll(".mx-sec").forEach(x=>x.hidden=c!=="tout"&&x.dataset.c!==c);}
+const mxTete=(t,h)=>`<div class="mx-h"><h2>${t}</h2>${h?`<a href="${h}" class="mx-tout">Tout voir${ico("droite",15)}</a>`:""}</div>`;
+const mxCarte=(href,img,t,s,cls="",clic="")=>`<a class="mx-c ${cls}" href="${href}"${clic?` onclick="${clic}"`:""}><span class="mx-ph"><img src="${img}" alt="" loading="lazy"></span><b>${t}</b><small>${s}</small></a>`;
+const mxLigne=(href,img,icone,t,s)=>`<a class="mx-l" href="${href}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="mx-ic">${ico(icone,24)}</span>`}<span class="mid"><b>${t}</b><small>${s}</small></span>${chev()}</a>`;
+function mxUne(){let B=null;KOURELS_SONS.forEach(K=>K.ev.forEach((e,i)=>{if(!B||(e[2]||"")>(B[1][2]||""))B=[K,e,i];}));if(!B)return "";const[K,e,i]=B;
+ return `<a class="mx-une mx-sec" data-c="sons" href="#ecoute-ko_${K.id}_${i}" onclick="listeKo('${K.id}',${i})"><img src="${sonR2(e[3]||K.img)}" alt=""><span class="mx-une-t"><span class="mx-eb">Nouveau · ${esc(K.court)}</span><b>${esc(e[0])}</b><small>${pl(e[4].length,"son")} · ${dureeTxt(koDur(e[4]))}</small></span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></a>`;}
+function mxSons(){const ko=KOURELS_SONS.map(K=>{const n=K.ev.reduce((t,e)=>t+e[4].length,0);return mxCarte("#kourel-"+K.id,K.img,esc(K.court),pl(n,"son"),"rd");}).join("");
+ return `<section class="mx-sec" data-c="sons">${mxTete("Sons","#kourels-sons")}<div class="mx-rail">${ko}</div><div class="mx-lignes">
+ ${SONS_RAMADAN.length?mxLigne("#ramadan-sons","assets/medias/kourels.jpg","","Sons du Ramadan","Les kourels, jour par jour"):""}
+ ${mxLigne("#playlists","","pl","Mes playlists",PLS.length?pl(PLS.length,"playlist"):"Vos sons, dans votre ordre")}</div></section>`;}
+function mxPodcasts(){const C=[];const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0);
+ C.push(mxCarte("#podcast-abdourahmane",POD_SAM.photo,esc(POD_SAM.titre),`${K.length} livres · ${n} parties`,"lg"));
+ if(RAFAHI_ON)C.push(mxCarte("#ecoute-raf_tout","assets/img/serigne_rafahi_carte.jpg","Serigne Ahmadou Rafahi Mbacké",`Khutbas · ${pl(KH_RAF.length,"son")}`,"lg"));
+ TG_AUT.forEach((t,a)=>{const S=tgSons(a);C.push(mxCarte("#ecoute-tga_"+a,TG_PH[a]?TG_PH[a][0]:"assets/icons/icon-192.png",esc(t),`${pl(S.length,"son")} · ${dureeTxt(S.reduce((x,y)=>x+y[2],0))}`,"lg"));});
+ return `<section class="mx-sec" data-c="podcasts">${mxTete("Podcasts","#podcast")}<div class="mx-rail">${C.join("")}</div></section>`;}
+const MX_TARIKH=[["#mouridisme","tarikh_touba","Xam Yoonu Murid","Taarixu yoonu murid"],["#mouridisme-serigne-touba","tarikh_st","Cheikh Ahmadou Bamba","Sa vie"],["#mouridisme-cheikh-ibra","tarikh_cif","Mame Cheikh Ibrahima Fall","Sa vie"],["#wax-cif","tarikh_wax","Wax Mame Cheikh","Ses paroles en wolof"],["#mouridisme-khalifes","tarikh_khalifes","Les khalifes","Les 8 khalifes"],["#histoire-daara","tarikh_dahira","Taarix Dahira bi","Depuis 1999"]];
+const mxTarikh=()=>`<section class="mx-sec" data-c="tarikh">${mxTete("Tarikh","#tarikh")}<div class="mx-rail">${MX_TARIKH.map(([h,i,t,s])=>mxCarte(h,`assets/medias/m/${i}.webp`,t,s,"pt")).join("")}</div></section>`;
+const mxVideos=()=>`<section class="mx-sec" data-c="videos">${mxTete("Vidéos","")}<a class="mx-une mx-v" href="#direct"><img src="assets/medias/direct.jpg" alt="" loading="lazy"><span class="mx-une-t"><span class="mx-eb">En direct et en replay</span><b>Al Khadimiyyah · Bichri TV</b><small>Xassida Lyrics et les chaînes mourides</small></span><span id="pDirect" class="dir-badge dir-pm mx-live" hidden><i class="pt-live"></i>LIVE</span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></a></section>`;
+PAGES["essai-mediatheque"]=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);},0);const T=[["tout","Tout"],["sons","Sons"],["podcasts","Podcasts"],["tarikh","Tarikh"],["videos","Vidéos"]];
+ return `<div class="env-sobre mx"><section class="tete-k"><div class="wrap"><h1>Médiathèque</h1><div class="onglets-k mx-tabs" role="tablist">${T.map(([c,t])=>`<button type="button" role="tab" data-c="${c}" aria-selected="${MXC===c}" onclick="mxFiltre('${c}')">${t}</button>`).join("")}</div></div></section>
+ <div class="wrap" style="padding-top:18px">${repEcoute(false)}${mxUne()}${mxSons()}${mxPodcasts()}${mxTarikh()}${mxVideos()}</div></div>${pied()}`;};
 /* Médiathèque > Tarikh (29/12, demande d'Ousmane) : toutes les histoires au même endroit. Histoire de l'islam et du Prophète (PSL) : à venir, tirée des écrits de Serigne Touba. */
 PAGES.tarikh=()=>`${entete("t-mos","Médiathèque","Tarikh","","","#medias")}
  <div class="wrap stack" style="gap:16px">
