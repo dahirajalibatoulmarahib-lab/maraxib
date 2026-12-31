@@ -3254,3 +3254,7 @@ body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .mx-nv-b b{font-size:1.06rem;line-height:1.28}.mx-nv-b small{color:rgba(246,247,247,.6);font-size:.82rem}
 .mx-nv .mx-play{position:static;flex:none}
 @media(min-width:900px){.mx-nv{display:grid;grid-template-columns:1.3fr 1fr;align-items:stretch}.mx-nv-ph{aspect-ratio:auto;min-height:260px}.mx-nv-b{padding:28px}.mx-nv-b b{font-size:1.4rem}}
+/* Médiathèque > Vidéos : playlists rangées par thème (31/12) */
+.mx-pl{margin-top:22px}
+.mx-plh{margin:0 0 10px;font-size:.95rem;font-weight:600;color:var(--perle);letter-spacing:.01em}
+.mx .mx-plh{margin-top:4px}
