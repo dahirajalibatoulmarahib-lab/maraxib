@@ -48,3 +48,40 @@ export async function etatYoutube(env, forcer) {
   if (ch.some((c) => c.id)) { MEM = res; await env.KV.put("cfg:yt", JSON.stringify(res)).catch(() => {}); }
   return res;
 }
+
+/* Médiathèque > Vidéos : liste des vidéos d'une playlist choisie par le Dahira (page publique, sans clé), gardée 6 h dans KV.
+   GET /ytpl?l=<id> → { l, t, v:[{id,t,s}] }. Seules les playlists de PL_OK sont lues. */
+export const PL_OK = new Set([
+  "PLA9W77Emtocc", "PLYaaDMG9wihQ", "PL1P1K77yadOwlPba3EoQ8sWFbaPuX16vq", "PLxQr6yxuwaIKVhHfJ5wkwmE2Gl4-hHlac", "PLfIkA5e3pSOQ",
+  "PLxQr6yxuwaIIXxApuCmyG5tiMf9kTd0sB", "PL0C8anFCOv2EHhkaQ8vJKZRLP3Qbjrovq", "PLI70BDOW6UhI", "PL0C8anFCOv2F2M-bQRII-6xSXsM97U0dS", "PLb_Mq1FHX2-g",
+  "PL0C8anFCOv2Enky-ZzDBWO0lRU2WJRd-3", "PLNT-khEesjbAWwdIlK1SoTQQ-kVGYDDXK", "PLJ_Lwffodalc", "PLxQr6yxuwaIKrM4-Fm4NY8gdvxJfF-_C9",
+  "PLxQr6yxuwaIIM4uHOv6iAr-Olehy9WRFU", "PL0C8anFCOv2GrPP7uuKIg9baX4k7ZfLk9", "PL1P1K77yadOzu1DBKC35hYVgc6OxAmUYF", "PLcgH7HfPmGjA",
+  "PLKaI0eIrLDgSW_JZJJUSvpl5i-Adc_3XE", "PLWDj6GXTixd5wOHxykudGm6bJtrw05aNW", "PLW0thgytuZ_4",
+  "PL0C8anFCOv2FZSnDXMnrTy78017fN1kMb", "PLxQr6yxuwaIKag-6LYzsYbta1y5BSwyQr", "PL1P1K77yadOyb51BqyDgktzc-DwgVyfDD", "PLxQr6yxuwaIKf2jwDn6wXt4EAyyIVHMSq"
+]);
+const DUREE_PL = 6 * 3600 * 1000;
+const deJson = (s) => { try { return JSON.parse('"' + s + '"'); } catch (e) { return s; } };
+export function lirePlaylist(html) {
+  const v = [], vus = new Set();
+  for (const bout of html.split('"playlistVideoRenderer":{"videoId":"').slice(1)) {
+    const id = bout.slice(0, 11);
+    if (!/^[\w-]{11}$/.test(id) || vus.has(id)) continue;
+    const t = (bout.match(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/) || [])[1];
+    const s = (bout.match(/"lengthSeconds":"(\d+)"/) || [])[1];
+    if (!t) continue;
+    vus.add(id); v.push({ id, t: deJson(t), s: s ? +s : 0 });
+  }
+  return v;
+}
+export async function playlistYoutube(env, l) {
+  if (!PL_OK.has(l)) return null;
+  const k = "ytpl:" + l, now = Date.now();
+  const c = await env.KV.get(k, "json").catch(() => null);
+  if (c && now - c.t < DUREE_PL) return c;
+  const html = await texte(`https://www.youtube.com/playlist?list=${l}&hl=fr`);
+  const v = lirePlaylist(html);
+  if (!v.length) return c || { l, t: now, v: [] };
+  const res = { l, t: now, titre: prend(html, /<meta property="og:title" content="([^"]+)"/), v };
+  await env.KV.put(k, JSON.stringify(res)).catch(() => {});
+  return res;
+}

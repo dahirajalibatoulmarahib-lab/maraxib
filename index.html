@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl2" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3371,6 +3371,13 @@ const MX_PL=[
  {g:"ko",id:"italie26",list:"PLfIkA5e3pSOQ",t:"Bessou Xassida Yi Italie 2026",s:"11 vidéos",par:"Xassida Lyrics",h:"xassidalyrics",img:"2LlCjK7DKwU"},
  {g:"ko",id:"magal25",list:"PLxQr6yxuwaIIXxApuCmyG5tiMf9kTd0sB",t:"Magal de Touba 2025",s:"Kourel Hizbut-Tarqiyyah · 29 vidéos",par:"Bichri TV",h:"bichritv",img:"Fe88rdmhEfI"},
  {g:"ko",id:"gamou25",list:"PL0C8anFCOv2EHhkaQ8vJKZRLP3Qbjrovq",t:"Gamou 2025",s:"Kurel Hizbut-Tarqiyyah à Touba",par:"Al Khadimiyyah TV",h:"alkhadimiyyahtv",img:"DsbNOdajktM"},
+ {g:"ko",id:"magal26-k",list:"PLI70BDOW6UhI",t:"Magal de Touba 2026",s:"Kurel Hizbut-Tarqiyyah · 49 vidéos",par:"Al Khadimiyyah TV",h:"alkhadimiyyahtv",img:"G5gM8cP3BYc"},
+ {g:"ko",id:"porokhane26-k",list:"PL0C8anFCOv2F2M-bQRII-6xSXsM97U0dS",t:"Magal Porokhane 2026",s:"Kurels Hizbut-Tarqiyyah",par:"Al Khadimiyyah TV",h:"alkhadimiyyahtv",img:"Nvkwsg0u5ec"},
+ {g:"ko",id:"arezzo26",list:"PLb_Mq1FHX2-g",t:"Bissou Khassida Italie 2026",s:"21e édition, Arezzo",par:"Al Khadimiyyah TV",h:"alkhadimiyyahtv",img:"1h8FEQXxgbY"},
+ {g:"ms",id:"mashrabu26-b",list:"PLxQr6yxuwaIKag-6LYzsYbta1y5BSwyQr",t:"Al Mashrabu Safi 2026",s:"Ramadan 1447H · 59 vidéos",par:"Bichri TV",h:"bichritv",img:"diZsyClNoL8"},
+ {g:"ms",id:"mashrabu26-k",list:"PL0C8anFCOv2FZSnDXMnrTy78017fN1kMb",t:"Al Mashrabu Safi 2026",s:"Kurel Hizbut-Tarqiyyah",par:"Al Khadimiyyah TV",h:"alkhadimiyyahtv",img:"CJSbG5Cw__g"},
+ {g:"ms",id:"mashrabu26-m",list:"PL1P1K77yadOyb51BqyDgktzc-DwgVyfDD",t:"Al Mashrabu Safi 2026",s:"Ramadan 1447H",par:"Al Mouridiyyah TV",h:"almouridiyyah_tv_officiel",img:"Pp53hw0_9KQ"},
+ {g:"ms",id:"mashrabu25",list:"PLxQr6yxuwaIKf2jwDn6wXt4EAyyIVHMSq",t:"Al Mashrabu Safi 2025",s:"Ramadan 1446H · 72 vidéos",par:"Bichri TV",h:"bichritv",img:"FHYArUH_dyw"},
  {g:"di",id:"mountakha",list:"PL0C8anFCOv2Enky-ZzDBWO0lRU2WJRd-3",t:"Discours de Serigne Mountakha",s:"Magal Porokhane, Goudi Xassida",par:"Al Khadimiyyah TV",h:"alkhadimiyyahtv",img:"gTu_0LiwVdo"},
  {g:"di",id:"mountakha-khalife",list:"PLNT-khEesjbAWwdIlK1SoTQQ-kVGYDDXK",t:"Discours du Khalife Général",s:"Serigne Mountakha, depuis 2009",par:"Moustapha Kane",h:"",img:"Pi61XzeHDrI"},
  {g:"in",id:"grand-magal26",list:"PLJ_Lwffodalc",t:"Grand Magal de Touba 2026",s:"Reportages et cérémonies",par:"Al Mouridiyyah TV",h:"almouridiyyah_tv_officiel",img:"Y1HhUeQYNKM"},
@@ -3383,16 +3390,41 @@ const MX_PL=[
  {g:"xa",id:"tazawwud",list:"PLWDj6GXTixd5wOHxykudGm6bJtrw05aNW",t:"Tazawwudu Sikhar",s:"13 vidéos",par:"MaraXib Digital",h:"maraxibdigital",img:"IMBxqSYCmNM"},
  {g:"xa",id:"coran",list:"PLW0thgytuZ_4",t:"Le Coran intégral",s:"Mahmoud Khalil Al-Hussary",par:"MaraXib Digital",h:"maraxibdigital",img:"XHPWXHaR__k"}];
 /* Tri demandé par Ousmane (31/12) : d'abord les prestations des kourels, les discours de Serigne Mountakha et les infos. */
-const MX_PLG=[["ko","Kourels"],["di","Discours de Serigne Mountakha"],["in","Infos"],["xa","Xassidas et Coran"]];
+const MX_PLG=[["ko","Kourels","#videos-kourels"],["di","Discours de Serigne Mountakha"],["in","Infos"],["ms","Al Mashrabu Safi"],["xa","Xassidas et Coran"]];
 const mxPlCarte=p=>mxCarte("#video-"+p.id,`https://i.ytimg.com/vi/${p.img}/hqdefault.jpg`,esc(p.t),`${esc(p.s)} · ${esc(p.par)}`,"lg");
 /* Onglet Tout : seulement les kourels ; onglet Vidéos : un rang par thème */
-const mxPlRangs=()=>MX_PLG.map(([g,t],i)=>{const L=MX_PL.filter(p=>p.g===g);if(!L.length)return "";
- return `<div class="mx-pl${i?" mx-vo":""}"><h3 class="mx-plh">${t}</h3><div class="mx-rail">${L.map(mxPlCarte).join("")}</div></div>`;}).join("");
+const mxPlRangs=()=>MX_PLG.map(([g,t,h],i)=>{const L=MX_PL.filter(p=>p.g===g);if(!L.length)return "";
+ return `<div class="mx-pl${i?" mx-vo":""}"><div class="mx-plt"><h3 class="mx-plh">${t}</h3>${h?`<a href="${h}" class="mx-tout">Par kourel${ico("droite",15)}</a>`:""}</div><div class="mx-rail">${L.map(mxPlCarte).join("")}</div></div>`;}).join("");
+/* Vidéos d'une playlist, lues par le service Cloudflare (/ytpl) et gardées le temps de la visite */
+const PLV={};
+async function plCharge(l){if(PLV[l])return PLV[l];try{const c=sessionStorage.getItem("ytpl-"+l);if(c){PLV[l]=JSON.parse(c);return PLV[l];}}catch(e){}
+ try{const r=await fetch(PUSH_API+"/ytpl?l="+encodeURIComponent(l));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.v)&&d.v.length){PLV[l]=d;try{sessionStorage.setItem("ytpl-"+l,JSON.stringify(d));}catch(e){}return d;}}}catch(e){}return null;}
+const dureeYT=s=>{if(!s)return "";const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`;};
+const lecteurYT=(z,id)=>`<div id="dj-${z}"><button type="button" class="dir-pv" onclick="joueYT('${z}','${id}',true)" aria-label="Regarder"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dir-play">${ico("play",30)}</span></button></div>`;
+const listeYT=(z,V)=>`<div class="dir-liste">${V.map(x=>`<button type="button" class="dir-li" onclick="joueYT('${z}','${x.id}',true)"><img src="${vignYT(x.id)}" alt="" loading="lazy"><span class="mid"><b>${esc(x.t)}</b><small>${[x.ev?esc(x.ev):"",dureeYT(x.s)].filter(Boolean).join(" · ")}</small></span></button>`).join("")}</div>`;
+/* Kourels repérés dans le titre des vidéos (titre sans accents, en minuscules) */
+const KO_VID=[["nurud-darayni","Nûrud Dârayni",/\bn(u|ou)+r?(u|ou)?d?\s*d+a+r+a*y?ni/],["mafatihul-bichri","Mafatihul Bichri",/mafatih\w*\s*bi\w*ri/],["asna-khadim","Asnâ Khadim",/asna\s*kh?adim/],
+ ["serigne-saliou","Serigne Saliou Mbacké",/s(er|e)?igne\s*saliou/],["wakeur-serigne-massamba","Wakeur Serigne Massamba",/massamba/],["abdul-ahad","Cheikh Abdul Ahad Mbacké",/abd[ou]u?l?\s*ah?ad/],
+ ["serigne-mahib","Serigne Mahib",/serigne\s*mahib/],["htdkh","Darou Khoudoss (HTDKH)",/htdkh|darou?\s*kh?ou?do?u?ss/]];
+async function koVideos(){const P=MX_PL.filter(p=>p.g==="ko"),R=await Promise.all(P.map(p=>plCharge(p.list)));const T={};KO_VID.forEach(k=>T[k[0]]=[]);const vus=new Set();
+ R.forEach((d,i)=>{if(!d)return;d.v.forEach(x=>{if(vus.has(x.id))return;const n=sansAcc(x.t),k=KO_VID.find(k=>k[2].test(n));if(k){vus.add(x.id);T[k[0]].push({...x,ev:P[i].t});}});});return T;}
+let KO_ONG="kourel";
+function koOng(o){KO_ONG=o;document.querySelectorAll(".ko-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.o===o?"true":"false"));document.querySelectorAll(".ko-z").forEach(z=>z.hidden=z.dataset.o!==o);}
+PAGES["videos-kourels"]=()=>{setTimeout(async()=>{koOng(KO_ONG);const T=await koVideos(),z=$("#koNoms");if(!z||location.hash!=="#videos-kourels")return;
+  const L=KO_VID.filter(k=>T[k[0]].length);z.innerHTML=L.length?`<div class="fine">${L.map(k=>`<a class="ligne lp" href="#videos-kourel-${k[0]}"><span class="dir-av dir-av0">${esc(initiales(k[1])||k[1][0])}</span><span class="mid"><b>${k[1]}</b><small>${pl(T[k[0]].length,"vidéo")}</small></span>${chev()}</a>`).join("")}</div>`:`<p class="muted centre" style="padding:24px 0">Impossible de charger les vidéos pour le moment.</p>`;},0);
+ const P=MX_PL.filter(p=>p.g==="ko");
+ return `${entete("t-mos","Médiathèque · Vidéos","Kourels en vidéo","Les prestations des kourels, par kourel ou par événement.","","#medias")}
+ <div class="wrap stack mx" style="gap:16px"><div class="onglets-k ko-tabs" role="tablist"><button type="button" role="tab" data-o="kourel" onclick="koOng('kourel')">Par kourel</button><button type="button" role="tab" data-o="evenement" onclick="koOng('evenement')">Par événement</button></div>
+ <div class="ko-z" data-o="kourel" id="koNoms"><p class="muted centre" style="padding:24px 0">Chargement des vidéos…</p></div>
+ <div class="ko-z mx-lignes" data-o="evenement" hidden>${P.map(p=>`<a class="mx-l" href="#video-${p.id}"><img src="https://i.ytimg.com/vi/${p.img}/mqdefault.jpg" alt="" loading="lazy" style="aspect-ratio:16/9;width:96px;height:auto;object-fit:cover"><span class="mid"><b>${esc(p.t)}</b><small>${esc(p.s)} · ${esc(p.par)}</small></span>${chev()}</a>`).join("")}</div></div>${pied()}`;};
+KO_VID.forEach(([slug,nom])=>{PAGES["videos-kourel-"+slug]=()=>{setTimeout(async()=>{const T=await koVideos(),z=$("#koZone");if(!z||location.hash!=="#videos-kourel-"+slug)return;const V=T[slug]||[];
+  z.innerHTML=V.length?lecteurYT("kv",V[0].id)+listeYT("kv",V):`<p class="muted centre" style="padding:24px 0">Impossible de charger les vidéos pour le moment.</p>`;},0);
+ return `${entete("t-mos","Kourels en vidéo",esc(nom),"","","#videos-kourels")}<div class="wrap stack" id="koZone" style="gap:14px"><p class="muted centre" style="padding:24px 0">Chargement des vidéos…</p></div>${pied()}`;};});
 const mxPlChaine=h=>{const L=MX_PL.filter(p=>p.h===h);return L.length?`<div class="mx"><h3 class="mx-plh">Playlists</h3><div class="mx-rail">${L.map(mxPlCarte).join("")}</div></div>`:"";};
-MX_PL.forEach(p=>{PAGES["video-"+p.id]=()=>`${entete("t-mos","Médiathèque · Vidéos",esc(p.t),esc(p.s),"","#medias")}
- <div class="wrap stack" style="gap:14px"><div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${p.list}&playsinline=1&rel=0&modestbranding=1" title="${esc(p.t)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
- <p class="muted" style="margin:0;font-size:.86rem">Touchez l'icône de liste dans le lecteur pour choisir une vidéo.</p>
- <a class="dir-ouvre" href="https://www.youtube.com/playlist?list=${p.list}" target="_blank" rel="noopener">${ytLogo(12)} Ouvrir sur YouTube · ${esc(p.par)}</a></div>${pied()}`;});
+MX_PL.forEach(p=>{PAGES["video-"+p.id]=()=>{setTimeout(async()=>{const d=await plCharge(p.list),z=$("#plZone");if(!d||!z||location.hash!=="#video-"+p.id)return;z.innerHTML=lecteurYT("pl",d.v[0].id)+listeYT("pl",d.v);},0);return `${entete("t-mos","Médiathèque · Vidéos",esc(p.t),esc(p.s),"","#medias")}
+ <div class="wrap stack" style="gap:14px"><div id="plZone" class="stack" style="gap:14px"><div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${p.list}&playsinline=1&rel=0&modestbranding=1" title="${esc(p.t)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+ <p class="muted" style="margin:0;font-size:.86rem">Touchez l'icône de liste dans le lecteur pour choisir une vidéo.</p></div>
+ <a class="dir-ouvre" href="https://www.youtube.com/playlist?list=${p.list}" target="_blank" rel="noopener">${ytLogo(12)} Ouvrir sur YouTube · ${esc(p.par)}</a></div>${pied()}`;};});
 const mxVideos=()=>`<section class="mx-sec" data-c="videos">${mxTete("Vidéos","")}<a class="mx-une mx-v" href="#direct"><img src="assets/medias/direct.jpg" alt="" loading="lazy"><span class="mx-une-t"><span class="mx-eb">En direct et en replay</span><b>Al Khadimiyyah · Bichri TV · Al Mouridiyyah</b><small>Xassida Lyrics et les chaînes mourides</small></span><span id="pDirect" class="dir-badge dir-pm mx-live" hidden><i class="pt-live"></i>LIVE</span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></a>${mxPlRangs()}</section>`;
 PAGES.medias=()=>{setTimeout(()=>{pointDirect();mxFiltre(MXC);},0);const T=[["tout","Tout"],["sons","Sons"],["podcasts","Podcasts"],["tarikh","Tarikh"],["videos","Vidéos"]];
  return `<div class="env-sobre mx"><section class="tete-k"><div class="wrap"><h1>Médiathèque</h1><div class="onglets-k mx-tabs" role="tablist">${T.map(([c,t])=>`<button type="button" role="tab" data-c="${c}" aria-selected="${MXC===c}" onclick="mxFiltre('${c}')">${t}</button>`).join("")}</div></div></section>
@@ -3478,12 +3510,19 @@ function regardeLive(h){const c=chaineDe(YTD,h);if(!c||!c.live)return;
 const carteDirAcc=c=>`<button type="button" class="da-c da-live" onclick="regardeLive('${c.h}')" aria-label="Regarder ${esc(c.nom)} en direct">
  <span class="da-img"><img src="https://i.ytimg.com/vi/${c.live.id}/mqdefault.jpg" alt="" loading="lazy"><span class="da-lv"><i class="pt-live"></i>LIVE</span><span class="da-pl">${ico("play",16)}</span></span>
  <span class="da-n">${avDirect(c)}<b>${esc(c.nom.replace(/ International - HD$/,""))}</b></span></button>`;
+/* Accueil : un discours du Khalife Général sorti ces 5 derniers jours sur une des chaînes choisies passe en grand (demande d'Ousmane, 31/12) */
+const RE_KHALIFE=/mountakha/i,RE_DISC=/discours|khutba|xutba|message|adresse|wax|ndigal|appel/i;
+function discoursKhalife(d){let B=null;chainesDirect(d).forEach(c=>c.v.forEach(x=>{if(!x.d||!RE_KHALIFE.test(x.t)||!RE_DISC.test(x.t))return;if(Date.now()-new Date(x.d+"T12:00:00Z")>5*864e5)return;if(!B||x.d>B.x.d)B={c,x};}));return B;}
+function regardeYT(id,titre){modale(`<span class="dir-badge dir-pm">À regarder</span>`,`<div class="dir-lect"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="dir-titre">${esc(titre)}</p>`);}
+function poseDiscours(d){if((location.hash||"#accueil")!=="#accueil")return;const B=discoursKhalife(d);let z=$("#discAcc");if(!B){if(z)z.remove();return;}
+ if(!z){const ref=$("#app .wm-une")||$("#app .wrap");if(!ref)return;ref.insertAdjacentHTML(ref.classList.contains("wm-une")?"afterend":"afterbegin",`<section id="discAcc"></section>`);z=$("#discAcc");}
+ const t=B.x.t.replace(/'/g,"’");z.innerHTML=`<button type="button" class="mx-une disc-acc" onclick="regardeYT('${B.x.id}',this.dataset.t)" data-t="${esc(t)}"><img src="https://i.ytimg.com/vi/${B.x.id}/hqdefault.jpg" alt=""><span class="mx-une-t"><span class="mx-eb">À regarder · Discours du Khalife Général</span><b>${esc(B.x.t)}</b><small>${esc(B.c.nom)} · ${B.x.d.split("-").reverse().join("/")}</small></span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></button>`;}
 async function rangeeDirect(){
  const pose=d=>{if((location.hash||"#accueil")!=="#accueil")return;const L=chainesDirect(d).filter(c=>c.live);let z=$("#dirAcc");
   if(!L.length){if(z)z.remove();return;}
   if(!z){const ref=$("#app .wm-une")||$("#app .wrap");if(!ref)return;ref.insertAdjacentHTML(ref.classList.contains("wm-une")?"afterend":"afterbegin",`<section id="dirAcc" class="da"></section>`);z=$("#dirAcc");}
   z.innerHTML=`<span class="da-tete"><b><i class="pt-live"></i> En direct</b></span><div class="da-r">${L.map(carteDirAcc).join("")}</div>`;};
- if(YTD)pose(YTD);const d=await chargeDirect();if(d)pose(d);}
+ if(YTD){pose(YTD);poseDiscours(YTD);}const d=await chargeDirect();if(d){pose(d);poseDiscours(d);}}
 PAGES.direct=()=>{setTimeout(majDirect,0);return `${entete("t-mos","Médiathèque","En direct","","","#medias")}<div class="wrap stack" id="dirZone" style="gap:14px">${zoneDirect(YTD)}</div>${pied()}`;};
 async function pointDirect(){const d=await chargeDirect(),p=$("#pDirect");if(p)p.hidden=!(d&&chainesDirect(d).some(x=>x.live));}
 /* Khutbas de Serigne Ahmadou Rafahi Mbacké (export de la chaîne Telegram « Xutba Seex Ahmadu Rafaahi Mbàkke »).
@@ -7680,7 +7719,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   if(!/^sourate/.test(h))verseHook=null;
   $("#app").innerHTML=html;try{if(SELP.on&&!document.querySelector("[data-pk]")){SELP.on=false;SELP.m.clear();}if(!/^ecoute-pl_/.test(h))PLED="";plMarque();plBarre();}catch(e){}
   if(page==="accueil"){rangeeDirect();kdAccueil();hxInit();ptRemplir("ptAcc");}else if(page==="dahira"&&h==="dahira")ptRemplir("ptDah");else if(page==="medias"&&h==="medias")pointDirect();
-  const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira",albums:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias","podcast-rafahi":"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas",lim:"les-xassidas"}[page]??(/^video-/.test(page)?"medias":page);
+  const actif={lecons:"dahira",farata:"dahira",kaggu:"les-xassidas","rep-choix":"accueil",lire:"accueil","programme-lire":"accueil","signes-warsh":"al-quran","signes-a":"al-quran","signes-b":"al-quran","signes-c":"al-quran","signes-d":"al-quran","xurratul-ayni":"les-xassidas",nafila:"les-xassidas",recherche:"les-xassidas",favoris:"les-xassidas",horaires:"accueil",rejoindre:"dahira",album:"dahira",albums:"dahira","lecon-du-jour":"dahira",parametres:"",compte:"",mushaf:"al-quran",mushafw:"al-quran",coran:"al-quran",xassidas:"les-xassidas",podcast:"medias","podcast-rafahi":"medias",direct:"medias","podcast-abdourahmane":"medias","ramadan-sons":"medias",kourels:"medias","kurel-1":"dahira","kurel-2":"dahira",repetition:"dahira",ecouter:"medias","ecouter-xassidas":"les-xassidas","ecouter-kurel":"les-xassidas","ecouter-rajas":"les-xassidas","ecouter-zikr":"medias",wird:"accueil","mes-wirds":"accueil",chapelet:"accueil","wird-mahfouz":"accueil","wird-choix":"accueil","confidentialite":"accueil","a-propos":"accueil","wird-khafif":"accueil","wird-kamil":"accueil","wird-khatim":"accueil",plus:"accueil",programme:"accueil",ziar:"dahira",calendrier:"dahira",adiya:"dahira",bureau:"",notifications:"accueil",jang:"les-xassidas",sifaat:"les-xassidas","histoire-daara":"dahira","coran-audio":"al-quran",lettre:"les-xassidas",lim:"les-xassidas"}[page]??(/^videos?-/.test(page)?"medias":page);
   $("#navBas").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${ico({"les-xassidas":"xassidas","al-quran":"coran"}[k]||k,22)}<span>${l}</span></a>`).join("");
   $("#navHaut").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===actif?'aria-current="page"':""}>${l}</a>`).join("");
   window.scrollTo(0,GARDE?yG:0);GARDE=false;

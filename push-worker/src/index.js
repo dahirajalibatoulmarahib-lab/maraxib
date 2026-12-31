@@ -4,12 +4,13 @@
    - POST /desabonner   { endpoint }
    - GET  /son/<clé>, /son-etat : sons dans R2 (voir r2.js)
    - GET  /yt           état des chaînes YouTube « En direct » (voir youtube.js)
+   - GET  /ytpl?l=      vidéos d'une playlist YouTube choisie (Médiathèque > Vidéos)
    - GET  /maintenant   { titre, corps } : texte affiché par le téléphone (?e=endpoint : rappel personnel s'il est dû)
    - rappels choisis (Wird, Kourel) : POST /abonner { ..., rappels:[["w",minute,jours],["k",minute,jours]] }
      gardés dans cfg:rappels { clé: { e, r } } pour éviter de lister KV chaque minute
    - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
      puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
-import { etatYoutube } from "./youtube.js";
+import { etatYoutube, playlistYoutube } from "./youtube.js";
 import { lireSon, lireKurel, etatCopie, copieSuivante, copieUne } from "./r2.js";
 const SITE = "https://maraxibdigital.com/";
 const ORIGINES = ["https://maraxibdigital.com", "https://www.maraxibdigital.com", "https://dahirajalibatoulmarahib-lab.github.io"];
@@ -245,6 +246,11 @@ export default {
       if (chemin === "/yt" && req.method === "GET") {
         const d = await etatYoutube(env, false);
         return new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=120", ...cors(req, true) } });
+      }
+      if (chemin === "/ytpl" && req.method === "GET") {
+        const d = await playlistYoutube(env, url.searchParams.get("l") || "");
+        if (!d) return json(req, { erreur: "playlist inconnue" }, 404, true);
+        return new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800", ...cors(req, true) } });
       }
       if (chemin === "/cle" && req.method === "GET") return json(req, { cle: (await cleVapid(env)).pub }, 200, true);
       if (chemin === "/maintenant" && req.method === "GET") {
