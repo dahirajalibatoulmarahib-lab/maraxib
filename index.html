@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-ty" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-ty2" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -3507,14 +3507,33 @@ const TY=[
  {h:"Gàddaay ga",v:[[95,7],[64,46],[64,47],[64,48],[64,49]]},
  {h:"Xareb Badr",v:[[65,12],[65,14],[65,21],[65,22],[65,23],[117,5]]},
  {h:"Ñeenti xalifa yi",frise:[["632 – 634","Abū Bakr aṣ-Ṣiddīq."],["634 – 644","ʿUmar ibn al-Khaṭṭāb."],["644 – 656","ʿUthmān ibn ʿAffān."],["656 – 661","ʿAlī ibn Abī Ṭālib."]],v:[[115,20],[115,21],[115,22],[115,23],[65,29]]}];
-function tyCartes(){return TY.map(c=>({h:c.h,b:[],extra:(c.frise?`<ol class="frise">${c.frise.map(([d,t,src])=>`<li><b>${esc(d)}</b><p>${esc(t)}</p>${src?`<small class="ty-fs">${esc(src)}</small>`:""}</li>`).join("")}</ol>`:"")
+/* Bouton de langue (31/12, demande d'Ousmane) : Wolof · Français · Arabe. Les beuyits n'ont pas de traduction wolof : en wolof, ils gardent la traduction française de l'appli. */
+let TY_LG="wo";try{TY_LG=localStorage.getItem("djm-ty-lg")||(LG_M==="fr"?"fr":"wo");}catch(e){}
+const TY_FR={"Bés yu mag yi":"Les grandes dates","Laata Aadama":"Avant Adam","Atum Ñey yi":"L'année de l'Éléphant","Juddu Yonent bi ﷺ":"La naissance du Prophète ﷺ","Melokaanu Yonent bi ﷺ":"La description du Prophète ﷺ","Kéemaan yi":"Les miracles","Wahy bi":"La Révélation","Isrāʾ ak Miʿrāj":"Le Voyage nocturne et l'Ascension","Gàddaay ga":"L'Hégire","Xareb Badr":"La bataille de Badr","Ñeenti xalifa yi":"Les quatre khalifes",
+ "vers 570 · 12 Rabīʿ al-Awwal (ni ñu ko nettalee)":"vers 570 · 12 Rabīʿ al-Awwal (selon la tradition)","Laata gàddaay ga":"Avant l'Hégire",
+ "Atum Ñey yi : Abraha jëm Kaaba ji ngir yàq ko.":"L'année de l'Éléphant : Abraha marche sur la Kaaba pour la détruire.",
+ "Juddu Yonent bi ﷺ ci Makka.":"Naissance du Prophète ﷺ à La Mecque.",
+ "Sëy ak Soxna Xadiija.":"Mariage avec Khadīja.",
+ "Wahy bu njëkk ba, ci xunti Ḥirāʾ.":"Première révélation, dans la grotte de Ḥirāʾ.",
+ "Atum naqar wi : Soxna Xadiija ak Abū Ṭālib dellu nañu ci Yàlla.":"L'année de la tristesse : Khadīja et Abū Ṭālib sont rappelés à Dieu.",
+ "Isrāʾ ak Miʿrāj : Yonent bi ﷺ dem na Al-Aqsa, ba noppi yéeg asamaan.":"Isrāʾ et Miʿrāj : le Prophète ﷺ va à Al-Aqsa, puis monte aux cieux.",
+ "Gàddaay ga : Yonent bi ﷺ jóge na Makka dem Madiina.":"L'Hégire : le Prophète ﷺ quitte La Mecque pour Médine.",
+ "Xareb Badr, ci weeru Ramadaan.":"La bataille de Badr, au mois de Ramadan.",
+ "Xareb Uḥud.":"La bataille de Uḥud.","Xareb Xandaq (Fossé).":"La bataille du Fossé (Khandaq).","Kóllëreg Ḥudaybiyya.":"Le traité de Ḥudaybiyya.",
+ "Fatḥ Makka : Yonent bi ﷺ dellu na Makka.":"La conquête de La Mecque : le Prophète ﷺ y retourne.",
+ "Aj bu mujj ba (Ḥajj al-Wadāʿ).":"Le pèlerinage d'adieu (Ḥajj al-Wadāʿ).",
+ "Yonent bi ﷺ dellu na ci Yàlla, ci Madiina.":"Le Prophète ﷺ est rappelé à Dieu, à Médine."};
+const tyT=t=>TY_LG==="fr"&&TY_FR[t]?TY_FR[t]:t;
+function tyLangue(k){TY_LG=k;try{localStorage.setItem("djm-ty-lg",k);}catch(e){}ici();}
+const tyChips=()=>`<div class="row ty-lg" role="group" aria-label="Langue" style="gap:6px;margin-top:12px">${[["wo","Wolof"],["fr","Français"],["ar","العربية"]].map(([k,l])=>`<button class="chip" type="button" aria-pressed="${TY_LG===k}" onclick="tyLangue('${k}')"${k==="ar"?' lang="ar"':""}>${l}</button>`).join("")}</div>`;
+function tyCartes(){return TY.map(c=>({h:tyT(c.h),b:[],extra:(c.frise?`<ol class="frise">${c.frise.map(([d,t,src])=>`<li><b>${esc(tyT(d))}</b><p>${esc(tyT(t))}</p>${src?`<small class="ty-fs">${esc(src)}</small>`:""}</li>`).join("")}</ol>`:"")
  +(c.v?`<div class="ty-l"${c.frise?' style="margin-top:14px"':""}>${c.v.map(([n,i])=>`<div class="ty-v" data-n="${n}" data-i="${i}"></div>`).join("")}</div>`:"")}));}
 async function tyCharge(){for(const e of document.querySelectorAll(".ty-v:not(.ok)")){const n=+e.dataset.n,i=+e.dataset.i;
  try{const d=await bayt(n),B=d.b[i-1],m=xDePart(n);if(!B)continue;e.classList.add("ok");
   e.innerHTML=`<div class="ty-ar" lang="ar" dir="rtl">${B.a.map(h=>`<span>${esc(h)}</span>`).join("")}</div><p class="ty-tr">${esc(B.tr.join(" · "))}</p>${B.fr?`<p class="ty-fr">${esc(B.fr)}</p>`:""}${m?`<a class="ty-src" href="${lienX(m)}" onclick="cibleBayt=${i}">${esc(m.x.t)}${m.x.p.length>1?" · partie "+m.pi:""} · beuyit ${i}</a>`:""}`;}catch(err){}}}
-PAGES["yonent-bi"]=()=>{setTimeout(tyCharge,30);return `<div class="mono">${entete("","Tarikh","Taarixu Yonent bi ﷺ","","","#tarikh")}
- <div class="wrap">${fluxSV(tyCartes(),{k:"Taarixu Yonent bi ﷺ",s:"Ci xassiday Serigne Touba"})}
- <p class="note muted" style="margin:16px 4px 0;font-size:.78rem">Beuyit yépp, ci xassiday Serigne Touba lañu leen jële, ni ñu nekke ci appli bi.</p></div></div>${pied()}`;};
+PAGES["yonent-bi"]=()=>{setTimeout(tyCharge,30);const F=TY_LG==="fr",T=F?"Histoire du Prophète ﷺ":"Taarixu Yonent bi ﷺ";return `<div class="mono${TY_LG==="ar"?" ty-ars":""}">${entete("","Tarikh",T,"",tyChips(),"#tarikh")}
+ <div class="wrap">${fluxSV(tyCartes(),{k:T,s:F?"D'après les xassidas de Serigne Touba":"Ci xassiday Serigne Touba"})}
+ <p class="note muted" style="margin:16px 4px 0;font-size:.78rem">${F?"Tous les beuyits viennent des xassidas de Serigne Touba, tels qu'ils sont dans l'appli.":"Beuyit yépp, ci xassiday Serigne Touba lañu leen jële, ni ñu nekke ci appli bi."}</p></div></div>${pied()}`;};
 PAGES["essai-yonent-bi"]=()=>{location.replace("#yonent-bi");return "";};
 PAGES.podcast=()=>`${entete("t-mos","Médiathèque","Podcast","Les livres de Serigne Touba, lus et expliqués en wolof.","","#medias")}
  <div class="wrap stack" style="gap:12px">${(()=>{const K=POD_SAM.livres,n=K.reduce((a,k)=>a+LISTES[k].pistes.length,0),d=K.reduce((a,k)=>a+dureeTot(k),0);return `<a class="carte-ecoute" href="#podcast-abdourahmane"><img src="${POD_SAM.photo}" alt="${esc(POD_SAM.titre)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(POD_SAM.titre)}</b><small>${K.length} livres · ${n} parties · ${dureeTxt(d)}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`;})()}${RAFAHI_ON?`<a class="carte-ecoute" href="#ecoute-raf_tout"><img src="assets/img/serigne_rafahi_carte.jpg" alt="Serigne Ahmadou Rafahi Mbacké"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Khutbas · en wolof</span><b>Serigne Ahmadou Rafahi Mbacké</b><small>${KH_RAF.length} khutbas · ${dureeTxt(KH_RAF.reduce((t,x)=>t+x[1],0))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`:""}${TG_AUT.map((n,a)=>{const S=tgSons(a);return `<a class="carte-ecoute" href="#ecoute-tga_${a}"><img src="${TG_PH[a]?TG_PH[a][0]:"assets/icons/icon-192.png"}" alt="${esc(n)}"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Podcast · en wolof</span><b>${esc(n)}</b><small>${S.length} sons · ${dureeTxt(S.reduce((t,x)=>t+x[2],0))}</small></span><span class="pic" style="border-radius:50%;background:var(--or);color:#0C2E2A">${ico("droite",20)}</span></a>`;}).join("")}
