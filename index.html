@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-icact" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-icact2" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -1031,8 +1031,7 @@ let VISJ=null;
 async function visJ(gen,nom,alt){try{const cv=await gen();const e=$("#visJ");if(!e||!cv)return;VISJ={nom,cv};IMGP={nom,blob:await new Promise(r=>cv.toBlob(r,"image/png"))};
  e.innerHTML=`<img src="${cv.toDataURL("image/jpeg",.92)}" alt="${esc(alt)}">`;e.classList.add("pret");}catch(err){const e=$("#visJ");if(e)e.innerHTML=`<span class="vis-ch">Le visuel n'a pas pu être préparé.</span>`;}}
 function montreVisJ(){const e=$("#visJ");if(e)e.style.display="";}
-const cadreVis=()=>`<div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:nowrap;margin-top:-6px"><button class="ic-b" type="button" onclick="montreVisJ();enregImg(this)" aria-label="Télécharger le visuel" title="Télécharger">${ico("dl",16)}</button><button class="ic-b" type="button" onclick="montreVisJ();envoieImg(this)" aria-label="Partager le visuel" title="Partager">${ico("partage",16)}</button></div>
- <div class="vis-j" id="visJ" style="display:none"><span class="vis-ch">Préparation du visuel…</span></div>`;
+const cadreVis=()=>icAct("montreVisJ();enregImg(this)","montreVisJ();envoieImg(this)","","d");
 PAGES["verset-du-jour"]=()=>{const [n,a,ar,fr]=JOUR[(jourAn()-1)%JOUR.length],S=SOURATES[n-1],f=n===1?FATIHA[a-1]:null;
  setTimeout(()=>visJ(()=>imageVersetN(n,a),`verset_du_jour_${n}_${a}.png`,`Verset du jour : sourate ${S.nom}, verset ${a}`),0);
  return `${entete("t-coran","Aujourd'hui","Verset du jour",`Sourate ${esc(S.nom)} · verset ${a}`,"","#accueil")}
@@ -1067,13 +1066,13 @@ const carteWax=w=>`<figure class="wx"><div class="wx-carte"><span class="wx-oct"
  <figcaption>Mame Cheikh Ibrahima Fall</figcaption></figure>`;
 function blocWax(){const w=waxDuJour();if(!w)return "";
  return `<div class="bloc-j" id="wax">${titreJour("bulle","Wax Mame Cheikh","#wax-cif")}${carteWax(w)}
-  <div class="pied-j"><a class="src-j" href="#wax-cif">Toutes ses paroles →</a><span class="ic-j"><button class="ic-b" type="button" onclick="partageWax(${w.i})" aria-label="Télécharger le visuel">${ico("dl",16)}</button></span></div></div>`;}
+  <div class="pied-j"><a class="src-j" href="#wax-cif">Toutes ses paroles →</a><span class="ic-j"><button class="ic-b" type="button" onclick="partageWax(${w.i})" aria-label="Partager en image">${ico("partage",16)}</button></span></div></div>`;}
 PAGES["wax-cif"]=()=>{const w=waxDuJour();
  return `${entete("t-dim","Mame Cheikh Ibrahima Fall","Ses paroles","Les paroles de Mame Cheikh Ibrahima Fall, en wolof, telles qu'elles sont rapportées. Chaque jour, une parole est proposée sur l'accueil.","","#accueil")}
  <div class="wrap etroit stack" style="gap:18px">
   <span class="eyebrow">Wax bu tey · la parole du jour</span>${carteWax(w)}
   ${icAct(`waxAct(${w.i},'dl',this)`,`waxAct(${w.i},'pt',this)`,"Visuel du jour","g")}
-  <div class="sv-feed">${carteSV({h:"Toutes les paroles",b:[],extra:`<ol class="frise frise-n wx-fr">${WAX_CIF.map((t,i)=>`<li><p>${esc(t)}</p>${waxDe(i)?`<button class="ic-b" type="button" onclick="partageWax(${i})" aria-label="Télécharger le visuel">${ico("dl",16)}</button>`:""}</li>`).join("")}</ol><p class="note">Source : ${esc(SRC_WAX)}</p>`,img:{src:"assets/histoire/cif_debout.webp",alt:"Mame Cheikh Ibrahima Fall",pos:"50% 18%",r:"4/5"}},0,1,{k:"Mame Cheikh Ibrahima Fall",s:"Ses paroles · en wolof"})}</div></div>${pied()}`;};
+  <div class="sv-feed">${carteSV({h:"Toutes les paroles",b:[],extra:`<ol class="frise frise-n wx-fr">${WAX_CIF.map((t,i)=>`<li><p>${esc(t)}</p>${waxDe(i)?`<button class="ic-b" type="button" onclick="partageWax(${i})" aria-label="Partager en image">${ico("partage",16)}</button>`:""}</li>`).join("")}</ol><p class="note">Source : ${esc(SRC_WAX)}</p>`,img:{src:"assets/histoire/cif_debout.webp",alt:"Mame Cheikh Ibrahima Fall",pos:"50% 18%",r:"4/5"}},0,1,{k:"Mame Cheikh Ibrahima Fall",s:"Ses paroles · en wolof"})}</div></div>${pied()}`;};
 /* Visuel téléchargeable : carte blanche sur fond vert, guillemets dorés, portrait dans un octogone */
 async function imageWax(i){const w=waxDe(i);if(!w)return null;
  try{await Promise.all(['700 64px Literata','400 44px Literata','700 30px Poppins','30px Poppins'].map(f=>document.fonts.load(f)));}catch(e){}
@@ -1455,7 +1454,7 @@ PAGES.ziar=()=>{const j=ziarJ();setTimeout(chargeProgZ,0);
   </div>
   ${prepJour()||ziarJ()>10?`<div class="bloc-j">${titreJour("etoile",prepJour()?`Préparer le ziar · jour ${prepJour()} sur 10`:"Le bienfait du ziar","")}${prepTexte(PREP[prepJour()?prepJour()-1:Math.floor(aujUTC()/864e5)%10],0,true)}</div>`:""}
   ${prepaZHTML()}
-  <img class="affiche-z" src="assets/ziar/affiche.jpg" alt="Affiche officielle de la Grande Ziar 2026" width="800" height="1000" loading="lazy">
+  <img class="affiche-z" src="assets/ziar/affiche.jpg" alt="Affiche officielle de la Grande Ziar 2026" width="800" height="1000" loading="lazy">${icFich("'assets/ziar/affiche.jpg'","'affiche_grande_ziar_2026.jpg'")}
   <div class="stack" style="gap:8px"><span class="eyebrow">Les jours J-</span><div class="jours-z" id="joursZ">${joursZiarHTML()}</div></div>
   <div class="card stack centre" style="gap:14px"><img class="verset-z" src="assets/ziar/verset_ar.png" alt="Vers en arabe" width="1010" height="95"><p style="max-width:44ch">${ZIAR.fr}</p></div>
   <div class="stack" style="gap:10px"><span class="eyebrow">La vidéo de présentation</span>
@@ -4194,11 +4193,13 @@ function lecPos(){const b=$("#lecB");if(!b||b.hidden)return;let t=innerHeight;
 addEventListener("resize",lecPos);
 new MutationObserver(()=>lecPos()).observe(document.body,{attributes:true,attributeFilter:["class"]});
 /* Visuels : un toucher ouvre l'image en plein écran, où elle se zoome */
-function voirZoom(src,alt){const v=document.createElement("div");v.className="zv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",alt||"Image");
- v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="zv-z" data-self="1" data-max="5"><div class="zv-i"><img src="${src}" alt="${esc(alt||"")}"></div></div>`;
+const nomImg=(src,alt)=>{const b=/^(data|blob):/.test(src)?"":decodeURIComponent(src.split("?")[0].split("#")[0].split("/").pop()||"");if(/\.[a-z0-9]{3,4}$/i.test(b))return b;return ((alt||"image").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"").slice(0,50)||"image")+(/^data:image\/png/.test(src)?".png":".jpg");};
+function zvAct(m,b){const v=b.closest(".zv");if(!v||!v._src)return;return m==="pt"?partageFichier(v._src,b,v._nom):telecharger(v._src,v._nom,b);}
+function voirZoom(src,alt){const v=document.createElement("div");v.className="zv zv-plein";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",alt||"Image");
+ v.innerHTML=`<button class="zv-x" type="button" aria-label="Fermer">✕</button><div class="zv-z" data-self="1" data-max="5"><div class="zv-i"><img src="${src}" alt="${esc(alt||"")}"></div></div>${icAct("zvAct('dl',this)","zvAct('pt',this)","","zp-act")}`;v._src=src;v._nom=nomImg(src,alt);
  document.body.appendChild(v);document.body.classList.add("verrou");const f=()=>{v.remove();if(!$(".modale,.zv,.livre-ov.ouvert"))document.body.classList.remove("verrou");document.removeEventListener("keydown",k);},k=e=>{if(e.key==="Escape")f();};
  v.querySelector(".zv-x").onclick=f;document.addEventListener("keydown",k);attacheZZ(v.querySelector(".zv-z"));}
-document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".galerie img,#visJ img,img.img-p,.modale .boite>img,img.zoomable");if(!im||im.closest(".zv"))return;e.preventDefault();voirZoom(im.currentSrc||im.src,im.alt);});
+document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".galerie img,#visJ img,img.img-p,.modale .boite>img,img.zoomable,.gal-kh img,img.photo-f,img.affiche-z,img.aff");if(!im||im.closest(".zv"))return;e.preventDefault();voirZoom(im.currentSrc||im.src,im.alt);});
 async function pdfEnImages(url,cible){const z=$(cible);if(!z)return;const zk=z.closest(".rp-zoom");if(zk&&!/^blob:/.test(url))zk.dataset.k=url;try{if(!PDFJS){PDFJS=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";}
  const doc=await PDFJS.getDocument(url).promise;z.innerHTML="";const W=Math.min(900,z.clientWidth*(window.devicePixelRatio||1));
  for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),v=pg.getViewport({scale:1}),sc=W/v.width,vp=pg.getViewport({scale:sc}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.className="rp-p";
@@ -5834,7 +5835,7 @@ PAGES.lettre=()=>{const i=ndigelIdx(),fr=LANG_P!=="wo",wo=LANG_P!=="fr";
  <div class="wrap etroit stack" style="gap:16px">
   ${(setTimeout(animeScenes,0),sceneF(Math.floor(aujUTC()/864e5),`<div class="sf-haut"><span class="sf-pill">Aujourd'hui · ${i+1}<small> / 13</small></span></div>`,
    `<span class="sf-guil" aria-hidden="true">“</span><p class="sf-texte">${motsF(LETTRE[LANG_P==="wo"?"wo":"fr"][i])}</p><small class="sf-src">Recommandation du jour</small>`))}
-  <div class="card" style="padding:10px;background:#fff"><img src="assets/lettre/lettre_ar.jpg" alt="Jawâbu Soxna Penda Diop, texte arabe manuscrit" width="825" height="1093" style="display:block;width:100%;height:auto;border-radius:8px"></div>
+  <div class="card" style="padding:10px;background:#fff"><img class="zoomable" src="assets/lettre/lettre_ar.jpg" alt="Jawâbu Soxna Penda Diop, texte arabe manuscrit" width="825" height="1093" style="display:block;width:100%;height:auto;border-radius:8px"></div>${icFich("'assets/lettre/lettre_ar.jpg'","'Jawabu_Soxna_Penda_Diop.jpg'")}
   <div class="row" role="group" aria-label="Langue" style="gap:6px"><button class="chip" type="button" aria-pressed="${LANG_P==="deux"}" onclick="langueLet('deux')">Français + Wolof</button><button class="chip" type="button" aria-pressed="${LANG_P==="fr"}" onclick="langueLet('fr')">Français</button><button class="chip" type="button" aria-pressed="${LANG_P==="wo"}" onclick="langueLet('wo')">Wolof</button></div>
   ${fr?`<p style="margin:0;font-style:italic;line-height:1.65">${esc(LETTRE.intro_fr)}</p>`:""}
   ${wo?`<p class="wo-l" style="margin:0;font-style:italic">${esc(LETTRE.intro_wo)}</p><p class="wo-l" style="margin:0">${esc(LETTRE.ouv_wo)}</p>`:""}
@@ -6536,14 +6537,12 @@ PAGES.calendrier=()=>`${entete("t-dim","Dahira","Xew-xew yi",PROG_TITRE,"","#dah
   <div class="card stack centre" style="gap:10px"><span class="eyebrow">Prochain rendez-vous</span>${blocRdv(false)}</div>
   ${listeProg()}
   ${DAHIRAS.some(x=>x.video)?`<div class="stack" style="gap:8px"><span class="eyebrow">Les Dahiras en vidéo</span>${DAHIRAS.map((x,i)=>x.video?`<button type="button" class="barre-l barre-img" onclick="voirResume(${i})" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><img src="${x.couv}" alt=""><span><small>${dateFr(Date.parse(x.date+"T00:00:00Z"))}</small><b>${esc(x.lieu)}</b></span>${ico("play",18)}</button>`:"").join("")}</div>`:""}
-  <div class="card stack" style="gap:12px"><span class="eyebrow">Télécharger le programme</span>
+  <div class="card stack" style="gap:12px"><span class="eyebrow">Le programme en document</span>
    <div class="row dl-puces" style="gap:8px">
-    <button class="chip" type="button" onclick="telecharger(PROG_DOCS.png,PROG_DOCS.nom+'-oct-dec.png',this)">${ico("dl",14)} Oct.–Déc.</button>
-    <button class="chip" type="button" onclick="telecharger(PROG_DOCS.png2,PROG_DOCS.nom+'-janvier.png',this)">${ico("dl",14)} Janvier</button>
     <button class="chip" type="button" onclick="telecharger(PROG_DOCS.pdf,PROG_DOCS.nom+'.pdf',this)">${ico("dl",14)} PDF</button>
     <button class="chip" type="button" onclick="telecharger(PROG_DOCS.docx,PROG_DOCS.nom+'.docx',this)">${ico("dl",14)} Word</button></div></div>
-  <img class="zoomable" src="${PROG_DOCS.img}" alt="Programme des activités du Daara, octobre à décembre 2026" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
-  <img class="zoomable" src="${PROG_DOCS.img2}" alt="Programme des activités du Daara, janvier 2027" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">
+  <img class="zoomable" src="${PROG_DOCS.img}" alt="Programme des activités du Daara, octobre à décembre 2026" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">${icFich("PROG_DOCS.png","PROG_DOCS.nom+'-oct-dec.png'","Octobre – décembre")}
+  <img class="zoomable" src="${PROG_DOCS.img2}" alt="Programme des activités du Daara, janvier 2027" width="1240" height="1754" style="display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--trait)">${icFich("PROG_DOCS.png2","PROG_DOCS.nom+'-janvier.png'","Janvier")}
  </div>${pied()}`;
 
 PAGES.rejoindre=()=>`${entete("t-dim","Adhésion","Rejoindre le Dahira","Remplissez ce formulaire. Le bureau valide votre inscription, prépare votre carte de membre et vous recontacte sur WhatsApp.")}

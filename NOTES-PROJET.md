@@ -30,6 +30,7 @@ Source de chaque point entre crochets :
 
 ## Boutons Télécharger / Partager (31/12/2026, Ousmane)
 - Plus de gros bouton « Télécharger… » : partout deux petites icônes rondes, Télécharger puis Partager. Utiliser `icAct(jsTélécharger, jsPartager, libellé?)` ou `icFich('url','nom', libellé?)` (index.html, juste avant `telecharger`), style `.ic-act` dans app.css. Partage = `partageFichier(url,bouton,nom)` (partage du téléphone, sinon téléchargement) ; visuel dessiné = `cvAct(canvas,nom,'dl'|'pt',bouton)`.
+- Règle d'Ousmane (31/12) : un nouveau design fait sur une partie s'applique à toutes les parties qui lui ressemblent. Toute photo ou visuel : les deux icônes sous l'image, et la visionneuse plein écran (`voirZoom`, classe `zv zv-plein`) les montre en bas. Attention : la classe `.zv` sert aussi aux cartes de zikr ; la visionneuse doit garder `zv-plein`.
 
 ## 1. Hébergement
 
