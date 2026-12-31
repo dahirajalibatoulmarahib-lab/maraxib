@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=31dec-pl5" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=31dec-film" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -559,10 +559,23 @@ function blocNafila(){const j=jourJ(),x=XA.semaine[j];if(!x)return "";const J=x.
  <a class="nf-n" href="#nafila-jour-${j}">${ico("lune",14)}<span><small>Cette nuit</small> ${N.rk?N.rk+" rakas · ":""}${esc(N.q)}</span></a></section>`;}
 const RANG_NV=true;/* Accueil en 5 blocs, en ligne le 22/12 (oui d'Ousmane) */
 const titreBloc=(t)=>`<div class="ac-h" style="margin:22px 0 10px"><h2>${t}</h2></div>`;
+/* ===== Film du Dahira : Vlog de la Grande Ziar 2026 (mis en avant 31/12) ===== */
+const FILM_DAH={t:"Vlog de la Grande Ziar 2026",st:"Daara Jalibatoul Marahib · Touba Darou Minam",d:"4 min",img:"assets/dahira/vlog_ziar_2026.jpg",src:["https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/videos/dahira/vlog_ziar_2026.mp4","assets/dahira/vlog_ziar_2026.mp4"]};
+const blocFilm=()=>`<button type="button" class="film-c" onclick="filmOuvre()" aria-label="Regarder le ${FILM_DAH.t}">
+ <span class="film-f" style="background-image:url(${FILM_DAH.img})"></span>
+ <img class="film-p" src="${FILM_DAH.img}" alt="" loading="lazy">
+ <span class="film-t"><span class="film-e">Film du Dahira</span><b>${FILM_DAH.t}</b><small>${FILM_DAH.st}</small>
+ <span class="film-b"><span class="film-play">${ico("play",16)}</span>Regarder · ${FILM_DAH.d}</span></span></button>`;
+function filmOuvre(){if($("#filmV"))return;document.body.insertAdjacentHTML("beforeend",`<div id="filmV" class="film-v" role="dialog" aria-label="${FILM_DAH.t}">
+ <button type="button" class="film-x" onclick="filmFerme()" aria-label="Fermer">✕</button>
+ <video controls autoplay playsinline preload="auto" poster="${FILM_DAH.img}">${FILM_DAH.src.map(u=>`<source src="${u}" type="video/mp4">`).join("")}</video></div>`);
+ history.pushState({film:1},"");}
+function filmFerme(){const v=$("#filmV");if(!v)return;const x=v.querySelector("video");if(x)x.pause();v.remove();if(history.state&&history.state.film)history.back();}
+addEventListener("popstate",()=>{const v=$("#filmV");if(v){const x=v.querySelector("video");if(x)x.pause();v.remove();}});
 const accueil5=()=>`<div class="mono acc-fin">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
- ${titreBloc("À ne pas manquer")}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}
+ ${titreBloc("À ne pas manquer")}${blocFilm()}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}
  ${blocNafila()}
  ${blocOutils()}
  ${blocMonProg()}
@@ -4285,6 +4298,7 @@ function dhJokkoo(){feuille(`<span class="eyebrow">Dahira bi</span><h3 style="ma
  <div class="stack" style="gap:10px"><a class="btn btn-or" href="tel:+221788245197">${ico("tel",16)} 78 824 51 97</a><a class="btn btn-ligne" href="tel:+221771477998">${ico("tel",16)} 77 147 79 98</a><a class="btn btn-ligne" href="mailto:Dahirajalibatoulmarahib@gmail.com">Dahirajalibatoulmarahib@gmail.com</a></div>`);}
 PAGES.dahira=()=>`<div class="mono dh2"><div class="wrap">
  <header class="dh2-h"><h1>Dahira Jalibatoul Marahib</h1><span>Touba Pikine · 1999</span></header>
+ <section class="dh2-s">${blocFilm()}</section>
  <section class="dh2-s">${dhT("Dahira bu ci topp","")}<div class="dh2-c">${blocRdv()}<div id="ptDah">${ptFerme(true)}</div></div></section>
  <section class="dh2-s">${dhT("Sama wàll","")}${blocMoiDahira()}</section>
  <section class="dh2-s">${dhT("Liggéey yi","")}<div class="dh2-li">${dhL("#kourels","kurel","Kourels","Kurel 1 · Kurel 2 · direct · répétition")}${dhL("#coran-semaine","coran","Kamil ayu-bés bi","Benn juz ku nekk")}</div></section>

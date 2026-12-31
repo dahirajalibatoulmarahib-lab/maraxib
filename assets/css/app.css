@@ -3270,3 +3270,17 @@ body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .bord-g{left:0}.bord-d{right:0}
 body.gl-ok.a-retour .bord-gl{display:block}
 body.verrou .bord-gl,body.glisse .bord-gl{display:none}
+/* Film du Dahira (31/12) */
+.film-c{position:relative;display:flex;align-items:stretch;gap:14px;width:100%;min-height:200px;padding:14px;margin:0 0 12px;border:1px solid rgba(199,172,115,.35);border-radius:22px;overflow:hidden;background:#0C1816;color:var(--perle);text-align:left;cursor:pointer;font:inherit;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.film-f{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(120%);transform:scale(1.1)}
+.film-p{position:relative;flex:0 0 auto;width:30%;max-width:132px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.film-t{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.film-e{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.film-t b{font-size:1.12rem;font-weight:600;line-height:1.25}
+.film-t small{font-size:.78rem;color:rgba(246,247,247,.72);line-height:1.35}
+.film-b{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--or);color:#0C1816;font-size:.8rem;font-weight:600}
+.film-play{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0C1816;color:var(--or)}
+.film-c:active{transform:scale(.99)}
+.film-v{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(5,10,9,.96);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.film-v video{max-width:100%;max-height:100%;width:auto;height:100%;background:#000}
+.film-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:1rem}
