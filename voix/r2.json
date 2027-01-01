@@ -1,42 +1,17 @@
 {
- "lot": "essai-5-jim",
- "gemini": false,
+ "lot": "jim-final",
+ "gemini": true,
  "items": [
   {
-   "cle": "mara/essai5/1-2-c1-a.mp3",
+   "cle": "mara/lire/1-2/c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou.",
+   "text": "Djîm. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou.",
    "segments": [
     {
-     "text": "جيم",
-     "lang": "ar"
-    },
-    {
-     "text": "Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou.",
+     "text": "Djîm. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou.",
      "lang": "fr"
-    }
-   ]
-  },
-  {
-   "cle": "mara/essai5/1-2-c1-b.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache, comme le dj de Djibril : جَمَل.",
-   "segments": [
-    {
-     "text": "جيم",
-     "lang": "ar"
-    },
-    {
-     "text": "Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache, comme le dj de Djibril :",
-     "lang": "fr"
-    },
-    {
-     "text": "جَمَل",
-     "lang": "ar"
     }
    ]
   }
