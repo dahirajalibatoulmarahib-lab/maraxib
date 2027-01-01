@@ -1,48 +1,41 @@
 {
- "lot": "essai-prononciation-2",
+ "lot": "essai-3",
  "gemini": false,
  "items": [
   {
-   "cle": "mara/essai2/1-2-c1.mp3",
+   "cle": "mara/essai3/1-1-c7.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache: « جَ »."
+   "text": "Bravo, vous connaissez 4 lettres! ألف: support ou prolongation. باء · تاء · ثاء. Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
   },
   {
-   "cle": "mara/essai2/1-1-c7.mp3",
+   "cle": "mara/essai3/1-2-c4.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Bravo, vous connaissez 4 lettres! ألف: support ou prolongation. باء: « بَ » · تاء: « تَ » · ثاء: « ثَ ». Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
+   "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. جيم · حاء = souffle de gorge · خاء raclé."
   },
   {
-   "cle": "mara/essai2/1-4-c5.mp3",
+   "cle": "mara/essai3/purification-1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Léger ou lourd? سين est léger, صاد est lourd: même « سَ », bouche différente. Les lettres lourdes donnent un son plus grave, comme si la bouche était pleine. سين « سَ » léger · شين « شَ » · صاد « صَ » lourd · ضاد « ضَ » lourd."
+   "text": "Se purifier. Se purifier est pour nous une Obligation qui, dans le Coran, la Tradition et le Consensus des Docteurs de la Loi, est bien établie. Les Docteurs de la Loi, ce sont les savants de l'islam. La Purification consiste en : 1. La Purification dite de « Hadath ». Le hadath, c'est l'état qui empêche de prier, par exemple après être allé aux toilettes ou après avoir dormi ; on l'enlève par les ablutions ou par le grand bain. 2. La Purification dite de « Khabath ». Le khabath, c'est une saleté impure, comme l'urine ou le sang, sur le corps, les vêtements ou le lieu de prière ; on l'enlève en la lavant avec de l'eau. Sur les vêtements, le corps et le lieu de prière. La prière ne se réalise jamais sans elle. Chacune d'elles se réalise par une eau pure, rituellement purifiante. Une eau purifiante, c'est-à-dire une eau propre, dont la couleur, l'odeur et le goût n'ont pas changé."
   },
   {
-   "cle": "mara/essai2/7-3-c1.mp3",
+   "cle": "mara/essai3/priere-3.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Le fond de la langue. Le fond de la langue touche le palais mou: قاف sort tout au fond, كاف un peu plus en avant. Dans l'écriture Warsh, le قاف prend un point au-dessus."
+   "text": "Les moments de la prière. L'espace de temps dévolu à la prière rituelle se divise en un temps d'élection, Mukhtâr, et en un délai ultime, Ad-darûrî. Le temps mukhtâr, c'est le temps choisi, le meilleur moment pour faire la prière. Le temps darûrî, c'est le temps de nécessité : on ne peut y retarder la prière qu'avec une vraie excuse. Le temps d'élection : 1. La prière de midi, Zouhr. En wolof, on l'appelle Tisbaar. Commence quand le soleil est au zénith, jusqu'à ce qu'il y ait égalité entre le profil et l'ombre qu'il projette. Le zénith, c'est tout en haut du ciel, vers midi. Cette égalité, c'est quand l'ombre d'un objet devient aussi longue que l'objet lui-même. 2. La prière de l'après-midi, Asr. En wolof, on l'appelle Tàkkusaan. Jusqu'au moment où la terre jaunit, mais non le soleil. 3. La prière du crépuscule, Maghrib. En wolof, on l'appelle Timis. C'est juste le moment que dure son exécution, y compris le temps de remplir les conditions préalables. 4. La prière du soir, Ichâ. En wolof, on l'appelle Gée. Le meilleur moment est celui qui va de la disparition complète des feux vespéraux à la fin du premier tiers de la nuit. Les feux vespéraux, c'est la lueur rouge qui reste dans le ciel après le coucher du soleil. 5. La prière du matin, Soubh. En wolof, on l'appelle Fajar. De l'aube décisive jusqu'à la distinction nette des visages. L'aube décisive, c'est la vraie aube, quand la lumière s'étend le long de l'horizon. Puis le délai ultime imparti pour les prières du soir, Ichâ, et du crépuscule, Maghrib, s'étend jusqu'au moment où l'aube est décisive. Considère qu'un péché grave est commis par celui qui retarde l'office de la prière rituelle au-delà du délai imparti, sans excuse valable. Après la prière du matin, Soubh, jusqu'au franc - lever du soleil, il est blâmable d'accomplir une prière surérogatoire mais non le rappel d'une prière manquée. Une prière surérogatoire, c'est une prière en plus des prières obligatoires : elle n'est pas obligée, mais elle apporte des récompenses. Blâmable veut dire que ce n'est pas interdit, mais qu'il vaut mieux l'éviter."
   },
   {
-   "cle": "mara/essai2/2-5-c1.mp3",
+   "cle": "mara/essai3/priere-5.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Le petit « w »: on appuie. La chadda ressemble à un petit « w » posé sur la lettre: elle compte pour deux lettres. On appuie sur la lettre. Exemple: « أَبّ », « إِبّ », « أُبّ »: on entend le « بَ » deux fois. Chadda = lettre doublée: on appuie dessus."
-  },
-  {
-   "cle": "mara/essai2/5-4-c1.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Chadda, « أَيْ » et « أَوْ ». La chadda double la lettre: « جَدٌّ » se lit « جَدْ-دٌ ». On appuie sur la lettre et on l'entend deux fois. Un ياء ou un واو avec soukoûn après une fatha donne « أَيْ » et « أَوْ »: « خَيْ-رٌ », « يَوْ-مٌ »."
+   "text": "Les Actes Obligatoires de la prière. Les actes obligatoires, ce sont les actes sans lesquels la prière n'est pas valable. Les Actes Obligatoires de la prière sont au nombre de quinze, certain stipulent qu'ils sont seize. Les Actes Obligatoires de la prière : 1. Notre formulation de l'intention. Formuler l'intention, c'est décider dans son cœur quelle prière on fait ; pas besoin de la dire à voix haute. 2. La formule de sacralisation, Takbîr. Le takbîr de sacralisation, c'est le premier « Allâhou akbar », celui qui fait entrer dans la prière : à partir de là, on ne parle plus et on ne fait rien d'autre que prier. Le takbîr, c'est dire « Allâhou akbar », Dieu est le plus grand. 3. La station debout qui l'accompagne. 4. La récitation de la Sourate Liminaire, Fatiha. La Fâtiha, c'est la première sourate du Coran, celle qu'on récite dans chaque rak'a. 5. Notre station debout pour la récitation de celle-ci, la Fâtiha. 6. La génuflexion. La génuflexion, c'est l'inclinaison : on se penche, les mains posées sur les genoux, le dos droit. 7. Le redressement qui lui est consécutif. 8. La prosternation. La prosternation, c'est poser le front et le nez sur le sol. 9. Le redressement qui lui fait suite. 10. La formulation de l'intention de suivre. Pour toute personne qui imite, l'Imâm, au début de la prière. L'imam, c'est celui qui dirige la prière. 11. L'enchaînement ininterrompu dans l'exécution. L'enchaînement ininterrompu, c'est faire les gestes à la suite, sans longue pause entre eux. 12. L'observance des moments de pause. Observer les pauses, c'est rester calme un instant dans chaque position. 13. L'équilibre. L'équilibre, c'est se redresser bien droit. 14. Le salut final. Le salut final, c'est dire « As-salâmou 'alaykoum » pour sortir de la prière. 15. La position assise du salut final. La règle de la formulation de l'intention consiste en ce qu'elle se fasse au moment du Takbîr de la sacralisation."
   }
  ]
 }
