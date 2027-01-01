@@ -48,7 +48,7 @@
     { a: 4, yr: 2018, y: "8", k: "Khalifes · 1927 – 2027", t: "Sa voie continue", p: "De Serigne Mouhamadou Moustapha à Serigne Mountakha, huit khalifes ont guidé les mourides. À Dakar, la mosquée Massalikul Jinaan, qui porte le nom d'un de ses livres, a été achevée par Serigne Mountakha.", i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", s: APP },
     { a: 4, yr: 2027, y: "2027", k: "Cent ans après", t: "Xarnu bi", p: "Son centenaire est célébré dans plus de 28 pays. Cette année, le 18 Safar 1449, jour du Grand Magal, est prévu autour du 23 juillet : quelques jours après les cent ans de son rappel à Dieu.", i: H + "lamp_fall.webp", o: "50% 30%", s: "Le Soleil · calendrier de l'appli (date à confirmer)", fin: 1 },
   ];
-  const N = S.length, D = 1000, PERS = 900, YG = 330, VP = .3;
+  const N = S.length, D = 1000, PERS = 900, YG = 330, VP = .1, LEVE = 140;
   const e_ = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const X = t => Math.sin(t * .55) * 300 + Math.sin(t * .21 + 1) * 140;
   let BAYT = null;
@@ -230,11 +230,11 @@ ${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `#xp .xp-s.on .xp-tx>*:nth-child(${i}){trans
       const cx = X(cam);
       for (let k = 0; k < N; k++) {
         const d = k - cam, s = st[k];
-        if (d < -1.1 || d > 2.6) { if (s.style.display !== "none") s.style.display = "none"; continue; }
+        if (d < -1.1 || d > 2.3) { if (s.style.display !== "none") s.style.display = "none"; continue; }
         if (d < 4) image(k);
         s.style.display = "block";
-        const x = X(k) - cx, z = -d * D, ry = -(X(k + .01) - X(k)) * 1.2, y = d * -18;
-        const op = d >= 0 ? Math.max(0, 1 - d * .5) : Math.max(0, 1 + d * 1.9);
+        const x = X(k) - cx, z = -d * D, ry = -(X(k + .01) - X(k)) * 1.2, y = d > 0 ? -d * LEVE : d * 60;
+        const op = d >= 0 ? Math.max(0, 1 - d * .38) : Math.max(0, 1 + d * 1.9);
         s.style.transform = `translate3d(${x.toFixed(1)}px,calc(-50% + ${y.toFixed(1)}px),${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
         s.style.opacity = op.toFixed(3);
         s.style.zIndex = String(100 - Math.round(d * 10));

@@ -193,7 +193,7 @@
   /* Parcours 3D : chargé seulement à l'ouverture */
   window.xnPar = function () {
     if (window.xnParcours) return window.xnParcours();
-    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=7"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=8"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
   };
   window.xnRecit = function (k) {
     fermeR();
