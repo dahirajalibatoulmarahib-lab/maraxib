@@ -43,8 +43,8 @@
 #xp .xp-stage{position:absolute;inset:0;perspective:900px;perspective-origin:50% 42%;overflow:hidden}
 #xp .xp-s{position:absolute;left:50%;top:50%;width:min(84vw,400px);margin-left:calc(min(84vw,400px) / -2);transform-style:preserve-3d;will-change:transform,opacity;display:none}
 #xp .xp-ph{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;transform:translateZ(-60px);box-shadow:0 40px 90px rgba(0,0,0,.55);border:1px solid rgba(199,172,115,.28)}
-#xp .xp-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82)}
-#xp .xp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,15,13,.15) 20%,rgba(6,15,13,.2) 45%,rgba(6,15,13,.96) 100%)}
+#xp .xp-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78)}
+#xp .xp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,15,13,.12) 0%,rgba(6,15,13,.18) 28%,rgba(6,15,13,.86) 52%,rgba(6,15,13,.98) 70%)}
 #xp .xp-tx{position:absolute;left:22px;right:22px;bottom:22px;transform:translateZ(70px)}
 #xp .xp-s.nuit .xp-tx{position:relative;left:0;right:0;bottom:0;padding:8px 6px}
 #xp .xp-k{display:block;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#C7AC73;margin-bottom:10px}
