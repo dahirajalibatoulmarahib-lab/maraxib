@@ -1,0 +1,8 @@
+mara/appel/essai3-fr.mp3: ok 272552 octets dans R2
+mara/appel/essai3-wo.mp3: ok 271298 octets dans R2
+mara/appel/essai3-fajar-fr.mp3: ok 271298 octets dans R2
+mara/appel/essai3-fajar-wo.mp3: ok 231592 octets dans R2
+écoute mara/appel/essai3-fr.mp3 : 206 audio/mpeg
+écoute mara/appel/essai3-wo.mp3 : 206 audio/mpeg
+écoute mara/appel/essai3-fajar-fr.mp3 : 206 audio/mpeg
+écoute mara/appel/essai3-fajar-wo.mp3 : 206 audio/mpeg
