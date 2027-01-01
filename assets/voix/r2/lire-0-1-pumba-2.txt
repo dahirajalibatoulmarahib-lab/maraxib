@@ -1,0 +1,82 @@
+--- Gemini sur mara/lire/0-1/c1.mp3 :
+**1) Mots oubliés, ajoutés ou mal prononcés :**
+Aucune erreur. La lecture est parfaitement fidèle au texte et la prononciation du terme « Warsh » est correcte.
+
+**2) Notes sur 10 :**
+- Justesse : 10/10
+- Clarté : 9,5/10
+- Émotion : 8,5/10
+- Naturel : 9/10
+
+VERDICT: OK
+---
+mara/lire/0-1/c1.mp3: ok 368265 octets dans R2
+--- Gemini sur mara/lire/0-1/c2.mp3 :
+**1) Mots oubliés, ajoutés ou mal prononcés :**
+Aucun. Le texte est restitué intégralement avec une excellente prononciation des noms et formules.
+
+**2) Notes :**
+- **Justesse :** 10/10
+- **Clarté :** 10/10
+- **Émotion :** 9/10 (pose chaleureuse et bienveillante)
+- **Naturel :** 9,5/10
+
+VERDICT: OK
+---
+mara/lire/0-1/c2.mp3: ok 306825 octets dans R2
+--- Gemini sur mara/lire/0-1/c3.mp3 :
+1) **Mots oubliés, ajoutés ou mal prononcés :** 
+Aucun. Le texte est lu avec une exactitude parfaite.
+
+2) **Notes sur 10 :**
+* Justesse : 10/10
+* Clarté : 10/10
+* Émotion : 9/10
+* Naturel : 9/10
+
+VERDICT: OK
+---
+mara/lire/0-1/c3.mp3: ok 317274 octets dans R2
+--- Gemini sur mara/lire/0-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-1/c4.mp3: ok 79037 octets dans R2
+--- Gemini sur mara/lire/0-1/wo-c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-1/wo-c1.mp3: ok 379967 octets dans R2
+--- Gemini sur mara/lire/0-1/wo-c2.mp3 :
+**1) Mots oubliés, ajoutés ou mal prononcés :**
+* **« Ki gën ci yeen »** : prononcé *"Kigan si yee"* (erreur sur *gën* et *yeen* sans le "n" final).
+* **« mooy »** : prononcé *"muy"*.
+* **« dinga »** : prononcé *"dina"* (manque le son *ng*).
+* **« mu jàng »** : prononcé *"muyang"* (mauvaise prononciation de *jàng*).
+
+**2) Notes sur 10 :**
+* **Justesse :** 6/10 (plusieurs imprécisions lexicales et phonétiques).
+* **Clarté :** 7/10 (débit correct mais articulation parfois relâchée).
+* **Émotion :** 6/10 (ton un peu neutre/scolaire).
+* **Naturel :** 6/10 (manque de fluidité dans la diction religieuse).
+
+VERDICT: A REFAIRE
+---
+mara/lire/0-1/wo-c2.mp3: ok 339007 octets dans R2
+--- Gemini sur mara/lire/0-1/wo-c3.mp3 :
+1) **Mots oubliés, ajoutés ou mal prononcés :**
+Aucun. Le texte est intégralement respecté et la prononciation en wolof est impeccable et naturelle.
+
+2) **Notes sur 10 :**
+- **Justesse :** 10/10
+- **Clarté :** 10/10
+- **Émotion :** 9/10 (ton posé et bienveillant, très adapté)
+- **Naturel :** 9,5/10
+
+VERDICT: OK
+---
+mara/lire/0-1/wo-c3.mp3: ok 232846 octets dans R2
+--- Gemini sur mara/lire/0-1/wo-c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-1/wo-c4.mp3: ok 90740 octets dans R2
+écoute mara/lire/0-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/wo-c1.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/wo-c2.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/wo-c3.mp3 : 206 audio/mpeg
+écoute mara/lire/0-1/wo-c4.mp3 : 206 audio/mpeg
