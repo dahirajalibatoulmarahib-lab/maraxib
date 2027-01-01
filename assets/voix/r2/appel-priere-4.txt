@@ -1,0 +1,10 @@
+mara/appel/voix4-roy-bondo.mp3: ok 313512 octets dans R2
+mara/appel/voix4-seny.mp3: ok 441407 octets dans R2
+mara/appel/voix4-martin-dore.mp3: ok 282583 octets dans R2
+mara/appel/voix4-pumba.mp3: ok 258341 octets dans R2
+mara/appel/voix4-mara.mp3: ok 185198 octets dans R2
+écoute mara/appel/voix4-roy-bondo.mp3 : 206 audio/mpeg
+écoute mara/appel/voix4-seny.mp3 : 206 audio/mpeg
+écoute mara/appel/voix4-martin-dore.mp3 : 206 audio/mpeg
+écoute mara/appel/voix4-pumba.mp3 : 206 audio/mpeg
+écoute mara/appel/voix4-mara.mp3 : 206 audio/mpeg
