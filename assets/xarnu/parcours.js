@@ -65,7 +65,7 @@
 #xp .xp-ph{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;transform:translateZ(-50px);box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(199,172,115,.3)}
 #xp .xp-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78);transform:scale(1.12);transition:transform 7s ease-out}
 #xp .xp-s.on .xp-ph img{transform:scale(1)}
-#xp .xp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,10,.12) 0%,rgba(5,12,10,.18) 28%,rgba(5,12,10,.86) 52%,rgba(5,12,10,.98) 70%)}
+#xp .xp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,10,.1) 0%,rgba(5,12,10,.22) 20%,rgba(5,12,10,.78) 38%,rgba(5,12,10,.95) 52%,rgba(5,12,10,.99) 70%)}
 #xp .xp-tx{position:absolute;left:22px;right:22px;bottom:22px;transform:translateZ(60px)}
 #xp .xp-s.nuit{padding:30px 24px 26px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(199,172,115,.10),rgba(199,172,115,0) 60%),linear-gradient(180deg,#10231F,#07120F);border:1px solid rgba(199,172,115,.3);box-shadow:0 40px 90px rgba(0,0,0,.6)}
 #xp .xp-s.nuit .xp-tx,#xp .xp-s.acte .xp-tx{position:relative;left:0;right:0;bottom:0}
@@ -87,7 +87,7 @@ ${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `#xp .xp-s.on .xp-tx>*:nth-child(${i}){trans
 #xp .xp-ar{direction:rtl;text-align:center;font-family:"AAL Maghribi","Amiri",serif;font-size:1.85rem;line-height:1.9;color:#E3D3AA;margin:4px 0 2px}
 #xp .xp-ar-fr{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.22rem;line-height:1.35;color:#F6F1E4;text-align:center;margin:0 0 14px}
 #xp .xp-verdict{display:inline-block;margin-top:13px;padding:6px 12px;border:1px solid rgba(199,172,115,.55);border-radius:999px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#E3D3AA}
-#xp .xp-s.acte{text-align:center}
+#xp .xp-s.acte{text-align:center;padding:40px 10px;background:radial-gradient(closest-side,rgba(5,12,10,.92),rgba(5,12,10,.75) 60%,rgba(5,12,10,0))}
 #xp .xp-num{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(6rem,34vw,10rem);line-height:.9;color:transparent;-webkit-text-stroke:1.2px #C7AC73}
 #xp .xp-acte-t{display:block;margin-top:6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.4rem,11vw,3.3rem);line-height:1.02;color:#F6F1E4}
 #xp .xp-acte-s{display:block;margin-top:12px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3rem;color:#E3D3AA}
