@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@700&family=Oswald:wght@500;600&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=01jan-une4" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=01jan-une5" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -4293,6 +4293,8 @@ function grandsJours(){const t0=aujUTC(),L=[];
  L.push({t:"Grande Ziar 2026",d:ZIAR.date,lieu:ZIAR.lieu,h:"#ziar",ic:"minaret"});
  L.push({t:"Départ pour la Ziar",d:Date.UTC(2026,11,25),reb:ZIAR.depart,lieu:"Pikine · 20 h",h:"#ziar-itineraire",ic:"lieu"});
  DAHIRAS.filter(x=>/magal/i.test(x.titre||"")).forEach(x=>L.push({t:x.titre.replace(/\s*\d{4}h$/,""),d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu||"",h:x.maps||"",ic:"magal",nuit:x.dahira?"Événement du Dahira"+(x.annuel?" · chaque année":""):""}));
+ EV_MOURIDES.forEach(x=>L.push({t:x.titre,d:Date.parse(x.date+"T00:00:00Z"),lieu:x.lieu,h:"",ic:"magal",nuit:x.nuit,conf:x.conf}));
+ L.push({t:"Début du Ramadan",d:Date.parse(RAMADAN.debut+"T00:00:00Z"),lieu:"",h:"#nafila",ic:"lune",nuit:"1er Ramadan 1448",conf:RAMADAN.confirme});
  L.push({t:"Laylatoul Qadr",d:LQ(),lieu:"Pikine",h:"#laylatoul-qadr",ic:"lune",nuit:"Nuit du 27e Ramadan",conf:RAMADAN.confirme});
  L.push({t:"Grand Magal de Touba",d:MAGAL.date,lieu:"Touba",h:"",ic:"magal",nuit:"18 Safar",conf:MAGAL.conf});
  return L.map(x=>({...x,j:Math.round((x.d-t0)/864e5)})).filter(x=>x.j>=0).sort((a,b)=>a.d-b.d);}
@@ -4604,6 +4606,13 @@ function blocNafilaJour(){const j=jourJ(),x=XA.semaine[j];
    Bienfaits résumés par nous ; visuels assets/nafila/nuit_NN.jpg. Date du 1er jour de jeûne : à confirmer avec le calendrier officiel. */
 /* NAFILA : dans assets/js/donnees.js */
 const RAMADAN={debut:"2027-02-08",confirme:false};
+/* Grands événements de la communauté mouride (01/01/2027, demande d'Ousmane : les 2 prochains mois). Sources presse vérifiées ce jour ; conf:false = date à confirmer.
+   Porokhane : jeu. 14/01/2027 (mourides.com 12/11/2026, Senego 16/12/2026). Mosquée de Darou Mouhty : ouverture le 22/01/2027 (actu221, annonce).
+   Magal de Darou Mouhty : 15 Chaabane 1448, vers le 23/01/2027 (mosquedarou.com, « date à confirmer »). Ramadan : RAMADAN.debut (prévisionnel). */
+const EV_MOURIDES=[
+ {date:"2027-01-14",titre:"Magal de Porokhane",lieu:"Porokhane",nuit:"Sokhna Mame Diarra Bousso",conf:true,ban:["Magal","Porokhane"],eb:"Sokhna Mame Diarra Bousso",ph:"assets/dahira/femmes/f2.webp",pos:"50% 30%"},
+ {date:"2027-01-22",titre:"Ouverture de la Grande Mosquée de Darou Mouhty",lieu:"Darou Mouhty",nuit:"Ouverture officielle annoncée",conf:true,ban:["Darou","Mouhty"],eb:"Ouverture de la Grande Mosquée",ph:"assets/histoire/touba_mosquee2.webp",pos:"50% 40%"},
+ {date:"2027-01-23",titre:"Magal de Darou Mouhty",lieu:"Darou Mouhty",nuit:"15 Chaabane · retrouvailles de Serigne Touba et Mame Thierno",conf:false,ban:["Magal","Darou Mouhty"],eb:"15 Chaabane 1448",ph:"assets/dahira/photos/talibes.webp",pos:"50% 40%"}];
 const nuitNafila=()=>{const t0=Date.parse(RAMADAN.debut+"T00:00:00Z"),n=Math.floor((aujUTC()-t0)/864e5)+2;return n>=1&&n<=30?n:0;};
 const ordN=n=>n+(n===1?"re":"e");
 const ligneNaf=(x,i)=>`<a class="sre" href="#nafila-${i+1}"><span class="sr-n">${i+1}</span><span class="sr-m"><b>${ordN(i+1)} nuit · ${x.rk} rakas</b><small>${x.s.slice(1).map(r=>esc(r[0])+" ×"+r[2]).join(" · ")}</small></span>${chev()}</a>`;
@@ -4690,6 +4699,9 @@ function uneListe(){const L=[],t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),J=j=>j
  if(rt&&!(ev&&ev.date===r.iso)&&!(/^#ziar/.test(r.lien)&&jz>=0)){const tt=(r.titre||"").split(/\s+·\s+/),w=tt[0]?tt[0].split(/\s+/):["Dahira","Dimanche"];
   const lieu=r.lieu&&!/^chez\s/i.test(r.lieu)?r.lieu:(r.repere||"Pikine");
   L.push({t:rt,h1:w[0],h2:w.slice(1).join(" "),eb:tt[1]||(r.hote?"Chez "+nomsHote(r.hote).join(" & "):"Jalibatoul Marahib"),ph:"assets/dahira/photos/kurel_chant.webp",pos:"50% 35%",inf:`<em>${esc(dCourt(rt))}</em> · ${esc(r.heure||"17h00")} · ${esc(lieu)}`,p:r.quand,h:r.lien||"#calendrier",alt:(r.titre||"Dahira du dimanche")+", "+r.date});}
+ EV_MOURIDES.forEach(x=>{const t=Date.parse(x.date+"T00:00:00Z"),j=jd(t);if(j<0||j>60)return;
+  L.push({t,h1:x.ban[0],h2:x.ban[1],eb:x.eb,ph:x.ph,pos:x.pos,inf:`<em>${x.conf?esc(dCourt(t)):"Vers le "+esc(dCourt(t).replace(/^\S+\s/,""))}</em> · ${esc(x.lieu)}`,p:(J(j)||MOIS_C[new Date(t).getUTCMonth()])+(x.conf?"":" · à confirmer"),h:"#grands-jours",alt:x.titre+", "+dateFr(t)+(x.conf?"":", date à confirmer")});});
+ const tr=Date.parse(RAMADAN.debut+"T00:00:00Z"),jr=jd(tr);if(jr>0&&jr<=60)L.push({t:tr,h1:"Ramadan",h2:"1448",eb:"Début du mois béni",ph:"assets/dahira/photos/lecteur.webp",pos:"50% 30%",inf:`<em>${RAMADAN.confirme?esc(dCourt(tr)):"Vers le "+esc(dCourt(tr).replace(/^\S+\s/,""))}</em> · selon la lune`,p:J(jr)+(RAMADAN.confirme?"":" · prévu"),h:"#nafila",alt:"Début du Ramadan 1448, "+dateFr(tr)+(RAMADAN.confirme?"":", date prévue")});
  L.sort((a,b)=>a.t-b.t);
  L.push({h1:"Grande",h2:"Ziar",eb:"Film du Dahira · vlog",ph:"assets/ziar/mosquee_touba.webp",pos:"50% 35%",inf:"<em>26.12.2026</em> · Touba · Darou Minam",p:"Regarder · "+FILM_DAH.d,pi:"play",on:"filmOuvre()",alt:"Regarder le "+FILM_DAH.t});
  const tq=LQ(),jq=jd(tq);if(jq>=0)L.push({h1:"Laylatoul",h2:"Qadr",eb:"1448H · événement phare",ph:"assets/dahira/femmes/f6.webp",pos:"50% 30%",inf:"<em>Nuit du 27 Ramadan</em> · Pikine",p:jq===0?"Ce soir":jq<=60?"J-"+jq:MOIS_C[new Date(tq).getUTCMonth()]+" "+new Date(tq).getUTCFullYear()+(RAMADAN.confirme?"":" · à confirmer"),h:"#laylatoul-qadr",alt:"Laylatoul Qadr 1448, à Pikine"});
