@@ -46,7 +46,7 @@
 #xp .xp-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78)}
 #xp .xp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,15,13,.12) 0%,rgba(6,15,13,.18) 28%,rgba(6,15,13,.86) 52%,rgba(6,15,13,.98) 70%)}
 #xp .xp-tx{position:absolute;left:22px;right:22px;bottom:22px;transform:translateZ(70px)}
-#xp .xp-s.nuit .xp-tx{position:relative;left:0;right:0;bottom:0;padding:8px 6px}
+#xp .xp-s.nuit{padding:30px 24px 26px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(199,172,115,.10),rgba(199,172,115,0) 60%),linear-gradient(180deg,#10231F,#07120F);border:1px solid rgba(199,172,115,.3);box-shadow:0 40px 90px rgba(0,0,0,.6)}#xp .xp-s.nuit .xp-tx{position:relative;left:0;right:0;bottom:0;padding:0}
 #xp .xp-k{display:block;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#C7AC73;margin-bottom:10px}
 #xp .xp-y{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;line-height:.9;font-size:clamp(3.2rem,15vw,4.6rem);background:linear-gradient(180deg,#F3E8C8,#A48646);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.01em}
 #xp .xp-y.mi{font-size:clamp(2.6rem,11.5vw,3.5rem)}
@@ -153,12 +153,12 @@
       if (Math.abs(cible - cam) < .0005) cam = cible;
       for (let k = 0; k < N; k++) {
         const d = k - cam, s = st[k];
-        if (d < -1.1 || d > 3.6) { if (s.style.display !== "none") s.style.display = "none"; continue; }
+        if (d < -1.1 || d > 2.4) { if (s.style.display !== "none") s.style.display = "none"; continue; }
         if (d < 5) image(k);
         s.style.display = "block";
         const side = k % 2 ? 1 : -1, z = -d * D, x = side * Math.min(1, Math.abs(d)) * 70 * Math.sign(d || 1) + side * d * 38;
         const ry = side * d * -7, y = d * -26;
-        const op = d >= 0 ? Math.max(0, 1 - d * .34) : Math.max(0, 1 + d * 1.9);
+        const op = d >= 0 ? Math.max(0, 1 - d * .52) : Math.max(0, 1 + d * 1.9);
         s.style.transform = `translate3d(${x}px,calc(-50% + ${y}px),${z}px) rotateY(${ry}deg)`;
         s.style.opacity = op.toFixed(3);
         s.style.zIndex = String(100 - Math.round(d * 10));
