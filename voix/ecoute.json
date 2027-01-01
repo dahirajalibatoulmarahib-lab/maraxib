@@ -1,33 +1,1367 @@
 {
- "lot": "ecoute-wolof-0-1",
+ "lot": "verif-fr-1",
  "model": [
-  "gemini-3.5-flash"
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite-preview"
  ],
  "items": [
   {
-   "id": "texte-wolof-0-1",
-   "son": null,
-   "consigne": "Tu es un traducteur sénégalais expert du wolof (orthographe officielle CLAD, wolof de Dakar simple, de tous les jours) et de l'enseignement religieux mouride. Voici la leçon 1 d'un cours pour apprendre à lire le Coran, en français et sa traduction en wolof. Règles du propriétaire : jamais mot à mot, traduire le vrai sens ; wolof simple, mots de tous les jours faciles à comprendre ; termes religieux mourides habituels.\nCarte 1 — français : Lire le Coran soi-même. Ce cours t'apprend à lire le Coran toi-même, en lecture Warsh, en partant de zéro. Lire soi-même, c'est pouvoir réciter sans dépendre d'une récitation entendue, et prier en comprenant ce que l'on lit dans le texte. Le but : lire le texte du Coran avec exactitude.\nCarte 1 — wolof : Jàng Alxuraan ci sa bopp. Njàng mii dina la jàngal nga man a jàng Alxuraan ci sa bopp, ci jàngin Warsh, te dinanu tàmbalee ci tàmbali bi. Man a jàng ci sa bopp, mooy man a jàng doo wéeru ci ku la koy jàngal, te man a julli di xam li ngay jàng. Li nu jublu : jàng Alxuraan bu jub.\nCarte 2 — français : Apprendre et transmettre. Le Prophète, paix et salut sur lui, a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » C'est l'imam Boukhari qui l'a rapporté. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner.\nCarte 2 — wolof : Jàng te jàngale. Yonent bi, julli ak jàmm ñeel na ko, nee na : « Ki gën ci yeen, mooy ki jàng Alxuraan te jàngale ko. » Imaam Buxaari moo ko nettali. Soo jàngee fii, dinga man a dimbali sa mbokk mu jàng. Jàng Alxuraan, te jàngale ko.\nCarte 3 — français : De la patience, un peu chaque jour. Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare. Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire. Régularité avant rapidité.\nCarte 3 — wolof : Muñ, te jàng tuuti bés bu nekk. Benn njàng ci bés doy na : fukki minit bés bu nekk moo gën benn njàng gu yàgg te néew. Bu benn njàng metee, man nga koo delloo ba mu doy la. Dëgërlu moo gën gaaw.\nCarte 4 — français : Bravo ! Tu sais pourquoi tu apprends et comment avancer. Un peu chaque jour.\nCarte 4 — wolof : Barkalla ! Xam nga lu tax ngay jàng, ak naka ngay jëme kanam. Tuuti bés bu nekk.\n\nRéponds en français, court : 1) Pour chaque carte, les erreurs de wolof (sens, grammaire, orthographe, mots peu naturels). 2) Pour chaque carte, ta version wolof corrigée complète, simple et naturelle. 3) Les mots que les voix de synthèse prononcent souvent mal, avec une écriture qui aide à bien les dire."
+   "id": "lire-1",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/0-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-2/c1.mp3",
+     "texte": "Plusieurs lectures authentiques. Le Coran se récite selon plusieurs lectures (qirâ'ât) transmises de génération en génération. Elles viennent toutes du Prophète, paix et salut sur lui, et partagent le même texte; elles diffèrent surtout par la façon de prononcer certains mots. Plusieurs lectures, un même Coran."
+    },
+    {
+     "id": "lire/0-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-2/c2.mp3",
+     "texte": "Nâfi' de Médine. Nâfi' ibn 'Abd ar-Rahmân, de Médine, est l'un des sept grands imams de la lecture du Coran. Sa lecture a été transmise par plusieurs de ses élèves. Nâfi': imam de Médine."
+    },
+    {
+     "id": "lire/0-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-2/c3.mp3",
+     "texte": "Warsh, élève de Nâfi'. Warsh est l'un des deux principaux transmetteurs de la lecture de Nâfi'. C'est la lecture que l'on suit dans ce cours. Elle est très répandue en Afrique de l'Ouest et du Nord. Warsh transmet la lecture de Nâfi'."
+    },
+    {
+     "id": "lire/0-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-2/c4.mp3",
+     "texte": "Une écriture un peu différente. Dans le style Warsh, le fâ' porte son point en dessous et le qâf son point au-dessus. Tu l'apprendras au niveau des lettres. Fâ': point dessous. Qâf: point dessus."
+    },
+    {
+     "id": "lire/0-2/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-2/c5.mp3",
+     "texte": "Bravo! Tu sais qui est Nâfi' et ce qu'est la lecture Warsh. Nâfi' Warsh."
+    },
+    {
+     "id": "lire/0-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-3/c1.mp3",
+     "texte": "Un livre à respecter. Le Coran est la parole d'Allah: on le tient avec respect, propre et à bonne hauteur. On ne le pose pas à terre et on ne met rien de lourd dessus. Tenir le Coran avec respect."
+    },
+    {
+     "id": "lire/0-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-3/c2.mp3",
+     "texte": "La pureté. Selon l'avis de la majorité des savants, dont l'école malikite, on touche le mushaf en état de pureté (avec les ablutions). Dans l'appli, tu lis sur un écran: prends tout de même l'habitude de te préparer. Se purifier avant de lire."
+    },
+    {
+     "id": "lire/0-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-3/c3.mp3",
+     "texte": "Lire avec calme et concentration. On commence en cherchant la protection d'Allah (l'isti'âdha) puis par la basmala. On lit posément, sans se presser, en soignant la prononciation. Calme, attention, belle prononciation."
+    },
+    {
+     "id": "lire/0-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-3/c4.mp3",
+     "texte": "Comment avancer. Chaque leçon: découvrir, écouter, répéter, puis un test. Il faut 80 % de bonnes réponses pour avancer. À la fin d'un niveau, un examen ouvre le niveau suivant. 80 % pour réussir."
+    },
+    {
+     "id": "lire/0-3/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-3/c5.mp3",
+     "texte": "Bravo! Tu connais les convenances et le déroulement du cours. Tu peux commencer le niveau 1."
+    },
+    {
+     "id": "lire/1-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c1.mp3",
+     "texte": "L'arabe se lit de droite à gauche. On commence à droite de la ligne et on avance vers la gauche. Les livres s'ouvrent donc « à l'envers » pour un francophone: la première page est à droite. Toujours lire de droite vers la gauche."
+    },
+    {
+     "id": "lire/1-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c2.mp3",
+     "texte": "Alif. L'alif est un trait droit. Il sert de support à une voyelle (comme un « a » au début d'un mot) ou il allonge le son: « bâ », « tâ »."
+    },
+    {
+     "id": "lire/1-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c3.mp3",
+     "texte": "Bâ'. Une petite barque avec un point en dessous. Fermez bien les deux lèvres, puis ouvrez-les: « b »."
+    },
+    {
+     "id": "lire/1-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c4.mp3",
+     "texte": "Tâ'. Même barque, mais deux points au-dessus. Le bout de la langue touche le haut, juste derrière les dents de devant."
+    },
+    {
+     "id": "lire/1-1/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c5.mp3",
+     "texte": "Thâ'. Même barque, avec trois points au-dessus. Sortez un tout petit peu le bout de la langue entre les dents, et soufflez doucement."
+    },
+    {
+     "id": "lire/1-1/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c6.mp3",
+     "texte": "Même forme, des points différents. Ces trois lettres ont exactement la même forme. Seuls les points changent: regardez-les toujours en premier. bâ = 1 point dessous · tâ = 2 points dessus · thâ = 3 points dessus."
+    },
+    {
+     "id": "lire/1-1/c7",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-1/c7.mp3",
+     "texte": "Bravo, vous connaissez 4 lettres! Alif: support ou prolongation. Bâ': « b » · Tâ': « t » · Thâ': « th ». Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
+    },
+    {
+     "id": "lire/1-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-2/c1.mp3",
+     "texte": "Jîm. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache: « dj »."
+    },
+    {
+     "id": "lire/1-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-2/c2.mp3",
+     "texte": "Hâ'. Même crochet, mais sans aucun point. Soufflez fort depuis le milieu de la gorge, comme pour embuer un miroir."
+    }
+   ]
   },
   {
-   "id": "son-wolof-c1",
-   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c1.mp3",
-   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Jàng Alxuraan ci sa bopp. Njàng mii dina la jàngal nga man a jàng Alxuraan ci sa bopp, ci jàngin Warsh, te dinanu tàmbalee ci tàmbali bi. Man a jàng ci sa bopp, mooy man a jàng doo wéeru ci ku la koy jàngal, te man a julli di xam li ngay jàng. Li nu jublu : jàng Alxuraan bu jub. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+   "id": "lire-2",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/1-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-2/c3.mp3",
+     "texte": "Khâ'. Même crochet, avec un point au-dessus. Le son vient du haut de la gorge, comme quand on se racle la gorge doucement."
+    },
+    {
+     "id": "lire/1-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-2/c4.mp3",
+     "texte": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. jîm = « dj » · hâ = souffle de gorge · khâ = « kh » raclé."
+    },
+    {
+     "id": "lire/1-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-3/c1.mp3",
+     "texte": "Dâl. Une petite forme anguleuse. Le bout de la langue touche le haut, derrière les dents de devant."
+    },
+    {
+     "id": "lire/1-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-3/c2.mp3",
+     "texte": "Dhâl. Même forme que dâl, avec un point au-dessus. Le bout de la langue sort un peu entre les dents, et la voix vibre."
+    },
+    {
+     "id": "lire/1-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-3/c3.mp3",
+     "texte": "Râ'. Une petite courbe qui descend. Le bout de la langue tape légèrement le palais."
+    },
+    {
+     "id": "lire/1-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-3/c4.mp3",
+     "texte": "Zây. Même forme que râ, avec un point au-dessus."
+    },
+    {
+     "id": "lire/1-3/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-3/c5.mp3",
+     "texte": "Les lettres qui ne s'attachent pas. alif dâl dhâl râ zây (et wâw ) ne s'attachent jamais à la lettre qui vient après elles. C'est pour cela que l'on voit parfois des « trous » au milieu d'un mot. dâl dhâl: on ajoute un point · râ zây: on ajoute un point."
+    },
+    {
+     "id": "lire/1-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-4/c1.mp3",
+     "texte": "Sîn. Trois petites dents, puis une courbe. Le bout de la langue près des dents du bas, le son siffle doucement."
+    },
+    {
+     "id": "lire/1-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-4/c2.mp3",
+     "texte": "Shîn. Même forme que sîn, avec trois points au-dessus. Le milieu de la langue s'approche du palais, le souffle s'étale."
+    },
+    {
+     "id": "lire/1-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-4/c3.mp3",
+     "texte": "Sâd. Une boucle allongée, sans point. Même place que sîn, mais l'arrière de la langue monte: le son devient plein et grave."
+    },
+    {
+     "id": "lire/1-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-4/c4.mp3",
+     "texte": "Dâd. Même forme que sâd, avec un point au-dessus. Le côté de la langue s'appuie contre les molaires du haut, et le son est lourd."
+    },
+    {
+     "id": "lire/1-4/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-4/c5.mp3",
+     "texte": "Léger ou lourd? sîn est léger, sâd est lourd: même « s », bouche différente. Les lettres lourdes donnent un son plus grave, comme si la bouche était pleine. sîn « s » léger · chîn « ch » · sâd « s » lourd · dâd « d » lourd."
+    },
+    {
+     "id": "lire/1-5/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-5/c1.mp3",
+     "texte": "Tâ' lourd. Une boucle avec une barre droite. Même place que tâ, mais avec un son plein et grave."
+    },
+    {
+     "id": "lire/1-5/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-5/c2.mp3",
+     "texte": "Dhâ' lourd. Même forme que tâ emphatique, avec un point au-dessus. Le bout de la langue entre les dents, comme dhâl, mais avec un son lourd."
+    },
+    {
+     "id": "lire/1-5/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-5/c3.mp3",
+     "texte": "'Ayn. Une forme ouverte en haut, comme un petit « c ». Serrez le milieu de la gorge et laissez passer la voix, sans toucher avec la langue."
+    },
+    {
+     "id": "lire/1-5/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-5/c4.mp3",
+     "texte": "Ghayn. Même forme que 'ayn, avec un point au-dessus. Le son vient du haut de la gorge, en vibrant doucement."
+    },
+    {
+     "id": "lire/1-5/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-5/c5.mp3",
+     "texte": "Deux paires à retenir. tâ emphatique et zâ emphatique: lourdes, la seconde avec un point. 'ayn et ghayn: de la gorge, la seconde avec un point. Un point en plus change toute la lettre: regardez toujours les points."
+    },
+    {
+     "id": "lire/1-6/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-6/c1.mp3",
+     "texte": "Attention: en Warsh, ces lettres changent. Dans le Mushaf Warsh, le fâ' a son point EN DESSOUS. Le qâf n'a qu'UN seul point au-dessus. Dans les Corans en Hafs, on les écrit fâ et qâf: ce sont les mêmes lettres. Dans votre Mushaf Warsh: fâ = f · qâf = q."
+    },
+    {
+     "id": "lire/1-6/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-6/c2.mp3",
+     "texte": "Fâ'. Une petite boucle avec un point en dessous (en Warsh). Les dents du haut touchent doucement la lèvre du bas."
+    }
+   ]
   },
   {
-   "id": "son-wolof-c2",
-   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c2.mp3",
-   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Jàng te jàngale. Yonent bi, julli ak jàmm ñeel na ko, nee na : « Ki gën ci yeen, mooy ki jàng Alxuraan te jàngale ko. » Imaam Buxaari moo ko nettali. Soo jàngee fii, dinga man a dimbali sa mbokk mu jàng. Jàng Alxuraan, te jàngale ko. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+   "id": "lire-3",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/1-6/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-6/c3.mp3",
+     "texte": "Qâf. Une boucle plus ronde, avec un point au-dessus (en Warsh). Le fond de la langue touche le haut du fond de la bouche."
+    },
+    {
+     "id": "lire/1-6/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-6/c4.mp3",
+     "texte": "Kâf. Une grande forme avec un petit signe à l'intérieur. La langue touche le palais un peu plus en avant que pour qâf."
+    },
+    {
+     "id": "lire/1-6/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-6/c5.mp3",
+     "texte": "Lâm. Une grande barre qui descend en crochet. Le bout de la langue touche le haut, derrière les dents."
+    },
+    {
+     "id": "lire/1-7/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-7/c1.mp3",
+     "texte": "Mîm. Une petite boucle avec une queue. Les deux lèvres se ferment."
+    },
+    {
+     "id": "lire/1-7/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-7/c2.mp3",
+     "texte": "Noûn. Une coupe avec un point au-dessus. Le bout de la langue touche le haut, et le son passe aussi par le nez."
+    },
+    {
+     "id": "lire/1-7/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-7/c3.mp3",
+     "texte": "Hâ' léger. Une petite forme ronde. Le son vient du fond de la gorge, très légèrement."
+    },
+    {
+     "id": "lire/1-7/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-7/c4.mp3",
+     "texte": "Wâw. Une petite tête ronde avec une queue. Les lèvres s'arrondissent."
+    },
+    {
+     "id": "lire/1-7/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-7/c5.mp3",
+     "texte": "Yâ'. Une forme qui ondule, avec deux points en dessous. Le milieu de la langue monte vers le palais."
+    },
+    {
+     "id": "lire/1-7/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-7/c6.mp3",
+     "texte": "Vous connaissez les 28 lettres. Vous avez vu toutes les lettres de l'alphabet. Passez le test, puis l'examen du niveau 1 pour obtenir votre certificat. Revoir les leçons souvent: c'est la clé pour bien lire."
+    },
+    {
+     "id": "lire/1-8/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/1-8/c1.mp3",
+     "texte": "Prêt pour l'examen? 10 questions sur toutes les lettres. Il faut 8 bonnes réponses sur 10 pour ouvrir l'étape 2. Prenez votre temps, et regardez bien les points."
+    },
+    {
+     "id": "lire/2-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c1.mp3",
+     "texte": "Trois petits signes donnent le son. Une lettre seule ne suffit pas: c'est le petit signe posé dessus ou dessous qui donne la voyelle. Fatha: un petit trait au-dessus « a ». Kasra: un petit trait en dessous « i ». Damma: un petit « wâw » au-dessus « ou ». Fatha = a · Kasra = i · Damma = ou. Le son est court."
+    },
+    {
+     "id": "lire/2-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c2.mp3",
+     "texte": "Fâ' et Qâf en Warsh. En Warsh, le fâ' ( fâ ) a son point en dessous et le qâf ( qâf ) a un seul point au-dessus. Regardez bien les points: ce sont eux qui font la différence."
+    },
+    {
+     "id": "lire/2-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c3.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c4.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-1/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c5.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-1/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c6.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-1/c7",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-1/c7.mp3",
+     "texte": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Les voyelles brèves: a, i, ou."
+    },
+    {
+     "id": "lire/2-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-2/c1.mp3",
+     "texte": "On tire sur la lettre. Quand la voyelle est suivie d'un alif ( alif ), d'un yâ' ( yâ ) ou d'un wâw ( wâw ), on allonge le son: « baa », « bii », « bouu ». On compte environ deux temps, deux fois plus long qu'une voyelle brève. Alif allonge le « a », yâ' le « i », wâw le « ou »."
+    },
+    {
+     "id": "lire/2-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-2/c2.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    }
+   ]
   },
   {
-   "id": "son-wolof-c3",
-   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c3.mp3",
-   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Muñ, te jàng tuuti bés bu nekk. Benn njàng ci bés doy na : fukki minit bés bu nekk moo gën benn njàng gu yàgg te néew. Bu benn njàng metee, man nga koo delloo ba mu doy la. Dëgërlu moo gën gaaw. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+   "id": "lire-4",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/2-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-2/c3.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-2/c4.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-2/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-2/c5.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-2/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-2/c6.mp3",
+     "texte": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Fatha + alif = aa · Kasra + yâ' = ii · Damma + wâw = ouu."
+    },
+    {
+     "id": "lire/2-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-3/c1.mp3",
+     "texte": "Le signe est doublé, on ajoute un « n ». Quand le signe de la voyelle est doublé, on lit la voyelle suivie d'un petit « n »: « ban », « bin », « boun ». Le tanwîn se trouve seulement à la fin d'un mot. Deux signes = voyelle + « n »: an · in · oun."
+    },
+    {
+     "id": "lire/2-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-3/c2.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-3/c3.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-3/c4.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-3/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-3/c5.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-3/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-3/c6.mp3",
+     "texte": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Tanwîn: an · in · oun, à la fin du mot."
+    },
+    {
+     "id": "lire/2-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-4/c1.mp3",
+     "texte": "Le petit rond: on s'arrête. Le soukoûn est un petit rond posé sur une lettre: elle n'a pas de voyelle, on la prononce tout de suite après la voyelle précédente. Exemple: « ab », « ib », « oub »: le « b » est sec et court. Soukoûn = pas de voyelle sur la lettre: on s'arrête."
+    },
+    {
+     "id": "lire/2-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-4/c2.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-4/c3.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-4/c4.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-4/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-4/c5.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-4/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-4/c6.mp3",
+     "texte": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Le soukoûn arrête la lettre: ab · ib · oub."
+    },
+    {
+     "id": "lire/2-5/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-5/c1.mp3",
+     "texte": "Le petit « w »: on appuie. La chadda ressemble à un petit « w » posé sur la lettre: elle compte pour deux lettres. On appuie sur la lettre. Exemple: « abb », « ibb », « oubb »: on entend le « b » deux fois. Chadda = lettre doublée: on appuie dessus."
+    },
+    {
+     "id": "lire/2-5/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-5/c2.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-5/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-5/c3.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    }
+   ]
   },
   {
-   "id": "son-wolof-c4",
-   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c4.mp3",
-   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Barkalla ! Xam nga lu tax ngay jàng, ak naka ngay jëme kanam. Tuuti bés bu nekk. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+   "id": "lire-5",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/2-5/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-5/c4.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-5/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-5/c5.mp3",
+     "texte": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+    },
+    {
+     "id": "lire/2-5/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/2-5/c6.mp3",
+     "texte": "Bravo! Tu sais maintenant lire et reconnaître ces sons. La chadda double la lettre: abb · ibb · oubb."
+    },
+    {
+     "id": "lire/3-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-1/c1.mp3",
+     "texte": "Une lettre a 4 formes. En arabe, les lettres d'un mot sont reliées entre elles, comme en écriture cursive. Selon sa place dans le mot, une lettre change un peu: seule, au début, au milieu ou à la fin. Le corps et les points restent les mêmes. Seule · Début · Milieu · Fin: on reconnaît la lettre à ses points."
+    },
+    {
+     "id": "lire/3-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-1/c2.mp3",
+     "texte": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+    },
+    {
+     "id": "lire/3-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-1/c3.mp3",
+     "texte": "Suite. Compare la forme de début avec la forme seule."
+    },
+    {
+     "id": "lire/3-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-1/c4.mp3",
+     "texte": "Bravo! Tu sais reconnaître ces lettres dans un mot. Le corps de la lettre change peu: regarde ses points."
+    },
+    {
+     "id": "lire/3-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-2/c1.mp3",
+     "texte": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+    },
+    {
+     "id": "lire/3-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-2/c2.mp3",
+     "texte": "Bravo! Tu sais reconnaître ces lettres dans un mot. Même crochet, points différents: jîm dessous, hâ aucun, khâ dessus."
+    },
+    {
+     "id": "lire/3-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-3/c1.mp3",
+     "texte": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+    },
+    {
+     "id": "lire/3-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-3/c2.mp3",
+     "texte": "Bravo! Tu sais reconnaître ces lettres dans un mot. Les « dents » de sîn chîn, la boucle de sâd dâd."
+    },
+    {
+     "id": "lire/3-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-4/c1.mp3",
+     "texte": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+    },
+    {
+     "id": "lire/3-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-4/c2.mp3",
+     "texte": "Bravo! Tu sais reconnaître ces lettres dans un mot. tâ emphatique zâ emphatique ont un trait droit, 'ayn ghayn une boucle ouverte."
+    },
+    {
+     "id": "lire/3-5/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-5/c1.mp3",
+     "texte": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+    },
+    {
+     "id": "lire/3-5/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-5/c2.mp3",
+     "texte": "Suite. Compare la forme de début avec la forme seule."
+    },
+    {
+     "id": "lire/3-5/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-5/c3.mp3",
+     "texte": "Bravo! Tu sais reconnaître ces lettres dans un mot. En Warsh: fâ point dessous, qâf un point dessus."
+    },
+    {
+     "id": "lire/3-6/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-6/c1.mp3",
+     "texte": "Six lettres ne s'attachent pas à gauche. Ces six lettres s'accrochent à la lettre qui les précède, mais jamais à celle qui les suit. Après elles, la lettre suivante repart sous sa forme de début. Elles n'ont donc que deux formes: seule et fin. alif dâl dhâl râ zây wâw: pas de forme de début ni de milieu."
+    },
+    {
+     "id": "lire/3-6/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-6/c2.mp3",
+     "texte": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+    },
+    {
+     "id": "lire/3-6/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-6/c3.mp3",
+     "texte": "Suite. Compare la forme de début avec la forme seule."
+    }
+   ]
+  },
+  {
+   "id": "lire-6",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/3-6/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/3-6/c4.mp3",
+     "texte": "Bravo! Tu sais reconnaître ces lettres dans un mot. Retiens-les: alif dâl dhâl râ zây wâw."
+    },
+    {
+     "id": "lire/4-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-1/c1.mp3",
+     "texte": "Yâ' et wâw consonnes. Un yâ' ou un wâw qui porte une voyelle brève est une vraie consonne: « ya-doun », « wa-la-doun ». Il ne prolonge pas le son. Compare avec « dîn » et « noûr » où ils allongent le son."
+    },
+    {
+     "id": "lire/4-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-1/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-1/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-1/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/4-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-2/c1.mp3",
+     "texte": "Le hamza. Le hamza ( hamza ) est un petit arrêt dans la gorge. Il peut s'écrire seul ou sur un alif ( alif ), un wâw ou un yâ' . « ka'soun », « samâ'oun », « hâ'itoun »: on marque l'arrêt, puis on continue."
+    },
+    {
+     "id": "lire/4-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-2/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-2/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-2/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/4-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-3/c1.mp3",
+     "texte": "Lire des mots avec alif dâl dhâl râ zây wâw. alif dâl dhâl râ zây wâw ne s'attachent pas à la lettre suivante: on laisse un petit espace dans le mot. « bâ-boun », « dâ-roun », « dhou-bâ-ba-toun »: la lettre d'après repart de zéro."
+    },
+    {
+     "id": "lire/4-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-3/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-3/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-3/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/4-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-4/c1.mp3",
+     "texte": "La lettre doublée. La chadda double la lettre: « touffâhatoun » se lit « touf-fâ-ha-toun ». On appuie sur la lettre: on l'entend deux fois."
+    },
+    {
+     "id": "lire/4-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-4/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-4/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/4-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/4-4/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/5-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-1/c1.mp3",
+     "texte": "Lire un mot. Lire un mot, c'est lire chaque lettre avec sa voyelle, de droite à gauche, puis les assembler. Ici, tu lis des mots courts: trois voyelles brèves et, à la fin, le tanwîn « oun » (le signe doublé)."
+    },
+    {
+     "id": "lire/5-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-1/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    }
+   ]
+  },
+  {
+   "id": "lire-7",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/5-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-1/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-1/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/5-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-2/c1.mp3",
+     "texte": "Les sons longs. Quand un alif, un yâ' ou un wâw prolonge la voyelle, on tire sur le son: « bâ-boun », « kabî-roun », « noû-roun ». Rappel: alif dâl dhâl râ zây wâw ne s'attachent pas à la lettre suivante. Dans, le râ reste séparé."
+    },
+    {
+     "id": "lire/5-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-2/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-2/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-2/c4.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-2/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-2/c5.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/5-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-3/c1.mp3",
+     "texte": "Le soukoûn dans un mot. Le petit rond arrête la lettre: on la dit avec la syllabe d'avant. « najmoun » se lit « naj-moun », pas « na-ja-moun ». Fais attention à la dernière lettre: à l'arrêt, le tanwîn n'est pas prononcé, mais ici tu le lis en entier."
+    },
+    {
+     "id": "lire/5-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-3/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-3/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-3/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/5-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-4/c1.mp3",
+     "texte": "Chadda, « ay » et « aw ». La chadda double la lettre: « jaddoun » se lit « jad-doun ». On appuie sur la lettre et on l'entend deux fois. Un yâ' ou un wâw avec soukoûn après une fatha donne « ay » et « aw »: « khay-roun », « yaw-moun »."
+    },
+    {
+     "id": "lire/5-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-4/c2.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-4/c3.mp3",
+     "texte": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+    },
+    {
+     "id": "lire/5-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-4/c4.mp3",
+     "texte": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+    },
+    {
+     "id": "lire/5-5/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-5/c1.mp3",
+     "texte": "S'arrêter sur un mot. À la fin d'une phrase, on s'arrête sur le dernier mot. Le tanwîn (le « oun » doublé) ne se prononce plus: « bâboun » devient « bâb ». Dans un texte, tu lis « bâboun » au milieu d'une phrase et « bâb » quand tu t'arrêtes."
+    },
+    {
+     "id": "lire/5-5/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-5/c2.mp3",
+     "texte": "Lis, puis arrête-toi. Lis le mot entier, puis dis-le comme si tu t'arrêtais."
+    },
+    {
+     "id": "lire/5-5/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-5/c3.mp3",
+     "texte": "Lis, puis arrête-toi. Lis le mot entier, puis dis-le comme si tu t'arrêtais."
+    },
+    {
+     "id": "lire/5-5/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/5-5/c4.mp3",
+     "texte": "Bravo! Tu sais t'arrêter sur un mot. À l'arrêt, on ne dit pas le « oun » de la fin."
+    }
+   ]
+  },
+  {
+   "id": "lire-8",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/6-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-1/c1.mp3",
+     "texte": "La sourate qui ouvre le Coran. Tu connais maintenant les lettres, les voyelles et les signes. Tu peux commencer à lire. Pour chaque verset: écoute, répète, puis lis seul. Texte du Mushaf (Complexe Roi Fahd), récitation d'Al-Hussary."
+    },
+    {
+     "id": "lire/6-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-1/c2.mp3",
+     "texte": "Verset 1. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-1/c3.mp3",
+     "texte": "Verset 2. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-1/c4.mp3",
+     "texte": "Verset 3. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-1/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-1/c5.mp3",
+     "texte": "Verset 4. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-1/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-1/c6.mp3",
+     "texte": "Bravo! Tu as lu les 4 premiers versets de la Fâtiha. Écoute, répète, puis lis seul."
+    },
+    {
+     "id": "lire/6-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-2/c1.mp3",
+     "texte": "Verset 5. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-2/c2.mp3",
+     "texte": "Verset 6. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-2/c3.mp3",
+     "texte": "Verset 7. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+    },
+    {
+     "id": "lire/6-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-2/c4.mp3",
+     "texte": "Bravo! Tu as lu toute la Fâtiha. Relis-la chaque jour, à voix haute."
+    },
+    {
+     "id": "lire/6-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-3/c1.mp3",
+     "texte": "Al-Ikhlâs. Sourate n° 112 du Coran, 4 versets. Pour chaque verset: écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche. Écoute d'abord, lis ensuite."
+    },
+    {
+     "id": "lire/6-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-3/c2.mp3",
+     "texte": "Verset 1. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-3/c3.mp3",
+     "texte": "Verset 2. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-3/c4.mp3",
+     "texte": "Verset 3. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-3/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-3/c5.mp3",
+     "texte": "Verset 4. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-3/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-3/c6.mp3",
+     "texte": "Bravo! Tu as lu toute la sourate Al-Ikhlâs. Relis-la chaque jour, à voix haute."
+    },
+    {
+     "id": "lire/6-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c1.mp3",
+     "texte": "Al-Falaq. Sourate n° 113 du Coran, 5 versets. Pour chaque verset: écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche. Écoute d'abord, lis ensuite."
+    },
+    {
+     "id": "lire/6-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c2.mp3",
+     "texte": "Verset 1. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c3.mp3",
+     "texte": "Verset 2. Écoute, puis lis à voix haute."
+    }
+   ]
+  },
+  {
+   "id": "lire-9",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/6-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c4.mp3",
+     "texte": "Verset 3. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-4/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c5.mp3",
+     "texte": "Verset 4. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-4/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c6.mp3",
+     "texte": "Verset 5. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-4/c7",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-4/c7.mp3",
+     "texte": "Bravo! Tu as lu toute la sourate Al-Falaq. Relis-la chaque jour, à voix haute."
+    },
+    {
+     "id": "lire/6-5/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c1.mp3",
+     "texte": "An-Nâs. Sourate n° 114 du Coran, 6 versets. Pour chaque verset: écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche. Écoute d'abord, lis ensuite."
+    },
+    {
+     "id": "lire/6-5/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c2.mp3",
+     "texte": "Verset 1. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-5/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c3.mp3",
+     "texte": "Verset 2. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-5/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c4.mp3",
+     "texte": "Verset 3. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-5/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c5.mp3",
+     "texte": "Verset 4. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-5/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c6.mp3",
+     "texte": "Verset 5. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-5/c7",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c7.mp3",
+     "texte": "Verset 6. Écoute, puis lis à voix haute."
+    },
+    {
+     "id": "lire/6-5/c8",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-5/c8.mp3",
+     "texte": "Bravo! Tu as lu toute la sourate An-Nâs. Relis-la chaque jour, à voix haute."
+    },
+    {
+     "id": "lire/6-6/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-6/c1.mp3",
+     "texte": "Un lâm qui change de son. Dans le mot « Allah », le deuxième lâm ne se dit pas toujours pareil. Il est tantôt lourd (tafkhîm), tantôt léger (tarqîq). Tout dépend de la voyelle juste avant lui. On regarde la voyelle qui précède."
+    },
+    {
+     "id": "lire/6-6/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-6/c2.mp3",
+     "texte": "Après une fatha ou une damma: lourd. La bouche se remplit et la langue se creuse: le son est épais. Exemples: · · · fatha ou damma avant lâm lourd."
+    },
+    {
+     "id": "lire/6-6/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-6/c3.mp3",
+     "texte": "Après une kasra: léger. La bouche reste fine, la langue ne se creuse pas: le son est mince. Exemples: · · · kasra avant lâm léger."
+    },
+    {
+     "id": "lire/6-6/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-6/c4.mp3",
+     "texte": "« Bismi llâhi ». Écoute le lâm de « Allah » après la kasra de « bismi »."
+    },
+    {
+     "id": "lire/6-6/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-6/c5.mp3",
+     "texte": "« Huwa llâhu ». Écoute le lâm de « Allah » après « huwa » (fatha)."
+    },
+    {
+     "id": "lire/6-6/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/6-6/c6.mp3",
+     "texte": "Bravo! Tu sais dire le lâm de « Allah » lourd ou léger. Fatha ou damma: lourd. Kasra: léger."
+    },
+    {
+     "id": "lire/7-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-1/c1.mp3",
+     "texte": "Le makhraj: d'où sort le son. Le makhraj (au pluriel makhârij) est l'endroit précis où une lettre prend naissance. Bien placer chaque lettre, c'est lire le Coran sans changer le sens des mots."
+    }
+   ]
+  },
+  {
+   "id": "lire-10",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/7-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-1/c2.mp3",
+     "texte": "Cinq grandes zones. 1. La cavité de la bouche (al-jawf): les voyelles longues. 2. La gorge (al-halq): 6 lettres. 3. La langue (al-lisân): 18 lettres. 4. Les lèvres (ach-chafatayn): 4 lettres. 5. Le nez (al-khaychoûm): la nasalisation, appelée ghunna."
+    },
+    {
+     "id": "lire/7-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-1/c3.mp3",
+     "texte": "Les voyelles longues. Les trois voyelles longues sortent de l'air qui traverse la bouche et la gorge: alif après une fatha, wâw après une damma, yâ après une kasra. Aucun point de contact: on laisse l'air et la voix sortir, sans toucher ni la langue ni les lèvres."
+    },
+    {
+     "id": "lire/7-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-1/c4.mp3",
+     "texte": "Bravo! Tu sais maintenant situer ces lettres. 5 zones: cavité, gorge, langue, lèvres, nez."
+    },
+    {
+     "id": "lire/7-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-2/c1.mp3",
+     "texte": "Le fond de la gorge. Deux lettres sortent tout au fond: hamza (hamza) et hâ léger (hâ'). Ce sont les plus profondes de toutes les lettres."
+    },
+    {
+     "id": "lire/7-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-2/c2.mp3",
+     "texte": "Le milieu de la gorge. Au milieu de la gorge sortent 'ayn ('aïn) et hâ (hâ' appuyé). La gorge se resserre légèrement."
+    },
+    {
+     "id": "lire/7-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-2/c3.mp3",
+     "texte": "Le haut de la gorge. En haut de la gorge, côté bouche, sortent ghayn (ghayn) et khâ (khâ'). Elles frottent contre le fond du palais."
+    },
+    {
+     "id": "lire/7-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-2/c4.mp3",
+     "texte": "Bravo! Tu sais maintenant situer ces lettres. Fond: hamza hâ léger · Milieu: 'ayn hâ · Haut: ghayn khâ."
+    },
+    {
+     "id": "lire/7-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-3/c1.mp3",
+     "texte": "Le fond de la langue. Le fond de la langue touche le palais mou: qâf (qâf) sort tout au fond, kâf (kâf) un peu plus en avant. Dans l'écriture Warsh, le qâf prend un point au-dessus."
+    },
+    {
+     "id": "lire/7-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-3/c2.mp3",
+     "texte": "Le milieu de la langue. Le milieu de la langue touche le palais dur: jîm (jîm), chîn (chîn) et yâ (yâ')."
+    },
+    {
+     "id": "lire/7-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-3/c3.mp3",
+     "texte": "Le bord de la langue. Le côté de la langue touche les molaires du haut: dâd (dâd). C'est une lettre propre à l'arabe, lourde et appuyée."
+    },
+    {
+     "id": "lire/7-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-3/c4.mp3",
+     "texte": "Bravo! Tu sais maintenant situer ces lettres. Fond: qâf kâf · Milieu: jîm chîn yâ · Côté: dâd."
+    },
+    {
+     "id": "lire/7-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-4/c1.mp3",
+     "texte": "Le bord avant et le bout. Le bord avant de la langue contre les gencives du haut: lâm (lâm). Le bout de la langue contre les gencives du haut: noûn (noûn), et râ (râ') un peu plus en arrière."
+    },
+    {
+     "id": "lire/7-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-4/c2.mp3",
+     "texte": "Le bout et la base des dents du haut. Le bout de la langue touche la base des incisives du haut: tâ (tâ'), dâl (dâl) et tâ emphatique (ṭâ')."
+    },
+    {
+     "id": "lire/7-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-4/c3.mp3",
+     "texte": "Le bout et les dents du bas. Le bout de la langue s'approche des incisives du bas: sîn (sîn), zây (zây) et sâd (ṣâd). Ce sont les lettres qui sifflent."
+    },
+    {
+     "id": "lire/7-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-4/c4.mp3",
+     "texte": "Le bout entre les dents. Le bout de la langue touche le bord des incisives du haut: thâ (thâ'), dhâl (dhâl) et zâ emphatique (ẓâ'). On voit le bout de la langue entre les dents."
+    },
+    {
+     "id": "lire/7-4/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-4/c5.mp3",
+     "texte": "Bravo! Tu sais maintenant situer ces lettres. L N R: gencives · tâ dâl tâ emphatique: base des dents · sîn zây sâd: siffler · thâ dhâl zâ emphatique: entre les dents."
+    },
+    {
+     "id": "lire/7-5/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-5/c1.mp3",
+     "texte": "La lèvre du bas et les dents. L'intérieur de la lèvre du bas touche le bout des incisives du haut: fâ (fâ'). Dans l'écriture Warsh, le fâ' prend un point en dessous."
+    },
+    {
+     "id": "lire/7-5/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-5/c2.mp3",
+     "texte": "Les deux lèvres. Les deux lèvres se joignent pour bâ (bâ') et mîm (mîm). Pour wâw (wâw), les lèvres s'arrondissent sans se fermer."
+    },
+    {
+     "id": "lire/7-5/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-5/c3.mp3",
+     "texte": "Le nez: la ghunna. La ghunna est un son nasal qui sort du nez. Elle accompagne le noûn et le mîm quand ils portent une chadda: on la tient environ deux temps."
+    }
+   ]
+  },
+  {
+   "id": "lire-11",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/7-5/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/7-5/c4.mp3",
+     "texte": "Bravo! Tu sais maintenant situer ces lettres. Lèvre du bas: fâ · Deux lèvres: bâ mîm wâw · Nez: ghunna."
+    },
+    {
+     "id": "lire/8-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-1/c1.mp3",
+     "texte": "Les lectures ne changent pas le texte. Toutes les lectures reconnues transmettent le même Coran. Elles diffèrent surtout par la façon de dire certains mots. Warsh, transmetteur de Nâfi', a ses particularités. Tu vas en voir les principales. Même texte, façons de dire différentes."
+    },
+    {
+     "id": "lire/8-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-1/c2.mp3",
+     "texte": "Quatre points à connaître. 1. Le naql: la voyelle de la hamza passe à la lettre qui la précède. 2. Le madd al-badal: la voyelle longue après une hamza peut être allongée. 3. Le lâm lourd après certaines lettres ( sâd tâ emphatique zâ emphatique ). 4. L'écriture: le fâ' a son point en dessous et le qâf au-dessus: fâ et qâf. Naql · madd badal · lâm lourd · écriture."
+    },
+    {
+     "id": "lire/8-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-1/c3.mp3",
+     "texte": "Suivre ton oustaz. Certaines longueurs et certains cas dépendent de la voie (riwâya) suivie: respecte celle que t'enseigne ton oustaz. Les leçons suivantes présentent chaque point simplement. En cas de doute, demande à ton oustaz."
+    },
+    {
+     "id": "lire/8-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-1/c4.mp3",
+     "texte": "Bravo! Tu connais les grandes particularités de Warsh. 4 points: naql, madd badal, lâm lourd, écriture."
+    },
+    {
+     "id": "lire/8-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-2/c1.mp3",
+     "texte": "La hamza donne sa voyelle. Quand un mot commence par une hamza et que le mot précédent finit par une lettre sâkin, Warsh fait passer la voyelle de la hamza à cette lettre. La hamza disparaît alors à la lecture. La voyelle de la hamza passe à la lettre sâkin avant elle."
+    },
+    {
+     "id": "lire/8-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-2/c2.mp3",
+     "texte": "« qad aflaha » se dit « qadaflaha ». Le dâl sâkin de « qad » prend la voyelle fatha de la hamza de « aflaha ». La hamza ne se prononce plus. On lit donc « qa-da-fla-ha » en un seul souffle. qad aflaha qadaflaha."
+    },
+    {
+     "id": "lire/8-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-2/c3.mp3",
+     "texte": "Il y a des exceptions. Le naql ne s'applique pas dans tous les cas (par exemple quand la lettre avant la hamza est une lettre de madd). Les exceptions se mémorisent avec ton oustaz, mot après mot. Règle générale + exceptions à apprendre."
+    },
+    {
+     "id": "lire/8-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-2/c4.mp3",
+     "texte": "Bravo! Tu sais ce qu'est le naql. La hamza passe sa voyelle, puis disparaît."
+    },
+    {
+     "id": "lire/8-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-3/c1.mp3",
+     "texte": "Lâm lourd après sâd tâ emphatique zâ emphatique. En Warsh, un lâm qui a une fatha (ou une chadda avec fatha), précédé de sâd, tâ emphatique ou zâ emphatique, se dit lourd. La bouche se remplit comme pour la lettre qui précède. sâd tâ emphatique zâ emphatique + lâm avec fatha lourd."
+    },
+    {
+     "id": "lire/8-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-3/c2.mp3",
+     "texte": "Lourd. Dans chacun, le lâm suit sâd tâ emphatique ou zâ emphatique. Écoute et répète en remplissant la bouche."
+    },
+    {
+     "id": "lire/8-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-3/c3.mp3",
+     "texte": "Léger. Ici le lâm suit une autre lettre: il reste léger. Autre lettre avant lâm léger."
+    },
+    {
+     "id": "lire/8-3/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-3/c4.mp3",
+     "texte": "Bravo! Tu sais reconnaître le lâm lourd de Warsh. sâd tâ emphatique zâ emphatique avant le lâm lourd."
+    },
+    {
+     "id": "lire/8-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-4/c1.mp3",
+     "texte": "Une voyelle longue après la hamza. Le madd al-badal, c'est une voyelle longue ( alif wâw yâ ) qui vient juste après une hamza, dans le même mot. Exemples: · · hamza puis voyelle longue = madd al-badal."
+    },
+    {
+     "id": "lire/8-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-4/c2.mp3",
+     "texte": "Un madd qui s'allonge. En Warsh, ce madd peut être allongé (souvent 4 ou 6 temps, selon la voie suivie). Retiens l'idée: il est plus long qu'un madd naturel de 2 temps. Plus long qu'un madd naturel; longueur à confirmer avec l'oustaz."
+    },
+    {
+     "id": "lire/8-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/8-4/c3.mp3",
+     "texte": "Bravo! Tu sais reconnaître le madd al-badal. hamza + voyelle longue."
+    },
+    {
+     "id": "lire/9-1/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-1/c1.mp3",
+     "texte": "Selon la lettre qui suit. Quand un noûn sâkin ou un tanwîn est suivi d'une lettre, on applique une règle selon cette lettre. Il y en a quatre: izhâr, idghâm, iqlâb et ikhfâ'. Quatre règles, selon la lettre suivante."
+    },
+    {
+     "id": "lire/9-1/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-1/c2.mp3",
+     "texte": "Clair: 6 lettres de gorge. Devant hamza hâ léger 'ayn hâ ghayn khâ, le noûn se dit net, sans fusion. Lettres de gorge: noûn clair."
+    },
+    {
+     "id": "lire/9-1/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-1/c3.mp3",
+     "texte": "Fusion: yâ râ mîm lâm wâw noûn. Devant yâ râ mîm lâm wâw noûn, le noûn se fond dans la lettre suivante. Avec ghunna (nasalisation) pour yâ noûn mîm wâw; sans ghunna pour râ lâm. Fusion avec yâ râ mîm lâm wâw noûn."
+    }
+   ]
+  },
+  {
+   "id": "lire-12",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "lire/9-1/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-1/c4.mp3",
+     "texte": "Changement: devant bâ. Devant bâ, le noûn se change en mîm, avec ghunna. Devant bâ: noûn mîm."
+    },
+    {
+     "id": "lire/9-1/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-1/c5.mp3",
+     "texte": "Dissimulation: 15 lettres. Devant les 15 autres lettres ( tâ thâ jîm dâl dhâl zây sîn chîn sâd dâd tâ emphatique zâ emphatique fâ qâf kâf ), le noûn est à moitié dit, avec ghunna. 15 lettres: noûn dissimulé."
+    },
+    {
+     "id": "lire/9-1/c6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-1/c6.mp3",
+     "texte": "Bravo! Tu connais les 4 règles du noûn sâkin et du tanwîn. Izhâr · idghâm · iqlâb · ikhfâ'."
+    },
+    {
+     "id": "lire/9-2/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-2/c1.mp3",
+     "texte": "Selon la lettre qui suit. Pour un mîm sâkin, il y a trois cas. Trois règles pour le mîm sâkin."
+    },
+    {
+     "id": "lire/9-2/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-2/c2.mp3",
+     "texte": "Devant bâ. Devant bâ, le mîm est à moitié dit, avec ghunna. Devant bâ: ikhfâ' chafawî."
+    },
+    {
+     "id": "lire/9-2/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-2/c3.mp3",
+     "texte": "Devant mîm. Devant mîm, les deux mîm se fondent en un seul, avec ghunna. Devant mîm: idghâm."
+    },
+    {
+     "id": "lire/9-2/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-2/c4.mp3",
+     "texte": "Devant toutes les autres lettres. Devant les autres lettres, le mîm est dit net, sans ghunna. Attention surtout devant wâw et fâ: ne le fonds pas. Autres lettres: mîm clair."
+    },
+    {
+     "id": "lire/9-2/c5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-2/c5.mp3",
+     "texte": "Bravo! Tu connais les 3 règles du mîm sâkin. bâ dissimulé · mîm fusion · autres clair."
+    },
+    {
+     "id": "lire/9-3/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-3/c1.mp3",
+     "texte": "Un petit écho. La qalqala est un petit rebond du son sur une lettre sâkin, comme un léger écho. Elle concerne cinq lettres: qâf tâ emphatique bâ jîm dâl. 5 lettres: qâf tâ emphatique bâ jîm dâl."
+    },
+    {
+     "id": "lire/9-3/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-3/c2.mp3",
+     "texte": "Rebondir sans ajouter de voyelle. On fait rebondir la lettre sans lui donner de voyelle claire. Elle est plus forte à la fin d'un mot, quand on s'arrête dessus. Écho léger, sans voyelle."
+    },
+    {
+     "id": "lire/9-3/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-3/c3.mp3",
+     "texte": "Bravo! Tu connais les lettres de la qalqala. qâf tâ emphatique bâ jîm dâl."
+    },
+    {
+     "id": "lire/9-4/c1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-4/c1.mp3",
+     "texte": "À l'arrêt, on met un soukoûn. Quand on s'arrête sur un mot, on dit sa dernière lettre avec un soukoûn, sans sa voyelle. Le tanwîn de la damma et de la kasra disparaît. Arrêt: dernière lettre en soukoûn."
+    },
+    {
+     "id": "lire/9-4/c2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-4/c2.mp3",
+     "texte": "Trois cas. Le tanwîn avec fatha devient un son long « â ». La lettre tâ marbouta (tâ' marbûta) se lit comme un « h ». Le reste des cas se précise avec ton oustaz. Tanwîn fatha « â » · tâ marbouta h."
+    },
+    {
+     "id": "lire/9-4/c3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-4/c3.mp3",
+     "texte": "Après un arrêt, on reprend le texte. On reprend là où il est logique de le faire, de préférence au début d'une phrase, pour ne pas changer le sens. Respecte les signes d'arrêt du mushaf. Reprendre sans changer le sens."
+    },
+    {
+     "id": "lire/9-4/c4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/9-4/c4.mp3",
+     "texte": "Bravo! Tu sais t'arrêter et reprendre. Arrêt: soukoûn."
+    }
+   ]
+  },
+  {
+   "id": "farata-1",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "farata/purification-1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-1.mp3",
+     "texte": "Se purifier. Se purifier est pour nous une Obligation qui, dans le Coran, la Tradition et le Consensus des Docteurs de la Loi, est bien établie. La Purification consiste en : 1. La Purification dite de « Hadath ». 2. La Purification dite de « Khabath ». Sur les vêtements, le corps et le lieu de prière. La prière ne se réalise jamais sans elle. Chacune d'elles se réalise par une eau pure, rituellement purifiante."
+    },
+    {
+     "id": "farata/purification-2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-2.mp3",
+     "texte": "L'eau pure. Il s'agit d'une eau non altérée, je veux dire, ni dans sa saveur, ni dans son odeur, ni dans sa couleur par une substance étrangère. Par une substance étrangère : 1. La saleté. 2. L'huile. 3. Le savon. 4. Le beurre. 5. Toute autre forme d'impureté. Mais non : 1. La vase. 2. Les lentilles d'eau. 3. Les sols halogènes. 4. Les particules limoneuses. 5. La mousse verte."
+    },
+    {
+     "id": "farata/purification-3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-3.mp3",
+     "texte": "La souillure. Au cas où une souillure se révèle quelque part, l'endroit entaché doit être purifié, en signe d'obéissance, avec de l'eau rituellement pure. Mais le vêtement doit être purifié totalement, si tu ne peux pas repérer exactement la partie souillée. L'aspersion d'eau lustrale est obligatoire, si tu doutes d'être atteint d'une souillure. L'orant qui se souvient d'une souillure au milieu de la prière, doit interrompre celle-ci sans ambages. Mais s'il craint de passer outre le délai imparti pour la prière, il ne l'interrompra pas alors. Quiconque accomplit une prière avec une souillure par oubli et qui, après le salut final, s'en souvient. Celui-là répétera sa prière si et seulement si il est encore dans le délai imparti pour celle-ci."
+    },
+    {
+     "id": "farata/purification-4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-4.mp3",
+     "texte": "Les Obligations de l'Ablution. Les Actes Obligatoires de l'Ablution sont au nombre de sept. Les Actes Obligatoires de l'Ablution : 1. Formuler l'intention. Le sens véritable de l'intention est le dessein qui anime le cœur de quelqu'un en une chose pour la Face du Createur Des Serviteurs. 2. Laver le visage. La longueur va de la limite frontale habituelle des cheveux à l'extrémité du menton, Quant à la largeur, elle va d'une oreille à une autre. 3. Laver les avant-bras jusqu'aux coudes. 4. Humecter la tête. 5. Laver les pieds jusqu'aux chevilles. 6. Enchaîner les actes sans interruption. De tous les actes relatifs à la purification, c'est-à-dire en un seul temps. 7. Frotter. Le sens véritable du frottement au cours du lavage, c'est ton passage de la main sur l'endroit à laver. Laver les doigts des mains en les entrecroisant est obligatoire, cependant, cela est méritoire au niveau des pieds. Il est obligatoire de frictionner la barbe quand elle est clairsemée et non quand elle est épaisse. Il est blâmable d'en faire la formulation par la langue, sauf dans le cas de celui qui est constamment dans le doute."
+    },
+    {
+     "id": "farata/purification-5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-5.mp3",
+     "texte": "Les Actes Traditionnels de l'Ablution. Les Actes Traditionnels de l'Ablution sont au nombre de huit. Les Actes Traditionnels de l'Ablution : 1. Se laver les mains jusqu'aux poignets, même si elles étaient propres. 2. Se rincer la bouche. 3. Renifler l'eau. 4. La rejeter hors des narines. 5. Repasser les mains sur la tête, de l'arrière vers l'avant. 6. Essuyer les oreilles. 7. Renouveler l'eau avant de nettoyer les oreilles. 8. Respecter l'ordre établi des Obligations. Les Actes Méritoires de l'Ablution : 1. L'invocation du nom de Dieu (Tasmiya) au début. 2. Le frottement des dents. 3. Tout lavage qui s'ajoute au premier, pour le visage et les mains. 4. La suite dans l'exécution. 5. Commencer l'humectage de la tête par l'avant. 6. Modérer la quantité d'eau. 7. Laver le membre droit avant le gauche."
+    },
+    {
+     "id": "farata/purification-6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-6.mp3",
+     "texte": "La meilleure manière de faire les Ablutions. La meilleure manière de faire les Ablutions, c'est de laver les mains jusqu'au poignets, en formulant l'intention. Leur enchaînement : 1. Laver les mains jusqu'au poignets. En formulant l'intention. 2. Se gargariser la bouche, trois fois de suite. En se rinçant les dents. 3. Renifler et purger l'eau hors des narines, de même trois fois. 4. Se laver le visage, les avant-bras, chacune des parties à trois reprises. 5. Faire passer les mains trempées sur la tête. En la frictionnant aller et retour. 6. Nettoyer les oreilles après renouvellement de l'humectage. 7. Laver les pieds. En faisant passer l'eau entre les orteils et en frottant (Takhlîl). Celui qui prononce, après sa purification (mineure): \"je témoigne....\" jusqu'à la fin de la Profession, les Portes du Paradis lui seront ouvertes. Evitez cinq choses : 1. Frapper le visage avec l'eau. 2. La prononciation de la formule de glorification (Takbîr) par celui qui lave son visage. 3. Prononcer à ce niveau la formule de témoignage de foi (Tashahhud). 4. Le fait de verser l'eau en dessous du front. 5. Secouer les mains avant la prise de l'eau. Celui qui omet une partie."
+    }
+   ]
+  },
+  {
+   "id": "farata-2",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "farata/purification-7",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-7.mp3",
+     "texte": "L'annulation de l'Ablution. L'annulation de l'Ablution, selon les érudits, provient des souillures dites \"Ahdâth\" et des causes \"Asbâb\" qui occasionnent sa nullité. Les souillures qui annulent l'Ablution : 1. L'urine. 2. La sortie de gaz. 3. Le liquide prostatique (madhy). La sécrétion prostatique (Madhyu) consiste en un liquide émanant de la jouissance mineure, par le regard lascif ou la pensée voluptueuse. 4. Les selles. 5. Le liquide blanc et épais qui sort après la miction. Les causes de nullité : 1. L'évanouissement. 2. Le sommeil profond. Le bref et léger état de somme n'annule point l'Ablution, de même que son contraire (sommeil bref et lourd) à la suite duquel il est méritoire de refaire l'Ablution. 3. L'ivresse. 4. Les convulsions épileptiques. 5. L'apostasie. Qui est une infidélité après la soumission. 6. Le doute au sujet d'une souillure. A moins qu'il ne soit de caractère perplexe, (souvent) victime d'une perte de mémoire. 7. Le toucher de la verge. Avec la face palmaire de ses doigts, ou avec la paume de sa main. 8. Toucher une femme en vue d'en tirer jouissance. L'Ablution ne s'annule ni par le vomissement, ni par la consommation de la viande grasse de chameau. Ni par l'application de ventouses, ni par la saignée et ni par l'éclat de rire."
+    },
+    {
+     "id": "farata/purification-8",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-8.mp3",
+     "texte": "Sans Ablution. Il n'est pas permis, sans Ablution: Sans Ablution : 1. De prier. 2. De faire la tournée rituelle autour de la Kaaba. 3. De toucher le Coran. Même sa reliure, ni avec une baguette, une étoffe ou tout autre moyen. Mais quant à l'usage d'une partie (du Livre Sacré) pour s'instruire uniquement avec, cela est permis, d'après les savants. L'usage d'une tablette portant des versets du Coran est, comme le Livre (Sacré), interdit à toute personne n'ayant pas fait ses Ablutions. Mais on l'autorise à l'élève lorsqu'on lui dispense un cours, de même qu'à l'enseignant qui l'encadre."
+    },
+    {
+     "id": "farata/purification-9",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-9.mp3",
+     "texte": "La Purification Majeure. La Purification Majeure est obligatoire dans trois cas. La Purification Majeure est obligatoire : 1. La souillure majeure (Janâba). La première est l'émission du liquide séminal chez l'homme, à la suite d'une jouissance habituelle, La deuxième est l'introduction du gland dans le vagin, même sans éjaculation. 2. Les menstrues (Hayd). 3. Les lochies (Nifâs). La Purification Majeure n'incombe pas à celui qui, dans un sommeil rêve d'entrer en rapports sexuels sans rien émettre (par le sexe). Celui qui découvre sur son vêtement une coagulation de sperme, sans savoir le moment de l'entassement. Se purifie et refait ses prières à partir du (dernier) sommeil dans ce vêtement. État d'impureté majeure."
+    },
+    {
+     "id": "farata/purification-10",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-10.mp3",
+     "texte": "Les actes de la Purification Majeure. Les Obligations de notre Purification Majeure s'élèvent au nombre de cinq. Les Actes Obligatoires de la Purification Majeure : 1. Notre formulation de l'intention au début. 2. Le frottement dans le lavage. 3. L'enchaînement ininterrompu dans l'exécution. 4. La friction des cheveux. 5. Faire passer l'eau sous les tresses pour toute personne ainsi coiffée. Les Actes Traditionnels de la Purification Majeure : 1. Se laver les mains au commencement comme dans l'Ablution. 2. Se rincer la bouche. 3. Renifler l'eau. 4. Nettoyer par humectage la cavité de l'oreille. Les Actes Méritoires de la Purification Majeure : 1. Prononcer au début le nom de Dieu (Tasmiya). 2. Commencer par enlever les souillures du corps. 3. Se laver le sexe, en formulant l'intention. 4. Commencer par les parties de l'Ablution, un seul lavage par membre. 5. Laver trois fois la tête. 6. Laver la droite avant la gauche. 7. Utiliser une quantité d'eau minimale. Quiconque laisse une échappée ou un membre dans le lavage du corps, doit aussitôt s'empresser de laver la partie omise. A la suite de cela, il refait l'ensemble des prières accomplies avant un tel lavage, car cela est obligatoire."
+    },
+    {
+     "id": "farata/purification-11",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-11.mp3",
+     "texte": "La Lustration Pulvérale (Tayammum). Ont le droit de faire la Lustration Pulvérale (Tayammum): Ont le droit de faire la Lustration Pulvérale : 1. Le voyageur. Si son déplacement n'est pas interdit. 2. Le malade, homme ou femme. Pour toute prière, surérogatoire ou obligatoire. 3. Celui qui est chez lui et en bonne santé. Seulement pour une prière obligatoire, s'il craint d'en dépasser le temps. Le ça'îd, sur lequel on peut faire le Tayammum : 1. Le sable. 2. La terre. 3. Le pisé. 4. Les pierres. 5. La neige. 6. La vase. 7. Les sols salins. 8. Le sable fin. Il n'est pas permis de faire le Tayammum sur du bois, du plâtre cuit, une natte, de l'herbe ou toute plante. Mais le Tayammum ne lui est permis ni pour la prière surérogatoire, ni pour celle du Vendredi, ni pour celle sur le mort. Si, étant malade, tu te trouves dans un cadre dont le mur est en pierre ou en pisé, et que la maladie te paralyse le corps. Et qu'aussi, tu ne disposes de personne pour te procurer du sable, il t'est alors permis d'y faire la Lustration Pulvérale."
+    },
+    {
+     "id": "farata/purification-12",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-12.mp3",
+     "texte": "Les actes du Tayammum. Les Actes Obligatoires de la Lustration Pulvérale sont au nombre de huit. Les Actes Obligatoires de la Lustration Pulvérale : 1. L'intention. 2. L'usage d'une terre pure (ça'îd). 3. Le premier tapotement des mains. 4. Le passage sur le visage. 5. L'essuyage des mains jusqu'aux poignets. 6. L'enchaînement ininterrompu. 7. L'accomplir dans le temps de la prière. 8. L'enchaîner avec la prière. Les Actes Traditionnels de la Lustration Pulvérale : 1. Renouveler le tapotement des mains. 2. Passer les mains des poignets jusqu'aux coudes. 3. Respecter l'ordre des actes. Les Actes Méritoires de la Lustration Pulvérale : 1. Prononcer le nom de Dieu (Tasmiya). 2. Commencer par le côté droit. 3. Commencer l'avant-bras par la face externe. 4. Aller du haut vers le bas pour chaque membre. Quant à la totalité des facteurs qui annulent la Lustration, ce sont les mêmes que ceux de l'Ablution précédemment cités. L'Erudit, Maître en Législation, condamne l'accomplissement de deux Obligations Divines, avec une seule Lustration Pulvérale. Mais il est permis d'effectuer avec une seule Lustration plusieurs prières surérogatoires, si l'intention en a été formulée. Si tu effectues la Lustration Pulvérale alors que tu es en état d'impureté majeure, il t'incombe de formuler l'intention pour la circonstance."
+    }
+   ]
+  },
+  {
+   "id": "farata-3",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "farata/purification-13",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/purification-13.mp3",
+     "texte": "Les menstrues et les lochies. Les femmes, face aux menstrues, sont de trois catégories. Les femmes, face aux menstrues : 1. Celles qui en sont à leur début. La plus longue période menstruelle, pour celle qui est en début de puberté, (soit quinze jours). 2. Les expérimentées. Quant à celle qui en a une expérience bien avant celle en cours, cela, je veux dire son habitude, constitue sa période menstruelle. Mais si l'écoulement du sang se prolonge, elle n'a qu'à ajouter trois jours cumulatifs à la durée normale. 3. Les femmes enceintes. La plus longue période d'écoulement pour une femme enceinte, (soit trois mois) est de quinze jours ou un peu plus que cela. Il n'est pas permis à la femme en menstrues : 1. De prier. 2. De faire la tournée rituelle autour de la Kaaba. 3. De toucher le Coran. 4. D'entrer dans une mosquée, même celle de sa demeure. 5. De jeûner, que le jeûne soit obligatoire ou surérogatoire. Mais il lui incombe d'observer le Jeûne expiatoire après purification et non de rappeler les prières manquées. Ils (les Jurisconsultes) permettent à la femme en état d'indisposition de lire le Coran, par crainte qu'elle l'oublie. Il ne lui est pas permis de toucher aux parties de la femme situées entre le nombril et les genoux, jusqu'à ce qu'elle achève de se purifier. Les lochies sont comme les menstrues, du point de vue des exigences; leur durée la plus longue est évaluée à soixante jours."
+    },
+    {
+     "id": "farata/priere-1",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-1.mp3",
+     "texte": "Les cinq prières. Sache que les cinq prières sont instituées en une Obligation avérée, Selon le Coran la Tradition et le Consensus (des Oulémas). Observe le plus scrupuleusement l'accomplissement de la prière, car elle est la meilleure de toutes les formes d'adoration. Sache que la prière te préserve de la turpitude et du blâme et ce, sans aucun mystère. Mais à condition de prier en toute humilité et non autrement. Afin que chacun puisse persévérer à connaître ses obligations religieuses, sans rébellion."
+    },
+    {
+     "id": "farata/priere-2",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-2.mp3",
+     "texte": "Les conditions de la prière. Les conditions de la Prière Rituelle se divisent, en deux parties: sa nécessité et sa validité. Les conditions qui se rapportent à sa nécessité : 1. La profession certaine de la Soumission à Dieu (Islâm). 2. La puberté. 3. La raison. 4. Entrer dans l'heure fixée. 5. Être atteint par l'Appel de l'Effaceur des péchés. En l'occurrence l'Envoyé (de Dieu). Les conditions de la prière : 1. La pureté dite de « Hadath ». 2. La pureté dite de « Khabath ». Sur les vêtements, le corps et le lieu de prière. 3. Couvrir ses parties intimes. Chez l'homme, les parties honteuses sont, celles comprises entre le nombril et les genoux. Quant à la femme, toutes les parties de son corps sont considérées comme honteuses, aux yeux du savant sauf ce qui est mis en exception, à savoir: les mains et le visage. 4. Se tourner vers la Kaaba. 5. S'abstenir de toute parole et de tout acte étranger à la prière. Celui qui, par indigence, ne dispose pas d'habits pour se couvrir les parties honteuses, est néanmoins tenu de prier dans l'état où il se trouve. Celui qui manque de bien s'orienter vers la Kaaba, on lui recommande de recommencer la prière avant l'épuisement du temps imparti."
+    },
+    {
+     "id": "farata/priere-3",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-3.mp3",
+     "texte": "Les moments de la prière. L'espace de temps dévolu à la prière rituelle se divise en un temps d'élection (Mukhtâr) et en un délai ultime (Ad-darûrî). Le temps d'élection : 1. La prière de midi (Zhuhr). Commence quand le soleil est au zénith, jusqu'à ce qu'il y ait égalité entre le profil et l'ombre qu'il projette. 2. La prière de l'après-midi (Açr). Jusqu'au moment où la terre \"jaunit\", mais non le soleil. 3. La prière du crépuscule (Maghrib). C'est juste le moment que dure son exécution, y compris le temps de remplir les conditions préalables. 4. La prière du soir (Ishâ). Le meilleur moment est celui qui va de la disparition complète des feux vespéraux à la fin du premier tiers de la nuit. 5. La prière du matin (Çubh). De l'aube décisive jusqu'à la distinction nette des visages. Puis le délai ultime imparti pour les prières du soir (Ishâ') et du crépuscule (Maghrib) s'étend jusqu'au moment où l'aube est décisive. Considère qu'un péché grave est commis par celui qui retarde l'office de la prière rituelle au-delà du délai imparti, sans excuse valable. Après la prière du matin (Çubh) jusqu'au franc - lever du soleil, il est blâmable d'accomplir une prière surérogatoire mais non le rappel d'une prière manquée."
+    },
+    {
+     "id": "farata/priere-4",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-4.mp3",
+     "texte": "L'appel à la prière. L'appel à la prière (adhân) est une pratique renforcée de la Tradition Prophétique, dans toute mosquée. L'appel à la prière est une obligation communautaire (fardul kifaya) dans une grande ville. Il est louable de répéter les formules de l'appel à la prière de la part de celui qui l'entend. À l'exception de la prière du matin (Çubh), l'appel à la prière effectuée avant l'heure fixée et celui effectué par une femme sont interdits. Celui qui est chargé de l'appel : 1. Qu'il soit à l'abri du barbarisme (des fautes). 2. Qu'il connaisse parfaitement les horaires de la célébration (de l'office). 3. Qu'il soit avisé (dans ce qu'il fait). 4. Qu'il soit musulman, sensé. 5. Qu'il soit de sexe mâle et intègre. Quant à l'appel renouvelé (Iqâma), il est une pratique traditionnelle qui s'effectue par une seule personne."
+    },
+    {
+     "id": "farata/priere-5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-5.mp3",
+     "texte": "Les Actes Obligatoires de la prière. Les Actes Obligatoires de la prière sont au nombre de quinze, certain stipulent qu'ils sont seize. Les Actes Obligatoires de la prière : 1. Notre formulation de l'intention. 2. La formule de sacralisation (Takbîr). 3. La station debout qui l'accompagne. 4. La récitation de la Sourate Liminaire (Fatiha). 5. Notre station debout pour la récitation de celle-ci (la Fâtiha). 6. La génuflexion. 7. Le redressement qui lui est consécutif. 8. La prosternation. 9. Le redressement qui lui fait suite. 10. La formulation de l'intention de suivre. Pour toute personne qui imite (l'Imâm), au début de la prière. 11. L'enchaînement ininterrompu dans l'exécution. 12. L'observance des moments de pause. 13. L'équilibre. 14. Le salut final. 15. La position assise du salut final. La règle de la formulation de l'intention consiste en ce qu'elle se fasse au moment du Takbîr de la sacralisation."
+    }
+   ]
+  },
+  {
+   "id": "farata-4",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "farata/priere-6",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-6.mp3",
+     "texte": "Les Actes Traditionnels de la prière. Quant aux Actes Traditionnels de la prière, leur nombre est symbolisé par la valeur numérique du composé \"Hayun\" (soit dix huit). Les Actes Traditionnels de la prière : 1. L'appel renouvelé à la prière (Iqâma). 2. La Sourate qui suit la récitation de la Sourate Mère (Fâtiha). 3. Notre station debout lors de sa récitation. 4. La récitation à haute voix et celle à voix basse. Partout où elles conviennent. 5. Tous les Takbîr, sauf le premier. Celui de la sacralisation. 6. Les deux Professions de Foi (Tashahhud). Cette prière sur le Prophète ne figure que dans la seconde Profession de Foi (Tashahhud). 7. Les positions assises du premier et du second Tashahhud. 8. L'observance d'un instant de pause en plus dans toute posture. 9. Un instant consécutif au salut final et de même durée que lui. 10. La prononciation audible. Caractérisant le salut de la désacralisation qui parachève la prière. 11. Notre salut en réponse à l'officiant (l'Imâm). Ou celui rendu à un autre. 12. Le mutisme du fidèle qui prie derrière l'officiant. Quand celui-ci récite audiblement. 13. L'objet symbolique (Sitr). Que l'on pose devant soi pour délimiter le sanctuaire. A l'usage de l'orant isolé et de l'officiant, mais le fidèle priant sous une direction, se suffit de l'Imâm (comme Sitr). Parmi les Actes Traditionnels de la prière : 1. La formule « Sami'a Llâhu liman hamidah ». 2. Réciter la Fâtiha avant les autres sourates. 3. Poser au sol le nez, les paumes, les genoux et la pointe des pieds dans la prosternation. Ce symbole doit au moins avoir, aux yeux des notables. Le diamètre d'une lance en bois, la longueur d'une coudée, être de nature à ne pas distraire, de position stable et de nature pure."
+    },
+    {
+     "id": "farata/priere-7",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-7.mp3",
+     "texte": "Les Actes Méritoires de la prière. Si tu t'interroges sur le nombre des Actes Méritoires de la prière, retiens alors ici leur nombre. Parmi les Actes Méritoires de la prière : 1. Lever les mains jusqu'aux oreilles au Takbîr de sacralisation. 2. La formule de louange après le relèvement de la génuflexion. 3. Dire « Âmîn ». L'imam seulement quand il récite à voix basse. 4. La glorification (Tasbîh) dans la génuflexion. 5. L'invocation dans la prosternation. 6. De longues sourates au Subh. Un peu plus courtes au Zhuhr, courtes à l'Asr et au Maghrib, moyennes à l'Ishâ. 7. Une première sourate plus longue que la seconde. 8. Le qunût, à voix basse, dans la deuxième rak'a du Subh. 9. L'invocation qui termine le deuxième Tashahhud. 10. Tourner la tête vers la droite au salut final. 11. Remuer l'index pendant le Tashahhud. Il est blâmable, en priant : 1. De se tenir sur un pied. Sauf pour une longue station debout. 2. De joindre les pieds. 3. De mettre un objet dans la bouche. 4. De se retourner. 5. De fermer les yeux. Sauf excuse valable. 6. De dire la hawqala, la basmala ou la hasbala dans la prière obligatoire. 7. D'avoir sur soi ou autour de soi ce qui distrait. 8. De penser aux choses de ce monde."
+    },
+    {
+     "id": "farata/priere-8",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-8.mp3",
+     "texte": "Les Obligations selon Al-Akhdari. Selon Al-Akhdari, les Obligations de la prière sont: Selon Al-Akhdari : 1. L'intention, distinctement formulée. 2. Le Takbîr de sacralisation. 3. La récitation de la Fâtiha. 4. La station debout pour ces deux obligations. 5. La génuflexion (rukû') et le relèvement qui la suit. 6. La prosternation sur le front et le redressement qui la suit. 7. L'équilibre du corps et les pauses marquées. 8. Le respect de l'ordre des Obligations. 9. Le salut final. 10. La position assise pour prononcer le salut. Le nombre des Obligations Divines de la prière rituelle est connu, mais les Maîtres Spirituels ne sont pas unanimes là-dessus. Certains d'entre eux ont mentionné quinze Obligations Divines et d'autres, seize."
+    },
+    {
+     "id": "farata/priere-9",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-9.mp3",
+     "texte": "L'humilité devant Dieu. La prière comporte un puissant flux de lumière et un tel flux de lumière illumine le cœur de celui qui prie en révérant Dieu. Quand tu pries, il faut entièrement vider ton cœur de la vie terrestre et des besoins qu'elle englobe et te préoccuper de contempler ton Maitre, pour la Face de Qui tu pries. Mets-toi à l'esprit que la prière est une soumission, aussi bien au niveau des prosternations, des stations debout que des génuflexions. Ne laisse jamais Satan posséder ton cœur (en priant). Cherche donc secours auprès de ton Seigneur Qui est l'Assistant, car en cherchant le secours d'un autre que Lui, tu seras déçu. Tout ce qui te distrait de l'humilité devant Dieu durant ta prière, évite-le."
+    },
+    {
+     "id": "farata/priere-10",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-10.mp3",
+     "texte": "Les sept cas. Dans la prière obligatoire, on note sept cas possibles. Les quatre cas obligatoires, dans l'ordre : 1. La station debout sans appui. 2. La station debout avec appui. 3. La position assise sans appui. 4. La position assise avec appui. Celui qui en est incapable prie, de préférence dans cet ordre : 1. Couché sur le côté droit. 2. Couché sur le côté gauche. 3. Sur le dos. Celui qui prie dans une attitude alors que ses capacités sont au-delà de cet état, sa prière est jugée nulle. S'il ne respecte pas l'ordre de ces trois positions, sa prière reste valable. Si tu autorises celui qui est capable de prier debout à s'asseoir pour accomplir une prière surérogatoire, tu n'en seras pas pour autant blâmé. Seulement, de l'avis de tout érudit, il sera rétribué pour la moitié de la récompense de celui qui s'en acquitte debout."
+    },
+    {
+     "id": "farata/priere-11",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-11.mp3",
+     "texte": "Les prières surérogatoires. La prière surérogatoire du witr, qui suit les douze rak'a (surérogatoires) après la prière obligatoire du soir (Ishâ') est \"renforcée\", comme on l'atteste. Les prières surérogatoires : 1. Les deux rak'a surérogatoires de l'aube (Fajr). Sont des plus désirables. 2. La prière surérogatoire de six ou de deux rak'a après la prière du crépuscule (Maghrib). 3. La prière surérogatoire de quatre rak'a avant et après la prière de midi (zhuhr). 4. Celle de quatre avant la prière de l'après-midi (Açr) mais non après. 5. Rendre hommage à la mosquée, par l'exécution de deux rak'a. 6. La prière surérogatoire de six, de deux, ou de huit rak'a effectuée en pleine matinée. La prière surérogatoire s'effectue audiblement selon qu'on est dans la nuit et silencieusement selon qu'on est dans le jour. Si tu effectues en assemblée la prière du matin (Çubh) et restes sa place pour mentionner le Nom de Dieu, en signe d'adoration jusqu'au lever de l'aurore, tu seras alors à l'instar de celui qui s'est acquitté des pèlerinages majeur et mineur."
+    }
+   ]
+  },
+  {
+   "id": "farata-5",
+   "consigne": "Tu es un correcteur exigeant de voix off en français pour une application d'enseignement religieux mouride (Sénégal) : cours pour apprendre à lire le Coran et leçons de farata (purification, prière). Tu viens d'entendre plusieurs sons, chacun précédé de son identifiant et du texte qu'il devait dire. Les noms de lettres arabes (alif, bâ, qâf…) et les termes religieux (takbîr, Fâtiha, Warsh, soukoûn, chadda…) doivent être bien prononcés. Pour CHAQUE son, réponds sur une seule ligne, dans l'ordre, exactement au format : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <mot ou passage fautif, ce qui est entendu, ce qu'il faut> ». Mets A REFAIRE seulement pour un vrai défaut : mot oublié, ajouté ou changé, coupure, bruit, mot mal prononcé qui gêne la compréhension, voix qui déraille. Pas de commentaire général, rien d'autre que ces lignes.",
+   "sons": [
+    {
+     "id": "farata/priere-12",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-12.mp3",
+     "texte": "Le rappel des prières omises. Rappeler ce qui t'incombe comme prières obligatoires omises et ce, de façon urgente, est à vrai dire, un devoir manifeste. Celui qui effectue chaque jour, en guise de rappel, l'équivalent de cinq jours successifs de prières omises, Celui-là ne compte pas parmi les négligents. Une prière à domicile se rappelle comme elle avait été manquée; son contraire, la prière en cours de voyage. Celui à qui il incombe un nombre de prières égal ou inférieur à quatre doit entreprendre résolument de les rappeler, même si l'espace de temps imparti pour la prière actuelle s'est écoulé. Celui qui oublie le nombre de prières omises dont il est redevable. Celui-là devra les rappeler, en s'acquittant d'un nombre de prières qui ne lui laisse plus aucun doute. Celui qui a des prières à rattraper peut tout de même accomplir : 1. Le shaf' et le witr. 2. Les prières des deux fêtes. 3. Les prières des éclipses de lune et de soleil. 4. La prière de l'aube (fajr). 5. La prière de rogation. Il est autorisé de rappeler les prières omises à n'importe quel moment; mais il est interdit d'accomplir des prières surérogatoires à celui qui a des prières à rappeler."
+    },
+    {
+     "id": "farata/priere-13",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-13.mp3",
+     "texte": "Derrière l'officiant. Considère qu'il est obligatoire pour l'orant, de rappeler ce qu'il a manqué au cours de la prière derrière l'officiant qui dirige. Le critère de rattrapage qui, dans la prière, donne droit à une rak'a en cours, conformément à ce qui est établi, consiste en ce que l'orant arrive à appuyer les mains sur les genoux, en même temps que l'officiant (l'Imâm) que l'on suit. Quant à l'orant qui n'a pas participé à l'acte de génuflexion, il perd cette rak'a à coup sûr. Dis à l'orant qui arrive dans la prière au moment du dernier Tashahhud de son officiant: \"lève-toi et recommence ta prière!\". La prière de midi (Zhuhr)."
+    },
+    {
+     "id": "farata/priere-14",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/farata/priere-14.mp3",
+     "texte": "Les deux prosternations de l'oubli. On accomplit traditionnellement, pour réparer l'erreur commise en priant, deux prosternations, en cas d'une quelconque addition ou diminution. Les deux prosternations de l'oubli se font : 1. S'il y a eu un ajout. Après le salut final. 2. S'il y a eu une diminution. Avant le salut final. 3. S'il y a eu à la fois une diminution et un ajout. Avant le salut final. Le principe de la prosternation résulte de l'omission de deux Actes Traditionnels ou davantage. Une omission portant sur un seul Acte de caractère Traditionnel ne nécessite pas de prosternation (de réparation), sauf dans le cas d'une récitation à voix basse ou à voix haute. Quant à l'Acte Obligatoire, on ne le répare pas, à moins de l'accomplir dès qu'on s'en souvient. Quant à celui qui omet un Acte Méritoire, il ne lui incombe pas de se prosterner. Celui qui oublie d'effectuer la prosternation succédant au salut final, devra s'en acquitter (s'il s'en souvient), même après des années."
+    }
+   ]
   }
  ]
 }

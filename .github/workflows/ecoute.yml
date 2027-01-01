@@ -43,7 +43,40 @@ jobs:
             langue=$(jq -r ".items[$i].langue // \"français\"" voix/ecoute.json)
             url=$(jq -r ".items[$i].url // \"\"" voix/ecoute.json)
             echo "" >> "$rapport"; echo "## $id" >> "$rapport"
-            [ "$i" -gt 0 ] && sleep 25   # quota gratuit de Gemini : quelques appels par minute
+            [ "$i" -gt 0 ] && sleep 40   # quota gratuit de Gemini : quelques appels par minute
+            ns=$(jq ".items[$i].sons // [] | length" voix/ecoute.json)
+            if [ "$ns" -gt 0 ]; then
+              # Plusieurs sons dans un seul appel (économise le quota gratuit)
+              echo '[]' > /tmp/parts.json; liste=""
+              for k in $(seq 0 $((ns-1))); do
+                su=$(jq -r ".items[$i].sons[$k].url" voix/ecoute.json)
+                st=$(jq -r ".items[$i].sons[$k].texte" voix/ecoute.json)
+                sid=$(jq -r ".items[$i].sons[$k].id" voix/ecoute.json)
+                curl -s -L -m 60 -o /tmp/dl.mp3 "$su" || { echo "SON $sid : téléchargement raté" >> "$rapport"; continue; }
+                base64 -w0 /tmp/dl.mp3 > /tmp/son.b64
+                jq --rawfile b /tmp/son.b64 --arg l "SON $sid — texte attendu : « $st »" \
+                  '. + [{text:$l},{inline_data:{mime_type:"audio/mp3",data:($b|rtrimstr("\n"))}}]' /tmp/parts.json > /tmp/p2.json && mv /tmp/p2.json /tmp/parts.json
+                liste="$liste $sid"
+              done
+              echo "Sons :$liste" >> "$rapport"
+              consigne=$(jq -r ".items[$i].consigne // \"\"" voix/ecoute.json)
+              jq --arg t "$consigne" '{contents:[{parts:(. + [{text:$t}])}],generationConfig:{temperature:0.2}}' /tmp/parts.json > /tmp/req.json
+              rm -f /tmp/parts.json
+              for model in $models; do
+               for essai in 1 2 3; do
+                code=$(curl -s -o /tmp/rep.json -w "%{http_code}" -X POST \
+                  "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent" \
+                  -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @/tmp/req.json)
+                [ "$code" = "503" ] || [ "$code" = "429" ] || break
+                sleep 60
+               done
+                [ "$code" = "200" ] && break
+                echo "($model : erreur $code $(jq -r '.error.message // empty' /tmp/rep.json | head -c 200))" >> "$rapport"
+              done
+              if [ "$code" = "200" ]; then echo "Modèle : $model" >> "$rapport"; jq -r '[.candidates[0].content.parts[]?.text // empty]|join("\n")' /tmp/rep.json >> "$rapport"
+              else echo "erreur $code" >> "$rapport"; fi
+              continue
+            fi
             if [ -n "$url" ]; then curl -s -L -m 60 -o /tmp/dl.mp3 "$url" && son=/tmp/dl.mp3; fi
             if [ "$son" = "null" ] || [ -z "$son" ]; then son=""; echo "Texte seul" >> "$rapport"; else echo "Son : ${url:-$son}" >> "$rapport"; fi
             if [ -n "$son" ] && [ ! -f "$son" ]; then echo "son introuvable" >> "$rapport"; continue; fi
