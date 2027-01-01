@@ -1,0 +1,6 @@
+--- Gemini sur mara/appel/essai1-fr.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/appel/essai1-fr.mp3: ok 306825 octets dans R2
+--- Gemini sur mara/appel/essai1-wo.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/appel/essai1-wo.mp3: ok 189378 octets dans R2
+écoute mara/appel/essai1-fr.mp3 : 206 audio/mpeg
+écoute mara/appel/essai1-wo.mp3 : 206 audio/mpeg
