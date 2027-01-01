@@ -1,34 +1,41 @@
 {
- "lot": "appel-priere-3",
+ "lot": "appel-priere-4",
  "gemini": false,
  "items": [
   {
-   "cle": "mara/appel/essai3-fr.mp3",
+   "cle": "mara/appel/voix4-roy-bondo.mp3",
+   "voice": "2AXu6tEZF5zFDq7fqvTW",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+  },
+  {
+   "cle": "mara/appel/voix4-seny.mp3",
+   "voice": "Lh7TnIXqMEb0Y9PSWvyX",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+  },
+  {
+   "cle": "mara/appel/voix4-martin-dore.mp3",
+   "voice": "MLSP9AmMu35LPluu0Mpu",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+  },
+  {
+   "cle": "mara/appel/voix4-pumba.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "[earnestly] L'appel vient de passer. C'est toi qu'on appelle. Dieu est plus grand que tout ce que tu fais en ce moment. Laisse-le : ça t'attendra. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [firmly] Lève-toi. Va prier. C'est là qu'est ta réussite."
+   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
   },
   {
-   "cle": "mara/appel/essai3-wo.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "[earnestly] Woote bi jàll na. Yaw lañuy woo. Yàlla moo gën a mag li ngay def léegi lépp. Bàyyil ko, dina la xaar. [softly] Waaye waxtu julli, moom, day dem... te du dellu mukk. [firmly] Jógal. Demal julli. Fa la sa texe nekk."
-  },
-  {
-   "cle": "mara/appel/essai3-fajar-fr.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "cle": "mara/appel/voix4-mara.mp3",
+   "voice": "nom:Mara",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "[earnestly] L'appel vient de passer. C'est toi qu'on appelle. La prière vaut mieux que le sommeil. Ton lit t'attendra. [softly] Mais l'heure du Fajar, elle, s'en va... et elle ne revient jamais. [firmly] Lève-toi. Va prier. C'est là qu'est ta réussite."
-  },
-  {
-   "cle": "mara/appel/essai3-fajar-wo.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "[earnestly] Woote bi jàll na. Yaw lañuy woo. Julli moo gën nelaw. Sa lal dina la xaar. [softly] Waaye waxtu Fajar, moom, day dem... te du dellu mukk. [firmly] Jógal. Demal julli. Fa la sa texe nekk."
+   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
   }
  ]
 }
