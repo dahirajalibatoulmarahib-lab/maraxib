@@ -103,7 +103,7 @@
 .xr-100{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;font-size:2.5rem;line-height:.85;background:linear-gradient(180deg,#EFE2BF,#B99A55);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
 .xr-n{position:absolute;z-index:1;top:10px;right:12px;font-size:.68rem;color:rgba(246,247,247,.75);font-variant-numeric:tabular-nums}
 .xr-ov{position:fixed;inset:0;z-index:9999;background:#0C1816;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;outline:0}
-.xr-top{position:absolute;z-index:3;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;background:linear-gradient(180deg,rgba(12,24,22,.7),rgba(12,24,22,0))}
+.xr-top{position:absolute;z-index:3;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;padding-bottom:26px;background:linear-gradient(180deg,rgba(12,24,22,.88),rgba(12,24,22,.5) 60%,rgba(12,24,22,0))}
 .xr-seg{display:flex;gap:4px}.xr-seg i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}.xr-seg i b{display:block;height:100%;width:0;background:#E3D3AA;transition:width .35s ease}.xr-seg i.vu b{width:100%}
 .xr-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px}.xr-ey{font-size:.6rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
 .xr-x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(12,24,22,.45);color:#fff;display:grid;place-items:center;font-size:1.3rem;cursor:pointer}
@@ -133,7 +133,7 @@
 .xn-hc small{display:block;margin-top:10px;font-size:.7rem;color:#7f9993}
 .xn-hc-l{display:inline-flex;align-items:center;gap:4px;margin-top:12px;color:var(--or);font-size:.85rem;font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.xn-hero img,.xn-fl{animation:none}.xn-rv{opacity:1;transform:none;transition:none}}`;
-  if (!document.getElementById("fnt-xarnu")) { const l = document.createElement("link"); l.id = "fnt-xarnu"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"; document.head.appendChild(l); }
+  if (!document.getElementById("fnt-xarnu")) { const l = document.createElement("link"); l.id = "fnt-xarnu"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300&display=swap"; document.head.appendChild(l); }
   if (!document.getElementById("css-xarnu")) { const s = document.createElement("style"); s.id = "css-xarnu"; s.textContent = css; document.head.appendChild(s); }
 
   const ic = (n, t) => (typeof ico === "function" ? ico(n, t || 17) : "");
