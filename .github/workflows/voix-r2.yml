@@ -44,10 +44,24 @@ jobs:
             voice=$(jq -r ".items[$i].voice" voix/r2.json)
             case "$voice" in nom:*) nom="${voice#nom:}"; voice=$(jq -r --arg n "$nom" '[.voices[]? | select(.name|ascii_downcase|startswith($n|ascii_downcase))][0].voice_id // empty' /tmp/voix.json);; esac
             [ -z "$voice" ] && { echo "$cle: voix introuvable" >> "$rapport"; continue; }
-            body=$(jq -c ".items[$i] | {text, model_id: (.model // \"eleven_v3\")}" voix/r2.json)
             f="/tmp/out/$i.mp3"
+            ns=$(jq ".items[$i].segments // [] | length" voix/r2.json)
+            if [ "$ns" -gt 0 ]; then
+              # Morceaux : le français en français, l'arabe dit en arabe (même voix), puis on les colle
+              : > /tmp/liste.txt; code=200
+              for k in $(seq 0 $((ns-1))); do
+                body=$(jq -c ".items[$i] as \$it | .items[$i].segments[$k] | {text, model_id: (\$it.model // \"eleven_v3\")} + (if .lang then {language_code: .lang} else {} end)" voix/r2.json)
+                code=$(curl -s -o "/tmp/out/$i-$k.mp3" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
+                  -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body")
+                [ "$code" = "200" ] || { cp "/tmp/out/$i-$k.mp3" "$f"; break; }
+                echo "file '/tmp/out/$i-$k.mp3'" >> /tmp/liste.txt
+              done
+              if [ "$code" = "200" ]; then ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/liste.txt -c:a libmp3lame -b:a 128k -ar 44100 "$f" || code=500; fi
+            else
+            body=$(jq -c ".items[$i] | {text, model_id: (.model // \"eleven_v3\")} + (if .lang then {language_code: .lang} else {} end)" voix/r2.json)
             code=$(curl -s -o "$f" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
               -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body")
+            fi
             if [ "$code" != "200" ]; then echo "$cle: erreur ElevenLabs $code $(head -c 300 "$f" | tr '\n' ' ')" >> "$rapport"; continue; fi
             # Écoute par Gemini (avis seulement, le son est envoyé quand même pour qu'Ousmane l'écoute)
             langue=$(jq -r ".items[$i].langue // \"français\"" voix/r2.json)
