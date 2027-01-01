@@ -1,0 +1,18 @@
+--- Gemini sur mara/essai/1-2-c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/essai/1-2-c1.mp3: ok 164718 octets dans R2
+--- Gemini sur mara/essai/7-3-c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/essai/7-3-c1.mp3: ok 304317 octets dans R2
+--- Gemini sur mara/essai/1-1-c7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/essai/1-1-c7.mp3: ok 173914 octets dans R2
+--- Gemini sur mara/essai/2-5-c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/essai/2-5-c1.mp3: ok 371190 octets dans R2
+--- Gemini sur mara/essai/7-4-c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/essai/7-4-c5.mp3: ok 321035 octets dans R2
+--- Gemini sur mara/essai/1-2-c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/essai/1-2-c4.mp3: ok 345277 octets dans R2
+écoute mara/essai/1-2-c1.mp3 : 206 audio/mpeg
+écoute mara/essai/7-3-c1.mp3 : 206 audio/mpeg
+écoute mara/essai/1-1-c7.mp3 : 206 audio/mpeg
+écoute mara/essai/2-5-c1.mp3 : 206 audio/mpeg
+écoute mara/essai/7-4-c5.mp3 : 206 audio/mpeg
+écoute mara/essai/1-2-c4.mp3 : 206 audio/mpeg
