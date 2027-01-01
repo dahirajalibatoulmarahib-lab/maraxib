@@ -1,0 +1,12 @@
+mara/lire/1-2/c4.mp3: ok 305571 octets dans R2
+mara/lire/3-2/c2.mp3: ok 203171 octets dans R2
+mara/lire/7-3/c2.mp3: ok 180183 octets dans R2
+mara/lire/7-3/c4.mp3: ok 164718 octets dans R2
+mara/lire/9-1/c5.mp3: ok 494070 octets dans R2
+mara/lire/9-3/c1.mp3: ok 326051 octets dans R2
+écoute mara/lire/1-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/3-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/9-3/c1.mp3 : 206 audio/mpeg
