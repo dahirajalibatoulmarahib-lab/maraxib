@@ -1,139 +1,126 @@
 import json, os, sys
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance, features
-R='/home/claude/maraxib/'; F='/home/user/fonts2/'; OUT=sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
-W,H=1080,1350; BG=(12,24,22); OR=(199,172,115); OR2=(227,211,170); PERLE=(246,241,228); PALE=(221,230,228); DOUX=(195,210,208); MUET=(127,153,147)
-def cg(size, w='SemiBold', it=False):
-    f=ImageFont.truetype(F+('CormorantGaramond-Italic_wght.ttf' if it else 'CormorantGaramond_wght.ttf'), size)
-    try: f.set_variation_by_name(w if not it else (w+' Italic' if w!='Regular' else 'Italic'))
-    except Exception as e:
-        try: f.set_variation_by_name(w)
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
+R='/home/claude/maraxib/'; F='/home/user/fonts2/'; OUT=sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+W,H=1080,1350; BG=(10,21,19); OR=(199,172,115); OR2=(227,211,170); PERLE=(246,241,228); PALE=(214,224,221); DOUX=(176,196,192); MUET=(122,146,140)
+M=96
+def cg(size,w='SemiBold',it=False):
+    f=ImageFont.truetype(F+('CormorantGaramond-Italic_wght.ttf' if it else 'CormorantGaramond_wght.ttf'),size)
+    for n in ([w+' Italic','Italic'] if it else [w]):
+        try: f.set_variation_by_name(n); break
         except Exception: pass
     return f
-def pp(size, w='Light'): return ImageFont.truetype(F+f'Poppins-{w}.ttf', size)
+def pp(size,w='Light'): return ImageFont.truetype(F+f'Poppins-{w}.ttf',size)
+LN=['lnum']
 CH=json.load(open('/home/user/scripts/ch.json'))
-def photo(path, box_h, pos=0.3):
-    im=Image.open(R+path).convert('L'); im=ImageEnhance.Contrast(im).enhance(1.06); im=ImageEnhance.Brightness(im).enhance(.93)
-    s=max(W/im.width, box_h/im.height); im=im.resize((round(im.width*s), round(im.height*s)), Image.LANCZOS)
-    x=(im.width-W)//2; y=int((im.height-box_h)*pos); im=im.crop((x,y,x+W,y+box_h))
-    return Image.merge('RGB',(im,im,im))
-def fade(base, y0, y1):
-    ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-    for y in range(y0, H):
-        a = 255 if y>=y1 else int(255*((y-y0)/(y1-y0))**1.4)
-        d.line([(0,y),(W,y)], fill=BG+(a,))
-    top=Image.new('RGBA',(W,H),(0,0,0,0)); d2=ImageDraw.Draw(top)
-    for y in range(0,280): d2.line([(0,y),(W,y)], fill=BG+(int(200*(1-y/280)**1.2),))
-    can=Image.new('RGBA',(W,H),BG+(255,)); can.paste(base.convert('RGBA'),(0,0))
-    return Image.alpha_composite(Image.alpha_composite(can, ov), top)
-def grad_text(img, xy, text, font, anchor='ls', c1=(239,226,191), c2=(159,129,65)):
-    m=Image.new('L',(W,H),0); ImageDraw.Draw(m).text(xy, text, font=font, fill=255, anchor=anchor, features=['lnum'])
-    bb=m.getbbox()
-    if not bb: return
+# une phrase forte par chapitre, coupée dans le texte du chapitre (rien d'inventé)
+Q={"Sa naissance":"Né à Mbacké Baol, il est surnommé Khadimou Rassoul, « le serviteur du Prophète ».",
+ "Ses études":"Il apprend le Coran auprès de son père.",
+ "Le pacte":"Il fait le pacte de servir le Prophète ﷺ : c'est la naissance du mouridisme.",
+ "Mame Cheikh Ibrahima Fall":"Par sa soumission totale, il a montré aux gens qui était Serigne Touba.",
+ "Touba":"Il fonde Touba dans une forêt du Baol. « Touba » signifie la félicité.",
+ "L'exil au Gabon":"Il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture.",
+ "« Je suis le captif d'Allah »":"Sa réponse au gouverneur, à Saint-Louis, avant son second exil.",
+ "Diourbel":"À Keur Gou Mak, il passe quinze ans à prier, méditer et écrire.",
+ "Son œuvre":"Ses écrits sont innombrables : ce sont les xassidas.",
+ "Son rappel à Dieu":"Rappelé à Dieu à Diourbel, il est inhumé à Touba, à côté de l'emplacement de la mosquée.",
+ "La grande mosquée":"Première pierre posée le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.",
+ "Ses khalifes":"Huit khalifes depuis 1927. Aujourd'hui, Serigne Mountakha Mbacké.",
+ "Cent ans après":"Toute l'année 2027, son centenaire est célébré dans plus de 28 pays."}
+def plein(path,pos=.3,dark=1.0):
+    im=Image.open(R+path).convert('L'); im=ImageEnhance.Contrast(im).enhance(1.08); im=ImageEnhance.Brightness(im).enhance(.9*dark)
+    s=max(W/im.width,H/im.height); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    x=(im.width-W)//2; y=int((im.height-H)*pos); im=im.crop((x,y,x+W,y+H))
+    # teinte très légère vers le vert de l'appli dans les ombres
+    rgb=Image.merge('RGB',(im,im,im)); tint=Image.new('RGB',(W,H),(10,24,21)); rgb=Image.blend(rgb,tint,.12)
+    can=rgb.convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
+    for y in range(H):
+        t=y/H; a=0
+        if t<.22: a=int(225*(1-t/.22)**1.2)
+        if t>.34: a=max(a,int(252*min(1,((t-.34)/.42))**1.15))
+        d.line([(0,y),(W,y)],fill=BG+(a,))
+    return Image.alpha_composite(can,ov)
+def grad(img,xy,text,font,anchor='ls',c1=(241,229,196),c2=(164,134,70)):
+    m=Image.new('L',(W,H),0); ImageDraw.Draw(m).text(xy,text,font=font,fill=255,anchor=anchor,features=LN); bb=m.getbbox()
+    if not bb: return bb
     g=Image.new('RGB',(W,H),c1); gd=ImageDraw.Draw(g)
-    for y in range(bb[1], bb[3]+1):
-        t=(y-bb[1])/max(1,bb[3]-bb[1]); c=tuple(int(c1[i]+(c2[i]-c1[i])*min(1,t*1.15)) for i in range(3)); gd.line([(0,y),(W,y)], fill=c)
-    img.paste(g,(0,0),m)
-def track(d, xy, text, font, fill, sp, anchor='l'):
-    x,y=xy; tot=sum(d.textlength(ch,font=font) for ch in text)+sp*(len(text)-1)
+    for y in range(bb[1],bb[3]+1):
+        t=(y-bb[1])/max(1,bb[3]-bb[1]); gd.line([(0,y),(W,y)],fill=tuple(int(c1[i]+(c2[i]-c1[i])*t) for i in range(3)))
+    img.paste(g,(0,0),m); return bb
+def track(d,xy,text,font,fill,sp,anchor='l'):
+    x,y=xy; tot=sum(d.textlength(c,font=font) for c in text)+sp*(len(text)-1)
     if anchor=='m': x-=tot/2
     elif anchor=='r': x-=tot
-    for ch in text:
-        d.text((x,y), ch, font=font, fill=fill, anchor='ls'); x+=d.textlength(ch,font=font)+sp
-    return tot
-def wrap(d, text, font, maxw):
-    out=[]; line=''
+    for c in text: d.text((x,y),c,font=font,fill=fill,anchor='ls'); x+=d.textlength(c,font=font)+sp
+def wrap(d,text,font,maxw):
+    out=[];line=''
     for w in text.split():
         t=(line+' '+w).strip()
         if d.textlength(t,font=font)<=maxw: line=t
         else: out.append(line); line=w
     if line: out.append(line)
     return out
-LOGO=Image.open(R+'assets/logo_maraxib_blanc.png').convert('RGBA'); lh=44; LOGO=LOGO.resize((int(LOGO.width*lh/LOGO.height), lh), Image.LANCZOS)
-def pied(img, d, k, n):
-    d.line([(80,1262),(W-80,1262)], fill=(199,172,115,70) if False else (40,60,55), width=1)
-    img.alpha_composite(LOGO,(80,1284))
-    d.text((80+LOGO.width+16,1316), 'Dahira Jalibatoul Marahib', font=pp(21,'Medium'), fill=DOUX, anchor='ls')
-    if k is None: return
-    if k: d.text((W-80,1318), f'{k:02d}  ·  {n:02d}', font=cg(34,'Medium'), fill=OR2, anchor='rs', features=['lnum'])
-    else:
-        d.line([(W-118,1309),(W-80,1309)],fill=OR,width=2); d.line([(W-90,1302),(W-80,1309),(W-90,1316)],fill=OR,width=2)
-        track(d,(W-136,1316),'GLISSE',pp(19,'Medium'),OR,4,'r')
-def entete(d):
-    track(d,(80,96),'XARNU BI  ·  1927 — 2027',pp(19,'Medium'),OR,5)
+LOGO=Image.open(R+'assets/logo_maraxib_blanc.png').convert('RGBA'); LOGO=LOGO.resize((int(LOGO.width*38/LOGO.height),38),Image.LANCZOS)
 N=len(CH)-1
-def slide_cover(c):
-    img=fade(photo(c['i'], 1020, .42), 560, 1010); d=ImageDraw.Draw(img)
-    entete(d)
-    grad_text(img,(W//2,1000),'100',cg(330,'SemiBold'),'ms')
-    track(d,(W//2,1052),'AT',pp(24,'Medium'),OR,18,'m')
-    d.text((W//2,1150),'Cheikhul Khadim',font=cg(104,'SemiBold'),fill=PERLE,anchor='ms')
-    track(d,(W//2,1206),'SERIGNE TOUBA  ·  KHADIMOU RASSOUL',pp(20,'Regular'),DOUX,5,'m')
-    pied(img,d,0,N); return img
-def slide_ch(c,k):
-    img=fade(photo(c['i'], 820, float(c.get('o','50% 30%').split()[1].rstrip('%'))/100), 430, 800); d=ImageDraw.Draw(img)
-    entete(d)
-    y=735
-    grad_text(img,(80,y),str(c['a']),cg(150 if len(str(c['a']))<=5 else 118,'SemiBold'),'ls')
-    y+=52
-    if c.get('j'):
-        d.line([(80,y-8),(112,y-8)], fill=OR, width=2); track(d,(126,y),c['j'].upper(),pp(20,'Medium'),OR,5)
-        y+=20
-    y+=70
-    tf=cg(76,'SemiBold'); tl=wrap(d,c['t'],tf,W-160)
-    for l in tl: d.text((80,y),l,font=tf,fill=PERLE,anchor='ls'); y+=78
-    y+=4
-    paras=[p for p in c['p'] if p!='§J']
-    for size in (31,29,27,25):
-        bf=pp(size,'Light'); lines=[]
-        for p in paras: lines+=wrap(d,p,bf,W-160)+['']
-        lines=lines[:-1]; lhgt=int(size*1.6)
-        if y+len(lines)*lhgt<=1235: break
-    for l in lines:
-        if l: d.text((80,y),l,font=bf,fill=PALE,anchor='ls')
-        y+= lhgt if l else int(lhgt*.55)
-    pied(img,d,k,N); return img
-HER=[("1888 · 2023","1 359 757","habitants dans le département de Mbacké, où se trouve Touba, le plus peuplé du Sénégal","ANSD, recensement 2023 (provisoire)"),
-     ("1949 · 2025","6 583 278","personnes au Grand Magal de Touba en 2025","Comité d'organisation du Grand Magal"),
-     ("2019","30 000","fidèles à Massalikul Jinaan, à Dakar, la plus grande mosquée d'Afrique de l'Ouest selon ses bâtisseurs","VOA, septembre 2019"),
-     ("2027","28","pays et plus célèbrent le centenaire, sur les cinq continents","Le Soleil, décembre 2026")]
-def slide_her(c,k):
-    img=Image.new('RGBA',(W,H),BG+(255,)); band=fade(photo(c['i'],430,.5),150,430); img.alpha_composite(band.crop((0,0,W,430)),(0,0))
-    d=ImageDraw.Draw(img); entete(d)
-    grad_text(img,(80,400),'Ndono',cg(120,'SemiBold'),'ls')
-    d.line([(80,438),(112,438)], fill=OR, width=2); track(d,(126,446),"L'HÉRITAGE",pp(20,'Medium'),OR,5)
-    d.text((80,505),'Cent ans après, ce qui est resté.',font=cg(44,'Medium',True),fill=OR2,anchor='ls')
-    y=560
-    for a,n,t,src in HER:
-        grad_text(img,(80,y+58),n,cg(76,'SemiBold'),'ls')
-        nw=d.textlength(n,font=cg(76,'SemiBold'),features=['lnum'])
-        track(d,(80+nw+24,y+22),a,pp(17,'Medium'),OR,4)
-        tl=wrap(d,t,pp(23,'Light'),W-160)
-        yy=y+96
-        for l in tl[:2]: d.text((80,yy),l,font=pp(23,'Light'),fill=PALE,anchor='ls'); yy+=32
-        d.text((80,yy+2),src,font=pp(16,'Regular'),fill=MUET,anchor='ls')
-        y=yy+30
-    pied(img,d,k,N); return img
-def slide_fin():
-    img=Image.new('RGBA',(W,H),BG+(255,)); d=ImageDraw.Draw(img); entete(d)
+def cadre(img,d,k):
+    track(d,(M,110),'XARNU BI',pp(18,'Medium'),OR,7)
+    track(d,(M,140),'1927 — 2027',pp(18,'Regular'),DOUX,5)
+    if k: d.text((W-M,124),f'{k:02d}',font=cg(60,'Medium'),fill=OR2,anchor='rs',features=LN); d.text((W-M,152),f'/ {N:02d}',font=cg(26,'Medium'),fill=DOUX,anchor='rs',features=LN)
+    img.alpha_composite(LOGO,(M,H-86)); d.text((M+LOGO.width+14,H-58),'Dahira Jalibatoul Marahib',font=pp(18,'Regular'),fill=DOUX,anchor='ls')
+def chapitre(c,k):
+    pos=float(c.get('o','50% 30%').split()[1].rstrip('%'))/100
+    img=plein(c['i'],pos); d=ImageDraw.Draw(img); cadre(img,d,k)
+    q=Q.get(c['t'],''); qf=pp(36,'Light'); ql=wrap(d,q,qf,W-2*M)
+    tf=cg(96,'SemiBold'); tl=wrap(d,c['t'],tf,W-2*M)
+    # on construit de bas en haut
+    y=H-150
+    yq=y-(len(ql)-1)*54
+    for i,l in enumerate(ql): d.text((M,yq+i*54),l,font=qf,fill=PALE,anchor='ls')
+    yr=yq-70; d.line([(M,yr),(M+64,yr)],fill=OR,width=2)
+    yt=yr-44-(len(tl)-1)*92
+    for i,l in enumerate(tl): d.text((M,yt+i*92),l,font=tf,fill=PERLE,anchor='ls')
+    ya=yt-128
+    an=str(c['a']); af=cg(210 if len(an)<=4 else 150,'SemiBold'); bb=grad(img,(M-6,ya),an,af)
+    if c.get('j') and bb: track(d,(bb[2]+28,ya-14),c['j'].upper(),pp(19,'Medium'),OR,5)
+    return img
+def couverture(c):
+    img=plein(c['i'],.42); d=ImageDraw.Draw(img); cadre(img,d,0)
+    grad(img,(W//2,930),'100',cg(360,'SemiBold'),'ms')
+    track(d,(W//2,990),'ANS',pp(22,'Medium'),OR,22,'m')
+    d.text((W//2,1110),'Cheikhul Khadim',font=cg(112,'SemiBold'),fill=PERLE,anchor='ms')
+    track(d,(W//2,1168),'SERIGNE TOUBA  ·  KHADIMOU RASSOUL',pp(19,'Regular'),DOUX,6,'m')
+    d.line([(W-M-38,H-66),(W-M,H-66)],fill=OR,width=2); d.line([(W-M-10,H-74),(W-M,H-66),(W-M-10,H-58)],fill=OR,width=2)
+    track(d,(W-M-52,H-58),'GLISSE',pp(18,'Medium'),OR,5,'r')
+    return img
+HER=[("1 359 757","habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal","ANSD · recensement 2023, provisoire"),
+     ("6 583 278","personnes au Grand Magal de Touba en 2025","Comité d'organisation du Grand Magal"),
+     ("28","pays et plus célèbrent le centenaire en 2027","Le Soleil · décembre 2026")]
+def heritage(c,k):
+    img=plein(c['i'],.5,.55); d=ImageDraw.Draw(img)
+    ov=Image.new('RGBA',(W,H),BG+(150,)); img.alpha_composite(ov); d=ImageDraw.Draw(img); cadre(img,d,k)
+    grad(img,(M-4,360),'Ndono',cg(150,'SemiBold'))
+    d.text((M,430),'Cent ans après, ce qui est resté.',font=cg(48,'Medium',True),fill=OR2,anchor='ls')
+    y=540
+    for n,t,src in HER:
+        d.line([(M,y),(W-M,y)],fill=(60,80,74),width=1)
+        grad(img,(M-4,y+112),n,cg(110,'SemiBold'))
+        yy=y+162
+        for l in wrap(d,t,pp(27,'Light'),W-2*M)[:2]: d.text((M,yy),l,font=pp(27,'Light'),fill=PALE,anchor='ls'); yy+=38
+        d.text((M,yy+4),src,font=pp(16,'Regular'),fill=MUET,anchor='ls'); y=yy+34
+    return img
+def fin():
+    img=Image.new('RGBA',(W,H),BG+(255,)); d=ImageDraw.Draw(img); cadre(img,d,0)
     B=json.load(open(R+'assets/xassidas/52.json'))['b'][0]
-    af=ImageFont.truetype(R+'assets/fonts/aalmaghribi-v2.ttf',64)
-    y=430
-    for h in B['a']:
-        d.text((W//2,y),h,font=af,fill=OR2,anchor='ms',direction='rtl',language='ar'); y+=118
-    d.text((W//2,y+10),' · '.join(B['tr']),font=pp(22,'Light'),fill=DOUX,anchor='ms'); y+=80
-    for l in wrap(d,B['fr'],cg(42,'Medium'),W-220): d.text((W//2,y),l,font=cg(42,'Medium'),fill=PERLE,anchor='ms'); y+=52
-    track(d,(W//2,y+30),'JALIBATUL MARAGHIBI  ·  BEUYIT 1',pp(18,'Medium'),OR,5,'m')
-    d.line([(W//2-40,y+110),(W//2+40,y+110)], fill=OR, width=1)
-    d.text((W//2,y+200),"Qu'Allah agrée Cheikhul Khadim",font=cg(58,'SemiBold',True),fill=OR2,anchor='ms')
-    pied(img,d,None,N); return img
-slides=[]
+    af=ImageFont.truetype(R+'assets/fonts/aalmaghribi-v2.ttf',70); y=440
+    for h in B['a']: d.text((W//2,y),h,font=af,fill=OR2,anchor='ms',direction='rtl',language='ar'); y+=124
+    d.text((W//2,y),' · '.join(B['tr']),font=pp(21,'Light'),fill=DOUX,anchor='ms'); y+=78
+    for l in wrap(d,B['fr'],cg(44,'Medium'),W-2*M-40): d.text((W//2,y),l,font=cg(44,'Medium'),fill=PERLE,anchor='ms'); y+=54
+    track(d,(W//2,y+26),'JALIBATUL MARAGHIBI  ·  BEUYIT 1',pp(17,'Medium'),OR,6,'m')
+    d.line([(W//2-32,y+100),(W//2+32,y+100)],fill=OR,width=2)
+    d.text((W//2,y+190),"Qu'Allah agrée Cheikhul Khadim",font=cg(60,'SemiBold',True),fill=OR2,anchor='ms')
+    return img
+S=[]
 for k,c in enumerate(CH):
-    if k==0: slides.append(slide_cover(c))
-    elif c['t']=="L'héritage": slides.append(slide_her(c,k))
-    else: slides.append(slide_ch(c,k))
-N2=len(CH)
-fin=slide_fin()
-for i,s in enumerate(slides+[fin],1):
-    s.convert('RGB').save(f'{OUT}/xarnu-{i:02d}.jpg','JPEG',quality=93,subsampling=0)
-print(len(slides)+1)
+    S.append(couverture(c) if k==0 else heritage(c,k) if c['t']=="L'héritage" else chapitre(c,k))
+S.append(fin())
+for i,s in enumerate(S,1): s.convert('RGB').save(f'{OUT}/xarnu-{i:02d}.jpg','JPEG',quality=93,subsampling=0)
+print(len(S))
