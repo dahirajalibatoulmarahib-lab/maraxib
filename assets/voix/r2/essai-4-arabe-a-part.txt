@@ -1,0 +1,6 @@
+mara/essai4/1-2-c1.mp3: erreur ElevenLabs 500 
+mara/essai4/1-1-c7.mp3: erreur ElevenLabs 500 
+mara/essai4/7-3-c1.mp3: erreur ElevenLabs 500 
+écoute mara/essai4/1-2-c1.mp3 : 404 text/plain;charset=UTF-8
+écoute mara/essai4/1-1-c7.mp3 : 404 text/plain;charset=UTF-8
+écoute mara/essai4/7-3-c1.mp3 : 404 text/plain;charset=UTF-8
