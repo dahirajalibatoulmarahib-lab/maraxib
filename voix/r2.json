@@ -1,17 +1,230 @@
 {
- "lot": "jim-final",
- "gemini": true,
+ "lot": "jim-autres",
+ "gemini": false,
  "items": [
   {
-   "cle": "mara/lire/1-2/c1.mp3",
+   "cle": "mara/lire/1-2/c4.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Djîm. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou.",
+   "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. Djîm · حاء : souffle de gorge · خاء raclé.",
    "segments": [
     {
-     "text": "Djîm. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou.",
+     "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. Djîm ·",
      "lang": "fr"
+    },
+    {
+     "text": "حاء",
+     "lang": "ar"
+    },
+    {
+     "text": "souffle de gorge ·",
+     "lang": "fr"
+    },
+    {
+     "text": "خاء",
+     "lang": "ar"
+    },
+    {
+     "text": "raclé.",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "cle": "mara/lire/3-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Même crochet, points différents: Djîm dessous, حاء aucun, خاء dessus.",
+   "segments": [
+    {
+     "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Même crochet, points différents: Djîm dessous,",
+     "lang": "fr"
+    },
+    {
+     "text": "حاء",
+     "lang": "ar"
+    },
+    {
+     "text": "aucun,",
+     "lang": "fr"
+    },
+    {
+     "text": "خاء",
+     "lang": "ar"
+    },
+    {
+     "text": "dessus.",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "cle": "mara/lire/7-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le milieu de la langue. Le milieu de la langue touche le palais dur: Djîm, شين et ياء.",
+   "segments": [
+    {
+     "text": "Le milieu de la langue. Le milieu de la langue touche le palais dur: Djîm,",
+     "lang": "fr"
+    },
+    {
+     "text": "شين",
+     "lang": "ar"
+    },
+    {
+     "text": "et",
+     "lang": "fr"
+    },
+    {
+     "text": "ياء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/lire/7-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant situer ces lettres. Fond: قاف كاف · Milieu: Djîm شين ياء · Côté: ضاد.",
+   "segments": [
+    {
+     "text": "Bravo! Tu sais maintenant situer ces lettres. Fond:",
+     "lang": "fr"
+    },
+    {
+     "text": "قاف كاف",
+     "lang": "ar"
+    },
+    {
+     "text": "Milieu: Djîm",
+     "lang": "fr"
+    },
+    {
+     "text": "شين ياء",
+     "lang": "ar"
+    },
+    {
+     "text": "Côté:",
+     "lang": "fr"
+    },
+    {
+     "text": "ضاد",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/lire/9-1/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Dissimulation: 15 lettres. Devant les 15 autres lettres ( تاء ثاء Djîm دال ذال زاي سين شين صاد ضاد طاء ظاء فاء قاف كاف ), le نون est à moitié dit, avec غنة. 15 lettres: نون dissimulé.",
+   "segments": [
+    {
+     "text": "Dissimulation: 15 lettres. Devant les 15 autres lettres (",
+     "lang": "fr"
+    },
+    {
+     "text": "تاء ثاء",
+     "lang": "ar"
+    },
+    {
+     "text": "Djîm",
+     "lang": "fr"
+    },
+    {
+     "text": "دال ذال زاي سين شين صاد ضاد طاء ظاء فاء قاف كاف",
+     "lang": "ar"
+    },
+    {
+     "text": "), le",
+     "lang": "fr"
+    },
+    {
+     "text": "نون",
+     "lang": "ar"
+    },
+    {
+     "text": "est à moitié dit, avec",
+     "lang": "fr"
+    },
+    {
+     "text": "غنة",
+     "lang": "ar"
+    },
+    {
+     "text": "15 lettres:",
+     "lang": "fr"
+    },
+    {
+     "text": "نون",
+     "lang": "ar"
+    },
+    {
+     "text": "dissimulé.",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "cle": "mara/lire/9-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Un petit écho. La قلقلة est un petit rebond du son sur une lettre ساكن, comme un léger écho. Elle concerne cinq lettres: قاف طاء باء Djîm دال. 5 lettres: قاف طاء باء Djîm دال.",
+   "segments": [
+    {
+     "text": "Un petit écho. La",
+     "lang": "fr"
+    },
+    {
+     "text": "قلقلة",
+     "lang": "ar"
+    },
+    {
+     "text": "est un petit rebond du son sur une lettre",
+     "lang": "fr"
+    },
+    {
+     "text": "ساكن",
+     "lang": "ar"
+    },
+    {
+     "text": "comme un léger écho. Elle concerne cinq lettres:",
+     "lang": "fr"
+    },
+    {
+     "text": "قاف طاء باء",
+     "lang": "ar"
+    },
+    {
+     "text": "Djîm",
+     "lang": "fr"
+    },
+    {
+     "text": "دال",
+     "lang": "ar"
+    },
+    {
+     "text": "5 lettres:",
+     "lang": "fr"
+    },
+    {
+     "text": "قاف طاء باء",
+     "lang": "ar"
+    },
+    {
+     "text": "Djîm",
+     "lang": "fr"
+    },
+    {
+     "text": "دال",
+     "lang": "ar"
     }
    ]
   }
