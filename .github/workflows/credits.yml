@@ -1,0 +1,24 @@
+# Affiche les crédits ElevenLabs restants (aucun crédit utilisé). Se lance quand voix/credits.json change.
+name: Credits ElevenLabs
+on:
+  push:
+    branches: [main]
+    paths: ["voix/credits.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  credits:
+    runs-on: ubuntu-latest
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p assets/voix
+          curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: $ELEVENLABS_API_KEY" \
+            | jq '{tier, character_count, character_limit, restants:(.character_limit-.character_count), next_character_count_reset_unix}' > assets/voix/credits.json
+          cat assets/voix/credits.json
+          git config user.name "MaraXib Digital"; git config user.email "noreply@anthropic.com"
+          git add assets/voix/credits.json; git commit -m "Crédits ElevenLabs" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
