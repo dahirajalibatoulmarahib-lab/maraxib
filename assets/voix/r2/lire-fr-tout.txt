@@ -1,0 +1,706 @@
+--- Gemini sur mara/lire/0-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-2/c1.mp3: ok 358234 octets dans R2
+--- Gemini sur mara/lire/0-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-2/c2.mp3: ok 296794 octets dans R2
+--- Gemini sur mara/lire/0-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-2/c3.mp3: ok 276314 octets dans R2
+--- Gemini sur mara/lire/0-2/c4.mp3 :
+Voici le retour sur l'enregistrement :
+
+1) **Mots oubliés, ajoutés ou mal prononcés :** 
+Aucun. Le texte est lu intégralement avec une excellente prononciation.
+
+2) **Notes sur 10 :**
+- **Justesse :** 10/10
+- **Clarté :** 10/10
+- **Émotion :** 9/10
+- **Naturel :** 9.5/10
+
+VERDICT: OK
+---
+mara/lire/0-2/c4.mp3: ok 268790 octets dans R2
+--- Gemini sur mara/lire/0-2/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-2/c5.mp3: ok 107458 octets dans R2
+--- Gemini sur mara/lire/0-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-3/c1.mp3: ok 239115 octets dans R2
+--- Gemini sur mara/lire/0-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-3/c2.mp3: ok 309750 octets dans R2
+--- Gemini sur mara/lire/0-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-3/c3.mp3: ok 368265 octets dans R2
+--- Gemini sur mara/lire/0-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-3/c4.mp3: ok 304317 octets dans R2
+--- Gemini sur mara/lire/0-3/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/0-3/c5.mp3: ok 100771 octets dans R2
+--- Gemini sur mara/lire/1-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c1.mp3: ok 295540 octets dans R2
+--- Gemini sur mara/lire/1-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c2.mp3: ok 196901 octets dans R2
+--- Gemini sur mara/lire/1-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c3.mp3: ok 145910 octets dans R2
+--- Gemini sur mara/lire/1-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c4.mp3: ok 166390 octets dans R2
+--- Gemini sur mara/lire/1-1/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c5.mp3: ok 162211 octets dans R2
+--- Gemini sur mara/lire/1-1/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c6.mp3: ok 298047 octets dans R2
+--- Gemini sur mara/lire/1-1/c7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-1/c7.mp3: ok 275060 octets dans R2
+--- Gemini sur mara/lire/1-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-2/c1.mp3: ok 203171 octets dans R2
+--- Gemini sur mara/lire/1-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-2/c2.mp3: ok 132954 octets dans R2
+--- Gemini sur mara/lire/1-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-2/c3.mp3: ok 177675 octets dans R2
+--- Gemini sur mara/lire/1-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-2/c4.mp3: ok 314766 octets dans R2
+--- Gemini sur mara/lire/1-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-3/c1.mp3: ok 164718 octets dans R2
+--- Gemini sur mara/lire/1-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-3/c2.mp3: ok 157195 octets dans R2
+--- Gemini sur mara/lire/1-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-3/c3.mp3: ok 109966 octets dans R2
+--- Gemini sur mara/lire/1-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-3/c4.mp3: ok 93247 octets dans R2
+--- Gemini sur mara/lire/1-3/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-3/c5.mp3: ok 473590 octets dans R2
+--- Gemini sur mara/lire/1-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-4/c1.mp3: ok 168898 octets dans R2
+--- Gemini sur mara/lire/1-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-4/c2.mp3: ok 130446 octets dans R2
+--- Gemini sur mara/lire/1-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-4/c3.mp3: ok 188124 octets dans R2
+--- Gemini sur mara/lire/1-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-4/c4.mp3: ok 178929 octets dans R2
+--- Gemini sur mara/lire/1-4/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-4/c5.mp3: ok 423435 octets dans R2
+--- Gemini sur mara/lire/1-5/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-5/c1.mp3: ok 108712 octets dans R2
+--- Gemini sur mara/lire/1-5/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-5/c2.mp3: ok 185198 octets dans R2
+--- Gemini sur mara/lire/1-5/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-5/c3.mp3: ok 219889 octets dans R2
+--- Gemini sur mara/lire/1-5/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-5/c4.mp3: ok 131700 octets dans R2
+--- Gemini sur mara/lire/1-5/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-5/c5.mp3: ok 345277 octets dans R2
+--- Gemini sur mara/lire/1-6/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-6/c1.mp3: ok 447677 octets dans R2
+--- Gemini sur mara/lire/1-6/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-6/c2.mp3: ok 159703 octets dans R2
+--- Gemini sur mara/lire/1-6/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-6/c3.mp3: ok 230338 octets dans R2
+--- Gemini sur mara/lire/1-6/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-6/c4.mp3: ok 158449 octets dans R2
+--- Gemini sur mara/lire/1-6/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-6/c5.mp3: ok 123758 octets dans R2
+--- Gemini sur mara/lire/1-7/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-7/c1.mp3: ok 109966 octets dans R2
+--- Gemini sur mara/lire/1-7/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-7/c2.mp3: ok 150926 octets dans R2
+--- Gemini sur mara/lire/1-7/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-7/c3.mp3: ok 131700 octets dans R2
+--- Gemini sur mara/lire/1-7/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-7/c4.mp3: ok 72767 octets dans R2
+--- Gemini sur mara/lire/1-7/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-7/c5.mp3: ok 132954 octets dans R2
+--- Gemini sur mara/lire/1-7/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-7/c6.mp3: ok 244131 octets dans R2
+--- Gemini sur mara/lire/1-8/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/1-8/c1.mp3: ok 157195 octets dans R2
+--- Gemini sur mara/lire/2-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c1.mp3: ok 596470 octets dans R2
+--- Gemini sur mara/lire/2-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c2.mp3: ok 258341 octets dans R2
+--- Gemini sur mara/lire/2-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c3.mp3: ok 221143 octets dans R2
+--- Gemini sur mara/lire/2-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c4.mp3: ok 190632 octets dans R2
+--- Gemini sur mara/lire/2-1/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c5.mp3: ok 258341 octets dans R2
+--- Gemini sur mara/lire/2-1/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c6.mp3: ok 217381 octets dans R2
+--- Gemini sur mara/lire/2-1/c7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-1/c7.mp3: ok 173914 octets dans R2
+--- Gemini sur mara/lire/2-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-2/c1.mp3: ok 418420 octets dans R2
+--- Gemini sur mara/lire/2-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-2/c2.mp3: ok 168898 octets dans R2
+--- Gemini sur mara/lire/2-2/c3.mp3 :
+**1) Mots oubliés, ajoutés ou mal prononcés :**
+Aucun. Le texte est lu intégralement avec une excellente prononciation.
+
+**2) Notes sur 10 :**
+- **Justesse :** 10/10
+- **Clarté :** 10/10
+- **Émotion :** 9/10 (ton très pédagogique et bienveillant)
+- **Naturel :** 10/10
+
+VERDICT: OK
+---
+mara/lire/2-2/c3.mp3: ok 203171 octets dans R2
+--- Gemini sur mara/lire/2-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-2/c4.mp3: ok 241623 octets dans R2
+--- Gemini sur mara/lire/2-2/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-2/c5.mp3: ok 229084 octets dans R2
+--- Gemini sur mara/lire/2-2/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-2/c6.mp3: ok 322289 octets dans R2
+--- Gemini sur mara/lire/2-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-3/c1.mp3: ok 382475 octets dans R2
+--- Gemini sur mara/lire/2-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-3/c2.mp3: ok 190632 octets dans R2
+--- Gemini sur mara/lire/2-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-3/c3.mp3: ok 212366 octets dans R2
+--- Gemini sur mara/lire/2-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-3/c4.mp3: ok 185198 octets dans R2
+--- Gemini sur mara/lire/2-3/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-3/c5.mp3: ok 208604 octets dans R2
+--- Gemini sur mara/lire/2-3/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-3/c6.mp3: ok 170152 octets dans R2
+--- Gemini sur mara/lire/2-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-4/c1.mp3: ok 430958 octets dans R2
+--- Gemini sur mara/lire/2-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-4/c2.mp3: ok 182691 octets dans R2
+--- Gemini sur mara/lire/2-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-4/c3.mp3: ok 248310 octets dans R2
+--- Gemini sur mara/lire/2-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-4/c4.mp3: ok 223651 octets dans R2
+--- Gemini sur mara/lire/2-4/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-4/c5.mp3: ok 221143 octets dans R2
+--- Gemini sur mara/lire/2-4/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-4/c6.mp3: ok 180183 octets dans R2
+--- Gemini sur mara/lire/2-5/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-5/c1.mp3: ok 327305 octets dans R2
+--- Gemini sur mara/lire/2-5/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-5/c2.mp3: ok 180183 octets dans R2
+--- Gemini sur mara/lire/2-5/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-5/c3.mp3: ok 277567 octets dans R2
+--- Gemini sur mara/lire/2-5/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-5/c4.mp3: ok 205678 octets dans R2
+--- Gemini sur mara/lire/2-5/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-5/c5.mp3: ok 198155 octets dans R2
+--- Gemini sur mara/lire/2-5/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/2-5/c6.mp3: ok 170152 octets dans R2
+--- Gemini sur mara/lire/3-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-1/c1.mp3: ok 397940 octets dans R2
+--- Gemini sur mara/lire/3-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-1/c2.mp3: ok 181437 octets dans R2
+--- Gemini sur mara/lire/3-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-1/c3.mp3: ok 76529 octets dans R2
+--- Gemini sur mara/lire/3-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-1/c4.mp3: ok 117489 octets dans R2
+--- Gemini sur mara/lire/3-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-2/c1.mp3: ok 250818 octets dans R2
+--- Gemini sur mara/lire/3-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-2/c2.mp3: ok 182691 octets dans R2
+--- Gemini sur mara/lire/3-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-3/c1.mp3: ok 195647 octets dans R2
+--- Gemini sur mara/lire/3-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-3/c2.mp3: ok 145910 octets dans R2
+--- Gemini sur mara/lire/3-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-4/c1.mp3: ok 203171 octets dans R2
+--- Gemini sur mara/lire/3-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-4/c2.mp3: ok 172660 octets dans R2
+--- Gemini sur mara/lire/3-5/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-5/c1.mp3: ok 264611 octets dans R2
+--- Gemini sur mara/lire/3-5/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-5/c2.mp3: ok 90740 octets dans R2
+--- Gemini sur mara/lire/3-5/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-5/c3.mp3: ok 196901 octets dans R2
+--- Gemini sur mara/lire/3-6/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-6/c1.mp3: ok 397940 octets dans R2
+--- Gemini sur mara/lire/3-6/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-6/c2.mp3: ok 198155 octets dans R2
+--- Gemini sur mara/lire/3-6/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-6/c3.mp3: ok 74021 octets dans R2
+--- Gemini sur mara/lire/3-6/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/3-6/c4.mp3: ok 194394 octets dans R2
+--- Gemini sur mara/lire/4-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-1/c1.mp3: ok 303063 octets dans R2
+--- Gemini sur mara/lire/4-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-1/c2.mp3: ok 109966 octets dans R2
+--- Gemini sur mara/lire/4-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-1/c3.mp3: ok 129192 octets dans R2
+--- Gemini sur mara/lire/4-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-1/c4.mp3: ok 123758 octets dans R2
+--- Gemini sur mara/lire/4-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-2/c1.mp3: ok 337754 octets dans R2
+--- Gemini sur mara/lire/4-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-2/c2.mp3: ok 154687 octets dans R2
+--- Gemini sur mara/lire/4-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-2/c3.mp3: ok 136715 octets dans R2
+--- Gemini sur mara/lire/4-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-2/c4.mp3: ok 131700 octets dans R2
+--- Gemini sur mara/lire/4-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-3/c1.mp3: ok 478606 octets dans R2
+--- Gemini sur mara/lire/4-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-3/c2.mp3: ok 135461 octets dans R2
+--- Gemini sur mara/lire/4-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-3/c3.mp3: ok 116235 octets dans R2
+--- Gemini sur mara/lire/4-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-3/c4.mp3: ok 164718 octets dans R2
+--- Gemini sur mara/lire/4-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-4/c1.mp3: ok 232846 octets dans R2
+--- Gemini sur mara/lire/4-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-4/c2.mp3: ok 116235 octets dans R2
+--- Gemini sur mara/lire/4-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-4/c3.mp3: ok 112474 octets dans R2
+--- Gemini sur mara/lire/4-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/4-4/c4.mp3: ok 175167 octets dans R2
+--- Gemini sur mara/lire/5-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-1/c1.mp3: ok 283837 octets dans R2
+--- Gemini sur mara/lire/5-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-1/c2.mp3: ok 142985 octets dans R2
+--- Gemini sur mara/lire/5-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-1/c3.mp3: ok 135461 octets dans R2
+--- Gemini sur mara/lire/5-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-1/c4.mp3: ok 131700 octets dans R2
+--- Gemini sur mara/lire/5-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-2/c1.mp3: ok 443915 octets dans R2
+--- Gemini sur mara/lire/5-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-2/c2.mp3: ok 153434 octets dans R2
+--- Gemini sur mara/lire/5-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-2/c3.mp3: ok 132954 octets dans R2
+--- Gemini sur mara/lire/5-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-2/c4.mp3: ok 154687 octets dans R2
+--- Gemini sur mara/lire/5-2/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-2/c5.mp3: ok 183945 octets dans R2
+--- Gemini sur mara/lire/5-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-3/c1.mp3: ok 377460 octets dans R2
+--- Gemini sur mara/lire/5-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-3/c2.mp3: ok 129192 octets dans R2
+--- Gemini sur mara/lire/5-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-3/c3.mp3: ok 104950 octets dans R2
+--- Gemini sur mara/lire/5-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-3/c4.mp3: ok 149672 octets dans R2
+--- Gemini sur mara/lire/5-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-4/c1.mp3: ok 420927 octets dans R2
+--- Gemini sur mara/lire/5-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-4/c2.mp3: ok 127938 octets dans R2
+--- Gemini sur mara/lire/5-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-4/c3.mp3: ok 139223 octets dans R2
+--- Gemini sur mara/lire/5-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-4/c4.mp3: ok 162211 octets dans R2
+--- Gemini sur mara/lire/5-5/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-5/c1.mp3: ok 267118 octets dans R2
+--- Gemini sur mara/lire/5-5/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-5/c2.mp3: ok 103278 octets dans R2
+--- Gemini sur mara/lire/5-5/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-5/c3.mp3: ok 106204 octets dans R2
+--- Gemini sur mara/lire/5-5/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/5-5/c4.mp3: ok 111220 octets dans R2
+--- Gemini sur mara/lire/6-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-1/c1.mp3: ok 326051 octets dans R2
+--- Gemini sur mara/lire/6-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-1/c2.mp3: ok 147164 octets dans R2
+--- Gemini sur mara/lire/6-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-1/c3.mp3: ok 129192 octets dans R2
+--- Gemini sur mara/lire/6-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-1/c4.mp3: ok 119997 octets dans R2
+--- Gemini sur mara/lire/6-1/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-1/c5.mp3: ok 117489 octets dans R2
+--- Gemini sur mara/lire/6-1/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-1/c6.mp3: ok 114981 octets dans R2
+--- Gemini sur mara/lire/6-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-2/c1.mp3: ok 119997 octets dans R2
+--- Gemini sur mara/lire/6-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-2/c2.mp3: ok 125430 octets dans R2
+--- Gemini sur mara/lire/6-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-2/c3.mp3: ok 148418 octets dans R2
+--- Gemini sur mara/lire/6-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-2/c4.mp3: ok 82798 octets dans R2
+--- Gemini sur mara/lire/6-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-3/c1.mp3: ok 290524 octets dans R2
+--- Gemini sur mara/lire/6-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-3/c2.mp3: ok 58557 octets dans R2
+--- Gemini sur mara/lire/6-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-3/c3.mp3: ok 59811 octets dans R2
+--- Gemini sur mara/lire/6-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-3/c4.mp3: ok 75275 octets dans R2
+--- Gemini sur mara/lire/6-3/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-3/c5.mp3: ok 69006 octets dans R2
+--- Gemini sur mara/lire/6-3/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-3/c6.mp3: ok 93247 octets dans R2
+--- Gemini sur mara/lire/6-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c1.mp3: ok 255834 octets dans R2
+--- Gemini sur mara/lire/6-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c2.mp3: ok 57303 octets dans R2
+--- Gemini sur mara/lire/6-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c3.mp3: ok 53541 octets dans R2
+--- Gemini sur mara/lire/6-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c4.mp3: ok 57303 octets dans R2
+--- Gemini sur mara/lire/6-4/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c5.mp3: ok 69006 octets dans R2
+--- Gemini sur mara/lire/6-4/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c6.mp3: ok 58557 octets dans R2
+--- Gemini sur mara/lire/6-4/c7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-4/c7.mp3: ok 102025 octets dans R2
+--- Gemini sur mara/lire/6-5/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c1.mp3: ok 306825 octets dans R2
+--- Gemini sur mara/lire/6-5/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c2.mp3: ok 52287 octets dans R2
+--- Gemini sur mara/lire/6-5/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c3.mp3: ok 62318 octets dans R2
+--- Gemini sur mara/lire/6-5/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c4.mp3: ok 52287 octets dans R2
+--- Gemini sur mara/lire/6-5/c5.mp3 :
+1) **Mots oubliés, ajoutés ou mal prononcés :** Aucun.
+
+2) **Notes sur 10 :**
+- Justesse : 10/10
+- Clarté : 10/10
+- Émotion : 8/10
+- Naturel : 9/10
+
+3) VERDICT: OK
+---
+mara/lire/6-5/c5.mp3: ok 54795 octets dans R2
+--- Gemini sur mara/lire/6-5/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c6.mp3: ok 51034 octets dans R2
+--- Gemini sur mara/lire/6-5/c7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c7.mp3: ok 65244 octets dans R2
+--- Gemini sur mara/lire/6-5/c8.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-5/c8.mp3: ok 102025 octets dans R2
+--- Gemini sur mara/lire/6-6/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-6/c1.mp3: ok 382475 octets dans R2
+--- Gemini sur mara/lire/6-6/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-6/c2.mp3: ok 290524 octets dans R2
+--- Gemini sur mara/lire/6-6/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-6/c3.mp3: ok 244131 octets dans R2
+--- Gemini sur mara/lire/6-6/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-6/c4.mp3: ok 104950 octets dans R2
+--- Gemini sur mara/lire/6-6/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-6/c5.mp3: ok 172660 octets dans R2
+--- Gemini sur mara/lire/6-6/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/6-6/c6.mp3: ok 170152 octets dans R2
+--- Gemini sur mara/lire/7-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-1/c1.mp3: ok 265865 octets dans R2
+--- Gemini sur mara/lire/7-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-1/c2.mp3: ok 561780 octets dans R2
+--- Gemini sur mara/lire/7-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-1/c3.mp3: ok 451438 octets dans R2
+--- Gemini sur mara/lire/7-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-1/c4.mp3: ok 127938 octets dans R2
+--- Gemini sur mara/lire/7-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-2/c1.mp3: ok 231592 octets dans R2
+--- Gemini sur mara/lire/7-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-2/c2.mp3: ok 186870 octets dans R2
+--- Gemini sur mara/lire/7-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-2/c3.mp3: ok 234100 octets dans R2
+--- Gemini sur mara/lire/7-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-2/c4.mp3: ok 205678 octets dans R2
+--- Gemini sur mara/lire/7-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-3/c1.mp3: ok 344023 octets dans R2
+--- Gemini sur mara/lire/7-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-3/c2.mp3: ok 139223 octets dans R2
+--- Gemini sur mara/lire/7-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-3/c3.mp3: ok 200663 octets dans R2
+--- Gemini sur mara/lire/7-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-3/c4.mp3: ok 205678 octets dans R2
+--- Gemini sur mara/lire/7-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-4/c1.mp3: ok 282583 octets dans R2
+--- Gemini sur mara/lire/7-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-4/c2.mp3: ok 250818 octets dans R2
+--- Gemini sur mara/lire/7-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-4/c3.mp3: ok 295540 octets dans R2
+--- Gemini sur mara/lire/7-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-4/c4.mp3: ok 254580 octets dans R2
+--- Gemini sur mara/lire/7-4/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-4/c5.mp3: ok 354472 octets dans R2
+--- Gemini sur mara/lire/7-5/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-5/c1.mp3: ok 268790 octets dans R2
+--- Gemini sur mara/lire/7-5/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-5/c2.mp3: ok 229084 octets dans R2
+--- Gemini sur mara/lire/7-5/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-5/c3.mp3: ok 231592 octets dans R2
+--- Gemini sur mara/lire/7-5/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/7-5/c4.mp3: ok 168898 octets dans R2
+--- Gemini sur mara/lire/8-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-1/c1.mp3: ok 356980 octets dans R2
+--- Gemini sur mara/lire/8-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-1/c2.mp3: ok 574318 octets dans R2
+--- Gemini sur mara/lire/8-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-1/c3.mp3: ok 257087 octets dans R2
+--- Gemini sur mara/lire/8-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-1/c4.mp3: ok 162211 octets dans R2
+--- Gemini sur mara/lire/8-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-2/c1.mp3: ok 326051 octets dans R2
+--- Gemini sur mara/lire/8-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-2/c2.mp3: ok 369518 octets dans R2
+--- Gemini sur mara/lire/8-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-2/c3.mp3: ok 333992 octets dans R2
+--- Gemini sur mara/lire/8-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-2/c4.mp3: ok 102025 octets dans R2
+--- Gemini sur mara/lire/8-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-3/c1.mp3: ok 473590 octets dans R2
+--- Gemini sur mara/lire/8-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-3/c2.mp3: ok 185198 octets dans R2
+--- Gemini sur mara/lire/8-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-3/c3.mp3: ok 157195 octets dans R2
+--- Gemini sur mara/lire/8-3/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-3/c4.mp3: ok 145910 octets dans R2
+--- Gemini sur mara/lire/8-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-4/c1.mp3: ok 299301 octets dans R2
+--- Gemini sur mara/lire/8-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-4/c2.mp3: ok 372444 octets dans R2
+--- Gemini sur mara/lire/8-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/8-4/c3.mp3: ok 102025 octets dans R2
+--- Gemini sur mara/lire/9-1/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-1/c1.mp3: ok 336500 octets dans R2
+--- Gemini sur mara/lire/9-1/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-1/c2.mp3: ok 176421 octets dans R2
+--- Gemini sur mara/lire/9-1/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-1/c3.mp3: ok 510371 octets dans R2
+--- Gemini sur mara/lire/9-1/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-1/c4.mp3: ok 168898 octets dans R2
+--- Gemini sur mara/lire/9-1/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-1/c5.mp3: ok 470665 octets dans R2
+--- Gemini sur mara/lire/9-1/c6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-1/c6.mp3: ok 166390 octets dans R2
+--- Gemini sur mara/lire/9-2/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-2/c1.mp3: ok 159703 octets dans R2
+--- Gemini sur mara/lire/9-2/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-2/c2.mp3: ok 134207 octets dans R2
+--- Gemini sur mara/lire/9-2/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-2/c3.mp3: ok 195647 octets dans R2
+--- Gemini sur mara/lire/9-2/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-2/c4.mp3: ok 227830 octets dans R2
+--- Gemini sur mara/lire/9-2/c5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-2/c5.mp3: ok 127938 octets dans R2
+--- Gemini sur mara/lire/9-3/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-3/c1.mp3: ok 386237 octets dans R2
+--- Gemini sur mara/lire/9-3/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-3/c2.mp3: ok 240369 octets dans R2
+--- Gemini sur mara/lire/9-3/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-3/c3.mp3: ok 148418 octets dans R2
+--- Gemini sur mara/lire/9-4/c1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-4/c1.mp3: ok 280075 octets dans R2
+--- Gemini sur mara/lire/9-4/c2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-4/c2.mp3: ok 410478 octets dans R2
+--- Gemini sur mara/lire/9-4/c3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-4/c3.mp3: ok 328558 octets dans R2
+--- Gemini sur mara/lire/9-4/c4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/lire/9-4/c4.mp3: ok 98263 octets dans R2
+écoute mara/lire/0-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/0-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/0-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/0-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/0-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/0-3/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c7.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/1-8/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c7.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/3-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/3-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/3-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/3-6/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-6/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-6/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/3-6/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/4-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/4-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/4-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/4-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/4-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/4-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/4-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/4-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/5-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/5-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/5-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/5-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/5-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/5-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/5-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/5-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/5-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/6-1/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/6-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/6-4/c7.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c7.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c8.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/9-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c4.mp3 : 206 audio/mpeg
