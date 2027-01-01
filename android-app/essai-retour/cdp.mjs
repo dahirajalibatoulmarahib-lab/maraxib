@@ -31,6 +31,18 @@ await ev(`(()=>{const w=(...a)=>console.warn("ESPION",...a);addEventListener("po
 cap("1-sans-modale");
 await ev(`location.hash="#horaires"`);await dort(2500);await etat("horaires");
 await ev(`location.hash="#bilan"`);await dort(2500);await etat("bilan");cap("2-bilan");
+
+log("== BALAYAGE écran par écran");
+const PAIRES=[["#les-xassidas","#xassida-33"],["#les-xassidas","#xpdf-0"],["#al-quran","#sourate-36"],["#al-quran","#juz-1"],["#accueil","#wird-mahfouz"],["#wird-mahfouz","#wird-choix"],["#wird-choix","#wird-khafif"],["#medias","#ecoute-tgwird"],["#medias","#tarikh"],["#dahira","#calendrier"],["#accueil","#lire"],["#accueil","#lecons"],["#accueil","#genie"],["#horaires","#bilan"],["#accueil","#parametres"],["#accueil","#cherche"],["#accueil","#ziar"],["#accueil","#favoris"]];
+const tapHaut=async()=>{const r=JSON.parse(await ev(`(()=>{const b=document.getElementById("btnRetour");if(!b||b.hidden)return JSON.stringify({cache:true});const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2,el=document.elementFromPoint(x,y);return JSON.stringify({x,y,dpr:devicePixelRatio,ih:innerHeight,dessus:el&&(el.closest("#btnRetour")?"bouton":(el.id||el.className||el.tagName))})})()`));if(r.cache)return "bouton caché";const H=+sh("adb shell wm size | grep -o '[0-9]*$'");const top=H/r.dpr-r.ih;sh(`adb shell input tap ${Math.round(r.x*r.dpr)} ${Math.round((r.y+Math.max(0,top))*r.dpr)}`);return "dessus="+r.dessus;};
+for(const [a,b] of PAIRES){
+ await ev(`location.hash="${a}"`);await dort(2500);await ev(`location.hash="${b}"`);await dort(3500);
+ let e=await etat("  ecran "+b);const nomImg=b.replace(/\W/g,"");cap("b-"+nomImg);
+ let n=0;while(n<3){back();n++;await dort(2200);e=JSON.parse(await ev(`JSON.stringify({h:location.hash,modale:!!document.querySelector('[aria-modal="true"]')})`));if(e.h===a||e.h===""&&a==="#accueil")break;}
+ log(`  BACK ${b} -> ${a} :`,e.h===a||(e.h===""&&a==="#accueil")?`OK (${n} appui)`:`ECHEC (resté sur ${e.h}, modale=${e.modale})`);
+ await ev(`location.hash="${b}"`);await dort(3500);const t=await tapHaut();await dort(2500);
+ const h2=await ev("location.hash");log(`  HAUT ${b} -> ${a} :`,h2===a||(h2===""&&a==="#accueil")?"OK":`ECHEC (resté sur ${h2}, ${t})`);
+}
 log("== 1) retour du téléphone (touche BACK)");back();await dort(2500);e=await etat("apres-BACK");cap("3-apres-back");log(e.h==="#horaires"?"OK retour téléphone":"ECHEC retour téléphone");
 await ev(`location.hash="#bilan"`);await dort(2500);
 log("== 2) bouton en haut (vrai toucher)");
