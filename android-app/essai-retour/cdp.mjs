@@ -19,8 +19,15 @@ const etat=async t=>{const v=await ev(`JSON.stringify({h:location.hash,len:histo
 const cap=n=>sh(`adb exec-out screencap -p > ${R}/${n}.png`);
 const back=()=>sh("adb shell input keyevent 4");
 let e=await etat("depart");cap("0-depart");
-// fermer ce qui est ouvert au départ
-for(let i=0;i<3&&e.modale;i++){log("modale au départ, retour téléphone");back();await dort(1500);e=await etat("apres-retour-modale");}
+// fermer l'écran de connexion et les fenêtres ouvertes au départ (par le code, pas par le retour)
+for(let i=0;i<4;i++){await ev(`(()=>{if(document.querySelector(".cx-plein")&&typeof fermeConnexion==="function")fermeConnexion(true);const m=document.querySelector('[aria-modal="true"]:not(.livre-ov)');if(m){const f=m.querySelector("[data-fermer],.zv-x,.cx-tard");if(f)f.click();else m.remove();}})()`);await dort(1200);}
+e=await etat("nettoye");
+// espions : on note chaque événement de retour
+await ev(`(()=>{const w=(...a)=>console.warn("ESPION",...a);addEventListener("popstate",()=>w("popstate",location.hash,JSON.stringify(history.state)));addEventListener("hashchange",()=>w("hashchange",location.hash));
+ try{Capacitor.Plugins.App.addListener("backButton",d=>w("backButton",JSON.stringify(d)));}catch(x){w("pas de backButton",x.message)}
+ for(const t of ["touchstart","touchend"])addEventListener(t,ev=>{const p=(ev.changedTouches||[])[0];w(t,p&&Math.round(p.clientX),p&&Math.round(p.clientY),ev.target&&(ev.target.id||ev.target.className));},{capture:true,passive:true});
+ document.addEventListener("click",ev=>w("click",ev.target&&(ev.target.closest("button,a")||ev.target).outerHTML.slice(0,80)),true);
+ w("espions prêts",matchMedia("(pointer:coarse)").matches,typeof estNatif==="function"&&estNatif(),document.body.className);})()`);await dort(500);
 cap("1-sans-modale");
 await ev(`location.hash="#horaires"`);await dort(2500);await etat("horaires");
 await ev(`location.hash="#bilan"`);await dort(2500);await etat("bilan");cap("2-bilan");
@@ -34,5 +41,7 @@ log("== 3) clic JS sur le bouton");await ev(`location.hash="#bilan"`);await dort
 log("== 4) fenêtre ouverte puis BACK");await ev(`typeof ouvrirRapide==="function"&&ouvrirRapide()`);await dort(1500);await etat("fenetre-ouverte");cap("5-fenetre");back();await dort(2000);e=await etat("apres-BACK-fenetre");log(!e.modale&&e.h==="#horaires"?"OK fenêtre fermée":"ECHEC fenêtre");
 log("== 5) glisser depuis le bord gauche");await ev(`location.hash="#bilan"`);await dort(2500);const W=+sh("adb shell wm size | grep -o '[0-9]*x' | tr -d x");
 sh(`adb shell input swipe 3 ${Math.round(H*0.5)} ${Math.round(W*0.8)} ${Math.round(H*0.5)} 350`);await dort(2500);e=await etat("apres-glisser");cap("6-apres-glisser");log(e.h==="#horaires"?"OK glisser (ou retour système)":"ECHEC glisser");
+log("== 5b) glisser depuis le bord droit");await ev(`location.hash="#bilan"`);await dort(2500);
+sh(`adb shell input swipe ${W-3} ${Math.round(H*0.5)} ${Math.round(W*0.2)} ${Math.round(H*0.5)} 350`);await dort(2500);e=await etat("apres-glisser-droit");log(e.h==="#horaires"?"OK glisser droit":"ECHEC glisser droit");
 log("== 6) à l'accueil BACK");await ev(`location.hash="#accueil"`);await dort(2500);back();await dort(2500);log("app au premier plan:",sh("adb shell dumpsys activity activities | grep -m1 -i 'mResumedActivity\\|topResumedActivity'"));
 ws.close();
