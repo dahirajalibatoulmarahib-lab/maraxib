@@ -51,7 +51,7 @@ const typeDe = (k) => TYPES[k.split(".").pop()] || "audio/mpeg";
 export async function lireSon(req, env, chemin, autorise = false) {
   const k = decodeURIComponent(chemin.slice("/son/".length));
   const prive = k.startsWith("kurel/");
-  const base = { "access-control-allow-origin": "*", "accept-ranges": "bytes", "cache-control": prive ? "private, max-age=3600" : "public, max-age=604800" };
+  const base = { "access-control-allow-origin": "*", "accept-ranges": "bytes", "cache-control": prive ? "private, max-age=3600" : k.startsWith("mara/") ? "no-cache" : "public, max-age=604800" };
   if (prive && !autorise) return new Response("réservé aux membres", { status: 403, headers: base });
   const mara = k.startsWith("mara/"); // voix off de Mara : envoyées directement dans R2 par le workflow voix-r2, sans autre source
   const src = SOURCE.get(k);
