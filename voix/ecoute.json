@@ -1,5 +1,5 @@
 {
- "lot": "texte-appel-priere-5",
+ "lot": "ecoute-appel-priere-5",
  "model": [
   "gemini-3.5-flash",
   "gemini-3.1-pro-preview",
@@ -7,8 +7,20 @@
  ],
  "items": [
   {
-   "id": "textes",
-   "consigne": "Tu es à la fois un oustaz mouride (Sénégal) et un correcteur de français exigeant. Voici deux textes de voix off très courts, joués juste APRÈS l'appel à la prière (l'adhan vient de passer) dans une application mouride. Le but : un rappel court, juste et frappant qui pousse la personne à tout laisser pour aller prier. TEXTE A (toutes les prières) : « Arrête-toi un instant. C'est l'heure de la prière. Ce que tu fais peut attendre : ton Seigneur t'appelle maintenant. Pose tout, et va prier. C'est là qu'est la vraie réussite. » TEXTE B (prière de l'aube, Fajar) : « Réveille-toi. C'est l'heure du Fajar. La prière vaut mieux que le sommeil. Ton lit peut attendre : ton Seigneur t'appelle maintenant. Lève-toi, et va prier. C'est là qu'est la vraie réussite. » Pour chaque texte : 1) Y a-t-il une erreur religieuse ou une affirmation fausse ou exagérée (selon le fiqh malikite et l'enseignement mouride) ? 2) Fautes ou maladresses de français. 3) Force et émotion sur 10. 4) Propose une version corrigée et meilleure, toujours très courte (moins de 35 mots), sans citer l'adhan en arabe. Réponds en français, court."
+   "id": "rappel5",
+   "consigne": "Tu es un oustaz mouride (Sénégal) et un directeur artistique exigeant de voix off. Ces 2 sons sont un rappel court joué juste après l'appel à la prière. Il doit être juste, frappant, plein d'émotion vraie et chaleureux. Les mots entre crochets sont des consignes de ton, ils ne doivent PAS être prononcés. Pour CHAQUE son : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <passage, ce qui ne va pas> », puis « NOTES <identifiant> : justesse x/10, émotion x/10, chaleur x/10, force du message x/10 ». Signale aussi toute erreur religieuse ou de français dans le texte.",
+   "sons": [
+    {
+     "id": "rappel5",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/rappel5.mp3?v=1",
+     "texte": "[heartfelt] Pose ce que tu fais. L'appel vient de retentir : ton Seigneur t'appelle. [pleading] Ce que tu laisses peut attendre... Lui passe avant tout. [solemn] Lève-toi, et va prier. C'est là qu'est la vraie réussite."
+    },
+    {
+     "id": "rappel5-aube",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/rappel5-aube.mp3?v=1",
+     "texte": "[heartfelt] Réveille-toi. L'appel de l'aube vient de retentir : la prière vaut mieux que le sommeil. [pleading] Ton lit peut attendre... ton Seigneur passe avant tout. [solemn] Lève-toi, et va prier. C'est là qu'est la vraie réussite."
+    }
+   ]
   }
  ]
 }
