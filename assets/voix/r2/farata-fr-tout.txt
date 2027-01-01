@@ -1,0 +1,81 @@
+--- Gemini sur mara/farata/purification-1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-1.mp3: ok 612771 octets dans R2
+--- Gemini sur mara/farata/purification-2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-2.mp3: ok 693437 octets dans R2
+--- Gemini sur mara/farata/purification-3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-3.mp3: ok 1063331 octets dans R2
+--- Gemini sur mara/farata/purification-4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-4.mp3: ok 1528101 octets dans R2
+--- Gemini sur mara/farata/purification-5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-5.mp3: ok 1356738 octets dans R2
+--- Gemini sur mara/farata/purification-6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-6.mp3: ok 1539804 octets dans R2
+--- Gemini sur mara/farata/purification-7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-7.mp3: ok 1730394 octets dans R2
+--- Gemini sur mara/farata/purification-8.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-8.mp3: ok 706394 octets dans R2
+--- Gemini sur mara/farata/purification-9.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-9.mp3: ok 1013594 octets dans R2
+--- Gemini sur mara/farata/purification-10.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-10.mp3: ok 1580764 octets dans R2
+--- Gemini sur mara/farata/purification-11.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-11.mp3: ok 1479618 octets dans R2
+--- Gemini sur mara/farata/purification-12.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-12.mp3: ok 1576585 octets dans R2
+--- Gemini sur mara/farata/purification-13.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/purification-13.mp3: ok 1645966 octets dans R2
+--- Gemini sur mara/farata/priere-1.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-1.mp3: ok 594798 octets dans R2
+--- Gemini sur mara/farata/priere-2.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-2.mp3: ok 1722870 octets dans R2
+--- Gemini sur mara/farata/priere-3.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-3.mp3: ok 1768846 octets dans R2
+--- Gemini sur mara/farata/priere-4.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-4.mp3: ok 1137727 octets dans R2
+--- Gemini sur mara/farata/priere-5.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-5.mp3: ok 1597065 octets dans R2
+--- Gemini sur mara/farata/priere-6.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-6.mp3: ok 2975912 octets dans R2
+--- Gemini sur mara/farata/priere-7.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-7.mp3: ok 1611275 octets dans R2
+--- Gemini sur mara/farata/priere-8.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-8.mp3: ok 1213378 octets dans R2
+--- Gemini sur mara/farata/priere-9.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-9.mp3: ok 965110 octets dans R2
+--- Gemini sur mara/farata/priere-10.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-10.mp3: ok 1242635 octets dans R2
+--- Gemini sur mara/farata/priere-11.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-11.mp3: ok 1471677 octets dans R2
+--- Gemini sur mara/farata/priere-12.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-12.mp3: ok 1549835 octets dans R2
+--- Gemini sur mara/farata/priere-13.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-13.mp3: ok 729381 octets dans R2
+--- Gemini sur mara/farata/priere-14.mp3 : erreur 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-
+mara/farata/priere-14.mp3: ok 1294044 octets dans R2
+écoute mara/farata/purification-1.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-2.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-3.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-4.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-5.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-6.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-7.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-8.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-9.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-10.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-11.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-12.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-13.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-1.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-2.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-3.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-4.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-5.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-6.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-7.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-8.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-9.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-10.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-11.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-12.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-13.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-14.mp3 : 206 audio/mpeg
