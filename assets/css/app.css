@@ -3329,3 +3329,6 @@ a.wm-une-t{text-decoration:none;color:inherit}.wm-une-b a{transition:transform .
 .wm-une-b a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .wm-une-b a .wm-nar{color:#142926;font-size:1rem}.acc-fin .wm-une-b a .wm-nar{color:#F3EAD6;font-size:.98rem;font-weight:400;margin-bottom:1px}
 .wm-or .wm-nar{font-size:1.55rem;line-height:1.4;margin-bottom:2px}
+/* 01/01 : nom arabe sur la même ligne que le nom latin (page de choix), rien sur les petits boutons de l'accueil */
+.wm-l1{display:flex;align-items:center;justify-content:center;gap:.5em;font-style:normal}
+.wm-or .wm-l1 .wm-nar{display:inline;font:400 1.35rem/1.2 "AAL Maghribi","Scheherazade New",var(--f-ar);color:#D6C296;margin:0;padding-bottom:.12em}

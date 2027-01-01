@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=01jan-wmb2" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=01jan-wmb6" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -4717,7 +4717,7 @@ const WM_NOM_AR={khafif:"صِيغَةُ الْخَفِيف",kamil:"صِيغَة�
 const wmAr=k=>`<i class="wm-nar" lang="ar" dir="rtl">${WM_NOM_AR[k]}</i>`;
 const blocWirdAccueil=()=>`<div class="wm-une">
  <a class="wm-une-t" href="#wird-mahfouz"><span class="eyebrow">Le wird de Serigne Touba</span>${WM_AR}<b>Wird Ma'houz</b></a>
- <span class="wm-une-b"><a href="#wird-khafif">${wmAr("khafif")}Al Khafif</a><a href="#wird-kamil">${wmAr("kamil")}Al Kamil</a><a href="#wird-khatim">${wmAr("khatim")}Al Khaatim</a></span></div>`;
+ <span class="wm-une-b"><a href="#wird-khafif">Al Khafif</a><a href="#wird-kamil">Al Kamil</a><a href="#wird-khatim">Al Khaatim</a></span></div>`;
 
 
 /* Articles : toutes les histoires (Dahira, mouridisme, Serigne Touba, Mame Cheikh Ibrahima Fall, khalifes) en cartes photo + titre + « Lire la suite » */
@@ -4773,7 +4773,7 @@ PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</s
 PAGES["wird-choix"]=()=>`<section class="wm-menu"><div class="wrap">
  <div class="wm-tete"><a class="wm-ib" href="#wird-mahfouz" aria-label="Retour">${ico("retour",22)}</a><b>Al Wirdoul Ma'houz</b></div>
  <div class="wm-titre">${WM_AR}</div>
- <div class="wm-btns"><a class="wm-or" href="#wird-khafif"><span>${wmAr("khafif")}Al Khafif<small>Le wird léger · ${WMP.khafif.length} formules</small></span></a><a class="wm-or" href="#wird-kamil"><span>${wmAr("kamil")}Al Kamil<small>Le wird complet · ${WMF.kamil.length} formules</small></span></a><a class="wm-or" href="#wird-khatim"><span>${wmAr("khatim")}Al Khaatim<small>${WMP.khatim.length} formules</small></span></a></div>
+ <div class="wm-btns"><a class="wm-or" href="#wird-khafif"><span><em class="wm-l1">Al Khafif${wmAr("khafif")}</em><small>Le wird léger · ${WMP.khafif.length} formules</small></span></a><a class="wm-or" href="#wird-kamil"><span><em class="wm-l1">Al Kamil${wmAr("kamil")}</em><small>Le wird complet · ${WMF.kamil.length} formules</small></span></a><a class="wm-or" href="#wird-khatim"><span><em class="wm-l1">Al Khaatim${wmAr("khatim")}</em><small>${WMP.khatim.length} formules</small></span></a></div>
  <div class="wm-tout"><span>Tout lire à la suite</span>${Object.keys(WMF).map(k=>`<a href="#wird-texte-${k}">${NOM_WM[k]}</a>`).join("")}</div>
  <p class="note centre" style="margin:0 0 12px"><a class="lien-or" href="#signes-warsh">Les signes de lecture du Warsh : comment les dire</a></p>
  <div class="kh-hor"><b>Horaires d'Al Khaatim</b><table><thead><tr><th></th><th>Moment</th><th>Rattrapage</th></tr></thead><tbody>${KHATIM.h.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
