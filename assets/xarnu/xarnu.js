@@ -10,6 +10,7 @@
   const FIN = Date.UTC(2027, 6, 19, 0, 0, 0);          /* 19 juillet 2027, minuit à Dakar (UTC+0) */
   const DEBUT = Date.UTC(2027, 0, 1, 0, 0, 0);
   const LANCE = Date.UTC(2027, 0, 2, 16, 0, 0);
+  const PAGE_H = "#essai-xarnu"; /* devient #xarnu à la mise en ligne */
   const PHOTO = "assets/xarnu/photos/st-4.webp", ST = "assets/histoire/st_portrait.webp", PX = (n) => "assets/xarnu/photos/st-" + n + ".webp";
   const jRest = () => Math.ceil((FIN - Date.now()) / 864e5);
   const css = `
@@ -121,6 +122,14 @@
 .xr-b{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,172,115,.5);background:rgba(20,41,38,.9);color:var(--or);display:grid;place-items:center;cursor:pointer}.xr-b:disabled{opacity:.3}
 .xr-cpt{font-size:.8rem;color:var(--doux);font-variant-numeric:tabular-nums;letter-spacing:.1em}
 @media (min-width:900px){.xr-p{display:grid;grid-template-columns:1fr 1fr;align-items:center}.xr-img{height:100vh}.xr-t{margin:0;padding:40px}}
+.xn-her-i{margin:-6px 0 14px;font-size:.95rem;color:var(--doux)}
+.xn-her{display:grid;gap:10px}
+.xn-hc{padding:18px;border-radius:20px;border:1px solid var(--trait);background:var(--carte)}
+.xn-hc-a{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
+.xn-hc-n{display:block;margin-top:6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;font-size:2.9rem;line-height:1;background:linear-gradient(180deg,#EFE2BF,#B99A55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xn-hc p{margin:8px 0 0;font-size:.95rem;line-height:1.5;color:var(--pale)}
+.xn-hc small{display:block;margin-top:10px;font-size:.7rem;color:#7f9993}
+.xn-hc-l{display:inline-flex;align-items:center;gap:4px;margin-top:12px;color:var(--or);font-size:.85rem;font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.xn-hero img,.xn-fl{animation:none}.xn-rv{opacity:1;transform:none;transition:none}}`;
   if (!document.getElementById("fnt-xarnu")) { const l = document.createElement("link"); l.id = "fnt-xarnu"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"; document.head.appendChild(l); }
   if (!document.getElementById("css-xarnu")) { const s = document.createElement("style"); s.id = "css-xarnu"; s.textContent = css; document.head.appendChild(s); }
@@ -129,6 +138,15 @@
   const chv = () => (typeof chev === "function" ? chev() : "→");
   const e_ = (s) => (typeof esc === "function" ? esc(s) : String(s));
 
+
+  /* L'héritage : chaque chiffre avec sa source (vérifiés le 01/01/2027) */
+  const HER = [
+    ["1888 · 2023", "1 359 757", "habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal, devant Dakar. En 1888, c'était une forêt du Baol.", "ANSD, recensement 2023, résultats provisoires"],
+    ["1949 · 2025", "6 583 278", "personnes au Grand Magal de Touba en 2025. Le premier Magal réuni à Touba par Serigne Fallou date de 1949.", "Comité d'organisation du Grand Magal"],
+    ["1963 · 2019", "30 000", "fidèles à Massalikul Jinaan, à Dakar, inaugurée le 27 septembre 2019 : la plus grande mosquée d'Afrique de l'Ouest, selon ses bâtisseurs.", "VOA, septembre 2019"],
+    ["2027", "28", "pays et plus, sur les cinq continents, célèbrent le centenaire.", "Le Soleil, décembre 2026"],
+  ];
+  window.xnVaH = function () { const va = () => { const e = document.getElementById("xnHer"); if (e) { e.classList.add("vu"); e.scrollIntoView({ behavior: "smooth", block: "start" }); } }; if (document.getElementById("xnHer")) setTimeout(va, 80); else { location.hash = PAGE_H; setTimeout(va, 700); } };
   const KH = [["Serigne Mouhamadou Moustapha Mbacké", "1927 – 1945"], ["Serigne Fallou Mbacké", "1945 – 1968"], ["Serigne Abdoul Ahad Mbacké", "1968 – 1989"], ["Serigne Abdou Khadre Mbacké", "1989 – 1990"], ["Serigne Saliou Mbacké", "1990 – 2007"], ["Serigne Mouhamadou Lamine Bara Mbacké", "2007 – 2010"], ["Serigne Sidy Moukhtar Mbacké", "2010 – 2018"], ["Serigne Mountakha Mbacké", "depuis 2018"]];
   const XS = [["jalibatul-maraghibi", "Jalibatul Maraghibi", "Turu Dahira bi", 1], ["matlabul-fawzayni", "Matlabul Fawzayni", ""], ["matlabushiffa", "Matlabushiffa", ""], ["jazbu", "Jazbu", ""], ["mafatihul-jinan", "Mafatihul Jinan", ""]];
   const xAr = (id) => { try { const x = KHASSAIDES.find((k) => k.id === id); return x ? x.a : ""; } catch (e) { return ""; } };
@@ -150,7 +168,8 @@
     { i: ST, o: "50% 18%", a: "1927", j: "19 juillet", t: "Son rappel à Dieu", p: ["En novembre 1925, il demande l'autorisation de bâtir la grande mosquée de Touba.", "Le 19 juillet 1927, il est rappelé à Dieu à Diourbel, puis inhumé à Touba, à côté de l'emplacement de la mosquée."] },
     { i: PX(5), o: "50% 50%", a: "1963", j: "7 juin", t: "La grande mosquée", p: ["Son fils aîné, Serigne Mouhamadou Moustapha Mbacké, en pose la première pierre le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.", "En 1949, Serigne Fallou demande à tous les mourides de se réunir à Touba pour le 18 Safar : c'est la naissance du Grand Magal."] },
     { i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", a: "8", j: "khalifa", t: "Ses khalifes", p: ["Depuis 1927, huit khalifes généraux ont guidé les mourides : d'abord ses fils, puis ses petits-fils.", "Depuis le 10 janvier 2018 : Serigne Mountakha Mbacké."], l: ["#mouridisme-khalifes", "Les 8 khalifes", ""] },
-    { i: "assets/histoire/touba_mosquee2.webp", o: "50% 50%", a: "2027", j: "Xarnu bi", t: "Cent ans après", p: ["Toute l'année 2027, les mourides célèbrent le centenaire de son rappel à Dieu, au Sénégal et dans plus de 28 pays.", "§J"], l: ["#xarnu", "Xarnu bi", ""], c: 2 },
+    { i: "assets/histoire/touba_mosquee2.webp", o: "50% 50%", a: "Ndono", j: "ce qui est resté", t: "L'héritage", p: ["Touba, forêt du Baol en 1888, est aujourd'hui au cœur du département le plus peuplé du Sénégal : 1 359 757 habitants, devant Dakar (ANSD, 2023).", "En 2025, 6 583 278 personnes ont pris part au Grand Magal (comité d'organisation). Sa voie est célébrée en 2027 dans plus de 28 pays."], l: ["#xarnu-heritage", "L'héritage en chiffres", "xnVaH()"] },
+    { i: "assets/histoire/lamp_fall.webp", o: "50% 30%", a: "2027", j: "Xarnu bi", t: "Cent ans après", p: ["Toute l'année 2027, les mourides célèbrent le centenaire de son rappel à Dieu, au Sénégal et dans plus de 28 pays.", "§J"], l: ["#xarnu", "Xarnu bi", ""], c: 2 },
   ];
   const chTxt = (x) => x === "§J" ? (jRest() > 0 ? `Encore ${jRest()} jours avant le 19 juillet 2027, cent ans jour pour jour.` : "Cent ans jour pour jour.") : x;
 
@@ -165,7 +184,7 @@
     m.innerHTML = `<div class="xr-top"><div class="xr-seg">${CH.map(() => "<i><b></b></i>").join("")}</div><div class="xr-bar"><span class="xr-ey">Xarnu bi · 1927 – 2027</span><button type="button" class="xr-x" aria-label="Fermer" onclick="history.back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
      <div class="xr-pistes" id="xrP">${CH.map((c, n) => `<section class="xr-p${c.c ? " cv" + c.c : ""}" aria-label="${e_(c.t)}"><div class="xr-img"><img src="${c.i}" alt="" ${n === k ? "" : 'loading="lazy"'} style="object-position:${c.o}"></div>
        <div class="xr-t">${c.c === 1 ? `<span class="xr-big">100</span><span class="xr-at">at</span>` : `<span class="xr-a">${c.a}</span>`}${c.j ? `<span class="xr-j">${e_(c.j)}</span>` : ""}<h2>${e_(c.t)}</h2>${c.p.map((x) => `<p>${e_(chTxt(x))}</p>`).join("")}
-       ${c.l ? `<a class="xr-l" href="${c.l[0]}" onclick="${c.l[2] ? c.l[2] + ";" : ""}fermeR(true)">${e_(c.l[1])} ${chv()}</a>` : ""}${n === 0 ? `<button type="button" class="xr-l" onclick="xrVa(1)">Tàmbali ${chv()}</button>` : ""}</div></section>`).join("")}</div>
+       ${c.l ? `<a class="xr-l" href="${c.l[0] === "#xarnu-heritage" ? "javascript:void 0" : c.l[0]}" onclick="${c.l[2] ? c.l[2] + ";" : ""}fermeR(true)">${e_(c.l[1])} ${chv()}</a>` : ""}${n === 0 ? `<button type="button" class="xr-l" onclick="xrVa(1)">Tàmbali ${chv()}</button>` : ""}</div></section>`).join("")}</div>
      <div class="xr-nav"><button type="button" class="xr-b" aria-label="Précédent" onclick="xrVa(-1)">${ic("gauche", 20)}</button><span class="xr-cpt" id="xrC"></span><button type="button" class="xr-b" aria-label="Suivant" onclick="xrVa(1)">${ic("droite", 20)}</button></div>`;
     document.body.appendChild(m); document.body.classList.add("verrou");
     try { history.pushState({ xr: 1 }, ""); } catch (e) {}
@@ -278,6 +297,13 @@
    <div class="rebours" id="xnReb"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>
    <div class="xn-prog"><div class="xn-prog-b"><span style="width:${pc}%"></span></div><small><span>1er janvier</span><span>${pc} %</span><span>19 juillet</span></small></div>
   </div></section>
+
+  <section class="xn-sec xn-rv" id="xnHer"><h2 class="xn-h">Ndono · l'héritage</h2>
+   <p class="xn-her-i">Cent ans après, ce qui est resté.</p>
+   <div class="xn-her">${HER.map(([a, n, t, src]) => `<article class="xn-hc"><span class="xn-hc-a">${a}</span><span class="xn-hc-n">${n}</span><p>${t}</p><small>${src}</small></article>`).join("")}
+    <article class="xn-hc"><span class="xn-hc-a">Ses écrits</span><span class="xn-hc-n">${(typeof KHASSAIDES !== "undefined" && KHASSAIDES.length) || ""}</span><p>xassidas à lire et à écouter dans MaraXib, transcrits pour être chantés.</p><a class="xn-hc-l" href="#les-xassidas" onclick="ongletX='drous'">Def sa drouss ${chv()}</a></article>
+   </div>
+  </section>
 
   <section class="xn-sec xn-rv"><div class="xn-carte xn-bayt" id="xnBayt"><p class="muted">…</p></div></section>
 
