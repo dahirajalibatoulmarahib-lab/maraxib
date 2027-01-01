@@ -1,5 +1,5 @@
 /* La prière de A à Z : chaque geste, et ce qu'on dit à chaque geste (demande d'Ousmane, 01/01/2027).
-   Page d'essai cachée : #essai-julli-az (rien n'est changé pour les membres tant qu'il n'a pas dit oui).
+   Page #julli-az, en ligne pour tous sur son oui (01/01/2027 14:36). L'ancienne adresse #essai-julli-az y mène aussi.
    Règles (farata, sunna, méritoire) : Jawharu Nafis et Tazawwud as-Sighâr de Serigne Touba, tels qu'ils sont dans l'appli (assets/jang, guide.json).
    Paroles : hadiths déjà dans l'appli (assets/hadiths h2, h7, h17) ; tashahhud et prière sur le Prophète : Muwatta de l'imam Mâlik
    (tashahhud enseigné par 'Umar, livre 3 ; prière sur le Prophète rapportée par Abû Mas'ûd al-Ansârî, livre 9), vérifiés mot par mot.
@@ -211,15 +211,14 @@
   function charge() {
     if (window.__azCoran || window.__azCh) return; window.__azCh = 1;
     Promise.all(["ar", "fr"].map(k => fetch("assets/coran/" + k + ".json").then(r => r.json()))).then(([ar, fr]) => {
-      window.__azCoran = { ar, fr }; if (location.hash === "#essai-julli-az" && typeof route === "function") route(); }).catch(() => {});
+      window.__azCoran = { ar, fr }; if (/^#(essai-)?julli-az$/.test(location.hash) && typeof route === "function") route(); }).catch(() => {});
   }
   window.azLg = k => { if (typeof ftLg === "function") ftLg(k); else { localStorage.setItem("ftLg", k); if (typeof route === "function") route(); } };
-  PAGES["essai-julli-az"] = () => {
+  PAGES["julli-az"] = () => {
     charge(); setTimeout(observe, 0);
     const W = wo(); let n = 0;
     const sec = (fr, w) => `<div class="az-sec">${W ? w : fr}</div>`;
     return `<style>${css}</style><div class="az"><a href="#lecons-priere" class="lien-or">← ${W ? "Julli" : "La prière"}</a>
-    <div class="az-ess">Essai · pas encore visible par les membres</div>
     <h1 class="az-h">${W ? "Naka lañuy julliye" : "La prière de A à Z"}</h1><p class="az-sh">${W ? "Jëf bu nekk ak li ñuy wax, ci lu Sëriñ Tuubaa bind ci Jawharu Nafis ak Tasawudus Sixaar." : "Chaque geste et chaque parole, d'après le Jawharu Nafis et le Tazawwud de Serigne Touba."}</p>
     <div class="az-lg" role="group" aria-label="Langue"><button type="button" class="${W ? "" : "on"}" onclick="azLg('fr')">Français</button><button type="button" class="${W ? "on" : ""}" onclick="azLg('wo')">Wolof</button></div>
     <div class="az-leg"><span>${tg("o")} ${W ? "war" : "la prière n'est pas valable sans"}</span><span>${tg("s")} ${W ? "Yonent bi def na ko" : "pratique du Prophète"}</span><span>${tg("m")} ${W ? "am na pey" : "apporte une récompense en plus"}</span></div>
@@ -232,5 +231,6 @@
     <a class="az-lien" href="#lecons-priere-5">${W ? "Jàng faratay julli yi" : "Lire la leçon des obligations"} →</a>
     <a class="az-lien" href="#lecons-priere-14" style="margin-top:0">${W ? "Sujóotu fàtte" : "Les deux prosternations de l'oubli"} →</a></div>` + (typeof pied === "function" ? pied() : "");
   };
-  if (location.hash === "#essai-julli-az" && typeof route === "function") route();
+  PAGES["essai-julli-az"] = PAGES["julli-az"];
+  if (/^#(essai-)?julli-az$/.test(location.hash) && typeof route === "function") route();
 })();
