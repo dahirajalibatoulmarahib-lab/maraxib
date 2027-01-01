@@ -43,6 +43,11 @@ jobs:
           openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out ~/.modele/runner.key
           openssl pkey -in ~/.modele/runner.key -pubout -out voix/modele/runner.pub
 
+      - name: Clé publique
+        run: |
+          mkdir -p voix/modele
+          [ -f ~/.modele/runner.key ] && openssl pkey -in ~/.modele/runner.key -pubout -out voix/modele/runner.pub
+
       - name: Écouter
         run: |
           set -u
@@ -101,6 +106,6 @@ jobs:
         run: |
           git config user.name "MaraXib Digital"
           git config user.email "noreply@anthropic.com"
-          git add voix/modele/runner.pub voix/modele/rapport.bin voix/modele/rapport.cle 2>/dev/null || true
+          for f in runner.pub rapport.bin rapport.cle; do [ -f voix/modele/$f ] && git add voix/modele/$f; done; true
           git commit -m "Modèle : clé publique / rapport chiffré" || exit 0
           for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
