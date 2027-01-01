@@ -1,117 +1,183 @@
 {
- "lot": "jim-autres",
+ "lot": "test-lettres",
  "gemini": false,
  "items": [
   {
-   "cle": "mara/lire/1-2/c4.mp3",
+   "cle": "mara/test-lettres/00.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. Djîm · حاء : souffle de gorge · خاء raclé.",
+   "langue": "arabe",
+   "text": "ألف",
    "segments": [
     {
-     "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. Djîm ·",
-     "lang": "fr"
-    },
-    {
-     "text": "حاء",
+     "text": "ألف",
      "lang": "ar"
-    },
-    {
-     "text": "souffle de gorge ·",
-     "lang": "fr"
-    },
-    {
-     "text": "خاء",
-     "lang": "ar"
-    },
-    {
-     "text": "raclé.",
-     "lang": "fr"
     }
    ]
   },
   {
-   "cle": "mara/lire/3-2/c2.mp3",
+   "cle": "mara/test-lettres/01.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Même crochet, points différents: Djîm dessous, حاء aucun, خاء dessus.",
+   "langue": "arabe",
+   "text": "باء",
    "segments": [
     {
-     "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Même crochet, points différents: Djîm dessous,",
-     "lang": "fr"
-    },
-    {
-     "text": "حاء",
+     "text": "باء",
      "lang": "ar"
-    },
-    {
-     "text": "aucun,",
-     "lang": "fr"
-    },
-    {
-     "text": "خاء",
-     "lang": "ar"
-    },
-    {
-     "text": "dessus.",
-     "lang": "fr"
     }
    ]
   },
   {
-   "cle": "mara/lire/7-3/c2.mp3",
+   "cle": "mara/test-lettres/02.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "Le milieu de la langue. Le milieu de la langue touche le palais dur: Djîm, شين et ياء.",
+   "langue": "arabe",
+   "text": "تاء",
    "segments": [
     {
-     "text": "Le milieu de la langue. Le milieu de la langue touche le palais dur: Djîm,",
-     "lang": "fr"
-    },
+     "text": "تاء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/03.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "ثاء",
+   "segments": [
+    {
+     "text": "ثاء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/04.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "حاء",
+   "segments": [
+    {
+     "text": "حاء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/05.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "خاء",
+   "segments": [
+    {
+     "text": "خاء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/06.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "دال",
+   "segments": [
+    {
+     "text": "دال",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/07.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "ذال",
+   "segments": [
+    {
+     "text": "ذال",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/08.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "راء",
+   "segments": [
+    {
+     "text": "راء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/09.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "زاي",
+   "segments": [
+    {
+     "text": "زاي",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/10.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "سين",
+   "segments": [
+    {
+     "text": "سين",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/11.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "شين",
+   "segments": [
     {
      "text": "شين",
      "lang": "ar"
-    },
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/12.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "صاد",
+   "segments": [
     {
-     "text": "et",
-     "lang": "fr"
-    },
-    {
-     "text": "ياء",
+     "text": "صاد",
      "lang": "ar"
     }
    ]
   },
   {
-   "cle": "mara/lire/7-3/c4.mp3",
+   "cle": "mara/test-lettres/13.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "Bravo! Tu sais maintenant situer ces lettres. Fond: قاف كاف · Milieu: Djîm شين ياء · Côté: ضاد.",
+   "langue": "arabe",
+   "text": "ضاد",
    "segments": [
-    {
-     "text": "Bravo! Tu sais maintenant situer ces lettres. Fond:",
-     "lang": "fr"
-    },
-    {
-     "text": "قاف كاف",
-     "lang": "ar"
-    },
-    {
-     "text": "Milieu: Djîm",
-     "lang": "fr"
-    },
-    {
-     "text": "شين ياء",
-     "lang": "ar"
-    },
-    {
-     "text": "Côté:",
-     "lang": "fr"
-    },
     {
      "text": "ضاد",
      "lang": "ar"
@@ -119,111 +185,183 @@
    ]
   },
   {
-   "cle": "mara/lire/9-1/c5.mp3",
+   "cle": "mara/test-lettres/14.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "Dissimulation: 15 lettres. Devant les 15 autres lettres ( تاء ثاء Djîm دال ذال زاي سين شين صاد ضاد طاء ظاء فاء قاف كاف ), le نون est à moitié dit, avec غنة. 15 lettres: نون dissimulé.",
+   "langue": "arabe",
+   "text": "طاء",
    "segments": [
     {
-     "text": "Dissimulation: 15 lettres. Devant les 15 autres lettres (",
-     "lang": "fr"
-    },
-    {
-     "text": "تاء ثاء",
+     "text": "طاء",
      "lang": "ar"
-    },
-    {
-     "text": "Djîm",
-     "lang": "fr"
-    },
-    {
-     "text": "دال ذال زاي سين شين صاد ضاد طاء ظاء فاء قاف كاف",
-     "lang": "ar"
-    },
-    {
-     "text": "), le",
-     "lang": "fr"
-    },
-    {
-     "text": "نون",
-     "lang": "ar"
-    },
-    {
-     "text": "est à moitié dit, avec",
-     "lang": "fr"
-    },
-    {
-     "text": "غنة",
-     "lang": "ar"
-    },
-    {
-     "text": "15 lettres:",
-     "lang": "fr"
-    },
-    {
-     "text": "نون",
-     "lang": "ar"
-    },
-    {
-     "text": "dissimulé.",
-     "lang": "fr"
     }
    ]
   },
   {
-   "cle": "mara/lire/9-3/c1.mp3",
+   "cle": "mara/test-lettres/15.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "Un petit écho. La قلقلة est un petit rebond du son sur une lettre ساكن, comme un léger écho. Elle concerne cinq lettres: قاف طاء باء Djîm دال. 5 lettres: قاف طاء باء Djîm دال.",
+   "langue": "arabe",
+   "text": "ظاء",
    "segments": [
     {
-     "text": "Un petit écho. La",
-     "lang": "fr"
-    },
-    {
-     "text": "قلقلة",
+     "text": "ظاء",
      "lang": "ar"
-    },
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/16.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "عين",
+   "segments": [
     {
-     "text": "est un petit rebond du son sur une lettre",
-     "lang": "fr"
-    },
-    {
-     "text": "ساكن",
+     "text": "عين",
      "lang": "ar"
-    },
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/17.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "غين",
+   "segments": [
     {
-     "text": "comme un léger écho. Elle concerne cinq lettres:",
-     "lang": "fr"
-    },
-    {
-     "text": "قاف طاء باء",
+     "text": "غين",
      "lang": "ar"
-    },
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/18.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "فاء",
+   "segments": [
     {
-     "text": "Djîm",
-     "lang": "fr"
-    },
-    {
-     "text": "دال",
+     "text": "فاء",
      "lang": "ar"
-    },
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/19.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "قاف",
+   "segments": [
     {
-     "text": "5 lettres:",
-     "lang": "fr"
-    },
-    {
-     "text": "قاف طاء باء",
+     "text": "قاف",
      "lang": "ar"
-    },
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/20.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "كاف",
+   "segments": [
     {
-     "text": "Djîm",
-     "lang": "fr"
-    },
+     "text": "كاف",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/21.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "لام",
+   "segments": [
     {
-     "text": "دال",
+     "text": "لام",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/22.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "ميم",
+   "segments": [
+    {
+     "text": "ميم",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/23.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "نون",
+   "segments": [
+    {
+     "text": "نون",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/24.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "هاء",
+   "segments": [
+    {
+     "text": "هاء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/25.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "واو",
+   "segments": [
+    {
+     "text": "واو",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/26.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "ياء",
+   "segments": [
+    {
+     "text": "ياء",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "cle": "mara/test-lettres/27.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "arabe",
+   "text": "همزة",
+   "segments": [
+    {
+     "text": "همزة",
      "lang": "ar"
     }
    ]
