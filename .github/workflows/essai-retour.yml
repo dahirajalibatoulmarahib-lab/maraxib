@@ -9,6 +9,10 @@ permissions:
   contents: read
 jobs:
   essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [avec-app, sans-app]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -23,6 +27,7 @@ jobs:
       - name: Projet Android (comme l'appli publiée)
         run: |
           npm install
+          if [ "${{ matrix.variante }}" = sans-app ]; then npm uninstall @capacitor/app; fi
           npx cap add android
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           cp -r res/* android/app/src/main/res/
@@ -50,5 +55,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: essai-retour
+          name: essai-retour-${{ matrix.variante }}
           path: android-app/resultats

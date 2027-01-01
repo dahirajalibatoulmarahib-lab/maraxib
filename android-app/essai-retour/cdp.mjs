@@ -32,6 +32,21 @@ cap("1-sans-modale");
 await ev(`location.hash="#horaires"`);await dort(2500);await etat("horaires");
 await ev(`location.hash="#bilan"`);await dort(2500);await etat("bilan");cap("2-bilan");
 
+
+log("== GESTE navigation par gestes");
+log("overlay",sh("adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural"));await dort(4000);
+log("nav mode",sh("adb shell settings get secure navigation_mode"));
+const Wg=+sh("adb shell wm size | grep -o '[0-9]*x' | tr -d x"),Hg=+sh("adb shell wm size | grep -o '[0-9]*$'");
+const devant=()=>/maraxib|jalibatoul/i.test(sh("adb shell dumpsys activity activities | grep -m1 -i 'topResumedActivity'"));
+const rouvre=async()=>{if(!devant()){sh("adb shell am start -n sn.jalibatoulmarahib.app/.MainActivity");await dort(4000);}};
+for(const [a,b,cote] of [["#horaires","#bilan","droite"],["#horaires","#bilan","gauche"],["#accueil","#les-xassidas","droite"],["#les-xassidas","#xassida-33","droite"]]){
+ await rouvre();await ev(`location.hash="${a}"`);await dort(2500);await ev(`location.hash="${b}"`);await dort(3000);
+ const x0=cote==="droite"?Wg-2:2,x1=cote==="droite"?Math.round(Wg*0.45):Math.round(Wg*0.55);
+ sh(`adb shell input swipe ${x0} ${Math.round(Hg*0.55)} ${x1} ${Math.round(Hg*0.55)} 250`);await dort(2500);
+ const f=devant();const h=f?await ev("location.hash"):"(appli fermée)";
+ log(`  GESTE ${cote} sur ${b} :`,f&&h===a?"OK retour à "+a:`ECHEC (appli devant=${f}, écran=${h})`);cap("g-"+cote+b.replace(/\W/g,""));
+}
+ws.close();process.exit(0);
 log("== BALAYAGE écran par écran");
 const PAIRES=[["#wird-choix","#wird-khafif"],["#wird-choix","#wird-kamil"],["#accueil","#repetition"],["#accueil","#cherche"],["#les-xassidas","#xassida-33"],["#al-quran","#juz-1"]];
 const tapHaut=async()=>{const r=JSON.parse(await ev(`(()=>{const L=[document.getElementById("btnRetour"),...document.querySelectorAll('[aria-label^="Retour"]')].filter(x=>{if(!x)return false;const q=x.getBoundingClientRect();if(!q.width)return false;const el=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return el&&x.contains(el);});const b=L[0];if(!b)return JSON.stringify({cache:true});const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2,el=document.elementFromPoint(x,y);return JSON.stringify({x,y,dpr:devicePixelRatio,ih:innerHeight,dessus:(b.id||b.className)})})()`));if(r.cache)return "bouton caché";const H=+sh("adb shell wm size | grep -o '[0-9]*$'");const top=H/r.dpr-r.ih;sh(`adb shell input tap ${Math.round(r.x*r.dpr)} ${Math.round((r.y+Math.max(0,top))*r.dpr)}`);return "dessus="+r.dessus;};
