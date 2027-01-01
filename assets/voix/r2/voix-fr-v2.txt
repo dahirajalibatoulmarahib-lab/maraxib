@@ -1,0 +1,322 @@
+mara/lire/0-2/c1.mp3: ok 409225 octets dans R2
+mara/lire/0-2/c2.mp3: ok 240369 octets dans R2
+mara/lire/0-2/c3.mp3: ok 304317 octets dans R2
+mara/lire/0-2/c4.mp3: ok 252072 octets dans R2
+mara/lire/0-2/c5.mp3: ok 125430 octets dans R2
+mara/lire/0-3/c3.mp3: ok 318527 octets dans R2
+mara/lire/1-1/c2.mp3: ok 209858 octets dans R2
+mara/lire/1-1/c3.mp3: ok 140477 octets dans R2
+mara/lire/1-1/c4.mp3: ok 129192 octets dans R2
+mara/lire/1-1/c5.mp3: ok 150926 octets dans R2
+mara/lire/1-1/c6.mp3: ok 273806 octets dans R2
+mara/lire/1-1/c7.mp3: ok 173914 octets dans R2
+mara/lire/1-2/c1.mp3: ok 248310 octets dans R2
+mara/lire/1-2/c2.mp3: ok 191886 octets dans R2
+mara/lire/1-2/c3.mp3: ok 181437 octets dans R2
+mara/lire/1-2/c4.mp3: ok 353218 octets dans R2
+mara/lire/1-3/c1.mp3: ok 148418 octets dans R2
+mara/lire/1-3/c2.mp3: ok 155941 octets dans R2
+mara/lire/1-3/c3.mp3: ok 121251 octets dans R2
+mara/lire/1-3/c4.mp3: ok 95755 octets dans R2
+mara/lire/1-3/c5.mp3: ok 311004 octets dans R2
+mara/lire/1-4/c1.mp3: ok 113727 octets dans R2
+mara/lire/1-4/c2.mp3: ok 162211 octets dans R2
+mara/lire/1-4/c3.mp3: ok 167644 octets dans R2
+mara/lire/1-4/c4.mp3: ok 214874 octets dans R2
+mara/lire/1-4/c5.mp3: ok 333992 octets dans R2
+mara/lire/1-5/c1.mp3: ok 173914 octets dans R2
+mara/lire/1-5/c2.mp3: ok 159703 octets dans R2
+mara/lire/1-5/c3.mp3: ok 147164 octets dans R2
+mara/lire/1-5/c4.mp3: ok 170152 octets dans R2
+mara/lire/1-5/c5.mp3: ok 275060 octets dans R2
+mara/lire/1-6/c1.mp3: ok 453110 octets dans R2
+mara/lire/1-6/c2.mp3: ok 152180 octets dans R2
+mara/lire/1-6/c3.mp3: ok 175167 octets dans R2
+mara/lire/1-6/c4.mp3: ok 144238 octets dans R2
+mara/lire/1-6/c5.mp3: ok 166390 octets dans R2
+mara/lire/1-7/c1.mp3: ok 95755 octets dans R2
+mara/lire/1-7/c2.mp3: ok 147164 octets dans R2
+mara/lire/1-7/c3.mp3: ok 160957 octets dans R2
+mara/lire/1-7/c4.mp3: ok 97009 octets dans R2
+mara/lire/1-7/c5.mp3: ok 155941 octets dans R2
+mara/lire/2-1/c1.mp3: ok 587275 octets dans R2
+mara/lire/2-1/c2.mp3: ok 237861 octets dans R2
+mara/lire/2-2/c1.mp3: ok 520820 octets dans R2
+mara/lire/2-2/c6.mp3: ok 213620 octets dans R2
+mara/lire/2-3/c1.mp3: ok 436392 octets dans R2
+mara/lire/2-3/c6.mp3: ok 149672 octets dans R2
+mara/lire/2-4/c1.mp3: ok 367011 octets dans R2
+mara/lire/2-4/c6.mp3: ok 160957 octets dans R2
+mara/lire/2-5/c1.mp3: ok 308078 octets dans R2
+mara/lire/2-5/c6.mp3: ok 162211 octets dans R2
+mara/lire/3-2/c2.mp3: ok 170152 octets dans R2
+mara/lire/3-3/c2.mp3: ok 183945 octets dans R2
+mara/lire/3-4/c2.mp3: ok 189378 octets dans R2
+mara/lire/3-5/c3.mp3: ok 140477 octets dans R2
+mara/lire/3-6/c1.mp3: ok 491145 octets dans R2
+mara/lire/3-6/c4.mp3: ok 193140 octets dans R2
+mara/lire/4-1/c1.mp3: ok 339007 octets dans R2
+mara/lire/4-1/c4.mp3: ok 166390 octets dans R2
+mara/lire/4-2/c1.mp3: ok 345277 octets dans R2
+mara/lire/4-2/c4.mp3: ok 158449 octets dans R2
+mara/lire/4-3/c1.mp3: ok 489891 octets dans R2
+mara/lire/4-3/c4.mp3: ok 152180 octets dans R2
+mara/lire/4-4/c1.mp3: ok 203171 octets dans R2
+mara/lire/4-4/c4.mp3: ok 175167 octets dans R2
+mara/lire/5-1/c1.mp3: ok 322289 octets dans R2
+mara/lire/5-1/c4.mp3: ok 154687 octets dans R2
+mara/lire/5-2/c1.mp3: ok 558018 octets dans R2
+mara/lire/5-2/c5.mp3: ok 134207 octets dans R2
+mara/lire/5-3/c1.mp3: ok 349038 octets dans R2
+mara/lire/5-3/c4.mp3: ok 148418 octets dans R2
+mara/lire/5-4/c1.mp3: ok 322289 octets dans R2
+mara/lire/5-4/c4.mp3: ok 147164 octets dans R2
+mara/lire/5-5/c1.mp3: ok 331484 octets dans R2
+mara/lire/6-3/c1.mp3: ok 209858 octets dans R2
+mara/lire/6-3/c6.mp3: ok 89486 octets dans R2
+mara/lire/6-5/c1.mp3: ok 300555 octets dans R2
+mara/lire/6-5/c8.mp3: ok 95755 octets dans R2
+mara/lire/6-6/c1.mp3: ok 263357 octets dans R2
+mara/lire/6-6/c2.mp3: ok 363249 octets dans R2
+mara/lire/6-6/c3.mp3: ok 345277 octets dans R2
+mara/lire/6-6/c4.mp3: ok 98263 octets dans R2
+mara/lire/6-6/c5.mp3: ok 123758 octets dans R2
+mara/lire/6-6/c6.mp3: ok 141731 octets dans R2
+mara/lire/7-1/c1.mp3: ok 265865 octets dans R2
+mara/lire/7-1/c2.mp3: ok 482367 octets dans R2
+mara/lire/7-1/c3.mp3: ok 443915 octets dans R2
+mara/lire/7-2/c1.mp3: ok 194394 octets dans R2
+mara/lire/7-2/c2.mp3: ok 152180 octets dans R2
+mara/lire/7-2/c3.mp3: ok 159703 octets dans R2
+mara/lire/7-2/c4.mp3: ok 193140 octets dans R2
+mara/lire/7-3/c1.mp3: ok 282583 octets dans R2
+mara/lire/7-3/c2.mp3: ok 196901 octets dans R2
+mara/lire/7-3/c3.mp3: ok 183945 octets dans R2
+mara/lire/7-3/c4.mp3: ok 157195 octets dans R2
+mara/lire/7-4/c1.mp3: ok 248310 octets dans R2
+mara/lire/7-4/c2.mp3: ok 248310 octets dans R2
+mara/lire/7-4/c3.mp3: ok 204425 octets dans R2
+mara/lire/7-4/c4.mp3: ok 237861 octets dans R2
+mara/lire/7-4/c5.mp3: ok 258341 octets dans R2
+mara/lire/7-5/c1.mp3: ok 275060 octets dans R2
+mara/lire/7-5/c2.mp3: ok 159703 octets dans R2
+mara/lire/7-5/c3.mp3: ok 204425 octets dans R2
+mara/lire/7-5/c4.mp3: ok 191886 octets dans R2
+mara/lire/8-1/c1.mp3: ok 344023 octets dans R2
+mara/lire/8-1/c2.mp3: ok 587275 octets dans R2
+mara/lire/8-1/c3.mp3: ok 339007 octets dans R2
+mara/lire/8-1/c4.mp3: ok 188124 octets dans R2
+mara/lire/8-2/c1.mp3: ok 339007 octets dans R2
+mara/lire/8-2/c2.mp3: ok 349038 octets dans R2
+mara/lire/8-2/c3.mp3: ok 286345 octets dans R2
+mara/lire/8-2/c4.mp3: ok 97009 octets dans R2
+mara/lire/8-3/c1.mp3: ok 436392 octets dans R2
+mara/lire/8-3/c2.mp3: ok 198155 octets dans R2
+mara/lire/8-3/c3.mp3: ok 148418 octets dans R2
+mara/lire/8-3/c4.mp3: ok 150926 octets dans R2
+mara/lire/8-4/c1.mp3: ok 382475 octets dans R2
+mara/lire/8-4/c3.mp3: ok 113727 octets dans R2
+mara/lire/9-1/c1.mp3: ok 319781 octets dans R2
+mara/lire/9-1/c2.mp3: ok 177675 octets dans R2
+mara/lire/9-1/c3.mp3: ok 418420 octets dans R2
+mara/lire/9-1/c4.mp3: ok 150926 octets dans R2
+mara/lire/9-1/c5.mp3: ok 322289 octets dans R2
+mara/lire/9-1/c6.mp3: ok 127938 octets dans R2
+mara/lire/9-2/c1.mp3: ok 127938 octets dans R2
+mara/lire/9-2/c2.mp3: ok 139223 octets dans R2
+mara/lire/9-2/c3.mp3: ok 171406 octets dans R2
+mara/lire/9-2/c4.mp3: ok 240369 octets dans R2
+mara/lire/9-2/c5.mp3: ok 134207 octets dans R2
+mara/lire/9-3/c1.mp3: ok 353218 octets dans R2
+mara/lire/9-3/c3.mp3: ok 51034 octets dans R2
+mara/lire/9-4/c1.mp3: ok 354472 octets dans R2
+mara/lire/9-4/c2.mp3: ok 242877 octets dans R2
+mara/lire/9-4/c4.mp3: ok 91994 octets dans R2
+mara/farata/purification-1.mp3: ok 1273564 octets dans R2
+mara/farata/purification-2.mp3: ok 621966 octets dans R2
+mara/farata/purification-3.mp3: ok 1077541 octets dans R2
+mara/farata/purification-4.mp3: ok 1880023 octets dans R2
+mara/farata/purification-5.mp3: ok 1431971 octets dans R2
+mara/farata/purification-6.mp3: ok 1730394 octets dans R2
+mara/farata/purification-7.mp3: ok 2171758 octets dans R2
+mara/farata/purification-8.mp3: ok 925404 octets dans R2
+mara/farata/purification-9.mp3: ok 1366769 octets dans R2
+mara/farata/purification-10.mp3: ok 2413757 octets dans R2
+mara/farata/purification-11.mp3: ok 1913460 octets dans R2
+mara/farata/purification-12.mp3: ok 2234870 octets dans R2
+mara/farata/purification-13.mp3: ok 1589541 octets dans R2
+mara/farata/priere-1.mp3: ok 687167 octets dans R2
+mara/farata/priere-2.mp3: ok 2221914 octets dans R2
+mara/farata/priere-3.mp3: ok 2735167 octets dans R2
+mara/farata/priere-4.mp3: ok 1345035 octets dans R2
+mara/farata/priere-5.mp3: ok 3007677 octets dans R2
+mara/farata/priere-6.mp3: ok 4541169 octets dans R2
+mara/farata/priere-7.mp3: ok 2833806 octets dans R2
+mara/farata/priere-8.mp3: ok 1997887 octets dans R2
+mara/farata/priere-9.mp3: ok 998129 octets dans R2
+mara/farata/priere-10.mp3: ok 1370531 octets dans R2
+mara/farata/priere-11.mp3: ok 1978661 octets dans R2
+mara/farata/priere-12.mp3: ok 1365515 octets dans R2
+mara/farata/priere-13.mp3: ok 1246397 octets dans R2
+mara/farata/priere-14.mp3: ok 1634263 octets dans R2
+écoute mara/lire/0-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/0-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/0-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/1-1/c7.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-3/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-4/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-5/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-6/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/1-7/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-2/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-3/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-4/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/2-5/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/3-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/3-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/3-6/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/3-6/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/4-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/4-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/5-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/5-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/5-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-3/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-5/c8.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/6-6/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/7-4/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/7-5/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/8-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/8-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/8-3/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/8-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/8-4/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/9-1/c6.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c4.mp3 : 206 audio/mpeg
+écoute mara/lire/9-2/c5.mp3 : 206 audio/mpeg
+écoute mara/lire/9-3/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-3/c3.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c1.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c2.mp3 : 206 audio/mpeg
+écoute mara/lire/9-4/c4.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-1.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-2.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-3.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-4.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-5.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-6.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-7.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-8.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-9.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-10.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-11.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-12.mp3 : 206 audio/mpeg
+écoute mara/farata/purification-13.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-1.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-2.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-3.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-4.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-5.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-6.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-7.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-8.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-9.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-10.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-11.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-12.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-13.mp3 : 206 audio/mpeg
+écoute mara/farata/priere-14.mp3 : 206 audio/mpeg
