@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Aperçu · Leçon animée</title>
+<title>Mara t'explique · MaraXib</title>
 <style>
-@font-face{font-family:"Scheherazade New";font-weight:700;font-display:block;src:url(../../assets/fonts/scheherazade-new-700.woff2) format("woff2")}
-@font-face{font-family:"Scheherazade New";font-weight:400;font-display:block;src:url(../../assets/fonts/scheherazade-new-400.woff2) format("woff2")}
+@font-face{font-family:"Scheherazade New";font-weight:700;font-display:block;src:url(../assets/fonts/scheherazade-new-700.woff2) format("woff2")}
+@font-face{font-family:"Scheherazade New";font-weight:400;font-display:block;src:url(../assets/fonts/scheherazade-new-400.woff2) format("woff2")}
 :root{--nuit:#0C1816;--nuit2:#11221F;--perle:#F6F7F7;--or:#C7AC73;--or2:#E2C98E;--f-ar:"Scheherazade New","Noto Naskh Arabic",serif;--f-ui:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--nuit);color:var(--perle);font-family:var(--f-ui);-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -83,7 +83,7 @@ html,body{margin:0;height:100%;background:var(--nuit);color:var(--perle);font-fa
 .la-dep .ar{font-family:var(--f-ar);font-size:2.6rem;font-weight:700;color:var(--or2);direction:rtl;letter-spacing:.2em}
 .la-dep p{margin:0;opacity:.7;font-size:.88rem;max-width:280px}
 .la-dep button{margin-top:6px;padding:13px 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#D6C296,#B2924E);color:#0B2D27;font-weight:700;font-size:1rem}
-@font-face{font-family:"Warsh Madina";src:url(../../assets/fonts/warsh10.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Warsh Madina";src:url(../assets/fonts/warsh10.woff2) format("woff2");font-display:block}
 .box{display:flex;gap:10px;direction:rtl;padding:18px 20px 30px;border-radius:20px;border:1px solid rgba(199,172,115,.45);position:relative}
 .box i{width:46px;height:56px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.35)}
 .box small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.74rem;color:var(--or2);font-weight:600}
@@ -97,7 +97,7 @@ html,body{margin:0;height:100%;background:var(--nuit);color:var(--perle);font-fa
 </head>
 <body>
 <div class="la" id="la">
- <div class="la-tete"><div class="la-mara"><img src="mara-visage.webp" alt="Mara"></div><div><b>Mara t'explique</b><small id="laT"></small></div><button class="la-x" onclick="history.back()" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="la-tete"><div class="la-mara"><img src="mara-visage.webp" alt="Mara"></div><div><b>Mara t'explique</b><small id="laT"></small></div><button class="la-x" onclick="LA.sortir()" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="la-prog" id="laProg"></div>
  <div class="la-sous" id="laSous"></div>
  <div class="la-scene" id="laScene"></div>
@@ -115,7 +115,7 @@ const SQ={"ج":"ح","خ":"ح"}; // squelette sans point : seul le point reste en
 const $=s=>document.querySelector(s);
 const LA={L:null,T:{},i:0,p:0,a:null,run:false,wait:null,timer:null,fired:new Set(),words:[],
  async init(lecon){const r=await fetch(lecon+"?v="+Date.now());this.L=await r.json();
-  try{this.T=await (await fetch("../../assets/anim/"+this.L.id+".json?v="+Date.now())).json();}catch(e){this.T={};}
+  try{this.T=await (await fetch("../assets/anim/"+this.L.id+".json?v="+Date.now())).json();}catch(e){this.T={};}
   $("#laT").innerHTML=this.L.titre.replace(/([\u0600-\u06FF][\u0600-\u06FF\s]*)/,'<span class="ar">$1</span>');
   $("#laProg").innerHTML=this.L.scenes.map(()=>"<i><b></b></i>").join("");
   this.audios={};this.L.scenes.forEach(s=>s.parts.forEach(p=>{const a=new Audio(SON+this.L.id+"/"+p.k+".mp3?v="+Math.round(((this.T[p.k]||{}).d||1)*100));a.preload="auto";this.audios[p.k]=a;}));
@@ -185,9 +185,10 @@ const LA={L:null,T:{},i:0,p:0,a:null,run:false,wait:null,timer:null,fired:new Se
   else if(type==="boites"){Z.innerHTML=`<div class="box app">${"<i></i>".repeat(v)}<small>ton premier mot</small></div>`;}
   else if(type==="verset"){const t=v.v.replace(v.mot,`<b style="color:${v.c}">${v.mot}</b>`);Z.innerHTML=`<div class="vs app"><div class="t">${t}</div><small>${v.ref}</small></div><div class="pil app" style="animation-delay:.4s"><span style="font-family:'Warsh Madina',serif;font-size:1.35em;font-weight:400">${v.mot}</span> · un homme</div>`;}
   else if(type==="lu"){Z.insertAdjacentHTML("beforeend",`<div class="pil app">${v}</div>`);}
-  else if(type==="fin"){Z.innerHTML=`<div class="rang">${v.map((o,i)=>this.carte(o,i)).join("")}</div><div class="nom app" style="margin-top:14px">Leçon terminée</div><div style="display:flex;gap:10px"><button class="pil" style="background:none" onclick="LA.run=true;LA.ppIco();LA.scene(0)">Revoir</button><button class="pil" onclick="history.back()">Continuer</button></div>`;}
+  else if(type==="fin"){Z.innerHTML=`<div class="rang">${v.map((o,i)=>this.carte(o,i)).join("")}</div><div class="nom app" style="margin-top:14px">Leçon terminée</div><div style="display:flex;gap:10px"><button class="pil" style="background:none" onclick="LA.run=true;LA.ppIco();LA.scene(0)">Revoir</button><button class="pil" onclick="LA.sortir()">Continuer</button></div>`;}
  },
  pp(){if(!this.a)return;this.run=!this.run;this.ppIco();if(this.run){if(this.a.ended||this.a.currentTime===0&&this.p>=this.L.scenes[this.i].parts.length)this.scene(this.i+1);else this.a.play();}else{this.a.pause();clearTimeout(this.timer);}},
+ sortir(){if(this.a)this.a.pause();if(history.length>1&&document.referrer.indexOf(location.host)>-1)history.back();else location.href="../#lire-"+(this.L?this.L.id:"");},
  rejouer(){this.run=true;this.ppIco();this.scene(this.i);},
  suivant(){this.run=true;this.ppIco();clearTimeout(this.cpt);this.scene(Math.min(this.i+1,this.L.scenes.length-1));}
 };
