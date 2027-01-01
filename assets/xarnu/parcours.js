@@ -16,7 +16,7 @@
     { n: "V", t: "Ce qu'il a laissé", s: "Cent ans après", d: "1927 – 2027", ciel: "rgba(214,180,110,.34)" },
   ];
   const S = [
-    { intro: 1, a: 0, yr: 1853, y: "1853 · 2027", k: "Xarnu bi · le fil du temps", t: "Dundinu Serigne Touba", p: "Sa vie, de Mbacké à Touba. Pousse vers le haut : le temps avance sous tes doigts, date après date.", i: P + "st-4.webp", o: "50% 38%" },
+    { intro: 1, a: 0, yr: 1853, y: "1853 · 2027", k: "Xarnu bi · le fil du temps", t: "Dundinu Serigne Touba", p: "Sa vie, de Mbacké à Touba. Pousse vers le haut : le temps avance sous tes doigts, date après date.", i: P + "st-4.webp", o: "50% 50%", ist: "height:135%;margin-top:-44%" },
     { acte: 0, a: 0, yr: 1853 },
     { a: 0, yr: 1853, y: "1853", k: "Mbacké · Baol", t: "Sa naissance", p: "Il naît à Mbacké Baol, village fondé par son arrière-grand-père Maharame. Son père, Mame Mor Anta Saly, est un érudit, conseiller du Damel Lat Dior. Sa mère, Mame Diarra Bousso, est surnommée Diaratoullah, « la proche d'Allah ».", i: P + "st-3.webp", o: "50% 20%", s: APP + " · SenePlus" },
     { a: 0, yr: 1866, y: "1866", k: "Porokhane", t: "Sa mère rappelée à Dieu", p: "Il n'a que treize ans quand Mame Diarra Bousso est rappelée à Dieu. Elle repose à Porokhane, où un magal lui est consacré chaque année.", s: "Le Soleil · " + APP, nuit: 1 },
@@ -48,7 +48,7 @@
     { a: 4, yr: 2018, y: "8", k: "Khalifes · 1927 – 2027", t: "Sa voie continue", p: "De Serigne Mouhamadou Moustapha à Serigne Mountakha, huit khalifes ont guidé les mourides. À Dakar, la mosquée Massalikul Jinaan, qui porte le nom d'un de ses livres, a été achevée par Serigne Mountakha.", i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", s: APP },
     { a: 4, yr: 2027, y: "2027", k: "Cent ans après", t: "Xarnu bi", p: "Son centenaire est célébré dans plus de 28 pays. Cette année, le 18 Safar 1449, jour du Grand Magal, est prévu autour du 23 juillet : quelques jours après les cent ans de son rappel à Dieu.", i: H + "lamp_fall.webp", o: "50% 30%", s: "Le Soleil · calendrier de l'appli (date à confirmer)", fin: 1 },
   ];
-  const N = S.length, D = 1000, PERS = 900, YG = 330;
+  const N = S.length, D = 1000, PERS = 900, YG = 330, VP = .3;
   const e_ = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const X = t => Math.sin(t * .55) * 300 + Math.sin(t * .21 + 1) * 140;
   let BAYT = null;
@@ -60,7 +60,7 @@
 #xp .xp-an{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-size:min(36vw,230px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(199,172,115,.17);pointer-events:none;letter-spacing:-.02em}
 #xp canvas{position:absolute;inset:0;width:100%;height:100%}
 #xp .xp-vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(110% 75% at 50% 48%,rgba(5,12,10,0) 45%,rgba(5,12,10,.9) 100%)}
-#xp .xp-stage{position:absolute;inset:0;z-index:2;pointer-events:none;perspective:${PERS}px;perspective-origin:50% 50%;overflow:hidden}
+#xp .xp-stage{position:absolute;inset:0;z-index:2;pointer-events:none;perspective:${PERS}px;perspective-origin:50% ${VP * 100}%;overflow:hidden}
 #xp .xp-s{position:absolute;left:50%;top:50%;width:min(84vw,392px);margin-left:calc(min(84vw,392px) / -2);transform-style:preserve-3d;will-change:transform,opacity;display:none}
 #xp .xp-ph{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;transform:translateZ(-50px);box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(199,172,115,.3)}
 #xp .xp-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78);transform:scale(1.12);transition:transform 7s ease-out}
@@ -142,7 +142,7 @@ ${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `#xp .xp-s.on .xp-tx>*:nth-child(${i}){trans
       ${s.intro ? `<div class="xp-hint"><i></i>Pousse pour avancer</div>` : ""}
     </div>`;
     const cl = s.deuil ? " deuil" : "";
-    if (s.i && !s.nuit) return `<div class="xp-s${cl}" data-k="${k}"><div class="xp-ph"><img data-src="${s.i}" alt="" style="object-position:${s.o || "50% 30%"}"></div>${tx}</div>`;
+    if (s.i && !s.nuit) return `<div class="xp-s${cl}" data-k="${k}"><div class="xp-ph"><img data-src="${s.i}" alt="" style="object-position:${s.o || "50% 30%"};${s.ist || ""}"></div>${tx}</div>`;
     return `<div class="xp-s nuit${cl}" data-k="${k}">${tx}</div>`;
   }
 
@@ -153,13 +153,13 @@ ${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `#xp .xp-s.on .xp-tx>*:nth-child(${i}){trans
     function taille() { W = cv.clientWidth; Hh = cv.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
     taille(); window.addEventListener("resize", taille);
     for (let i = 0; i < 110; i++) pts.push({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1.2, z: Math.random() * 6, r: Math.random() * 1.3 + .3 });
-    const proj = (x, y, dz) => { const s = PERS / (PERS + dz); return [W / 2 + x * s, Hh / 2 + y * s, s]; };
+    const proj = (x, y, dz) => { const s = PERS / (PERS + dz), cy = Hh * VP; return [W / 2 + x * s, cy + (Hh * (.5 - VP) + y) * s, s]; };
     return function (cam, t) {
       c.clearRect(0, 0, W, Hh);
       const cx = X(cam);
       for (const p of pts) {
         let z = (p.z - cam * 1.4) % 6; if (z < 0) z += 6; z += .25;
-        const sx = W / 2 + (p.x * W * .9) / z + Math.sin(t / 3000 + p.y * 9) * 4, sy = Hh * .46 + (p.y * Hh * .8) / z;
+        const sx = W / 2 + (p.x * W * .9) / z + Math.sin(t / 3000 + p.y * 9) * 4, sy = Hh * VP + (p.y * Hh * .8) / z;
         c.beginPath(); c.arc(sx, sy, p.r * (1.6 / z + .35), 0, 6.283); c.fillStyle = `rgba(215,190,130,${(Math.min(1, (6 - z) / 3) * .5).toFixed(3)})`; c.fill();
       }
       const L = [], R = [], M = [];
@@ -279,7 +279,7 @@ ${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `#xp .xp-s.on .xp-tx>*:nth-child(${i}){trans
     }
     el.querySelector(".xp-x").onclick = () => ferme();
     el.addEventListener("click", ev => {
-      if (ev.target.closest("[data-lire]")) ferme("#xassida-52");
+      if (ev.target.closest("[data-lire]")) ferme("#xassida-jalibatul-maraghibi");
       else if (ev.target.closest("[data-debut]")) sc.scrollTo({ top: 0, behavior: "smooth" });
     });
   };
