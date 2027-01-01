@@ -17,7 +17,7 @@ jobs:
       - run: |
           mkdir -p assets/voix
           curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: $ELEVENLABS_API_KEY" \
-            | jq '{tier, character_count, character_limit, restants:(.character_limit-.character_count), next_character_count_reset_unix}' > assets/voix/credits.json
+            > /tmp/c.json; jq "{tier, character_count, character_limit, detail}" /tmp/c.json > assets/voix/credits.json || head -c 300 /tmp/c.json > assets/voix/credits.json
           cat assets/voix/credits.json
           git config user.name "MaraXib Digital"; git config user.email "noreply@anthropic.com"
           git add assets/voix/credits.json; git commit -m "Crédits ElevenLabs" || exit 0
