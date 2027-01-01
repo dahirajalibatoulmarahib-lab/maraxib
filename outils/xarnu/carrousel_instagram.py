@@ -21,7 +21,7 @@ Q={"Sa naissance":"Né à Mbacké Baol, il est surnommé Khadimou Rassoul, « le
  "L'exil au Gabon":"Il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture.",
  "« Je suis le captif d'Allah »":"Sa réponse au gouverneur, à Saint-Louis, avant son second exil.",
  "Diourbel":"À Keur Gou Mak, il passe quinze ans à prier, méditer et écrire.",
- "Son œuvre":"Ses écrits sont innombrables : ce sont les xassidas.",
+ "Son œuvre":"Ses écrits sont innombrables : sept tonnes, selon la tradition mouride.",
  "Son rappel à Dieu":"Rappelé à Dieu à Diourbel, il est inhumé à Touba, à côté de l'emplacement de la mosquée.",
  "La grande mosquée":"Première pierre posée le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.",
  "Ses khalifes":"Huit khalifes depuis 1927. Aujourd'hui, Serigne Mountakha Mbacké.",
@@ -91,21 +91,25 @@ def couverture(c):
     d.line([(W-M-38,H-66),(W-M,H-66)],fill=OR,width=2); d.line([(W-M-10,H-74),(W-M,H-66),(W-M-10,H-58)],fill=OR,width=2)
     track(d,(W-M-52,H-58),'GLISSE',pp(18,'Medium'),OR,5,'r')
     return img
-HER=[("1 359 757","habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal","ANSD · recensement 2023, provisoire"),
-     ("6 583 278","personnes au Grand Magal de Touba en 2025","Comité d'organisation du Grand Magal"),
-     ("28","pays et plus célèbrent le centenaire en 2027","Le Soleil · décembre 2026")]
-def heritage(c,k):
+VIE=[("32 ans","d'exils et de résidences surveillées, de 1895 à 1927, sans jamais prendre les armes","Dates : Le Soleil, SenePlus"),
+     ("7 ans 9 mois","d'exil au Gabon, de septembre 1895 à novembre 1902","Le Soleil, juillet 2026"),
+     ("7 tonnes","d'écrits : xassidas, poèmes et traités","TRADITION ORALE · selon la tradition mouride")]
+HER=[("6 583 278","personnes au Grand Magal 2025, qui commémore son départ en exil","Comité d'organisation du Grand Magal"),
+     ("Chaque jour","ses xassidas sont chantées par les kourels des dahiras, au Sénégal et dans la diaspora","Dahiras et kourels"),
+     ("1 359 757","habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal","ANSD · recensement 2023, provisoire")]
+def heritage(c,k,titre='Ndono',sous='Cent ans après, ce qui est resté.',L=None):
+    L=L or HER
     img=plein(c['i'],.5,.55); d=ImageDraw.Draw(img)
     ov=Image.new('RGBA',(W,H),BG+(150,)); img.alpha_composite(ov); d=ImageDraw.Draw(img); cadre(img,d,k)
-    grad(img,(M-4,360),'Ndono',cg(150,'SemiBold'))
-    d.text((M,430),'Cent ans après, ce qui est resté.',font=cg(48,'Medium',True),fill=OR2,anchor='ls')
+    grad(img,(M-4,360),titre,cg(150 if len(titre)<8 else 112,'SemiBold'))
+    d.text((M,430),sous,font=cg(48,'Medium',True),fill=OR2,anchor='ls')
     y=540
-    for n,t,src in HER:
+    for n,t,src in L:
         d.line([(M,y),(W-M,y)],fill=(60,80,74),width=1)
         grad(img,(M-4,y+112),n,cg(110,'SemiBold'))
         yy=y+162
         for l in wrap(d,t,pp(27,'Light'),W-2*M)[:2]: d.text((M,yy),l,font=pp(27,'Light'),fill=PALE,anchor='ls'); yy+=38
-        d.text((M,yy+4),src,font=pp(16,'Regular'),fill=MUET,anchor='ls'); y=yy+34
+        d.text((M,yy+4),src,font=pp(16,'Medium' if src.startswith('TRADITION') else 'Regular'),fill=OR if src.startswith('TRADITION') else MUET,anchor='ls'); y=yy+34
     return img
 def fin():
     img=Image.new('RGBA',(W,H),BG+(255,)); d=ImageDraw.Draw(img); cadre(img,d,0)
@@ -120,6 +124,7 @@ def fin():
     return img
 S=[]
 for k,c in enumerate(CH):
+    if c['t']=="L'héritage": S.append(heritage(c,0,'Ce qu\'il a vécu','Trente-deux ans d\'épreuves, une œuvre immense.',VIE))
     S.append(couverture(c) if k==0 else heritage(c,k) if c['t']=="L'héritage" else chapitre(c,k))
 S.append(fin())
 for i,s in enumerate(S,1): s.convert('RGB').save(f'{OUT}/xarnu-{i:02d}.jpg','JPEG',quality=93,subsampling=0)
