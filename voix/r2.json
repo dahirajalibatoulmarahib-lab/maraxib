@@ -1,61 +1,1573 @@
 {
- "lot": "lire-0-1-pumba-2",
+ "lot": "lire-fr-tout",
  "items": [
   {
-   "cle": "mara/lire/0-1/c1.mp3",
+   "cle": "mara/lire/0-2/c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Lire le Coran soi-même. Ce cours t'apprend à lire le Coran toi-même, en lecture Warsh, en partant de zéro. Lire soi-même, c'est pouvoir réciter sans dépendre d'une récitation entendue, et prier en comprenant ce que l'on lit dans le texte. Le but : lire le texte du Coran avec exactitude."
+   "text": "Plusieurs lectures authentiques. Le Coran se récite selon plusieurs lectures (qirâ'ât) transmises de génération en génération. Elles viennent toutes du Prophète, paix et salut sur lui, et partagent le même texte; elles diffèrent surtout par la façon de prononcer certains mots. Plusieurs lectures, un même Coran."
   },
   {
-   "cle": "mara/lire/0-1/c2.mp3",
+   "cle": "mara/lire/0-2/c2.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Apprendre et transmettre. Le Prophète, paix et salut sur lui, a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » C'est l'imam Boukhari qui l'a rapporté. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+   "text": "Nâfi' de Médine. Nâfi' ibn 'Abd ar-Rahmân, de Médine, est l'un des sept grands imams de la lecture du Coran. Sa lecture a été transmise par plusieurs de ses élèves. Nâfi': imam de Médine."
   },
   {
-   "cle": "mara/lire/0-1/c3.mp3",
+   "cle": "mara/lire/0-2/c3.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "De la patience, un peu chaque jour. Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare. Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire. Régularité avant rapidité."
+   "text": "Warsh, élève de Nâfi'. Warsh est l'un des deux principaux transmetteurs de la lecture de Nâfi'. C'est la lecture que l'on suit dans ce cours. Elle est très répandue en Afrique de l'Ouest et du Nord. Warsh transmet la lecture de Nâfi'."
   },
   {
-   "cle": "mara/lire/0-1/c4.mp3",
+   "cle": "mara/lire/0-2/c4.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Bravo ! Tu sais pourquoi tu apprends et comment avancer. Un peu chaque jour."
+   "text": "Une écriture un peu différente. Dans le style Warsh, le fâ' porte son point en dessous et le qâf son point au-dessus. Tu l'apprendras au niveau des lettres. Fâ': point dessous. Qâf: point dessus."
   },
   {
-   "cle": "mara/lire/0-1/wo-c1.mp3",
+   "cle": "mara/lire/0-2/c5.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "Jàng Alxuraan ci sa bopp. Njàng mii dina la jàngal nga man a jàng Alxuraan ci sa bopp, ci jàngin Warsh, te dinanu tàmbalee ci tàmbali bi. Man a jàng ci sa bopp, mooy man a jàng doo wéeru ci ku la koy jàngal, te man a julli di xam li ngay jàng. Li nu jublu : jàng Alxuraan bu jub."
+   "langue": "français",
+   "text": "Bravo! Tu sais qui est Nâfi' et ce qu'est la lecture Warsh. Nâfi' Warsh."
   },
   {
-   "cle": "mara/lire/0-1/wo-c2.mp3",
+   "cle": "mara/lire/0-3/c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "Jàng te jàngale. Yonent bi, julli ak jàmm ñeel na ko, nee na : « Ki gën ci yeen, mooy ki jàng Alxuraan te jàngale ko. » Imaam Buxaari moo ko nettali. Soo jàngee fii, dinga man a dimbali sa mbokk mu jàng. Jàng Alxuraan, te jàngale ko."
+   "langue": "français",
+   "text": "Un livre à respecter. Le Coran est la parole d'Allah: on le tient avec respect, propre et à bonne hauteur. On ne le pose pas à terre et on ne met rien de lourd dessus. Tenir le Coran avec respect."
   },
   {
-   "cle": "mara/lire/0-1/wo-c3.mp3",
+   "cle": "mara/lire/0-3/c2.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "Muñ, te jàng tuuti bés bu nekk. Benn njàng ci bés doy na : fukki minit bés bu nekk moo gën benn njàng gu yàgg te néew. Bu benn njàng metee, man nga koo delloo ba mu doy la. Dëgërlu moo gën gaaw."
+   "langue": "français",
+   "text": "La pureté. Selon l'avis de la majorité des savants, dont l'école malikite, on touche le mushaf en état de pureté (avec les ablutions). Dans l'appli, tu lis sur un écran: prends tout de même l'habitude de te préparer. Se purifier avant de lire."
   },
   {
-   "cle": "mara/lire/0-1/wo-c4.mp3",
+   "cle": "mara/lire/0-3/c3.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "Barkalla ! Xam nga lu tax ngay jàng, ak naka ngay jëme kanam. Tuuti bés bu nekk."
+   "langue": "français",
+   "text": "Lire avec calme et concentration. On commence en cherchant la protection d'Allah (l'isti'âdha) puis par la basmala. On lit posément, sans se presser, en soignant la prononciation. Calme, attention, belle prononciation."
+  },
+  {
+   "cle": "mara/lire/0-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Comment avancer. Chaque leçon: découvrir, écouter, répéter, puis un test. Il faut 80 % de bonnes réponses pour avancer. À la fin d'un niveau, un examen ouvre le niveau suivant. 80 % pour réussir."
+  },
+  {
+   "cle": "mara/lire/0-3/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu connais les convenances et le déroulement du cours. Tu peux commencer le niveau 1."
+  },
+  {
+   "cle": "mara/lire/1-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "L'arabe se lit de droite à gauche. On commence à droite de la ligne et on avance vers la gauche. Les livres s'ouvrent donc « à l'envers » pour un francophone: la première page est à droite. Toujours lire de droite vers la gauche."
+  },
+  {
+   "cle": "mara/lire/1-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Alif. L'alif est un trait droit. Il sert de support à une voyelle (comme un « a » au début d'un mot) ou il allonge le son: « bâ », « tâ »."
+  },
+  {
+   "cle": "mara/lire/1-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bâ'. Une petite barque avec un point en dessous. Fermez bien les deux lèvres, puis ouvrez-les: « b »."
+  },
+  {
+   "cle": "mara/lire/1-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Tâ'. Même barque, mais deux points au-dessus. Le bout de la langue touche le haut, juste derrière les dents de devant."
+  },
+  {
+   "cle": "mara/lire/1-1/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Thâ'. Même barque, avec trois points au-dessus. Sortez un tout petit peu le bout de la langue entre les dents, et soufflez doucement."
+  },
+  {
+   "cle": "mara/lire/1-1/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Même forme, des points différents. Ces trois lettres ont exactement la même forme. Seuls les points changent: regardez-les toujours en premier. bâ = 1 point dessous · tâ = 2 points dessus · thâ = 3 points dessus."
+  },
+  {
+   "cle": "mara/lire/1-1/c7.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo, vous connaissez 4 lettres! Alif: support ou prolongation. Bâ': « b » · Tâ': « t » · Thâ': « th ». Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
+  },
+  {
+   "cle": "mara/lire/1-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Jîm. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache: « dj »."
+  },
+  {
+   "cle": "mara/lire/1-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Hâ'. Même crochet, mais sans aucun point. Soufflez fort depuis le milieu de la gorge, comme pour embuer un miroir."
+  },
+  {
+   "cle": "mara/lire/1-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Khâ'. Même crochet, avec un point au-dessus. Le son vient du haut de la gorge, comme quand on se racle la gorge doucement."
+  },
+  {
+   "cle": "mara/lire/1-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. jîm = « dj » · hâ = souffle de gorge · khâ = « kh » raclé."
+  },
+  {
+   "cle": "mara/lire/1-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Dâl. Une petite forme anguleuse. Le bout de la langue touche le haut, derrière les dents de devant."
+  },
+  {
+   "cle": "mara/lire/1-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Dhâl. Même forme que dâl, avec un point au-dessus. Le bout de la langue sort un peu entre les dents, et la voix vibre."
+  },
+  {
+   "cle": "mara/lire/1-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Râ'. Une petite courbe qui descend. Le bout de la langue tape légèrement le palais."
+  },
+  {
+   "cle": "mara/lire/1-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Zây. Même forme que râ, avec un point au-dessus."
+  },
+  {
+   "cle": "mara/lire/1-3/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Les lettres qui ne s'attachent pas. alif dâl dhâl râ zây (et wâw ) ne s'attachent jamais à la lettre qui vient après elles. C'est pour cela que l'on voit parfois des « trous » au milieu d'un mot. dâl dhâl: on ajoute un point · râ zây: on ajoute un point."
+  },
+  {
+   "cle": "mara/lire/1-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Sîn. Trois petites dents, puis une courbe. Le bout de la langue près des dents du bas, le son siffle doucement."
+  },
+  {
+   "cle": "mara/lire/1-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Shîn. Même forme que sîn, avec trois points au-dessus. Le milieu de la langue s'approche du palais, le souffle s'étale."
+  },
+  {
+   "cle": "mara/lire/1-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Sâd. Une boucle allongée, sans point. Même place que sîn, mais l'arrière de la langue monte: le son devient plein et grave."
+  },
+  {
+   "cle": "mara/lire/1-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Dâd. Même forme que sâd, avec un point au-dessus. Le côté de la langue s'appuie contre les molaires du haut, et le son est lourd."
+  },
+  {
+   "cle": "mara/lire/1-4/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Léger ou lourd? sîn est léger, sâd est lourd: même « s », bouche différente. Les lettres lourdes donnent un son plus grave, comme si la bouche était pleine. sîn « s » léger · chîn « ch » · sâd « s » lourd · dâd « d » lourd."
+  },
+  {
+   "cle": "mara/lire/1-5/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Tâ' lourd. Une boucle avec une barre droite. Même place que tâ, mais avec un son plein et grave."
+  },
+  {
+   "cle": "mara/lire/1-5/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Dhâ' lourd. Même forme que tâ emphatique, avec un point au-dessus. Le bout de la langue entre les dents, comme dhâl, mais avec un son lourd."
+  },
+  {
+   "cle": "mara/lire/1-5/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "'Ayn. Une forme ouverte en haut, comme un petit « c ». Serrez le milieu de la gorge et laissez passer la voix, sans toucher avec la langue."
+  },
+  {
+   "cle": "mara/lire/1-5/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Ghayn. Même forme que 'ayn, avec un point au-dessus. Le son vient du haut de la gorge, en vibrant doucement."
+  },
+  {
+   "cle": "mara/lire/1-5/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Deux paires à retenir. tâ emphatique et zâ emphatique: lourdes, la seconde avec un point. 'ayn et ghayn: de la gorge, la seconde avec un point. Un point en plus change toute la lettre: regardez toujours les points."
+  },
+  {
+   "cle": "mara/lire/1-6/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Attention: en Warsh, ces lettres changent. Dans le Mushaf Warsh, le fâ' a son point EN DESSOUS. Le qâf n'a qu'UN seul point au-dessus. Dans les Corans en Hafs, on les écrit fâ et qâf: ce sont les mêmes lettres. Dans votre Mushaf Warsh: fâ = f · qâf = q."
+  },
+  {
+   "cle": "mara/lire/1-6/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Fâ'. Une petite boucle avec un point en dessous (en Warsh). Les dents du haut touchent doucement la lèvre du bas."
+  },
+  {
+   "cle": "mara/lire/1-6/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Qâf. Une boucle plus ronde, avec un point au-dessus (en Warsh). Le fond de la langue touche le haut du fond de la bouche."
+  },
+  {
+   "cle": "mara/lire/1-6/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Kâf. Une grande forme avec un petit signe à l'intérieur. La langue touche le palais un peu plus en avant que pour qâf."
+  },
+  {
+   "cle": "mara/lire/1-6/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lâm. Une grande barre qui descend en crochet. Le bout de la langue touche le haut, derrière les dents."
+  },
+  {
+   "cle": "mara/lire/1-7/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Mîm. Une petite boucle avec une queue. Les deux lèvres se ferment."
+  },
+  {
+   "cle": "mara/lire/1-7/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Noûn. Une coupe avec un point au-dessus. Le bout de la langue touche le haut, et le son passe aussi par le nez."
+  },
+  {
+   "cle": "mara/lire/1-7/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Hâ' léger. Une petite forme ronde. Le son vient du fond de la gorge, très légèrement."
+  },
+  {
+   "cle": "mara/lire/1-7/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Wâw. Une petite tête ronde avec une queue. Les lèvres s'arrondissent."
+  },
+  {
+   "cle": "mara/lire/1-7/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Yâ'. Une forme qui ondule, avec deux points en dessous. Le milieu de la langue monte vers le palais."
+  },
+  {
+   "cle": "mara/lire/1-7/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Vous connaissez les 28 lettres. Vous avez vu toutes les lettres de l'alphabet. Passez le test, puis l'examen du niveau 1 pour obtenir votre certificat. Revoir les leçons souvent: c'est la clé pour bien lire."
+  },
+  {
+   "cle": "mara/lire/1-8/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Prêt pour l'examen? 10 questions sur toutes les lettres. Il faut 8 bonnes réponses sur 10 pour ouvrir l'étape 2. Prenez votre temps, et regardez bien les points."
+  },
+  {
+   "cle": "mara/lire/2-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Trois petits signes donnent le son. Une lettre seule ne suffit pas: c'est le petit signe posé dessus ou dessous qui donne la voyelle. Fatha: un petit trait au-dessus « a ». Kasra: un petit trait en dessous « i ». Damma: un petit « wâw » au-dessus « ou ». Fatha = a · Kasra = i · Damma = ou. Le son est court."
+  },
+  {
+   "cle": "mara/lire/2-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Fâ' et Qâf en Warsh. En Warsh, le fâ' ( fâ ) a son point en dessous et le qâf ( qâf ) a un seul point au-dessus. Regardez bien les points: ce sont eux qui font la différence."
+  },
+  {
+   "cle": "mara/lire/2-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-1/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-1/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-1/c7.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Les voyelles brèves: a, i, ou."
+  },
+  {
+   "cle": "mara/lire/2-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "On tire sur la lettre. Quand la voyelle est suivie d'un alif ( alif ), d'un yâ' ( yâ ) ou d'un wâw ( wâw ), on allonge le son: « baa », « bii », « bouu ». On compte environ deux temps, deux fois plus long qu'une voyelle brève. Alif allonge le « a », yâ' le « i », wâw le « ou »."
+  },
+  {
+   "cle": "mara/lire/2-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-2/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-2/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Fatha + alif = aa · Kasra + yâ' = ii · Damma + wâw = ouu."
+  },
+  {
+   "cle": "mara/lire/2-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le signe est doublé, on ajoute un « n ». Quand le signe de la voyelle est doublé, on lit la voyelle suivie d'un petit « n »: « ban », « bin », « boun ». Le tanwîn se trouve seulement à la fin d'un mot. Deux signes = voyelle + « n »: an · in · oun."
+  },
+  {
+   "cle": "mara/lire/2-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-3/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-3/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Tanwîn: an · in · oun, à la fin du mot."
+  },
+  {
+   "cle": "mara/lire/2-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le petit rond: on s'arrête. Le soukoûn est un petit rond posé sur une lettre: elle n'a pas de voyelle, on la prononce tout de suite après la voyelle précédente. Exemple: « ab », « ib », « oub »: le « b » est sec et court. Soukoûn = pas de voyelle sur la lettre: on s'arrête."
+  },
+  {
+   "cle": "mara/lire/2-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-4/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-4/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant lire et reconnaître ces sons. Le soukoûn arrête la lettre: ab · ib · oub."
+  },
+  {
+   "cle": "mara/lire/2-5/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le petit « w »: on appuie. La chadda ressemble à un petit « w » posé sur la lettre: elle compte pour deux lettres. On appuie sur la lettre. Exemple: « abb », « ibb », « oubb »: on entend le « b » deux fois. Chadda = lettre doublée: on appuie dessus."
+  },
+  {
+   "cle": "mara/lire/2-5/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-5/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-5/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-5/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Touche chaque syllabe. Écoute le son, puis répète-le à voix haute, plusieurs fois. Écoute surtout la fin du son: c'est elle qui change."
+  },
+  {
+   "cle": "mara/lire/2-5/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant lire et reconnaître ces sons. La chadda double la lettre: abb · ibb · oubb."
+  },
+  {
+   "cle": "mara/lire/3-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Une lettre a 4 formes. En arabe, les lettres d'un mot sont reliées entre elles, comme en écriture cursive. Selon sa place dans le mot, une lettre change un peu: seule, au début, au milieu ou à la fin. Le corps et les points restent les mêmes. Seule · Début · Milieu · Fin: on reconnaît la lettre à ses points."
+  },
+  {
+   "cle": "mara/lire/3-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+  },
+  {
+   "cle": "mara/lire/3-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Suite. Compare la forme de début avec la forme seule."
+  },
+  {
+   "cle": "mara/lire/3-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Le corps de la lettre change peu: regarde ses points."
+  },
+  {
+   "cle": "mara/lire/3-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+  },
+  {
+   "cle": "mara/lire/3-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Même crochet, points différents: jîm dessous, hâ aucun, khâ dessus."
+  },
+  {
+   "cle": "mara/lire/3-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+  },
+  {
+   "cle": "mara/lire/3-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Les « dents » de sîn chîn, la boucle de sâd dâd."
+  },
+  {
+   "cle": "mara/lire/3-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+  },
+  {
+   "cle": "mara/lire/3-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. tâ emphatique zâ emphatique ont un trait droit, 'ayn ghayn une boucle ouverte."
+  },
+  {
+   "cle": "mara/lire/3-5/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+  },
+  {
+   "cle": "mara/lire/3-5/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Suite. Compare la forme de début avec la forme seule."
+  },
+  {
+   "cle": "mara/lire/3-5/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. En Warsh: fâ point dessous, qâf un point dessus."
+  },
+  {
+   "cle": "mara/lire/3-6/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Six lettres ne s'attachent pas à gauche. Ces six lettres s'accrochent à la lettre qui les précède, mais jamais à celle qui les suit. Après elles, la lettre suivante repart sous sa forme de début. Elles n'ont donc que deux formes: seule et fin. alif dâl dhâl râ zây wâw: pas de forme de début ni de milieu."
+  },
+  {
+   "cle": "mara/lire/3-6/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Regarde les 4 formes. Touche le haut-parleur pour entendre la lettre. Cherche ce qui reste pareil dans chaque forme: c'est le corps de la lettre, et les points."
+  },
+  {
+   "cle": "mara/lire/3-6/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Suite. Compare la forme de début avec la forme seule."
+  },
+  {
+   "cle": "mara/lire/3-6/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître ces lettres dans un mot. Retiens-les: alif dâl dhâl râ zây wâw."
+  },
+  {
+   "cle": "mara/lire/4-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Yâ' et wâw consonnes. Un yâ' ou un wâw qui porte une voyelle brève est une vraie consonne: « ya-doun », « wa-la-doun ». Il ne prolonge pas le son. Compare avec « dîn » et « noûr » où ils allongent le son."
+  },
+  {
+   "cle": "mara/lire/4-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/4-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le hamza. Le hamza ( hamza ) est un petit arrêt dans la gorge. Il peut s'écrire seul ou sur un alif ( alif ), un wâw ou un yâ' . « ka'soun », « samâ'oun », « hâ'itoun »: on marque l'arrêt, puis on continue."
+  },
+  {
+   "cle": "mara/lire/4-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/4-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lire des mots avec alif dâl dhâl râ zây wâw. alif dâl dhâl râ zây wâw ne s'attachent pas à la lettre suivante: on laisse un petit espace dans le mot. « bâ-boun », « dâ-roun », « dhou-bâ-ba-toun »: la lettre d'après repart de zéro."
+  },
+  {
+   "cle": "mara/lire/4-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/4-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "La lettre doublée. La chadda double la lettre: « touffâhatoun » se lit « touf-fâ-ha-toun ». On appuie sur la lettre: on l'entend deux fois."
+  },
+  {
+   "cle": "mara/lire/4-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/4-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/5-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lire un mot. Lire un mot, c'est lire chaque lettre avec sa voyelle, de droite à gauche, puis les assembler. Ici, tu lis des mots courts: trois voyelles brèves et, à la fin, le tanwîn « oun » (le signe doublé)."
+  },
+  {
+   "cle": "mara/lire/5-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/5-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Les sons longs. Quand un alif, un yâ' ou un wâw prolonge la voyelle, on tire sur le son: « bâ-boun », « kabî-roun », « noû-roun ». Rappel: alif dâl dhâl râ zây wâw ne s'attachent pas à la lettre suivante. Dans, le râ reste séparé."
+  },
+  {
+   "cle": "mara/lire/5-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-2/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/5-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le soukoûn dans un mot. Le petit rond arrête la lettre: on la dit avec la syllabe d'avant. « najmoun » se lit « naj-moun », pas « na-ja-moun ». Fais attention à la dernière lettre: à l'arrêt, le tanwîn n'est pas prononcé, mais ici tu le lis en entier."
+  },
+  {
+   "cle": "mara/lire/5-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/5-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Chadda, « ay » et « aw ». La chadda double la lettre: « jaddoun » se lit « jad-doun ». On appuie sur la lettre et on l'entend deux fois. Un yâ' ou un wâw avec soukoûn après une fatha donne « ay » et « aw »: « khay-roun », « yaw-moun »."
+  },
+  {
+   "cle": "mara/lire/5-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis chaque mot. Cache la ligne du milieu, lis le mot à voix haute, puis vérifie."
+  },
+  {
+   "cle": "mara/lire/5-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais lire ces mots lettre par lettre. Voyelle + lettre, de droite à gauche, jusqu'au bout du mot."
+  },
+  {
+   "cle": "mara/lire/5-5/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "S'arrêter sur un mot. À la fin d'une phrase, on s'arrête sur le dernier mot. Le tanwîn (le « oun » doublé) ne se prononce plus: « bâboun » devient « bâb ». Dans un texte, tu lis « bâboun » au milieu d'une phrase et « bâb » quand tu t'arrêtes."
+  },
+  {
+   "cle": "mara/lire/5-5/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis, puis arrête-toi. Lis le mot entier, puis dis-le comme si tu t'arrêtais."
+  },
+  {
+   "cle": "mara/lire/5-5/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lis, puis arrête-toi. Lis le mot entier, puis dis-le comme si tu t'arrêtais."
+  },
+  {
+   "cle": "mara/lire/5-5/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais t'arrêter sur un mot. À l'arrêt, on ne dit pas le « oun » de la fin."
+  },
+  {
+   "cle": "mara/lire/6-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "La sourate qui ouvre le Coran. Tu connais maintenant les lettres, les voyelles et les signes. Tu peux commencer à lire. Pour chaque verset: écoute, répète, puis lis seul. Texte du Mushaf (Complexe Roi Fahd), récitation d'Al-Hussary."
+  },
+  {
+   "cle": "mara/lire/6-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 1. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 2. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 3. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-1/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 4. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-1/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu as lu les 4 premiers versets de la Fâtiha. Écoute, répète, puis lis seul."
+  },
+  {
+   "cle": "mara/lire/6-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 5. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 6. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 7. Écoute, puis lis à voix haute en suivant le texte du doigt, de droite à gauche."
+  },
+  {
+   "cle": "mara/lire/6-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu as lu toute la Fâtiha. Relis-la chaque jour, à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Al-Ikhlâs. Sourate n° 112 du Coran, 4 versets. Pour chaque verset: écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche. Écoute d'abord, lis ensuite."
+  },
+  {
+   "cle": "mara/lire/6-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 1. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 2. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 3. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-3/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 4. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-3/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu as lu toute la sourate Al-Ikhlâs. Relis-la chaque jour, à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Al-Falaq. Sourate n° 113 du Coran, 5 versets. Pour chaque verset: écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche. Écoute d'abord, lis ensuite."
+  },
+  {
+   "cle": "mara/lire/6-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 1. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 2. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 3. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-4/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 4. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-4/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 5. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-4/c7.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu as lu toute la sourate Al-Falaq. Relis-la chaque jour, à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "An-Nâs. Sourate n° 114 du Coran, 6 versets. Pour chaque verset: écoute, répète, puis lis seul en suivant le texte du doigt, de droite à gauche. Écoute d'abord, lis ensuite."
+  },
+  {
+   "cle": "mara/lire/6-5/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 1. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 2. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 3. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 4. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 5. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c7.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Verset 6. Écoute, puis lis à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-5/c8.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu as lu toute la sourate An-Nâs. Relis-la chaque jour, à voix haute."
+  },
+  {
+   "cle": "mara/lire/6-6/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Un lâm qui change de son. Dans le mot « Allah », le deuxième lâm ne se dit pas toujours pareil. Il est tantôt lourd (tafkhîm), tantôt léger (tarqîq). Tout dépend de la voyelle juste avant lui. On regarde la voyelle qui précède."
+  },
+  {
+   "cle": "mara/lire/6-6/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Après une fatha ou une damma: lourd. La bouche se remplit et la langue se creuse: le son est épais. Exemples: · · · fatha ou damma avant lâm lourd."
+  },
+  {
+   "cle": "mara/lire/6-6/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Après une kasra: léger. La bouche reste fine, la langue ne se creuse pas: le son est mince. Exemples: · · · kasra avant lâm léger."
+  },
+  {
+   "cle": "mara/lire/6-6/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "« Bismi llâhi ». Écoute le lâm de « Allah » après la kasra de « bismi »."
+  },
+  {
+   "cle": "mara/lire/6-6/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "« Huwa llâhu ». Écoute le lâm de « Allah » après « huwa » (fatha)."
+  },
+  {
+   "cle": "mara/lire/6-6/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais dire le lâm de « Allah » lourd ou léger. Fatha ou damma: lourd. Kasra: léger."
+  },
+  {
+   "cle": "mara/lire/7-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le makhraj: d'où sort le son. Le makhraj (au pluriel makhârij) est l'endroit précis où une lettre prend naissance. Bien placer chaque lettre, c'est lire le Coran sans changer le sens des mots."
+  },
+  {
+   "cle": "mara/lire/7-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Cinq grandes zones. 1. La cavité de la bouche (al-jawf): les voyelles longues. 2. La gorge (al-halq): 6 lettres. 3. La langue (al-lisân): 18 lettres. 4. Les lèvres (ach-chafatayn): 4 lettres. 5. Le nez (al-khaychoûm): la nasalisation, appelée ghunna."
+  },
+  {
+   "cle": "mara/lire/7-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Les voyelles longues. Les trois voyelles longues sortent de l'air qui traverse la bouche et la gorge: alif après une fatha, wâw après une damma, yâ après une kasra. Aucun point de contact: on laisse l'air et la voix sortir, sans toucher ni la langue ni les lèvres."
+  },
+  {
+   "cle": "mara/lire/7-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant situer ces lettres. 5 zones: cavité, gorge, langue, lèvres, nez."
+  },
+  {
+   "cle": "mara/lire/7-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le fond de la gorge. Deux lettres sortent tout au fond: hamza (hamza) et hâ léger (hâ'). Ce sont les plus profondes de toutes les lettres."
+  },
+  {
+   "cle": "mara/lire/7-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le milieu de la gorge. Au milieu de la gorge sortent 'ayn ('aïn) et hâ (hâ' appuyé). La gorge se resserre légèrement."
+  },
+  {
+   "cle": "mara/lire/7-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le haut de la gorge. En haut de la gorge, côté bouche, sortent ghayn (ghayn) et khâ (khâ'). Elles frottent contre le fond du palais."
+  },
+  {
+   "cle": "mara/lire/7-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant situer ces lettres. Fond: hamza hâ léger · Milieu: 'ayn hâ · Haut: ghayn khâ."
+  },
+  {
+   "cle": "mara/lire/7-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le fond de la langue. Le fond de la langue touche le palais mou: qâf (qâf) sort tout au fond, kâf (kâf) un peu plus en avant. Dans l'écriture Warsh, le qâf prend un point au-dessus."
+  },
+  {
+   "cle": "mara/lire/7-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le milieu de la langue. Le milieu de la langue touche le palais dur: jîm (jîm), chîn (chîn) et yâ (yâ')."
+  },
+  {
+   "cle": "mara/lire/7-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le bord de la langue. Le côté de la langue touche les molaires du haut: dâd (dâd). C'est une lettre propre à l'arabe, lourde et appuyée."
+  },
+  {
+   "cle": "mara/lire/7-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant situer ces lettres. Fond: qâf kâf · Milieu: jîm chîn yâ · Côté: dâd."
+  },
+  {
+   "cle": "mara/lire/7-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le bord avant et le bout. Le bord avant de la langue contre les gencives du haut: lâm (lâm). Le bout de la langue contre les gencives du haut: noûn (noûn), et râ (râ') un peu plus en arrière."
+  },
+  {
+   "cle": "mara/lire/7-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le bout et la base des dents du haut. Le bout de la langue touche la base des incisives du haut: tâ (tâ'), dâl (dâl) et tâ emphatique (ṭâ')."
+  },
+  {
+   "cle": "mara/lire/7-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le bout et les dents du bas. Le bout de la langue s'approche des incisives du bas: sîn (sîn), zây (zây) et sâd (ṣâd). Ce sont les lettres qui sifflent."
+  },
+  {
+   "cle": "mara/lire/7-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le bout entre les dents. Le bout de la langue touche le bord des incisives du haut: thâ (thâ'), dhâl (dhâl) et zâ emphatique (ẓâ'). On voit le bout de la langue entre les dents."
+  },
+  {
+   "cle": "mara/lire/7-4/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant situer ces lettres. L N R: gencives · tâ dâl tâ emphatique: base des dents · sîn zây sâd: siffler · thâ dhâl zâ emphatique: entre les dents."
+  },
+  {
+   "cle": "mara/lire/7-5/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "La lèvre du bas et les dents. L'intérieur de la lèvre du bas touche le bout des incisives du haut: fâ (fâ'). Dans l'écriture Warsh, le fâ' prend un point en dessous."
+  },
+  {
+   "cle": "mara/lire/7-5/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Les deux lèvres. Les deux lèvres se joignent pour bâ (bâ') et mîm (mîm). Pour wâw (wâw), les lèvres s'arrondissent sans se fermer."
+  },
+  {
+   "cle": "mara/lire/7-5/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Le nez: la ghunna. La ghunna est un son nasal qui sort du nez. Elle accompagne le noûn et le mîm quand ils portent une chadda: on la tient environ deux temps."
+  },
+  {
+   "cle": "mara/lire/7-5/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais maintenant situer ces lettres. Lèvre du bas: fâ · Deux lèvres: bâ mîm wâw · Nez: ghunna."
+  },
+  {
+   "cle": "mara/lire/8-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Les lectures ne changent pas le texte. Toutes les lectures reconnues transmettent le même Coran. Elles diffèrent surtout par la façon de dire certains mots. Warsh, transmetteur de Nâfi', a ses particularités. Tu vas en voir les principales. Même texte, façons de dire différentes."
+  },
+  {
+   "cle": "mara/lire/8-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Quatre points à connaître. 1. Le naql: la voyelle de la hamza passe à la lettre qui la précède. 2. Le madd al-badal: la voyelle longue après une hamza peut être allongée. 3. Le lâm lourd après certaines lettres ( sâd tâ emphatique zâ emphatique ). 4. L'écriture: le fâ' a son point en dessous et le qâf au-dessus: fâ et qâf. Naql · madd badal · lâm lourd · écriture."
+  },
+  {
+   "cle": "mara/lire/8-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Suivre ton oustaz. Certaines longueurs et certains cas dépendent de la voie (riwâya) suivie: respecte celle que t'enseigne ton oustaz. Les leçons suivantes présentent chaque point simplement. En cas de doute, demande à ton oustaz."
+  },
+  {
+   "cle": "mara/lire/8-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu connais les grandes particularités de Warsh. 4 points: naql, madd badal, lâm lourd, écriture."
+  },
+  {
+   "cle": "mara/lire/8-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "La hamza donne sa voyelle. Quand un mot commence par une hamza et que le mot précédent finit par une lettre sâkin, Warsh fait passer la voyelle de la hamza à cette lettre. La hamza disparaît alors à la lecture. La voyelle de la hamza passe à la lettre sâkin avant elle."
+  },
+  {
+   "cle": "mara/lire/8-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "« qad aflaha » se dit « qadaflaha ». Le dâl sâkin de « qad » prend la voyelle fatha de la hamza de « aflaha ». La hamza ne se prononce plus. On lit donc « qa-da-fla-ha » en un seul souffle. qad aflaha qadaflaha."
+  },
+  {
+   "cle": "mara/lire/8-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Il y a des exceptions. Le naql ne s'applique pas dans tous les cas (par exemple quand la lettre avant la hamza est une lettre de madd). Les exceptions se mémorisent avec ton oustaz, mot après mot. Règle générale + exceptions à apprendre."
+  },
+  {
+   "cle": "mara/lire/8-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais ce qu'est le naql. La hamza passe sa voyelle, puis disparaît."
+  },
+  {
+   "cle": "mara/lire/8-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lâm lourd après sâd tâ emphatique zâ emphatique. En Warsh, un lâm qui a une fatha (ou une chadda avec fatha), précédé de sâd, tâ emphatique ou zâ emphatique, se dit lourd. La bouche se remplit comme pour la lettre qui précède. sâd tâ emphatique zâ emphatique + lâm avec fatha lourd."
+  },
+  {
+   "cle": "mara/lire/8-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lourd. Dans chacun, le lâm suit sâd tâ emphatique ou zâ emphatique. Écoute et répète en remplissant la bouche."
+  },
+  {
+   "cle": "mara/lire/8-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Léger. Ici le lâm suit une autre lettre: il reste léger. Autre lettre avant lâm léger."
+  },
+  {
+   "cle": "mara/lire/8-3/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître le lâm lourd de Warsh. sâd tâ emphatique zâ emphatique avant le lâm lourd."
+  },
+  {
+   "cle": "mara/lire/8-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Une voyelle longue après la hamza. Le madd al-badal, c'est une voyelle longue ( alif wâw yâ ) qui vient juste après une hamza, dans le même mot. Exemples: · · hamza puis voyelle longue = madd al-badal."
+  },
+  {
+   "cle": "mara/lire/8-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Un madd qui s'allonge. En Warsh, ce madd peut être allongé (souvent 4 ou 6 temps, selon la voie suivie). Retiens l'idée: il est plus long qu'un madd naturel de 2 temps. Plus long qu'un madd naturel; longueur à confirmer avec l'oustaz."
+  },
+  {
+   "cle": "mara/lire/8-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais reconnaître le madd al-badal. hamza + voyelle longue."
+  },
+  {
+   "cle": "mara/lire/9-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Selon la lettre qui suit. Quand un noûn sâkin ou un tanwîn est suivi d'une lettre, on applique une règle selon cette lettre. Il y en a quatre: izhâr, idghâm, iqlâb et ikhfâ'. Quatre règles, selon la lettre suivante."
+  },
+  {
+   "cle": "mara/lire/9-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Clair: 6 lettres de gorge. Devant hamza hâ léger 'ayn hâ ghayn khâ, le noûn se dit net, sans fusion. Lettres de gorge: noûn clair."
+  },
+  {
+   "cle": "mara/lire/9-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Fusion: yâ râ mîm lâm wâw noûn. Devant yâ râ mîm lâm wâw noûn, le noûn se fond dans la lettre suivante. Avec ghunna (nasalisation) pour yâ noûn mîm wâw; sans ghunna pour râ lâm. Fusion avec yâ râ mîm lâm wâw noûn."
+  },
+  {
+   "cle": "mara/lire/9-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Changement: devant bâ. Devant bâ, le noûn se change en mîm, avec ghunna. Devant bâ: noûn mîm."
+  },
+  {
+   "cle": "mara/lire/9-1/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Dissimulation: 15 lettres. Devant les 15 autres lettres ( tâ thâ jîm dâl dhâl zây sîn chîn sâd dâd tâ emphatique zâ emphatique fâ qâf kâf ), le noûn est à moitié dit, avec ghunna. 15 lettres: noûn dissimulé."
+  },
+  {
+   "cle": "mara/lire/9-1/c6.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu connais les 4 règles du noûn sâkin et du tanwîn. Izhâr · idghâm · iqlâb · ikhfâ'."
+  },
+  {
+   "cle": "mara/lire/9-2/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Selon la lettre qui suit. Pour un mîm sâkin, il y a trois cas. Trois règles pour le mîm sâkin."
+  },
+  {
+   "cle": "mara/lire/9-2/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Devant bâ. Devant bâ, le mîm est à moitié dit, avec ghunna. Devant bâ: ikhfâ' chafawî."
+  },
+  {
+   "cle": "mara/lire/9-2/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Devant mîm. Devant mîm, les deux mîm se fondent en un seul, avec ghunna. Devant mîm: idghâm."
+  },
+  {
+   "cle": "mara/lire/9-2/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Devant toutes les autres lettres. Devant les autres lettres, le mîm est dit net, sans ghunna. Attention surtout devant wâw et fâ: ne le fonds pas. Autres lettres: mîm clair."
+  },
+  {
+   "cle": "mara/lire/9-2/c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu connais les 3 règles du mîm sâkin. bâ dissimulé · mîm fusion · autres clair."
+  },
+  {
+   "cle": "mara/lire/9-3/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Un petit écho. La qalqala est un petit rebond du son sur une lettre sâkin, comme un léger écho. Elle concerne cinq lettres: qâf tâ emphatique bâ jîm dâl. 5 lettres: qâf tâ emphatique bâ jîm dâl."
+  },
+  {
+   "cle": "mara/lire/9-3/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Rebondir sans ajouter de voyelle. On fait rebondir la lettre sans lui donner de voyelle claire. Elle est plus forte à la fin d'un mot, quand on s'arrête dessus. Écho léger, sans voyelle."
+  },
+  {
+   "cle": "mara/lire/9-3/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu connais les lettres de la qalqala. qâf tâ emphatique bâ jîm dâl."
+  },
+  {
+   "cle": "mara/lire/9-4/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "À l'arrêt, on met un soukoûn. Quand on s'arrête sur un mot, on dit sa dernière lettre avec un soukoûn, sans sa voyelle. Le tanwîn de la damma et de la kasra disparaît. Arrêt: dernière lettre en soukoûn."
+  },
+  {
+   "cle": "mara/lire/9-4/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Trois cas. Le tanwîn avec fatha devient un son long « â ». La lettre tâ marbouta (tâ' marbûta) se lit comme un « h ». Le reste des cas se précise avec ton oustaz. Tanwîn fatha « â » · tâ marbouta h."
+  },
+  {
+   "cle": "mara/lire/9-4/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Après un arrêt, on reprend le texte. On reprend là où il est logique de le faire, de préférence au début d'une phrase, pour ne pas changer le sens. Respecte les signes d'arrêt du mushaf. Reprendre sans changer le sens."
+  },
+  {
+   "cle": "mara/lire/9-4/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo! Tu sais t'arrêter et reprendre. Arrêt: soukoûn."
   }
  ]
 }
