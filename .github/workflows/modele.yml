@@ -66,9 +66,8 @@ jobs:
             echo "" >> $R; echo "## $v" >> $R
             # 1) ElevenLabs : transcription mot à mot avec horodatage
             if [ -n "$ELEVENLABS_API_KEY" ]; then
-              ffmpeg -v error -y -i "$f" -vn -ac 1 -ar 16000 -b:a 48k $W/a.mp3
               code=$(curl -s -o $W/stt.json -w "%{http_code}" -X POST https://api.elevenlabs.io/v1/speech-to-text \
-                -H "xi-api-key: $ELEVENLABS_API_KEY" -F model_id=scribe_v1 -F language_code=fr -F file=@$W/a.mp3)
+                -H "xi-api-key: $ELEVENLABS_API_KEY" -F model_id=scribe_v1 -F language_code=fr -F "file=@$f;type=video/mp4") || code=000
               echo "### ElevenLabs (code $code)" >> $R
               if [ "$code" = "200" ]; then
                 jq -r '.text' $W/stt.json >> $R
@@ -85,7 +84,7 @@ jobs:
               for essai in 1 2; do
                 code=$(curl -s -o $W/rep.json -w "%{http_code}" -X POST \
                   "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent" \
-                  -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @$W/req.json)
+                  -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @$W/req.json) || code=000
                 [ "$code" = "503" ] || break
                 sleep 30
               done
