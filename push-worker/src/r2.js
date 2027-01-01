@@ -10,6 +10,7 @@
           telegram/<auteur>/<son>.mp3      (drouss, raajas, wolofal des chaînes Telegram ; source : branche sons-telegram du dépôt)
           kourels/<kourel>/<événement>/<son>.mp3 et kourels/<kourel>/img/*.webp (Médias · Kourels, publics ; source : branche sons-telegram)
           albums/<album>/f/<n>.jpg et t/<n>.webp (albums photos du Dahira ; source : branche albums-photos)
+          mara/<partie>/<leçon>/<carte>.mp3 (voix off de Mara, voix clonée ; envoyées par le workflow voix-r2, retirables)
           kurel/<kurel>/<son>.mp3          (sons des kurels, RÉSERVÉS aux membres : jamais lus par /son, seulement par /kurel-son avec un compte autorisé) */
 import { KHUTBAS_RAF } from "./khutbas.js";
 import { SONS_SITE, VIDEOS_SITE } from "./site_sons.js";
@@ -52,10 +53,11 @@ export async function lireSon(req, env, chemin, autorise = false) {
   const prive = k.startsWith("kurel/");
   const base = { "access-control-allow-origin": "*", "accept-ranges": "bytes", "cache-control": prive ? "private, max-age=3600" : "public, max-age=604800" };
   if (prive && !autorise) return new Response("réservé aux membres", { status: 403, headers: base });
+  const mara = k.startsWith("mara/"); // voix off de Mara : envoyées directement dans R2 par le workflow voix-r2, sans autre source
   const src = SOURCE.get(k);
-  if (!src) return new Response("introuvable", { status: 404, headers: base });
+  if (!src && !mara) return new Response("introuvable", { status: 404, headers: base });
   const o = env.R2 ? await env.R2.get(k, { range: req.headers, onlyIf: req.headers }) : null;
-  if (!o) return prive ? new Response("pas encore copié", { status: 404, headers: base }) : Response.redirect(src, 302);
+  if (!o) return prive || mara ? new Response("pas encore là", { status: 404, headers: base }) : Response.redirect(src, 302);
   const h = new Headers(base);
   o.writeHttpMetadata(h);
   h.set("etag", o.httpEtag);

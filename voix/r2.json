@@ -1,0 +1,29 @@
+{
+ "lot": "lire-0-1",
+ "items": [
+  {
+   "cle": "mara/lire/0-1/c1.mp3",
+   "voice": "nom:Mara",
+   "model": "eleven_v3",
+   "text": "Lire le Coran soi-même. Ce cours t'apprend à lire le Coran toi-même, en lecture Warsh, en partant de zéro. Lire soi-même, c'est pouvoir réciter sans dépendre d'une récitation entendue, et prier en comprenant ce que l'on lit dans le texte. Le but : lire le texte du Coran avec exactitude."
+  },
+  {
+   "cle": "mara/lire/0-1/c2.mp3",
+   "voice": "nom:Mara",
+   "model": "eleven_v3",
+   "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+  },
+  {
+   "cle": "mara/lire/0-1/c3.mp3",
+   "voice": "nom:Mara",
+   "model": "eleven_v3",
+   "text": "De la patience, un peu chaque jour. Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare. Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire. Régularité avant rapidité."
+  },
+  {
+   "cle": "mara/lire/0-1/c4.mp3",
+   "voice": "nom:Mara",
+   "model": "eleven_v3",
+   "text": "Bravo ! Tu sais pourquoi tu apprends et comment avancer. Un peu chaque jour."
+  }
+ ]
+}

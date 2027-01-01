@@ -1,0 +1,70 @@
+# Voix off de Mara (voix clonée) : génère les sons avec ElevenLabs et les envoie DIRECTEMENT dans R2 (bucket maraxib-medias).
+# Aucun son n'est enregistré dans le dépôt : seul un petit rapport texte y est gardé. Les sons se retirent de R2 quand on veut.
+# voix/r2.json : {"lot":"...","items":[{"cle":"mara/lire/0-1/c1.mp3","voice":"nom:Mara","model":"eleven_v3","text":"..."}]}
+# Écoute : https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/<cle>
+name: Voix Mara vers R2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "voix/r2.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voix-r2
+  cancel-in-progress: false
+
+jobs:
+  voix-r2:
+    runs-on: ubuntu-latest
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Générer et envoyer dans R2
+        run: |
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          lot=$(jq -r '.lot' voix/r2.json)
+          mkdir -p assets/voix/r2 /tmp/out
+          rapport="assets/voix/r2/$lot.txt"; : > "$rapport"
+          curl -s "https://api.elevenlabs.io/v1/voices" -H "xi-api-key: $ELEVENLABS_API_KEY" > /tmp/voix.json
+          n=$(jq '.items|length' voix/r2.json)
+          for i in $(seq 0 $((n-1))); do
+            cle=$(jq -r ".items[$i].cle" voix/r2.json)
+            voice=$(jq -r ".items[$i].voice" voix/r2.json)
+            case "$voice" in nom:*) nom="${voice#nom:}"; voice=$(jq -r --arg n "$nom" '[.voices[]? | select(.name|ascii_downcase|startswith($n|ascii_downcase))][0].voice_id // empty' /tmp/voix.json);; esac
+            [ -z "$voice" ] && { echo "$cle: voix introuvable" >> "$rapport"; continue; }
+            body=$(jq -c ".items[$i] | {text, model_id: (.model // \"eleven_v3\")}" voix/r2.json)
+            f="/tmp/out/$i.mp3"
+            code=$(curl -s -o "$f" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
+              -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body")
+            if [ "$code" != "200" ]; then echo "$cle: erreur ElevenLabs $code $(head -c 300 "$f" | tr '\n' ' ')" >> "$rapport"; continue; fi
+            if npx --yes wrangler@3 r2 object put "maraxib-medias/$cle" --file "$f" --content-type audio/mpeg --remote > /tmp/put.log 2>&1; then
+              echo "$cle: ok $(stat -c %s "$f") octets dans R2" >> "$rapport"
+            else
+              echo "$cle: erreur R2 $(tail -c 300 /tmp/put.log | tr '\n' ' ')" >> "$rapport"
+            fi
+          done
+          rm -rf /tmp/out
+          sleep 5
+          A="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev"
+          for cle in $(jq -r '.items[].cle' voix/r2.json); do
+            curl -s -m 30 -o /dev/null -r 0-1023 -w "écoute $cle : %{http_code} %{content_type}\n" "$A/son/$cle" >> "$rapport" || true
+          done
+          cat "$rapport"
+      - name: Enregistrer le rapport (texte seulement)
+        run: |
+          git config user.name "MaraXib Digital"
+          git config user.email "noreply@anthropic.com"
+          git add assets/voix/r2
+          git commit -m "Voix Mara vers R2 : $(jq -r '.lot' voix/r2.json)" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
