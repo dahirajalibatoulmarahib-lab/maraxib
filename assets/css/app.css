@@ -3355,7 +3355,7 @@ a.wm-une-t{text-decoration:none;color:inherit}.wm-une-b a{transition:transform .
 .kc-i{display:block;font:600 max(10px,3.5cqw)/1.2 "Oswald","Poppins",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#0B6468;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kc-i em{font-style:normal;color:#9A7420}
 .kc-i.kc-ph2{font:500 max(10px,3.1cqw)/1.3 "Literata",serif;text-transform:none;letter-spacing:0;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#1E4A47}
-.kc-p{position:absolute;right:3.5cqw;bottom:4.2cqw;display:inline-flex;align-items:center;gap:1.2cqw;padding:max(3px,1cqw) max(9px,2.8cqw);border-radius:999px;background:linear-gradient(90deg,#0B6468,#143F3C);color:#fff;font:600 max(10px,2.9cqw)/1.2 "Oswald","Poppins",sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 .8cqw 2.2cqw rgba(0,0,0,.28)}
+.kc-p{position:absolute;right:3.5cqw;top:4.2cqw;display:inline-flex;align-items:center;gap:1.2cqw;padding:max(3px,1cqw) max(9px,2.8cqw);border-radius:999px;background:linear-gradient(90deg,#0B6468,#143F3C);color:#fff;font:600 max(10px,2.9cqw)/1.2 "Oswald","Poppins",sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 .8cqw 2.2cqw rgba(0,0,0,.28)}
 .kc-p svg{width:max(10px,2.9cqw);height:max(10px,2.9cqw)}
 .kc-z .ann-pts{margin-top:8px}
 @media (min-width:900px){.kc{flex-basis:46%}}
