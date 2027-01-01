@@ -148,7 +148,7 @@
     ["1895 · 1902", "7 ans", "d'exil au Gabon, du 21 septembre 1895 au 11 novembre 1902, à Mayumba puis à Lambaréné. Il signe la décision du Conseil privé par la sourate al-Ikhlas.", "Le Soleil · Moustapha Samb, Éditions UCAD"],
     ["1903 · 1907", "4 ans", "en Mauritanie, à Sarsara, auprès de Cheikh Sidiya, de juin 1903 à avril 1907.", "Le Soleil · SenePlus"],
     ["1907 · 1927", "20 ans", "en résidence surveillée : quatre ans et demi à Thiéyène, dans le Djolof, puis quinze ans à Diourbel, à prier, méditer et écrire.", "Le Soleil · Moustapha Samb, Éditions UCAD"],
-    ["Ses écrits", "7 tonnes", "d'écrits : xassidas, poèmes et traités, écrits en grande partie pendant ses épreuves.", "Selon la tradition mouride · aucun décompte écrit publié", 1],
+    ["1868 · 1927", "7 tonnes", "et demie d'écrits, selon la tradition. Personne ne les a jamais pesés : Serigne Fallou disait que sept dromadaires auraient peine à les porter. Du premier poème, Sindid, en 1868, au dernier, en 1927.", "« Les écrits du Cheikh et la littérature mouride d'expression arabe », chap. 20", 1],
   ];
   const HER = [
     ["18 Safar", "6 583 278", "personnes au Grand Magal de Touba en 2025. Le Magal commémore son départ en exil, le 18 Safar : l'épreuve est devenue une fête.", "Comité d'organisation du Grand Magal"],
@@ -176,7 +176,7 @@
     { i: ST, o: "50% 42%", a: "1895", j: "21 septembre", t: "L'exil au Gabon", p: ["Le 10 août, l'administration coloniale le fait arrêter à Djéwol. Le 21 septembre, il part en exil pour le Gabon. Le Grand Magal du 18 Safar commémore ce départ.", "Face à la colonisation, il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture."] },
     { i: PX(2), o: "50% 10%", a: "1903", j: "Saint-Louis", t: "« Je suis le captif d'Allah »", p: ["De retour au Sénégal le 11 novembre 1902, il est convoqué à Saint-Louis par le gouverneur. Sa réponse : « Je suis le captif d'Allah. »", "Le 19 juin 1903, il part pour un second exil, en Mauritanie, auprès de Cheikh Sidiya. Sa renommée s'étend jusqu'au Hedjaz."] },
     { i: "assets/histoire/st_disciples.webp", o: "50% 20%", a: "1912", j: "13 janvier", t: "Diourbel", p: ["Après Thiéyène, dans le Djolof, il s'installe à Diourbel, à Keur Gou Mak, où il passe quinze ans à prier, méditer et écrire.", "À la foule qui l'acclame, il rappelle qu'il n'est qu'un serviteur de Dieu et du Prophète ﷺ."] },
-    { i: PX(6), o: "50% 35%", a: "Xassidas", t: "Son œuvre", p: ["Ses écrits sont innombrables : sept tonnes, selon la tradition mouride. Son frère, Serigne Massamba Mbacké, les a transcrits pour qu'ils soient chantés : ce sont les xassidas.", "Sa voie repose sur le savoir, l'éducation de l'âme, le travail, la khidma et l'adoration."], l: ["#les-xassidas", "Def sa drouss", "ongletX='drous'"] },
+    { i: PX(6), o: "50% 35%", a: "Xassidas", t: "Son œuvre", p: ["Ses écrits sont innombrables : sept tonnes et demie, selon la tradition, que personne n'a jamais pesées. Son frère, Serigne Massamba Mbacké, les a transcrits pour qu'ils soient chantés : ce sont les xassidas.", "Sa voie repose sur le savoir, l'éducation de l'âme, le travail, la khidma et l'adoration."], l: ["#les-xassidas", "Def sa drouss", "ongletX='drous'"] },
     { i: ST, o: "50% 18%", a: "1927", j: "19 juillet", t: "Son rappel à Dieu", p: ["En novembre 1925, il demande l'autorisation de bâtir la grande mosquée de Touba.", "Le 19 juillet 1927, il est rappelé à Dieu à Diourbel, puis inhumé à Touba, à côté de l'emplacement de la mosquée."] },
     { i: PX(5), o: "50% 50%", a: "1963", j: "7 juin", t: "La grande mosquée", p: ["Son fils aîné, Serigne Mouhamadou Moustapha Mbacké, en pose la première pierre le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.", "En 1949, Serigne Fallou demande à tous les mourides de se réunir à Touba pour le 18 Safar : c'est la naissance du Grand Magal."] },
     { i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", a: "8", j: "khalifa", t: "Ses khalifes", p: ["Depuis 1927, huit khalifes généraux ont guidé les mourides : d'abord ses fils, puis ses petits-fils.", "Depuis le 10 janvier 2018 : Serigne Mountakha Mbacké."], l: ["#mouridisme-khalifes", "Les 8 khalifes", ""] },
@@ -193,7 +193,7 @@
   /* Parcours 3D : chargé seulement à l'ouverture */
   window.xnPar = function () {
     if (window.xnParcours) return window.xnParcours();
-    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=1"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=2"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
   };
   window.xnRecit = function (k) {
     fermeR();
