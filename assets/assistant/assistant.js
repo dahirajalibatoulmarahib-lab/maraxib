@@ -485,10 +485,43 @@ G.gxStop=()=>{taisToi();expr("");};
 /* ---------- Traitement d'une demande ---------- */
 let dernierQ="";
 async function traite(q){try{await traite0(q);}finally{majSug();}}
+/* ---------- Politesse : salutations, ça va, merci, au revoir (01/01/2027) ---------- */
+let ATT_CV=false,ATT_WO=false;
+const R_SALAM=/^(as+ ?)?(sala+m\w*|assala+m\w*|asala+m\w*|aslm|slm)( ?(a?l[ae]y?k[ou]u?m\w*|alaikum|alaykum))?( wa rahmatu\w*)?( ?wa ?llah\w*)?( wa barakatu\w*)?(?= |$)/;
+const R_BONJ=/^(bonjour|bonsoir|bonne matinee|bon apres midi|salut|coucou|hello|hi|hey|bjr|bsr|slt|cc|yo)(?= |$)/;
+const R_CV=/^(ca va|cv|sa va|ca va bien|comment ca va|comment vas tu|comment tu vas|comment allez vous|tu vas bien|vous allez bien|la forme|tu te portes bien|ca roule|ca dit quoi)( mara)?( et toi)?$/;
+const R_WCV=/^(nanga def|na nga def|nangadef|nanga deff|naka nga def|naka nga fanane|naka nga yendoo|jamm nga am|jamm nga fanane|mbaa jamm|mbaa jam|ana waa ker ga|naka waa ker ga)( mara)?( yow nag| yow)?$/;
+const R_BIEN=/^(ca va|ca va bien|ca va et toi|bien|tres bien|tranquille|nickel|super|pas mal|alhamdoulillah|alhamdulillah|alhamdulilah|hamdoulillah|hamdoulilah|hamdulillah|el hamdoulillah|maa ngi fi|mangi fi|maangi fi|maa ngi fi rekk|mangi fi rek|jamm rekk|jamm rek|jamm|jam rek|oui|ok|cool)( mara)?( merci)?( et toi)?( alhamdoulillah| alhamdulillah)?$/;
+const R_BOF=/^(bof|moyen|pas trop|pas bien|fatigue|bof bof|ca va pas)( mara)?$/;
+const R_MERCI=/(^| )(merci|mrc|mci|thanks|barakallah\w*|baarakallah\w*|jazakallah\w*|jerejef\w*|jerrejef|jarajef|dieuredieuf|jaajeuf|jaajef)( |$)/;
+const R_BYE=/^(au revoir|aurevoir|a plus|a bientot|a tout a l heure|a demain|bye|bye bye|bonne nuit|bonne journee|bonne soiree|ciao|tchao|ba beneen|ba benneen|ba beneen yoon|ba suba|ba ci kanam|maa ngi dem|mangi dem|je m en vais|je te laisse)( mara)?( merci)?$/;
+const R_QUI=/^(qui es tu|tu es qui|t es qui|c est qui mara|qui est mara|ton nom|comment tu t appelles|tu t appelles comment|tu sers a quoi|que sais tu faire|tu fais quoi|qu est ce que tu sais faire|que peux tu faire|tu peux faire quoi|kan nga|yow kan nga)( mara)?$/;
+const R_OK=/^(ok|okay|dac|d accord|daccord|cool|super|top|parfait|genial|c est bon|entendu|waaw|waw)( mara)?$/;
+const SAIT="Je peux ouvrir une page, chercher dans les leçons et les livres, lancer un son ou programmer ton Wird.";
+const prA=()=>{try{const p=prenomA();return p?", "+E(p):"";}catch(e){return "";}};
+function politesse(t){
+ const n=t.split(" ").length;
+ if(ATT_CV&&n<=7&&R_BIEN.test(t)){const wo=ATT_WO;ATT_CV=false;dit(wo?"Alhamdulillah ! Lan laa la mën a def ?":"Alhamdulillah ! Qu'est-ce que je peux faire pour toi ?","felicite");return true;}
+ if(ATT_CV&&R_BOF.test(t)){ATT_CV=false;dit("Courage, ça ira mieux inshaa Allah. Je suis là si tu as besoin de quelque chose.","salue");return true;}
+ ATT_CV=false;
+ let rest=t,sal="";const ms=t.match(R_SALAM),mb=ms?null:t.match(R_BONJ);
+ if(ms){sal="salam";rest=t.slice(ms[0].length).trim();}else if(mb){sal="bonj";rest=t.slice(mb[0].length).trim();}
+ rest=rest.replace(/^mara( |$)/,"").trim();
+ const tH=new Date().getUTCHours(),bj=tH<18?"Bonjour":"Bonsoir";
+ const salTxt=sal==="salam"?`Wa ʿalaykum as-salâm${prA()} !`:sal?`${bj}${prA()} !`:"";
+ if(sal&&!rest){dit(`${salTxt} Que puis-je faire pour toi ?`,"salue");return true;}
+ if(R_WCV.test(rest)){ATT_CV=true;ATT_WO=true;dit(`${salTxt?salTxt+" ":""}Maa ngi fi rekk, alhamdulillah ! Yow nag ?`,"salue");return true;}
+ if(R_CV.test(rest)){ATT_CV=true;ATT_WO=false;dit(`${salTxt?salTxt+" ":""}Alhamdulillah, ça va bien, merci ! Et toi ?`,"salue");return true;}
+ if(sal)return {rest,salut:salTxt};
+ if(R_QUI.test(t)){dit(`Je suis <b>${E(GX_NOM)}</b>, ton guide MaraXib. ${SAIT}`,"salue");return true;}
+ if(R_BYE.test(t)){const wo=/^(ba |maa ngi dem|mangi dem)/.test(t);dit(wo?"Ba beneen yoon, inshaa Allah !":/nuit/.test(t)?"Bonne nuit, que Dieu te garde !":/journee/.test(t)?"Bonne journée, à bientôt inshaa Allah !":/soiree/.test(t)?"Bonne soirée, à bientôt inshaa Allah !":"Au revoir, à bientôt inshaa Allah !","salue");return true;}
+ if(R_MERCI.test(t)&&n<=7&&!/^(joue|lance|ecoute|mets|met|ouvre|cherche|programme|rappel)/.test(t)){const m=t.match(R_MERCI)[2];dit(/^(baa?rakallah|jazakallah)/.test(m)?"Wa fîka barakallah ! Je reste là.":/^(jerr?ejef|jarajef|dieuredieuf|jaaj)/.test(m)?"Ñoo ko bokk ! Maa ngi fi.":"Avec plaisir ! Je reste là si tu as besoin.","felicite");return true;}
+ if(R_OK.test(t)){dit("Parfait ! Je reste là.","felicite");return true;}
+ return false;}
 async function traite0(q){q=String(q||"").trim();if(!q)return;dernierQ=q;M&&M.classList.remove("gx-plein");moi(q);expr("reflechit");
- const t=gN(q);
+ let t=gN(q);
  try{
- if(/^(as )?salam|^assalam|^salut|^bonjour|^bonsoir|^salamaleykum|^asalaa?m/.test(t)&&t.split(" ").length<=4){dit("Wa ʿalaykum as-salâm ! Que puis-je faire pour toi ?","salue");return;}
+ const P0=politesse(t);if(P0===true)return;if(P0&&P0.rest){dit(P0.salut,"salue");t=P0.rest;}
  if(await extras(t))return;
  if(/^(merci|barakallah|baarakallah)/.test(t)){dit("Avec plaisir ! Je reste là.","felicite");return;}
  if(/^(stop|arrete|arreter|tais toi|silence)$/.test(t)){taisToi();try{P.pause();}catch(e){}dit("D'accord.","salue");return;}
@@ -526,7 +559,7 @@ async function traite0(q){q=String(q||"").trim();if(!q)return;dernierQ=q;M&&M.cl
  const F=faq(t);const PS=await passages(cherche?cherche[2]:cible);
  const pages=R.filter(x=>x.s>=.6).slice(0,5).map(x=>ligne({t:x.it.t,s:x.it.s?x.it.g+" · "+x.it.s:x.it.g,ic:x.it.i,h:x.it.h}));
  const nbP=PS.L.length+PS.B.length;
- if(!F.length&&!nbP&&!pages.length){dit(`Je n'ai rien trouvé pour « ${E(q)} ». Je ne réponds qu'avec les textes de l'appli. Essaie un autre mot.`,"reflechit");
+ if(!F.length&&!nbP&&!pages.length){dit(`Je n'ai pas encore de réponse pour « ${E(q)} ». ${SAIT} Essaie par exemple « Wird Ma'houz » ou « leçon ablutions ».`,"reflechit");
   ajoute(`<div class="gx-chips">${chipQ("aide","info","Aide de l'appli",1)}${chip("Visite guidée","gxVisite()","oeil")}</div>`);return;}
  dit(F.length?`<b>${E(F[0][1])}</b> · ${E(F[0][2])}`:pages.length&&!nbP?"Voici ce que j'ai trouvé.":`Voici ${nbP>1?"les passages":"le passage"} des textes de l'appli${pages.length?", et les pages":""}.`,F.length||pages.length?"montre":"montre");
  if(F.length){const f=F[0];if(f[3].length)ajoute(`<div class="gx-chips">${f[3].map(([l,h])=>/^js:/.test(h)?chip(l,h.slice(3),"droite",1):`<a class="gx-ch or" href="${h}" onclick="gxFerme()">${E(l)}</a>`).join("")}</div>`);if(F[1])ajoute(`<div class="gx-g">${F.slice(1,3).map(ligneFaq).join("")}</div>`);}
