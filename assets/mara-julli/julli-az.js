@@ -188,7 +188,7 @@
     <div class="az-bd"><p class="az-k">${W ? "Li ngay def" : "Ce que tu fais"}</p><ul class="az-ul">${x.l.map(y => `<li>${tg(y.t)}<span>${esc(W ? y.wo : y.fr)}</span></li>`).join("")}</ul>
     ${x.nul ? `<p class="az-nul">${esc(x.nul[W ? 1 : 0])}</p>` : ""}
     ${x.fatiha || x.dire ? `<div class="az-di"><p class="az-k" style="margin:0">${W ? "Li ngay wax" : "Ce que tu dis"}</p>${x.fatiha ? fatiha() : ""}${(x.dire || []).map(parole).join("")}</div>` : ""}
-    <p class="az-src">${srcs(x.s)}</p></div></article>`;
+    <p class="az-src">${srcs([...new Set(x.s + (x.fatiha ? "C" : "") + (x.dire || []).map(d => d.s || "").join(""))].join(""))}</p></div></article>`;
   }
   function liste(x) {
     const W = wo();
@@ -222,7 +222,7 @@
     <div class="az-ess">Essai · pas encore visible par les membres</div>
     <h1 class="az-h">${W ? "Naka lañuy julliye" : "La prière de A à Z"}</h1><p class="az-sh">${W ? "Jëf bu nekk ak li ñuy wax, ci lu Sëriñ Tuubaa bind ci Jawharu Nafis ak Tasawudus Sixaar." : "Chaque geste et chaque parole, d'après le Jawharu Nafis et le Tazawwud de Serigne Touba."}</p>
     <div class="az-lg" role="group" aria-label="Langue"><button type="button" class="${W ? "" : "on"}" onclick="azLg('fr')">Français</button><button type="button" class="${W ? "on" : ""}" onclick="azLg('wo')">Wolof</button></div>
-    <div class="az-leg"><span>${tg("o")} ${W ? "war" : "la prière n'est pas valable sans"}</span><span>${tg("s")} ${W ? "Yonent bi def na ko" : "pratique du Prophète"}</span><span>${tg("m")} ${W ? "am na pey" : "acte qui rapporte"}</span></div>
+    <div class="az-leg"><span>${tg("o")} ${W ? "war" : "la prière n'est pas valable sans"}</span><span>${tg("s")} ${W ? "Yonent bi def na ko" : "pratique du Prophète"}</span><span>${tg("m")} ${W ? "am na pey" : "apporte une récompense en plus"}</span></div>
     ${liste(AVANT)}
     ${sec("Première rak'a", "Raka bu njëkk")}${R1.map(x => carte(x, ++n)).join("")}
     ${sec("Deuxième rak'a et suite", "Ñaareelu raka ak li ci topp")}${R2.map(x => carte(x, ++n)).join("")}
