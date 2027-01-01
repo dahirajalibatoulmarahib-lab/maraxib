@@ -79,7 +79,7 @@ if(V.f||V.a){applique(V);document.addEventListener("DOMContentLoaded",()=>tout()
 </div></div>
 <header class="top">
   <div class="wrap">
-    <span class="top-g"><button class="ico top-ret" type="button" id="btnRetour" aria-label="Retour" onclick="retourApp()" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><a class="brand" href="#accueil" aria-label="Accueil Dahira Jalibatoul Marahib">
+    <span class="top-g"><button class="top-ret" type="button" id="btnRetour" aria-label="Retour" onclick="retourApp()" hidden><span class="tr-i" id="btnRetourI"></span><span class="tr-l" id="btnRetourL"></span></button><a class="brand" href="#accueil" aria-label="Accueil Dahira Jalibatoul Marahib">
       <span class="pastille"><img src="assets/logo_dahira.png" alt=""></span>
       <span><b>Jalibatoul Marahib</b><small>TOUBA PIKINE</small></span>
     </a></span>
@@ -4429,7 +4429,7 @@ function albFiltres(A){const G=A.g||[],ge=ALB_GE.filter(([v])=>!v||A.p.some(q=>q
  return (G.length>1?`<div class="chips" role="group" aria-label="Partie">${[[-1,"Tout"],...G.map((n,i)=>[i,n])].map(([v,l])=>`<button type="button" class="chip" aria-pressed="${ALB.pt===v}" onclick="ALB.pt=${v};albMajA('${A.id}')">${esc(l)}</button>`).join("")}</div>`:"")
  +(ge.length>1?`<div class="chips" role="group" aria-label="Genre">${ge.map(([v,l])=>`<button type="button" class="chip" aria-pressed="${ALB.ge===v}" onclick="ALB.ge='${v}';albMajA('${A.id}')">${l}</button>`).join("")}</div>`:"");}
 function albMajA(id){const A=albA(id),f=$("#albF"),g=$("#albG");if(!A)return;if(f)f.innerHTML=albFiltres(A);if(g)g.innerHTML=albGrille(A);}
-const albRet=`<a href="#albums" class="alb-ret" aria-label="Retour" onclick="if(history.length>1){history.back();return false}">${ico("gauche",18)}</a>`;
+const albRet=`<a href="#albums" class="alb-ret" aria-label="Retour" onclick="if(history.length>1){history.back();return false}">${ico("retour",20)}</a>`;
 function albTete(A){const meta=`${albSous(A)} · ${albNb(A.p.length)}`;
  if(ALB_ST==="grille")return entete("",albThL(A.th)||"Album",A.t,A.s||"","","#albums")+`<div class="wrap"><p class="alb-meta">${meta}</p></div>`;
  if(ALB_ST==="magazine")return `<section class="wrap alb-mzh">${albRet}<i>${albThL(A.th)}</i><h1>${esc(A.t)}</h1>${A.s?`<p>${esc(A.s)}</p>`:""}<small>${meta}</small><img class="cv" src="${albSrc(A,albCov(A),1)}" alt="${esc(A.t)}" decoding="async"></section>`;
@@ -4752,7 +4752,7 @@ const railArts=G=>`<div class="section ac-sec"><div class="ac-h"><h2>${G.t}</h2>
 function pageArticle(k,i){const G=GROUPES_A.find(g=>g.k===k);if(!G)return PAGES.dahira();const L=artsDe(k),a=L[i];if(!a)return PAGES.dahira();
  const pr=L[i-1],sv=L[i+1];
  return `<article class="lire lire-sv"><div class="wrap" style="max-width:720px">
-  <a class="lire-ret" href="#dahira">${ico("gauche",18)} Notre Dahira</a>
+  <a class="lire-ret" href="#dahira">${ico("retour",18)} Notre Dahira</a>
   <div class="sv-feed">${carteSV({h:a.t,b:[a.body],img:a.img&&!a.img.illus?{src:a.img.src,pos:a.img.pos,alt:a.t,r:a.img.r||""}:null},i,L.length,{k:esc(G.t),s:esc(a.tag)})}</div>
   <nav class="lire-nav">${pr?`<a href="#lire-${k}-${i-1}"><small>Précédent</small><b>${esc(pr.t)}</b></a>`:"<span></span>"}${sv?`<a class="sv" href="#lire-${k}-${i+1}"><small>Suivant</small><b>${esc(sv.t)}</b></a>`:`<a class="sv" href="${G.tout}"><small>Tout le chapitre</small><b>${G.t}</b></a>`}</nav>
  </div></article>${pied()}`;}
@@ -4764,14 +4764,14 @@ const sauveWM=()=>{try{localStorage.setItem("djm-wm",JSON.stringify(WMC));}catch
 const pWM=(t,re)=>{const x=WIRD.sections.find(z=>z.t===t);const m=x?x.h.match(/<p>(.*?)<\/p>/g):[];return (m||[]).map(q=>q.replace(/<\/?p>/g,"")).filter(q=>!re||re.test(q));};
 PAGES["wird-mahfouz"]=()=>{const L=(n,t)=>`<span class="wmx-l wmx-l${n}">${t}</span>`;
  return `<section class="wmx">
- <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("gauche",22)}</a></div>
+ <div class="wrap wmx-haut"><a class="wm-ib" href="#accueil" onclick="if(history.length>1){history.back();return false}" aria-label="Retour">${ico("retour",22)}</a></div>
  <div class="wmx-scene" role="img" aria-label="Al Wirdoul Ma'houz">
   <span class="wmx-ar">${L(1,`<img class="wmx-tim" src="assets/wird/pdf/titre.webp?v=2" width="1000" height="315" alt="الْوِرْدُ الْمَأْخُوذْ">`)}</span><span class="wmx-nom">AL WIRDOUL MA'HOUZ</span></div>
  <div class="wmx-trait" aria-hidden="true"><b></b></div>
  <div class="wrap wmx-txt">${pWM("Les bienfaits").slice(0,2).map(q=>`<p>${q}</p>`).join("")}</div>
  <div class="wrap"><a class="wmx-go" href="#wird-choix">Commencer</a></div></section>`;};
 PAGES["wird-choix"]=()=>`<section class="wm-menu"><div class="wrap">
- <div class="wm-tete"><a class="wm-ib" href="#wird-mahfouz" aria-label="Retour">${ico("gauche",22)}</a><b>Al Wirdoul Ma'houz</b></div>
+ <div class="wm-tete"><a class="wm-ib" href="#wird-mahfouz" aria-label="Retour">${ico("retour",22)}</a><b>Al Wirdoul Ma'houz</b></div>
  <div class="wm-titre">${WM_AR}</div>
  <div class="wm-btns"><a class="wm-or" href="#wird-khafif"><span>${wmAr("khafif")}Al Khafif<small>Le wird léger · ${WMP.khafif.length} formules</small></span></a><a class="wm-or" href="#wird-kamil"><span>${wmAr("kamil")}Al Kamil<small>Le wird complet · ${WMF.kamil.length} formules</small></span></a><a class="wm-or" href="#wird-khatim"><span>${wmAr("khatim")}Al Khaatim<small>${WMP.khatim.length} formules</small></span></a></div>
  <div class="wm-tout"><span>Tout lire à la suite</span>${Object.keys(WMF).map(k=>`<a href="#wird-texte-${k}">${NOM_WM[k]}</a>`).join("")}</div>
@@ -4808,7 +4808,7 @@ function lectureWM(cle){const nom=NOM_WM[cle];WM.cle=cle;WM.S=etapesWM(cle);
  setTimeout(()=>{document.body.classList.add("verrou");majWM();if(document.fonts)document.fonts.load('46px "AAL Maghribi"',"بسم").catch(()=>{}).then(()=>document.fonts.ready).then(()=>{if($("#wmL"))tailleWM();});},0);
  const B=Array.from({length:NB_P},(_,i)=>{const [x,y]=posP(i);return `<span class="perle" style="transform:translate(${x}px,${y}px)"></span>`;}).join("");
  return `<div class="wm-lect${WMP[cle]&&WM_MONO?" mono":""}" id="wmL">
-  <div class="wm-top"><a class="wm-ib" href="#wird-choix" aria-label="Retour au choix du wird">${ico("gauche",22)}</a><b>${nom} · Ma'houz</b><button class="wm-ib" type="button" aria-label="Aide" onclick="ouvreAide('wird-chapelet')">${AIDE_SVG}</button></div>
+  <div class="wm-top"><a class="wm-ib" href="#wird-choix" aria-label="Retour au choix du wird">${ico("retour",22)}</a><b>${nom} · Ma'houz</b><button class="wm-ib" type="button" aria-label="Aide" onclick="ouvreAide('wird-chapelet')">${AIDE_SVG}</button></div>
   <div class="wm-row"><button class="wm-ib" type="button" id="wmSon" onclick="sonWMt()" aria-label="Réglage du son">${ico("son",20)}</button><span class="wm-pill">${nom}</span><span class="wm-pg" id="wmPg"></span></div>
   <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button>${WMP[cle]?`<button class="wm-ib wm-mono" type="button" id="wmMono" aria-pressed="${WM_MONO}" onclick="monoWM()" aria-label="Lire en une seule couleur"><i></i></button>`:""}</div>
   <div class="wm-zone wm-zf" id="wmZone"><div class="wm-f" id="wmF"><small class="wm-lb" id="wmLb"></small><p class="wm-tx" id="wmTx"></p></div></div>
@@ -6965,7 +6965,7 @@ PAGES.mushaf=()=>{const p=posMushaf();return `${entete("t-dim",ED.eb||"Al-Qur'an
  <p class="muted" style="font-size:.78rem;text-align:center;margin:4px 0 0">Source : ${ED.src}</p></div>${pied()}`;};
 PAGES.mushafw=PAGES.mushaf;PAGES.diouki=PAGES.mushaf;PAGES.kdiagne=PAGES.mushaf;PAGES.kahad=PAGES.mushaf;PAGES.kfallou=PAGES.mushaf;PAGES.kbousso=PAGES.mushaf;PAGES.kxadim=PAGES.mushaf;
 function pageMushaf(j){const NN=ED.N;if(!NN[j])return PAGES.mushaf();const n=NN[j],prev=[...Array(j-1)].map((_,i)=>j-1-i).find(k=>NN[k]),suiv=[...Array((ED.nb||30)-j)].map((_,i)=>j+1+i).find(k=>NN[k]);
- return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des ${labJ()}">${ico("gauche",20)}</a><span class="mu-titre"><b>${labJ()} ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="${labJ()} précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="${labJ()} suivant">${ico("droite",18)}</a>`:""}</span></div>
+ return `<div class="mu-barre"><a class="ico" href="#${ED.h}" aria-label="Liste des ${labJ()}">${ico("retour",22)}</a><span class="mu-titre"><b>${labJ()} ${j}</b><small>Page <span id="muP">1</span> / ${n}</small></span><span class="mu-nav">${prev?`<a class="ico" href="#${ED.h}-${prev}" aria-label="${labJ()} précédent">${ico("gauche",18)}</a>`:""}${suiv?`<a class="ico" href="#${ED.h}-${suiv}" aria-label="${labJ()} suivant">${ico("droite",18)}</a>`:""}</span></div>
  ${(h=>LEC_ESSAI?`<div class="mu-z">${zoneZoom(h)}</div>`:h)(`<div class="mu-pages" id="muPages"><div class="mu-charge"><span class="mu-num">${j}</span><b>Chargement du ${labJ()} ${j}…</b><div class="mu-prog"><i id="muProg"></i></div><small>Environ ${ED.mo||"2 à 3"} Mo. Ensuite, il reste disponible hors connexion.</small></div></div>`)}
  ${suiv?`<div class="wrap" style="max-width:720px;padding:18px 16px 8px"><a class="btn btn-or" style="width:100%;justify-content:center" href="#${ED.h}-${suiv}">${labJ()} suivant · ${suiv} ${ico("droite",18)}</a></div>`:""}${pied()}`;}
 async function ouvreMushaf(j){const box=$("#muPages");if(!box)return;{const t=document.querySelector("header.top,.top");if(t)document.documentElement.style.setProperty("--h-top",t.offsetHeight+"px");}
@@ -7183,7 +7183,7 @@ function kdPleinAuto(){try{if(!document.fullscreenElement&&document.documentElem
 PAGES["kourel-prestation"]=()=>{KD.ty="pres";localStorage.setItem("djm-kd-ty","pres");return PAGES.kourel();};
 PAGES.kourel=()=>{const chef=kdChef(),R=KD.role;setTimeout(kdApres,0);
  return `<div class="kd-e">
- <header class="kd-e-h"><a class="kd-e-i" href="#repetition" aria-label="Retour">${ico("gauche",20)}</a>${chef?`<a class="kd-e-i d" href="#kourel-bilan" aria-label="Bilan des séances">${ico("stats",19)}</a>`:""}
+ <header class="kd-e-h"><a class="kd-e-i" href="#repetition" aria-label="Retour">${ico("retour",22)}</a>${chef?`<a class="kd-e-i d" href="#kourel-bilan" aria-label="Bilan des séances">${ico("stats",19)}</a>`:""}
   <span class="kd-e-logo">${pmI("m_kourel_direct","","width:62px;height:62px")}</span><b>Kourel en direct</b><small>${location.hash==="#kourel-prestation"?"Prestation":"Répétition · Prestation"}</small></header>
  <section class="kd-e-f">
   <h2>Comment veux-tu participer ?</h2>
@@ -7252,7 +7252,7 @@ function pageKD(code){kdQuitte();document.querySelectorAll("body>.kd").forEach(x
  setTimeout(()=>{kdPortail();kdOuvre(code,tk);},0);
  return `<div class="kd" id="kd" role="region" aria-label="Kourel en direct"><div class="kd-sc" id="kdSc"><div class="kd-livre" id="kdL"></div></div>
   <button class="kd-so" id="kdSo" type="button" onclick="kdPE(false)" aria-label="Quitter le plein écran">${ico("kdplein",18)}</button>
-  <div class="kd-bar" id="kdBar"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a><span class="kd-m"><b>…</b><small>${code}</small></span></div></div>`;}
+  <div class="kd-bar" id="kdBar"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("retour",20)}</a><span class="kd-m"><b>…</b><small>${code}</small></span></div></div>`;}
 /* La séance sort du cadre de l'appli (en-tête, menu, boutons) : elle passe directement dans <body> */
 function kdPortail(){const k=$("#kd");if(!k)return;if(k.parentNode!==document.body)document.body.appendChild(k);document.body.classList.add("kd-on");kdGestes();kdBarre(true);}
 async function kdOuvre(code,tk){let d=null;
@@ -7285,7 +7285,7 @@ async function kdIci(code){const k="djm-kd-ici-"+code;if(sessionStorage.getItem(
  catch(e){if(/ALREADY_EXISTS/.test(e.message))sessionStorage.setItem(k,"1");}}
 async function kdCompte(){if(!KD.chef||!KD.code)return;try{const j=await fsReq("GET",`/kdirect/${KD.code}/ici?pageSize=300`,null,true),L=j.documents||[];KD.nb=L.length;const e=$("#kdNb");if(e)e.textContent=L.length;}catch(e){}}
 function kdDessineBar(){const b=$("#kdBar"),d=KD.d;if(!b||!d)return;const tx=!!kdTxtId(d.dir);
- b.innerHTML=`<div class="kd-l1"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("gauche",18)}</a>
+ b.innerHTML=`<div class="kd-l1"><a class="kd-b" href="#kourel" aria-label="Quitter">${ico("retour",20)}</a>
   <span class="kd-m"><b>${esc(d.t)}</b><small><span id="kdPg"></span> · ${kdNomT(d.ty)} · ${kdNomK(d.kurel)}${d.parN?" · "+esc(d.parN):""}</small></span>
   ${KD.chef?`<span class="kd-dir" title="Appareils connectés">${ico("compte",15)}<b id="kdNb">${KD.nb||0}</b></span>`:`<span class="kd-dir" id="kdDir"><span class="kd-pt"></span><span class="kd-txt">En direct</span></span>`}</div>
   <div class="kd-l2">
@@ -7839,7 +7839,7 @@ const formConnexion=()=>`<form class="cx-f" onsubmit="connexionMembre(event)" no
  <p class="cx-aide2">Première connexion : le numéro écrit sur votre carte de membre (JMTP-2026-…).</p>
  <p class="cx-msg" role="status"></p><button class="cx-bt" type="submit">Se connecter</button></form>`;
 const lienRejoindre=clic=>`<p class="cx-lien">Pas encore membre ? <a href="#rejoindre"${clic?` onclick="${clic}"`:""}>Rejoindre le Dahira</a></p>`;
-const heroCx=retour=>`<div class="cx-hero"><img src="assets/connexion/daara_lecture.webp" alt="Le Daara Jalibatoul Marahib en lecture">${retour?`<button class="cx-retour" type="button" onclick="${retour}" aria-label="Fermer">${ico("gauche",22)}</button>`:""}<svg class="cx-vague" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 80 66, 170 4, 255 28 C 320 46, 362 40, 400 20 L400 70 L0 70Z" fill="#fff"/></svg><span class="cx-logo"><img src="assets/logo_dahira.png" alt="Dahira Jalibatoul Marahib"></span></div>`;
+const heroCx=retour=>`<div class="cx-hero"><img src="assets/connexion/daara_lecture.webp" alt="Le Daara Jalibatoul Marahib en lecture">${retour?`<button class="cx-retour" type="button" onclick="${retour}" aria-label="Fermer">${ico("retour",22)}</button>`:""}<svg class="cx-vague" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 80 66, 170 4, 255 28 C 320 46, 362 40, 400 20 L400 70 L0 70Z" fill="#fff"/></svg><span class="cx-logo"><img src="assets/logo_dahira.png" alt="Dahira Jalibatoul Marahib"></span></div>`;
 const corpsConnexion=tard=>`<div class="cx-corps"><h1>Bienvenue</h1><p class="cx-sous">Connectez-vous avec votre numéro de téléphone et votre carte de membre.</p>
  ${formConnexion()}${lienRejoindre(tard?"fermeConnexion(true)":"")}${tard?`<button class="cx-tard" type="button" onclick="fermeConnexion(true)">Plus tard</button>`:""}</div>`;
 function feuilleCx(html){const m=document.createElement("div");m.className="cx-plein";m.id="cxApp";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Compte membre");m.innerHTML=`<div class="cx-v">${html}</div>`;document.body.appendChild(m);document.body.classList.add("verrou");return m;}
@@ -7937,6 +7937,14 @@ PAGES.compte=()=>COMPTE?`${entete("t-dim","Espace membre","Mon compte","")}
 $("#btnReglages").innerHTML=ico("reglages",20);$("#btnBoite").innerHTML=ico("cloche",20)+`<i class="bx-n" id="bxN" hidden></i>`;setTimeout(boiteSync,1500);setInterval(boiteSync,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)boiteSync();});$("#btnCompte").innerHTML=ico("compte",20);majCompte();setTimeout(verifCompte,2500);
 /* Retour : bouton fixe dans l'en-tête + geste retour du téléphone (un écran en arrière, jamais une sortie) */
 const RACINES=["accueil","les-xassidas","dahira","al-quran","medias"];
+/* Le retour suit le téléphone : chevron fin et nom de l'écran d'avant sur iPhone, flèche sur Android (01/01/2027) */
+const OS_T=(()=>{try{const u=navigator.userAgent||"";if(/android/i.test(u)||(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="android"))return "android";if(/iphone|ipad|ipod/i.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return "ios";}catch(e){}return "autre";})();
+document.documentElement.classList.add("os-"+OS_T);
+ICONS.retour=OS_T==="android"?'<path d="M19.5 12H5"/><path d="M11 5.5 4.5 12l6.5 6.5"/>':'<path d="M14.5 5 7.5 12l7 7"/>';
+{const i=document.getElementById("btnRetourI");if(i)i.innerHTML=ico("retour",OS_T==="android"?22:24).replace('stroke-width="1.7"','stroke-width="'+(OS_T==="android"?"1.9":"2")+'"');}
+const LAB=(()=>{try{return JSON.parse(sessionStorage.getItem("djm-lab")||"{}");}catch(e){return {};}})();
+function titreEcran(){const h=document.querySelector("#app h1");let t=h?(h.innerText||h.textContent||"").replace(/\s+/g," ").trim():"";
+ if(!t||t.length>22)t=(document.title.split(" · ")[0]||"").trim();if(/^Dahira Jalibatoul/.test(t))t="";if(hAct()==="accueil")t="Accueil";return t.length>22?"":t;}
 const hAct=()=>(location.hash||"#accueil").slice(1)||"accueil";
 const estRacine=()=>RACINES.includes(hAct());
 /* Historique : une clé par écran, pour retrouver la position et l'image de l'écran d'avant */
@@ -7953,12 +7961,22 @@ const nk=()=>"k"+Date.now().toString(36)+(++KN);
  for(const x of ["touchstart","wheel","keydown"])addEventListener(x,()=>{STOP_R=true;},{passive:true});}
 /* Avant le nouvel écran : on garde la position et l'image de l'écran quitté */
 addEventListener("hashchange",()=>{const old=KP[KP.length-1],app=document.getElementById("app");
- if(old&&app&&!GL.fin){POS[old]=Math.round(scrollY);FANT[old]={h:app.innerHTML,y:scrollY,t:app.offsetTop};const F=Object.keys(FANT);if(F.length>6)delete FANT[F[0]];}
+ if(old&&app&&!GL.fin){try{const t=titreEcran();if(t)LAB[old]=t;else delete LAB[old];const K=Object.keys(LAB);if(K.length>60)delete LAB[K[0]];sessionStorage.setItem("djm-lab",JSON.stringify(LAB));}catch(e){}POS[old]=Math.round(scrollY);FANT[old]={h:app.innerHTML,y:scrollY,t:app.offsetTop};const F=Object.keys(FANT);if(F.length>6)delete FANT[F[0]];}
  let k=kCur();
  if(k&&KP.includes(k)){while(KP.length&&KP[KP.length-1]!==k)KP.pop();NAV_RET=true;}
  else if(k){KP.length=0;KP.push(k);NAV_RET=true;}
  else{k=nk();try{history.replaceState(Object.assign({},history.state,{k}),"");}catch(e){}KP.push(k);NAV_RET=false;}});
-function majRetour(){const b=document.getElementById("btnRetour");if(!b)return;const r=estRacine();b.hidden=r;document.body.classList.toggle("a-retour",!r);}
+function majRetour(){const b=document.getElementById("btnRetour");if(!b)return;const r=estRacine();b.hidden=r;document.body.classList.toggle("a-retour",!r);
+ const l=document.getElementById("btnRetourL"),t=r?"":(LAB[KP[KP.length-2]]||(KP.length<2?"Accueil":""));if(l)l.textContent=OS_T==="android"?"":t;
+ b.setAttribute("aria-label",t?"Retour · "+t:"Retour");titreSuit();}
+/* Titre de l'écran dans la barre quand le grand titre sort de l'écran (style des applis récentes) */
+let TS_O=null;
+function titreSuit(){const top=document.querySelector("header.top");if(!top)return;let e=document.getElementById("topTitre");
+ if(!e){e=document.createElement("span");e.id="topTitre";e.className="top-titre";e.setAttribute("aria-hidden","true");const g=top.querySelector(".top-g");if(g)g.appendChild(e);}
+ if(TS_O){TS_O.disconnect();TS_O=null;}document.body.classList.remove("titre-vu");
+ const h=estRacine()?null:document.querySelector("#app h1");const t=h?(h.innerText||h.textContent||"").replace(/\s+/g," ").trim():"";e.textContent=t.length<=28?t:"";
+ if(!h||!e.textContent||!("IntersectionObserver" in window))return;
+ TS_O=new IntersectionObserver(([x])=>{document.body.classList.toggle("titre-vu",!x.isIntersecting&&x.boundingClientRect.top<80);},{rootMargin:"-64px 0px 0px 0px"});TS_O.observe(h);}
 new MutationObserver(majRetour).observe(document.getElementById("app"),{childList:true});
 addEventListener("hashchange",majRetour);
 function fermeDessus(){
@@ -7985,7 +8003,8 @@ function glFin(){const app=document.getElementById("app"),f=document.getElementB
  app.style.transform="";app.style.boxShadow="";app.style.background="";document.body.classList.remove("glisse");
  requestAnimationFrame(()=>{if(f){f.hidden=true;f.style.transform="";f.firstChild.innerHTML="";}GL.actif=false;});}
 function glAnime(p0,p1,ms,fin){if(sansAnim())ms=0;const t0=performance.now();const pas=t=>{const k=ms?Math.min(1,(t-t0)/ms):1,e=1-Math.pow(1-k,3);glPose(p0+(p1-p0)*e);if(k<1)requestAnimationFrame(pas);else fin();};requestAnimationFrame(pas);}
-function glVa(p0){glAnime(p0,1,Math.max(120,(1-p0)*300),()=>{GL.fin=true;GL.t=setTimeout(()=>{if(GL.fin){GL.fin=false;glFin();}},1600);allerArriere();});}
+function vibreRet(){try{if(OS_T==="android"&&navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+function glVa(p0){vibreRet();glAnime(p0,1,Math.max(120,(1-p0)*300),()=>{GL.fin=true;GL.t=setTimeout(()=>{if(GL.fin){GL.fin=false;glFin();}},1600);allerArriere();});}
 function glAnnule(p0){glAnime(p0,0,Math.max(120,p0*260),glFin);}
 function retourApp(){if(GL.actif)return;if(fermeDessus())return;
  if(hAct()==="accueil")return;
@@ -7996,6 +8015,21 @@ function retourApp(){if(GL.actif)return;if(fermeDessus())return;
  A.addListener("backButton",()=>{if(GL.actif)return;const f=fermeDessus();if(f===true)return;
   if(f==="bloque"||hAct()==="accueil"){if(A.minimizeApp)A.minimizeApp();return;}
   retourApp();});}catch(e){}})();
+/* Fenêtres (feuilles, photos, QR, lecture en pages) : le retour du téléphone ou du navigateur ferme d'abord la fenêtre, sans changer d'écran (01/01/2027) */
+{const SEL='[aria-modal="true"]:not(.livre-ov):not(.cx-plein),#livreOv.ouvert';let ovOn=false,ovIgn=0;
+ const ouvert=()=>!!document.querySelector(SEL);
+ const fermeOv=()=>{const L=[...document.querySelectorAll(SEL)],d=L[L.length-1];if(!d)return;
+  if(d.id==="livreOv"){fermeLivre();return;}
+  const f=d.querySelector("[data-fermer],.zv-x,.alb-x,button[aria-label^='Fermer']");if(f){f.click();return;}
+  d.remove();if(!document.querySelector(".modale,.zv-plein,.livre-ov.ouvert,.cx-plein,.alb-v,.qr-ecran"))document.body.classList.remove("verrou");};
+ const suit=()=>{const o=ouvert();if(o===ovOn)return;ovOn=o;
+  if(o){try{history.pushState(Object.assign({},history.state,{ov:1}),"",location.href);}catch(e){}return;}
+  const h=location.href;setTimeout(()=>{if(!ouvert()&&location.href===h&&history.state&&history.state.ov){ovIgn++;history.back();}},0);};
+ const mo=new MutationObserver(suit);mo.observe(document.body,{childList:true,attributes:true,attributeFilter:["class"]});
+ addEventListener("popstate",()=>{if(ovIgn){ovIgn--;return;}const st=history.state;
+  if(ovOn&&!(st&&st.ov)){ovOn=false;fermeOv();setTimeout(suit,0);return;}
+  if(!ouvert()&&st&&st.ov){ovIgn++;history.back();}});
+ suit();}
 /* Glisser depuis le bord gauche : la page suit le doigt, l'écran d'avant apparaît dessous (appli installée) */
 (function(){let ok=false;try{ok=matchMedia("(pointer:coarse)").matches&&(navigator.standalone===true||estNatif()||matchMedia("(display-mode: standalone)").matches);}catch(e){}if(!ok)return;
  const dessus=()=>document.querySelector(".modale,.zv,.livre-ov.ouvert,.cx-plein,.wm-lect")||document.body.classList.contains("coran-plein");
@@ -8014,7 +8048,7 @@ function retourApp(){if(GL.actif)return;if(fermeDessus())return;
   if(e.cancelable)e.preventDefault();const n=performance.now();s.vx=(t.clientX-s.xx)/Math.max(1,n-s.tx);s.tx=n;s.xx=t.clientX;
   s.p=Math.max(0,Math.min(1,dx/innerWidth));glPose(s.p);},{passive:false});
  addEventListener("touchend",e=>{if(!s)return;const z=s;s=null;const dx=e.changedTouches[0].clientX-z.x0;
-  if(z.simple){if(z.droite?dx<-70:dx>70)retourApp();return;}if(!z.ok)return;
+  if(z.simple){if(z.droite?dx<-70:dx>70){vibreRet();retourApp();}return;}if(!z.ok)return;
   if(z.p>.33||(z.vx>.45&&z.p>.08))glVa(z.p);else glAnnule(z.p);},{passive:true});
  addEventListener("touchcancel",()=>{if(s&&s.ok)glAnnule(s.p);s=null;},{passive:true});})();
 window.addEventListener("hashchange",route);
@@ -9156,12 +9190,33 @@ main:has(>.rp2)>.wrap.etroit{max-width:none;margin:0;padding-left:16px;padding-r
 }
 @media (orientation:landscape) and (max-height:620px) and (max-width:899px){.brand>span:not(.pastille){display:none}.nav-haut a{padding:7px 10px}}</style>`);
 document.head.insertAdjacentHTML("beforeend",`<style>/* Retour fixe dans l'en-tête */
-.top-g{display:flex;align-items:center;gap:8px;min-width:0}
-.top-ret{flex:none;color:var(--or);border-color:rgba(214,194,150,.45)}
-.top-ret:active{transform:scale(.94)}
+.top-g{display:flex;align-items:center;gap:6px;min-width:0}
+.top-ret{flex:none;display:inline-flex;align-items:center;gap:1px;height:44px;min-width:44px;max-width:44vw;margin-left:-10px;padding:0 12px 0 7px;border:0;border-radius:22px;background:transparent;color:var(--or);font:inherit;font-size:1.02rem;font-weight:500;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s ease,opacity .18s ease}
+.top-ret:active{background:rgba(214,194,150,.16)}
+@media (hover:hover){.top-ret:hover{background:rgba(214,194,150,.1)}}
+.top-ret:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.top-ret .tr-i{flex:none;display:grid;place-items:center;width:24px;height:24px}
+.top-ret .tr-l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.top-ret .tr-l:empty{display:none}
+html.os-android .top-ret{width:44px;padding:0;justify-content:center;margin-left:-9px}
+html.os-android .top-ret:active{background:rgba(255,255,255,.12)}
+.top-titre{display:none;min-width:0;font-size:1rem;font-weight:600;color:var(--perle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(5px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+@media (max-width:560px){
+ .top-g{flex:1 1 auto}
+ body.a-retour .brand{display:none}
+ html.os-android body.a-retour .brand{display:flex}
+ html.os-android body.a-retour .brand>span:not(.pastille){display:none}
+ body.a-retour .top-titre{display:block}
+ body.a-retour.titre-vu .top-titre{opacity:1;transform:none}
+ body.a-retour.titre-vu .top-ret .tr-l{display:none}
+ html.os-android body.a-retour.titre-vu .brand{display:none}
+}
 .tete-page>.wrap>a[aria-label="Retour"]{display:none!important}
 .wmx-haut>a.wm-ib[aria-label="Retour"]{visibility:hidden}
-@media (max-width:480px){body.a-retour .brand>span:not(.pastille){display:none}}
+/* les autres retours en haut des écrans : même icône, sans cadre */
+.wm-ib[aria-label^="Retour"],.kd-e-i[aria-label="Retour"],.mu-barre>a.ico:first-child{background:transparent!important;border-color:transparent!important;color:var(--or)}
+.wm-ib[aria-label^="Retour"]:active,.kd-e-i[aria-label="Retour"]:active,.mu-barre>a.ico:first-child:active{background:rgba(214,194,150,.16)!important}
+@media (prefers-reduced-motion:reduce){.top-titre,.top-ret{transition:none}}
 #fantome{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 #fantome[hidden]{display:none}
 #fantome .f-in{position:absolute;left:0;right:0;top:0}
