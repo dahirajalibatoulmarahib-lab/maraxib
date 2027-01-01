@@ -1,194 +1,48 @@
 {
- "lot": "farata-fr-tout",
+ "lot": "essai-prononciation-1",
+ "gemini": false,
  "items": [
   {
-   "cle": "mara/farata/purification-1.mp3",
+   "cle": "mara/essai/1-2-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Se purifier. Se purifier est pour nous une Obligation qui, dans le Coran, la Tradition et le Consensus des Docteurs de la Loi, est bien établie. La Purification consiste en : 1. La Purification dite de « Hadath ». 2. La Purification dite de « Khabath ». Sur les vêtements, le corps et le lieu de prière. La prière ne se réalise jamais sans elle. Chacune d'elles se réalise par une eau pure, rituellement purifiante."
+   "text": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache: « dja »."
   },
   {
-   "cle": "mara/farata/purification-2.mp3",
+   "cle": "mara/essai/7-3-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "L'eau pure. Il s'agit d'une eau non altérée, je veux dire, ni dans sa saveur, ni dans son odeur, ni dans sa couleur par une substance étrangère. Par une substance étrangère : 1. La saleté. 2. L'huile. 3. Le savon. 4. Le beurre. 5. Toute autre forme d'impureté. Mais non : 1. La vase. 2. Les lentilles d'eau. 3. Les sols halogènes. 4. Les particules limoneuses. 5. La mousse verte."
+   "text": "Le fond de la langue. Le fond de la langue touche le palais mou: قاف sort tout au fond, كاف un peu plus en avant. Dans l'écriture Warsh, le قاف prend un point au-dessus."
   },
   {
-   "cle": "mara/farata/purification-3.mp3",
+   "cle": "mara/essai/1-1-c7.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "La souillure. Au cas où une souillure se révèle quelque part, l'endroit entaché doit être purifié, en signe d'obéissance, avec de l'eau rituellement pure. Mais le vêtement doit être purifié totalement, si tu ne peux pas repérer exactement la partie souillée. L'aspersion d'eau lustrale est obligatoire, si tu doutes d'être atteint d'une souillure. L'orant qui se souvient d'une souillure au milieu de la prière, doit interrompre celle-ci sans ambages. Mais s'il craint de passer outre le délai imparti pour la prière, il ne l'interrompra pas alors. Quiconque accomplit une prière avec une souillure par oubli et qui, après le salut final, s'en souvient. Celui-là répétera sa prière si et seulement si il est encore dans le délai imparti pour celle-ci."
+   "text": "Bravo, vous connaissez 4 lettres! ألف: support ou prolongation. باء: « ba » · تاء: « ta » · ثاء: « tha ». Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
   },
   {
-   "cle": "mara/farata/purification-4.mp3",
+   "cle": "mara/essai/2-5-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Les Obligations de l'Ablution. Les Actes Obligatoires de l'Ablution sont au nombre de sept. Les Actes Obligatoires de l'Ablution : 1. Formuler l'intention. Le sens véritable de l'intention est le dessein qui anime le cœur de quelqu'un en une chose pour la Face du Createur Des Serviteurs. 2. Laver le visage. La longueur va de la limite frontale habituelle des cheveux à l'extrémité du menton, Quant à la largeur, elle va d'une oreille à une autre. 3. Laver les avant-bras jusqu'aux coudes. 4. Humecter la tête. 5. Laver les pieds jusqu'aux chevilles. 6. Enchaîner les actes sans interruption. De tous les actes relatifs à la purification, c'est-à-dire en un seul temps. 7. Frotter. Le sens véritable du frottement au cours du lavage, c'est ton passage de la main sur l'endroit à laver. Laver les doigts des mains en les entrecroisant est obligatoire, cependant, cela est méritoire au niveau des pieds. Il est obligatoire de frictionner la barbe quand elle est clairsemée et non quand elle est épaisse. Il est blâmable d'en faire la formulation par la langue, sauf dans le cas de celui qui est constamment dans le doute."
+   "text": "Le petit « w »: on appuie. La chadda ressemble à un petit « w » posé sur la lettre: elle compte pour deux lettres. On appuie sur la lettre. Exemple: « أَبّ », « إِبّ », « أُبّ »: on entend le « ba » deux fois. Chadda = lettre doublée: on appuie dessus."
   },
   {
-   "cle": "mara/farata/purification-5.mp3",
+   "cle": "mara/essai/7-4-c5.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Les Actes Traditionnels de l'Ablution. Les Actes Traditionnels de l'Ablution sont au nombre de huit. Les Actes Traditionnels de l'Ablution : 1. Se laver les mains jusqu'aux poignets, même si elles étaient propres. 2. Se rincer la bouche. 3. Renifler l'eau. 4. La rejeter hors des narines. 5. Repasser les mains sur la tête, de l'arrière vers l'avant. 6. Essuyer les oreilles. 7. Renouveler l'eau avant de nettoyer les oreilles. 8. Respecter l'ordre établi des Obligations. Les Actes Méritoires de l'Ablution : 1. L'invocation du nom de Dieu (Tasmiya) au début. 2. Le frottement des dents. 3. Tout lavage qui s'ajoute au premier, pour le visage et les mains. 4. La suite dans l'exécution. 5. Commencer l'humectage de la tête par l'avant. 6. Modérer la quantité d'eau. 7. Laver le membre droit avant le gauche."
+   "text": "Bravo! Tu sais maintenant situer ces lettres. لام، نون، راء: gencives · تاء دال طاء: base des dents · سين زاي صاد: siffler · ثاء ذال ظاء: entre les dents."
   },
   {
-   "cle": "mara/farata/purification-6.mp3",
+   "cle": "mara/essai/1-2-c4.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "La meilleure manière de faire les Ablutions. La meilleure manière de faire les Ablutions, c'est de laver les mains jusqu'au poignets, en formulant l'intention. Leur enchaînement : 1. Laver les mains jusqu'au poignets. En formulant l'intention. 2. Se gargariser la bouche, trois fois de suite. En se rinçant les dents. 3. Renifler et purger l'eau hors des narines, de même trois fois. 4. Se laver le visage, les avant-bras, chacune des parties à trois reprises. 5. Faire passer les mains trempées sur la tête. En la frictionnant aller et retour. 6. Nettoyer les oreilles après renouvellement de l'humectage. 7. Laver les pieds. En faisant passer l'eau entre les orteils et en frottant (Takhlîl). Celui qui prononce, après sa purification (mineure): \"je témoigne....\" jusqu'à la fin de la Profession, les Portes du Paradis lui seront ouvertes. Evitez cinq choses : 1. Frapper le visage avec l'eau. 2. La prononciation de la formule de glorification (Takbîr) par celui qui lave son visage. 3. Prononcer à ce niveau la formule de témoignage de foi (Tashahhud). 4. Le fait de verser l'eau en dessous du front. 5. Secouer les mains avant la prise de l'eau. Celui qui omet une partie."
-  },
-  {
-   "cle": "mara/farata/purification-7.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "L'annulation de l'Ablution. L'annulation de l'Ablution, selon les érudits, provient des souillures dites \"Ahdâth\" et des causes \"Asbâb\" qui occasionnent sa nullité. Les souillures qui annulent l'Ablution : 1. L'urine. 2. La sortie de gaz. 3. Le liquide prostatique (madhy). La sécrétion prostatique (Madhyu) consiste en un liquide émanant de la jouissance mineure, par le regard lascif ou la pensée voluptueuse. 4. Les selles. 5. Le liquide blanc et épais qui sort après la miction. Les causes de nullité : 1. L'évanouissement. 2. Le sommeil profond. Le bref et léger état de somme n'annule point l'Ablution, de même que son contraire (sommeil bref et lourd) à la suite duquel il est méritoire de refaire l'Ablution. 3. L'ivresse. 4. Les convulsions épileptiques. 5. L'apostasie. Qui est une infidélité après la soumission. 6. Le doute au sujet d'une souillure. A moins qu'il ne soit de caractère perplexe, (souvent) victime d'une perte de mémoire. 7. Le toucher de la verge. Avec la face palmaire de ses doigts, ou avec la paume de sa main. 8. Toucher une femme en vue d'en tirer jouissance. L'Ablution ne s'annule ni par le vomissement, ni par la consommation de la viande grasse de chameau. Ni par l'application de ventouses, ni par la saignée et ni par l'éclat de rire."
-  },
-  {
-   "cle": "mara/farata/purification-8.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Sans Ablution. Il n'est pas permis, sans Ablution: Sans Ablution : 1. De prier. 2. De faire la tournée rituelle autour de la Kaaba. 3. De toucher le Coran. Même sa reliure, ni avec une baguette, une étoffe ou tout autre moyen. Mais quant à l'usage d'une partie (du Livre Sacré) pour s'instruire uniquement avec, cela est permis, d'après les savants. L'usage d'une tablette portant des versets du Coran est, comme le Livre (Sacré), interdit à toute personne n'ayant pas fait ses Ablutions. Mais on l'autorise à l'élève lorsqu'on lui dispense un cours, de même qu'à l'enseignant qui l'encadre."
-  },
-  {
-   "cle": "mara/farata/purification-9.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "La Purification Majeure. La Purification Majeure est obligatoire dans trois cas. La Purification Majeure est obligatoire : 1. La souillure majeure (Janâba). La première est l'émission du liquide séminal chez l'homme, à la suite d'une jouissance habituelle, La deuxième est l'introduction du gland dans le vagin, même sans éjaculation. 2. Les menstrues (Hayd). 3. Les lochies (Nifâs). La Purification Majeure n'incombe pas à celui qui, dans un sommeil rêve d'entrer en rapports sexuels sans rien émettre (par le sexe). Celui qui découvre sur son vêtement une coagulation de sperme, sans savoir le moment de l'entassement. Se purifie et refait ses prières à partir du (dernier) sommeil dans ce vêtement. État d'impureté majeure."
-  },
-  {
-   "cle": "mara/farata/purification-10.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les actes de la Purification Majeure. Les Obligations de notre Purification Majeure s'élèvent au nombre de cinq. Les Actes Obligatoires de la Purification Majeure : 1. Notre formulation de l'intention au début. 2. Le frottement dans le lavage. 3. L'enchaînement ininterrompu dans l'exécution. 4. La friction des cheveux. 5. Faire passer l'eau sous les tresses pour toute personne ainsi coiffée. Les Actes Traditionnels de la Purification Majeure : 1. Se laver les mains au commencement comme dans l'Ablution. 2. Se rincer la bouche. 3. Renifler l'eau. 4. Nettoyer par humectage la cavité de l'oreille. Les Actes Méritoires de la Purification Majeure : 1. Prononcer au début le nom de Dieu (Tasmiya). 2. Commencer par enlever les souillures du corps. 3. Se laver le sexe, en formulant l'intention. 4. Commencer par les parties de l'Ablution, un seul lavage par membre. 5. Laver trois fois la tête. 6. Laver la droite avant la gauche. 7. Utiliser une quantité d'eau minimale. Quiconque laisse une échappée ou un membre dans le lavage du corps, doit aussitôt s'empresser de laver la partie omise. A la suite de cela, il refait l'ensemble des prières accomplies avant un tel lavage, car cela est obligatoire."
-  },
-  {
-   "cle": "mara/farata/purification-11.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "La Lustration Pulvérale (Tayammum). Ont le droit de faire la Lustration Pulvérale (Tayammum): Ont le droit de faire la Lustration Pulvérale : 1. Le voyageur. Si son déplacement n'est pas interdit. 2. Le malade, homme ou femme. Pour toute prière, surérogatoire ou obligatoire. 3. Celui qui est chez lui et en bonne santé. Seulement pour une prière obligatoire, s'il craint d'en dépasser le temps. Le ça'îd, sur lequel on peut faire le Tayammum : 1. Le sable. 2. La terre. 3. Le pisé. 4. Les pierres. 5. La neige. 6. La vase. 7. Les sols salins. 8. Le sable fin. Il n'est pas permis de faire le Tayammum sur du bois, du plâtre cuit, une natte, de l'herbe ou toute plante. Mais le Tayammum ne lui est permis ni pour la prière surérogatoire, ni pour celle du Vendredi, ni pour celle sur le mort. Si, étant malade, tu te trouves dans un cadre dont le mur est en pierre ou en pisé, et que la maladie te paralyse le corps. Et qu'aussi, tu ne disposes de personne pour te procurer du sable, il t'est alors permis d'y faire la Lustration Pulvérale."
-  },
-  {
-   "cle": "mara/farata/purification-12.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les actes du Tayammum. Les Actes Obligatoires de la Lustration Pulvérale sont au nombre de huit. Les Actes Obligatoires de la Lustration Pulvérale : 1. L'intention. 2. L'usage d'une terre pure (ça'îd). 3. Le premier tapotement des mains. 4. Le passage sur le visage. 5. L'essuyage des mains jusqu'aux poignets. 6. L'enchaînement ininterrompu. 7. L'accomplir dans le temps de la prière. 8. L'enchaîner avec la prière. Les Actes Traditionnels de la Lustration Pulvérale : 1. Renouveler le tapotement des mains. 2. Passer les mains des poignets jusqu'aux coudes. 3. Respecter l'ordre des actes. Les Actes Méritoires de la Lustration Pulvérale : 1. Prononcer le nom de Dieu (Tasmiya). 2. Commencer par le côté droit. 3. Commencer l'avant-bras par la face externe. 4. Aller du haut vers le bas pour chaque membre. Quant à la totalité des facteurs qui annulent la Lustration, ce sont les mêmes que ceux de l'Ablution précédemment cités. L'Erudit, Maître en Législation, condamne l'accomplissement de deux Obligations Divines, avec une seule Lustration Pulvérale. Mais il est permis d'effectuer avec une seule Lustration plusieurs prières surérogatoires, si l'intention en a été formulée. Si tu effectues la Lustration Pulvérale alors que tu es en état d'impureté majeure, il t'incombe de formuler l'intention pour la circonstance."
-  },
-  {
-   "cle": "mara/farata/purification-13.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les menstrues et les lochies. Les femmes, face aux menstrues, sont de trois catégories. Les femmes, face aux menstrues : 1. Celles qui en sont à leur début. La plus longue période menstruelle, pour celle qui est en début de puberté, (soit quinze jours). 2. Les expérimentées. Quant à celle qui en a une expérience bien avant celle en cours, cela, je veux dire son habitude, constitue sa période menstruelle. Mais si l'écoulement du sang se prolonge, elle n'a qu'à ajouter trois jours cumulatifs à la durée normale. 3. Les femmes enceintes. La plus longue période d'écoulement pour une femme enceinte, (soit trois mois) est de quinze jours ou un peu plus que cela. Il n'est pas permis à la femme en menstrues : 1. De prier. 2. De faire la tournée rituelle autour de la Kaaba. 3. De toucher le Coran. 4. D'entrer dans une mosquée, même celle de sa demeure. 5. De jeûner, que le jeûne soit obligatoire ou surérogatoire. Mais il lui incombe d'observer le Jeûne expiatoire après purification et non de rappeler les prières manquées. Ils (les Jurisconsultes) permettent à la femme en état d'indisposition de lire le Coran, par crainte qu'elle l'oublie. Il ne lui est pas permis de toucher aux parties de la femme situées entre le nombril et les genoux, jusqu'à ce qu'elle achève de se purifier. Les lochies sont comme les menstrues, du point de vue des exigences; leur durée la plus longue est évaluée à soixante jours."
-  },
-  {
-   "cle": "mara/farata/priere-1.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les cinq prières. Sache que les cinq prières sont instituées en une Obligation avérée, Selon le Coran la Tradition et le Consensus (des Oulémas). Observe le plus scrupuleusement l'accomplissement de la prière, car elle est la meilleure de toutes les formes d'adoration. Sache que la prière te préserve de la turpitude et du blâme et ce, sans aucun mystère. Mais à condition de prier en toute humilité et non autrement. Afin que chacun puisse persévérer à connaître ses obligations religieuses, sans rébellion."
-  },
-  {
-   "cle": "mara/farata/priere-2.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les conditions de la prière. Les conditions de la Prière Rituelle se divisent, en deux parties: sa nécessité et sa validité. Les conditions qui se rapportent à sa nécessité : 1. La profession certaine de la Soumission à Dieu (Islâm). 2. La puberté. 3. La raison. 4. Entrer dans l'heure fixée. 5. Être atteint par l'Appel de l'Effaceur des péchés. En l'occurrence l'Envoyé (de Dieu). Les conditions de la prière : 1. La pureté dite de « Hadath ». 2. La pureté dite de « Khabath ». Sur les vêtements, le corps et le lieu de prière. 3. Couvrir ses parties intimes. Chez l'homme, les parties honteuses sont, celles comprises entre le nombril et les genoux. Quant à la femme, toutes les parties de son corps sont considérées comme honteuses, aux yeux du savant sauf ce qui est mis en exception, à savoir: les mains et le visage. 4. Se tourner vers la Kaaba. 5. S'abstenir de toute parole et de tout acte étranger à la prière. Celui qui, par indigence, ne dispose pas d'habits pour se couvrir les parties honteuses, est néanmoins tenu de prier dans l'état où il se trouve. Celui qui manque de bien s'orienter vers la Kaaba, on lui recommande de recommencer la prière avant l'épuisement du temps imparti."
-  },
-  {
-   "cle": "mara/farata/priere-3.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les moments de la prière. L'espace de temps dévolu à la prière rituelle se divise en un temps d'élection (Mukhtâr) et en un délai ultime (Ad-darûrî). Le temps d'élection : 1. La prière de midi (Zhuhr). Commence quand le soleil est au zénith, jusqu'à ce qu'il y ait égalité entre le profil et l'ombre qu'il projette. 2. La prière de l'après-midi (Açr). Jusqu'au moment où la terre \"jaunit\", mais non le soleil. 3. La prière du crépuscule (Maghrib). C'est juste le moment que dure son exécution, y compris le temps de remplir les conditions préalables. 4. La prière du soir (Ishâ). Le meilleur moment est celui qui va de la disparition complète des feux vespéraux à la fin du premier tiers de la nuit. 5. La prière du matin (Çubh). De l'aube décisive jusqu'à la distinction nette des visages. Puis le délai ultime imparti pour les prières du soir (Ishâ') et du crépuscule (Maghrib) s'étend jusqu'au moment où l'aube est décisive. Considère qu'un péché grave est commis par celui qui retarde l'office de la prière rituelle au-delà du délai imparti, sans excuse valable. Après la prière du matin (Çubh) jusqu'au franc - lever du soleil, il est blâmable d'accomplir une prière surérogatoire mais non le rappel d'une prière manquée."
-  },
-  {
-   "cle": "mara/farata/priere-4.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "L'appel à la prière. L'appel à la prière (adhân) est une pratique renforcée de la Tradition Prophétique, dans toute mosquée. L'appel à la prière est une obligation communautaire (fardul kifaya) dans une grande ville. Il est louable de répéter les formules de l'appel à la prière de la part de celui qui l'entend. À l'exception de la prière du matin (Çubh), l'appel à la prière effectuée avant l'heure fixée et celui effectué par une femme sont interdits. Celui qui est chargé de l'appel : 1. Qu'il soit à l'abri du barbarisme (des fautes). 2. Qu'il connaisse parfaitement les horaires de la célébration (de l'office). 3. Qu'il soit avisé (dans ce qu'il fait). 4. Qu'il soit musulman, sensé. 5. Qu'il soit de sexe mâle et intègre. Quant à l'appel renouvelé (Iqâma), il est une pratique traditionnelle qui s'effectue par une seule personne."
-  },
-  {
-   "cle": "mara/farata/priere-5.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les Actes Obligatoires de la prière. Les Actes Obligatoires de la prière sont au nombre de quinze, certain stipulent qu'ils sont seize. Les Actes Obligatoires de la prière : 1. Notre formulation de l'intention. 2. La formule de sacralisation (Takbîr). 3. La station debout qui l'accompagne. 4. La récitation de la Sourate Liminaire (Fatiha). 5. Notre station debout pour la récitation de celle-ci (la Fâtiha). 6. La génuflexion. 7. Le redressement qui lui est consécutif. 8. La prosternation. 9. Le redressement qui lui fait suite. 10. La formulation de l'intention de suivre. Pour toute personne qui imite (l'Imâm), au début de la prière. 11. L'enchaînement ininterrompu dans l'exécution. 12. L'observance des moments de pause. 13. L'équilibre. 14. Le salut final. 15. La position assise du salut final. La règle de la formulation de l'intention consiste en ce qu'elle se fasse au moment du Takbîr de la sacralisation."
-  },
-  {
-   "cle": "mara/farata/priere-6.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les Actes Traditionnels de la prière. Quant aux Actes Traditionnels de la prière, leur nombre est symbolisé par la valeur numérique du composé \"Hayun\" (soit dix huit). Les Actes Traditionnels de la prière : 1. L'appel renouvelé à la prière (Iqâma). 2. La Sourate qui suit la récitation de la Sourate Mère (Fâtiha). 3. Notre station debout lors de sa récitation. 4. La récitation à haute voix et celle à voix basse. Partout où elles conviennent. 5. Tous les Takbîr, sauf le premier. Celui de la sacralisation. 6. Les deux Professions de Foi (Tashahhud). Cette prière sur le Prophète ne figure que dans la seconde Profession de Foi (Tashahhud). 7. Les positions assises du premier et du second Tashahhud. 8. L'observance d'un instant de pause en plus dans toute posture. 9. Un instant consécutif au salut final et de même durée que lui. 10. La prononciation audible. Caractérisant le salut de la désacralisation qui parachève la prière. 11. Notre salut en réponse à l'officiant (l'Imâm). Ou celui rendu à un autre. 12. Le mutisme du fidèle qui prie derrière l'officiant. Quand celui-ci récite audiblement. 13. L'objet symbolique (Sitr). Que l'on pose devant soi pour délimiter le sanctuaire. A l'usage de l'orant isolé et de l'officiant, mais le fidèle priant sous une direction, se suffit de l'Imâm (comme Sitr). Parmi les Actes Traditionnels de la prière : 1. La formule « Sami'a Llâhu liman hamidah ». 2. Réciter la Fâtiha avant les autres sourates. 3. Poser au sol le nez, les paumes, les genoux et la pointe des pieds dans la prosternation. Ce symbole doit au moins avoir, aux yeux des notables. Le diamètre d'une lance en bois, la longueur d'une coudée, être de nature à ne pas distraire, de position stable et de nature pure."
-  },
-  {
-   "cle": "mara/farata/priere-7.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les Actes Méritoires de la prière. Si tu t'interroges sur le nombre des Actes Méritoires de la prière, retiens alors ici leur nombre. Parmi les Actes Méritoires de la prière : 1. Lever les mains jusqu'aux oreilles au Takbîr de sacralisation. 2. La formule de louange après le relèvement de la génuflexion. 3. Dire « Âmîn ». L'imam seulement quand il récite à voix basse. 4. La glorification (Tasbîh) dans la génuflexion. 5. L'invocation dans la prosternation. 6. De longues sourates au Subh. Un peu plus courtes au Zhuhr, courtes à l'Asr et au Maghrib, moyennes à l'Ishâ. 7. Une première sourate plus longue que la seconde. 8. Le qunût, à voix basse, dans la deuxième rak'a du Subh. 9. L'invocation qui termine le deuxième Tashahhud. 10. Tourner la tête vers la droite au salut final. 11. Remuer l'index pendant le Tashahhud. Il est blâmable, en priant : 1. De se tenir sur un pied. Sauf pour une longue station debout. 2. De joindre les pieds. 3. De mettre un objet dans la bouche. 4. De se retourner. 5. De fermer les yeux. Sauf excuse valable. 6. De dire la hawqala, la basmala ou la hasbala dans la prière obligatoire. 7. D'avoir sur soi ou autour de soi ce qui distrait. 8. De penser aux choses de ce monde."
-  },
-  {
-   "cle": "mara/farata/priere-8.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les Obligations selon Al-Akhdari. Selon Al-Akhdari, les Obligations de la prière sont: Selon Al-Akhdari : 1. L'intention, distinctement formulée. 2. Le Takbîr de sacralisation. 3. La récitation de la Fâtiha. 4. La station debout pour ces deux obligations. 5. La génuflexion (rukû') et le relèvement qui la suit. 6. La prosternation sur le front et le redressement qui la suit. 7. L'équilibre du corps et les pauses marquées. 8. Le respect de l'ordre des Obligations. 9. Le salut final. 10. La position assise pour prononcer le salut. Le nombre des Obligations Divines de la prière rituelle est connu, mais les Maîtres Spirituels ne sont pas unanimes là-dessus. Certains d'entre eux ont mentionné quinze Obligations Divines et d'autres, seize."
-  },
-  {
-   "cle": "mara/farata/priere-9.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "L'humilité devant Dieu. La prière comporte un puissant flux de lumière et un tel flux de lumière illumine le cœur de celui qui prie en révérant Dieu. Quand tu pries, il faut entièrement vider ton cœur de la vie terrestre et des besoins qu'elle englobe et te préoccuper de contempler ton Maitre, pour la Face de Qui tu pries. Mets-toi à l'esprit que la prière est une soumission, aussi bien au niveau des prosternations, des stations debout que des génuflexions. Ne laisse jamais Satan posséder ton cœur (en priant). Cherche donc secours auprès de ton Seigneur Qui est l'Assistant, car en cherchant le secours d'un autre que Lui, tu seras déçu. Tout ce qui te distrait de l'humilité devant Dieu durant ta prière, évite-le."
-  },
-  {
-   "cle": "mara/farata/priere-10.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les sept cas. Dans la prière obligatoire, on note sept cas possibles. Les quatre cas obligatoires, dans l'ordre : 1. La station debout sans appui. 2. La station debout avec appui. 3. La position assise sans appui. 4. La position assise avec appui. Celui qui en est incapable prie, de préférence dans cet ordre : 1. Couché sur le côté droit. 2. Couché sur le côté gauche. 3. Sur le dos. Celui qui prie dans une attitude alors que ses capacités sont au-delà de cet état, sa prière est jugée nulle. S'il ne respecte pas l'ordre de ces trois positions, sa prière reste valable. Si tu autorises celui qui est capable de prier debout à s'asseoir pour accomplir une prière surérogatoire, tu n'en seras pas pour autant blâmé. Seulement, de l'avis de tout érudit, il sera rétribué pour la moitié de la récompense de celui qui s'en acquitte debout."
-  },
-  {
-   "cle": "mara/farata/priere-11.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les prières surérogatoires. La prière surérogatoire du witr, qui suit les douze rak'a (surérogatoires) après la prière obligatoire du soir (Ishâ') est \"renforcée\", comme on l'atteste. Les prières surérogatoires : 1. Les deux rak'a surérogatoires de l'aube (Fajr). Sont des plus désirables. 2. La prière surérogatoire de six ou de deux rak'a après la prière du crépuscule (Maghrib). 3. La prière surérogatoire de quatre rak'a avant et après la prière de midi (zhuhr). 4. Celle de quatre avant la prière de l'après-midi (Açr) mais non après. 5. Rendre hommage à la mosquée, par l'exécution de deux rak'a. 6. La prière surérogatoire de six, de deux, ou de huit rak'a effectuée en pleine matinée. La prière surérogatoire s'effectue audiblement selon qu'on est dans la nuit et silencieusement selon qu'on est dans le jour. Si tu effectues en assemblée la prière du matin (Çubh) et restes sa place pour mentionner le Nom de Dieu, en signe d'adoration jusqu'au lever de l'aurore, tu seras alors à l'instar de celui qui s'est acquitté des pèlerinages majeur et mineur."
-  },
-  {
-   "cle": "mara/farata/priere-12.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Le rappel des prières omises. Rappeler ce qui t'incombe comme prières obligatoires omises et ce, de façon urgente, est à vrai dire, un devoir manifeste. Celui qui effectue chaque jour, en guise de rappel, l'équivalent de cinq jours successifs de prières omises, Celui-là ne compte pas parmi les négligents. Une prière à domicile se rappelle comme elle avait été manquée; son contraire, la prière en cours de voyage. Celui à qui il incombe un nombre de prières égal ou inférieur à quatre doit entreprendre résolument de les rappeler, même si l'espace de temps imparti pour la prière actuelle s'est écoulé. Celui qui oublie le nombre de prières omises dont il est redevable. Celui-là devra les rappeler, en s'acquittant d'un nombre de prières qui ne lui laisse plus aucun doute. Celui qui a des prières à rattraper peut tout de même accomplir : 1. Le shaf' et le witr. 2. Les prières des deux fêtes. 3. Les prières des éclipses de lune et de soleil. 4. La prière de l'aube (fajr). 5. La prière de rogation. Il est autorisé de rappeler les prières omises à n'importe quel moment; mais il est interdit d'accomplir des prières surérogatoires à celui qui a des prières à rappeler."
-  },
-  {
-   "cle": "mara/farata/priere-13.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Derrière l'officiant. Considère qu'il est obligatoire pour l'orant, de rappeler ce qu'il a manqué au cours de la prière derrière l'officiant qui dirige. Le critère de rattrapage qui, dans la prière, donne droit à une rak'a en cours, conformément à ce qui est établi, consiste en ce que l'orant arrive à appuyer les mains sur les genoux, en même temps que l'officiant (l'Imâm) que l'on suit. Quant à l'orant qui n'a pas participé à l'acte de génuflexion, il perd cette rak'a à coup sûr. Dis à l'orant qui arrive dans la prière au moment du dernier Tashahhud de son officiant: \"lève-toi et recommence ta prière!\". La prière de midi (Zhuhr)."
-  },
-  {
-   "cle": "mara/farata/priere-14.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Les deux prosternations de l'oubli. On accomplit traditionnellement, pour réparer l'erreur commise en priant, deux prosternations, en cas d'une quelconque addition ou diminution. Les deux prosternations de l'oubli se font : 1. S'il y a eu un ajout. Après le salut final. 2. S'il y a eu une diminution. Avant le salut final. 3. S'il y a eu à la fois une diminution et un ajout. Avant le salut final. Le principe de la prosternation résulte de l'omission de deux Actes Traditionnels ou davantage. Une omission portant sur un seul Acte de caractère Traditionnel ne nécessite pas de prosternation (de réparation), sauf dans le cas d'une récitation à voix basse ou à voix haute. Quant à l'Acte Obligatoire, on ne le répare pas, à moins de l'accomplir dès qu'on s'en souvient. Quant à celui qui omet un Acte Méritoire, il ne lui incombe pas de se prosterner. Celui qui oublie d'effectuer la prosternation succédant au salut final, devra s'en acquitter (s'il s'en souvient), même après des années."
+   "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. جيم = « dja » · حاء = souffle de gorge · خاء = « kha » raclé."
   }
  ]
 }
