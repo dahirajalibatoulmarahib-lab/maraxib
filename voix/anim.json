@@ -1,0 +1,137 @@
+{
+"lecon": "1-2",
+"voice": "aJ5JFpUl7wCeNfHdhIN9",
+"model": "eleven_v3",
+"parts": [
+{
+"k": "s1",
+"t": "À la fin de cette leçon, tu vas lire un vrai mot du Coran, tout seul.",
+"lang": "fr"
+},
+{
+"k": "s2",
+"t": "Voici trois lettres qui se ressemblent beaucoup.",
+"lang": "fr"
+},
+{
+"k": "s3",
+"t": "Elles ont la même forme : un crochet, avec une queue qui descend.",
+"lang": "fr"
+},
+{
+"k": "s4",
+"t": "Seul le point change. C'est lui qu'il faut regarder en premier.",
+"lang": "fr"
+},
+{
+"k": "s5",
+"t": "La première a un point dedans, en bas.",
+"lang": "fr"
+},
+{
+"k": "s6",
+"t": "Elle s'appelle Djîm. Elle se lit « dj », comme au début de « Djibril ».",
+"lang": "fr"
+},
+{
+"k": "s7",
+"t": "Colle le milieu de la langue au palais, puis décolle-la.",
+"lang": "fr"
+},
+{
+"k": "s8",
+"t": "Avec les voyelles, ça donne : dja… dji… djou.",
+"lang": "fr"
+},
+{
+"k": "s9",
+"t": "La deuxième n'a aucun point.",
+"lang": "fr"
+},
+{
+"k": "s10-1",
+"t": "Elle s'appelle",
+"lang": "fr"
+},
+{
+"k": "s10-2",
+"t": "حَاء",
+"lang": "ar"
+},
+{
+"k": "s10-3",
+"t": "C'est un souffle fort, du milieu de la gorge, comme pour embuer un miroir.",
+"lang": "fr"
+},
+{
+"k": "s11-1",
+"t": "Avec les voyelles :",
+"lang": "fr"
+},
+{
+"k": "s11-2",
+"t": "حَ ، حِ ، حُ",
+"lang": "ar"
+},
+{
+"k": "s12",
+"t": "La troisième a un point au-dessus.",
+"lang": "fr"
+},
+{
+"k": "s13-1",
+"t": "Elle s'appelle",
+"lang": "fr"
+},
+{
+"k": "s13-2",
+"t": "خَاء",
+"lang": "ar"
+},
+{
+"k": "s13-3",
+"t": "Le son frotte en haut de la gorge, comme un léger raclement.",
+"lang": "fr"
+},
+{
+"k": "s14-1",
+"t": "Avec les voyelles :",
+"lang": "fr"
+},
+{
+"k": "s14-2",
+"t": "خَ ، خِ ، خُ",
+"lang": "ar"
+},
+{
+"k": "s15",
+"t": "Retiens bien : un point dedans, aucun point, un point au-dessus.",
+"lang": "fr"
+},
+{
+"k": "s16",
+"t": "À toi ! Touche la lettre Djîm.",
+"lang": "fr"
+},
+{
+"k": "s17",
+"t": "Maintenant, essaie de lire ce mot tout seul.",
+"lang": "fr"
+},
+{
+"k": "s18",
+"t": "Ra… djou… loun. Radjouloun : un homme.",
+"lang": "fr"
+},
+{
+"k": "s19",
+"t": "Ce mot est dans le Coran : sourate Yâ-Sîn, verset dix-neuf.",
+"lang": "fr"
+},
+{
+"k": "s20",
+"t": "Bravo ! Tu sais reconnaître ces trois lettres.",
+"lang": "fr"
+}
+]
+}

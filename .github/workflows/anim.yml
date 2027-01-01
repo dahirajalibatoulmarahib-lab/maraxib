@@ -1,0 +1,92 @@
+# Voix des leçons animées d'Apprendre à lire (voix de Mara, Pumba).
+# voix/anim.json : {"lecon":"1-2","voice":"aJ5JFpUl7wCeNfHdhIN9","model":"eleven_v3","parts":[{"k":"s1","t":"texte dit","lang":"fr|ar"}]}
+# Chaque morceau va dans R2 : mara/anim/<lecon>/<k>.mp3 (rien dans le dépôt).
+# Minutage des mots : assets/anim/<lecon>.json ; avis de Gemini : assets/anim/<lecon>-gemini.md
+name: Voix lecons animees
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "voix/anim.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anim
+  cancel-in-progress: false
+
+jobs:
+  anim:
+    runs-on: ubuntu-latest
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Générer, minuter, envoyer dans R2
+        run: |
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          J=voix/anim.json
+          lecon=$(jq -r '.lecon' $J); voice=$(jq -r '.voice' $J); model=$(jq -r '.model // "eleven_v3"' $J)
+          mkdir -p assets/anim /tmp/a
+          echo '{}' > /tmp/tim.json; rap=/tmp/rap.txt; : > $rap
+          only=$(jq -r '(.only // []) | join(" ")' $J)
+          n=$(jq '.parts|length' $J)
+          [ -f "assets/anim/$lecon.json" ] && cp "assets/anim/$lecon.json" /tmp/tim.json
+          for i in $(seq 0 $((n-1))); do
+            k=$(jq -r ".parts[$i].k" $J)
+            if [ -n "$only" ] && ! echo " $only " | grep -q " $k "; then continue; fi
+            body=$(jq -c --arg m "$model" ".parts[$i] | {text: .t, model_id: \$m} + (if .lang==\"ar\" then {language_code:\"ar\"} else {language_code:\"fr\"} end) + (if .vs then {voice_settings:.vs} else {} end)" $J)
+            code=$(curl -s -m 120 -o /tmp/a/r.json -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice/with-timestamps?output_format=mp3_44100_128" \
+              -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body") || code=000
+            if [ "$code" = "200" ]; then
+              jq -r '.audio_base64' /tmp/a/r.json | base64 -d > /tmp/a/$k.mp3
+              jq -c --arg k "$k" '.alignment as $a | {($k): {c: ($a.characters|join("")), s: ($a.character_start_times_seconds|map(.*100|round/100)), d: ($a.character_end_times_seconds[-1]//0)}}' /tmp/a/r.json > /tmp/a/t.json
+            else
+              echo "$k: timestamps $code $(head -c 200 /tmp/a/r.json)" >> $rap
+              code=$(curl -s -m 120 -o /tmp/a/$k.mp3 -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
+                -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body") || code=000
+              [ "$code" = "200" ] || { echo "$k: erreur $code $(head -c 200 /tmp/a/$k.mp3)" >> $rap; continue; }
+              echo "{\"$k\":{}}" > /tmp/a/t.json
+            fi
+            jq -s '.[0] * .[1]' /tmp/tim.json /tmp/a/t.json > /tmp/a/t2.json && mv /tmp/a/t2.json /tmp/tim.json
+            if npx --yes wrangler@3 r2 object put "maraxib-medias/mara/anim/$lecon/$k.mp3" --file /tmp/a/$k.mp3 --content-type audio/mpeg > /tmp/put.log 2>&1; then
+              echo "$k: ok $(stat -c %s /tmp/a/$k.mp3) octets" >> $rap
+            else echo "$k: erreur R2 $(grep -v '^ *-' /tmp/put.log | head -c 300 | tr '\n' ' ')" >> $rap; fi
+          done
+          cp /tmp/tim.json "assets/anim/$lecon.json"
+          # Gemini écoute tous les morceaux d'un coup et signale les fautes
+          if [ -n "$GEMINI_API_KEY" ] && [ "$(jq -r '.gemini // true' $J)" != "false" ]; then
+            echo '[]' > /tmp/a/p.json
+            for i in $(seq 0 $((n-1))); do
+              k=$(jq -r ".parts[$i].k" $J); t=$(jq -r ".parts[$i].t" $J); l=$(jq -r ".parts[$i].lang" $J)
+              [ -f /tmp/a/$k.mp3 ] || continue
+              base64 -w0 /tmp/a/$k.mp3 > /tmp/a/b
+              jq --rawfile b /tmp/a/b --arg x "MORCEAU $k ($l) — texte attendu : « $t »" '. + [{text:$x},{inline_data:{mime_type:"audio/mp3",data:$b}}]' /tmp/a/p.json > /tmp/a/p2.json && mv /tmp/a/p2.json /tmp/a/p.json
+            done
+            c="Tu es un correcteur exigeant de voix off pour une application qui apprend à lire l'arabe du Coran à des francophones. Pour chaque MORCEAU : les mots mal dits, oubliés ou ajoutés, et surtout la prononciation des lettres et syllabes arabes (doivent être dites en arabe, jamais épelées à la française). Une ligne par morceau, exactement : VERDICT <k> : OK ou VERDICT <k> : A REFAIRE — raison. Puis une note globale sur 10 pour clarté, chaleur, naturel."
+            jq --arg t "$c" '{contents:[{parts:(. + [{text:$t}])}],generationConfig:{temperature:0.2}}' /tmp/a/p.json > /tmp/a/req.json
+            out="assets/anim/$lecon-gemini.md"; echo "# Gemini : leçon animée $lecon" > $out
+            for m in gemini-3.5-flash gemini-3.1-pro-preview gemini-3.5-flash-lite gemini-3.1-flash-lite-preview gemini-2.5-flash-lite; do
+              g=$(curl -s -m 240 -o /tmp/a/rep.json -w "%{http_code}" -X POST "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent" -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @/tmp/a/req.json) || g=000
+              if [ "$g" = "200" ]; then echo "Modèle : $m" >> $out; jq -r '[.candidates[0].content.parts[]?.text // empty]|join("\n")' /tmp/a/rep.json >> $out; break; fi
+              echo "($m : erreur $g $(jq -r '.error.message // empty' /tmp/a/rep.json 2>/dev/null | head -c 120))" >> $out
+            done
+          fi
+          { echo "# Rapport $lecon"; cat $rap; } > "assets/anim/$lecon-rapport.txt"
+          cat "assets/anim/$lecon-rapport.txt"
+      - name: Enregistrer (texte seulement)
+        run: |
+          git config user.name "MaraXib Digital"
+          git config user.email "noreply@anthropic.com"
+          git add assets/anim
+          git commit -m "Leçon animée : voix et minutage $(jq -r '.lecon' voix/anim.json)" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Aperçu · Leçon animée</title>
+<style>
+@font-face{font-family:"Scheherazade New";font-weight:700;font-display:block;src:url(../../assets/fonts/scheherazade-new-700.woff2) format("woff2")}
+@font-face{font-family:"Scheherazade New";font-weight:400;font-display:block;src:url(../../assets/fonts/scheherazade-new-400.woff2) format("woff2")}
+:root{--nuit:#0C1816;--nuit2:#11221F;--perle:#F6F7F7;--or:#C7AC73;--or2:#E2C98E;--f-ar:"Scheherazade New","Noto Naskh Arabic",serif;--f-ui:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--nuit);color:var(--perle);font-family:var(--f-ui);-webkit-font-smoothing:antialiased;overflow:hidden}
+.la{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 85% -10%,rgba(199,172,115,.10),transparent 60%),radial-gradient(90% 60% at -10% 40%,rgba(19,74,67,.38),transparent 70%),var(--nuit);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+/* En-tête : Mara + titre */
+.la-tete{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+.la-mara{position:relative;width:38px;height:38px;flex:none}
+.la-mara img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:1px solid rgba(199,172,115,.55);position:relative;z-index:1;background:#1B3732}
+.la-mara::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--or);opacity:0;transform:scale(.9);transition:.3s}
+.la.parle .la-mara::after{animation:onde 1.4s ease-out infinite}
+@keyframes onde{0%{opacity:.7;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
+.la-tete b{font-size:.78rem;font-weight:600;letter-spacing:.02em;display:block}
+.la-tete small{font-size:.68rem;opacity:.6;display:block}
+.la-tete .ar{font-family:var(--f-ar);font-size:1rem;opacity:.9}
+.la-x{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--perle);opacity:.7;background:none;border:1px solid rgba(255,255,255,.14)}
+/* Barre de progression par scène */
+.la-prog{display:flex;gap:3px;padding:6px 18px 0}
+.la-prog i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.la-prog i b{position:absolute;inset:0;width:0;background:var(--or)}
+.la-prog i.f b{width:100%}
+/* Sous-titre karaoké */
+.la-sous{min-height:74px;padding:18px 26px 0;text-align:center;font-size:1.02rem;line-height:1.45;font-weight:600;letter-spacing:.005em}
+.la-sous span{opacity:.28;transition:opacity .18s}
+.la-sous span.dit{opacity:1}
+.la-sous span.ar{font-family:var(--f-ar);font-size:1.25em;font-weight:700}
+/* Scène */
+.la-scene{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 18px;position:relative}
+.cg{position:relative;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .3s,box-shadow .3s,background .3s}
+.cg .g{font-family:var(--f-ar);font-weight:700;line-height:1;direction:rtl;position:relative;display:inline-block}
+.cg .g .h{position:absolute;inset:0;color:#FFD86B;opacity:0;text-shadow:0 0 18px rgba(255,216,107,.9)}
+.cg .g .s{position:relative}
+.cg.pt .g .h{opacity:1;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{text-shadow:0 0 4px rgba(255,216,107,.4)}}
+.cg.on{border-color:rgba(226,201,142,.85);background:rgba(199,172,115,.11);box-shadow:0 0 0 1px rgba(226,201,142,.35),0 16px 40px rgba(0,0,0,.35)}
+.cg.off{opacity:.35}
+.cg .l{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:600;opacity:.85}
+.cg.brille .g .s{animation:brille 1.6s ease}
+@keyframes brille{30%{filter:drop-shadow(0 0 14px currentColor)}}
+.rang{display:flex;gap:12px;direction:rtl}
+.rang .cg{width:min(27vw,112px);aspect-ratio:3/4}
+.rang .cg .g{font-size:min(17vw,72px);transform:translateY(-6%)}
+.seul .cg{width:min(64vw,260px);aspect-ratio:1}
+.seul .cg .g{font-size:min(44vw,180px);transform:translateY(-8%)}
+.nom{font-size:1.5rem;font-weight:700;letter-spacing:.01em;min-height:1.6em;text-align:center}
+.pil{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(199,172,115,.14);border:1px solid rgba(199,172,115,.5);color:var(--or2);font-weight:600;font-size:.92rem}
+.ast{max-width:300px;text-align:center;font-size:.88rem;opacity:.85;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,255,255,.22)}
+.syl{display:flex;gap:10px;direction:rtl}
+.syl .cg{width:min(25vw,96px);aspect-ratio:3/4}
+.syl .cg .g{font-size:min(15vw,62px);transform:translateY(-4%)}
+.syl .cg .l{bottom:10px;font-size:.9rem}
+.mot .cg{padding:18px 34px 24px;min-width:min(70vw,280px)}
+.mot .cg .g{font-size:min(26vw,110px);font-family:"Warsh Madina","Scheherazade New",serif;font-weight:400}
+.dec{display:flex;gap:8px;direction:rtl}
+.dec span{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-weight:700;opacity:.45;transition:.25s}
+.dec span.on{opacity:1;background:rgba(199,172,115,.16);border-color:rgba(226,201,142,.7);color:var(--or2)}
+.cpt{width:58px;height:58px;position:relative;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
+.cpt svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.cpt circle{fill:none;stroke-width:3}
+.quiz .cg{cursor:pointer}
+.quiz .cg.non{border-color:rgba(230,120,110,.8);animation:non .4s}
+@keyframes non{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.app{animation:app .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes app{from{opacity:0;transform:translateY(14px) scale(.96)}}
+/* Commandes : petites icônes fines */
+.la-cmd{display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 0 18px}
+.la-cmd button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--perle)}
+.la-cmd button.p{width:54px;height:54px;border-color:rgba(199,172,115,.7);color:var(--or2)}
+.la-cmd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Écran de départ */
+.la-dep{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:inherit;text-align:center;padding:24px}
+.la-dep img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:1px solid rgba(199,172,115,.6)}
+.la-dep h1{margin:0;font-size:1.25rem;font-weight:700}
+.la-dep .ar{font-family:var(--f-ar);font-size:2.6rem;font-weight:700;color:var(--or2);direction:rtl;letter-spacing:.2em}
+.la-dep p{margin:0;opacity:.7;font-size:.88rem;max-width:280px}
+.la-dep button{margin-top:6px;padding:13px 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#D6C296,#B2924E);color:#0B2D27;font-weight:700;font-size:1rem}
+@font-face{font-family:"Warsh Madina";src:url(../../assets/fonts/warsh10.woff2) format("woff2");font-display:block}
+.box{display:flex;gap:10px;direction:rtl;padding:18px 20px 30px;border-radius:20px;border:1px solid rgba(199,172,115,.45);position:relative}
+.box i{width:46px;height:56px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.35)}
+.box small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.74rem;color:var(--or2);font-weight:600}
+.vs{max-width:340px;padding:18px 18px 14px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);text-align:center}
+.vs .t{font-family:"Warsh Madina","Scheherazade New",serif;font-size:1.55rem;line-height:2.1;direction:rtl}
+.vs .t b{font-weight:inherit;padding:0 4px;border-radius:8px;background:rgba(199,172,115,.16)}
+.vs small{display:block;margin-top:8px;font-size:.78rem;color:var(--or2);font-weight:600}
+.trace .g{animation:trace 1.1s cubic-bezier(.5,0,.3,1) both}
+@keyframes trace{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+</style>
+</head>
+<body>
+<div class="la" id="la">
+ <div class="la-tete"><div class="la-mara"><img src="mara-visage.webp" alt="Mara"></div><div><b>Mara t'explique</b><small id="laT"></small></div><button class="la-x" onclick="history.back()" aria-label="Fermer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="la-prog" id="laProg"></div>
+ <div class="la-sous" id="laSous"></div>
+ <div class="la-scene" id="laScene"></div>
+ <div class="la-cmd">
+  <button onclick="LA.rejouer()" aria-label="Rejouer la phrase"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+  <button class="p" id="laPP" onclick="LA.pp()" aria-label="Pause"></button>
+  <button onclick="LA.suivant()" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M6 5l8 7-8 7"/><path d="M18 5v14"/></svg></button>
+ </div>
+ <div class="la-dep" id="laDep"></div>
+</div>
+<script>
+const SON="https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/anim/";
+const ICO={pause:'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'};
+const SQ={"ج":"ح","خ":"ح"}; // squelette sans point : seul le point reste en surbrillance
+const $=s=>document.querySelector(s);
+const LA={L:null,T:{},i:0,p:0,a:null,run:false,wait:null,timer:null,fired:new Set(),words:[],
+ async init(lecon){const r=await fetch(lecon+"?v="+Date.now());this.L=await r.json();
+  try{this.T=await (await fetch("../../assets/anim/"+this.L.id+".json?v="+Date.now())).json();}catch(e){this.T={};}
+  $("#laT").innerHTML=this.L.titre.replace(/([\u0600-\u06FF][\u0600-\u06FF\s]*)/,'<span class="ar">$1</span>');
+  $("#laProg").innerHTML=this.L.scenes.map(()=>"<i><b></b></i>").join("");
+  this.audios={};this.L.scenes.forEach(s=>s.parts.forEach(p=>{const a=new Audio(SON+this.L.id+"/"+p.k+".mp3?v=1");a.preload="auto";this.audios[p.k]=a;}));
+  const t=this.L.titre.split("·");
+  $("#laDep").innerHTML=`<img src="mara-visage.webp" alt=""><div class="ar">${(t[1]||"").trim()}</div><h1>${t[0].trim()}</h1><p>Mara t'explique la leçon. Monte le son.</p><button onclick="LA.go()">Commencer</button>`;
+  this.ppIco();},
+ go(){$("#laDep").remove();this.run=true;this.scene(0);this.ppIco();},
+ ppIco(){$("#laPP").innerHTML=this.run?ICO.pause:ICO.play;},
+ mots(s){const out=[];s.parts.forEach((p,j)=>{const txt=p.lang==="ar"?p.show:p.t;let cur=[];txt.split(/\s+/).filter(Boolean).forEach(w=>{if(!/[\p{L}\p{N}]/u.test(w)&&out.length)out[out.length-1].w+=" "+w;else out.push({w,part:j,ar:p.lang==="ar"&&p.show===p.t});});});return out;},
+ scene(i){clearTimeout(this.timer);if(this.a){this.a.pause();}
+  if(i>=this.L.scenes.length)return;
+  this.i=i;this.p=0;this.fired=new Set();this.wait=null;const s=this.L.scenes[i];
+  [...$("#laProg").children].forEach((e,k)=>{e.classList.toggle("f",k<i);e.querySelector("b").style.width=k<i?"100%":"0";});
+  this.words=this.mots(s);
+  $("#laSous").innerHTML=this.words.map(w=>`<span class="${w.ar?"ar":""}">${w.w}</span>`).join(" ");
+  this.part();},
+ // index du premier mot de chaque morceau
+ debut(j){return this.words.findIndex(w=>w.part===j);},
+ part(){const s=this.L.scenes[this.i],p=s.parts[this.p];if(!p){this.finScene();return;}
+  const a=this.audios[p.k];this.a=a;a.currentTime=0;const w0=this.debut(this.p),nw=this.words.filter(w=>w.part===this.p).length;
+  const tim=this.T[p.k]||{};
+  // temps de début de chaque mot du morceau : minutage ElevenLabs si présent, sinon au prorata des lettres
+  const starts=[];
+  if(tim.c&&p.lang!=="ar"){let ci=0;const c=tim.c;const ws=this.words.filter(w=>w.part===this.p);
+   ws.forEach(w=>{while(ci<c.length&&/\s/.test(c[ci]))ci++;starts.push(tim.s[Math.min(ci,tim.s.length-1)]||0);ci+=w.w.replace(/\s/g,"").length;while(ci<c.length&&!/\s/.test(c[ci]))ci++;});}
+  const tick=()=>{if(a.paused&&!a.ended)return;const t=a.currentTime,d=a.duration||tim.d||1;
+   for(let k=0;k<nw;k++){const st=starts.length?starts[k]:d*k/nw;if(t+0.05>=st)this.dire(w0+k);}
+   const pg=$("#laProg").children[this.i].querySelector("b");pg.style.width=Math.min(100,((this.p+t/d)/s.parts.length)*100)+"%";
+   if(!a.ended)this.raf=requestAnimationFrame(tick);};
+  a.onended=()=>{for(let k=0;k<nw;k++)this.dire(w0+k);$("#la").classList.remove("parle");this.p++;this.timer=setTimeout(()=>this.run&&this.part(),p.lang==="ar"?350:220);};
+  a.onplay=()=>{$("#la").classList.add("parle");cancelAnimationFrame(this.raf);this.raf=requestAnimationFrame(tick);};
+  a.onpause=()=>$("#la").classList.remove("parle");
+  if(w0===0)this.dire(0,true);
+  if(this.run)a.play().catch(()=>{this.run=false;this.ppIco();});},
+ dire(k,force){const sp=$("#laSous").children[k];if(sp&&!sp.classList.contains("dit"))sp.classList.add("dit");
+  const s=this.L.scenes[this.i];s.do.forEach((d,n)=>{if(d[0]===k&&!this.fired.has(n)){this.fired.add(n);this.act(d[1],d[2]);}});},
+ finScene(){const s=this.L.scenes[this.i];if(s.wait){this.wait=s.wait;return;}
+  this.timer=setTimeout(()=>{if(this.run)this.scene(this.i+1);},1100);},
+ continuer(){this.wait=null;this.timer=setTimeout(()=>this.scene(this.i+1),900);},
+ carte(o,i){const sq=SQ[o.g];return `<div class="cg app" data-i="${i}" style="color:${o.c};animation-delay:${i*0.12}s"><span class="g"><span class="h">${o.g}</span><span class="s">${sq?`<span class="sq">${o.g}</span>`:o.g}</span></span>${o.l?`<span class="l" style="color:${o.c}">${o.l}</span>`:""}</div>`;},
+ act(type,v){const Z=$("#laScene");
+  const cartes=()=>[...Z.querySelectorAll(".cg")];
+  if(type==="rang"){Z.innerHTML=`<div class="rang">${v.map((o,i)=>this.carte(o,i)).join("")}</div>`;}
+  else if(type==="seul"){Z.innerHTML=`<div class="seul trace">${this.carte(v,0)}</div><div class="nom" id="laNom"></div><div id="laPil"></div>`;}
+  else if(type==="brille"){cartes().forEach((c,i)=>{if(v.includes(i)){c.classList.remove("brille");void c.offsetWidth;c.classList.add("brille");}});}
+  else if(type==="point"){cartes().forEach((c,i)=>{if(!v.includes(i))return;const s=c.querySelector(".s"),g=c.querySelector(".h").textContent;if(SQ[g])s.textContent=SQ[g];c.classList.add("pt");});}
+  else if(type==="nom"){let n=$("#laNom");if(!n){Z.insertAdjacentHTML("beforeend",'<div class="nom" id="laNom"></div>');n=$("#laNom");}n.innerHTML=`<span class="app" style="display:inline-block">${v}</span>`;}
+  else if(type==="pilule"){let n=$("#laPil");if(!n){Z.insertAdjacentHTML("beforeend",'<div id="laPil"></div>');n=$("#laPil");}n.innerHTML=`<span class="pil app">${v}</span>`;}
+  else if(type==="astuce"){Z.querySelector("#laPil")&&($("#laPil").innerHTML="");Z.insertAdjacentHTML("beforeend",`<div class="ast app">${v}</div>`);}
+  else if(type==="syll"){Z.innerHTML=`<div class="syl">${v.map((o,i)=>`<div class="cg app" style="color:var(--perle);animation-delay:${i*0.1}s"><span class="g">${o[0]}</span><span class="l">${o[1]}</span></div>`).join("")}</div>`;}
+  else if(type==="hl"){if(!Z.querySelector(".dec"))cartes().forEach((c,i)=>c.classList.toggle("on",i===v));Z.querySelectorAll(".dec span").forEach((c,i)=>c.classList.toggle("on",i===v));}
+  else if(type==="quiz"){Z.innerHTML=`<div class="rang quiz">${v.choix.map((g,i)=>this.carte({g,c:v.c[g]},i)).join("")}</div><div class="nom" id="laNom"></div>`;
+   cartes().forEach(c=>c.onclick=()=>{if(this.wait!=="quiz")return;const g=c.querySelector(".h").textContent;
+    if(g===v.bon){c.classList.add("on");$("#laNom").innerHTML='<span class="pil app">Bravo !</span>';this.continuer();}
+    else{c.classList.remove("non");void c.offsetWidth;c.classList.add("non");$("#laNom").innerHTML='<span class="app" style="display:inline-block;font-size:1rem;opacity:.8">Regarde bien le point…</span>';}});}
+  else if(type==="mot"){Z.innerHTML=`<div class="mot"><div class="cg app"><span class="g">${v.w.map(([t,c])=>c?`<span style="color:${c}">${t}</span>`:t).join("")}</span></div></div><div id="laCpt"></div>`;}
+  else if(type==="compte"){let n=v;const C=2*Math.PI*26;const draw=()=>{$("#laCpt").innerHTML=`<div class="cpt app"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" stroke="rgba(255,255,255,.12)"/><circle cx="29" cy="29" r="26" stroke="#C7AC73" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-n/v)}" style="transition:stroke-dashoffset 1s linear"/></svg>${n}</div>`;};
+   draw();const f=()=>{n--;if(n<=0){$("#laCpt").innerHTML="";if(this.wait==="compte")this.continuer();else this.wait="fait";return;}draw();this.cpt=setTimeout(f,1000);};this.cpt=setTimeout(f,1000);
+   // si le compte finit avant la voix, la scène continue seule à la fin de la voix
+   const old=this.finScene.bind(this);this.finScene=()=>{this.finScene=old;if(this.wait==="fait"){this.continuer();}else this.wait="compte";};}
+  else if(type==="decoupe"){Z.insertAdjacentHTML("beforeend",`<div class="dec app">${v.map(t=>`<span>${t}</span>`).join("")}</div>`);$("#laCpt")&&$("#laCpt").remove();}
+  else if(type==="boites"){Z.innerHTML=`<div class="box app">${"<i></i>".repeat(v)}<small>ton premier mot</small></div>`;}
+  else if(type==="verset"){const t=v.v.replace(v.mot,`<b style="color:${v.c}">${v.mot}</b>`);Z.innerHTML=`<div class="vs app"><div class="t">${t}</div><small>${v.ref}</small></div><div class="pil app" style="animation-delay:.4s">${v.mot} · un homme</div>`;}
+  else if(type==="lu"){Z.insertAdjacentHTML("beforeend",`<div class="pil app">${v}</div>`);}
+  else if(type==="fin"){Z.innerHTML=`<div class="rang">${v.map((o,i)=>this.carte(o,i)).join("")}</div><div class="nom app" style="margin-top:14px">Leçon terminée</div><div style="display:flex;gap:10px"><button class="pil" style="background:none" onclick="LA.run=true;LA.ppIco();LA.scene(0)">Revoir</button><button class="pil" onclick="history.back()">Continuer</button></div>`;}
+ },
+ pp(){if(!this.a)return;this.run=!this.run;this.ppIco();if(this.run){if(this.a.ended||this.a.currentTime===0&&this.p>=this.L.scenes[this.i].parts.length)this.scene(this.i+1);else this.a.play();}else{this.a.pause();clearTimeout(this.timer);}},
+ rejouer(){this.run=true;this.ppIco();this.scene(this.i);},
+ suivant(){this.run=true;this.ppIco();clearTimeout(this.cpt);this.scene(Math.min(this.i+1,this.L.scenes.length-1));}
+};
+LA.init(new URLSearchParams(location.search).get("l")||"lecon-1-2.json");
+</script>
+</body>
+</html>
