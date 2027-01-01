@@ -52,7 +52,7 @@ jobs:
             # Écoute par Gemini (avis seulement, le son est envoyé quand même pour qu'Ousmane l'écoute)
             langue=$(jq -r ".items[$i].langue // \"français\"" voix/r2.json)
             texte=$(jq -r ".items[$i].text" voix/r2.json)
-            if [ -n "$GEMINI_API_KEY" ] && [ "$(jq -r ".gemini // true" voix/r2.json)" != "false" ]; then
+            if [ -n "$GEMINI_API_KEY" ] && [ "$(jq -r "if .gemini == false then \"false\" else \"true\" end" voix/r2.json)" != "false" ]; then
               base64 -w0 "$f" > /tmp/b64
               consigne="Tu es un correcteur exigeant de voix off pour une application d'enseignement religieux mouride (Sénégal). Langue : $langue. Texte que la voix devait dire : « $texte ». Écoute et réponds en français, très court : 1) Mots oubliés, ajoutés ou mal prononcés (surtout les mots arabes, wolof et les formules religieuses comme « paix et salut sur lui »), avec la bonne prononciation. 2) Notes sur 10 : justesse, clarté, émotion, naturel. 3) Dernière ligne exactement : VERDICT: OK ou VERDICT: A REFAIRE."
               jq -n --rawfile b /tmp/b64 --arg t "$consigne" '{contents:[{parts:[{inline_data:{mime_type:"audio/mp3",data:($b|rtrimstr("\n"))}},{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
