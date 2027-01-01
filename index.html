@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=01jan-wmk6" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=01jan-plus" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -8095,6 +8095,7 @@ function ouvrirRapide(){return ouvrirRapide2();const f="onclick=\"this.closest('
  feuille(`<div class="rq-h">Les plus visitées</div><div class="rq-v">${rqTop().map(([h,i,t])=>`<a href="${h}" ${f}><span>${ico(i,24)}</span><small>${t}</small></a>`).join("")}</div>
  <div class="rq-h">Toutes les rubriques</div><div class="rq-g">${RQ.filter(([h])=>h!==ici_).map(([h,i,t])=>`<a href="${h}" ${f}><span>${ico(i,22)}</span><small>${t}</small></a>`).join("")}</div>`,"rq-f");}
 addEventListener("hashchange",rqCompte);
+document.body.insertAdjacentHTML("beforeend",`<button type="button" class="fab-plus" aria-label="Toutes les rubriques" onclick="ouvrirRapide()">${ico("plus",24)}</button>`);
 {let yN=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-yN)<8)return;document.body.classList.toggle("nav-cache",y>yN&&y>140);yN=y;},{passive:true});addEventListener("hashchange",()=>{document.body.classList.remove("nav-cache");yN=0;});}
 chargePrefs();route();
 majRetour();
@@ -9232,6 +9233,11 @@ html.os-android .top-ret:active{background:rgba(255,255,255,.12)}
 }
 .tete-page>.wrap>a[aria-label="Retour"]{display:none!important}
 .wmx-haut>a.wm-ib[aria-label="Retour"]{visibility:hidden}
+/* Bouton + des accès rapides, remis le 01/01/2027 : fin et discret */
+.fab-plus{display:grid!important;width:50px;height:50px;color:var(--or);background:rgba(12,24,22,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(214,194,150,.5);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.fab-plus svg{width:24px;height:24px;stroke-width:1.8}
+.fab-plus:active{transform:scale(.92);background:rgba(214,194,150,.18)}
+body.coran-plein .fab-plus,body.kd-on .fab-plus,body:has(.kd-e) .fab-plus,.sel-on .fab-plus,body:has(.rp:not([hidden])) .fab-plus,body:has(.bk-flot) .fab-plus,body:has(.livre-ov.ouvert) .fab-plus,body:has(.zv-plein) .fab-plus,body:has(.wm-lect) .fab-plus,body.verrou .fab-plus{display:none!important}
 /* un seul retour à l'écran : celui de la barre du haut (les doubles sont cachés) */
 body.a-retour:not(.kd-on):not(.coran-plein) .wm-tete>a.wm-ib[aria-label^="Retour"],
 body.a-retour:not(.kd-on):not(.coran-plein) .kd-e-h>a.kd-e-i[aria-label="Retour"],

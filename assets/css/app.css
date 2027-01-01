@@ -3207,7 +3207,7 @@ body.coran-plein main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
  .mini{left:12px;right:12px;width:auto;transform:none;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:22px}
  body.nav-cache .mini{bottom:calc(12px + env(safe-area-inset-bottom))}
 }
-.fab-plus{display:none!important}
+
 .sr-liste,.fine{grid-template-columns:minmax(0,1fr)}
 .sr-liste>.sre,.fine>*{min-width:0}
 @media (min-width:900px){.sr-liste,.fine-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
