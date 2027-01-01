@@ -1,0 +1,6 @@
+mara/essai4/1-2-c1.mp3: ok 195647 octets dans R2
+mara/essai4/1-1-c7.mp3: ok 200663 octets dans R2
+mara/essai4/7-3-c1.mp3: ok 306825 octets dans R2
+écoute mara/essai4/1-2-c1.mp3 : 206 audio/mpeg
+écoute mara/essai4/1-1-c7.mp3 : 206 audio/mpeg
+écoute mara/essai4/7-3-c1.mp3 : 206 audio/mpeg
