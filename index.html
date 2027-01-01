@@ -26,8 +26,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=01jan-plus" id="css-app">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@700&family=Oswald:wght@500;600&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=01jan-une" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -127,8 +127,8 @@ const DAHIRAS = [
   {date:"2026-12-20", titre:"Réunion de préparation de la Ziar", lieu:""},
   {date:"2026-12-25", titre:"Départ pour la Grande Ziar", lieu:"Pikine · chez Diawrigne Abdou Niane", heure:"20h00", lien:"#ziar-itineraire"},
   {date:"2026-12-26", titre:"Grande Ziar 2026", lieu:"Touba Darou Minam", lien:"#ziar"},
-  {date:"2027-01-03", titre:"Réunion générale · Kazzu Rajab", lieu:""},
-  {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba, Kër Ñang", dahira:true, annuel:true, depart:"Départ lundi 4 janvier · 22h00", affiche:"assets/dahira/kazu_rajab_2027-01-05.jpg", mini:"assets/dahira/kazu_rajab_2027-01-05_mini.jpg", maps:"https://maps.app.goo.gl/Rf1umsB9c355Je1S7?g_st=ac"},
+  {date:"2027-01-03", titre:"Réunion générale · Kazu Rajab", lieu:""},
+  {date:"2027-01-05", titre:"Magal de Kazu Rajab 1448h", lieu:"Touba, Kër Ñang", dahira:true, annuel:true, depart:"Départ lundi 4 janvier · 22h00", affiche:"assets/dahira/kazu_rajab_2027-01-05.jpg", mini:"assets/dahira/kazu_rajab_2027-01-05_mini.jpg", maps:"https://maps.app.goo.gl/Rf1umsB9c355Je1S7?g_st=ac", ban:["Kazu","Rajab"], banEb:"Maggal · 1448H", banPh:"assets/annonces/kazu_rajab_photo.webp", banPos:"50% 30%"},
   {date:"2027-01-10", hote:"Mbène Niang", lieu:"Chez Mbène Niang", repere:"Wakhinane 2"},
   {date:"2027-01-17", hote:"Ndoumbé Gueye", lieu:"Chez Ndoumbé Gueye", repere:"Wakhinane 2"},
   {date:"2027-01-24", hote:"Pape Sarr", lieu:"Chez Pape Sarr", repere:"Malika Bén Barak"},
@@ -404,7 +404,7 @@ function ouvrirDirect(){arreteSons();const u=urlDirect();
   modale("Le direct MaraXib",`<div class="ecran">${(!TEST&&u)?cadre(u):attente("DIRECT 24H/24","Le direct se lira ici, sans quitter le site","Il s'affichera dès la mise en ligne du site et le lancement du direct sur YouTube.")}</div>`,`<a class="btn btn-ligne" href="${YT}/live">Ouvrir sur YouTube</a>`);}
 /* Affiche d'un événement du programme (31/12 : affiche du Kazu Rajab), par sa date */
 function voirAffEvt(dt){const x=DAHIRAS.find(z=>z.date===dt);if(!x||!x.affiche)return;const d=dateFr(Date.parse(dt+"T00:00:00Z")),t=dhNom(x).replace(/\s*\d{4}h$/,"");
-  modale(esc(t)+" · "+d,`<img src="${x.affiche}" alt="Affiche : ${esc(t)}, ${d}" style="width:100%;max-height:72vh;object-fit:contain;border-radius:12px">`,icFich(`'${x.affiche}'`,`'affiche_${dt}.jpg'`));}
+  modale(esc(t)+" · "+d,`<img src="${x.affiche}" alt="Affiche : ${esc(t)}, ${d}" style="width:100%;max-height:72vh;object-fit:contain;border-radius:12px">`,(mapsDe(x)?`<a class="zc-it" href="${esc(mapsDe(x))}" target="_blank" rel="noopener">${ico("lieu",15)}<span>Itinéraire</span></a>`:"")+icFich(`'${x.affiche}'`,`'affiche_${dt}.jpg'`));}
 /* Accueil, « À ne pas manquer » : le prochain événement qui a une affiche (dans les 21 jours) */
 function blocAffEvt(){const x=aVenir().find(z=>z.affiche&&z.titre);if(!x)return "";const j=Math.round((x.t-aujUTC())/864e5);if(j>21)return "";
  const t=x.titre.replace(/\s*\d{4}h$/,"");
@@ -584,7 +584,7 @@ addEventListener("popstate",()=>{const v=$("#filmV");if(v){const x=v.querySelect
 const accueil5=()=>`<div class="mono acc-fin">${blocPriereApp()}
 <div class="wrap">
  ${blocWirdAccueil()}
- ${titreBloc("À ne pas manquer")}${blocFilm()}${blocAffEvt()}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${blocAnnonces()}
+ ${titreBloc("À ne pas manquer")}${UNE_NV?blocUne():blocFilm()+blocAffEvt()}<section id="ptAcc"></section><section id="kdAcc" class="stack" style="gap:8px;margin-bottom:10px"></section>${blocZiarMode()}${UNE_NV?"":blocAnnonces()}
  ${blocNafila()}
  ${blocOutils()}
  ${blocMonProg()}
@@ -4669,6 +4669,38 @@ function annonces(){const L=[],t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5);
 const blocAnnonces=()=>{const L=annonces();return `<div class="ann-z"><div class="ann" id="ann" aria-roledescription="carrousel" aria-label="Annonces">${L.map((a,i)=>`<a class="anv" href="${a.h}"><img src="${a.c}" alt="${esc(a.alt)}" width="1200" height="330" loading="${i?"lazy":"eager"}" decoding="async">${a.chip?`<span class="anv-c${a.cp==="h"?" h":""}">${esc(a.chip)}</span>`:""}</a>`).join("")}</div>
  <div class="ann-pts" aria-hidden="true">${L.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;};
 let annPause=0;
+/* « À ne pas manquer » sur une seule ligne (01/01/2027, demande d'Ousmane) : vlog, événement à affiche, Dahira, Laylatoul Qadr, historique…
+   Cartes compactes dans l'identité de l'affiche du Kazu Rajab : fond clair, titre Anton sarcelle plein + contouré, or, photo du Dahira en noir et blanc fondue à droite.
+   Aperçu : ?une=1 (ou localStorage djm-une=1) tant que UNE_NV n'est pas validé. */
+const UNE_NV=/[?&]une=1/.test(location.search)||(()=>{try{return localStorage.getItem("djm-une")==="1";}catch(e){return false;}})();
+const JOUR_C=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+const dCourt=t=>{const d=new Date(t);return JOUR_C[d.getUTCDay()]+" "+(d.getUTCDate()===1?"1er":d.getUTCDate())+" "+MOIS_C[d.getUTCMonth()];};
+function uneCarte(o){const mots=(o.h1||"").length+(o.h2||"").length+(o.h2?1:0),fs=Math.min(11.5,58/(Math.max(mots,4)*.4)).toFixed(2);
+ const attr=o.h?`href="${o.h}"`:`type="button" onclick="${o.on}"`,tag=o.h?"a":"button";
+ return `<${tag} class="kc" ${attr} aria-label="${esc(o.alt)}">${o.ph?`<img class="kc-ph" src="${o.ph}" alt="" loading="lazy" decoding="async"${o.pos?` style="object-position:${o.pos}"`:""}>`:""}
+  <span class="kc-t">${o.eb?`<span class="kc-eb">${esc(o.eb)}</span>`:""}<b class="kc-h" style="--fs:${fs}cqw">${esc(o.h1)}${o.h2?` <i>${esc(o.h2)}</i>`:""}</b>${o.inf?`<span class="kc-i${o.phr?" kc-ph2":""}">${o.inf}</span>`:""}</span>
+  ${o.p?`<span class="kc-p">${o.pi?ico(o.pi,11):""}${esc(o.p)}</span>`:""}</${tag}>`;}
+function uneListe(){const L=[],t0=aujUTC(),jd=t=>Math.round((t-t0)/864e5),J=j=>j===0?"Aujourd'hui":j===1?"Demain":j<=60?"J-"+j:"";
+ const ev=aVenir().find(z=>z.affiche&&z.titre&&jd(z.t)<=21);
+ if(ev){const j=jd(ev.t),m=ev.ban||(()=>{const w=ev.titre.replace(/\s*\d{4}h$/,"").replace(/^Magal de\s+/i,"").split(/\s+/);return [w[0],w.slice(1).join(" ")];})();
+  L.push({t:ev.t,h1:m[0],h2:m[1],eb:ev.banEb||"Le Dahira",ph:ev.banPh||ev.mini||ev.affiche,pos:ev.banPos,inf:`<em>${esc(dCourt(ev.t))}</em> · ${esc(ev.lieu||"")}`,p:J(j)+(ev.depart?" · "+ev.depart.replace(/^Départ\s+/i,"Départ ").replace(/\s+janvier/i,""):""),on:`voirAffEvt('${ev.date}')`,alt:ev.titre.replace(/\s*\d{4}h$/,"")+", "+dateFr(ev.t)+" · voir l'affiche"});}
+ const jz=ziarJ();if(jz>=0)L.push({t:t0+jz*864e5,h1:"Grande",h2:"Ziar",eb:"Auprès du Khalife",ph:"assets/ziar/mosquee_touba.webp",inf:"<em>Sam. 26 déc.</em> · Touba Darou Minam",p:jz?"J-"+jz:"Jour J",h:"#ziar",alt:"Grande Ziar 2026"});
+ const n=nuitNafila();if(n)L.push({t:t0,h1:"Nafila",h2:"Ramadan",eb:ordN(n)+" nuit",ph:"assets/nafila/nuit_01.jpg",inf:"<em>Ce soir</em> · xassidas et prières",p:ordN(n)+" nuit",h:"#nafila-"+n,alt:"Nafila du Ramadan, "+ordN(n)+" nuit"});
+ const r=rdv(),rt=r&&r.iso?Date.parse(r.iso+"T00:00:00Z"):0;
+ if(rt&&!(ev&&ev.date===r.iso)&&!(/^#ziar/.test(r.lien)&&jz>=0)){const tt=(r.titre||"").split(/\s+·\s+/),w=tt[0]?tt[0].split(/\s+/):["Dahira","Dimanche"];
+  const lieu=r.lieu&&!/^chez\s/i.test(r.lieu)?r.lieu:(r.repere||"Pikine");
+  L.push({t:rt,h1:w[0],h2:w.slice(1).join(" "),eb:tt[1]||(r.hote?"Chez "+nomsHote(r.hote).join(" & "):"Jalibatoul Marahib"),ph:"assets/dahira/photos/kurel_cercle.webp",pos:"50% 40%",inf:`<em>${esc(dCourt(rt))}</em> · ${esc(r.heure||"17h00")} · ${esc(lieu)}`,p:r.quand,h:r.lien||"#calendrier",alt:(r.titre||"Dahira du dimanche")+", "+r.date});}
+ L.sort((a,b)=>a.t-b.t);
+ L.push({h1:"Grande",h2:"Ziar",eb:"Film du Dahira · vlog",ph:"assets/ziar/mosquee_touba.webp",pos:"50% 35%",inf:"<em>26.12.2026</em> · Touba · Darou Minam",p:"Regarder · "+FILM_DAH.d,pi:"play",on:"filmOuvre()",alt:"Regarder le "+FILM_DAH.t});
+ const tq=LQ(),jq=jd(tq);if(jq>=0)L.push({h1:"Laylatoul",h2:"Qadr",eb:"1448H · événement phare",ph:"assets/dahira/femmes/f6.webp",pos:"50% 30%",inf:"<em>Nuit du 27 Ramadan</em> · Pikine",p:jq===0?"Ce soir":jq<=60?"J-"+jq:MOIS_C[new Date(tq).getUTCMonth()]+" "+new Date(tq).getUTCFullYear()+(RAMADAN.confirme?"":" · à confirmer"),h:"#laylatoul-qadr",alt:"Laylatoul Qadr 1448, à Pikine"});
+ const x=ephem()[0],[m,d,an,txt,ph,lien]=x.e;L.push({h1:String(d===1?"1er":d),h2:MOIS_L[m-1],eb:"Historique du jour · "+an,ph:PH_EPH[ph],inf:esc(txt),phr:1,p:x.j===0?"Aujourd'hui":x.j===1?"Demain":"Dans "+x.j+" jours",h:lien,alt:d+" "+MOIS_L[m-1]+" "+an+" : "+txt});
+ return L;}
+const blocUne=()=>{const L=uneListe();return `<div class="kc-z"><div class="kc-l" id="une" aria-roledescription="carrousel" aria-label="À ne pas manquer">${L.map(uneCarte).join("")}</div>
+ <div class="ann-pts" aria-hidden="true">${L.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`;};
+setInterval(()=>{const a=$("#une");if(!a||Date.now()<annPause||document.hidden||!a.children.length)return;const w=a.children[0].offsetWidth+10,n=a.children.length,i=Math.round(a.scrollLeft/w);a.scrollTo({left:(i+1>=n||a.scrollLeft+a.clientWidth>=a.scrollWidth-4?0:(i+1)*w),behavior:"smooth"});},6000);
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#une"))annPause=Date.now()+9000;},{passive:true});
+document.addEventListener("scroll",e=>{const a=e.target;if(a&&a.id==="une"&&a.children.length){const w=a.children[0].offsetWidth+10,i=a.scrollLeft+a.clientWidth>=a.scrollWidth-4?a.children.length-1:Math.round(a.scrollLeft/w);a.parentNode.querySelectorAll(".ann-pts i").forEach((p,k)=>p.classList.toggle("on",k===i));}},true);
+
 setInterval(()=>{const a=$("#ann");if(!a||Date.now()<annPause||document.hidden)return;const w=a.clientWidth,n=a.children.length,i=Math.round(a.scrollLeft/w);a.scrollTo({left:((i+1)%n)*w,behavior:"smooth"});},5500);
 document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#ann"))annPause=Date.now()+9000;},{passive:true});
 document.addEventListener("scroll",e=>{const a=e.target;if(a&&a.id==="ann"){const i=Math.round(a.scrollLeft/a.clientWidth);a.parentNode.querySelectorAll(".ann-pts i").forEach((p,k)=>p.classList.toggle("on",k===i));}},true);
