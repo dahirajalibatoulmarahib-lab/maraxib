@@ -1,48 +1,48 @@
 {
- "lot": "essai-prononciation-1",
+ "lot": "essai-prononciation-2",
  "gemini": false,
  "items": [
   {
-   "cle": "mara/essai/1-2-c1.mp3",
+   "cle": "mara/essai2/1-2-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache: « dja »."
+   "text": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache: « جَ »."
   },
   {
-   "cle": "mara/essai/7-3-c1.mp3",
+   "cle": "mara/essai2/1-1-c7.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo, vous connaissez 4 lettres! ألف: support ou prolongation. باء: « بَ » · تاء: « تَ » · ثاء: « ثَ ». Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
+  },
+  {
+   "cle": "mara/essai2/1-4-c5.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Léger ou lourd? سين est léger, صاد est lourd: même « سَ », bouche différente. Les lettres lourdes donnent un son plus grave, comme si la bouche était pleine. سين « سَ » léger · شين « شَ » · صاد « صَ » lourd · ضاد « ضَ » lourd."
+  },
+  {
+   "cle": "mara/essai2/7-3-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
    "text": "Le fond de la langue. Le fond de la langue touche le palais mou: قاف sort tout au fond, كاف un peu plus en avant. Dans l'écriture Warsh, le قاف prend un point au-dessus."
   },
   {
-   "cle": "mara/essai/1-1-c7.mp3",
+   "cle": "mara/essai2/2-5-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Bravo, vous connaissez 4 lettres! ألف: support ou prolongation. باء: « ba » · تاء: « ta » · ثاء: « tha ». Passez maintenant le petit test: il faut 4 bonnes réponses sur 5."
+   "text": "Le petit « w »: on appuie. La chadda ressemble à un petit « w » posé sur la lettre: elle compte pour deux lettres. On appuie sur la lettre. Exemple: « أَبّ », « إِبّ », « أُبّ »: on entend le « بَ » deux fois. Chadda = lettre doublée: on appuie dessus."
   },
   {
-   "cle": "mara/essai/2-5-c1.mp3",
+   "cle": "mara/essai2/5-4-c1.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "Le petit « w »: on appuie. La chadda ressemble à un petit « w » posé sur la lettre: elle compte pour deux lettres. On appuie sur la lettre. Exemple: « أَبّ », « إِبّ », « أُبّ »: on entend le « ba » deux fois. Chadda = lettre doublée: on appuie dessus."
-  },
-  {
-   "cle": "mara/essai/7-4-c5.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Bravo! Tu sais maintenant situer ces lettres. لام، نون، راء: gencives · تاء دال طاء: base des dents · سين زاي صاد: siffler · ثاء ذال ظاء: entre les dents."
-  },
-  {
-   "cle": "mara/essai/1-2-c4.mp3",
-   "voice": "aJ5JFpUl7wCeNfHdhIN9",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "Le crochet et ses points. Les trois lettres ont la même forme. Le point décide: dedans en bas, rien, ou au-dessus. جيم = « dja » · حاء = souffle de gorge · خاء = « kha » raclé."
+   "text": "Chadda, « أَيْ » et « أَوْ ». La chadda double la lettre: « جَدٌّ » se lit « جَدْ-دٌ ». On appuie sur la lettre et on l'entend deux fois. Un ياء ou un واو avec soukoûn après une fatha donne « أَيْ » et « أَوْ »: « خَيْ-رٌ », « يَوْ-مٌ »."
   }
  ]
 }
