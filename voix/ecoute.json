@@ -1,37 +1,33 @@
 {
-  "lot": "ecoute-voix-1",
-  "model": [
-    "gemini-3.1-pro-preview",
-    "gemini-3.5-flash"
-  ],
-  "items": [
-    {
-      "id": "seny",
-      "son": "assets/voix/mara-voix-1/seny.mp3",
-      "langue": "français",
-      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
-      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
-    },
-    {
-      "id": "isaiah",
-      "son": "assets/voix/mara-voix-1/isaiah.mp3",
-      "langue": "français",
-      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
-      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
-    },
-    {
-      "id": "martin-dore",
-      "son": "assets/voix/mara-voix-1/martin-dore.mp3",
-      "langue": "français",
-      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
-      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
-    },
-    {
-      "id": "helene",
-      "son": "assets/voix/mara-voix-1/helene.mp3",
-      "langue": "français",
-      "texte": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle.",
-      "consigne": "Tu choisis la voix de Mara, un guide qui enseigne la religion (prière, purification, lecture du Coran) à des jeunes mourides du Sénégal dans une application. Le propriétaire veut une voix qui fait ressortir l'émotion avant tout (pas académique), rare, digne de confiance comme un professeur. Texte attendu : « Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. » Réponds en français, très court : 1) Écarts avec le texte et mots mal prononcés. 2) Notes sur 10 : émotion, chaleur, confiance (professeur), naturel, clarté. 3) Homme ou femme, âge apparent, accent. 4) En une phrase : convient-elle à Mara ?"
-    }
-  ]
+ "lot": "ecoute-wolof-0-1",
+ "model": [
+  "gemini-3.5-flash"
+ ],
+ "items": [
+  {
+   "id": "texte-wolof-0-1",
+   "son": null,
+   "consigne": "Tu es un traducteur sénégalais expert du wolof (orthographe officielle CLAD, wolof de Dakar simple, de tous les jours) et de l'enseignement religieux mouride. Voici la leçon 1 d'un cours pour apprendre à lire le Coran, en français et sa traduction en wolof. Règles du propriétaire : jamais mot à mot, traduire le vrai sens ; wolof simple, mots de tous les jours faciles à comprendre ; termes religieux mourides habituels.\nCarte 1 — français : Lire le Coran soi-même. Ce cours t'apprend à lire le Coran toi-même, en lecture Warsh, en partant de zéro. Lire soi-même, c'est pouvoir réciter sans dépendre d'une récitation entendue, et prier en comprenant ce que l'on lit dans le texte. Le but : lire le texte du Coran avec exactitude.\nCarte 1 — wolof : Jàng Alxuraan ci sa bopp. Njàng mii dina la jàngal nga man a jàng Alxuraan ci sa bopp, ci jàngin Warsh, te dinanu tàmbalee ci tàmbali bi. Man a jàng ci sa bopp, mooy man a jàng doo wéeru ci ku la koy jàngal, te man a julli di xam li ngay jàng. Li nu jublu : jàng Alxuraan bu jub.\nCarte 2 — français : Apprendre et transmettre. Le Prophète, paix et salut sur lui, a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » C'est l'imam Boukhari qui l'a rapporté. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner.\nCarte 2 — wolof : Jàng te jàngale. Yonent bi, julli ak jàmm ñeel na ko, nee na : « Ki gën ci yeen, mooy ki jàng Alxuraan te jàngale ko. » Imaam Buxaari moo ko nettali. Soo jàngee fii, dinga man a dimbali sa mbokk mu jàng. Jàng Alxuraan, te jàngale ko.\nCarte 3 — français : De la patience, un peu chaque jour. Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare. Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire. Régularité avant rapidité.\nCarte 3 — wolof : Muñ, te jàng tuuti bés bu nekk. Benn njàng ci bés doy na : fukki minit bés bu nekk moo gën benn njàng gu yàgg te néew. Bu benn njàng metee, man nga koo delloo ba mu doy la. Dëgërlu moo gën gaaw.\nCarte 4 — français : Bravo ! Tu sais pourquoi tu apprends et comment avancer. Un peu chaque jour.\nCarte 4 — wolof : Barkalla ! Xam nga lu tax ngay jàng, ak naka ngay jëme kanam. Tuuti bés bu nekk.\n\nRéponds en français, court : 1) Pour chaque carte, les erreurs de wolof (sens, grammaire, orthographe, mots peu naturels). 2) Pour chaque carte, ta version wolof corrigée complète, simple et naturelle. 3) Les mots que les voix de synthèse prononcent souvent mal, avec une écriture qui aide à bien les dire."
+  },
+  {
+   "id": "son-wolof-c1",
+   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c1.mp3",
+   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Jàng Alxuraan ci sa bopp. Njàng mii dina la jàngal nga man a jàng Alxuraan ci sa bopp, ci jàngin Warsh, te dinanu tàmbalee ci tàmbali bi. Man a jàng ci sa bopp, mooy man a jàng doo wéeru ci ku la koy jàngal, te man a julli di xam li ngay jàng. Li nu jublu : jàng Alxuraan bu jub. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+  },
+  {
+   "id": "son-wolof-c2",
+   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c2.mp3",
+   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Jàng te jàngale. Yonent bi, julli ak jàmm ñeel na ko, nee na : « Ki gën ci yeen, mooy ki jàng Alxuraan te jàngale ko. » Imaam Buxaari moo ko nettali. Soo jàngee fii, dinga man a dimbali sa mbokk mu jàng. Jàng Alxuraan, te jàngale ko. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+  },
+  {
+   "id": "son-wolof-c3",
+   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c3.mp3",
+   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Muñ, te jàng tuuti bés bu nekk. Benn njàng ci bés doy na : fukki minit bés bu nekk moo gën benn njàng gu yàgg te néew. Bu benn njàng metee, man nga koo delloo ba mu doy la. Dëgërlu moo gën gaaw. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+  },
+  {
+   "id": "son-wolof-c4",
+   "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/lire/0-1/wo-c4.mp3",
+   "consigne": "Tu es un Sénégalais qui parle wolof depuis l'enfance et un correcteur exigeant. Cette voix de synthèse devait dire en wolof : « Barkalla ! Xam nga lu tax ngay jàng, ak naka ngay jëme kanam. Tuuti bés bu nekk. ». Le propriétaire trouve la prononciation wolof catastrophique. Écoute et réponds en français, court et sans indulgence : 1) Chaque mot mal prononcé : ce que tu entends, la bonne prononciation, et une façon de l'écrire pour que la voix de synthèse le dise mieux. 2) Accent : sonne-t-il comme un vrai locuteur wolof ? 3) Note de prononciation wolof sur 10. 4) Ta conclusion : cette voix de synthèse est-elle utilisable pour le wolof, oui ou non ?"
+  }
+ ]
 }

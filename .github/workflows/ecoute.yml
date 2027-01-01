@@ -41,15 +41,23 @@ jobs:
             son=$(jq -r ".items[$i].son" voix/ecoute.json)
             texte=$(jq -r ".items[$i].texte // \"\"" voix/ecoute.json)
             langue=$(jq -r ".items[$i].langue // \"français\"" voix/ecoute.json)
-            echo "" >> "$rapport"; echo "## $id" >> "$rapport"; echo "Son : $son" >> "$rapport"
-            if [ ! -f "$son" ]; then echo "son introuvable" >> "$rapport"; continue; fi
+            url=$(jq -r ".items[$i].url // \"\"" voix/ecoute.json)
+            echo "" >> "$rapport"; echo "## $id" >> "$rapport"
+            [ "$i" -gt 0 ] && sleep 25   # quota gratuit de Gemini : quelques appels par minute
+            if [ -n "$url" ]; then curl -s -L -m 60 -o /tmp/dl.mp3 "$url" && son=/tmp/dl.mp3; fi
+            if [ "$son" = "null" ] || [ -z "$son" ]; then son=""; echo "Texte seul" >> "$rapport"; else echo "Son : ${url:-$son}" >> "$rapport"; fi
+            if [ -n "$son" ] && [ ! -f "$son" ]; then echo "son introuvable" >> "$rapport"; continue; fi
             case "$son" in *.wav) mime=audio/wav;; *.ogg) mime=audio/ogg;; *.m4a) mime=audio/mp4;; *) mime=audio/mp3;; esac
-            base64 -w0 "$son" > /tmp/son.b64
+            if [ -n "$son" ]; then base64 -w0 "$son" > /tmp/son.b64; else : > /tmp/son.b64; fi
             perso=$(jq -r ".items[$i].consigne // \"\"" voix/ecoute.json)
             consigne="Tu es un correcteur exigeant de voix off pour une application d'enseignement religieux mouride (Sénégal). Langue attendue : $langue. Texte que la voix devait dire : « $texte ». Écoute le son et réponds en français, court, avec ces rubriques : 1) Transcription exacte de ce que tu entends. 2) Écarts avec le texte attendu (mots oubliés, ajoutés, changés). 3) Mots mal prononcés, en particulier les mots arabes ou wolof, avec la bonne prononciation. 4) Clarté, naturel et émotion (note sur 10 pour chacun). 5) Corrections conseillées (texte à modifier, réglages de voix)."
             [ -n "$perso" ] && consigne="$perso"
-            jq -n --rawfile b /tmp/son.b64 --arg m "$mime" --arg t "$consigne" \
-              '{contents:[{parts:[{inline_data:{mime_type:$m,data:($b|rtrimstr("\n"))}},{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
+            if [ -n "$son" ]; then
+              jq -n --rawfile b /tmp/son.b64 --arg m "$mime" --arg t "$consigne" \
+                '{contents:[{parts:[{inline_data:{mime_type:$m,data:($b|rtrimstr("\n"))}},{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
+            else
+              jq -n --arg t "$consigne" '{contents:[{parts:[{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
+            fi
             for model in $models; do
              for essai in 1 2 3 4; do
               code=$(curl -s -o /tmp/rep.json -w "%{http_code}" -X POST \
