@@ -1,0 +1,56 @@
+mara/test-lettres/00.mp3: ok 7566 octets dans R2
+mara/test-lettres/01.mp3: ok 21358 octets dans R2
+mara/test-lettres/02.mp3: ok 17597 octets dans R2
+mara/test-lettres/03.mp3: ok 10074 octets dans R2
+mara/test-lettres/04.mp3: ok 15089 octets dans R2
+mara/test-lettres/05.mp3: ok 20105 octets dans R2
+mara/test-lettres/06.mp3: ok 17597 octets dans R2
+mara/test-lettres/07.mp3: ok 18851 octets dans R2
+mara/test-lettres/08.mp3: ok 25538 octets dans R2
+mara/test-lettres/09.mp3: ok 15089 octets dans R2
+mara/test-lettres/10.mp3: ok 11327 octets dans R2
+mara/test-lettres/11.mp3: ok 10074 octets dans R2
+mara/test-lettres/12.mp3: ok 8820 octets dans R2
+mara/test-lettres/13.mp3: ok 11327 octets dans R2
+mara/test-lettres/14.mp3: ok 10074 octets dans R2
+mara/test-lettres/15.mp3: ok 20105 octets dans R2
+mara/test-lettres/16.mp3: ok 12581 octets dans R2
+mara/test-lettres/17.mp3: ok 10074 octets dans R2
+mara/test-lettres/18.mp3: ok 24284 octets dans R2
+mara/test-lettres/19.mp3: ok 16343 octets dans R2
+mara/test-lettres/20.mp3: ok 11327 octets dans R2
+mara/test-lettres/21.mp3: ok 10074 octets dans R2
+mara/test-lettres/22.mp3: ok 10074 octets dans R2
+mara/test-lettres/23.mp3: ok 8820 octets dans R2
+mara/test-lettres/24.mp3: ok 7566 octets dans R2
+mara/test-lettres/25.mp3: ok 15089 octets dans R2
+mara/test-lettres/26.mp3: ok 10074 octets dans R2
+mara/test-lettres/27.mp3: ok 8820 octets dans R2
+écoute mara/test-lettres/00.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/01.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/02.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/03.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/04.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/05.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/06.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/07.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/08.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/09.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/10.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/11.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/12.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/13.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/14.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/15.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/16.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/17.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/18.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/19.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/20.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/21.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/22.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/23.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/24.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/25.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/26.mp3 : 206 audio/mpeg
+écoute mara/test-lettres/27.mp3 : 206 audio/mpeg
