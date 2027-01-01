@@ -34,7 +34,6 @@ await ev(`location.hash="#bilan"`);await dort(2500);await etat("bilan");cap("2-b
 
 
 log("== GESTE navigation par gestes");
-log("overlay",sh("adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural"));await dort(4000);
 log("nav mode",sh("adb shell settings get secure navigation_mode"));
 const Wg=+sh("adb shell wm size | grep -o '[0-9]*x' | tr -d x"),Hg=+sh("adb shell wm size | grep -o '[0-9]*$'");
 const devant=()=>/maraxib|jalibatoul/i.test(sh("adb shell dumpsys activity activities | grep -m1 -i 'topResumedActivity'"));
