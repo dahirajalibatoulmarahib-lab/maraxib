@@ -1,0 +1,10 @@
+mara/essai3/1-1-c7.mp3: ok 191886 octets dans R2
+mara/essai3/1-2-c4.mp3: ok 303063 octets dans R2
+mara/essai3/purification-1.mp3: ok 1265623 octets dans R2
+mara/essai3/priere-3.mp3: ok 2972150 octets dans R2
+mara/essai3/priere-5.mp3: ok 3052398 octets dans R2
+écoute mara/essai3/1-1-c7.mp3 : 206 audio/mpeg
+écoute mara/essai3/1-2-c4.mp3 : 206 audio/mpeg
+écoute mara/essai3/purification-1.mp3 : 206 audio/mpeg
+écoute mara/essai3/priere-3.mp3 : 206 audio/mpeg
+écoute mara/essai3/priere-5.mp3 : 206 audio/mpeg
