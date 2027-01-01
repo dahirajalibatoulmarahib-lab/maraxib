@@ -1,17 +1,41 @@
 {
-  "lot": "mara-clone-2",
+  "lot": "mara-voix-2",
   "items": [
     {
-      "id": "fr-purification-1",
-      "voice": "nom:Mara",
+      "id": "abdou",
+      "voice": "1o26cslN9AdZ53OSfITb",
       "model": "eleven_v3",
-      "text": "Se purifier est pour nous une obligation, bien établie dans le Coran, la Sunna et le consensus des savants. La prière ne se réalise jamais sans elle. La purification est de deux sortes. La purification du « Hadath » : c'est sortir de l'état qui demande les ablutions ou le grand bain. Et la purification du « Khabath » : c'est enlever la saleté sur les vêtements, le corps et le lieu de prière. Chacune se fait avec une eau pure, qui purifie."
+      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
     },
     {
-      "id": "wo-purification-1",
-      "voice": "nom:Mara",
+      "id": "offreh",
+      "voice": "qXXmIk4PFa648bXKSNxl",
       "model": "eleven_v3",
-      "text": "Laab moom lu war la, ci alxuran ak sunna ak dajeg boroom xam-xam yi. Julli du mat mukk lu dul dafa ànd ak lab. Laap nak ñaari xaaj la : laap si am toj, ak laap si sobe."
+      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+    },
+    {
+      "id": "pumba",
+      "voice": "aJ5JFpUl7wCeNfHdhIN9",
+      "model": "eleven_v3",
+      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+    },
+    {
+      "id": "roy-bondo",
+      "voice": "2AXu6tEZF5zFDq7fqvTW",
+      "model": "eleven_v3",
+      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+    },
+    {
+      "id": "laye",
+      "voice": "JpY1JVZYl2cULQ6TRyVj",
+      "model": "eleven_v3",
+      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+    },
+    {
+      "id": "abi",
+      "voice": "XTAYpp1U7l1afYLNuHII",
+      "model": "eleven_v3",
+      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
     }
   ]
 }
