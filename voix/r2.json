@@ -1,41 +1,20 @@
 {
- "lot": "appel-priere-4",
+ "lot": "appel-priere-5",
  "gemini": false,
  "items": [
   {
-   "cle": "mara/appel/voix4-roy-bondo.mp3",
-   "voice": "2AXu6tEZF5zFDq7fqvTW",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
-  },
-  {
-   "cle": "mara/appel/voix4-seny.mp3",
-   "voice": "Lh7TnIXqMEb0Y9PSWvyX",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
-  },
-  {
-   "cle": "mara/appel/voix4-martin-dore.mp3",
-   "voice": "MLSP9AmMu35LPluu0Mpu",
-   "model": "eleven_v3",
-   "langue": "français",
-   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
-  },
-  {
-   "cle": "mara/appel/voix4-pumba.mp3",
+   "cle": "mara/appel/rappel5.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+   "text": "[heartfelt] Pose ce que tu fais. L'appel vient de retentir : ton Seigneur t'appelle. [pleading] Ce que tu laisses peut attendre... Lui passe avant tout. [solemn] Lève-toi, et va prier. C'est là qu'est la vraie réussite."
   },
   {
-   "cle": "mara/appel/voix4-mara.mp3",
-   "voice": "nom:Mara",
+   "cle": "mara/appel/rappel5-aube.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
    "langue": "français",
-   "text": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+   "text": "[heartfelt] Réveille-toi. L'appel de l'aube vient de retentir : la prière vaut mieux que le sommeil. [pleading] Ton lit peut attendre... ton Seigneur passe avant tout. [solemn] Lève-toi, et va prier. C'est là qu'est la vraie réussite."
   }
  ]
 }
