@@ -30,7 +30,7 @@
 },
 {
 "k": "s6",
-"t": "Elle s'appelle Djîm. Elle se lit « dj », comme au début de « Djibril ».",
+"t": "Elle s'appelle Djîm. Elle se lit comme le début de Djibril : dja.",
 "lang": "fr"
 },
 {
@@ -133,5 +133,8 @@
 "t": "Bravo ! Tu sais reconnaître ces trois lettres.",
 "lang": "fr"
 }
+],
+"only": [
+"s6"
 ]
 }
