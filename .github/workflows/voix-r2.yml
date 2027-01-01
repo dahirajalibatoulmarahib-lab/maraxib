@@ -25,6 +25,7 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,6 +49,20 @@ jobs:
             code=$(curl -s -o "$f" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
               -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body")
             if [ "$code" != "200" ]; then echo "$cle: erreur ElevenLabs $code $(head -c 300 "$f" | tr '\n' ' ')" >> "$rapport"; continue; fi
+            # Écoute par Gemini (avis seulement, le son est envoyé quand même pour qu'Ousmane l'écoute)
+            langue=$(jq -r ".items[$i].langue // \"français\"" voix/r2.json)
+            texte=$(jq -r ".items[$i].text" voix/r2.json)
+            if [ -n "$GEMINI_API_KEY" ]; then
+              base64 -w0 "$f" > /tmp/b64
+              consigne="Tu es un correcteur exigeant de voix off pour une application d'enseignement religieux mouride (Sénégal). Langue : $langue. Texte que la voix devait dire : « $texte ». Écoute et réponds en français, très court : 1) Mots oubliés, ajoutés ou mal prononcés (surtout les mots arabes, wolof et les formules religieuses comme « paix et salut sur lui »), avec la bonne prononciation. 2) Notes sur 10 : justesse, clarté, émotion, naturel. 3) Dernière ligne exactement : VERDICT: OK ou VERDICT: A REFAIRE."
+              jq -n --rawfile b /tmp/b64 --arg t "$consigne" '{contents:[{parts:[{inline_data:{mime_type:"audio/mp3",data:($b|rtrimstr("\n"))}},{text:$t}]}],generationConfig:{temperature:0.2}}' > /tmp/req.json
+              for essai in 1 2 3; do
+                g=$(curl -s -o /tmp/rep.json -w "%{http_code}" -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent" -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @/tmp/req.json)
+                [ "$g" = "503" ] || break; sleep 20
+              done
+              if [ "$g" = "200" ]; then { echo "--- Gemini sur $cle :"; jq -r '[.candidates[0].content.parts[]?.text // empty]|join("\n")' /tmp/rep.json; echo "---"; } >> "$rapport"
+              else echo "--- Gemini sur $cle : erreur $g $(jq -r '.error.message // empty' /tmp/rep.json | head -c 160)" >> "$rapport"; fi
+            fi
             if npx --yes wrangler@3 r2 object put "maraxib-medias/$cle" --file "$f" --content-type audio/mpeg > /tmp/put.log 2>&1; then
               echo "$cle: ok $(stat -c %s "$f") octets dans R2" >> "$rapport"
             else

@@ -1,29 +1,61 @@
 {
-  "lot": "lire-0-1-pumba",
-  "items": [
-    {
-      "cle": "mara/lire/0-1/c1.mp3",
-      "voice": "aJ5JFpUl7wCeNfHdhIN9",
-      "model": "eleven_v3",
-      "text": "Lire le Coran soi-même. Ce cours t'apprend à lire le Coran toi-même, en lecture Warsh, en partant de zéro. Lire soi-même, c'est pouvoir réciter sans dépendre d'une récitation entendue, et prier en comprenant ce que l'on lit dans le texte. Le but : lire le texte du Coran avec exactitude."
-    },
-    {
-      "cle": "mara/lire/0-1/c2.mp3",
-      "voice": "aJ5JFpUl7wCeNfHdhIN9",
-      "model": "eleven_v3",
-      "text": "Apprendre et transmettre. Le Prophète (paix et salut sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Boukhârî. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
-    },
-    {
-      "cle": "mara/lire/0-1/c3.mp3",
-      "voice": "aJ5JFpUl7wCeNfHdhIN9",
-      "model": "eleven_v3",
-      "text": "De la patience, un peu chaque jour. Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare. Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire. Régularité avant rapidité."
-    },
-    {
-      "cle": "mara/lire/0-1/c4.mp3",
-      "voice": "aJ5JFpUl7wCeNfHdhIN9",
-      "model": "eleven_v3",
-      "text": "Bravo ! Tu sais pourquoi tu apprends et comment avancer. Un peu chaque jour."
-    }
-  ]
+ "lot": "lire-0-1-pumba-2",
+ "items": [
+  {
+   "cle": "mara/lire/0-1/c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Lire le Coran soi-même. Ce cours t'apprend à lire le Coran toi-même, en lecture Warsh, en partant de zéro. Lire soi-même, c'est pouvoir réciter sans dépendre d'une récitation entendue, et prier en comprenant ce que l'on lit dans le texte. Le but : lire le texte du Coran avec exactitude."
+  },
+  {
+   "cle": "mara/lire/0-1/c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Apprendre et transmettre. Le Prophète, paix et salut sur lui, a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » C'est l'imam Boukhari qui l'a rapporté. En apprenant ici, tu pourras aussi aider un proche à apprendre. Apprendre le Coran, puis l'enseigner."
+  },
+  {
+   "cle": "mara/lire/0-1/c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "De la patience, un peu chaque jour. Une leçon par jour suffit : dix minutes régulières valent mieux qu'une longue séance rare. Si une leçon est difficile, tu peux la refaire autant de fois que nécessaire. Régularité avant rapidité."
+  },
+  {
+   "cle": "mara/lire/0-1/c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français",
+   "text": "Bravo ! Tu sais pourquoi tu apprends et comment avancer. Un peu chaque jour."
+  },
+  {
+   "cle": "mara/lire/0-1/wo-c1.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "wolof",
+   "text": "Jàng Alxuraan ci sa bopp. Njàng mii dina la jàngal nga man a jàng Alxuraan ci sa bopp, ci jàngin Warsh, te dinanu tàmbalee ci tàmbali bi. Man a jàng ci sa bopp, mooy man a jàng doo wéeru ci ku la koy jàngal, te man a julli di xam li ngay jàng. Li nu jublu : jàng Alxuraan bu jub."
+  },
+  {
+   "cle": "mara/lire/0-1/wo-c2.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "wolof",
+   "text": "Jàng te jàngale. Yonent bi, julli ak jàmm ñeel na ko, nee na : « Ki gën ci yeen, mooy ki jàng Alxuraan te jàngale ko. » Imaam Buxaari moo ko nettali. Soo jàngee fii, dinga man a dimbali sa mbokk mu jàng. Jàng Alxuraan, te jàngale ko."
+  },
+  {
+   "cle": "mara/lire/0-1/wo-c3.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "wolof",
+   "text": "Muñ, te jàng tuuti bés bu nekk. Benn njàng ci bés doy na : fukki minit bés bu nekk moo gën benn njàng gu yàgg te néew. Bu benn njàng metee, man nga koo delloo ba mu doy la. Dëgërlu moo gën gaaw."
+  },
+  {
+   "cle": "mara/lire/0-1/wo-c4.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "wolof",
+   "text": "Barkalla ! Xam nga lu tax ngay jàng, ak naka ngay jëme kanam. Tuuti bés bu nekk."
+  }
+ ]
 }
