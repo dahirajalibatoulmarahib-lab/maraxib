@@ -20,9 +20,9 @@ Q={"Sa naissance":"Né à Mbacké Baol, il est surnommé Khadimou Rassoul, « le
  "Touba":"Il fonde Touba dans une forêt du Baol. « Touba » signifie la félicité.",
  "L'exil au Gabon":"Jugé sans preuve, il signe la sentence par la sourate al-Ikhlas, puis part pour plus de sept ans d'exil.",
  "« Je suis le captif d'Allah »":"Sa réponse au gouverneur, à Saint-Louis, avant son second exil.",
- "Diourbel":"À Keur Gou Mak, il passe quinze ans à prier, méditer et écrire.",
+ "Diourbel":"Jamais libéré : en résidence surveillée à Diourbel, il prie, médite et écrit jusqu'à son rappel à Dieu.",
  "Son œuvre":"Sept dromadaires auraient peine à porter ses écrits, disait Serigne Fallou.",
- "Son rappel à Dieu":"Rappelé à Dieu à Diourbel, il est inhumé à Touba, à côté de l'emplacement de la mosquée.",
+ "Son rappel à Dieu":"Rappelé à Dieu à Diourbel, toujours sous surveillance, il est inhumé à Touba.",
  "La grande mosquée":"Première pierre posée le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.",
  "Ses khalifes":"Huit khalifes depuis 1927. Aujourd'hui, Serigne Mountakha Mbacké.",
  "Cent ans après":"Toute l'année 2027, son centenaire est célébré dans plus de 28 pays."}
