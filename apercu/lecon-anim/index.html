@@ -37,10 +37,10 @@ html,body{margin:0;height:100%;background:var(--nuit);color:var(--perle);font-fa
 .la-scene{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 18px;position:relative}
 .cg{position:relative;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .3s,box-shadow .3s,background .3s}
 .cg .g{font-family:var(--f-ar);font-weight:700;line-height:1;direction:rtl;position:relative;display:inline-block;padding:.18em .12em .38em}
-.cg .g .h{position:absolute;inset:0;padding:inherit;color:#FFFFFF;opacity:0;text-shadow:0 0 10px rgba(255,236,180,1),0 0 22px rgba(226,201,142,.9)}
+.cg .g .h{position:absolute;inset:0;padding:inherit;color:#FFFFFF;opacity:0}
 .cg .g .s{position:relative}
 .cg.pt .g .h{opacity:1;animation:pulse 1.1s ease-in-out infinite}
-@keyframes pulse{50%{text-shadow:0 0 4px rgba(255,236,180,.5)}}
+@keyframes pulse{50%{opacity:.45}}
 .cg.on{border-color:rgba(226,201,142,.85);background:rgba(199,172,115,.11);box-shadow:0 0 0 1px rgba(226,201,142,.35),0 16px 40px rgba(0,0,0,.35)}
 .cg.off{opacity:.35}
 .cg .l{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:600;opacity:.85}
@@ -48,9 +48,9 @@ html,body{margin:0;height:100%;background:var(--nuit);color:var(--perle);font-fa
 @keyframes brille{30%{filter:drop-shadow(0 0 14px currentColor)}}
 .rang{display:flex;gap:12px;direction:rtl}
 .rang .cg{width:min(28vw,126px);aspect-ratio:4/5}
-.rang .cg .g{font-size:min(21vw,92px);transform:translateY(4%)}
+.rang .cg .g{font-size:min(21vw,92px);transform:translateY(-3%)}
 .seul .cg{width:min(64vw,260px);aspect-ratio:1}
-.seul .cg .g{font-size:min(40vw,165px);transform:translateY(4%)}
+.seul .cg .g{font-size:min(38vw,150px);transform:translateY(-2%)}
 .nom{font-size:1.5rem;font-weight:700;letter-spacing:.01em;min-height:1.6em;text-align:center}
 .pil{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(199,172,115,.14);border:1px solid rgba(199,172,115,.5);color:var(--or2);font-weight:600;font-size:.92rem}
 .ast{max-width:300px;text-align:center;font-size:.88rem;opacity:.85;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,255,255,.22)}
@@ -183,7 +183,7 @@ const LA={L:null,T:{},i:0,p:0,a:null,run:false,wait:null,timer:null,fired:new Se
    const old=this.finScene.bind(this);this.finScene=()=>{this.finScene=old;if(this.wait==="fait"){this.continuer();}else this.wait="compte";};}
   else if(type==="decoupe"){Z.insertAdjacentHTML("beforeend",`<div class="dec app">${v.map(t=>`<span>${t}</span>`).join("")}</div>`);$("#laCpt")&&$("#laCpt").remove();}
   else if(type==="boites"){Z.innerHTML=`<div class="box app">${"<i></i>".repeat(v)}<small>ton premier mot</small></div>`;}
-  else if(type==="verset"){const t=v.v.replace(v.mot,`<b style="color:${v.c}">${v.mot}</b>`);Z.innerHTML=`<div class="vs app"><div class="t">${t}</div><small>${v.ref}</small></div><div class="pil app" style="animation-delay:.4s">${v.mot} · un homme</div>`;}
+  else if(type==="verset"){const t=v.v.replace(v.mot,`<b style="color:${v.c}">${v.mot}</b>`);Z.innerHTML=`<div class="vs app"><div class="t">${t}</div><small>${v.ref}</small></div><div class="pil app" style="animation-delay:.4s"><span style="font-family:'Warsh Madina',serif;font-size:1.35em;font-weight:400">${v.mot}</span> · un homme</div>`;}
   else if(type==="lu"){Z.insertAdjacentHTML("beforeend",`<div class="pil app">${v}</div>`);}
   else if(type==="fin"){Z.innerHTML=`<div class="rang">${v.map((o,i)=>this.carte(o,i)).join("")}</div><div class="nom app" style="margin-top:14px">Leçon terminée</div><div style="display:flex;gap:10px"><button class="pil" style="background:none" onclick="LA.run=true;LA.ppIco();LA.scene(0)">Revoir</button><button class="pil" onclick="history.back()">Continuer</button></div>`;}
  },
