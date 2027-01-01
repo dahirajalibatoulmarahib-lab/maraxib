@@ -130,7 +130,7 @@
 .xn-hc-a{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
 .xn-hc-n{display:block;margin-top:8px;letter-spacing:.01em;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;font-size:2.9rem;line-height:1;background:linear-gradient(180deg,#EFE2BF,#B99A55);-webkit-background-clip:text;background-clip:text;color:transparent}
 .xn-hc p{margin:10px 0 0;font-size:.93rem;font-weight:300;line-height:1.6;color:var(--pale)}
-.xn-hc small{display:block;margin-top:10px;font-size:.7rem;color:#7f9993}
+.xn-hc small{display:block;margin-top:10px;font-size:.7rem;color:#7f9993}.xn-hc small b{color:var(--or);font-weight:600;letter-spacing:.04em}.xn-hc-n.lg{font-size:2.3rem}
 .xn-hc-l{display:inline-flex;align-items:center;gap:4px;margin-top:12px;color:var(--or);font-size:.85rem;font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.xn-hero img,.xn-fl{animation:none}.xn-rv{opacity:1;transform:none;transition:none}}`;
   if (!document.getElementById("fnt-xarnu")) { const l = document.createElement("link"); l.id = "fnt-xarnu"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300&display=swap"; document.head.appendChild(l); }
@@ -142,11 +142,20 @@
 
 
   /* L'héritage : chaque chiffre avec sa source (vérifiés le 01/01/2027) */
+  const VIE = [
+    ["1895 · 1927", "32 ans", "d'exils et de résidences surveillées. Face à la colonisation, il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture.", "Dates : Le Soleil, SenePlus"],
+    ["1895 · 1902", "7 ans 9 mois", "d'exil au Gabon, du 21 septembre 1895 au 11 novembre 1902 : cinq ans à Mayumba, deux ans à Lambaréné.", "Le Soleil, juillet 2026"],
+    ["1903 · 1907", "4 ans", "en Mauritanie, à Sarsara, auprès de Cheikh Sidiya, de juin 1903 à avril 1907.", "Le Soleil · SenePlus"],
+    ["1907 · 1927", "20 ans", "en résidence surveillée : cinq ans à Thiéyène, dans le Djolof, puis quinze ans à Diourbel, à prier, méditer et écrire.", "Le Soleil · SenePlus"],
+    ["Ses écrits", "7 tonnes", "d'écrits : xassidas, poèmes et traités, écrits en grande partie pendant ses épreuves.", "Selon la tradition mouride · aucun décompte écrit publié", 1],
+  ];
   const HER = [
-    ["1888 · 2023", "1 359 757", "habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal, devant Dakar. En 1888, c'était une forêt du Baol.", "ANSD, recensement 2023, résultats provisoires"],
-    ["1949 · 2025", "6 583 278", "personnes au Grand Magal de Touba en 2025. Le premier Magal réuni à Touba par Serigne Fallou date de 1949.", "Comité d'organisation du Grand Magal"],
-    ["1963 · 2019", "30 000", "fidèles à Massalikul Jinaan, à Dakar, inaugurée le 27 septembre 2019 : la plus grande mosquée d'Afrique de l'Ouest, selon ses bâtisseurs.", "VOA, septembre 2019"],
-    ["2027", "28", "pays et plus, sur les cinq continents, célèbrent le centenaire.", "Le Soleil, décembre 2026"],
+    ["18 Safar", "6 583 278", "personnes au Grand Magal de Touba en 2025. Le Magal commémore son départ en exil, le 18 Safar : l'épreuve est devenue une fête.", "Comité d'organisation du Grand Magal"],
+    ["Ses xassidas", "Chaque jour", "ses xassidas sont chantées par les kourels des dahiras, à Touba, à Dakar et dans la diaspora. Ses vers sont devenus la voix de sa communauté.", "MaraXib en rassemble 111, à lire et à écouter", 2],
+    ["1888 · 2023", "1 359 757", "habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal. En 1888, c'était une forêt du Baol.", "ANSD, recensement 2023, résultats provisoires"],
+    ["2019", "30 000", "fidèles à Massalikul Jinaan, à Dakar. La mosquée porte le nom d'un de ses livres : Masâlik al-Jinân, « les itinéraires du Paradis ».", "VOA, septembre 2019"],
+    ["1977", "Ses manuscrits", "sont gardés à la Bibliothèque Cheikhoul Khadim, à Touba, construite par Serigne Abdoul Ahad : Corans, xassidas, lettres, dont des textes encore inédits.", "Le Soleil"],
+    ["2027", "28 pays", "et plus, sur les cinq continents, célèbrent le centenaire.", "Le Soleil, décembre 2026"],
   ];
   window.xnVaH = function () { const va = () => { const e = document.getElementById("xnHer"); if (e) { e.classList.add("vu"); e.scrollIntoView({ behavior: "smooth", block: "start" }); } }; if (document.getElementById("xnHer")) setTimeout(va, 80); else { location.hash = PAGE_H; setTimeout(va, 700); } };
   const KH = [["Serigne Mouhamadou Moustapha Mbacké", "1927 – 1945"], ["Serigne Fallou Mbacké", "1945 – 1968"], ["Serigne Abdoul Ahad Mbacké", "1968 – 1989"], ["Serigne Abdou Khadre Mbacké", "1989 – 1990"], ["Serigne Saliou Mbacké", "1990 – 2007"], ["Serigne Mouhamadou Lamine Bara Mbacké", "2007 – 2010"], ["Serigne Sidy Moukhtar Mbacké", "2010 – 2018"], ["Serigne Mountakha Mbacké", "depuis 2018"]];
@@ -166,11 +175,11 @@
     { i: ST, o: "50% 42%", a: "1895", j: "21 septembre", t: "L'exil au Gabon", p: ["Le 10 août, l'administration coloniale le fait arrêter à Djéwol. Le 21 septembre, il part en exil pour le Gabon. Le Grand Magal du 18 Safar commémore ce départ.", "Face à la colonisation, il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture."] },
     { i: PX(2), o: "50% 10%", a: "1903", j: "Saint-Louis", t: "« Je suis le captif d'Allah »", p: ["De retour au Sénégal le 11 novembre 1902, il est convoqué à Saint-Louis par le gouverneur. Sa réponse : « Je suis le captif d'Allah. »", "Le 19 juin 1903, il part pour un second exil, en Mauritanie, auprès de Cheikh Sidiya. Sa renommée s'étend jusqu'au Hedjaz."] },
     { i: "assets/histoire/st_disciples.webp", o: "50% 20%", a: "1912", j: "13 janvier", t: "Diourbel", p: ["Après Thiéyène, dans le Djolof, il s'installe à Diourbel, à Keur Gou Mak, où il passe quinze ans à prier, méditer et écrire.", "À la foule qui l'acclame, il rappelle qu'il n'est qu'un serviteur de Dieu et du Prophète ﷺ."] },
-    { i: PX(6), o: "50% 35%", a: "Xassidas", t: "Son œuvre", p: ["Ses écrits sont innombrables. Son frère, Serigne Massamba Mbacké, les a transcrits pour qu'ils soient chantés : ce sont les xassidas.", "Sa voie repose sur le savoir, l'éducation de l'âme, le travail, la khidma et l'adoration."], l: ["#les-xassidas", "Def sa drouss", "ongletX='drous'"] },
+    { i: PX(6), o: "50% 35%", a: "Xassidas", t: "Son œuvre", p: ["Ses écrits sont innombrables : sept tonnes, selon la tradition mouride. Son frère, Serigne Massamba Mbacké, les a transcrits pour qu'ils soient chantés : ce sont les xassidas.", "Sa voie repose sur le savoir, l'éducation de l'âme, le travail, la khidma et l'adoration."], l: ["#les-xassidas", "Def sa drouss", "ongletX='drous'"] },
     { i: ST, o: "50% 18%", a: "1927", j: "19 juillet", t: "Son rappel à Dieu", p: ["En novembre 1925, il demande l'autorisation de bâtir la grande mosquée de Touba.", "Le 19 juillet 1927, il est rappelé à Dieu à Diourbel, puis inhumé à Touba, à côté de l'emplacement de la mosquée."] },
     { i: PX(5), o: "50% 50%", a: "1963", j: "7 juin", t: "La grande mosquée", p: ["Son fils aîné, Serigne Mouhamadou Moustapha Mbacké, en pose la première pierre le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.", "En 1949, Serigne Fallou demande à tous les mourides de se réunir à Touba pour le 18 Safar : c'est la naissance du Grand Magal."] },
     { i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", a: "8", j: "khalifa", t: "Ses khalifes", p: ["Depuis 1927, huit khalifes généraux ont guidé les mourides : d'abord ses fils, puis ses petits-fils.", "Depuis le 10 janvier 2018 : Serigne Mountakha Mbacké."], l: ["#mouridisme-khalifes", "Les 8 khalifes", ""] },
-    { i: "assets/histoire/touba_mosquee2.webp", o: "50% 50%", a: "Ndono", j: "ce qui est resté", t: "L'héritage", p: ["Touba, forêt du Baol en 1888, est aujourd'hui au cœur du département le plus peuplé du Sénégal : 1 359 757 habitants, devant Dakar (ANSD, 2023).", "En 2025, 6 583 278 personnes ont pris part au Grand Magal (comité d'organisation). Sa voie est célébrée en 2027 dans plus de 28 pays."], l: ["#xarnu-heritage", "L'héritage en chiffres", "xnVaH()"] },
+    { i: "assets/histoire/touba_mosquee2.webp", o: "50% 50%", a: "Ndono", j: "ce qui est resté", t: "L'héritage", p: ["Son départ en exil est devenu une fête : 6 583 278 personnes au Grand Magal de 2025 (comité d'organisation). Chaque jour, ses xassidas sont chantées par les kourels des dahiras.", "Touba, forêt du Baol en 1888, est au cœur du département le plus peuplé du Sénégal (ANSD, 2023). Ses manuscrits sont gardés à la Bibliothèque Cheikhoul Khadim."], l: ["#xarnu-heritage", "L'héritage en chiffres", "xnVaH()"] },
     { i: "assets/histoire/lamp_fall.webp", o: "50% 30%", a: "2027", j: "Xarnu bi", t: "Cent ans après", p: ["Toute l'année 2027, les mourides célèbrent le centenaire de son rappel à Dieu, au Sénégal et dans plus de 28 pays.", "§J"], l: ["#xarnu", "Xarnu bi", ""], c: 2 },
   ];
   const chTxt = (x) => x === "§J" ? (jRest() > 0 ? `Encore ${jRest()} jours avant le 19 juillet 2027, cent ans jour pour jour.` : "Cent ans jour pour jour.") : x;
@@ -301,11 +310,14 @@
    <div class="xn-prog"><div class="xn-prog-b"><span style="width:${pc}%"></span></div><small><span>1er janvier</span><span>${pc} %</span><span>19 juillet</span></small></div>
   </div></section>
 
+  <section class="xn-sec xn-rv"><h2 class="xn-h">Ce qu'il a vécu</h2>
+   <p class="xn-her-i">Trente-deux ans d'épreuves, une œuvre immense.</p>
+   <div class="xn-her">${VIE.map(([a, n, t, src, k]) => `<article class="xn-hc${k === 1 ? " trad" : ""}"><span class="xn-hc-a">${a}</span><span class="xn-hc-n${n.length > 9 ? " lg" : ""}">${n}</span><p>${t}</p><small>${k === 1 ? "<b>Tradition orale</b> · " : ""}${src}</small>${k === 2 ? `<a class="xn-hc-l" href="#les-xassidas" onclick="ongletX='drous'">Def sa drouss ${chv()}</a>` : ""}</article>`).join("")}</div>
+  </section>
+
   <section class="xn-sec xn-rv" id="xnHer"><h2 class="xn-h">Ndono · l'héritage</h2>
    <p class="xn-her-i">Cent ans après, ce qui est resté.</p>
-   <div class="xn-her">${HER.map(([a, n, t, src]) => `<article class="xn-hc"><span class="xn-hc-a">${a}</span><span class="xn-hc-n">${n}</span><p>${t}</p><small>${src}</small></article>`).join("")}
-    <article class="xn-hc"><span class="xn-hc-a">Ses écrits</span><span class="xn-hc-n">${(typeof KHASSAIDES !== "undefined" && KHASSAIDES.length) || ""}</span><p>xassidas à lire et à écouter dans MaraXib, transcrits pour être chantés.</p><a class="xn-hc-l" href="#les-xassidas" onclick="ongletX='drous'">Def sa drouss ${chv()}</a></article>
-   </div>
+   <div class="xn-her">${HER.map(([a, n, t, src, k]) => `<article class="xn-hc${k === 1 ? " trad" : ""}"><span class="xn-hc-a">${a}</span><span class="xn-hc-n${n.length > 9 ? " lg" : ""}">${n}</span><p>${t}</p><small>${k === 1 ? "<b>Tradition orale</b> · " : ""}${src}</small>${k === 2 ? `<a class="xn-hc-l" href="#les-xassidas" onclick="ongletX='drous'">Def sa drouss ${chv()}</a>` : ""}</article>`).join("")}</div>
   </section>
 
   <section class="xn-sec xn-rv"><div class="xn-carte xn-bayt" id="xnBayt"><p class="muted">…</p></div></section>
