@@ -95,7 +95,7 @@ if(V.f||V.a){applique(V);document.addEventListener("DOMContentLoaded",()=>tout()
 <div class="mini" id="mini" hidden></div>
 <div class="pg-c" id="pgCompte" hidden aria-live="polite"></div>
 
-<script src="assets/js/donnees.js?v=33cb59e9"></script>
+<script src="assets/js/donnees.js?v=72ae2c1f"></script>
 <script>
 /* (ancien bayit du jour en images : remplacé par Beuytü Bess bi, tiré des xassidas) */
 /* Verset du jour : 366 versets du Coran (texte Tanzil, traduction Hamidullah), un par jour de l'année */
@@ -711,7 +711,7 @@ async function idxG(){if(IDX_G)return IDX_G;const L=[],add=(g,t,s,h,i,ar)=>L.pus
  RUBR_G.forEach(([h,t,i,s])=>add("Rubriques",t,s,h,i));
  KHASSAIDES.forEach(x=>add("Xassidas",x.t,"Texte · "+x.nb+" beuyits","#xassida-"+x.id,"xassidas",x.a));
  DOC_PDF.forEach((x,i)=>add("Livres",x.t,"PDF","#doc-"+i,"livre"));
- KOURELS_SONS.forEach(K=>{add("Kourels",K.n,koNb(K)+" sons","#kourel-"+K.id,"kurel");K.ev.forEach(e=>e[4].forEach(x=>add("Kourels",x[0],K.court+" · "+e[0],"#kourel-"+K.id,"son")));});
+ koDhs().forEach(D=>add("Kourels",D.n,"Dahira · "+pl(koDeDh(D.id).length,"kourel"),"#dahira-"+D.id,"kurel"));KOURELS_SONS.forEach(K=>{add("Kourels",K.n,koNb(K)+" sons","#kourel-"+K.id,"kurel");K.ev.forEach(e=>e[4].forEach(x=>add("Kourels",x[0],K.court+" · "+e[0],"#kourel-"+K.id,"son")));});
  xasPdfTri().forEach((x,i)=>add("Xassidas",x.t,x.son?"PDF et son":"PDF","#xpdf-"+i,"livre"));
  SOURATES.forEach(S=>add("Coran","Sourate "+S.nom,S.n+" · "+S.fr,"#sourate-"+S.n,"coran",S.ar));
  for(let j=1;j<=30;j++)add("Coran","Juz "+j,"","#juz-"+j,"coran");
@@ -3373,7 +3373,7 @@ const mxCarte=(href,img,t,s,cls="",clic="")=>`<a class="mx-c ${cls}" href="${hre
 const mxLigne=(href,img,icone,t,s)=>`<a class="mx-l" href="${href}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="mx-ic">${ico(icone,24)}</span>`}<span class="mid"><b>${t}</b><small>${s}</small></span>${chev()}</a>`;
 function mxUne(){let B=null;KOURELS_SONS.forEach(K=>K.ev.forEach((e,i)=>{if(!B||(e[2]||"")>(B[1][2]||""))B=[K,e,i];}));if(!B)return "";const[K,e,i]=B;
  return `<a class="mx-nv mx-sec" data-c="sons" href="#ecoute-ko_${K.id}_${i}" onclick="listeKo('${K.id}',${i})"><span class="mx-nv-ph"><img src="${sonR2(e[3]||K.img)}" alt=""></span><span class="mx-nv-b"><span class="mid"><span class="mx-eb">Nouveau · ${esc(K.court)}</span><b>${esc(e[0])}</b><small>${pl(e[4].length,"son")} · ${dureeTxt(koDur(e[4]))}</small></span><span class="mx-play" aria-hidden="true">${ico("play",22)}</span></span></a>`;}
-function mxSons(){const ko=KOURELS_SONS.map(K=>{const n=K.ev.reduce((t,e)=>t+e[4].length,0);return mxCarte("#kourel-"+K.id,K.img,esc(K.court),pl(n,"son"),"rd");}).join("");
+function mxSons(){const ko=koGroupes().map(([D,K])=>D?mxCarte("#dahira-"+D.id,D.img,esc(D.n),pl(koDeDh(D.id).reduce((t,x)=>t+koNb(x),0),"son"),"rd"):mxCarte("#kourel-"+K.id,K.img,esc(K.court),pl(koNb(K),"son"),"rd")).join("");
  return `<section class="mx-sec" data-c="sons">${mxTete("Sons","#kourels-sons")}<div class="mx-rail">${ko}</div><div class="mx-lignes">
  ${SONS_RAMADAN.length?mxLigne("#ramadan-sons","assets/medias/kourels.jpg","","Sons du Ramadan","Les kourels, jour par jour"):""}
  ${mxLigne("#playlists","","pl","Mes playlists",PLS.length?pl(PLS.length,"playlist"):"Vos sons, dans votre ordre")}</div></section>`;}
@@ -3682,16 +3682,25 @@ function listeKo(id,i){const K=koDe(id),e=K&&K.ev[i];if(!e)return null;const k=`
 let KOT="k";
 function koOnglet(t){KOT=t;route();}
 const koCarte=K=>`<a class="carte-ecoute" href="#kourel-${K.id}"><img src="${sonR2(K.img)}" alt="${esc(K.n)}" loading="lazy" style="border-radius:50%"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Kourel · ${esc(K.ville)}</span><b>${esc(K.n)}</b><small>${koNb(K)} sons · ${pl(K.ev.length,"événement")}</small></span>${chev()}</a>`;
+/* Dahiras : les kourels d'une même dahira (champ dh) sont rangés sous une carte Dahira, puis une page par kourel */
+const koDhs=()=>typeof KOURELS_DAHIRAS!=="undefined"?KOURELS_DAHIRAS:[];
+const koDh=id=>koDhs().find(d=>d.id===id);
+const koDeDh=id=>KOURELS_SONS.filter(K=>K.dh===id).sort((a,b)=>koNb(b)-koNb(a));
+function koGroupes(){const vus=new Set(),r=[];KOURELS_SONS.forEach(K=>{const D=K.dh&&koDh(K.dh);if(!D){r.push([null,K]);return;}if(!vus.has(D.id)){vus.add(D.id);r.push([D,null]);}});return r;}
+const koDhCarte=D=>{const L=koDeDh(D.id);return `<a class="carte-ecoute" href="#dahira-${D.id}"><img src="${sonR2(D.img)}" alt="${esc(D.n)}" loading="lazy" style="border-radius:50%"><span class="mid"><span class="eyebrow" style="font-size:.64rem">Dahira · ${pl(L.length,"kourel")}</span><b>${esc(D.n)}</b><small>${L.reduce((t,K)=>t+koNb(K),0)} sons · ${pl(L.reduce((t,K)=>t+K.ev.length,0),"événement")}</small></span>${chev()}</a>`;};
+function pageDahira(id){const D=koDh(id);if(!D)return PAGES["kourels-sons"]();const L=koDeDh(id);
+ return `${entete("t-mos","Dahira · Kourels",esc(D.n),"",`<img class="rond-pod" src="${sonR2(D.img)}" alt="${esc(D.n)}"><p class="pres-pod">${pl(L.length,"kourel")} · ${L.reduce((t,K)=>t+koNb(K),0)} sons · ${dureeTxt(L.reduce((t,K)=>t+K.ev.reduce((u,e)=>u+koDur(e[4]),0),0))}</p>`,"#kourels-sons")}
+ <div class="wrap stack" style="gap:12px">${L.map(koCarte).join("")}</div>${pied()}`;}
 PAGES["kourels-sons"]=()=>{const cats=KO_CATS.map((c,i)=>[c,i,KOURELS_SONS.flatMap(K=>K.ev.filter(e=>e[1]===c))]).filter(x=>x[2].length);
  return `${entete("t-mos","Médiathèque","Kourels","Les xassidas chantées par les kourels, rangées par kourel puis par événement.","","#medias")}
  <div class="wrap stack" style="gap:14px"><div class="ko-tabs" role="tablist"><button type="button" role="tab" class="${KOT==="k"?"on":""}" onclick="koOnglet('k')">Kourels</button><button type="button" role="tab" class="${KOT==="e"?"on":""}" onclick="koOnglet('e')">Événements</button></div>
- ${KOT==="k"?`<div class="stack" style="gap:12px">${KOURELS_SONS.map(koCarte).join("")}</div>`:`<div class="fine">${cats.map(([c,i,E])=>ligneP("agenda",esc(c),`${pl(E.length,"événement")} · ${E.reduce((t,e)=>t+e[4].length,0)} sons`,`href="#kourels-ev-${i}"`)).join("")}</div>`}
+ ${KOT==="k"?`<div class="stack" style="gap:12px">${koGroupes().map(([D,K])=>D?koDhCarte(D):koCarte(K)).join("")}</div>`:`<div class="fine">${cats.map(([c,i,E])=>ligneP("agenda",esc(c),`${pl(E.length,"événement")} · ${E.reduce((t,e)=>t+e[4].length,0)} sons`,`href="#kourels-ev-${i}"`)).join("")}</div>`}
  <p class="muted" style="margin:6px 0 0;font-size:.82rem">D'autres kourels arrivent bientôt.</p></div>${pied()}`;};
 function koSection(K,i,ouvert,avecKo){const e=K.ev[i],k=`ko_${K.id}_${i}`,img=sonR2(e[3]||K.img);
  return `<details class="ko-ev"${ouvert?" open":""}><summary><img src="${img}" alt="" loading="lazy"><span class="mid"><b>${esc(e[0])}</b><small>${pl(e[4].length,"son")} · ${dureeTxt(koDur(e[4]))}</small></span><a class="ko-tout" href="#ecoute-${k}" onclick="event.stopPropagation()" aria-label="Tout écouter">${ico("play",18)}</a></summary>
  <div class="fine">${e[4].map((s,j)=>`<div class="ligne lp ko-s" data-pk="${k}|${j}"><button type="button" class="mid" onclick="listeKo('${K.id}',${i});${plTap(k,j)}basculePod('${k}',${j});location.hash='#ecoute-${k}'"><b>${esc(s[0])}</b><small>${avecKo?esc(K.court)+" · ":""}${koDate(s[2])}</small></button><span class="val">${hms(s[1])}</span><button type="button" class="ko-pl" aria-label="Ajouter à une playlist" onclick="listeKo('${K.id}',${i});plAjout([plPiste('${k}',${j})])">${ico("plus",18)}</button><a class="ko-dl" href="${sonR2(s[3])}" download target="_blank" rel="noopener" aria-label="Télécharger">${ico("dl",18)}</a></div>`).join("")}</div></details>`;}
 function pageKourel(id){const K=koDe(id);if(!K)return PAGES["kourels-sons"]();
- return `${entete("t-mos","Kourel · "+esc(K.ville),esc(K.n),"",`<img class="rond-pod" src="${sonR2(K.img)}" alt="${esc(K.n)}"><p class="pres-pod">${koNb(K)} sons · ${pl(K.ev.length,"événement")} · ${dureeTxt(K.ev.reduce((t,e)=>t+koDur(e[4]),0))}</p>`,"#kourels-sons")}
+ return `${entete("t-mos","Kourel · "+esc(K.ville),esc(K.n),"",`<img class="rond-pod" src="${sonR2(K.img)}" alt="${esc(K.n)}"><p class="pres-pod">${koNb(K)} sons · ${pl(K.ev.length,"événement")} · ${dureeTxt(K.ev.reduce((t,e)=>t+koDur(e[4]),0))}</p>`,K.dh&&koDh(K.dh)?"#dahira-"+K.dh:"#kourels-sons")}
  <div class="wrap stack" style="gap:10px"><div class="pl-act" style="justify-content:flex-end">${selBtn()}</div>${K.ev.map((e,i)=>koSection(K,i,i===0)).join("")}</div>${pied()}`;}
 function pageKoCat(c){const cat=KO_CATS[c];if(!cat)return PAGES["kourels-sons"]();
  return `${entete("t-mos","Kourels · Événements",esc(cat),"","","#kourels-sons")}
@@ -7777,6 +7786,7 @@ function route(){const yG=GARDE?window.scrollY:0;
   else if(/^lire-\d+-\d+$/.test(h)){html=pageLecon(h.slice(5));page="accueil";}
   else if(/^album-[a-z0-9-]+$/.test(h)){html=pageAlbum(h.slice(6));page="dahira";}
   else if(/^kourel-[a-z0-9-]+$/.test(h)){html=pageKourel(h.slice(7));page="medias";}
+  else if(/^dahira-[a-z0-9]+$/.test(h)){html=pageDahira(h.slice(7));page="medias";}
   else if(/^kourels-ev-\d+$/.test(h)){html=pageKoCat(+h.slice(11));page="medias";}
   else if(/^kamil-[A-Z0-9]{6}$/.test(h)){html=pageKamil(h.slice(6));page="al-quran";}
   else if(h==="coran-direct"){html=PAGES[h]();page="al-quran";}
