@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Literata:ital,wght@0,400;0,600;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=01jan-wmb6" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=01jan-wmk6" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -4805,12 +4805,12 @@ let WM_MONO=false;try{WM_MONO=localStorage.getItem("djm-wm-mono")==="1";}catch(e
 function monoWM(){WM_MONO=!WM_MONO;try{localStorage.setItem("djm-wm-mono",WM_MONO?"1":"0");}catch(e){}document.querySelectorAll(".wm-lect,.jb-wmp").forEach(e=>e.classList.toggle("mono",WM_MONO));const b=$("#wmMono");if(b)b.setAttribute("aria-pressed",WM_MONO);toast(WM_MONO?"Lecture en une seule couleur":"Lecture en couleurs, comme le livret");}
 function lectureWM(cle){const nom=NOM_WM[cle];WM.cle=cle;WM.S=etapesWM(cle);
  let i=0;try{i=+(localStorage.getItem("djm-wm-f-"+cle)||0);WM.v=localStorage.getItem("djm-wm-vue")==="tr"?"tr":"ar";}catch(e){}WM.i=Math.min(Math.max(0,i||0),WM.S.length-1);
- setTimeout(()=>{document.body.classList.add("verrou");majWM();if(document.fonts)document.fonts.load('46px "AAL Maghribi"',"بسم").catch(()=>{}).then(()=>document.fonts.ready).then(()=>{if($("#wmL"))tailleWM();});},0);
+ setTimeout(()=>{document.body.classList.add("verrou");majWM();if(document.fonts)Promise.all([document.fonts.load('46px "AAL Maghribi"',"بسم"),document.fonts.load('46px "AAL Maghribi Lettres"',"بسم")]).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{if($("#wmL"))tailleWM();});},0);
  const B=Array.from({length:NB_P},(_,i)=>{const [x,y]=posP(i);return `<span class="perle" style="transform:translate(${x}px,${y}px)"></span>`;}).join("");
- return `<div class="wm-lect${WMP[cle]&&WM_MONO?" mono":""}" id="wmL">
+ return `<div class="wm-lect${WM_MONO?" mono":""}" id="wmL">
   <div class="wm-top"><a class="wm-ib" href="#wird-choix" aria-label="Retour au choix du wird">${ico("retour",22)}</a><b>${nom} · Ma'houz</b><button class="wm-ib" type="button" aria-label="Aide" onclick="ouvreAide('wird-chapelet')">${AIDE_SVG}</button></div>
   <div class="wm-row"><button class="wm-ib" type="button" id="wmSon" onclick="sonWMt()" aria-label="Réglage du son">${ico("son",20)}</button><span class="wm-pill">${nom}</span><span class="wm-pg" id="wmPg"></span></div>
-  <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button>${WMP[cle]?`<button class="wm-ib wm-mono" type="button" id="wmMono" aria-pressed="${WM_MONO}" onclick="monoWM()" aria-label="Lire en une seule couleur"><i></i></button>`:""}</div>
+  <div class="wm-tabs" role="tablist"><button type="button" role="tab" data-v="ar" onclick="vueWM('ar')">Arabe</button><button type="button" role="tab" data-v="tr" onclick="vueWM('tr')">Transcription</button>${true?`<button class="wm-ib wm-mono" type="button" id="wmMono" aria-pressed="${WM_MONO}" onclick="monoWM()" aria-label="Lire en une seule couleur"><i></i></button>`:""}</div>
   <div class="wm-zone wm-zf" id="wmZone"><div class="wm-f" id="wmF"><small class="wm-lb" id="wmLb"></small><p class="wm-tx" id="wmTx"></p></div></div>
   <div class="wm-cpt"><button class="wm-fl" type="button" onclick="pasWM(-1)" aria-label="Formule précédente">«</button><span class="wm-n"><b id="wmN">00</b><i id="wmT">/1</i></span><button class="wm-fl" type="button" onclick="pasWM(1)" aria-label="Formule suivante">»</button><button class="wm-raz" type="button" onclick="razWM(this)" aria-label="Tout remettre à zéro">${ico("reset",18)}</button></div>
   <div class="wm-chap">
@@ -4821,12 +4821,20 @@ function glisseWM(){const z=$("#wmZone");if(!z)return;let x0=null,y0=0;
  z.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
  z.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)pasWM(dx<0?1:-1);},{passive:true});}
 /* le texte prend la plus grande taille qui tient dans l'écran */
-function tailleWM(){const z=$("#wmZone"),t=$("#wmTx");if(!z||!t)return;if(t.querySelector(".wm-img")){t.style.fontSize="";return;}const ar=WM.v==="ar";let f=ar?46:30;const min=ar?20:15;t.style.fontSize=f+"px";
+function tailleWM(){const z=$("#wmZone"),t=$("#wmTx");if(!z||!t)return;if(t.querySelector(".wm-img")){t.style.fontSize="";return;}const ar=WM.v==="ar";let f=ar?(t.classList.contains("wm-kam")?38:46):30;const min=ar?20:15;t.style.fontSize=f+"px";
  while(z.scrollHeight>z.clientHeight+1&&f>min){f-=1;t.style.fontSize=f+"px";}}
+/* 01/01 : Al Kamil (texte tapé) mis au plus près des images de Khafif / Khaatim.
+   Deux couches du MÊME texte exact : dessous en doré (police AAL Maghribi), dessus en blanc avec la même police dont les voyelles sont vides
+   (aalmaghribi-lettres.woff2) : lettres blanches, voyelles dorées, à la même place. Allah et Rabb en doré. Aucun mot, signe ni ordre ne change. */
+const WM_OR=/^(?:[وفبل]|وب|ول)?(?:ا?لل[هـ]|الل[هـ])(?:م|ما)?[،.]?$|^(?:[وف])?رب(?:ي|نا|ك)?[،.]?$/;
+const WM_VOY=/[\u064B-\u0653\u0670]/g;
+const orWM=(h,nu)=>h.split(" ").map(w=>WM_OR.test(w.replace(/[\u064B-\u065F\u0670\u0640]/g,""))?`<span class="wm-g">${w}</span>`:w).join(" ");
+const sepWM=h=>h.replace(/ ۞ /g,' <span class="wm-sep">۞</span> ');
+const kamWM=a=>{const h=sepWM(orWM(esc(a)));return `<span class="wm-k0">${h}</span><span class="wm-k1" aria-hidden="true">${h}</span>`;};
 function majWM(){const s=WM.S[WM.i];if(!s||!$("#wmL"))return;const ar=WM.v==="ar",t=$("#wmTx");
  document.querySelectorAll(".wm-tabs button[data-v]").forEach(b=>{const on=b.dataset.v===WM.v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
  t.className="wm-tx "+(ar?"ar":"tr");t.lang=ar?"ar":"fr";t.dir=ar?"rtl":"ltr";
- t.innerHTML=ar?(s.f.p?imgWMP(s.f.p):esc(s.f.a).replace(/ ۞ /g,' <span class="wm-sep">۞</span> ')):esc(s.f.t||"");
+ t.innerHTML=ar?(s.f.p?imgWMP(s.f.p):kamWM(s.f.a)):esc(s.f.t||"");t.classList.toggle("wm-kam",ar&&!s.f.p);
  $("#wmLb").textContent=s.f.l||"";$("#wmZone").scrollTop=0;tailleWM();
  $("#wmPg").innerHTML=`${pad2(s.i+1)}<i>/${pad2(WM.S.length)}</i>`;
  const v=WMC[idWM(s)]||0;$("#wmN").textContent=pad2(Math.min(v,s.n));$("#wmT").textContent="/"+s.n;

@@ -3332,3 +3332,11 @@ a.wm-une-t{text-decoration:none;color:inherit}.wm-une-b a{transition:transform .
 /* 01/01 : nom arabe sur la même ligne que le nom latin (page de choix), rien sur les petits boutons de l'accueil */
 .wm-l1{display:flex;align-items:center;justify-content:center;gap:.5em;font-style:normal}
 .wm-or .wm-l1 .wm-nar{display:inline;font:400 1.35rem/1.2 "AAL Maghribi","Scheherazade New",var(--f-ar);color:#D6C296;margin:0;padding-bottom:.12em}
+/* 01/01 : Al Kamil au plus près de Khafif / Khaatim : lettres blanches épaisses, voyelles, Allah et Rabb dorés, lignes serrées */
+@font-face{font-family:"AAL Maghribi Lettres";src:url(../../assets/fonts/aalmaghribi-lettres.woff2?v=2) format("woff2");font-display:block;unicode-range:U+0600-0656,U+0658-065D,U+065F-06D5,U+06E2,U+06E4,U+06EE-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDF9,U+FDFB-FDFF,U+FE70-FEFF}
+.wm-tx.wm-kam{display:grid;text-align:center;line-height:1.5;word-spacing:-.06em;text-shadow:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+.wm-kam .wm-k0,.wm-kam .wm-k1{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
+.wm-kam .wm-k0{color:#D9B75F;font-family:"AAL Maghribi","Scheherazade New",serif}
+.wm-kam .wm-k0,.wm-kam .wm-k1{grid-area:1/1;display:block}.wm-kam .wm-k1{color:#fff;font-family:"AAL Maghribi Lettres","AAL Maghribi",serif;pointer-events:none}
+.wm-kam .wm-g{color:#D9B75F}
+.mono .wm-kam .wm-k0,.mono .wm-kam .wm-g{color:#fff}
