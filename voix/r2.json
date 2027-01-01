@@ -1,19 +1,160 @@
 {
- "lot": "appel-priere-1",
+ "lot": "appel-priere-2",
  "items": [
   {
-   "cle": "mara/appel/essai1-fr.mp3",
+   "cle": "mara/appel/essai2-fr.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "français",
-   "text": "[earnestly] Arrête-toi. C'est l'heure de la prière... Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [firmly] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+   "langue": "français (avec phrases de l'adhan en arabe)",
+   "text": "[earnestly] Arrête-toi un instant. Écoute l'appel. اللَّهُ أَكْبَرُ Dieu est plus grand. Plus grand que tout ce que tu fais en ce moment. حَيَّ عَلَى الصَّلَاةِ Viens à la prière. حَيَّ عَلَى الْفَلَاحِ [softly] Viens à la réussite. Ce que tu fais t'attendra. Mais l'heure de la prière, elle, s'en va... et ne revient jamais. [firmly] Laisse tout. Lève-toi. Va prier, maintenant.",
+   "segments": [
+    {
+     "text": "[earnestly] Arrête-toi un instant. Écoute l'appel.",
+     "lang": "fr"
+    },
+    {
+     "text": "اللَّهُ أَكْبَرُ",
+     "lang": "ar"
+    },
+    {
+     "text": "Dieu est plus grand. Plus grand que tout ce que tu fais en ce moment.",
+     "lang": "fr"
+    },
+    {
+     "text": "حَيَّ عَلَى الصَّلَاةِ",
+     "lang": "ar"
+    },
+    {
+     "text": "Viens à la prière.",
+     "lang": "fr"
+    },
+    {
+     "text": "حَيَّ عَلَى الْفَلَاحِ",
+     "lang": "ar"
+    },
+    {
+     "text": "[softly] Viens à la réussite. Ce que tu fais t'attendra. Mais l'heure de la prière, elle, s'en va... et ne revient jamais. [firmly] Laisse tout. Lève-toi. Va prier, maintenant.",
+     "lang": "fr"
+    }
+   ]
   },
   {
-   "cle": "mara/appel/essai1-wo.mp3",
+   "cle": "mara/appel/essai2-wo.mp3",
    "voice": "aJ5JFpUl7wCeNfHdhIN9",
    "model": "eleven_v3",
-   "langue": "wolof",
-   "text": "[earnestly] Taxawal. Waxtu julli jot na... Li ngay def, bàyyil ko. Dina la xaar. [softly] Waaye waxtu julli, moom, day dem... te du dellu mukk. [firmly] Julli mooy jëkk. Jógal. Demal julli. Léegi."
+   "langue": "wolof (avec phrases de l'adhan en arabe)",
+   "text": "[earnestly] Taxawal tuuti. Déglul woote bi. اللَّهُ أَكْبَرُ Yàlla moo gën a mag. Moo gën a mag li ngay def léegi lépp. حَيَّ عَلَى الصَّلَاةِ Kaay julli. حَيَّ عَلَى الْفَلَاحِ [softly] Kaay ci texe. Li ngay def dina la xaar. Waaye waxtu julli, moom, day dem... te du dellu mukk. [firmly] Bàyyil lépp. Jógal. Demal julli, léegi.",
+   "segments": [
+    {
+     "text": "[earnestly] Taxawal tuuti. Déglul woote bi."
+    },
+    {
+     "text": "اللَّهُ أَكْبَرُ",
+     "lang": "ar"
+    },
+    {
+     "text": "Yàlla moo gën a mag. Moo gën a mag li ngay def léegi lépp."
+    },
+    {
+     "text": "حَيَّ عَلَى الصَّلَاةِ",
+     "lang": "ar"
+    },
+    {
+     "text": "Kaay julli."
+    },
+    {
+     "text": "حَيَّ عَلَى الْفَلَاحِ",
+     "lang": "ar"
+    },
+    {
+     "text": "[softly] Kaay ci texe. Li ngay def dina la xaar. Waaye waxtu julli, moom, day dem... te du dellu mukk. [firmly] Bàyyil lépp. Jógal. Demal julli, léegi."
+    }
+   ]
+  },
+  {
+   "cle": "mara/appel/essai2-fajar-fr.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "français (avec phrases de l'adhan en arabe)",
+   "text": "[earnestly] Arrête-toi un instant. Écoute l'appel. اللَّهُ أَكْبَرُ Dieu est plus grand. Plus grand que tout ce que tu fais en ce moment. حَيَّ عَلَى الصَّلَاةِ Viens à la prière. حَيَّ عَلَى الْفَلَاحِ [softly] Viens à la réussite. الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ La prière vaut mieux que le sommeil. Ton lit t'attendra. Mais l'heure du Fajar, elle, s'en va... [firmly] Lève-toi. Va prier, maintenant.",
+   "segments": [
+    {
+     "text": "[earnestly] Arrête-toi un instant. Écoute l'appel.",
+     "lang": "fr"
+    },
+    {
+     "text": "اللَّهُ أَكْبَرُ",
+     "lang": "ar"
+    },
+    {
+     "text": "Dieu est plus grand. Plus grand que tout ce que tu fais en ce moment.",
+     "lang": "fr"
+    },
+    {
+     "text": "حَيَّ عَلَى الصَّلَاةِ",
+     "lang": "ar"
+    },
+    {
+     "text": "Viens à la prière.",
+     "lang": "fr"
+    },
+    {
+     "text": "حَيَّ عَلَى الْفَلَاحِ",
+     "lang": "ar"
+    },
+    {
+     "text": "[softly] Viens à la réussite.",
+     "lang": "fr"
+    },
+    {
+     "text": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+     "lang": "ar"
+    },
+    {
+     "text": "La prière vaut mieux que le sommeil. Ton lit t'attendra. Mais l'heure du Fajar, elle, s'en va... [firmly] Lève-toi. Va prier, maintenant.",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "cle": "mara/appel/essai2-fajar-wo.mp3",
+   "voice": "aJ5JFpUl7wCeNfHdhIN9",
+   "model": "eleven_v3",
+   "langue": "wolof (avec phrases de l'adhan en arabe)",
+   "text": "[earnestly] Taxawal tuuti. Déglul woote bi. اللَّهُ أَكْبَرُ Yàlla moo gën a mag. Moo gën a mag li ngay def léegi lépp. حَيَّ عَلَى الصَّلَاةِ Kaay julli. حَيَّ عَلَى الْفَلَاحِ [softly] Kaay ci texe. الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ Julli moo gën nelaw. Sa lal dina la xaar. Waaye waxtu Fajar, moom, day dem... [firmly] Jógal. Demal julli, léegi.",
+   "segments": [
+    {
+     "text": "[earnestly] Taxawal tuuti. Déglul woote bi."
+    },
+    {
+     "text": "اللَّهُ أَكْبَرُ",
+     "lang": "ar"
+    },
+    {
+     "text": "Yàlla moo gën a mag. Moo gën a mag li ngay def léegi lépp."
+    },
+    {
+     "text": "حَيَّ عَلَى الصَّلَاةِ",
+     "lang": "ar"
+    },
+    {
+     "text": "Kaay julli."
+    },
+    {
+     "text": "حَيَّ عَلَى الْفَلَاحِ",
+     "lang": "ar"
+    },
+    {
+     "text": "[softly] Kaay ci texe."
+    },
+    {
+     "text": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+     "lang": "ar"
+    },
+    {
+     "text": "Julli moo gën nelaw. Sa lal dina la xaar. Waaye waxtu Fajar, moom, day dem... [firmly] Jógal. Demal julli, léegi."
+    }
+   ]
   }
  ]
 }
