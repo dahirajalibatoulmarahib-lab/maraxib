@@ -56,7 +56,10 @@ jobs:
                 [ "$code" = "200" ] || { cp "/tmp/out/$i-$k.mp3" "$f"; break; }
                 echo "file '/tmp/out/$i-$k.mp3'" >> /tmp/liste.txt
               done
-              if [ "$code" = "200" ]; then ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/liste.txt -c:a libmp3lame -b:a 128k -ar 44100 "$f" || code=500; fi
+              if [ "$code" = "200" ]; then
+                command -v ffmpeg >/dev/null || { sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y ffmpeg >/dev/null; }
+                ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/liste.txt -c:a libmp3lame -b:a 128k -ar 44100 "$f" 2>/tmp/ff.txt || { echo "$cle: ffmpeg $(head -c 200 /tmp/ff.txt)" >> "$rapport"; sed "s/^file '//;s/'$//" /tmp/liste.txt | xargs cat > "$f"; }
+              fi
             else
             body=$(jq -c ".items[$i] | {text, model_id: (.model // \"eleven_v3\")} + (if .lang then {language_code: .lang} else {} end)" voix/r2.json)
             code=$(curl -s -o "$f" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
