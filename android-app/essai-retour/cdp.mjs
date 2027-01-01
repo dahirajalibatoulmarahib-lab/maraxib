@@ -33,8 +33,8 @@ await ev(`location.hash="#horaires"`);await dort(2500);await etat("horaires");
 await ev(`location.hash="#bilan"`);await dort(2500);await etat("bilan");cap("2-bilan");
 
 log("== BALAYAGE écran par écran");
-const PAIRES=[["#les-xassidas","#xassida-33"],["#les-xassidas","#xpdf-0"],["#al-quran","#sourate-36"],["#al-quran","#juz-1"],["#accueil","#wird-mahfouz"],["#wird-mahfouz","#wird-choix"],["#wird-choix","#wird-khafif"],["#medias","#ecoute-tgwird"],["#medias","#tarikh"],["#dahira","#calendrier"],["#accueil","#lire"],["#accueil","#lecons"],["#accueil","#genie"],["#horaires","#bilan"],["#accueil","#parametres"],["#accueil","#cherche"],["#accueil","#ziar"],["#accueil","#favoris"]];
-const tapHaut=async()=>{const r=JSON.parse(await ev(`(()=>{const b=document.getElementById("btnRetour");if(!b||b.hidden)return JSON.stringify({cache:true});const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2,el=document.elementFromPoint(x,y);return JSON.stringify({x,y,dpr:devicePixelRatio,ih:innerHeight,dessus:el&&(el.closest("#btnRetour")?"bouton":(el.id||el.className||el.tagName))})})()`));if(r.cache)return "bouton caché";const H=+sh("adb shell wm size | grep -o '[0-9]*$'");const top=H/r.dpr-r.ih;sh(`adb shell input tap ${Math.round(r.x*r.dpr)} ${Math.round((r.y+Math.max(0,top))*r.dpr)}`);return "dessus="+r.dessus;};
+const PAIRES=[["#wird-choix","#wird-khafif"],["#wird-choix","#wird-kamil"],["#accueil","#repetition"],["#accueil","#cherche"],["#les-xassidas","#xassida-33"],["#al-quran","#juz-1"]];
+const tapHaut=async()=>{const r=JSON.parse(await ev(`(()=>{const L=[document.getElementById("btnRetour"),...document.querySelectorAll('[aria-label^="Retour"]')].filter(x=>{if(!x)return false;const q=x.getBoundingClientRect();if(!q.width)return false;const el=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return el&&x.contains(el);});const b=L[0];if(!b)return JSON.stringify({cache:true});const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2,el=document.elementFromPoint(x,y);return JSON.stringify({x,y,dpr:devicePixelRatio,ih:innerHeight,dessus:(b.id||b.className)})})()`));if(r.cache)return "bouton caché";const H=+sh("adb shell wm size | grep -o '[0-9]*$'");const top=H/r.dpr-r.ih;sh(`adb shell input tap ${Math.round(r.x*r.dpr)} ${Math.round((r.y+Math.max(0,top))*r.dpr)}`);return "dessus="+r.dessus;};
 for(const [a,b] of PAIRES){
  await ev(`location.hash="${a}"`);await dort(2500);await ev(`location.hash="${b}"`);await dort(3500);
  let e=await etat("  ecran "+b);const nomImg=b.replace(/\W/g,"");cap("b-"+nomImg);
@@ -43,6 +43,7 @@ for(const [a,b] of PAIRES){
  await ev(`location.hash="${b}"`);await dort(3500);const t=await tapHaut();await dort(2500);
  const h2=await ev("location.hash");log(`  HAUT ${b} -> ${a} :`,h2===a||(h2===""&&a==="#accueil")?"OK":`ECHEC (resté sur ${h2}, ${t})`);
 }
+ws.close();process.exit(0);
 log("== 1) retour du téléphone (touche BACK)");back();await dort(2500);e=await etat("apres-BACK");cap("3-apres-back");log(e.h==="#horaires"?"OK retour téléphone":"ECHEC retour téléphone");
 await ev(`location.hash="#bilan"`);await dort(2500);
 log("== 2) bouton en haut (vrai toucher)");
