@@ -1,23 +1,155 @@
 {
- "lot": "ecoute-essai5",
+ "lot": "ecoute-test-lettres",
  "model": [
   "gemini-3.5-flash",
-  "gemini-3.5-flash-lite"
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite-preview",
+  "gemini-3-flash-preview"
  ],
  "items": [
   {
-   "id": "essai5",
-   "consigne": "Tu es un professeur d'arabe et de tajwîd, très exigeant. Ces deux sons expliquent la lettre جيم. Vérifie le nom جيم et le son de la lettre : il doit être l'affriquée [dʒ] (dja), jamais le [ʒ] français (ja), ni épelé. Réponds une ligne par son : « VERDICT <id> : OK » ou « VERDICT <id> : A REFAIRE — <ce que tu entends, ce qu'il faut> ». Puis « MEILLEUR : <id> » et une ligne NOTE <id> : clarté /10, naturel /10.",
+   "id": "lettres",
+   "consigne": "Tu es un professeur d'arabe et de tajwîd très exigeant. Chaque son est le NOM d'une lettre arabe dit par une voix de synthèse (par exemple « bâ' », « qâf »). Pour CHAQUE son, une ligne : « VERDICT <id> : OK » si le nom est dit comme en arabe classique, ou « VERDICT <id> : A REFAIRE — <ce que tu entends> ; il faut <prononciation>, écrit à la française pour qu'une voix française le dise bien ». Attention aux prononciations dialectales (ج dit « g », ث dit « s » ou « t », ذ dit « z » ou « d », ق dit « ' » ou « k », ظ dit « z »). Rien d'autre.",
    "sons": [
     {
-     "id": "1-2-c1-a",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai5/1-2-c1-a.mp3",
-     "texte": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou."
+     "id": "00 ألف",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/00.mp3?v=1",
+     "texte": "ألف"
     },
     {
-     "id": "1-2-c1-b",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai5/1-2-c1-b.mp3",
-     "texte": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache, comme le dj de Djibril : جَمَل."
+     "id": "01 باء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/01.mp3?v=1",
+     "texte": "باء"
+    },
+    {
+     "id": "02 تاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/02.mp3?v=1",
+     "texte": "تاء"
+    },
+    {
+     "id": "03 ثاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/03.mp3?v=1",
+     "texte": "ثاء"
+    },
+    {
+     "id": "04 حاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/04.mp3?v=1",
+     "texte": "حاء"
+    },
+    {
+     "id": "05 خاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/05.mp3?v=1",
+     "texte": "خاء"
+    },
+    {
+     "id": "06 دال",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/06.mp3?v=1",
+     "texte": "دال"
+    },
+    {
+     "id": "07 ذال",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/07.mp3?v=1",
+     "texte": "ذال"
+    },
+    {
+     "id": "08 راء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/08.mp3?v=1",
+     "texte": "راء"
+    },
+    {
+     "id": "09 زاي",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/09.mp3?v=1",
+     "texte": "زاي"
+    },
+    {
+     "id": "10 سين",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/10.mp3?v=1",
+     "texte": "سين"
+    },
+    {
+     "id": "11 شين",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/11.mp3?v=1",
+     "texte": "شين"
+    },
+    {
+     "id": "12 صاد",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/12.mp3?v=1",
+     "texte": "صاد"
+    },
+    {
+     "id": "13 ضاد",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/13.mp3?v=1",
+     "texte": "ضاد"
+    },
+    {
+     "id": "14 طاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/14.mp3?v=1",
+     "texte": "طاء"
+    },
+    {
+     "id": "15 ظاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/15.mp3?v=1",
+     "texte": "ظاء"
+    },
+    {
+     "id": "16 عين",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/16.mp3?v=1",
+     "texte": "عين"
+    },
+    {
+     "id": "17 غين",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/17.mp3?v=1",
+     "texte": "غين"
+    },
+    {
+     "id": "18 فاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/18.mp3?v=1",
+     "texte": "فاء"
+    },
+    {
+     "id": "19 قاف",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/19.mp3?v=1",
+     "texte": "قاف"
+    },
+    {
+     "id": "20 كاف",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/20.mp3?v=1",
+     "texte": "كاف"
+    },
+    {
+     "id": "21 لام",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/21.mp3?v=1",
+     "texte": "لام"
+    },
+    {
+     "id": "22 ميم",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/22.mp3?v=1",
+     "texte": "ميم"
+    },
+    {
+     "id": "23 نون",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/23.mp3?v=1",
+     "texte": "نون"
+    },
+    {
+     "id": "24 هاء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/24.mp3?v=1",
+     "texte": "هاء"
+    },
+    {
+     "id": "25 واو",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/25.mp3?v=1",
+     "texte": "واو"
+    },
+    {
+     "id": "26 ياء",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/26.mp3?v=1",
+     "texte": "ياء"
+    },
+    {
+     "id": "27 همزة",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/test-lettres/27.mp3?v=1",
+     "texte": "همزة"
     }
    ]
   }
