@@ -48,10 +48,10 @@ jobs:
             code=$(curl -s -o "$f" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$voice?output_format=mp3_44100_128" \
               -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$body")
             if [ "$code" != "200" ]; then echo "$cle: erreur ElevenLabs $code $(head -c 300 "$f" | tr '\n' ' ')" >> "$rapport"; continue; fi
-            if npx --yes wrangler@3 r2 object put "maraxib-medias/$cle" --file "$f" --content-type audio/mpeg --remote > /tmp/put.log 2>&1; then
+            if npx --yes wrangler@3 r2 object put "maraxib-medias/$cle" --file "$f" --content-type audio/mpeg > /tmp/put.log 2>&1; then
               echo "$cle: ok $(stat -c %s "$f") octets dans R2" >> "$rapport"
             else
-              echo "$cle: erreur R2 $(tail -c 300 /tmp/put.log | tr '\n' ' ')" >> "$rapport"
+              echo "$cle: erreur R2 $(grep -v "^ *-" /tmp/put.log | head -c 400 | tr '\n' ' ')" >> "$rapport"
             fi
           done
           rm -rf /tmp/out
