@@ -1,5 +1,5 @@
 {
- "lot": "ecoute-appel-priere-1",
+ "lot": "ecoute-appel-priere-4",
  "model": [
   "gemini-3.5-flash",
   "gemini-3.1-pro-preview",
@@ -8,38 +8,33 @@
  ],
  "items": [
   {
-   "id": "appel",
-   "consigne": "Tu es un correcteur exigeant de voix off pour une application mouride (Sénégal). Ces sons sont un rappel vocal qui passe à l'heure exacte de chaque prière : il doit être court, frappant, plein d'émotion, et donner envie de tout laisser pour aller prier. Les passages en écriture arabe sont des phrases de l'adhan et doivent être dits exactement comme en arabe. Les mots entre crochets ([earnestly], [softly], [firmly]) sont des consignes de ton : ils ne doivent PAS être prononcés. Les sons -wo sont en wolof du Sénégal. Pour CHAQUE son : une ligne « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <passage, ce que tu entends, ce qu'il faut> », puis une ligne « NOTES <identifiant> : justesse x/10, émotion x/10, force du message x/10 ». Pour le wolof, dis aussi si le texte est du wolof naturel de tous les jours et propose une meilleure tournure si besoin. À la fin, une ligne « MEILLEUR : <identifiant> ».",
+   "id": "voix4",
+   "consigne": "Tu es un directeur artistique exigeant de voix off pour une application mouride (Sénégal). Ces 5 sons disent le même rappel, juste après l'appel à la prière, avec 5 voix différentes. Il doit être frappant, plein d'émotion vraie, chaleureux et digne de confiance, comme un proche respecté qui te supplie d'aller prier. Les mots entre crochets sont des consignes de ton, ils ne doivent PAS être prononcés. Pour CHAQUE son : « VERDICT <identifiant> : OK » ou « VERDICT <identifiant> : A REFAIRE — <ce qui ne va pas> », puis « NOTES <identifiant> : justesse x/10, émotion x/10, chaleur x/10, force du message x/10 » et une phrase sur le ton. À la fin : « CLASSEMENT : » du meilleur au moins bon.",
    "sons": [
     {
-     "id": "essai1-fr",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/essai1-fr.mp3?v=1",
-     "texte": "[earnestly] Arrête-toi. C'est l'heure de la prière... Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [firmly] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
+     "id": "voix4-roy-bondo",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/voix4-roy-bondo.mp3?v=1",
+     "texte": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
     },
     {
-     "id": "essai1-wo",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/essai1-wo.mp3?v=1",
-     "texte": "[earnestly] Taxawal. Waxtu julli jot na... Li ngay def, bàyyil ko. Dina la xaar. [softly] Waaye waxtu julli, moom, day dem... te du dellu mukk. [firmly] Julli mooy jëkk. Jógal. Demal julli. Léegi."
+     "id": "voix4-seny",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/voix4-seny.mp3?v=1",
+     "texte": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
     },
     {
-     "id": "essai2-fr",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/essai2-fr.mp3?v=1",
-     "texte": "[earnestly] Arrête-toi un instant. Écoute l'appel. اللَّهُ أَكْبَرُ Dieu est plus grand. Plus grand que tout ce que tu fais en ce moment. حَيَّ عَلَى الصَّلَاةِ Viens à la prière. حَيَّ عَلَى الْفَلَاحِ [softly] Viens à la réussite. Ce que tu fais t'attendra. Mais l'heure de la prière, elle, s'en va... et ne revient jamais. [firmly] Laisse tout. Lève-toi. Va prier, maintenant."
+     "id": "voix4-martin-dore",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/voix4-martin-dore.mp3?v=1",
+     "texte": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
     },
     {
-     "id": "essai2-wo",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/essai2-wo.mp3?v=1",
-     "texte": "[earnestly] Taxawal tuuti. Déglul woote bi. اللَّهُ أَكْبَرُ Yàlla moo gën a mag. Moo gën a mag li ngay def léegi lépp. حَيَّ عَلَى الصَّلَاةِ Kaay julli. حَيَّ عَلَى الْفَلَاحِ [softly] Kaay ci texe. Li ngay def dina la xaar. Waaye waxtu julli, moom, day dem... te du dellu mukk. [firmly] Bàyyil lépp. Jógal. Demal julli, léegi."
+     "id": "voix4-pumba",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/voix4-pumba.mp3?v=1",
+     "texte": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
     },
     {
-     "id": "essai2-fajar-fr",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/essai2-fajar-fr.mp3?v=1",
-     "texte": "[earnestly] Arrête-toi un instant. Écoute l'appel. اللَّهُ أَكْبَرُ Dieu est plus grand. Plus grand que tout ce que tu fais en ce moment. حَيَّ عَلَى الصَّلَاةِ Viens à la prière. حَيَّ عَلَى الْفَلَاحِ [softly] Viens à la réussite. الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ La prière vaut mieux que le sommeil. Ton lit t'attendra. Mais l'heure du Fajar, elle, s'en va... [firmly] Lève-toi. Va prier, maintenant."
-    },
-    {
-     "id": "essai2-fajar-wo",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/essai2-fajar-wo.mp3?v=1",
-     "texte": "[earnestly] Taxawal tuuti. Déglul woote bi. اللَّهُ أَكْبَرُ Yàlla moo gën a mag. Moo gën a mag li ngay def léegi lépp. حَيَّ عَلَى الصَّلَاةِ Kaay julli. حَيَّ عَلَى الْفَلَاحِ [softly] Kaay ci texe. الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ Julli moo gën nelaw. Sa lal dina la xaar. Waaye waxtu Fajar, moom, day dem... [firmly] Jógal. Demal julli, léegi."
+     "id": "voix4-mara",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/appel/voix4-mara.mp3?v=1",
+     "texte": "[heartfelt] Arrête-toi... C'est l'heure de la prière. [pleading] Ce que tu fais, laisse-le. Il sera encore là après. [softly] Mais l'heure de la prière, elle, s'en va... et elle ne revient jamais. [solemn] La prière passe avant tout. Lève-toi. Va prier. Maintenant."
     }
    ]
   }
