@@ -186,7 +186,7 @@
   const chTxt = (x) => x === "§J" ? (jRest() > 0 ? `Encore ${jRest()} jours avant le 19 juillet 2027, cent ans jour pour jour.` : "Cent ans jour pour jour.") : x;
 
   function rail(id) {
-    return `<div class="xr-rail" id="${id}">${CH.map((c, k) => `<button type="button" class="xr-c${c.c === 1 ? " cv" : ""}" onclick="${c.c === 1 ? "xnPar()" : `xnRecit(${k})`}"" aria-label="${e_(c.t)}"><img src="${c.i}" alt="" loading="lazy" style="object-position:${c.o}"><span class="xr-ct">${c.c === 1 ? `<span class="xr-100">100</span><b>Dundinu Serigne Touba</b><small>${CH.length - 1} chapitres · ${jRest() > 0 ? "J-" + jRest() : "1927 – 2027"}</small>` : `<span class="xr-an">${c.a}</span><b>${e_(c.t)}</b>`}</span><span class="xr-n">${k ? k + " / " + (CH.length - 1) : ""}</span></button>`).join("")}</div>`;
+    return `<div class="xr-rail" id="${id}">${CH.map((c, k) => `<button type="button" class="xr-c${c.c === 1 ? " cv" : ""}" onclick="${c.c === 1 ? "xnPar()" : `xnRecit(${k})`}" aria-label="${e_(c.t)}"><img src="${c.i}" alt="" loading="lazy" style="object-position:${c.o}"><span class="xr-ct">${c.c === 1 ? `<span class="xr-100">100</span><b>Dundinu Serigne Touba</b><small>${CH.length - 1} chapitres · ${jRest() > 0 ? "J-" + jRest() : "1927 – 2027"}</small>` : `<span class="xr-an">${c.a}</span><b>${e_(c.t)}</b>`}</span><span class="xr-n">${k ? k + " / " + (CH.length - 1) : ""}</span></button>`).join("")}</div>`;
   }
   window.xnRail = rail;
 
