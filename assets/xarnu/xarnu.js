@@ -101,12 +101,12 @@
 .xr-an{font-family:Georgia,"Noto Serif",serif;font-size:1.55rem;line-height:1;color:var(--or);margin-bottom:4px}
 .xr-100{font-family:Georgia,"Noto Serif",serif;font-size:3rem;line-height:.9;background:linear-gradient(180deg,#EFE2BF,#B99A55);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
 .xr-n{position:absolute;z-index:1;top:10px;right:12px;font-size:.68rem;color:rgba(246,247,247,.75);font-variant-numeric:tabular-nums}
-.xr-ov{position:fixed;inset:0;z-index:9999;background:#0C1816;display:flex;flex-direction:column;outline:0}
+.xr-ov{position:fixed;inset:0;z-index:9999;background:#0C1816;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;outline:0}
 .xr-top{position:absolute;z-index:3;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;background:linear-gradient(180deg,rgba(12,24,22,.7),rgba(12,24,22,0))}
 .xr-seg{display:flex;gap:4px}.xr-seg i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}.xr-seg i b{display:block;height:100%;width:0;background:#E3D3AA;transition:width .35s ease}.xr-seg i.vu b{width:100%}
 .xr-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 0 6px}.xr-ey{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
 .xr-x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(12,24,22,.45);color:#fff;display:grid;place-items:center;font-size:1.3rem;cursor:pointer}
-.xr-pistes{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.xr-pistes::-webkit-scrollbar{display:none}
+.xr-pistes{flex:1;width:100%;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.xr-pistes::-webkit-scrollbar{display:none}
 .xr-p{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;position:relative}
 .xr-img{position:relative;height:56vh;height:56svh;overflow:hidden}.xr-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.92)}
 .xr-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,24,22,.1) 50%,#0C1816 100%)}
@@ -129,7 +129,7 @@
   const e_ = (s) => (typeof esc === "function" ? esc(s) : String(s));
 
   const KH = [["Serigne Mouhamadou Moustapha Mbacké", "1927 – 1945"], ["Serigne Fallou Mbacké", "1945 – 1968"], ["Serigne Abdoul Ahad Mbacké", "1968 – 1989"], ["Serigne Abdou Khadre Mbacké", "1989 – 1990"], ["Serigne Saliou Mbacké", "1990 – 2007"], ["Serigne Mouhamadou Lamine Bara Mbacké", "2007 – 2010"], ["Serigne Sidy Moukhtar Mbacké", "2010 – 2018"], ["Serigne Mountakha Mbacké", "depuis 2018"]];
-  const XS = [["jalibatul-maraghibi", "Jalibatul Maraghibi", "Turu Dahira bi", 1], ["matlabul-fawzayni", "Matlabul Fawzayni", ""], ["mawahibu", "Mawahibu", ""], ["jazbu", "Jazbu", ""], ["mafatihul-jinan", "Mafatihul Jinan", ""]];
+  const XS = [["jalibatul-maraghibi", "Jalibatul Maraghibi", "Turu Dahira bi", 1], ["matlabul-fawzayni", "Matlabul Fawzayni", ""], ["matlabushiffa", "Matlabushiffa", ""], ["jazbu", "Jazbu", ""], ["mafatihul-jinan", "Mafatihul Jinan", ""]];
   const xAr = (id) => { try { const x = KHASSAIDES.find((k) => k.id === id); return x ? x.a : ""; } catch (e) { return ""; } };
 
 
