@@ -1,0 +1,8 @@
+mara/lire/0-1/c1.mp3: erreur R2 e  [string]   -J, --jurisdiction               The jurisdiction where the object will be created  [string]   -s, --storage-class              The storage class of the object to be created  [string] 🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2027-01-01_06-16-28_607.log" 
+mara/lire/0-1/c2.mp3: erreur R2 e  [string]   -J, --jurisdiction               The jurisdiction where the object will be created  [string]   -s, --storage-class              The storage class of the object to be created  [string] 🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2027-01-01_06-16-34_195.log" 
+mara/lire/0-1/c3.mp3: erreur R2 e  [string]   -J, --jurisdiction               The jurisdiction where the object will be created  [string]   -s, --storage-class              The storage class of the object to be created  [string] 🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2027-01-01_06-16-39_733.log" 
+mara/lire/0-1/c4.mp3: erreur R2 e  [string]   -J, --jurisdiction               The jurisdiction where the object will be created  [string]   -s, --storage-class              The storage class of the object to be created  [string] 🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2027-01-01_06-16-42_567.log" 
+écoute mara/lire/0-1/c1.mp3 : 404 text/plain;charset=UTF-8
+écoute mara/lire/0-1/c2.mp3 : 404 text/plain;charset=UTF-8
+écoute mara/lire/0-1/c3.mp3 : 404 text/plain;charset=UTF-8
+écoute mara/lire/0-1/c4.mp3 : 404 text/plain;charset=UTF-8
