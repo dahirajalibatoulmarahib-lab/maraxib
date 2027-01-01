@@ -1,0 +1,12 @@
+{
+  "tier": null,
+  "character_count": null,
+  "character_limit": null,
+  "detail": {
+    "type": "authentication_error",
+    "code": "unauthorized",
+    "message": "The API key you used is missing the permission user_read to execute this operation.",
+    "status": "missing_permissions",
+    "request_id": "eaf1be2a46f5835fad00267d5ee7e82e"
+  }
+}
