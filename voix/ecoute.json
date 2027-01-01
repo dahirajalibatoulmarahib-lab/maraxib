@@ -1,29 +1,23 @@
 {
- "lot": "ecoute-essai4",
+ "lot": "ecoute-essai5",
  "model": [
   "gemini-3.5-flash",
-  "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite-preview"
+  "gemini-3.5-flash-lite"
  ],
  "items": [
   {
-   "id": "essai4",
-   "consigne": "Tu es un professeur d'arabe et de tajwîd, très exigeant. Chaque son mélange du français et des lettres arabes. Pour CHAQUE son, vérifie surtout que les lettres et syllabes arabes sont dites exactement comme en arabe (جيم avec le son dj, قاف au fond de la gorge et pas kâf, ثاء entre les dents), jamais épelées à la française, et sans répétition. Réponds une ligne par son : « VERDICT <id> : OK » ou « VERDICT <id> : A REFAIRE — <ce que tu entends, ce qu'il faut> ». Puis une ligne NOTE <id> : clarté /10, naturel /10.",
+   "id": "essai5",
+   "consigne": "Tu es un professeur d'arabe et de tajwîd, très exigeant. Ces deux sons expliquent la lettre جيم. Vérifie le nom جيم et le son de la lettre : il doit être l'affriquée [dʒ] (dja), jamais le [ʒ] français (ja), ni épelé. Réponds une ligne par son : « VERDICT <id> : OK » ou « VERDICT <id> : A REFAIRE — <ce que tu entends, ce qu'il faut> ». Puis « MEILLEUR : <id> » et une ligne NOTE <id> : clarté /10, naturel /10.",
    "sons": [
     {
-     "id": "1-2-c1",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai4/1-2-c1.mp3",
-     "texte": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : جَ، جِ، جُ."
+     "id": "1-2-c1-a",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai5/1-2-c1-a.mp3",
+     "texte": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache : dja, dji, djou."
     },
     {
-     "id": "1-1-c7",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai4/1-1-c7.mp3",
-     "texte": "Bravo, vous connaissez 4 lettres ! ألف : support ou prolongation. باء، تاء، ثاء. Passez maintenant le petit test : il faut 4 bonnes réponses sur 5."
-    },
-    {
-     "id": "7-3-c1",
-     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai4/7-3-c1.mp3",
-     "texte": "Le fond de la langue. Le fond de la langue touche le palais mou : قاف sort tout au fond, كاف un peu plus en avant. Dans l'écriture Warsh, le قاف prend un point au-dessus."
+     "id": "1-2-c1-b",
+     "url": "https://maraxib-prieres.dahirajalibatoulmarahib.workers.dev/son/mara/essai5/1-2-c1-b.mp3",
+     "texte": "جيم. Une forme en crochet avec un point à l'intérieur, en bas. Le milieu de la langue se colle au palais, puis se détache, comme le dj de Djibril : جَمَل."
     }
    ]
   }
