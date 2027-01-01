@@ -1,0 +1,106 @@
+# Écoute de vidéos modèles (privées) par Gemini et ElevenLabs, sans rien publier en clair.
+# 1er passage : crée une clé RSA propre au dépôt, gardée dans le cache Actions (non public),
+#   et publie seulement la clé publique voix/modele/runner.pub.
+# Ensuite : voix/modele/entree.bin (tar chiffré AES, mot de passe chiffré RSA dans entree.cle)
+#   est déchiffré ici, envoyé à Gemini (vidéo + son) et à ElevenLabs (transcription),
+#   et le rapport est rechiffré avec voix/modele/moi.pub -> voix/modele/rapport.bin + rapport.cle.
+name: Modele Gemini
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "voix/modele/demande.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: modele
+  cancel-in-progress: false
+
+jobs:
+  modele:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clé privée (cache)
+        id: cle
+        uses: actions/cache@v4
+        with:
+          path: ~/.modele
+          key: modele-rsa-v1
+
+      - name: Créer la clé si absente
+        if: steps.cle.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.modele voix/modele
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out ~/.modele/runner.key
+          openssl pkey -in ~/.modele/runner.key -pubout -out voix/modele/runner.pub
+
+      - name: Écouter
+        run: |
+          set -u
+          D=voix/modele
+          [ -f "$D/entree.bin" ] && [ -f "$D/entree.cle" ] && [ -f "$D/moi.pub" ] || { echo "rien à écouter"; exit 0; }
+          [ -f ~/.modele/runner.key ] || { echo "clé absente"; exit 0; }
+          W=$(mktemp -d); R=$W/rapport.md
+          openssl pkeyutl -decrypt -inkey ~/.modele/runner.key -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in $D/entree.cle -out $W/pass
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:$W/pass -in $D/entree.bin | tar -x -C $W
+          lot=$(jq -r '.lot' $D/demande.json)
+          models=$(jq -r '.model | join(" ")' $D/demande.json)
+          consigne=$(jq -r '.consigne' $D/demande.json)
+          echo "# Écoute des vidéos modèles : $lot" > $R
+          for v in $(jq -r '.videos[]' $D/demande.json); do
+            f=$W/$v
+            echo "" >> $R; echo "## $v" >> $R
+            # 1) ElevenLabs : transcription mot à mot avec horodatage
+            if [ -n "$ELEVENLABS_API_KEY" ]; then
+              ffmpeg -v error -y -i "$f" -vn -ac 1 -ar 16000 -b:a 48k $W/a.mp3
+              code=$(curl -s -o $W/stt.json -w "%{http_code}" -X POST https://api.elevenlabs.io/v1/speech-to-text \
+                -H "xi-api-key: $ELEVENLABS_API_KEY" -F model_id=scribe_v1 -F language_code=fr -F file=@$W/a.mp3)
+              echo "### ElevenLabs (code $code)" >> $R
+              if [ "$code" = "200" ]; then
+                jq -r '.text' $W/stt.json >> $R
+                echo "" >> $R; echo "Horodatage (une ligne par phrase) :" >> $R
+                jq -r '[.words[]|select(.type=="word")] | reduce .[] as $w ([]; if length==0 or (.[-1].t|test("[.?!:]$")) then . + [{s:$w.start,t:$w.text}] else .[-1].t += " "+$w.text | . end) | .[] | "\(.s|floor)s  \(.t)"' $W/stt.json >> $R
+              else jq -r '.detail.message // .detail // .' $W/stt.json | head -c 300 >> $R; fi
+            fi
+            # 2) Gemini : regarde la vidéo et écoute
+            base64 -w0 "$f" > $W/b64
+            jq -n --rawfile b $W/b64 --arg t "$consigne" \
+              '{contents:[{parts:[{inline_data:{mime_type:"video/mp4",data:$b}},{text:$t}]}],generationConfig:{temperature:0.2}}' > $W/req.json
+            code=0
+            for model in $models; do
+              for essai in 1 2; do
+                code=$(curl -s -o $W/rep.json -w "%{http_code}" -X POST \
+                  "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent" \
+                  -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d @$W/req.json)
+                [ "$code" = "503" ] || break
+                sleep 30
+              done
+              [ "$code" = "200" ] && break
+              echo "($model : erreur $code $(jq -r '.error.message // empty' $W/rep.json | head -c 160))" >> $R
+            done
+            echo "### Gemini" >> $R
+            if [ "$code" = "200" ]; then echo "Modèle : $model" >> $R; jq -r '[.candidates[0].content.parts[]?.text // empty]|join("\n")' $W/rep.json >> $R; else echo "échec" >> $R; fi
+            sleep 20
+          done
+          openssl rand -hex 32 > $W/p2
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -pass file:$W/p2 -in $R -out $D/rapport.bin
+          openssl pkeyutl -encrypt -pubin -inkey $D/moi.pub -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in $W/p2 -out $D/rapport.cle
+          grep -c '^## ' $R; grep -o 'code [0-9]*\|Modèle : .*\|erreur [0-9]*' $R || true
+          rm -rf $W
+
+      - name: Enregistrer
+        run: |
+          git config user.name "MaraXib Digital"
+          git config user.email "noreply@anthropic.com"
+          git add voix/modele/runner.pub voix/modele/rapport.bin voix/modele/rapport.cle 2>/dev/null || true
+          git commit -m "Modèle : clé publique / rapport chiffré" || exit 0
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
