@@ -616,7 +616,7 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .wm-une-t img{width:min(62%,250px);height:auto;margin:4px 0 2px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
 .wm-une-t b{font-size:1.3rem} .wm-une-t small{color:var(--doux);font-size:.86rem}
 .wm-une-b{position:relative;display:flex;gap:10px}
-.wm-une-b span{flex:1;padding:10px;border-radius:999px;text-align:center;font-weight:700;color:#142926;background:linear-gradient(90deg,#9F8141,#C7AC73 25%,#D6C296 50%,#C7AC73 75%,#9F8141);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.wm-une-b span,.wm-une-b a{flex:1;text-decoration:none;padding:10px;border-radius:999px;text-align:center;font-weight:700;color:#142926;background:linear-gradient(90deg,#9F8141,#C7AC73 25%,#D6C296 50%,#C7AC73 75%,#9F8141);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 
 
 /* Al Khaatim : lecture étape par étape */
@@ -627,7 +627,7 @@ html[class*="pm-"] .perle:not(.marque){box-shadow:inset -5px -7px 10px rgba(0,0,
 .kh-b{font-size:.9em}
 .kh-im{margin:0 0 .25em;line-height:2.1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .kh-l{margin:0} .kh-l i{display:inline-block;vertical-align:baseline;background-repeat:no-repeat}
-.wm-une-b{flex-wrap:nowrap} .wm-une-b span{font-size:.86rem;padding:10px 6px}
+.wm-une-b{flex-wrap:nowrap} .wm-une-b span,.wm-une-b a{font-size:.86rem;padding:10px 6px}
 .kh-hor{margin:22px auto 0;max-width:440px;padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(199,172,115,.3);font-size:.84rem}
 .kh-hor b{display:block;margin-bottom:8px;color:var(--or)} .kh-hor table{width:100%;border-collapse:collapse}
 .kh-hor th,.kh-hor td{padding:6px 4px;text-align:left;border-top:1px solid rgba(255,255,255,.1);vertical-align:top} .kh-hor thead th{border-top:0;color:var(--doux);font-weight:500}
@@ -2869,7 +2869,7 @@ button.km-j{cursor:pointer}
 .acc-fin .wm-une-t img{width:auto;height:34px;margin:0;filter:none}
 .acc-fin .wm-une-t b{font-size:.98rem;font-weight:600}
 .acc-fin .wm-une-b{width:100%;gap:6px}
-.acc-fin .wm-une-b span{padding:6px 4px;font-size:.76rem;font-weight:600;box-shadow:none;background:transparent;color:var(--or);border:1px solid rgba(199,172,115,.55)}
+.acc-fin .wm-une-b span,.acc-fin .wm-une-b a{padding:6px 4px;font-size:.76rem;font-weight:600;box-shadow:none;background:transparent;color:var(--or);border:1px solid rgba(199,172,115,.55)}
 .acc-fin .obj{margin-top:10px;padding:10px 12px;border-radius:16px}
 .acc-fin .mp-ic{width:34px;height:34px;border-radius:11px}.acc-fin .mp-ic svg{width:18px;height:18px}
 .acc-fin .mp-t b{font-size:.9rem}.acc-fin .mp-t small{font-size:.74rem}
@@ -3322,3 +3322,10 @@ body.verrou .bord-gl,body.glisse .bord-gl{display:none}
 .zv.zv-plein{position:fixed;inset:0;z-index:300;display:block;min-height:0;padding:0;border:0;border-radius:0;overflow:hidden;background:rgba(12,24,22,.97);box-shadow:none;animation:none;transform:none;color:inherit}
 .zv.zv-plein::before{display:none}
 .zv.zv-plein:active{transform:none}
+
+/* 01/01 : carte Wird Ma'houz, boutons = liens directs vers Al Khafif / Al Kamil / Al Khaatim */
+a.wm-une-t{text-decoration:none;color:inherit}.wm-une-b a{transition:transform .15s,background .2s}.wm-une-b a:active{transform:scale(.96)}.acc-fin .wm-une-b a:active{background:rgba(199,172,115,.12)}
+.wm-nar{display:block;font:700 1.08rem/1.35 var(--f-ar);font-style:normal;color:#F3EAD6;letter-spacing:0;white-space:nowrap}
+.wm-une-b a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.wm-une-b a .wm-nar{color:#142926;font-size:1rem}.acc-fin .wm-une-b a .wm-nar{color:#F3EAD6;font-size:.98rem;font-weight:400;margin-bottom:1px}
+.wm-or .wm-nar{font-size:1.55rem;line-height:1.4;margin-bottom:2px}
