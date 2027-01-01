@@ -7953,7 +7953,7 @@ const POS=(()=>{try{return JSON.parse(sessionStorage.getItem("djm-pos")||"{}");}
 const kCur=()=>history.state&&history.state.k;
 const nk=()=>"k"+Date.now().toString(36)+(++KN);
 (function(){try{if("scrollRestoration" in history)history.scrollRestoration="manual";
- if(hAct()!=="accueil"&&!(history.state&&history.state.mx)){const c=location.hash,a=nk(),b=nk();history.replaceState({mx:1,k:a},"","#accueil");history.pushState({mx:1,k:b},"",c);KP.push(a,b);}
+ if(hAct()!=="accueil"&&!(history.state&&history.state.mx)){const c=location.hash,a=nk(),b=nk();history.replaceState({mx:1,k:a},"","#accueil");history.pushState({mx:1,k:b},"",c);KP.push(a,b);LAB[a]="Accueil";}
  else{if(!kCur())history.replaceState(Object.assign({},history.state,{k:nk()}),"");KP.push(kCur());}}catch(e){}})();
 {let pT=0;addEventListener("scroll",()=>{if(pT)return;pT=requestAnimationFrame(()=>{pT=0;const k=KP[KP.length-1];if(k&&!GL.actif)POS[k]=Math.round(scrollY);});},{passive:true});
  const sauve=()=>{try{const K=Object.keys(POS);K.slice(0,Math.max(0,K.length-80)).forEach(x=>delete POS[x]);sessionStorage.setItem("djm-pos",JSON.stringify(POS));}catch(e){}};
