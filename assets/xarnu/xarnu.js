@@ -125,6 +125,7 @@
 .xr-cpt{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.1rem;font-weight:500;color:#E3D3AA;font-variant-numeric:lining-nums;letter-spacing:.12em}
 @media (min-width:900px){.xr-p{display:grid;grid-template-columns:1fr 1fr;align-items:center}.xr-img{height:100vh}.xr-t{margin:0;padding:40px}}
 .xn-her-i{margin:-4px 0 16px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.35rem;line-height:1.3;color:#E3D3AA}
+.xn-par{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid rgba(199,172,115,.5);padding:0;background:#060F0D;color:#F6F1E4;text-align:left;font-family:inherit;cursor:pointer;perspective:600px}.xn-par img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1) contrast(1.08) brightness(.75);transform:scale(1.08);animation:xnParZ 14s ease-in-out infinite alternate}.xn-par::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,15,13,.1) 20%,rgba(6,15,13,.94) 100%)}.xn-par-t{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:6px}.xn-par-t small{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#C7AC73}.xn-par-t b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.7rem;line-height:1.05}.xn-par-t em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:300;color:#D6E0DD}@keyframes xnParZ{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.18) translate3d(0,-3%,0)}}@media (prefers-reduced-motion:reduce){.xn-par img{animation:none}}
 .xn-her{display:grid;gap:10px}
 .xn-hc{padding:18px;border-radius:20px;border:1px solid var(--trait);background:var(--carte)}
 .xn-hc-a{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
@@ -144,9 +145,9 @@
   /* L'héritage : chaque chiffre avec sa source (vérifiés le 01/01/2027) */
   const VIE = [
     ["1895 · 1927", "32 ans", "d'exils et de résidences surveillées. Face à la colonisation, il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture.", "Dates : Le Soleil, SenePlus"],
-    ["1895 · 1902", "7 ans 9 mois", "d'exil au Gabon, du 21 septembre 1895 au 11 novembre 1902 : cinq ans à Mayumba, deux ans à Lambaréné.", "Le Soleil, juillet 2026"],
+    ["1895 · 1902", "7 ans", "d'exil au Gabon, du 21 septembre 1895 au 11 novembre 1902, à Mayumba puis à Lambaréné. Il signe la décision du Conseil privé par la sourate al-Ikhlas.", "Le Soleil · Moustapha Samb, Éditions UCAD"],
     ["1903 · 1907", "4 ans", "en Mauritanie, à Sarsara, auprès de Cheikh Sidiya, de juin 1903 à avril 1907.", "Le Soleil · SenePlus"],
-    ["1907 · 1927", "20 ans", "en résidence surveillée : cinq ans à Thiéyène, dans le Djolof, puis quinze ans à Diourbel, à prier, méditer et écrire.", "Le Soleil · SenePlus"],
+    ["1907 · 1927", "20 ans", "en résidence surveillée : quatre ans et demi à Thiéyène, dans le Djolof, puis quinze ans à Diourbel, à prier, méditer et écrire.", "Le Soleil · Moustapha Samb, Éditions UCAD"],
     ["Ses écrits", "7 tonnes", "d'écrits : xassidas, poèmes et traités, écrits en grande partie pendant ses épreuves.", "Selon la tradition mouride · aucun décompte écrit publié", 1],
   ];
   const HER = [
@@ -185,10 +186,15 @@
   const chTxt = (x) => x === "§J" ? (jRest() > 0 ? `Encore ${jRest()} jours avant le 19 juillet 2027, cent ans jour pour jour.` : "Cent ans jour pour jour.") : x;
 
   function rail(id) {
-    return `<div class="xr-rail" id="${id}">${CH.map((c, k) => `<button type="button" class="xr-c${c.c === 1 ? " cv" : ""}" onclick="xnRecit(${k})" aria-label="${e_(c.t)}"><img src="${c.i}" alt="" loading="lazy" style="object-position:${c.o}"><span class="xr-ct">${c.c === 1 ? `<span class="xr-100">100</span><b>Dundinu Serigne Touba</b><small>${CH.length - 1} chapitres · ${jRest() > 0 ? "J-" + jRest() : "1927 – 2027"}</small>` : `<span class="xr-an">${c.a}</span><b>${e_(c.t)}</b>`}</span><span class="xr-n">${k ? k + " / " + (CH.length - 1) : ""}</span></button>`).join("")}</div>`;
+    return `<div class="xr-rail" id="${id}">${CH.map((c, k) => `<button type="button" class="xr-c${c.c === 1 ? " cv" : ""}" onclick="${c.c === 1 ? "xnPar()" : `xnRecit(${k})`}"" aria-label="${e_(c.t)}"><img src="${c.i}" alt="" loading="lazy" style="object-position:${c.o}"><span class="xr-ct">${c.c === 1 ? `<span class="xr-100">100</span><b>Dundinu Serigne Touba</b><small>${CH.length - 1} chapitres · ${jRest() > 0 ? "J-" + jRest() : "1927 – 2027"}</small>` : `<span class="xr-an">${c.a}</span><b>${e_(c.t)}</b>`}</span><span class="xr-n">${k ? k + " / " + (CH.length - 1) : ""}</span></button>`).join("")}</div>`;
   }
   window.xnRail = rail;
 
+  /* Parcours 3D : chargé seulement à l'ouverture */
+  window.xnPar = function () {
+    if (window.xnParcours) return window.xnParcours();
+    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=1"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
+  };
   window.xnRecit = function (k) {
     fermeR();
     const m = document.createElement("div"); m.className = "modale xr-ov"; m.id = "xrOv"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Dundinu Serigne Touba");
@@ -304,6 +310,10 @@
   </div>
  </section>
  <div class="wrap etroit">
+  <section class="xn-sec xn-rv"><button type="button" class="xn-par" onclick="xnPar()">
+   <img src="${PHOTO}" alt="" loading="lazy"><span class="xn-par-t"><small>Parcours · 1853 – 2027</small><b>Remonte sa vie, date après date</b><em>Du doigt, avance dans le temps ${chv()}</em></span>
+  </button></section>
+
   <section class="xn-sec xn-rv"><div class="xn-carte">
    <p class="xn-reb-t">Ba <b>19 juillet 2027</b> · 100 ans jour pour jour</p>
    <div class="rebours" id="xnReb"><div><b>--</b><small>Jours</small></div><div><b>--</b><small>Heures</small></div><div><b>--</b><small>Min</small></div><div><b>--</b><small>Sec</small></div></div>
