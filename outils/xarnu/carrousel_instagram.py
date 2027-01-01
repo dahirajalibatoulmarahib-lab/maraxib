@@ -18,10 +18,10 @@ Q={"Sa naissance":"Né à Mbacké Baol, il est surnommé Khadimou Rassoul, « le
  "Le pacte":"Il fait le pacte de servir le Prophète ﷺ : c'est la naissance du mouridisme.",
  "Mame Cheikh Ibrahima Fall":"Par sa soumission totale, il a montré aux gens qui était Serigne Touba.",
  "Touba":"Il fonde Touba dans une forêt du Baol. « Touba » signifie la félicité.",
- "L'exil au Gabon":"Il n'a jamais pris les armes : il a résisté par la foi, la patience et l'écriture.",
+ "L'exil au Gabon":"Jugé sans preuve, il signe la sentence par la sourate al-Ikhlas, puis part pour plus de sept ans d'exil.",
  "« Je suis le captif d'Allah »":"Sa réponse au gouverneur, à Saint-Louis, avant son second exil.",
  "Diourbel":"À Keur Gou Mak, il passe quinze ans à prier, méditer et écrire.",
- "Son œuvre":"Ses écrits sont innombrables : sept tonnes, selon la tradition mouride.",
+ "Son œuvre":"Sept dromadaires auraient peine à porter ses écrits, disait Serigne Fallou.",
  "Son rappel à Dieu":"Rappelé à Dieu à Diourbel, il est inhumé à Touba, à côté de l'emplacement de la mosquée.",
  "La grande mosquée":"Première pierre posée le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.",
  "Ses khalifes":"Huit khalifes depuis 1927. Aujourd'hui, Serigne Mountakha Mbacké.",
@@ -92,8 +92,8 @@ def couverture(c):
     track(d,(W-M-52,H-58),'GLISSE',pp(18,'Medium'),OR,5,'r')
     return img
 VIE=[("32 ans","d'exils et de résidences surveillées, de 1895 à 1927, sans jamais prendre les armes","Dates : Le Soleil, SenePlus"),
-     ("7 ans 9 mois","d'exil au Gabon, de septembre 1895 à novembre 1902","Le Soleil, juillet 2026"),
-     ("7 tonnes","d'écrits : xassidas, poèmes et traités","TRADITION ORALE · selon la tradition mouride")]
+     ("7 ans","d'exil au Gabon, de septembre 1895 à novembre 1902, à Mayumba puis à Lambaréné","Le Soleil · Moustapha Samb, Éditions UCAD"),
+     ("7 tonnes","et demie d'écrits, que personne n'a jamais pesés, de 1868 à 1927","TRADITION ORALE · jamais pesés")]
 HER=[("6 583 278","personnes au Grand Magal 2025, qui commémore son départ en exil","Comité d'organisation du Grand Magal"),
      ("Chaque jour","ses xassidas sont chantées par les kourels des dahiras, au Sénégal et dans la diaspora","Dahiras et kourels"),
      ("1 359 757","habitants dans le département de Mbacké, où se trouve Touba : le plus peuplé du Sénégal","ANSD · recensement 2023, provisoire")]
@@ -103,13 +103,13 @@ def heritage(c,k,titre='Ndono',sous='Cent ans après, ce qui est resté.',L=None
     ov=Image.new('RGBA',(W,H),BG+(150,)); img.alpha_composite(ov); d=ImageDraw.Draw(img); cadre(img,d,k)
     grad(img,(M-4,360),titre,cg(150 if len(titre)<8 else 112,'SemiBold'))
     d.text((M,430),sous,font=cg(48,'Medium',True),fill=OR2,anchor='ls')
-    y=540
+    y=500
     for n,t,src in L:
         d.line([(M,y),(W-M,y)],fill=(60,80,74),width=1)
-        grad(img,(M-4,y+112),n,cg(110,'SemiBold'))
-        yy=y+162
-        for l in wrap(d,t,pp(27,'Light'),W-2*M)[:2]: d.text((M,yy),l,font=pp(27,'Light'),fill=PALE,anchor='ls'); yy+=38
-        d.text((M,yy+4),src,font=pp(16,'Medium' if src.startswith('TRADITION') else 'Regular'),fill=OR if src.startswith('TRADITION') else MUET,anchor='ls'); y=yy+34
+        grad(img,(M-4,y+96),n,cg(92,'SemiBold'))
+        yy=y+140
+        for l in wrap(d,t,pp(26,'Light'),W-2*M)[:2]: d.text((M,yy),l,font=pp(26,'Light'),fill=PALE,anchor='ls'); yy+=36
+        d.text((M,yy+4),src,font=pp(16,'Medium' if src.startswith('TRADITION') else 'Regular'),fill=OR if src.startswith('TRADITION') else MUET,anchor='ls'); y=yy+26
     return img
 def fin():
     img=Image.new('RGBA',(W,H),BG+(255,)); d=ImageDraw.Draw(img); cadre(img,d,0)
