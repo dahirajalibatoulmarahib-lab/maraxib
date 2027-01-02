@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/css/app.css?v=02jan-barre1" id="css-app">
+<link rel="stylesheet" href="assets/css/app.css?v=02jan-pol3b" id="css-app">
 <style id="css-svg">.pq3-an .p{stroke:url(#pq3G)}</style>
 
 
@@ -363,12 +363,12 @@ function blocBayit(){const r=bayitDuJour();if(!r)return "";setTimeout(()=>charge
 }
 async function chargeBayit(r){try{const d=XCACHE[r.n]||(XCACHE[r.n]=await (await fetch("assets/xassidas/"+r.n+".json")).json()),b=d.b[r.b],e=$("#bayitCarte");if(!e||!b)return;
  e.innerHTML=`<div class="bayit-ligne" lang="ar" dir="rtl">${b.a.map(h=>`<span>${esc(h)}</span>`).join("")}</div>
-  <p class="fr-j">${esc(b.fr)}</p><small class="muted" style="font-size:.74rem;font-style:italic">${esc(b.tr.join(" · "))}</small>`;
+  <p class="fr-j">${esc(b.fr)}</p><small class="muted" style="font-size:.94rem;font-weight:500;line-height:1.5">${esc(b.tr.join(" · "))}</small>`;
  try{await document.fonts.load('20px "AAL Maghribi"');}catch(x){}ajusteLigne(e.querySelector(".bayit-ligne"));}catch(err){const e=$("#bayitCarte");if(e)e.innerHTML=`<p class="muted" style="margin:0">Le bayit du jour n'a pas pu être chargé.</p>`;}}
-function ajusteLigne(l){if(!l)return;l.classList.remove("empile");let f=1.55;
+function ajusteLigne(l){if(!l)return;l.classList.remove("empile");let f=1.9;
  const besoin=()=>{const px=parseFloat(getComputedStyle(l).fontSize);return [...l.children].reduce((a,c)=>a+c.getBoundingClientRect().width,0)+1.4*px*(l.children.length-1);};
  l.style.fontSize=f+"rem";while(besoin()>l.clientWidth*0.97&&f>0.95){f-=.05;l.style.fontSize=f.toFixed(2)+"rem";}
- if(besoin()>l.clientWidth*0.97){l.classList.add("empile");l.style.fontSize="1.55rem";}}
+ if(besoin()>l.clientWidth*0.97){l.classList.add("empile");l.style.fontSize="1.9rem";}}
 addEventListener("resize",()=>ajusteLigne(document.querySelector(".bayit-ligne")));
 const blocDirect=()=>`<button class="direct" type="button" onclick="ouvrirDirect()" aria-label="Regarder le direct 24h/24">
   <img class="d-logo" src="assets/logo_maraxib_blanc.png" alt=""><span class="d-badge"><i></i>DIRECT 24H/24</span>
