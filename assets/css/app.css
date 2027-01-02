@@ -3371,3 +3371,8 @@ a.wm-une-t{text-decoration:none;color:inherit}.wm-une-b a{transition:transform .
 /* Polices · 2 janv. 2027 : une seule transcription partout, beuyit du jour plus lisible */
 .bayt-tr,.gn-tr,.sw-tr{font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:.94rem;line-height:1.5}
 .bayt-r .bayt-ar{font-size:1.9rem}
+
+/* Aperçu barre du bas (2 janv. 2027) : actif seulement avec ?apercu=barre dans l'adresse */
+html.ap-barre .nav-bas{background:rgba(17,34,31,.94);-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%)}
+html.ap-barre .nav-bas a[aria-current="page"]::after{display:none}
+html.ap-barre body:not(.nav-cache):not(.avec-mini) .fab-plus{bottom:calc(104px + env(safe-area-inset-bottom))}
