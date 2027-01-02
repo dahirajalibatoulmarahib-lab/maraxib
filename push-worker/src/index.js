@@ -9,7 +9,8 @@
    - rappels choisis (Wird, Kourel) : POST /abonner { ..., rappels:[["w",minute,jours],["k",minute,jours]] }
      gardés dans cfg:rappels { clé: { e, r } } pour éviter de lister KV chaque minute
    - cron chaque minute : envoie l'alerte à l'heure de chaque prière,
-     puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé) */
+     puis « as-tu prié ? » environ 10 minutes après (Fadiar, Tisbar, Takous, Timis, Guéé),
+     seulement pour qui l'a choisi (suivi:true à l'abonnement, depuis le 01/01/2027) */
 import { etatYoutube, playlistYoutube, diagPlaylist } from "./youtube.js";
 import { lireSon, lireKurel, etatCopie, copieSuivante, copieUne } from "./r2.js";
 const SITE = "https://maraxibdigital.com/";
@@ -198,7 +199,7 @@ async function tousLesAbonnes(env) {
   const out = []; let cursor;
   do {
     const l = await env.KV.list({ prefix: "s:", cursor });
-    for (const k of l.keys) if (k.metadata && k.metadata.e) out.push({ k: k.name, e: k.metadata.e, p: k.metadata.p || [] });
+    for (const k of l.keys) if (k.metadata && k.metadata.e) out.push({ k: k.name, e: k.metadata.e, p: k.metadata.p || [], s: k.metadata.s === 1 });
     cursor = l.list_complete ? null : l.cursor;
   } while (cursor);
   return out;
@@ -219,7 +220,7 @@ async function tache(env, maintenant) {
   if (dues.length) {
     const abonnes = await tousLesAbonnes(env);
     for (const { p, k, suivi } of dues) {
-      const concernes = abonnes.filter((a) => (suivi ? a.p.length > 0 : a.p.includes(p))).slice(k * lot, (k + 1) * lot);
+      const concernes = abonnes.filter((a) => (suivi ? a.s && a.p.length > 0 : a.p.includes(p))).slice(k * lot, (k + 1) * lot);
       if (concernes.length) await envoyer(env, cle, concernes, maintenant);
     }
   }
@@ -274,7 +275,7 @@ export default {
         if (chemin === "/desabonner") { await env.KV.delete(k); await majRappels(env, k, e, null); return json(req, { ok: true }); }
         const p = Array.isArray(b.prieres) ? b.prieres.filter((x) => PRIERES.includes(x)) : [];
         const r = rappelsValides(b.rappels);
-        await env.KV.put(k, "1", { metadata: { e, p } });
+        await env.KV.put(k, "1", { metadata: b.suivi === true ? { e, p, s: 1 } : { e, p } });
         await majRappels(env, k, e, r);
         return json(req, { ok: true, prieres: p, rappels: r.length });
       }
