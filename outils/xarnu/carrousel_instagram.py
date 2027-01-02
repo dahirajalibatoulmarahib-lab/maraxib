@@ -62,7 +62,7 @@ def wrap(d,text,font,maxw):
 LOGO=Image.open(R+'assets/logo_maraxib_blanc.png').convert('RGBA'); LOGO=LOGO.resize((int(LOGO.width*38/LOGO.height),38),Image.LANCZOS)
 N=len(CH)-1
 def cadre(img,d,k):
-    track(d,(M,110),'XARNU BI',pp(18,'Medium'),OR,7)
+    track(d,(M,110),'CENTENAIRE DE SERIGNE TOUBA',pp(18,'Medium'),OR,7)
     track(d,(M,140),'1927 — 2027',pp(18,'Regular'),DOUX,5)
     if k: d.text((W-M,124),f'{k:02d}',font=cg(60,'Medium'),fill=OR2,anchor='rs',features=LN); d.text((W-M,152),f'/ {N:02d}',font=cg(26,'Medium'),fill=DOUX,anchor='rs',features=LN)
     img.alpha_composite(LOGO,(M,H-86)); d.text((M+LOGO.width+14,H-58),'Dahira Jalibatoul Marahib',font=pp(18,'Regular'),fill=DOUX,anchor='ls')

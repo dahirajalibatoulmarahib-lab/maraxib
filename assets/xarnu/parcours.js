@@ -1,4 +1,4 @@
-/* Xarnu bi · « Le fil du temps » : parcours 3D de la vie de Serigne Touba (aperçu caché, chargé à la demande).
+/* Centenaire de Serigne Touba · « Le fil du temps » : parcours 3D de la vie de Serigne Touba (aperçu caché, chargé à la demande).
    On pousse du doigt : la caméra avance sur une route dorée, année après année, en cinq actes.
    Faits : textes de l'appli (grandes dates, khalifes, lexique), Moustapha Samb (Éditions UCAD), Le Soleil, SenePlus,
    Dakaractu, Parallèle Sud, ANSD, comité du Grand Magal, « Les écrits du Cheikh et la littérature mouride
@@ -16,7 +16,7 @@
     { n: "V", t: "Ce qu'il a laissé", s: "Cent ans après", d: "1927 – 2027", ciel: "rgba(214,180,110,.34)" },
   ];
   const S = [
-    { intro: 1, a: 0, yr: 1853, y: "1853 · 2027", k: "Xarnu bi · le fil du temps", t: "Dundinu Serigne Touba", p: "Sa vie, de Mbacké à Touba. Pousse vers le haut : le temps avance sous tes doigts, date après date.", i: P + "st-4.webp", o: "50% 50%", ist: "height:135%;margin-top:-44%" },
+    { intro: 1, a: 0, yr: 1853, y: "1853 · 2027", k: "Centenaire de Serigne Touba", t: "Dundinu Serigne Touba", p: "Sa vie, de Mbacké à Touba. Pousse vers le haut : le temps avance sous tes doigts, date après date.", i: P + "st-4.webp", o: "50% 50%", ist: "height:135%;margin-top:-44%" },
     { acte: 0, a: 0, yr: 1853 },
     { a: 0, yr: 1853, y: "1853", k: "Mbacké · Baol", t: "Sa naissance", p: "Il naît à Mbacké Baol, village fondé par son arrière-grand-père Maharame. Son père, Mame Mor Anta Saly, est un érudit, conseiller du Damel Lat Dior. Sa mère, Mame Diarra Bousso, est surnommée Diaratoullah, « la proche d'Allah ».", i: P + "st-3.webp", o: "50% 20%", s: APP + " · SenePlus" },
     { a: 0, yr: 1866, y: "1866", k: "Porokhane", t: "Sa mère rappelée à Dieu", p: "Il n'a que treize ans quand Mame Diarra Bousso est rappelée à Dieu. Elle repose à Porokhane, où un magal lui est consacré chaque année.", s: "Le Soleil · " + APP, nuit: 1 },
@@ -46,7 +46,7 @@
     { a: 4, yr: 1985, y: "Jàmm", k: "Une identité", t: "Musulman, lettré, libre", p: "Pour beaucoup, il a donné au Sénégal un islam enraciné, un savoir qui n'imite ni l'Orient ni le colon, et une dignité qui se porte jusque dans l'habit. Avec Mame Cheikh Ibrahima Fall, le travail devient une part de l'adoration.", q: "« La couleur de la peau n'est pas un signe d'ignorance. »", i: H + "cif_debout.webp", o: "50% 20%", s: "Moustapha Samb, Éditions UCAD" },
     { a: 4, yr: 2005, y: "Touba", k: "Sa ville", t: "Une ville libre", p: "Touba est un titre foncier au nom de Serigne Touba, obtenu par Serigne Mouhamadou Moustapha en 1930. Ni tabac ni alcool. Écoles, hôpitaux, routes : les fidèles financent, sans dépendre de l'État. Le département de Mbacké compte aujourd'hui 1 359 757 habitants, le plus peuplé du Sénégal.", s: "SenePlus · Parallèle Sud · ANSD 2023 (provisoire)", nuit: 1 },
     { a: 4, yr: 2018, y: "8", k: "Khalifes · 1927 – 2027", t: "Sa voie continue", p: "De Serigne Mouhamadou Moustapha à Serigne Mountakha, huit khalifes ont guidé les mourides. À Dakar, la mosquée Massalikul Jinaan, qui porte le nom d'un de ses livres, a été achevée par Serigne Mountakha.", i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", s: APP },
-    { a: 4, yr: 2027, y: "2027", k: "Cent ans après", t: "Xarnu bi", p: "Son centenaire est célébré dans plus de 28 pays. Cette année, le 18 Safar 1449, jour du Grand Magal, est prévu autour du 23 juillet : quelques jours après les cent ans de son rappel à Dieu.", i: H + "lamp_fall.webp", o: "50% 30%", s: "Le Soleil · calendrier de l'appli (date à confirmer)", fin: 1 },
+    { a: 4, yr: 2027, y: "2027", k: "Cent ans après", t: "Le centenaire", p: "Son centenaire est célébré dans plus de 28 pays. Cette année, le 18 Safar 1449, jour du Grand Magal, est prévu autour du 23 juillet : quelques jours après les cent ans de son rappel à Dieu.", i: H + "lamp_fall.webp", o: "50% 30%", s: "Le Soleil · calendrier de l'appli (date à confirmer)", fin: 1 },
   ];
   const N = S.length, D = 1000, PERS = 900, YG = 330, VP = .1, LEVE = 140;
   const e_ = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

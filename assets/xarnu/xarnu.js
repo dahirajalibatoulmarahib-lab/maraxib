@@ -1,4 +1,4 @@
-/* Xarnu bi : centenaire du rappel à Dieu de Cheikhul Khadim, Serigne Touba (19 juillet 1927, Diourbel).
+/* Centenaire de Serigne Touba (ex « Xarnu bi ») : centenaire du rappel à Dieu de Cheikhul Khadim, Serigne Touba (19 juillet 1927, Diourbel).
    Demande d'Ousmane du 01/01/2027 : habiller l'appli pour le centenaire, « très abouti », avec la photo de Serigne Touba.
    APERÇU CACHÉ : page #essai-xarnu, aucun lien vers elle, rien sur l'accueil tant qu'il n'a pas dit oui.
    Faits : 19 juillet 1927 à Diourbel (Le Soleil ; déjà dans l'appli, frise « Les grandes dates »).
@@ -181,7 +181,7 @@
     { i: PX(5), o: "50% 50%", a: "1963", j: "7 juin", t: "La grande mosquée", p: ["Son fils aîné, Serigne Mouhamadou Moustapha Mbacké, en pose la première pierre le 4 mars 1932. Serigne Fallou l'inaugure le 7 juin 1963.", "En 1949, Serigne Fallou demande à tous les mourides de se réunir à Touba pour le 18 Safar : c'est la naissance du Grand Magal."] },
     { i: "assets/khalifes/mountakha_1.webp", o: "50% 22%", a: "8", j: "khalifa", t: "Ses khalifes", p: ["Depuis 1927, huit khalifes généraux ont guidé les mourides : d'abord ses fils, puis ses petits-fils.", "Depuis le 10 janvier 2018 : Serigne Mountakha Mbacké."], l: ["#mouridisme-khalifes", "Les 8 khalifes", ""] },
     { i: "assets/histoire/touba_mosquee2.webp", o: "50% 50%", a: "Ndono", j: "ce qui est resté", t: "L'héritage", p: ["Son départ en exil est devenu une fête : 6 583 278 personnes au Grand Magal de 2025 (comité d'organisation). Chaque jour, ses xassidas sont chantées par les kourels des dahiras.", "Touba, forêt du Baol en 1888, est au cœur du département le plus peuplé du Sénégal (ANSD, 2023). Ses manuscrits sont gardés à la Bibliothèque Cheikhoul Khadim."], l: ["#xarnu-heritage", "L'héritage en chiffres", "xnVaH()"] },
-    { i: "assets/histoire/lamp_fall.webp", o: "50% 30%", a: "2027", j: "Xarnu bi", t: "Cent ans après", p: ["Toute l'année 2027, les mourides célèbrent le centenaire de son rappel à Dieu, au Sénégal et dans plus de 28 pays.", "§J"], l: ["#xarnu", "Xarnu bi", ""], c: 2 },
+    { i: "assets/histoire/lamp_fall.webp", o: "50% 30%", a: "2027", j: "Le centenaire", t: "Cent ans après", p: ["Toute l'année 2027, les mourides célèbrent le centenaire de son rappel à Dieu, au Sénégal et dans plus de 28 pays.", "§J"], l: ["#xarnu", "Le centenaire", ""], c: 2 },
   ];
   const chTxt = (x) => x === "§J" ? (jRest() > 0 ? `Encore ${jRest()} jours avant le 19 juillet 2027, cent ans jour pour jour.` : "Cent ans jour pour jour.") : x;
 
@@ -193,12 +193,12 @@
   /* Parcours 3D : chargé seulement à l'ouverture */
   window.xnPar = function () {
     if (window.xnParcours) return window.xnParcours();
-    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=9"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "assets/xarnu/parcours.js?v=10"; sc.onload = () => window.xnParcours && window.xnParcours(); document.head.appendChild(sc);
   };
   window.xnRecit = function (k) {
     fermeR();
     const m = document.createElement("div"); m.className = "modale xr-ov"; m.id = "xrOv"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Dundinu Serigne Touba");
-    m.innerHTML = `<div class="xr-top"><div class="xr-seg">${CH.map(() => "<i><b></b></i>").join("")}</div><div class="xr-bar"><span class="xr-ey">Xarnu bi · 1927 – 2027</span><button type="button" class="xr-x" aria-label="Fermer" onclick="history.back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    m.innerHTML = `<div class="xr-top"><div class="xr-seg">${CH.map(() => "<i><b></b></i>").join("")}</div><div class="xr-bar"><span class="xr-ey">Centenaire de Serigne Touba</span><button type="button" class="xr-x" aria-label="Fermer" onclick="history.back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
      <div class="xr-pistes" id="xrP">${CH.map((c, n) => `<section class="xr-p${c.c ? " cv" + c.c : ""}" aria-label="${e_(c.t)}"><div class="xr-img"><img src="${c.i}" alt="" ${n === k ? "" : 'loading="lazy"'} style="object-position:${c.o}"></div>
        <div class="xr-t">${c.c === 1 ? `<span class="xr-big">100</span><span class="xr-at">at</span>` : `<span class="xr-a">${c.a}</span>`}${c.j ? `<span class="xr-j">${e_(c.j)}</span>` : ""}<h2>${e_(c.t)}</h2>${c.p.map((x) => `<p>${e_(chTxt(x))}</p>`).join("")}
        ${c.l ? `<a class="xr-l" href="${c.l[0] === "#xarnu-heritage" ? "javascript:void 0" : c.l[0]}" onclick="${c.l[2] ? c.l[2] + ";" : ""}fermeR(true)">${e_(c.l[1])} ${chv()}</a>` : ""}${n === 0 ? `<button type="button" class="xr-l" onclick="xrVa(1)">Tàmbali ${chv()}</button>` : ""}</div></section>`).join("")}</div>
@@ -226,7 +226,7 @@
   /* Grande carte de l'accueil, en tête de « À ne pas manquer » */
   window.blocXarnu = function () {
     if (jRest() < -200) return "";
-    return `<section class="xr-acc"><div class="xr-h"><span><span class="xn-ey" style="letter-spacing:.24em">Xarnu bi · 1927 – 2027</span><b>Dundinu Serigne Touba</b></span><a href="#xarnu">Xarnu bi ${chv()}</a></div>${rail("xrAcc")}</section>`;
+    return `<section class="xr-acc"><div class="xr-h"><span><span class="xn-ey" style="letter-spacing:.24em">Centenaire de Serigne Touba</span><b>Dundinu Serigne Touba</b></span><a href="#xarnu">Voir ${chv()}</a></div>${rail("xrAcc")}</section>`;
   };
 
   function maj() {
@@ -278,7 +278,7 @@
     g.addColorStop(0, "rgba(12,24,22,.25)"); g.addColorStop(.35, "rgba(12,24,22,0)"); g.addColorStop(.58, "rgba(12,24,22,.7)"); g.addColorStop(.76, "#0C1816"); g.addColorStop(1, "#0C1816");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.textAlign = "center";
-    c.fillStyle = "#C7AC73"; c.font = "500 30px Poppins, sans-serif"; c.fillText("X A R N U   B I", W / 2, 820);
+    c.fillStyle = "#C7AC73"; c.font = "500 30px Poppins, sans-serif"; c.letterSpacing = "7px"; c.fillText("CENTENAIRE DE SERIGNE TOUBA", W / 2, 820); c.letterSpacing = "0px";
     const gd = c.createLinearGradient(0, 850, 0, 1060); gd.addColorStop(0, "#EFE2BF"); gd.addColorStop(.55, "#C7AC73"); gd.addColorStop(1, "#9F8141");
     c.fillStyle = gd; c.font = "600 250px 'Cormorant Garamond', Georgia, serif"; c.fillText("100", W / 2, 1040);
     c.fillStyle = "#C7AC73"; c.font = "500 28px Poppins, sans-serif"; c.fillText("A T", W / 2, 1090);
@@ -301,7 +301,7 @@
  <section class="xn-plein xn-hero">
   <img src="${PHOTO}" alt="Cheikh Ahmadou Bamba, Serigne Touba" fetchpriority="high">
   <div class="xn-hero-t">
-   <span class="xn-ey"><i></i>Xarnu bi<i></i></span>
+   <span class="xn-ey"><i></i>Centenaire de Serigne Touba<i></i></span>
    <span class="xn-100" id="xn100">0</span><span class="xn-at">at</span>
    <h1 class="xn-nom">Cheikhul Khadim</h1>
    <p class="xn-sous">Serigne Touba · Khadimou Rassoul</p>
@@ -340,12 +340,12 @@
    <div class="xn-carte" style="padding:6px 18px"><ol class="xn-kh">${KH.map(([n, d], i) => `<li><a href="#lire-khalifes-${i}"><span class="xn-kh-n">${i + 1}</span><span class="xn-kh-m"><b>${n}</b><small>${d}</small></span>${chv()}</a></li>`).join("")}</ol></div>
   </section>
 
-  <section class="xn-sec xn-rv"><h2 class="xn-h">Drouss bu Xarnu bi</h2>
+  <section class="xn-sec xn-rv"><h2 class="xn-h">Drouss du centenaire</h2>
    <div class="xn-xs">${XS.map(([id, t, s, dah]) => `<a class="xn-x${dah ? " dah" : ""}" href="#xassida-${id}"><span class="xn-x-ar" lang="ar">${e_(xAr(id))}</span><span><b>${t}</b>${s ? `<small>${s}</small>` : ""}</span></a>`).join("")}</div>
    <button type="button" class="xn-lim" onclick="xnLim()"><span class="xn-lim-n">100</span><span style="flex:1"><b>Sa lim bu 100</b><small>Benn xassida, 100 yoon, ba 19 juillet</small></span>${ic("plus", 20)}</button>
   </section>
 
-  <section class="xn-sec xn-rv"><h2 class="xn-h">Xarnu bi ci réew mi</h2>
+  <section class="xn-sec xn-rv"><h2 class="xn-h">Le centenaire au Sénégal et ailleurs</h2>
    <div class="xn-carte">
     ${avantLance ? `<div class="xn-l"><span class="pic">${ic("agenda")}</span><span><b>Lancement · samedi 2 janvier, 16 h</b><small>Stade Amadou Barry, Guédiawaye</small></span></div>` : ""}
     <div class="xn-l"><span class="pic">${ic("minaret")}</span><span><b>Sous le patronage de Serigne Mountakha Mbacké</b><small>Comité présidé par Serigne Abdou Aziz Mbacké Majalis</small></span></div>
@@ -355,7 +355,7 @@
   </section>
 
   <section class="xn-sec xn-rv"><h2 class="xn-h">Sa statut</h2>
-   <canvas id="xnCv" class="xn-vis" width="1080" height="1350" aria-label="Visuel Xarnu bi à partager"></canvas>
+   <canvas id="xnCv" class="xn-vis" width="1080" height="1350" aria-label="Visuel du centenaire à partager"></canvas>
    <div class="xn-vis-b">${typeof icAct === "function" ? icAct("xnVis('dl',this)", "xnVis('pt',this)") : ""}</div>
   </section>
 
