@@ -6352,7 +6352,7 @@ async function boiteSync(){try{bxPurge();}catch(e){}const now=Date.now(),prem=!B
    const [A,S,E]=await Promise.all([chargeAnnonces().catch(()=>[]),fsQuery("sondages","cible","tous").catch(()=>[]),fsList("evenements").catch(()=>[])]);
    A.filter(pourMoi).forEach(a=>{const t=Date.parse(a.le)||now;if(t>lim)boiteAjoute("an|"+a.id,"dahira",a.titre,a.texte||"","#annonces",t);});
    S.filter(x=>x.ouvert!==false).forEach(x=>{const t=Date.parse(x.le)||now;if(t>lim)boiteAjoute("so|"+x.id,"dahira","Sondage",x.question||"","#sondages",t);});
-   E.forEach(x=>{const d0=Date.parse(x.date+"T00:00:00Z");if(!(d0>=aujUTC()))return;const t=Date.parse(x.le)||now;
+   E.forEach(x=>{const d0=Date.parse(x.date+"T00:00:00Z");if(!(d0>=aujUTC())){BX.L=BX.L.filter(y=>y.id!=="ev|"+x.id&&y.id!=="evd|"+x.id);return;}const t=Date.parse(x.le)||now;
     if(t>lim||isNaN(Date.parse(x.le)))boiteAjoute("ev|"+x.id,"dahira",x.titre,fmtEvt(x),"#evenements",isNaN(Date.parse(x.le))?now:t);
     const veille=d0-864e5+18*36e5;if(now>=veille&&now<d0+864e5)boiteAjoute("evd|"+x.id,"dahira","Demain : "+x.titre,fmtEvt(x),"#evenements",veille);});
    if(!(NT.boite&&NT.boite.compte===false)){
