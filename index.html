@@ -6052,7 +6052,7 @@ async function chargeHadith(){const e=$("#hadithCarte");if(!e)return;
  catch(err){e.innerHTML=`<p class="muted" style="margin:0">Le hadith du jour n'a pas pu être chargé.</p>`;}}
 
 /* Notifications : Beuytü Bess bi, verset du jour, heures de prière (site ouvert) + agenda du téléphone (site fermé) */
-let NT={boite:{rappel:true,priere:false,dahira:true,direct:false,nouv:true,compte:true},wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:false,h:"07:00"},suivi:{on:false},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{},v2:1};
+let NT={boite:{rappel:true,priere:false,dahira:true,direct:false,nouv:true,compte:true},wird:{on:false,h:"06:00"},kurel:{on:false,h:"21:00",jours:[]},bayit:{on:true,h:"07:00"},verset:{on:true,h:"07:00"},hadith:{on:false,h:"07:00"},suivi:{on:false},prieres:{on:true,quelles:["Fadiar","Tisbar","Takous","Timis","Guéé"]},vus:{}};
 try{const x=JSON.parse(localStorage.getItem("djm-notif")||"null");if(x)NT={...NT,...x};}catch(e){}
 NT.adhan=Object.assign({mode:"complet",son:"adhan",avant:false,silencieux:true},NT.adhan||{});
 if(!NT.hadith)NT.hadith={on:false,h:"07:00"};
